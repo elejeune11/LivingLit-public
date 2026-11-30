@@ -1,0 +1,366 @@
+record: 2018_Prajapati
+formula_library_version: 69
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ------------------------------------------------------------ CaT90 / APD90 ratios (Fig. 3, Fig. 7)
+  F3_ratio_vent.ratio:
+    item: F3_ratio_vent
+    group: vent
+    formula: "r = cat90/apd90"
+    anchor: {quote: "This implies that CaT90s were approximately 2.4 times longer than APD90s", where: "Results, Correlation of CaT with AP"}
+    library: {formula: ratio_def, vars: {r: r, a: cat90, b: apd90}}
+    inputs:
+      cat90: {value: F3_CaT90_vent.values.cat90_vent, part: mean, kind: per sample}
+      apd90: {value: F3_APD90_vent.values.apd90_vent, part: mean, kind: per sample}
+    output: F3_ratio_vent.values.ratio_vent
+    aggregation: of means
+    note: the ratio follows from the two averages just printed ("This implies"), so it is taken as a ratio of means
+
+  F3_ratio_atrial.ratio:
+    item: F3_ratio_atrial
+    group: atrial
+    formula: "r = cat90/apd90"
+    anchor: {quote: "thus CaT90s were approximately 2.3 times longer than APD90s", where: "Results, Correlation of CaT with AP"}
+    library: {formula: ratio_def, vars: {r: r, a: cat90, b: apd90}}
+    inputs:
+      cat90: {value: F3_CaT90_atrial.values.cat90_atrial, part: mean, kind: per sample}
+      apd90: {value: F3_APD90_atrial.values.apd90_atrial, part: mean, kind: per sample}
+    output: F3_ratio_atrial.values.ratio_atrial
+    aggregation: of means
+
+  F3_ratio_nodal.ratio:
+    item: F3_ratio_nodal
+    group: nodal
+    formula: "r = cat90/apd90"
+    anchor: {quote: "therefore CaT90s were 2.6 times longer than APD90s", where: "Results, Correlation of CaT with AP"}
+    library: {formula: ratio_def, vars: {r: r, a: cat90, b: apd90}}
+    inputs:
+      cat90: {value: F3_CaT90_nodal.values.cat90_nodal, part: mean, kind: per sample}
+      apd90: {value: F3_APD90_nodal.values.apd90_nodal, part: mean, kind: per sample}
+    output: F3_ratio_nodal.values.ratio_nodal
+    aggregation: of means
+
+  F7_ratio_ead.ratio:
+    item: F7_ratio_ead
+    group: ead
+    formula: "r = cat90/apd90"
+    anchor: {quote: "Notably, the CaT90 was approximately 1.1 times longer than the APD90.", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: ratio_def, vars: {r: r, a: cat90, b: apd90}}
+    inputs:
+      cat90: {value: F7_CaT90_ead.values.cat90_ead, part: mean, kind: per sample}
+      apd90: {value: F7_APD90_ead.values.apd90_ead, part: mean, kind: per sample}
+    output: F7_ratio_ead.values.ratio_ead
+    aggregation: of means
+
+  # ------------------------------------------------------------ subtype shares (Fig. 3)
+  F3_subtypes.vent_share:
+    item: F3_subtypes
+    group: vent
+    formula: "f = k1/(k1 + k2 + k3)"
+    anchor: {quote: "The majority of the patched cells (∼90%) were characterized as ventricular-like hiPSC-CMs.", where: "Results, Correlation of CaT with AP"}
+    library: {formula: part_of_whole_three, vars: {f: f, k1: k1, k2: k2, k3: k3}}
+    inputs:
+      k1: {printed: "37", unit: cells, anchor: {quote: "326.3±4.5 ms (N=37, n=583)", where: "Results, Correlation of CaT with AP"}, kind: constant}
+      k2: {printed: "2", unit: cells, anchor: {quote: "235.5±14 ms (N=2, n=35)", where: "Results, Correlation of CaT with AP"}, kind: constant}
+      k3: {printed: "2", unit: cells, anchor: {quote: "195.4±3.0 ms (N=2, n=49)", where: "Results, Correlation of CaT with AP"}, kind: constant}
+    output: F3_subtypes.values.vent_share
+    note: the total number of patched cells is not stated; the whole is taken as the cells of the three subtypes (37 + 2 + 2)
+
+  F3_subtypes.atrial_share:
+    item: F3_subtypes
+    group: atrial
+    formula: "f = k1/(k1 + k2 + k3)"
+    anchor: {quote: "Only a minority of the patched cells were atrial-like (∼5%) or nodal-like (∼5%) hiPSC-CMs.", where: "Results, Correlation of CaT with AP"}
+    library: {formula: part_of_whole_three, vars: {f: f, k1: k1, k2: k2, k3: k3}}
+    inputs:
+      k1: {printed: "2", unit: cells, anchor: {quote: "235.5±14 ms (N=2, n=35)", where: "Results, Correlation of CaT with AP"}, kind: constant}
+      k2: {printed: "37", unit: cells, anchor: {quote: "326.3±4.5 ms (N=37, n=583)", where: "Results, Correlation of CaT with AP"}, kind: constant}
+      k3: {printed: "2", unit: cells, anchor: {quote: "195.4±3.0 ms (N=2, n=49)", where: "Results, Correlation of CaT with AP"}, kind: constant}
+    output: F3_subtypes.values.atrial_share
+    note: the total number of patched cells is not stated; the whole is taken as the cells of the three subtypes (37 + 2 + 2)
+
+  F3_subtypes.nodal_share:
+    item: F3_subtypes
+    group: nodal
+    formula: "f = k1/(k1 + k2 + k3)"
+    anchor: {quote: "Only a minority of the patched cells were atrial-like (∼5%) or nodal-like (∼5%) hiPSC-CMs.", where: "Results, Correlation of CaT with AP"}
+    library: {formula: part_of_whole_three, vars: {f: f, k1: k1, k2: k2, k3: k3}}
+    inputs:
+      k1: {printed: "2", unit: cells, anchor: {quote: "195.4±3.0 ms (N=2, n=49)", where: "Results, Correlation of CaT with AP"}, kind: constant}
+      k2: {printed: "37", unit: cells, anchor: {quote: "326.3±4.5 ms (N=37, n=583)", where: "Results, Correlation of CaT with AP"}, kind: constant}
+      k3: {printed: "2", unit: cells, anchor: {quote: "235.5±14 ms (N=2, n=35)", where: "Results, Correlation of CaT with AP"}, kind: constant}
+    output: F3_subtypes.values.nodal_share
+    note: the total number of patched cells is not stated; the whole is taken as the cells of the three subtypes (37 + 2 + 2)
+
+  # ------------------------------------------------------------ E-4031 response shares (Fig. 7)
+  F7_response_shares.share_prolong:
+    item: F7_response_shares
+    group: prolong
+    formula: "f = a/b"
+    anchor: {quote: "Firstly, 10% (N=1/10) of cells showed prolongation of both APD and CaT", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {printed: "1", unit: cells, anchor: {quote: "Firstly, 10% (N=1/10) of cells", where: "Results, Effect of ion channel blockers on AP and CaT"}, kind: constant}
+      b: {printed: "10", unit: cells, anchor: {quote: "Firstly, 10% (N=1/10) of cells", where: "Results, Effect of ion channel blockers on AP and CaT"}, kind: constant}
+    output: F7_response_shares.values.share_prolong
+
+  F7_response_shares.share_ead:
+    item: F7_response_shares
+    group: ead
+    formula: "f = a/b"
+    anchor: {quote: "Secondly, 40% (N=4/10) of cells showed prolongation of both APD and CaT duration", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {printed: "4", unit: cells, anchor: {quote: "Secondly, 40% (N=4/10) of cells", where: "Results, Effect of ion channel blockers on AP and CaT"}, kind: constant}
+      b: {printed: "10", unit: cells, anchor: {quote: "Secondly, 40% (N=4/10) of cells", where: "Results, Effect of ion channel blockers on AP and CaT"}, kind: constant}
+    output: F7_response_shares.values.share_ead
+
+  F7_response_shares.share_osc:
+    item: F7_response_shares
+    group: osc
+    formula: "f = a/b"
+    anchor: {quote: "Thirdly, 30% (N=3/10) of cells had depolarized MDP and increased in beating frequency", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {printed: "3", unit: cells, anchor: {quote: "Thirdly, 30% (N=3/10) of cells", where: "Results, Effect of ion channel blockers on AP and CaT"}, kind: constant}
+      b: {printed: "10", unit: cells, anchor: {quote: "Thirdly, 30% (N=3/10) of cells", where: "Results, Effect of ion channel blockers on AP and CaT"}, kind: constant}
+    output: F7_response_shares.values.share_osc
+
+  F7_response_shares.share_stop:
+    item: F7_response_shares
+    group: stop
+    formula: "f = a/b"
+    anchor: {quote: "Finally, 20% (N=2/10) of cells showed a cessation of beating", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {printed: "2", unit: cells, anchor: {quote: "Finally, 20% (N=2/10) of cells", where: "Results, Effect of ion channel blockers on AP and CaT"}, kind: constant}
+      b: {printed: "10", unit: cells, anchor: {quote: "Finally, 20% (N=2/10) of cells", where: "Results, Effect of ion channel blockers on AP and CaT"}, kind: constant}
+    output: F7_response_shares.values.share_stop
+
+  # ------------------------------------------------------------ changes from baseline under E-4031 (Fig. 7)
+  F7_APD90_prolong_change.change:
+    item: F7_APD90_prolong_change
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "increasing by 72% and 77%, respectively, from their baseline values", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F7_APD90_prolong.values.apd90_prolong, part: mean, kind: per sample}
+      x0: {not_stated: true, kind: per sample, note: the baseline APD90 of these cells (F7 group baseline) is not printed}
+    output: F7_APD90_prolong_change.values.apd90_prolong_change
+    aggregation: not stated
+
+  F7_CaT90_prolong_change.change:
+    item: F7_CaT90_prolong_change
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "increasing by 72% and 77%, respectively, from their baseline values", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F7_CaT90_prolong.values.cat90_prolong, part: mean, kind: per sample}
+      x0: {not_stated: true, kind: per sample, note: the baseline CaT90 of these cells (F7 group baseline) is not printed}
+    output: F7_CaT90_prolong_change.values.cat90_prolong_change
+    aggregation: not stated
+
+  F7_APD90_osc_change.change:
+    item: F7_APD90_osc_change
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "In these cases, the APD90s were increased by 41% and the average value was 355.2±3.7 (n=60).", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F7_APD90_osc.values.apd90_osc, part: mean, kind: per sample}
+      x0: {not_stated: true, kind: per sample, note: the baseline APD90 of the oscillating cells is not printed}
+    output: F7_APD90_osc_change.values.apd90_osc_change
+    aggregation: not stated
+
+  F7_CaT90_osc_change.change:
+    item: F7_CaT90_osc_change
+    formula: "s = (x0 - x)/x0"
+    anchor: {quote: "In contrast, the CaT90s were decreased by 2.4% and the average value was 547.3±6.9 (n=60).", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: x0}}
+    inputs:
+      x: {value: F7_CaT90_osc.values.cat90_osc, part: mean, kind: per sample}
+      x0: {not_stated: true, kind: per sample, note: the baseline CaT90 of the oscillating cells is not printed}
+    output: F7_CaT90_osc_change.values.cat90_osc_change
+    aggregation: not stated
+    note: printed as a decrease ("decreased by 2.4%"), so the unsigned relative decrease is used
+
+  F7_MDP_osc.pct_of_baseline:
+    item: F7_MDP_osc
+    group: osc
+    formula: "r = x/x0"
+    anchor: {quote: "The MDP was decreased to 42.7±3.4% (N=3)", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: ratio_def, vars: {r: r, a: x, b: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: the MDP of the oscillating cells under E-4031 is not printed}
+      x0: {not_stated: true, kind: per sample, note: the reference MDP is not stated (the record flags this)}
+    output: F7_MDP_osc.values.mdp_osc
+    aggregation: not stated
+    alternatives:
+      - label: decreased by 42.7 % (relative decrease from baseline)
+        formula: "s = (x0 - x)/x0"
+        note: '"decreased to" read as "decreased by"; relative_decrease'
+    note: '"decreased to 42.7%" is read as % of baseline, as the record''s expressed_as says'
+
+  F7_freq_osc.change:
+    item: F7_freq_osc
+    group: osc
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "beating frequency was increased by 110.6±43.1% (N=3)", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: beating frequency under E-4031 is not printed}
+      x0: {not_stated: true, kind: per sample, note: baseline beating frequency is not printed}
+    output: F7_freq_osc.values.freq_osc
+    aggregation: not stated
+
+  # ------------------------------------------------------------ APD90/APD50 ratios (Fig. 7)
+  F7_ratio_prolong.ratio:
+    item: F7_ratio_prolong
+    group: prolong
+    formula: "r = apd90/apd50"
+    anchor: {quote: "the APD90/50 ratio became 1.4±0.01 (n=12)", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: ratio_def, vars: {r: r, a: apd90, b: apd50}}
+    inputs:
+      apd90: {value: F7_APD90_prolong.values.apd90_prolong, part: mean, kind: per sample}
+      apd50: {not_stated: true, kind: per sample, note: APD50 under E-4031 is not printed}
+    output: F7_ratio_prolong.values.ratio_prolong
+    aggregation: not stated
+
+  F7_ratio_osc.ratio:
+    item: F7_ratio_osc
+    group: osc
+    formula: "r = apd90/apd50"
+    anchor: {quote: "the APD90/APD50 ratio was increased to 1.8±0.01 (n=60)", where: "Results, Effect of ion channel blockers on AP and CaT"}
+    library: {formula: ratio_def, vars: {r: r, a: apd90, b: apd50}}
+    inputs:
+      apd90: {value: F7_APD90_osc.values.apd90_osc, part: mean, kind: per sample}
+      apd50: {not_stated: true, kind: per sample, note: APD50 under E-4031 is not printed}
+    output: F7_ratio_osc.values.ratio_osc
+    aggregation: not stated
+
+  # ------------------------------------------------------------ current densities (Fig. S1): current / membrane capacitance
+  S1_INa.density:
+    item: S1_INa
+    group: ina
+    formula: "J = I/Cm"
+    anchor: {quote: "peak INa current density was −23.1±5.2 pA/pF", where: "Results, Voltage-gated ionic current hiPSC-CMs"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: peak current amplitudes are not printed}
+      Cm: {not_stated: true, kind: per sample, note: membrane capacitance is neither printed nor described}
+    output: S1_INa.values.ina_density
+    aggregation: not stated
+    note: '"current density" in pA/pF names the current normalised to cell capacitance; the normalisation itself is not described in the methods'
+
+  S1_Ito.density:
+    item: S1_Ito
+    group: ito
+    formula: "J = I/Cm"
+    anchor: {quote: "the peak Ito current density at 70 mV was 7.3±1.4 pA/pF", where: "Results, Voltage-gated ionic current hiPSC-CMs"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample}
+      Cm: {not_stated: true, kind: per sample}
+    output: S1_Ito.values.ito_density
+    aggregation: not stated
+
+  S1_ICa.density:
+    item: S1_ICa
+    group: ica
+    formula: "J = I/Cm"
+    anchor: {quote: "peak ICa current density at 10 mV was 2.6±0.7", where: "Results, Voltage-gated ionic current hiPSC-CMs"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample}
+      Cm: {not_stated: true, kind: per sample}
+    output: S1_ICa.values.ica_density
+    aggregation: not stated
+
+  S1_IKr_peak.density:
+    item: S1_IKr_peak
+    group: ikr
+    formula: "J = I/Cm"
+    anchor: {quote: "The peak and tail current densities of IKr at 0 mV were 1.0±0.3 and 1.1±0.2 pA/pF", where: "Results, Voltage-gated ionic current hiPSC-CMs"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: the E-4031-sensitive current (a difference of currents before and after the drug) is not printed}
+      Cm: {not_stated: true, kind: per sample}
+    output: S1_IKr_peak.values.ikr_peak
+    aggregation: not stated
+
+  S1_IKr_tail.density:
+    item: S1_IKr_tail
+    group: ikr
+    formula: "J = I/Cm"
+    anchor: {quote: "The peak and tail current densities of IKr at 0 mV were 1.0±0.3 and 1.1±0.2 pA/pF", where: "Results, Voltage-gated ionic current hiPSC-CMs"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample}
+      Cm: {not_stated: true, kind: per sample}
+    output: S1_IKr_tail.values.ikr_tail
+    aggregation: not stated
+
+  S1_IKs_peak.density:
+    item: S1_IKs_peak
+    group: iks
+    formula: "J = I/Cm"
+    anchor: {quote: "the peak and tail current densities of IKs at 40 mV were 0.6±0.1 and 0.5±0.1 pA/pF", where: "Results, Voltage-gated ionic current hiPSC-CMs"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: the chromanol 293B-sensitive current is not printed}
+      Cm: {not_stated: true, kind: per sample}
+    output: S1_IKs_peak.values.iks_peak
+    aggregation: not stated
+
+  S1_IKs_tail.density:
+    item: S1_IKs_tail
+    group: iks
+    formula: "J = I/Cm"
+    anchor: {quote: "the peak and tail current densities of IKs at 40 mV were 0.6±0.1 and 0.5±0.1 pA/pF", where: "Results, Voltage-gated ionic current hiPSC-CMs"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample}
+      Cm: {not_stated: true, kind: per sample}
+    output: S1_IKs_tail.values.iks_tail
+    aggregation: not stated
+
+  S1_IK1.density:
+    item: S1_IK1
+    group: ik1
+    formula: "J = I/Cm"
+    anchor: {quote: "peak IK1 current density and funny current (If ) density at 130 mV", where: "Results, Voltage-gated ionic current hiPSC-CMs"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: the BaCl2-sensitive current is not printed}
+      Cm: {not_stated: true, kind: per sample}
+    output: S1_IK1.values.ik1_density
+    aggregation: not stated
+
+  S1_If.density:
+    item: S1_If
+    group: if_
+    formula: "J = I/Cm"
+    anchor: {quote: "peak IK1 current density and funny current (If ) density at 130 mV", where: "Results, Voltage-gated ionic current hiPSC-CMs"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: the BaCl2-insensitive current is not printed}
+      Cm: {not_stated: true, kind: per sample}
+    output: S1_If.values.if_density
+    aggregation: not stated
+
+assumptions: {}
+
+bounds:
+  - {item: F3_subtypes, value: F3_subtypes.values.vent_share, formula: fraction_bounds}
+  - {item: F3_subtypes, value: F3_subtypes.values.atrial_share, formula: fraction_bounds}
+  - {item: F3_subtypes, value: F3_subtypes.values.nodal_share, formula: fraction_bounds}
+  - {item: F7_response_shares, value: F7_response_shares.values.share_prolong, formula: fraction_bounds}
+  - {item: F7_response_shares, value: F7_response_shares.values.share_ead, formula: fraction_bounds}
+  - {item: F7_response_shares, value: F7_response_shares.values.share_osc, formula: fraction_bounds}
+  - {item: F7_response_shares, value: F7_response_shares.values.share_stop, formula: fraction_bounds}
+  - {item: F4_APD90_CaT90, value: F4_APD90_CaT90.values.r2_apd90_cat90, formula: fraction_bounds}
+  - {item: F4_APD50_CaT50, value: F4_APD50_CaT50.values.r2_apd50_cat50, formula: fraction_bounds}
+  - {item: F4_APD50_ttp, value: F4_APD50_ttp.values.r2_apd50_ttp, formula: fraction_bounds}
+  - {item: S2_DAD_correlation, value: S2_DAD_correlation.values.r2_dad_cat, formula: fraction_bounds}
+
+proposals: []

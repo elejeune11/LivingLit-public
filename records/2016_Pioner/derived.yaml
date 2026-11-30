@@ -1,0 +1,353 @@
+record: 2016_Pioner
+formula_library_version: 50
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ------------------------------------------------------------ tension = force / myofibril CSA (Table 1, Table S1)
+  T1_tension_pCa4.force:
+    item: T1_tension_pCa4
+    formula: F = k*x
+    anchor: {quote: "the displacement of the needle that correlates to the force development of the myofibril", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs:
+      k: {printed: "44.15±8.5", unit: nN/µm, anchor: {quote: "the compliance of the force transducer microneedle was 44.15±8.5", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}, kind: not stated, note: "printed as a 'compliance' in nN µm-1 (a stiffness); mean ± spread over needles, so one value per needle; which needle served which myofibril is not stated"}
+      x: {not_stated: true, kind: per sample, note: "needle displacement detected by the photodiode; not printed"}
+    note: "Formula written from the stated calibration (force per needle deflection) and the stated proportionality of displacement and force; force itself is not printed, so this step only feeds the tension step."
+  T1_tension_pCa4.tension:
+    item: T1_tension_pCa4
+    formula: T = F/A
+    anchor: {quote: "isometric tension generation was calculated from the force amplitude and normalized for the cross sectional area of the myofibril", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: stress_def, vars: {sigma: T, F: F, A: A}}
+    inputs:
+      F: {derived: T1_tension_pCa4.force, kind: per sample}
+      A: {not_stated: true, kind: per sample, note: "how the myofibril cross-sectional area was measured is not stated (no diameter or shape)"}
+    output: T1_tension_pCa4.values.ctrl_mean
+    aggregation: not stated
+    note: "Same formula for both groups (ctrl_pCa4, fcm_pCa4); output names the control mean, inputs are per myofibril and not printed."
+  T1_tension_pCa58.force:
+    item: T1_tension_pCa58
+    formula: F = k*x
+    anchor: {quote: "the displacement of the needle that correlates to the force development of the myofibril", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs:
+      k: {printed: "44.15±8.5", unit: nN/µm, anchor: {quote: "the compliance of the force transducer microneedle was 44.15±8.5", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}, kind: not stated}
+      x: {not_stated: true, kind: per sample}
+  T1_tension_pCa58.tension:
+    item: T1_tension_pCa58
+    formula: T = F/A
+    anchor: {quote: "isometric tension generation was calculated from the force amplitude and normalized for the cross sectional area of the myofibril", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: stress_def, vars: {sigma: T, F: F, A: A}}
+    inputs:
+      F: {derived: T1_tension_pCa58.force, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: T1_tension_pCa58.values.ctrl_mean
+    aggregation: not stated
+  ST1_tension_pCa4.force:
+    item: ST1_tension_pCa4
+    formula: F = k*x
+    anchor: {quote: "the displacement of the needle that correlates to the force development of the myofibril", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs:
+      k: {printed: "44.15±8.5", unit: nN/µm, anchor: {quote: "the compliance of the force transducer microneedle was 44.15±8.5", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}, kind: not stated}
+      x: {not_stated: true, kind: per sample}
+  ST1_tension_pCa4.tension:
+    item: ST1_tension_pCa4
+    formula: T = F/A
+    anchor: {quote: "isometric tension generation was calculated from the force amplitude and normalized for the cross sectional area of the myofibril", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: stress_def, vars: {sigma: T, F: F, A: A}}
+    inputs:
+      F: {derived: ST1_tension_pCa4.force, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: ST1_tension_pCa4.values.c1_mean
+    aggregation: not stated
+  ST1_tension_pCa58.force:
+    item: ST1_tension_pCa58
+    formula: F = k*x
+    anchor: {quote: "the displacement of the needle that correlates to the force development of the myofibril", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs:
+      k: {printed: "44.15±8.5", unit: nN/µm, anchor: {quote: "the compliance of the force transducer microneedle was 44.15±8.5", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}, kind: not stated}
+      x: {not_stated: true, kind: per sample}
+  ST1_tension_pCa58.tension:
+    item: ST1_tension_pCa58
+    formula: T = F/A
+    anchor: {quote: "isometric tension generation was calculated from the force amplitude and normalized for the cross sectional area of the myofibril", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: stress_def, vars: {sigma: T, F: F, A: A}}
+    inputs:
+      F: {derived: ST1_tension_pCa58.force, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: ST1_tension_pCa58.values.c1_mean
+    aggregation: not stated
+
+  # ------------------------------------------------------------ kACT and fast kREL = ln(2)/t1/2
+  T1_kact_pCa4.rate:
+    item: T1_kact_pCa4
+    formula: tau = log(2)/t12
+    anchor: {quote: "The time to generate or reduce half-maximal force (t1/2 ) was used for calculate kACT and fast k REL and converted to a rate τ = ln (2)/t1/2.", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: half_time_rate, vars: {k: tau, th: t12}}
+    inputs:
+      t12: {not_stated: true, kind: per sample, note: "half-time of tension development per myofibril; not printed"}
+    output: T1_kact_pCa4.values.ctrl_mean
+    aggregation: not stated
+    alternatives:
+      - {label: "rate constant of the monoexponential fit", formula: "tau = 1/tf", note: "the same Methods also say kACT 'was estimated from monoexponential fits'; for an exact monoexponential the two agree"}
+    note: "The paper names the rate τ (usually a time constant); the printed unit s-1 shows it is a rate."
+  T1_kact_pCa58.rate:
+    item: T1_kact_pCa58
+    formula: tau = log(2)/t12
+    anchor: {quote: "The time to generate or reduce half-maximal force (t1/2 ) was used for calculate kACT and fast k REL and converted to a rate τ = ln (2)/t1/2.", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: half_time_rate, vars: {k: tau, th: t12}}
+    inputs:
+      t12: {not_stated: true, kind: per sample}
+    output: T1_kact_pCa58.values.ctrl_mean
+    aggregation: not stated
+  ST1_kact_pCa4.rate:
+    item: ST1_kact_pCa4
+    formula: tau = log(2)/t12
+    anchor: {quote: "The time to generate or reduce half-maximal force (t1/2 ) was used for calculate kACT and fast k REL and converted to a rate τ = ln (2)/t1/2.", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: half_time_rate, vars: {k: tau, th: t12}}
+    inputs:
+      t12: {not_stated: true, kind: per sample}
+    output: ST1_kact_pCa4.values.c1_mean
+    aggregation: not stated
+  ST1_kact_pCa58.rate:
+    item: ST1_kact_pCa58
+    formula: tau = log(2)/t12
+    anchor: {quote: "The time to generate or reduce half-maximal force (t1/2 ) was used for calculate kACT and fast k REL and converted to a rate τ = ln (2)/t1/2.", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: half_time_rate, vars: {k: tau, th: t12}}
+    inputs:
+      t12: {not_stated: true, kind: per sample}
+    output: ST1_kact_pCa58.values.c1_mean
+    aggregation: not stated
+  T1_kfast_pCa4.rate:
+    item: T1_kfast_pCa4
+    formula: tau = log(2)/t12
+    anchor: {quote: "The time to generate or reduce half-maximal force (t1/2 ) was used for calculate kACT and fast k REL and converted to a rate τ = ln (2)/t1/2.", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: half_time_rate, vars: {k: tau, th: t12}}
+    inputs:
+      t12: {not_stated: true, kind: per sample, note: "half-time of the fast relaxation phase per myofibril; not printed"}
+    output: T1_kfast_pCa4.values.ctrl_mean
+    aggregation: not stated
+    alternatives:
+      - {label: "rate constant of the monoexponential decay", formula: "tau = 1/tf", note: "Methods also say fast kREL 'was measured from the monoexponential decay fitted to the data'; Table 1 legend says 'from the time constant of the exponential fit'"}
+  T1_kfast_pCa58.rate:
+    item: T1_kfast_pCa58
+    formula: tau = log(2)/t12
+    anchor: {quote: "The time to generate or reduce half-maximal force (t1/2 ) was used for calculate kACT and fast k REL and converted to a rate τ = ln (2)/t1/2.", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: half_time_rate, vars: {k: tau, th: t12}}
+    inputs:
+      t12: {not_stated: true, kind: per sample}
+    output: T1_kfast_pCa58.values.ctrl_mean
+    aggregation: not stated
+  ST1_kfast_pCa4.rate:
+    item: ST1_kfast_pCa4
+    formula: tau = log(2)/t12
+    anchor: {quote: "The time to generate or reduce half-maximal force (t1/2 ) was used for calculate kACT and fast k REL and converted to a rate τ = ln (2)/t1/2.", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: half_time_rate, vars: {k: tau, th: t12}}
+    inputs:
+      t12: {not_stated: true, kind: per sample}
+    output: ST1_kfast_pCa4.values.c1_mean
+    aggregation: not stated
+  ST1_kfast_pCa58.rate:
+    item: ST1_kfast_pCa58
+    formula: tau = log(2)/t12
+    anchor: {quote: "The time to generate or reduce half-maximal force (t1/2 ) was used for calculate kACT and fast k REL and converted to a rate τ = ln (2)/t1/2.", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: half_time_rate, vars: {k: tau, th: t12}}
+    inputs:
+      t12: {not_stated: true, kind: per sample}
+    output: ST1_kfast_pCa58.values.c1_mean
+    aggregation: not stated
+
+  # ------------------------------------------------------------ slow kREL = slope / relaxation amplitude
+  T1_kslow_pCa4.rate:
+    item: T1_kslow_pCa4
+    formula: k = s/R
+    anchor: {quote: "calculated from the slope of a regression line fitted to the tension trace and normalized to the entire amplitude of the tension relaxation trace", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: k, a: s, b: R}}
+    inputs:
+      s: {not_stated: true, kind: per sample, note: "slope of the linear fit to the slow phase (tension per time); not printed"}
+      R: {not_stated: true, kind: per sample, note: "entire amplitude of the tension relaxation; not printed"}
+    output: T1_kslow_pCa4.values.ctrl_mean
+    aggregation: not stated
+  T1_kslow_pCa58.rate:
+    item: T1_kslow_pCa58
+    formula: k = s/R
+    anchor: {quote: "calculated from the slope of a regression line fitted to the tension trace and normalized to the entire amplitude of the tension relaxation trace", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: k, a: s, b: R}}
+    inputs:
+      s: {not_stated: true, kind: per sample}
+      R: {not_stated: true, kind: per sample}
+    output: T1_kslow_pCa58.values.ctrl_mean
+    aggregation: not stated
+  ST1_kslow_pCa4.rate:
+    item: ST1_kslow_pCa4
+    formula: k = s/R
+    anchor: {quote: "calculated from the slope of a regression line fitted to the tension trace and normalized to the entire amplitude of the tension relaxation trace", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: k, a: s, b: R}}
+    inputs:
+      s: {not_stated: true, kind: per sample}
+      R: {not_stated: true, kind: per sample}
+    output: ST1_kslow_pCa4.values.c1_mean
+    aggregation: not stated
+  ST1_kslow_pCa58.rate:
+    item: ST1_kslow_pCa58
+    formula: k = s/R
+    anchor: {quote: "calculated from the slope of a regression line fitted to the tension trace and normalized to the entire amplitude of the tension relaxation trace", where: "Supplemental Experimental Procedures, Myofibril mechanics", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: k, a: s, b: R}}
+    inputs:
+      s: {not_stated: true, kind: per sample}
+      R: {not_stated: true, kind: per sample}
+    output: ST1_kslow_pCa58.values.c1_mean
+    aggregation: not stated
+
+  # ------------------------------------------------------------ submaximal tension relative to maximal (Table 1 means)
+  T1_relative_tension_ctrl.reduction:
+    item: T1_relative_tension_ctrl
+    formula: d = (T4 - T58)/T4
+    anchor: {quote: "tension generation was reduced 50% in control but only 28% in FCM", where: "Fig. 4B legend", file: main.pdf}
+    library: {formula: relative_decrease, vars: {s: d, x: T58, x0: T4}}
+    inputs:
+      T58: {value: T1_tension_pCa58.values.ctrl_mean, kind: per sample}
+      T4: {value: T1_tension_pCa4.values.ctrl_mean, kind: per sample}
+    output: T1_relative_tension_ctrl.values.reduction_legend
+    aggregation: not stated
+    note: "A named operation ('reduced 50%'): the drop of submaximal from maximal tension as a share of maximal. Whether it is taken from group means or per myofibril is not stated; pCa 5.8 and pCa 4.0 n differ (Table 1), so the means are used."
+  T1_relative_tension_fcm.reduction:
+    item: T1_relative_tension_fcm
+    formula: d = (T4 - T58)/T4
+    anchor: {quote: "tension generation was reduced 50% in control but only 28% in FCM", where: "Fig. 4B legend", file: main.pdf}
+    library: {formula: relative_decrease, vars: {s: d, x: T58, x0: T4}}
+    inputs:
+      T58: {value: T1_tension_pCa58.values.fcm_mean, kind: per sample}
+      T4: {value: T1_tension_pCa4.values.fcm_mean, kind: per sample}
+    output: T1_relative_tension_fcm.values.reduction_legend
+    aggregation: not stated
+  T1_relative_tension_fcm.fraction:
+    item: T1_relative_tension_fcm
+    formula: f = T58/T4
+    anchor: {quote: "but about 0.72 of maximal tension for FCM", where: "Results, Modeling Development of Contractile Dysfunction", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: T58, b: T4}}
+    inputs:
+      T58: {value: T1_tension_pCa58.values.fcm_mean, kind: per sample}
+      T4: {value: T1_tension_pCa4.values.fcm_mean, kind: per sample}
+    output: T1_relative_tension_fcm.values.fraction_text
+    aggregation: not stated
+
+  # ------------------------------------------------------------ fold differences against cited tissue (Fig. 3 text)
+  F3_fold_adult_vent.fold:
+    item: F3_fold_adult_vent
+    formula: r = Ta/Th
+    anchor: {quote: "Isometric tension generation of hiPSC-CM myofibrils was about 6-fold less than adult human ventricular", where: "Results, Mechanical and Kinetic Properties", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: Ta, b: Th}}
+    inputs:
+      Ta: {by_reference: {citation: Piroddi2007, anchor: {quote: "about 6-fold less than adult human ventricular (Piroddi et al., 2007)", where: "Results, Mechanical and Kinetic Properties", file: main.pdf}}, kind: constant}
+      Th: {not_stated: true, kind: per sample, note: "the hiPSC-CM maximal tension compared is not printed in this passage; it is presumably the Fig. 3B hiPSC-CM bar (not read) or the Table 1 control value, which the paper does not say"}
+    output: F3_fold_adult_vent.values.fold_text
+  F3_fold_adult_atrial.fold:
+    item: F3_fold_adult_atrial
+    formula: r = Ta/Th
+    anchor: {quote: "about 6-fold less than adult human ventricular (Piroddi et al., 2007) or atrial myofibrils (Belus et al., 2010)", where: "Results, Mechanical and Kinetic Properties", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: Ta, b: Th}}
+    inputs:
+      Ta: {by_reference: {citation: Belus2010, anchor: {quote: "atrial myofibrils (Belus et al., 2010)", where: "Results, Mechanical and Kinetic Properties", file: main.pdf}}, kind: constant}
+      Th: {not_stated: true, kind: per sample}
+    output: F3_fold_adult_atrial.values.fold_text
+  F3_fold_failing.fold:
+    item: F3_fold_failing
+    formula: r = Tf/Th
+    anchor: {quote: "about 5-fold less compared with failing human myocardium", where: "Results, Mechanical and Kinetic Properties", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: Tf, b: Th}}
+    inputs:
+      Tf: {by_reference: {citation: MoussaviHarami2015, anchor: {quote: "failing human myocardium (Moussavi-Harami et al., 2015; Racca et al., 2015)", where: "Results, Mechanical and Kinetic Properties", file: main.pdf}}, kind: constant}
+      Th: {not_stated: true, kind: per sample}
+    output: F3_fold_failing.values.fold_text
+
+  # ------------------------------------------------------------ myofibril alignment index (FFT power spectrum)
+  F2_alignment.index:
+    item: F2_alignment
+    formula: a = P1/Pt
+    anchor: {quote: "The area of the first order of spatial frequency components centered at 0.55±0.05 corresponding to the measured resting SL was normalized for the entire area", where: "Supplemental Experimental Procedures, Imaging and morphological analysis", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: a, a: P1, b: Pt}}
+    inputs:
+      P1: {not_stated: true, kind: per sample, note: "area of the first-order peak of each cell's power spectrum"}
+      Pt: {not_stated: true, kind: per sample, note: "entire area under each cell's power spectrum"}
+    output: F2_alignment.values.alignment_text
+    aggregation: mean of per-sample
+    note: "'myofibril alignment index of each single cell': one index per cell, averaged."
+
+assumptions:
+  T1_tension_pCa4.force:
+    model: hooke_spring
+    assumptions:
+      linear spring: {reported: not stated}
+      small deflection: {reported: not stated}
+  T1_tension_pCa58.force:
+    model: hooke_spring
+    assumptions:
+      linear spring: {reported: not stated}
+      small deflection: {reported: not stated}
+  ST1_tension_pCa4.force:
+    model: hooke_spring
+    assumptions:
+      linear spring: {reported: not stated}
+      small deflection: {reported: not stated}
+  ST1_tension_pCa58.force:
+    model: hooke_spring
+    assumptions:
+      linear spring: {reported: not stated}
+      small deflection: {reported: not stated}
+  T1_kact_pCa4.rate:
+    model: half_time_rate
+    assumptions:
+      monoexponential time course: {reported: {fit: "was estimated from monoexponential fits"}}
+  T1_kact_pCa58.rate:
+    model: half_time_rate
+    assumptions:
+      monoexponential time course: {reported: {fit: "was estimated from monoexponential fits"}}
+  ST1_kact_pCa4.rate:
+    model: half_time_rate
+    assumptions:
+      monoexponential time course: {reported: {fit: "was estimated from monoexponential fits"}}
+  ST1_kact_pCa58.rate:
+    model: half_time_rate
+    assumptions:
+      monoexponential time course: {reported: {fit: "was estimated from monoexponential fits"}}
+  T1_kfast_pCa4.rate:
+    model: half_time_rate
+    assumptions:
+      monoexponential time course: {reported: {fit: "was measured from the monoexponential decay fitted to the data"}}
+  T1_kfast_pCa58.rate:
+    model: half_time_rate
+    assumptions:
+      monoexponential time course: {reported: {fit: "was measured from the monoexponential decay fitted to the data"}}
+  ST1_kfast_pCa4.rate:
+    model: half_time_rate
+    assumptions:
+      monoexponential time course: {reported: {fit: "was measured from the monoexponential decay fitted to the data"}}
+  ST1_kfast_pCa58.rate:
+    model: half_time_rate
+    assumptions:
+      monoexponential time course: {reported: {fit: "was measured from the monoexponential decay fitted to the data"}}
+
+bounds:
+  - {item: F2_alignment, value: F2_alignment.values.alignment_text, formula: fraction_bounds}
+  - {item: T1_relative_tension_fcm, value: T1_relative_tension_fcm.values.fraction_text, formula: fraction_bounds}
+  - {item: T1_relative_tension_ctrl, value: T1_relative_tension_ctrl.values.reduction_legend, formula: fraction_bounds}
+  - {item: T1_relative_tension_fcm, value: T1_relative_tension_fcm.values.reduction_legend, formula: fraction_bounds}
+
+proposals:
+  - formula: half_time_rate
+    kind: model
+    statement: For a process that follows a single exponential (first-order) time course, the rate constant is ln 2 divided by the half-time, k = ln(2)/th.
+    equations: [k = log(2)/th]
+    variables: {k: rate, th: time}
+    assumes: [monoexponential time course]
+    does_not_apply: a time course that is not a single exponential (lagged, sigmoidal or multi-phase), or a rate taken as 1/th
+    tests:
+      - {given: {th: 2.0}, expect: {k: 0.346573590279973}}
+      - {given: {th: 0.5}, expect: {k: 1.38629436111989}}
+      - {given: {th: 2.0}, does_not_apply: "rate taken as 1/th: 0.5, not 0.3466"}
+    cites:
+      text: "Atkins, de Paula and Keeler, Atkins' Physical Chemistry, 11th ed., Oxford University Press 2018, Topic 17B (integrated rate laws: half-life of a first-order reaction)"
+      quote: "t1/2 = (ln 2)/kr"

@@ -1,0 +1,174 @@
+record: 2016_Uzun
+vocabulary_version: 255
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---------------------------------------------------------------- context
+- add_synonym: {id: 'CHEBI:81351', text: activing-A, anchor: 'with growth factors (BMP-4, activing-A, FGF2)'}
+- add_synonym: {id: 'preparation:dissociated_cells', text: isolated cells, anchor: Patch-clamp experiments in isolated cells give the unique}
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:sodium_free_extracellular_solution
+    label: sodium-free extracellular solution
+    parent: measurement_medium:extracellular_solution
+    definition: An extracellular bath solution without sodium ions, used to record calcium currents free of sodium current.
+    scope: A bath whose recipe is stated as Na+-free; an extracellular solution with sodium or of unstated sodium content is the parent.
+    synonyms: []
+- adopt:
+    field: disease_model
+    id: 'MONDO:0005257'
+    label: advanced heart failure
+    lookup: searched MONDO for "heart failure" and "end-stage heart failure"; no end-stage term, advanced heart failure is the stage the paper's end-stage names
+    synonyms:
+    - {text: end-stage heart-failure, anchor: We used ventricular CM obtained from patients with end-stage heart-failure only.}
+- adopt:
+    field: treatment
+    id: 'CHEBI:131347'
+    label: (S)-Bay-K-8644
+    lookup: searched ChEBI for "Bay K 8644"; the paper names the (−)-enantiomer, which is (S)-Bay-K-8644; racemic Bay-K-8644 is CHEBI:34555
+    synonyms:
+    - {text: (−)-Bay K 8644, anchor: While (−)-Bay K 8644, that activates ICa,L directly}
+- adopt_own:
+    field: treatment
+    id: treatment:rp_8_br_camps
+    label: Rp-8-Br-cAMPS
+    definition: The Rp diastereomer of 8-bromoadenosine 3',5'-cyclic monophosphorothioate, a membrane-permeant inhibitor of protein kinase A.
+    lookup: searched ChEBI for "Rp-8-Br-cAMPS", "Rp-8-bromo", "8-bromo" and "cAMPS"; only (Rp)-cAMPS and 7-deaza analogues are present
+    synonyms: []
+- set_scope: {id: 'treatment:rp_8_br_camps', scope: 'The protein kinase A inhibitor Rp-8-Br-cAMPS; not the Epac activator 8-CPT-2Me-cAMP, the PKA inhibitor peptide PKI 14-22 amide or other compounds.'}
+- adopt:
+    field: treatment
+    id: 'CHEBI:33567'
+    label: catecholamine
+    lookup: searched ChEBI for "catecholamine"; exact class
+    synonyms:
+    - {text: catecholamines, anchor: activity can be increased by catecholamines}
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:current_absent_cell_fraction
+    label: cells lacking an ionic current
+    parent: measure:current_expressing_cell_fraction
+    definition: Count or share of patch-clamped cells in which a stated ionic current (qualifier current) is not detected.
+    scope: Cells without the current, as a count or share; the share of cells with the current is the parent and is not compared with it as a value.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:response_threshold_concentration
+    label: threshold concentration of a response
+    definition: Lowest concentration of a stated agonist (qualifier agonist) at which a stated readout (qualifier response) first changes.
+    scope: The concentration where a response starts; not the concentration of half-maximal response (EC50) or inhibition (IC50) from a fit.
+    dimension: concentration
+    qualifiers: {agonist: {dimension: text}, response: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:conductance_component_fraction
+    label: share of conductance carried by a current component
+    definition: Share of a cell's total conductance for an ion that is carried by a stated current component (qualifier current), from a multi-component fit of the activation curve.
+    scope: A fitted share of conductance; not the maximal conductance itself (maximal ionic conductance) and not the share of cells with a current.
+    dimension: dimensionless
+    qualifiers: {current: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:inactivation_component_amplitude
+    label: amplitude of a current inactivation component
+    definition: Amplitude of one exponential component (qualifier component) of a fit to the decay of a stated ionic current (qualifier current) at a test potential (qualifier test_potential).
+    scope: The fitted amplitude of a decay component; the whole current's peak is peak current amplitude, and the component's time constant is current inactivation time constant.
+    dimension: current
+    qualifiers: {current: {dimension: text}, test_potential: {dimension: voltage}, component: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:negative_log_ec50
+    label: −logEC50
+    parent: measure:ec50
+    definition: The negative logarithm of the molar concentration giving half the maximal effect of a stated compound on a stated readout, as reported from a concentration-response fit.
+    scope: An EC50 reported as its negative logarithm (pEC50); logEC50 has the opposite sign and a concentration reported directly is the parent, and none is compared with another as a value.
+    dimension: dimensionless
+- standing_key:
+    measure: measure:current_absent_cell_fraction
+    value: {must_match: [platform@1, preparation, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:response_threshold_concentration
+    value: {must_match: [platform@1, preparation, temperature, measure.agonist, measure.response, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.agonist, measure.response], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:conductance_component_fraction
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:inactivation_component_amplitude
+    value: {must_match: [platform@1, preparation, temperature, measure.current, measure.test_potential, measure.component, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current, measure.component], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:negative_log_ec50
+    value: {must_match: [platform@1, preparation, temperature, measure.response, measure.compound, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.response, measure.compound], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- {field: pacing, stated: test pulses, terms: ['pacing:voltage_clamp_steps'], note: 'voltage-clamp test pulses from −80 to +10 mV at 0.5 Hz; printed as "test- pulses", so no synonym can be anchored'}
+- {field: measurement_medium, stated: Na+-free bath solution, terms: ['measurement_medium:sodium_free_extracellular_solution']}
+# ---------------------------------------------------------------- patient table (Table S1)
+- {field: measure, stated: number of patients, terms: ['measure:donor_count'], note: "tissue donors (surgery patients); no synonym, as the wording also fits clinical cohort counts"}
+- {field: measure, stated: gender (m/f), terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: 'gender (m/f)'}}
+- {field: measure, stated: patient age, terms: ['measure:donor_age'], note: "no synonym, as the wording also fits a clinical cohort's age"}
+- {field: measure, stated: body mass index, terms: ['measure:donor_body_mass_index'], note: "no synonym, as the wording is broader than donor BMI"}
+- {field: measure, stated: patients with hypertension, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: hypertension}}
+- {field: measure, stated: patients with diabetes mellitus, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: diabetes mellitus}}
+- {field: measure, stated: patients with hyperlipidaemia, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: hyperlipidaemia}}
+- {field: measure, stated: patients with coronary artery disease, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: coronary artery disease}}
+- {field: measure, stated: patients with valve disease, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: valve disease}}
+- {field: measure, stated: patients on digitalis, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: on digitalis}}
+- {field: measure, stated: patients on ACE-inhibitors, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: on ACE-inhibitors}}
+- {field: measure, stated: patients on AT1-blockers, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: on AT1-blockers}}
+- {field: measure, stated: patients on β-blockers, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: on β-blockers}}
+- {field: measure, stated: patients on Ca2+-channel-blockers, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: on Ca2+-channel-blockers}}
+- {field: measure, stated: patients on diuretics, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: on diuretics}}
+- {field: measure, stated: patients on nitrates, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: on nitrates}}
+- {field: measure, stated: patients on lipid-lowering drugs, terms: ['measure:cohort_characteristic_fraction'], qualifiers: {characteristic: on lipid-lowering drugs}}
+# ---------------------------------------------------------------- ICa
+- {field: measure, stated: fraction of cells with ICa, terms: ['measure:current_expressing_cell_fraction'], qualifiers: {current: ICa}}
+- {field: measure, stated: cells without ICa, terms: ['measure:current_absent_cell_fraction'], qualifiers: {current: ICa}}
+- {field: measure, stated: ICa amplitude, terms: ['measure:peak_current_amplitude'], qualifiers: {current: ICa, test_potential: +10 mV}}
+- {field: measure, stated: ICa amplitude vs cell capacitance, terms: ['measure:between_measure_relation'], qualifiers: {measures: ICa amplitude vs cell capacitance}}
+- {field: measure, stated: frequency distribution of ICa density, terms: ['measure:current_density'], qualifiers: {current: ICa, test_potential: +10 mV}, note: a kernel-density distribution of per-cell densities; no measure term holds a distribution of a current}
+- {field: measure, stated: slope of ICa amplitude vs cell capacitance, terms: ['measure:between_measure_slope'], qualifiers: {measures: ICa amplitude vs cell capacitance}}
+- {field: measure, stated: ICa density, terms: ['measure:current_density'], qualifiers: {current: ICa, test_potential: +10 mV}}
+- {field: measure, stated: 'voltage of half-maximum steady-state inactivation of ICa,T', terms: ['measure:steady_state_inactivation'], qualifiers: {current: 'ICa,T', parameter: V0.5}}
+- {field: measure, stated: 'slope factor of steady-state inactivation of ICa,T', terms: ['measure:steady_state_inactivation'], qualifiers: {current: 'ICa,T', parameter: slope factor}}
+- {field: measure, stated: 'voltage of half-maximum steady-state inactivation of ICa,L', terms: ['measure:steady_state_inactivation'], qualifiers: {current: 'ICa,L', parameter: V0.5}}
+- {field: measure, stated: 'slope factor of steady-state inactivation of ICa,L', terms: ['measure:steady_state_inactivation'], qualifiers: {current: 'ICa,L', parameter: slope factor}}
+- {field: measure, stated: 'fraction of total Ca2+ conductance carried by ICa,T', terms: ['measure:conductance_component_fraction'], qualifiers: {current: 'ICa,T'}}
+- {field: measure, stated: 'voltage of half-maximum activation of ICa,T', terms: ['measure:voltage_dependent_activation'], qualifiers: {current: 'ICa,T', parameter: V0.5}}
+- {field: measure, stated: 'slope factor of activation of ICa,T', terms: ['measure:voltage_dependent_activation'], qualifiers: {current: 'ICa,T', parameter: slope factor}}
+- {field: measure, stated: 'voltage of half-maximum activation of ICa,L', terms: ['measure:voltage_dependent_activation'], qualifiers: {current: 'ICa,L', parameter: V0.5}}
+- {field: measure, stated: 'slope factor of activation of ICa,L', terms: ['measure:voltage_dependent_activation'], qualifiers: {current: 'ICa,L', parameter: slope factor}}
+- {field: measure, stated: slow time constant of ICa inactivation at +10 mV, terms: ['measure:current_inactivation_time_constant'], qualifiers: {current: ICa, test_potential: +10 mV, component: slow}}
+- {field: measure, stated: fast time constant of ICa inactivation at +10 mV, terms: ['measure:current_inactivation_time_constant'], qualifiers: {current: ICa, test_potential: +10 mV, component: fast}}
+- {field: measure, stated: amplitude of the fast inactivating component (A) at +10 mV, terms: ['measure:inactivation_component_amplitude'], qualifiers: {current: ICa, test_potential: +10 mV, component: fast}}
+- {field: measure, stated: amplitude of the slow inactivating component (B) at +10 mV, terms: ['measure:inactivation_component_amplitude'], qualifiers: {current: ICa, test_potential: +10 mV, component: slow}}
+- {field: measure, stated: normalised current–voltage relation, terms: ['measure:current_voltage_relation'], qualifiers: {current: ICa, expressed_as: normalised}, note: normalised_to is not printed}
+- {field: measure, stated: test potential at which ICa activates, terms: ['measure:current_activation_threshold'], qualifiers: {current: ICa}}
+- {field: measure, stated: activation curve (G/Gmax vs Vm), terms: ['measure:voltage_dependent_activation'], qualifiers: {current: ICa, parameter: G/Gmax vs Vm curve}}
+- {field: measure, stated: steady-state inactivation curve, terms: ['measure:steady_state_inactivation'], qualifiers: {current: ICa, parameter: inactivation curve}}
+- {field: measure, stated: CaV3.1 protein band, terms: ['measure:protein_band_apparent_mass'], qualifiers: {protein: CaV3.1}, note: the item's value is the band's size (∼270 kDa)}
+- {field: measure, stated: 'time constants of ICa inactivation (τfast, τslow) vs test potential', terms: ['measure:current_inactivation_time_constant'], qualifiers: {current: ICa}, note: both components over a range of test potentials; component is left open because the item holds both}
+- {field: measure, stated: amplitudes of fast (A) and slow (B) inactivating components vs test potential, terms: ['measure:inactivation_component_amplitude'], qualifiers: {current: ICa}, note: both components over a range of test potentials; component is left open because the item holds both}
+- {field: measure, stated: lowest test potential with recordable ICa, terms: ['measure:current_activation_threshold'], qualifiers: {current: ICa}}
+- {field: measure, stated: ICa density at +10 mV, terms: ['measure:current_density'], qualifiers: {current: ICa, test_potential: +10 mV}}
+- {field: measure, stated: ICa density–voltage relation, terms: ['measure:current_voltage_relation'], qualifiers: {current: ICa}}
+- {field: measure, stated: reduction of total ICa by nifedipine, terms: ['measure:current_block'], qualifiers: {current: total ICa}}
+- {field: measure, stated: 'ICa,T density at −40 mV', terms: ['measure:current_density'], qualifiers: {current: 'ICa,T', test_potential: −40 mV}}
+- {field: measure, stated: 'ICa,L density at +10 mV', terms: ['measure:current_density'], qualifiers: {current: 'ICa,L', test_potential: +10 mV}}
+- {field: measure, stated: ICa density over time (3–5 min), terms: ['measure:current_density'], qualifiers: {current: ICa, test_potential: +10 mV}, note: run-down time course; the times are time points of the groups}
+- {field: measure, stated: 'ICa,L density', terms: ['measure:current_density'], qualifiers: {current: 'ICa,L', test_potential: +10 mV}}
+- {field: measure, stated: 'increase in ICa,L density with (−)-Bay K 8644 (Δ)', terms: ['measure:agonist_induced_current_density_change'], qualifiers: {current: 'ICa,L', agonist: (−)-Bay K 8644}}
+- {field: measure, stated: 'increase in ICa,L density (Δ)', terms: ['measure:agonist_induced_current_density_change'], qualifiers: {current: 'ICa,L'}, note: the agonist differs between groups and is carried by their treatment}
+- {field: measure, stated: threshold concentration for ICa increase, terms: ['measure:response_threshold_concentration'], qualifiers: {response: ICa increase}, note: norepinephrine and epinephrine share the printed threshold; the agonist is carried by the groups}
+- {field: measure, stated: −logEC50 of Rp-8-Br-cAMPS inhibition, terms: ['measure:negative_log_ec50'], qualifiers: {compound: Rp-8-Br-cAMPS, response: 'inhibition of catecholamine-induced ICa,L increase'}}
+- {field: measure, stated: basal ICa density, terms: ['measure:current_density'], qualifiers: {current: ICa, test_potential: +10 mV}}
+- {field: measure, stated: 'increase in ICa,L density with 5-HT (Δ)', terms: ['measure:agonist_induced_current_density_change'], qualifiers: {current: 'ICa,L', agonist: 5-HT}}
+- {field: measure, stated: '5-HT increase in ICa,L as % of (−)-Bay K 8644 response', terms: ['measure:agonist_induced_current_density_change'], qualifiers: {current: 'ICa,L', agonist: 5-HT, expressed_as: normalised, normalised_to: (−)-Bay K 8644 response}}
+- {field: measure, stated: 'ΔICa,L vs basal current density', terms: ['measure:between_measure_relation'], qualifiers: {measures: 'ΔICa,L vs basal current density'}}
+- {field: measure, stated: 'slope of ΔICa,L vs basal current density', terms: ['measure:between_measure_slope'], qualifiers: {measures: 'ΔICa,L vs basal current density'}}
+- {field: measure, stated: 'basal ICa,L density', terms: ['measure:current_density'], qualifiers: {current: 'ICa,L', test_potential: +10 mV}}
+- {field: measure, stated: 'increase in ICa,L (%)', terms: ['measure:agonist_induced_current_density_change'], qualifiers: {current: 'ICa,L', expressed_as: '% change'}}

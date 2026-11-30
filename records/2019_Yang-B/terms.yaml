@@ -1,0 +1,117 @@
+record: 2019_Yang-B
+vocabulary_version: 313
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: platform:hanging_drop_microtissue
+    text: hanging drop spheroids
+    anchor: 'Keywords: cardiac tissue engineering, hanging drop spheroids, mold-based method, heart failure'
+- add_term:
+    field: platform
+    id: platform:net_mold_spheroid_patch
+    label: net mold spheroid patch
+    parent: platform:organoid_macrotissue
+    definition: A biomaterial-free tissue patch made by filling preformed spheroids into the cavity of a stacked-net mould, where they fuse during culture before the patch is released from the mould.
+    scope: Spheroids fused while confined in a net mould cavity; spheroids fused on a needle array are spheroid patch assembled on a needle array, spheroids printed into a support gel are spheroids bioprinted into a support hydrogel and fused, and spheroids placed together with no mould or printer stay on organoid aggregate macrotissue.
+    synonyms:
+    - text: net mold patch
+      anchor: Staining for cell nuclei revealed that the net mold patch had a thickness of 739
+- add_term:
+    field: platform
+    id: platform:spheroid_laden_gel_patch
+    label: spheroid-laden cast gel patch
+    parent: platform:cast_patch
+    definition: A flat hydrogel patch in which preformed cell spheroids are embedded in the gel as it sets and cultured free in a well, with no anchors stated.
+    scope: Preformed spheroids embedded in a cast gel patch cultured before use; dispersed cells cast in a gel stay on cast tissue patch, and a cell-laden gel placed on the heart without culture is cell-laden hydrogel patch placed on the heart at formation.
+- add_synonym:
+    id: substrate:collagen_hydrogel
+    text: collagen I rat tail
+    anchor: sterile 1 N NaOH, and 3 mg/mL collagen I rat tail
+- add_synonym:
+    id: preparation:tissue_section_embedding_not_stated
+    text: sections
+    anchor: two samples that were processed, embedded, and sectioned into 5-mm sections for histology
+- add_qualifier:
+    id: preparation:living_animal_heart
+    name: anaesthesia
+    dimension: text
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:rpmi
+    label: RPMI as bath
+    definition: Plain RPMI 1640 medium, with no supplement stated, used as the bath or collection medium during the measurement.
+    scope: Plain RPMI as printed; RPMI stated as phenol red-free, unbuffered or the Seahorse XF formulation goes to those terms, and the cells' own supplemented culture medium is culture medium as bath.
+    synonyms:
+    - text: RPMI media
+      anchor: patches were incubated in RPMI media for indicated time periods, supernatant was collected
+- add_synonym:
+    id: measure:lv_end_diastolic_dimension
+    text: left ventricular internal diameter at end-diastole
+    anchor: LVIDd, left ventricular internal diameter at end-diastole;
+- add_synonym:
+    id: measure:lv_end_systolic_dimension
+    text: left ventricular internal diameter at end-systole
+    anchor: LVIDs, left ventricular internal diameter at end-systole.
+- add_term:
+    field: measure
+    id: measure:protein_per_extracellular_vesicle
+    label: protein per extracellular vesicle
+    definition: Amount of protein carried per extracellular vesicle isolated from conditioned medium, from protein content over vesicle count by particle tracking.
+    scope: Protein per vesicle; not the number of vesicles per volume (extracellular vesicle concentration), not their size (exosome diameter) and not a named protein secreted into the medium (secreted protein level).
+    dimension: mass
+    synonyms:
+    - text: protein secretion per exosome
+      anchor: The protein secretion per exosome is significantly increased in the net mold-based patch
+- standing_key:
+    measure: measure:protein_per_extracellular_vesicle
+    value:
+      must_match: [platform@1, preparation, measurement_medium, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: platform
+  stated: gel patch
+  terms: [platform:spheroid_laden_gel_patch]
+  note: Spheroids embedded in rat-tail collagen I (Methods, Creation of gel patches using collagen); "gel patch" alone not added as a synonym, being broader than this term.
+- field: preparation
+  stated: conscious rats
+  terms: [preparation:living_animal_heart]
+  qualifiers:
+    anaesthesia: conscious
+  split:
+  - words: rats
+    field: species
+  note: Transthoracic echocardiography performed in conscious rats 4 weeks after surgery; species already stated as rat.
+- field: measure
+  stated: patch thickness
+  terms: [measure:tissue_thickness]
+  note: Thickness of the net mold patch from DAPI-stained sections; "patch thickness" is not printed, so no synonym.
+- field: measure
+  stated: CD31+ cell number per HPF
+  terms: [measure:marker_positive_cells_per_field]
+  qualifiers:
+    marker: CD31
+- field: measure
+  stated: cell density
+  terms: [measure:cells_per_tissue_area]
+  note: Density of cells in patch sections (images only); generic wording, no synonym.
+- field: measure
+  stated: troponin T and sarcomeric alpha-actinin positive expression
+  flag:
+    kind: several measures
+    note: One value names staining of two proteins (troponin T and sarcomeric alpha-actinin); each protein is its own measure (protein staining with qualifier protein).
+- field: measure
+  stated: collagen I expression per HPF
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers:
+    protein: collagen I
+    expressed_as: fold
+  note: Methods measure collagen expression as fluorescence intensity; axis 'Collagen I expression (fold)/HPF', reference of the fold not stated, so normalised_to is left out.
+- field: measure
+  stated: scar area
+  terms: [measure:infarct_size]
+  note: Defined as ratio of scar surface area to total LV surface area (printed in %); "scar area" alone could be an absolute area elsewhere, so no synonym.

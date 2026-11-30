@@ -1,0 +1,1027 @@
+record: 2018_Horvth
+formula_library_version: 64
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  ST1_ML.density:
+    item: ST1_ML
+    group: ML
+    formula: J = I/C
+    anchor:
+      quote: normalized to cell size
+      where: Figure 1 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: J
+        a: I
+        b: C
+    inputs:
+      I:
+        item: F1C_slope
+        kind: per sample
+        note: per-cell Ba2+-sensitive IK1 amplitude at -100 mV; read per cell in the F1C readings, each paired with its own
+          capacitance as x, which an input cannot address
+      C:
+        value: F1C_cap.values.cap_ML
+        part: mean
+        kind: per sample
+        note: group mean capacitance over a larger sample than Table S1; the divisor is each cell's own capacitance
+    output: ST1_ML.values.mean_ML
+    aggregation: mean of per-sample
+    note: Table S1 gives per-cell distributions (median, skew), so density is per cell, then averaged
+  ST1_EHT.density:
+    item: ST1_EHT
+    group: EHT
+    formula: J = I/C
+    anchor:
+      quote: normalized to cell size
+      where: Figure 1 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: J
+        a: I
+        b: C
+    inputs:
+      I:
+        item: F1C_slope
+        kind: per sample
+        note: per-cell Ba2+-sensitive IK1 amplitude at -100 mV; read per cell in the F1C readings, each paired with its own
+          capacitance as x, which an input cannot address
+      C:
+        value: F1C_cap.values.cap_EHT
+        part: mean
+        kind: per sample
+        note: group mean capacitance over a larger sample than Table S1; the divisor is each cell's own capacitance
+    output: ST1_EHT.values.mean_EHT
+    aggregation: mean of per-sample
+    note: Table S1 gives per-cell distributions (median, skew), so density is per cell, then averaged
+  ST1_RA.density:
+    item: ST1_RA
+    group: RA
+    formula: J = I/C
+    anchor:
+      quote: normalized to cell size
+      where: Figure 1 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: J
+        a: I
+        b: C
+    inputs:
+      I:
+        item: F1C_slope
+        kind: per sample
+        note: per-cell Ba2+-sensitive IK1 amplitude at -100 mV; read per cell in the F1C readings, each paired with its own
+          capacitance as x, which an input cannot address
+      C:
+        value: F1C_cap.values.cap_RA
+        part: mean
+        kind: per sample
+        note: group mean capacitance over a larger sample than Table S1; the divisor is each cell's own capacitance
+    output: ST1_RA.values.mean_RA
+    aggregation: mean of per-sample
+    note: Table S1 gives per-cell distributions (median, skew), so density is per cell, then averaged
+  ST1_LV.density:
+    item: ST1_LV
+    group: LV
+    formula: J = I/C
+    anchor:
+      quote: normalized to cell size
+      where: Figure 1 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: J
+        a: I
+        b: C
+    inputs:
+      I:
+        item: F1C_slope
+        kind: per sample
+        note: per-cell Ba2+-sensitive IK1 amplitude at -100 mV; read per cell in the F1C readings, each paired with its own
+          capacitance as x, which an input cannot address
+      C:
+        value: F1C_cap.values.cap_LV
+        part: mean
+        kind: per sample
+        note: group mean capacitance over a larger sample than Table S1; the divisor is each cell's own capacitance
+    output: ST1_LV.values.mean_LV
+    aggregation: mean of per-sample
+    note: Table S1 gives per-cell distributions (median, skew), so density is per cell, then averaged
+  TXT2_den.density_K54:
+    item: TXT2_den
+    group: K54
+    formula: J = I/C
+    anchor: not stated
+    library:
+      formula: ratio_def
+      vars:
+        r: J
+        a: I
+        b: C
+    inputs:
+      I:
+        value: TXT2_amp.values.amp_K54
+        part: mean
+        kind: per sample
+      C:
+        not_stated: true
+        kind: per sample
+        note: capacitance of the 12 cells at 5.4 mM K+ is not printed
+    output: TXT2_den.values.mean_K54
+    aggregation: mean of per-sample
+    note: density normalised to capacitance as for Fig. 1D; the same 12 cells give 41.1 pA and 1.5 pA/pF
+  TXT3_amp.amplitude_RA_lit:
+    item: TXT3_amp
+    group: RA_lit
+    formula: I = J*C
+    anchor:
+      quote: Multiplying the values with the capacitances given in that study
+      where: Discussion p. 828
+    library:
+      formula: ratio_def
+      vars:
+        r: J
+        a: I
+        b: C
+    inputs:
+      J:
+        value: TXT3_den.values.den_RA_lit
+        part: mean
+        kind: constant
+      C:
+        value: TXT3_cap.values.cap_RA_lit
+        part: mean
+        kind: constant
+    output: TXT3_amp.values.amp_RA_lit
+    aggregation: of means
+    note: the paper multiplies published group means (Amos et al. 1996); printed with "~"
+  TXT3_amp.amplitude_LV_lit:
+    item: TXT3_amp
+    group: LV_lit
+    formula: I = J*C
+    anchor:
+      quote: Multiplying the values with the capacitances given in that study
+      where: Discussion p. 828
+    library:
+      formula: ratio_def
+      vars:
+        r: J
+        a: I
+        b: C
+    inputs:
+      J:
+        value: TXT3_den.values.den_LV_lit
+        part: mean
+        kind: constant
+      C:
+        value: TXT3_cap.values.cap_LV_lit
+        part: mean
+        kind: constant
+    output: TXT3_amp.values.amp_LV_lit
+    aggregation: of means
+    note: the paper multiplies published group means (Amos et al. 1996); printed with "~"
+  TXT2_rm.driving_force:
+    item: TXT2_rm
+    group: K54
+    formula: dV = Erev - V
+    anchor: not stated
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Erev
+        x0: V
+    inputs:
+      Erev:
+        value: TXT2_rev.values.rev_K54
+        kind: constant
+      V:
+        printed: −100
+        unit: mV
+        kind: constant
+        anchor:
+          quote: absolute current amplitude measured at
+          where: Discussion p. 828
+        note: the test potential; its minus sign is lost in text extraction
+    output: TXT2_rm.values.driving_force
+    note: how 30 mV was obtained is not printed; read as the distance from the -100 mV test potential to the about -70 mV
+      reversal potential
+  TXT2_rm.resistance:
+    item: TXT2_rm
+    group: K54
+    formula: R = dV/I
+    anchor:
+      quote: Dividing the actual driving force for potassium
+      where: Discussion p. 828
+    library:
+      formula: ratio_def
+      vars:
+        r: R
+        a: dV
+        b: I
+    inputs:
+      dV:
+        value: TXT2_rm.values.driving_force
+        kind: constant
+      I:
+        value: TXT2_amp.values.amp_K54
+        part: mean
+        kind: constant
+    output: TXT2_rm.values.rm_K54
+    aggregation: of means
+    note: printed as "around 0.75 GΩ"; mV/pA = GΩ
+  ST1_EHT_ML.ratio_ML_EHT:
+    item: ST1_EHT_ML
+    formula: r = JML/JEHT
+    anchor:
+      quote: 2.5 times higher IK1 density in ML
+      where: Discussion p. 828
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: JML
+        b: JEHT
+    inputs:
+      JML:
+        value: ST1_EHT_ML.values.mean_ML
+        part: mean
+        kind: per sample
+      JEHT:
+        value: ST1_EHT_ML.values.mean_EHT
+        part: mean
+        kind: per sample
+    output: ST1_EHT_ML.values.ratio_ML_EHT_text
+    aggregation: of means
+    alternatives:
+    - label: ML relative to RA
+      note: 'the sentence does not name the reference group; the record reads it as EHT (Table S1: ML/EHT 2.32, ML/RA 2.34)'
+  ST1_RA_LV.ratio_LV_RA:
+    item: ST1_RA_LV
+    formula: r = JLV/JRA
+    anchor:
+      quote: 2.5-fold larger in LV than in
+      where: Discussion p. 826
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: JLV
+        b: JRA
+    inputs:
+      JLV:
+        value: ST1_RA_LV.values.mean_LV
+        part: mean
+        kind: per sample
+      JRA:
+        value: ST1_RA_LV.values.mean_RA
+        part: mean
+        kind: per sample
+    output: ST1_RA_LV.values.ratio_LV_RA_text
+    aggregation: of means
+    alternatives:
+    - label: ratio of medians
+      note: which summary is not stated; Table S1 medians give 33.52/11.85 = 2.83
+  ST4_EHT_patch.repolarization_fraction:
+    item: ST4_EHT_patch
+    group: EHT_patch
+    formula: RF = (APD90 - APD50)/APD90
+    anchor:
+      quote: In action potential recordings the repolarization fraction was calculated by the following way
+      where: Supplemental Experimental Procedures 3.5
+      file: mmc1.pdf
+    library:
+      formula: relative_decrease
+      vars:
+        s: RF
+        x0: APD90
+        x: APD50
+    inputs:
+      APD90:
+        value: ST2_EHT_patch.values.mean_EHT_patch_table
+        part: mean
+        kind: per sample
+      APD50:
+        not_stated: true
+        kind: per sample
+        note: APD50 is not printed for any group
+    output: ST4_EHT_patch.values.mean_EHT_patch_table
+    aggregation: mean of per-sample
+    alternatives:
+    - label: Supplement 3.5 sign
+      formula: RF = (APD50 - APD90)/APD90
+      note: as printed in Supplement 3.5; it gives negative fractions, unlike every printed value
+    note: Results p. 825 prints (APD90 - APD50)/APD90 (the minus is lost in extraction), citing Du et al. 2015; Supplement
+      3.5 prints (APD50 - APD90)/APD90. The Results form is used.
+  ST4_RA_patch.repolarization_fraction:
+    item: ST4_RA_patch
+    group: RA_patch
+    formula: RF = (APD90 - APD50)/APD90
+    anchor:
+      quote: In action potential recordings the repolarization fraction was calculated by the following way
+      where: Supplemental Experimental Procedures 3.5
+      file: mmc1.pdf
+    library:
+      formula: relative_decrease
+      vars:
+        s: RF
+        x0: APD90
+        x: APD50
+    inputs:
+      APD90:
+        value: ST2_RA_patch.values.mean_RA_patch_table
+        part: mean
+        kind: per sample
+      APD50:
+        not_stated: true
+        kind: per sample
+        note: APD50 is not printed for any group
+    output: ST4_RA_patch.values.mean_RA_patch_table
+    aggregation: mean of per-sample
+    alternatives:
+    - label: Supplement 3.5 sign
+      formula: RF = (APD50 - APD90)/APD90
+      note: as printed in Supplement 3.5; it gives negative fractions, unlike every printed value
+    note: Results p. 825 prints (APD90 - APD50)/APD90 (the minus is lost in extraction), citing Du et al. 2015; Supplement
+      3.5 prints (APD50 - APD90)/APD90. The Results form is used.
+  ST4_LV_patch.repolarization_fraction:
+    item: ST4_LV_patch
+    group: LV_patch
+    formula: RF = (APD90 - APD50)/APD90
+    anchor:
+      quote: In action potential recordings the repolarization fraction was calculated by the following way
+      where: Supplemental Experimental Procedures 3.5
+      file: mmc1.pdf
+    library:
+      formula: relative_decrease
+      vars:
+        s: RF
+        x0: APD90
+        x: APD50
+    inputs:
+      APD90:
+        value: ST2_LV_patch.values.mean_LV_patch_table
+        part: mean
+        kind: per sample
+      APD50:
+        not_stated: true
+        kind: per sample
+        note: APD50 is not printed for any group
+    output: ST4_LV_patch.values.mean_LV_patch_table
+    aggregation: mean of per-sample
+    alternatives:
+    - label: Supplement 3.5 sign
+      formula: RF = (APD50 - APD90)/APD90
+      note: as printed in Supplement 3.5; it gives negative fractions, unlike every printed value
+    note: Results p. 825 prints (APD90 - APD50)/APD90 (the minus is lost in extraction), citing Du et al. 2015; Supplement
+      3.5 prints (APD50 - APD90)/APD90. The Results form is used.
+  ST4_EHT_sharp.repolarization_fraction:
+    item: ST4_EHT_sharp
+    group: EHT_sharp
+    formula: RF = (APD90 - APD50)/APD90
+    anchor:
+      quote: In action potential recordings the repolarization fraction was calculated by the following way
+      where: Supplemental Experimental Procedures 3.5
+      file: mmc1.pdf
+    library:
+      formula: relative_decrease
+      vars:
+        s: RF
+        x0: APD90
+        x: APD50
+    inputs:
+      APD90:
+        value: ST2_EHT_sharp.values.mean_EHT_sharp_table
+        part: mean
+        kind: per sample
+      APD50:
+        not_stated: true
+        kind: per sample
+        note: APD50 is not printed for any group
+    output: ST4_EHT_sharp.values.mean_EHT_sharp_table
+    aggregation: mean of per-sample
+    alternatives:
+    - label: Supplement 3.5 sign
+      formula: RF = (APD50 - APD90)/APD90
+      note: as printed in Supplement 3.5; it gives negative fractions, unlike every printed value
+    note: Results p. 825 prints (APD90 - APD50)/APD90 (the minus is lost in extraction), citing Du et al. 2015; Supplement
+      3.5 prints (APD50 - APD90)/APD90. The Results form is used.
+  ST4_RA_sharp.repolarization_fraction:
+    item: ST4_RA_sharp
+    group: RA_sharp
+    formula: RF = (APD90 - APD50)/APD90
+    anchor:
+      quote: In action potential recordings the repolarization fraction was calculated by the following way
+      where: Supplemental Experimental Procedures 3.5
+      file: mmc1.pdf
+    library:
+      formula: relative_decrease
+      vars:
+        s: RF
+        x0: APD90
+        x: APD50
+    inputs:
+      APD90:
+        value: ST2_RA_sharp.values.mean_RA_sharp_table
+        part: mean
+        kind: per sample
+      APD50:
+        not_stated: true
+        kind: per sample
+        note: APD50 is not printed for any group
+    output: ST4_RA_sharp.values.mean_RA_sharp_table
+    aggregation: mean of per-sample
+    alternatives:
+    - label: Supplement 3.5 sign
+      formula: RF = (APD50 - APD90)/APD90
+      note: as printed in Supplement 3.5; it gives negative fractions, unlike every printed value
+    note: Results p. 825 prints (APD90 - APD50)/APD90 (the minus is lost in extraction), citing Du et al. 2015; Supplement
+      3.5 prints (APD50 - APD90)/APD90. The Results form is used.
+  ST4_LV_sharp.repolarization_fraction:
+    item: ST4_LV_sharp
+    group: LV_sharp
+    formula: RF = (APD90 - APD50)/APD90
+    anchor:
+      quote: In action potential recordings the repolarization fraction was calculated by the following way
+      where: Supplemental Experimental Procedures 3.5
+      file: mmc1.pdf
+    library:
+      formula: relative_decrease
+      vars:
+        s: RF
+        x0: APD90
+        x: APD50
+    inputs:
+      APD90:
+        value: ST2_LV_sharp.values.mean_LV_sharp_table
+        part: mean
+        kind: per sample
+      APD50:
+        not_stated: true
+        kind: per sample
+        note: APD50 is not printed for any group
+    output: ST4_LV_sharp.values.mean_LV_sharp_table
+    aggregation: mean of per-sample
+    alternatives:
+    - label: Supplement 3.5 sign
+      formula: RF = (APD50 - APD90)/APD90
+      note: as printed in Supplement 3.5; it gives negative fractions, unlike every printed value
+    note: Results p. 825 prints (APD90 - APD50)/APD90 (the minus is lost in extraction), citing Du et al. 2015; Supplement
+      3.5 prints (APD50 - APD90)/APD90. The Results form is used.
+  S1_Kir21_ML_LV.relative_expression:
+    item: S1_Kir21_ML_LV
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir21_EHT_LV.relative_expression:
+    item: S1_Kir21_EHT_LV
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir21_RA_LV.relative_expression:
+    item: S1_Kir21_RA_LV
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir21_EHT_ML.relative_expression:
+    item: S1_Kir21_EHT_ML
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir21_RA_ML.relative_expression:
+    item: S1_Kir21_RA_ML
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir22_ML_LV.relative_expression:
+    item: S1_Kir22_ML_LV
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir22_EHT_LV.relative_expression:
+    item: S1_Kir22_EHT_LV
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir22_RA_LV.relative_expression:
+    item: S1_Kir22_RA_LV
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir22_EHT_ML.relative_expression:
+    item: S1_Kir22_EHT_ML
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir23_RA_LV.relative_expression:
+    item: S1_Kir23_RA_LV
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir31_ML_RA.relative_expression:
+    item: S1_Kir31_ML_RA
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir31_EHT_RA.relative_expression:
+    item: S1_Kir31_EHT_RA
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir31_RA_LV.relative_expression:
+    item: S1_Kir31_RA_LV
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir34_ML_EHT.relative_expression:
+    item: S1_Kir34_ML_EHT
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir34_RA_EHT.relative_expression:
+    item: S1_Kir34_RA_EHT
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir34_LV_EHT.relative_expression:
+    item: S1_Kir34_LV_EHT
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+  S1_Kir24.relative_expression:
+    item: S1_Kir24
+    formula: r = 2^(-dct)
+    anchor:
+      quote: levels were calculated using the ΔCT-method with glucuronidase beta (Gusb) as a housekeeping gene
+      where: Supplemental Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: CT of target minus CT of Gusb per sample; no CT values are printed
+    aggregation: not stated
+    note: 'the ΔCT method gives 2^-(CT target - CT Gusb); "2^-ΔCT" itself is not printed. No output: the Fig. S1 bars carry
+      no printed values.'
+assumptions:
+  S1_Kir21_ML_LV.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir21_EHT_LV.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir21_RA_LV.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir21_EHT_ML.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir21_RA_ML.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir22_ML_LV.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir22_EHT_LV.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir22_RA_LV.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir22_EHT_ML.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir23_RA_LV.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir31_ML_RA.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir31_EHT_RA.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir31_RA_LV.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir34_ML_EHT.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir34_RA_EHT.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir34_LV_EHT.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S1_Kir24.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+bounds:
+- item: ST4_EHT_patch
+  value: ST4_EHT_patch.values.mean_EHT_patch_table
+  formula: fraction_bounds
+- item: ST4_EHT_patch
+  value: ST4_EHT_patch.values.min_EHT_patch
+  formula: fraction_bounds
+- item: ST4_EHT_patch
+  value: ST4_EHT_patch.values.max_EHT_patch
+  formula: fraction_bounds
+- item: ST4_RA_patch
+  value: ST4_RA_patch.values.mean_RA_patch_table
+  formula: fraction_bounds
+- item: ST4_RA_patch
+  value: ST4_RA_patch.values.min_RA_patch
+  formula: fraction_bounds
+- item: ST4_RA_patch
+  value: ST4_RA_patch.values.max_RA_patch
+  formula: fraction_bounds
+- item: ST4_LV_patch
+  value: ST4_LV_patch.values.mean_LV_patch_table
+  formula: fraction_bounds
+- item: ST4_LV_patch
+  value: ST4_LV_patch.values.min_LV_patch
+  formula: fraction_bounds
+- item: ST4_LV_patch
+  value: ST4_LV_patch.values.max_LV_patch
+  formula: fraction_bounds
+- item: ST4_EHT_sharp
+  value: ST4_EHT_sharp.values.mean_EHT_sharp_table
+  formula: fraction_bounds
+- item: ST4_EHT_sharp
+  value: ST4_EHT_sharp.values.min_EHT_sharp
+  formula: fraction_bounds
+- item: ST4_EHT_sharp
+  value: ST4_EHT_sharp.values.max_EHT_sharp
+  formula: fraction_bounds
+- item: ST4_RA_sharp
+  value: ST4_RA_sharp.values.mean_RA_sharp_table
+  formula: fraction_bounds
+- item: ST4_RA_sharp
+  value: ST4_RA_sharp.values.min_RA_sharp
+  formula: fraction_bounds
+- item: ST4_RA_sharp
+  value: ST4_RA_sharp.values.max_RA_sharp
+  formula: fraction_bounds
+- item: ST4_LV_sharp
+  value: ST4_LV_sharp.values.mean_LV_sharp_table
+  formula: fraction_bounds
+- item: ST4_LV_sharp
+  value: ST4_LV_sharp.values.min_LV_sharp
+  formula: fraction_bounds
+- item: ST4_LV_sharp
+  value: ST4_LV_sharp.values.max_LV_sharp
+  formula: fraction_bounds
+- item: F1C_reg_ML
+  value: F1C_reg_ML.values.r2_ML_text
+  formula: fraction_bounds
+- item: F1C_reg_ML
+  value: F1C_reg_ML.values.r2_ML_legend
+  formula: fraction_bounds
+- item: F1C_reg_EHT
+  value: F1C_reg_EHT.values.r2_EHT_text
+  formula: fraction_bounds
+- item: F1C_reg_EHT
+  value: F1C_reg_EHT.values.r2_EHT_legend
+  formula: fraction_bounds
+- item: F1C_reg_RA
+  value: F1C_reg_RA.values.r2_RA_text
+  formula: fraction_bounds
+- item: F1C_reg_RA
+  value: F1C_reg_RA.values.r2_RA_legend
+  formula: fraction_bounds
+- item: F1C_reg_LV
+  value: F1C_reg_LV.values.r2_LV_legend
+  formula: fraction_bounds
+- item: F6A_reg
+  value: F6A_reg.values.r2_iCell_legend
+  formula: fraction_bounds
+- item: F6B_rf
+  value: F6B_rf.values.mean_iCell
+  formula: fraction_bounds
+- item: F6B_rf
+  value: F6B_rf.values.mean_LV
+  formula: fraction_bounds
+- item: ST3_classify
+  value: ST3_classify.values.probability
+  formula: fraction_bounds
+- item: ST3_classify
+  value: ST3_classify.values.fraction_of_LV
+  formula: fraction_bounds
+proposals: []

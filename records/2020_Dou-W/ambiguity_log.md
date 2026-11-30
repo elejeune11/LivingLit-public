@@ -1,0 +1,51 @@
+## Record reader
+
+- **Comparisons of methods on the same cells.** Most of the paper's tests compare the label-free CV with calcium-imaging CV, or the start-time CV with the peak-time CV, in the same monolayer (F3, F4a, F4b, F4eg). These are two measures in the same samples, not a contrast between groups. I wrote each measure as its own group item (`method` differs) and put the printed P or asterisks in `note`. So the P values (p-value>0.1, *, **) are not in `stats`. The schema has no form for a paired test between two measures. Code cannot check these P values until the formula agent writes them as derivations.
+- **The supplement is a legacy .doc (mmc1.doc).** The gate's extractor reads only .pdf/.docx/.txt/.md, so quotes from it cannot be found. Two items rest only on supplement text: S3_focused and SM2_contour_pixels. I anchored them with `kind: unit` and `file: mmc1.doc`. Values printed again in supplement legends (`*_legend`, `*_supp`), and n taken from supplement legends (S3, S7), are noted on their items. I read the .doc by decoding its bytes in memory. The supplementary figure images (S1–S7) could not be viewed.
+- **S6 groups.** Supplementary Fig. 6 (CV by trajectory shape, p-value >0.1) could not be seen. I used the five classes that were included in CV mapping (line, oval, triangle, figure-8, multiple peaks) as groups. No context field differs between them, because they are classes of cells within one monolayer. The same holds for the five monolayers in F4a.
+- **Spread.** Methods say all data are mean ± SEM. The Discussion calls the PKP2 values' ± (4.53 vs 0.92 cm/s) "standard deviations", and with n = 941/905/288 cells the ± values look like SDs. Where a sentence calls a ± an SD (F4eg), I wrote SD with source `sentence`. Everywhere else I wrote SEM with source `methods`. I corrected nothing.
+- **Reference for the calcium-CV decreases (16.47%, 38.05%).** The paper does not print what the decreases are relative to. I wrote them as `between: [t90/t60, t30]`, treating 30 min ("the beginning of the experiment") as the reference. This is a choice, and it is logged.
+- **F4b time points** ("30 min" … "120 min") are the time after dye loading (Discussion) and are written as `time_point`. "30 min" is anchored to the Fig. 4b axis (`kind: unit`).
+- **maturation_strategy "electrical stimulation"** comes only from the Discussion ("despite an established maturation protocol that includes electrical stimulation (Tandon et al., 2009)"). Methods do not describe any maturation step, so it is unclear whether this protocol was applied here. I wrote it as stated, with a note.
+- **disease_model for the shRNA-PKP2 groups.** The paper frames them as "a disease model of Arrhythmogenic Cardiomyopathy", so I wrote `arrhythmogenic cardiomyopathy` alongside `transgene: shRNA-PKP2`, and `none` for the non-silencing control. Code will therefore see transgene and disease_model both differing, because `transgene ~ disease_model` is not a declared link.
+- **supplements** were set to `by_reference` Wang et al. 2018 (culture "as per the previously described method"). The other culture fields that Wang 2018 might give (cm_day_at_formation, differentiation) are left `not stated`: the cells are commercial iCell2, and the cited paper may not state them either.
+- **Left out as model output:** the finite-element electric field (3.45 × 10⁴ V/m, Supplementary Fig. 4b) and the polynomial surface fit quality (R² > 0.97 for all monolayers).
+- **Also not recorded:** the abstract's "~106 cells" (a superscript was lost, probably ~10⁶) is not tied to any item, and it does not match n = 941 cells.
+- **Suspected errors:**
+  - The Conclusion swaps the label-free and calcium CV values.
+  - The legend gives n = 3 monolayers for Fig. 4a, which shows 5.
+  - The PKP2 knockdown is measured "12 days" after transduction in Results but "two weeks" in Methods.
+  - The same knockdown CV (12.96 ± 4.53) is given with n = 905 and with n = 864.
+- **Cross-references:** "remained constant over 120 min … (Fig. 4a)" should point to Fig. 4b, and "(Fig. 1a)" for defocused images should point to Fig. 1b.
+- **Ranges:** the beating amplitude (0–2.4 μm) and the start-to-peak interval (43–300 ms) are written as two values each, as `kind: value`. There is no `min`/`max` kind.
+
+## Figures and data reader
+
+- **S3 (Supplementary Fig. 3c), not read.** I pulled the embedded PNG out of mmc1.doc in memory and looked at it in /tmp. It is a raster bar chart: four bars (focused image, phase contrast, DIC, label-free method) of segmentation success rate on a 0–1 axis, with red error bars. It shows no individual points, so `no_points` is written and there is no script. The shared FigureSource opens only PDFs, so a legacy .doc figure could not be read by a script in any case.
+- **S3_focused** has no printed value and no data file, so it stays without a value. By eye the focused bar is about 0.17 (not a result).
+- **Possible mismatch, by eye only:** the label-free bar looks closer to 0.93 than to the printed 91.65%. There are two ** brackets: phase contrast vs label-free, and DIC vs label-free. No test against the focused bar is drawn.
+- No data files (.xlsx/.csv) are released. Supplementary Videos 1–5 are missing.
+
+## Vocabulary agent
+
+- **Arrhythmogenic cardiomyopathy**: MONDO has no ACM class (only syndromic forms and numbered ARVD subtypes). The paper uses "Arrhythmogenic Cardiomyopathy (ARVC)" and "arrhythmogenic right ventricular cardiomyopathy (ARVC)" for the same model, so I mapped it to the existing MONDO:0016587 (ARVC). No synonym, because ACM is broader in general use. The model is a PKP2 shRNA knockdown in a commercial line, not a patient line, so `disease_model` may be generous; `transgene` carries the knockdown.
+- **serum-depleted media**: mapped to *serum-free medium, base not named* with `called`. "Depleted" may mean reduced serum rather than none, so I added no synonym.
+- **standard culture surface**: mapped to *culture plate*, because Methods plate the cells in 96-well plates. No synonym, since the phrase is broader than the term.
+- **non-silencing control**: mapped to *non-targeting shRNA control*. No synonym, since the phrase could name an siRNA control in another paper.
+- **time interval between calcium peak and start of contraction**: *delay from calcium transient to contractile motion* defines the delay from the calcium rise, but this paper times it from the calcium peak. I added the qualifier `calcium_point` rather than a new term. The printed 0.003 ± 0.02 ms is implausibly small; a reader should check the unit.
+- **time from start to peak of contraction**: mapped to *time to peak force*, whose label says force, although the paper measures centroid-displacement peaks. The term already carries "time to peak contraction".
+- **spatial standard deviation of CV**: mapped to *spatial variability across sites*, which is dimensionless, while the values are in cm/s.
+- **centroid displacement detection resolution**: mapped to *displacement detection limit*, which is defined for device sensors. It is the nearest term.
+- **New measures**: coefficient of variation of pixel intensity, segmentation success rate and number of pixels per cell contour describe the imaging method, not the cells. They got method-only keys.
+- **Record**: F2_amplitude's spread (0.53, n = 288) and F4eg's 4.53/0.92 read as SDs, as the reader already noted. F4cd has `pacing: not applicable` for a Western blot, which is consistent. I raised no flags.
+
+## Formula agent
+
+- **CV formula.** The main text says only that CV at each cell "was calculated based on Δt and the distance from the origin". So I mapped it to `conduction_velocity_def` (v = d/(t − t0)), with Δt measured against the origin cell in the same beat. The supplement's Eq. 8 instead takes CV from the partial derivatives of the polynomial surface fitted to Δt. That is a gradient form, and it is not the same as distance over delay. I could not read the equation itself (it is an embedded MathType object in mmc1.doc), so I wrote it as a labelled alternative. No proposal was made.
+- **Sub-pixel resolution (SM2).** Supplementary Eq. 5 gives the centroid resolution from the number of contour pixels, N = 37.95, as 0.17 pixel. I could not read it, so I marked it `no_formula`. The obvious form, 1/√N, gives 0.162, which would print as 0.16, not 0.17. Someone who can open the equation should check this. The next step, 0.17 px × 0.83 μm/px = 0.141 μm, agrees with the printed 0.14 μm.
+- **Units code cannot parse.** The record's units "pixel" and "μm per pixel" are not known to code. Code then converted only the output, μm, to SI, and reported a false 10⁶ factor. To avoid that, I set `output_unit: pixel × μm per pixel`, the product of the input units. A unit parser that handles pixel and "X per Y" would make this unnecessary.
+- **Relative mapping error (S5, S7).** This is a relative difference at each cell, averaged over cells. Applied to the printed means it does not give the printed error (start method: |17.64 − 17.95|/17.95 = 1.7 %, against 5.63 % printed), and the gap is expected under that aggregation. The paper does not state the sign, so the absolute form is the main one and the signed form is an alternative.
+- **Paired method comparisons.** I wrote each label-free vs calcium comparison (F3, F4a m1–m5, F4b t30–t120, F4eg kd) as a difference derivation with both measures as inputs. No difference is printed, so none has an output. The Methods name only "Student's t-test", without saying paired or unpaired.
+- **Decreases in F4b.** The paper does not print the reference for "decreased by 38.05 %" or "16.47 %". I used t30 as the reference, following the record, and kept an alternative baseline as a labelled alternative. The bars are not read, so code cannot rebuild these.
+- **Checks that passed:** 35 + 24 + 11 + 10 = 80 % (single-peak share as the sum of its four shapes); 1 − 12.96/17.09 = 24.17 % against 24.2 % printed. One observation for code: 9 % + 80 % + 11 % = 100 %, but no printed total exists to use as an output.
+- **Units not filled.** The F2 class fractions have no printed denominator. n = 288 cells is printed only for the amplitudes, so the counts are `not_stated`.

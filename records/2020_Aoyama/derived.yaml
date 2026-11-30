@@ -1,0 +1,131 @@
+record: 2020_Aoyama
+formula_library_version: 93
+agent: {model: llm, instructions: formulas_v3}
+
+# No value of a derived item is printed and no figure is read (no readings.yaml, no data.yaml), so every derivation
+# below records the method as stated; code can check formulas against the library but cannot rebuild a value.
+
+derived:
+  # ---------------------------------------------------------------- calcium imaging (Figure 4)
+  F4_trace.dff:
+    item: F4_trace
+    formula: "dff = (Fmax - Fmin)/Fmin"
+    anchor: {quote: "We calculated the DF/F min value by dividing the difference in the luminance of an excited calcium indicator dye", where: "Appendix E1, Ca2+ Imaging"}
+    library: {formula: relative_change, vars: {d: dff, x: Fmax, x0: Fmin}}
+    inputs:
+      Fmax: {not_stated: true, kind: per sample, note: "maximum luminance of the excited dye in a region of interest"}
+      Fmin: {not_stated: true, kind: per sample, note: "minimum luminance of the excited dye in the same region of interest"}
+    note: "the methods define the difference as maximum minus minimum luminance, which gives one number per ROI; the Figure 4 traces plot DF/F min over time, which needs F(t) in place of the maximum"
+
+  F4E_freq.frequency:
+    item: F4E_freq
+    formula: "f = 1/T"
+    anchor: {quote: "Each frequency was calculated by the inverse of the interval in each DF/F min", where: "Figure 4 legend"}
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {not_stated: true, kind: per sample, note: "interval between DF/F min peaks in one region of interest"}
+    aggregation: not stated
+
+  F4E_late_middle.frequency:
+    item: F4E_late_middle
+    formula: "f = 1/T"
+    anchor: {quote: "Each frequency was calculated by the inverse of the interval in each DF/F min", where: "Figure 4 legend"}
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {not_stated: true, kind: per sample, note: "interval between DF/F min peaks in one region of interest"}
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- time-frequency analysis (Figure 3, Figure E3)
+  F3D_interval.mean_width:
+    item: F3D_interval
+    formula: "m = S/n"
+    anchor: {quote: "The averages of the peak-to-peak widths can be considered the minimal frequency of the periodic component in the imaging data", where: "Results, Time-Frequency Analysis"}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: "sum of the peak-to-peak widths in one recording"}
+      n: {not_stated: true, kind: not stated, note: "number of peak-to-peak widths averaged"}
+
+  F3D_interval.beating_frequency:
+    item: F3D_interval
+    formula: "f = 1/T"
+    anchor: {quote: "its reciprocal was determined in each set of live cell imaging, being considered beating cycles", where: "Results, Time-Frequency Analysis"}
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {derived: F3D_interval.mean_width, kind: per sample}
+    alternatives:
+      - {label: "the plotted value is the mean width itself", formula: "m = S/n", note: "the y axis reads 'Average of peak to peak intervals [Hz]'; which of the mean width and its reciprocal is plotted is not stated"}
+    note: "the paper says both that the mean width is a frequency and that its reciprocal gives beating cycles"
+
+  F3C_spectrum.dominant_frequency:
+    item: F3C_spectrum
+    formula: "not stated"
+    anchor: {quote: "A time-frequency analysis was performed for cellular regional variation for the time series", where: "Appendix E1, Analysis of Beating Function via a Binary Method"}
+    no_formula: "dominant frequency from a short-time Fourier transform of the binarised image series: a signal-processing step, not closed-form algebra"
+    inputs:
+      S: {not_stated: true, kind: per sample, note: "time series of the binarised GFP area"}
+
+  E3_peak1.peak_frequency:
+    item: E3_peak1
+    formula: "not stated"
+    anchor: {quote: "The frequency of the top 3 peaks is plotted as peak 1 to 3 at each differentiation stage", where: "Figure E3 legend"}
+    no_formula: "peaks of a short-time Fourier power spectrum: a signal-processing step, not closed-form algebra"
+
+  E3_peak2.peak_frequency:
+    item: E3_peak2
+    formula: "not stated"
+    anchor: {quote: "The frequency of the top 3 peaks is plotted as peak 1 to 3 at each differentiation stage", where: "Figure E3 legend"}
+    no_formula: "peaks of a short-time Fourier power spectrum: a signal-processing step, not closed-form algebra"
+
+  E3_peak3.peak_frequency:
+    item: E3_peak3
+    formula: "not stated"
+    anchor: {quote: "The frequency of the top 3 peaks is plotted as peak 1 to 3 at each differentiation stage", where: "Figure E3 legend"}
+    no_formula: "peaks of a short-time Fourier power spectrum: a signal-processing step, not closed-form algebra"
+
+  # ---------------------------------------------------------------- cell death (Figures E5, E6)
+  E5_pi.pi_rate:
+    item: E5_pi
+    formula: "r = p/t"
+    anchor: {quote: "Rate of propidium iodide (PI)-positivity in fluorescence-activated cell sorting analysis", where: "Figure E5 legend"}
+    library: {formula: ratio_def, vars: {r: r, a: p, b: t}}
+    inputs:
+      p: {not_stated: true, kind: per sample, note: "PI-positive GFP-positive events"}
+      t: {not_stated: true, kind: per sample, note: "GFP-positive events; the denominator is not stated"}
+
+  E6A_apoptosis.caspase_ratio:
+    item: E6A_apoptosis
+    formula: "r = p/t"
+    anchor: {quote: "The graph shows the ratio of caspase-3 positivity in the section at each differentiation stage", where: "Figure E6 legend"}
+    library: {formula: ratio_def, vars: {r: r, a: p, b: t}}
+    inputs:
+      p: {not_stated: true, kind: per sample, note: "caspase-3-positive cells (or area) in a section"}
+      t: {not_stated: true, kind: per sample, note: "denominator not stated: all cells, TnT-positive cells or section area"}
+
+  # ---------------------------------------------------------------- relative mRNA expression (Figure 5, Figures E4, E6)
+  F5_MYH6.relative_expression: &relexp
+    item: F5_MYH6
+    formula: "r = x/xref"
+    anchor: {quote: "The relative expression of genes was quantified and compared with that of actin-b", where: "Appendix E1, Quantitative RT-PCR"}
+    library: {formula: ratio_def, vars: {r: r, a: x, b: xref}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "target-gene expression; no Ct values or levels are printed"}
+      xref: {not_stated: true, kind: per sample, note: "actin-b expression of the same sample"}
+    alternatives:
+      - {label: "comparative Ct (2^-ddCt) against an unstated calibrator", formula: "r = 2^(-ddct)", note: "ddct_relative_expression; the paper names neither the Ct method nor a calibrator day"}
+    aggregation: not stated
+  F5_GJA1.relative_expression: {<<: *relexp, item: F5_GJA1}
+  F5_KCND3.relative_expression: {<<: *relexp, item: F5_KCND3}
+  F5_KCNJ12.relative_expression: {<<: *relexp, item: F5_KCNJ12}
+  F5_Tbx3.relative_expression: {<<: *relexp, item: F5_Tbx3}
+  F5_HCN4.relative_expression: {<<: *relexp, item: F5_HCN4}
+  E4_GATA4.relative_expression: {<<: *relexp, item: E4_GATA4}
+  E4_Nkx25.relative_expression: {<<: *relexp, item: E4_Nkx25}
+  E4_TNNT2.relative_expression: {<<: *relexp, item: E4_TNNT2}
+  E4_CACNA1C.relative_expression: {<<: *relexp, item: E4_CACNA1C}
+  E4_CACNA1D.relative_expression: {<<: *relexp, item: E4_CACNA1D}
+  E4_Tbx18.relative_expression: {<<: *relexp, item: E4_Tbx18}
+  E6B_p53.relative_expression: {<<: *relexp, item: E6B_p53}
+
+assumptions: {}
+bounds: []
+proposals: []

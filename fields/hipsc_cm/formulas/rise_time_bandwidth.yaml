@@ -1,0 +1,31 @@
+# Written by code from changes.yaml (version 68); never edited.
+formula: rise_time_bandwidth
+kind: model
+statement: For a system with a single-pole (first-order) low-pass response, the -3 dB bandwidth and the 10-90 % rise time
+  of its step response are related by BW = 0.35/tr (exactly ln 9/(2π) ≈ 0.350).
+equations:
+- BW = 0.35/tr
+variables:
+  BW: frequency
+  tr: time
+assumes:
+- single-pole (first-order) low-pass response
+- rise time taken between 10 % and 90 % of the step
+does_not_apply: a response that is not first order (overdamped or resonant, Gaussian), a rise time defined otherwise (e.g.
+  the 63 % time constant, for which f = 1/(2πτ)), or a bandwidth that is not the -3 dB frequency
+tests:
+- given:
+    tr: 0.1
+  expect:
+    BW: 3.5
+- given:
+    tr: 0.035
+  expect:
+    BW: 10.0
+- given:
+    tr: 0.1
+  does_not_apply: 'rise time taken as the 63 % time constant: BW = 1/(2π·0.1) = 1.59 Hz, not 3.5 Hz'
+cites:
+  text: 'Horowitz and Hill, The Art of Electronics, 3rd ed., Cambridge University Press 2015, ch. 1 (RC low-pass: 10-90 %
+    rise time 2.2RC, f3dB = 1/(2πRC)); Tektronix, XYZs of Oscilloscopes primer (rise time × bandwidth ≈ 0.35)'
+  url: https://en.wikipedia.org/wiki/Rise_time

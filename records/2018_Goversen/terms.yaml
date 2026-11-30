@@ -1,0 +1,155 @@
+record: 2018_Goversen
+vocabulary_version: 288
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+  # ---- context: synonyms
+  - add_synonym:
+      id: preparation:dissociated_cells
+      text: suspended cells
+      anchor: "will most likely require the use of isolated, suspended cells"
+  - add_synonym:
+      id: platform:culture_2d
+      text: culture flask
+      anchor: "until detached from the surface of the culture flask"
+  # ---- cell line: commercial product with no parent line named
+  - adopt_own:
+      field: cell_line
+      id: cell_line:cellartis_cardiomyocytes
+      label: Cellartis Cardiomyocytes (Takara Bio)
+      definition: Commercial hiPSC-derived cardiomyocytes supplied by Takara Bio Europe AB under the name Cellartis Cardiomyocytes; the parent hiPSC line is not named by the source.
+      scope: A commercial cardiomyocyte product whose parent hiPSC line is not named; not any named ChiPSC line, and not other vendors' products (iCell, Pluricyte, Cor.4U, MyCell, Axol).
+      lookup: "searched the pinned Cellosaurus for 'Cellartis', 'Cellartis Cardiomyocytes' and 'ChiPSC': only the ChiPSC hiPSC lines (Cellartis Human iPS Cell Line N) were found, and the paper names none of them"
+      synonyms:
+        - text: Cellartis Cardiomyocytes
+          anchor: "Axiogenesis AG, Germany and Cellartis Cardiomyocytes, kindly provided by Takara Bio Europe AB"
+  # ---- maturation strategy: simulated IK1 by dynamic clamp
+  - add_term:
+      field: maturation_strategy
+      id: maturation_strategy:dynamic_clamp_ik1
+      label: simulated IK1 added by dynamic clamp
+      definition: An inward-rectifier potassium current (IK1) computed in real time from a model and injected into a patch-clamped cell by dynamic clamp, to give it a more mature, hyperpolarised electrophysiological phenotype during the recording.
+      scope: A computed current injected during the recording itself; not a culture intervention (maturation medium, mechanical loading, electrical or optical stimulation, co-culture, substrate, topography, prolonged culture) and not overexpression of a potassium channel gene (gene overexpression).
+      synonyms:
+        - text: simulated IK1 conductance
+          anchor: "The simulated IK1 conductance could replace injected current"
+        - text: simulated IK1
+          anchor: "Effects of adding simulated IK1 on AP parameters"
+  # ---- measures
+  - add_term:
+      field: measure
+      id: measure:seal_resistance
+      label: seal resistance
+      dimension: resistance
+      definition: Electrical resistance of the seal between a patch pipette or planar patch-clamp aperture and the cell membrane.
+      scope: A recording-quality parameter of the patch; not the resistance of the cell membrane (membrane resistance), not the access resistance in series with the cell (series resistance) and not a device's electrode or solution resistance.
+  - add_term:
+      field: measure
+      id: measure:series_resistance
+      label: series resistance
+      dimension: resistance
+      definition: Access resistance in series with the cell between the recording electrode and the cell interior in a whole-cell patch clamp recording.
+      scope: A recording-quality parameter of whole-cell access; not the pipette-membrane seal (seal resistance), not the cell membrane's resistance (membrane resistance) and not a device's electrode or solution resistance.
+  - add_term:
+      field: measure
+      id: measure:simulated_conductance
+      label: simulated ionic conductance injected by dynamic clamp
+      parent: measure:maximal_conductance
+      dimension: conductance
+      definition: Maximal conductance of a model ionic current (qualifier current) that the experimenter sets for a dynamic clamp, often per membrane capacitance.
+      scope: A conductance chosen and injected by the experimenter, not one fitted from a recorded current-voltage relation (the parent, maximal ionic conductance).
+  - add_qualifier:
+      id: measure:current_expressing_cell_fraction
+      name: threshold
+      dimension: current
+  # ---- standing keys for the measures this paper adds
+  - standing_key:
+      measure: measure:seal_resistance
+      value: {must_match: [platform@1, preparation, temperature], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:series_resistance
+      value: {must_match: [platform@1, preparation, temperature], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:simulated_conductance
+      value: {must_match: [measure.current, measure.expressed_as], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.current], may_vary: [cell_line]}
+mappings:
+  - field: pacing
+    stated: current stimulus
+    terms: [pacing:current_clamp_stimulation]
+    note: "a 1 ms current stimulus in current clamp on the patch clamp device; no synonym added, as 'current stimulus' alone could name a field or point stimulus elsewhere"
+  - field: measure
+    stated: capture rate
+    terms: [measure:recording_success_fraction]
+    qualifiers: {signal: "cell captured with seal resistance > 150 MΩ"}
+    note: "share of available chip sites that caught a cell; no synonym, as 'capture rate' also names pacing capture"
+  - field: measure
+    stated: cells with INa larger than 50 pA
+    terms: [measure:current_expressing_cell_fraction]
+    qualifiers: {current: INa, threshold: "50 pA"}
+  - field: measure
+    stated: cells with ICa,L larger than 50 pA
+    terms: [measure:current_expressing_cell_fraction]
+    qualifiers: {current: "ICa,L", threshold: "50 pA"}
+  - field: measure
+    stated: Na+ current at −30 mV
+    terms: [measure:peak_current_amplitude]
+    qualifiers: {current: INa, test_potential: "−30 mV"}
+  - field: measure
+    stated: L-type Ca2+ current at 10 mV
+    terms: [measure:peak_current_amplitude]
+    qualifiers: {current: "ICa,L", test_potential: "10 mV"}
+  - field: measure
+    stated: Vhalf of activation of the Na+ current
+    terms: [measure:voltage_dependent_activation]
+    qualifiers: {current: INa, parameter: Vhalf}
+  - field: measure
+    stated: voltage of the maximal peak Na+ current amplitude
+    terms: [measure:current_peak_voltage]
+    qualifiers: {current: INa}
+  - field: measure
+    stated: Vhalf of activation of the Ca2+ current
+    terms: [measure:voltage_dependent_activation]
+    qualifiers: {current: "ICa,L", parameter: Vhalf}
+  - field: measure
+    stated: voltage of the maximal peak Ca2+ current amplitude
+    terms: [measure:current_peak_voltage]
+    qualifiers: {current: "ICa,L"}
+  - field: measure
+    stated: IC50 of nifedipine for the Ca2+ current
+    terms: [measure:ic50]
+    qualifiers: {target: "ICa,L"}
+    note: "the compound (nifedipine) is the group's treatment, not a measure qualifier"
+  - field: measure
+    stated: block of the Ca2+ current by nifedipine
+    terms: [measure:current_block]
+    qualifiers: {current: "ICa,L", expressed_as: normalised, normalised_to: "maximum block"}
+  - field: measure
+    stated: cells with a Ba2+-sensitive current resembling IK1
+    terms: [measure:current_expressing_cell_fraction]
+    qualifiers: {current: IK1}
+  - field: measure
+    stated: Ba2+-sensitive current density
+    terms: [measure:current_voltage_relation]
+    qualifiers: {current: IK1, component: "Ba2+-sensitive"}
+    note: "both items using this wording are average current-voltage curves (Fig. 3B, 3D)"
+  - field: measure
+    stated: APD90
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD90}
+    note: "used for absolute (ms) and normalised (%, Fig. 7B) items; expressed_as left to the values"
+  - field: measure
+    stated: cells recorded in parallel
+    terms: [measure:cells_meeting_criterion]
+    qualifiers: {criterion: "recorded in parallel on a Patchliner Quattro"}
+  - field: measure
+    stated: dynamic clamp success rate
+    terms: [measure:recording_success_fraction]
+    qualifiers: {signal: "dynamic clamp experiment"}
+  - field: measure
+    stated: simulated IK1 conductance
+    terms: [measure:simulated_conductance]
+    qualifiers: {current: IK1, expressed_as: normalised, normalised_to: "cell capacitance"}

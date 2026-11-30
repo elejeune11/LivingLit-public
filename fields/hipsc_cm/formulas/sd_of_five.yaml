@@ -1,0 +1,58 @@
+# Written by code from changes.yaml (version 116); never edited.
+formula: sd_of_five
+kind: derived
+statement: The sample standard deviation (divisor n - 1) of five values is sqrt((sum of squares - (sum)^2/5)/4).
+equations:
+- sd = sqrt((a1**2 + a2**2 + a3**2 + a4**2 + a5**2 - (a1 + a2 + a3 + a4 + a5)**2/5)/4)
+variables:
+  sd: D
+  a1: D
+  a2: D
+  a3: D
+  a4: D
+  a5: D
+  m: D
+  S: D
+  Q: D**2
+  n: count
+assumes:
+- n = 5
+- S = a1 + a2 + a3 + a4 + a5
+- Q = a1**2 + a2**2 + a3**2 + a4**2 + a5**2
+uses:
+- formula: mean_def
+  subs:
+    m: m
+    S: S
+    n: n
+- formula: sd_def
+  subs:
+    sd: sd
+    Q: Q
+    m: m
+    n: n
+does_not_apply: a population SD (divisor n), an SEM, or a different number of values
+tests:
+- given:
+    a1: 1.0
+    a2: 2.0
+    a3: 3.0
+    a4: 4.0
+    a5: 5.0
+  expect:
+    sd: 1.5811388300841898
+- given:
+    a1: 13.87
+    a2: 12.2
+    a3: 9.691
+    a4: 11.19
+    a5: 14.71
+  expect:
+    sd: 2.0197027504066036
+- given:
+    a1: 1.0
+    a2: 2.0
+    a3: 3.0
+    a4: 4.0
+    a5: 5.0
+  does_not_apply: 'population SD (divisor 5): 1.414, not 1.581'

@@ -1,0 +1,54 @@
+# Written by code from changes.yaml (version 98); never edited.
+formula: cantilever_point_load_force_circular
+kind: derived
+statement: The force of a point load at distance x from the fixed end of a slender linear elastic cantilever of solid circular
+  section (radius R), from the deflection d at the free end, is F = 3*pi*E*R^4*d/(2*x^2*(3*L - x)).
+equations:
+- F = 3*pi*E*R**4*d/(2*x**2*(3*L - x))
+variables:
+  F: force
+  E: modulus
+  R: length
+  d: length
+  L: length
+  x: length
+  I: second_moment
+uses:
+- formula: cantilever_point_load_force
+  subs:
+    F: F
+    E: E
+    I: I
+    d: d
+    L: L
+    x: x
+- formula: circular_second_moment
+  subs:
+    I: I
+    R: R
+does_not_apply: a hollow or non-circular post; deflection read at the load point rather than the free end (then F = 3*pi*E*R^4*d/(4*x^3));
+  the post diameter taken for R
+tests:
+- given:
+    E: 1.0
+    R: 1.0
+    d: 1.0
+    L: 2.0
+    x: 1.0
+  expect:
+    F: 0.9424777960769379
+- given:
+    E: 2.0
+    R: 0.5
+    d: 2.0
+    L: 1.0
+    x: 1.0
+  expect:
+    F: 0.5890486225480862
+- given:
+    E: 1.0
+    R: 1.0
+    d: 1.0
+    L: 2.0
+    x: 1.0
+  does_not_apply: 'diameter 2 taken for R: F = 15.08, not 0.942'

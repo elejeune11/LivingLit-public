@@ -1,0 +1,233 @@
+record: 2018_Sasaki
+vocabulary_version: 78
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- context: own fields
+- add_synonym:
+    id: hipsc_coating:mouse_embryonic_fibroblasts
+    text: mitomycin C-treated mouse embryonic fibroblasts
+    anchor: ES Cell Medium (ReproCELL, Yokohama, Japan) on mitomycin C-treated mouse embryonic fibroblasts
+- add_term:
+    field: hipsc_medium
+    id: hipsc_medium:primate_es_cell_medium
+    label: Primate ES Cell Medium
+    definition: ReproCELL's Primate ES Cell Medium, a serum-free medium for maintaining primate pluripotent stem cells on feeder layers.
+    scope: The ReproCELL Primate ES Cell Medium (added bFGF is a qualifier); not mTeSR1 or mTeSR of unstated version, FTDA, Essential 8, StemFlex, MEF-conditioned medium or an unnamed growth medium.
+    qualifiers:
+      bFGF:
+        dimension: concentration
+- add_term:
+    field: platform
+    id: platform:cell_sheet
+    label: cell sheet on a temperature-responsive surface
+    parent: platform:culture_2d
+    definition: A confluent layer of cells grown on a temperature-responsive culture surface so that it can be harvested intact as a sheet by lowering the temperature.
+    scope: A cell layer grown for harvest as an intact sheet on a temperature-responsive surface; not an ordinary monolayer on a plate or coverslip, not patterned islands, grooves, wrinkles or nanopatterns, posts, thin films, inserts or electrode arrays, and not a sheet already transferred onto a gel (cell sheet tissue on a gel sheet).
+    synonyms:
+    - text: cardiac cell sheet
+      anchor: connecting to each other to form cardiac cell sheets
+- add_synonym:
+    id: platform:culture_2d
+    text: culture dishes
+    anchor: were dissociated with 0.05% trypsin/EDTA treatment and seeded on culture dishes
+- add_qualifier:
+    id: platform:cell_sheet_tissue_on_gel
+    name: formation
+    dimension: text
+- add_term:
+    field: substrate
+    id: substrate:temperature_responsive_dish
+    label: temperature-responsive culture dish
+    parent: substrate:culture_plate
+    definition: A culture dish grafted with a temperature-responsive polymer (poly(N-isopropylacrylamide)) that lets cells attach at 37 °C and release as a sheet below 32 °C.
+    scope: A dish whose surface releases cells on cooling (UpCell and the like); not a plate with a Synthemax coating and not a plain tissue-culture plate.
+    synonyms:
+    - text: UpCell
+      anchor: (UpCell; CellSeed, Tokyo, Japan)
+    - text: temperature-responsive culture dish
+      anchor: utilizing temperature-responsive culture dishes
+- add_synonym:
+    id: substrate:fibrin_hydrogel
+    text: fibrin gel sheet
+    anchor: Fibrin gel sheets were prepared as the bases of cardiac cell sheets for contractile force measurement.
+- add_term:
+    field: replating_coating
+    id: replating_coating:fetal_bovine_serum
+    label: fetal bovine serum
+    definition: Fetal bovine serum laid on a culture surface (typically overnight) so that its adhesion proteins coat the surface before cells are seeded.
+    scope: A whole-serum coating; not a purified matrix protein (fibronectin, laminin, vitronectin, nephronectin, collagen, gelatin), not a basement-membrane extract (Matrigel, Geltrex), not a peptide (GRGDS, GFPGER) and not a synthetic or non-adhesive coating (Synthemax, agarose).
+    synonyms:
+    - text: FBS
+      anchor: The culture surfaces were coated with FBS overnight before cell seeding.
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:phenol_red_free_dmem
+    label: phenol red-free DMEM
+    parent: measurement_medium:assay_medium
+    definition: DMEM made without phenol red, used as the bath for fluorescence imaging.
+    scope: DMEM named as phenol red-free (additives such as serum or BDM are qualifiers); not FluoroBrite DMEM, not bicarbonate-free DMEM (unbuffered DMEM), not a Seahorse XF medium and not a calcium kit buffer.
+    qualifiers:
+      additive:
+        dimension: text
+- add_qualifier:
+    id: preparation:intact_tissue
+    name: mounting
+    dimension: text
+# ---- context: adopted fields
+- adopt:
+    field: treatment
+    id: CHEBI:33568
+    label: adrenaline
+    lookup: searched 'adrenaline' and 'epinephrine' in ChEBI 257; 'adrenaline' is an exact match (the paper names Bosmin Injection and no enantiomer or salt)
+# ---- measures
+- add_term:
+    field: measure
+    id: measure:time_to_confluency
+    label: time to confluency
+    definition: Time from seeding until cells cover the culture surface as a connected layer.
+    scope: Time for a seeded layer to close; not the time until beating starts (beating onset time) and not a day of culture at which something else was measured.
+    dimension: time
+- add_term:
+    field: measure
+    id: measure:cell_sheet_formation
+    label: cell sheet formation
+    definition: Whether seeded cells connect into a continuous sheet on their culture surface, judged by microscopy.
+    scope: Formation of a continuous cell layer; not compaction of a cast cell-matrix mixture (tissue condensation), not the shape of a construct (tissue morphology) and not the time it takes (time to confluency).
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:cell_sheet_attachment
+    label: cell sheet attachment
+    definition: Whether a cell sheet placed on another surface (such as a gel sheet) adheres to it, judged by microscopy or histology.
+    scope: Adhesion of a transferred cell layer to its new base; not tissues pulling off their pillars or anchors (anchor detachment) and not the formation of the sheet itself (cell sheet formation).
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:recording_noise
+    label: recording noise
+    definition: Presence or size of noise in a recorded trace (qualifier signal), such as artefacts from movement of the sample.
+    scope: Noise in a recording reported on its own; not the signal amplitude divided by noise (signal-to-noise ratio) and not the amplitude of the signal itself.
+    qualifiers:
+      signal:
+        dimension: text
+    dimension: categorical
+- standing_key:
+    measure: measure:time_to_confluency
+    value:
+      must_match: [platform@1, substrate, seeding_density, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:cell_sheet_formation
+    value:
+      must_match: [platform@1, substrate, seeding_density, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cell_sheet_attachment
+    value:
+      must_match: [platform@1, substrate, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:recording_noise
+    value:
+      must_match: [platform@1, preparation, method, measure.signal]
+      may_vary: [cell_line, species]
+    direction:
+      must_match: [contrast, measure.signal]
+      may_vary: [cell_line, species]
+mappings:
+# ---- context
+- field: purification
+  stated: puromycin
+  terms: [purification:genetic_selection]
+  qualifiers: {agent: puromycin}
+  note: puromycin kills cells lacking the αMHC-driven puromycin-resistance gene ("to eliminate non-cardiomyocytes which did not express the puromycin-resistant gene"); the drug is the selection agent, not the method.
+- field: transgene
+  stated: puromycin-resistance gene
+  terms: [transgene:drug_resistance_gene]
+  qualifiers: {drug: puromycin}
+- field: supplements
+  stated: FBS + Penicillin-Streptomycin
+  terms: [supplements:fetal_bovine_serum, CHEBI:17334, CHEBI:17076]
+  note: Penicillin-Streptomycin is the two antibiotics penicillin and streptomycin; no single mixture term, so a set.
+- field: supplements
+  stated: FBS + aprotinin + Penicillin-Streptomycin
+  terms: [supplements:fetal_bovine_serum, CHEBI:749537, CHEBI:17334, CHEBI:17076]
+- field: platform
+  stated: cardiac cell sheet-tissue
+  terms: [platform:cell_sheet_tissue_on_gel]
+  qualifiers: {formation: cell sheet transferred from a temperature-responsive dish}
+  note: the existing term's definition says cells are seeded onto the gel sheet; here a pre-formed cell sheet is transferred onto it, kept as the qualifier formation rather than a synonym.
+- field: measurement_medium
+  stated: Medium 199 Hank's
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: "Medium 199, Hank's with 10% FBS, aprotinin and Penicillin-Streptomycin (Medium D)"}
+  note: Medium D is complete culture medium with Hanks' salts poured into the force bath; the tissues were cultured in Medium C (Medium 199 with Earle's salts, same additives).
+- field: preparation
+  stated: vertically mounted tissue
+  terms: [preparation:intact_tissue]
+  qualifiers: {mounting: vertical}
+- field: time_point
+  stated: time point of adrenaline addition
+  flag:
+    kind: not a context
+    note: a quantity field holding words that do not parse; the group is the moment of addition (0 min relative to adrenaline addition, the reference of every Fig 10 test). The reader should write it as a quantity in the form of its siblings (e.g. '0 min after adrenaline addition') if the source supports that, or as the declared state if one applies.
+# ---- measures
+- field: measure
+  stated: percentage of cardiomyocytes (cardiac TnT-positive cells)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cardiac TnT}
+- field: measure
+  stated: percentage of MLC2v-positive cells among cTnT-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v, population: cTnT-positive cells}
+- field: measure
+  stated: percentage of cardiac TnT-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cardiac TnT}
+- field: measure
+  stated: time to confluency on the temperature-responsive surface
+  terms: [measure:time_to_confluency]
+- field: measure
+  stated: attachment of the cardiac cell sheet on the fibrin gel sheet
+  terms: [measure:cell_sheet_attachment]
+- field: measure
+  stated: cardiac cell sheet formation
+  terms: [measure:cell_sheet_formation]
+- field: measure
+  stated: beating synchrony and direction
+  flag:
+    kind: several measures
+    note: two observations in one item - whether cardiomyocytes beat synchronously (and periodically) and the beating directions (random, from the Discussion); each should be its own item.
+- field: measure
+  stated: sarcomeric structure
+  terms: [measure:sarcomere_organisation]
+  note: graded by eye from phalloidin confocal images; no synonym added because 'sarcomeric structure' is also used for electron-microscopic ultrastructure.
+- field: measure
+  stated: cell alignment
+  terms: [measure:tissue_anisotropy]
+  note: qualitative (no alignment found by confocal microscopy); no synonym because 'cell alignment' is often a quantified orientation measure.
+- field: measure
+  stated: intracellular Ca2+ transient synchrony
+  terms: [measure:calcium_transient_synchrony]
+- field: measure
+  stated: cardiac cell sheet thickness
+  terms: [measure:tissue_thickness]
+- field: measure
+  stated: maximum relaxation speed |dP/dt min|
+  terms: [measure:max_force_decay_rate]
+  note: the |dP/dt min| of the force trace; no synonym 'maximum relaxation speed' because other sources use it for tissue re-lengthening velocity (relaxation velocity).
+- field: measure
+  stated: noise in the contractile force trace
+  terms: [measure:recording_noise]
+  qualifiers: {signal: contractile force}

@@ -1,0 +1,208 @@
+record: 2016_Cashman
+vocabulary_version: 79
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context terms
+- add_term:
+    field: hipsc_medium
+    id: hipsc_medium:ksr_medium
+    label: DMEM/F12 with knockout serum replacement
+    parent: null
+    definition: A pluripotent stem cell medium made of DMEM/F12 supplemented with knockout serum replacement, usually with bFGF, used on feeder layers.
+    scope: A KSR-supplemented DMEM/F12 medium (added bFGF is a qualifier); not a defined commercial medium (mTeSR1, mTeSR of unstated version, Essential 8, StemFlex, FTDA, Primate ES Cell Medium), not MEF-conditioned medium and not an unnamed growth medium.
+    qualifiers:
+      bFGF: {dimension: concentration}
+- add_synonym:
+    id: hipsc_coating:mouse_embryonic_fibroblasts
+    text: MEFs
+    anchor: re-plated on 48-well plates coated with MEFs
+- add_term:
+    field: cm_medium
+    id: cm_medium:nbs_medium
+    label: NBS medium
+    parent: null
+    definition: The culture medium a source calls NBS media, used to maintain engineered cardiac tissues; its composition is given only by the cited protocol.
+    scope: A medium named NBS media without a stated base; not EHT medium, not RPMI 1640, DMEM or another named base medium.
+    synonyms:
+    - text: NBS media
+      anchor: The tissues were then submerged in NBS media
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:hepes_buffered_dmem
+    label: HEPES-buffered DMEM
+    parent: null
+    definition: DMEM buffered with HEPES, replacing the culture medium as the bath during a measurement.
+    scope: DMEM with added HEPES as the bath (HEPES concentration is a qualifier); not a HEPES-buffered medium whose base is not named, not unbuffered or serum-free DMEM, not the cells' own culture medium and not a salt solution.
+    qualifiers:
+      hepes: {dimension: concentration}
+- add_term:
+    field: genotype
+    id: genotype:braf_variant
+    label: BRAF variant
+    parent: genotype:gene_variant
+    definition: Cells carrying a variant in BRAF, the gene encoding the serine/threonine kinase B-Raf.
+    scope: A variant in BRAF; the variant itself and its zygosity are qualifiers; not a PKP2, DSP, MYBPC3, RBM20, SCN5A, TTN, MYH7, MYH6, LAMP2, TNNT2 or GLA variant.
+    synonyms:
+    - text: BRAF mutant
+      anchor: a second BRAF mutant line was also investigated
+- adopt:
+    field: disease_model
+    id: MONDO:0015280
+    label: cardiofaciocutaneous syndrome
+    lookup: "livinglit lookup mondo 'cardio-facio-cutaneous' and 'cardiofaciocutaneous': MONDO:0015280 (exact label); MONDO:0007265 (CFC1, BRAF) is narrower, but the record states the syndrome, not its BRAF subtype"
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:twitch_width_at_level
+    label: twitch width at a stated level
+    parent: measure:twitch_duration
+    dimension: time
+    definition: Time between the points on the rise and on the decline of a twitch where force crosses a stated fraction of its peak (qualifier level), such as t50.
+    scope: Full width of the twitch at a level, from the rising crossing to the falling crossing; not the duration from the start of contraction to a relaxation level (contraction duration at a stated level), not time to peak and not relaxation time.
+- set_scope:
+    id: measure:contraction_duration_at_level
+    scope: Duration from the start of contraction to a stated relaxation level (D90, D50); the whole twitch without a level is the parent, the width between the rising and falling crossings of a level is twitch width at a stated level, and the time from peak alone is relaxation time.
+- add_term:
+    field: measure
+    id: measure:tissue_formation
+    label: formation of engineered tissues
+    parent: null
+    dimension: categorical
+    definition: Whether cells cast into a platform form an engineered tissue that meets a stated criterion (qualifier criterion).
+    scope: Whether the construct forms at all; not whether a formed tissue beats (presence of beating), not cell sheet formation, not a count of usable constructs per substrate and not tube or network formation by endothelial cells.
+    qualifiers:
+      criterion: {dimension: text}
+- add_synonym:
+    id: measure:elastic_modulus
+    text: Passive Young's modulus
+    anchor: Passive Young’s modulus determined by uniaxial stretch measurements
+- standing_key:
+    measure: measure:twitch_width_at_level
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.level, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:tissue_formation
+    value:
+      must_match: [platform@1, measure.criterion, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.criterion]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: hipsc_medium
+  stated: DMEM/F12 + knockout serum replacement
+  terms: [hipsc_medium:ksr_medium]
+  note: one medium (DMEM/F12 with 20 % KSR, 5 % MEF-conditioned medium and 10 ng/ml bFGF), not two media
+- field: purification
+  stated: live cell sorting
+  terms: [purification:facs]
+  qualifiers: {marker: SIRPα and CD90}
+  note: "Methods: antibody-labelled (SIRPα-PE-Cy7, CD90-FITC) cells sorted on an Aria II cell sorter; 'live cell sorting' not added as a synonym because it could also name magnetic sorting elsewhere"
+- field: platform
+  stated: human engineered cardiac tissues
+  terms: [platform:tissue_between_pillars]
+  qualifiers: {posts: PDMS posts}
+  note: "the paper's hECTs compact 'around the PDMS posts ... with integrated force sensors at either end' and force is read from post deflection; no synonym, because 'engineered cardiac tissues' names other formats too"
+- field: substrate
+  stated: collagen + Matrigel
+  terms: [substrate:collagen_hydrogel, substrate:matrigel]
+  qualifiers: {collagen_concentration: 2 mg/ml, collagen_source: bovine}
+  note: "Methods: 'bovine Type-I collagen ... diluted to 2 mg/ml'; Matrigel 0.9 mg/ml is a concentration, not a fraction, so it stays in the record's qualifier"
+- field: stromal_cell
+  stated: CD90+ cells
+  terms: [CL:0000499]
+  note: "the paper calls the CD90+ fraction stromal cells ('THY-1/CD90, a cardiac stromal cell marker'); no synonym, because 'CD90+ cells' is a marker, not a cell type"
+- field: measurement_medium
+  stated: NBS media
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: NBS media}
+- field: measurement_medium
+  stated: DMEM + HEPES
+  terms: [measurement_medium:hepes_buffered_dmem]
+  qualifiers: {hepes: 20 mM}
+- field: genotype
+  stated: BRAF T599R
+  terms: [genotype:braf_variant]
+  qualifiers: {variant: T599R}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: cross-sectional area
+  terms: [measure:tissue_cross_sectional_area]
+  note: area of the hECT cross-section; no synonym, because bare 'cross-sectional area' also names cell cross-sectional area
+- field: measure
+  stated: ANP gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ANP, expressed_as: fold, normalised_to: cTnT}
+  note: "axis 'Relative Fold Change Normalized by cTnT'; ΔΔCt against GAPDH"
+- field: measure
+  stated: BNP gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: BNP, expressed_as: fold, normalised_to: cTnT}
+- field: measure
+  stated: SERCA2a gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SERCA2a, expressed_as: fold, normalised_to: cTnT}
+- field: measure
+  stated: 50% twitch duration
+  terms: [measure:twitch_width_at_level]
+  qualifiers: {level: 50%}
+  note: "t50 is the width at 50 % of maximal contraction (Fig 2A cartoon: c50 + r50)"
+- field: measure
+  stated: time to 50% contraction
+  terms: [measure:contraction_time_to_peak]
+  qualifiers: {level: 50%}
+  note: "c50 is defined as 'time from 50% to maximal contraction', i.e. time to peak from the 50 % level, not time from the start to 50 %"
+- field: measure
+  stated: time to 50% relaxation
+  terms: [measure:relaxation_time]
+  qualifiers: {level: 50%}
+  note: "r50: 'time from maximal contraction to 50% relaxation'"
+- field: measure
+  stated: maximum rate of contraction
+  terms: [measure:max_force_rise_rate]
+  note: "+dF/dt in µN/s (Fig 2F); no synonym, because 'rate of contraction' elsewhere names beat rate or shortening velocity"
+- field: measure
+  stated: maximum rate of relaxation
+  terms: [measure:max_force_decay_rate]
+  note: "-dF/dt in µN/s (Fig 2G)"
+- field: measure
+  stated: relative developed force
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: fold, normalised_to: developed force at 1 Hz}
+  note: "Fig 3A axis 'Relative Developed Force', 1.0 at 1 Hz"
+- field: measure
+  stated: relative diastolic force
+  terms: [measure:diastolic_force]
+  qualifiers: {expressed_as: fold, normalised_to: diastolic force at 1 Hz}
+  note: "S2 Fig legend: 'diastolic force relative to the diastolic force at 1 Hz'"
+- field: measure
+  stated: relative systolic force
+  terms: [measure:systolic_force]
+  qualifiers: {expressed_as: fold, normalised_to: systolic force at 1 Hz}
+  note: "S2 Fig legend: 'systolic force relative to the starting systolic force at 1 Hz'"
+- field: measure
+  stated: isoproterenol EC50 of chronotropic response
+  terms: [measure:ec50]
+  qualifiers: {response: chronotropic response, agonist: isoproterenol}
+  note: spontaneous beat rate normalised to baseline (0 to 1), sigmoid fit
+- field: measure
+  stated: twitch rate variability
+  terms: [measure:beat_to_beat_variability]
+  qualifiers: {of_measure: beat interval, statistic: mean distance from the cluster centroid of the twitch rate variability plot}
+  note: "Poincaré-type plot of time-to-next vs time-to-previous peak, 30 s unpaced"
+- field: measure
+  stated: passive Young's modulus
+  terms: [measure:elastic_modulus]
+  qualifiers: {specimen: engineered tissue}
+  note: added the synonym from the Fig 4 legend so code matches this wording next time
+- field: measure
+  stated: formation of functional hECTs
+  terms: [measure:tissue_formation]
+  qualifiers: {criterion: functional}

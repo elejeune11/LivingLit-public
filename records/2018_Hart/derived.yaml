@@ -1,0 +1,118 @@
+record: 2018_Hart
+formula_library_version: 112
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  F3c_ci.ci_ne0:
+    item: F3c_ci
+    group: ne0
+    measure: measure:cell_layer_impedance
+    formula: "CI = dZ/Zo"
+    anchor: {quote: "CI = ∆Z/Zo", where: 2.7 Impedance Measurements (Equation 1)}
+    library: {formula: ratio_def, vars: {r: CI, a: dZ, b: Zo}}
+    inputs:
+      dZ: {not_stated: true, kind: per sample, note: '"the change in real part of impedance from day to day"; no values printed for the DIV 21 norepinephrine wells'}
+      Zo: {not_stated: true, kind: not stated, note: '"the background impedance on the nIDE"; value and frequency not printed'}
+    output: F3c_ci.values.ne0_text
+    aggregation: not stated
+    alternatives:
+      - {label: change from background, formula: "CI = (Z - Zo)/Zo", note: 'the usual cell index of the cited ECIS method (relative_change); the paper defines ∆Z as the change "from day to day"'}
+  F3c_ci.ci_ne256:
+    item: F3c_ci
+    group: ne256
+    measure: measure:cell_layer_impedance
+    formula: "CI = dZ/Zo"
+    anchor: {quote: "CI = ∆Z/Zo", where: 2.7 Impedance Measurements (Equation 1)}
+    library: {formula: ratio_def, vars: {r: CI, a: dZ, b: Zo}}
+    inputs:
+      dZ: {not_stated: true, kind: per sample}
+      Zo: {not_stated: true, kind: not stated}
+    output: F3c_ci.values.ne256_text
+    aggregation: not stated
+    alternatives:
+      - {label: change from background, formula: "CI = (Z - Zo)/Zo"}
+  F3b_17_10.ci_div10:
+    item: F3b_17_10
+    group: div10
+    measure: measure:cell_layer_impedance
+    formula: "CI = dZ/Zo"
+    anchor: {quote: "CI = ∆Z/Zo", where: 2.7 Impedance Measurements (Equation 1)}
+    library: {formula: ratio_def, vars: {r: CI, a: dZ, b: Zo}}
+    inputs:
+      dZ: {not_stated: true, kind: per sample, note: 'real part of impedance; the printed 1 kHz values of Fig. 3a are not stated to be the ones used (magnitude vs real part; frequency of CI not stated)'}
+      Zo: {not_stated: true, kind: not stated}
+    output: F3b_17_10.values.div10_text
+    aggregation: not stated
+    alternatives:
+      - {label: change from background, formula: "CI = (Z - Zo)/Zo"}
+  F3b_course.ci_end:
+    item: F3b_course
+    group: course
+    measure: measure:cell_layer_impedance
+    formula: "CI = dZ/Zo"
+    anchor: {quote: "CI = ∆Z/Zo", where: 2.7 Impedance Measurements (Equation 1)}
+    library: {formula: ratio_def, vars: {r: CI, a: dZ, b: Zo}}
+    inputs:
+      dZ: {not_stated: true, kind: per sample}
+      Zo: {not_stated: true, kind: not stated}
+    output: F3b_course.values.end_abstract
+    aggregation: not stated
+    alternatives:
+      - {label: change from background, formula: "CI = (Z - Zo)/Zo"}
+  F3d_pci.pci_ne256:
+    item: F3d_pci
+    group: ne256
+    measure: measure:cell_layer_impedance
+    formula: "pCI = CIc/CIo"
+    anchor: {quote: "%CI = CIc/CIo", where: 2.7 Impedance Measurements (Equation 2)}
+    library: {formula: ratio_def, vars: {r: pCI, a: CIc, b: CIo}}
+    inputs:
+      CIc: {value: F3c_ci.values.ne256_text, part: mean, kind: per sample, note: 'cell index at 256 µM (Fig. 3c); mean of N = 7'}
+      CIo: {value: F3c_ci.values.ne0_text, part: mean, kind: per sample, note: '"the cell index with no norepinephrine"; 2.34 printed for 0 µM'}
+    output: F3d_pci.values.ne256_text
+    aggregation: not stated
+  F3d_pci.pci_ne0:
+    item: F3d_pci
+    group: ne0
+    measure: measure:cell_layer_impedance
+    formula: "pCI = CIc/CIo"
+    anchor: {quote: "%CI = CIc/CIo", where: 2.7 Impedance Measurements (Equation 2)}
+    library: {formula: ratio_def, vars: {r: pCI, a: CIc, b: CIo}}
+    inputs:
+      CIc: {value: F3c_ci.values.ne0_text, part: mean, kind: per sample, note: at 0 µM the specific concentration is the no-drug condition}
+      CIo: {value: F3c_ci.values.ne0_text, part: mean, kind: per sample}
+    output: F3d_pci.values.ne0_text
+    aggregation: not stated
+    note: by Equation 2 the 0 µM %CI is CIo/CIo; code judges it against the printed 86.91%
+  F2d_rel.rel_pan:
+    item: F2d_rel
+    measure: measure:atp_content
+    formula: "rel = Span/Sctrl"
+    anchor: {quote: "biocompatibility of 97.01% ± 2.15% with respect to iCell cardiomyocytes control", where: 4 Conclusions}
+    library: {formula: ratio_def, vars: {r: rel, a: Span, b: Sctrl}}
+    inputs:
+      Span: {not_stated: true, kind: per sample, note: 'per-group means not printed; Results give "nearly 40,000 RFU" for both groups together'}
+      Sctrl: {not_stated: true, kind: not stated}
+    output: F2d_rel.values.rel_legend
+    aggregation: not stated
+    alternatives:
+      - {label: background subtracted, formula: "rel = (Span - Sbg)/(Sctrl - Sbg)", note: background wells (media only) were measured; subtraction not stated}
+
+  F2a_dims.fidelity:
+    item: F2a_dims
+    group: nide
+    measure: measure:fabrication_fidelity
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: 'how "within 99.37% of the designed dimensions" was computed is not stated (which dimensions, how many devices, ratio or deviation)'
+    inputs:
+      measured: {not_stated: true, kind: not stated}
+      designed: {not_stated: true, kind: constant}
+    output: F2a_dims.values.dims_text
+    alternatives:
+      - {label: ratio to design, formula: "f = measured/designed"}
+      - {label: one minus relative deviation, formula: "f = 1 - Abs(measured - designed)/designed"}
+
+assumptions: {}
+bounds: []
+proposals: []

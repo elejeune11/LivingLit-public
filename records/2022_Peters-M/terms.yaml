@@ -1,0 +1,91 @@
+record: 2022_Peters-M
+vocabulary_version: 190
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# purification: glucose-free RPMI used "for purification" is the existing metabolic selection
+- add_synonym:
+    id: purification:metabolic_selection
+    text: RPMI 1640 without glucose
+    anchor: on day 9 to RPMI 1640 without glucose (Thermo Fisher Scientific, 118979020) and 2% B27 plus insulin for purification
+# preparation: medium taken off the cells for glucose, lactate and LDH
+- add_synonym:
+    id: preparation:collected_medium
+    text: collected media
+    anchor: We collected media after hypoxia for 4 and 24 hours
+# preparation: PFA-fixed cells for immunostaining
+- add_synonym:
+    id: preparation:fixed
+    text: fixation
+    anchor: after fixation in 4% paraformaldehyde for 30 minutes
+# measure: myofibrillar organization judged from ACTN1/cTnT immunostaining (images only)
+- add_synonym:
+    id: measure:sarcomere_organisation
+    text: myofibrillar organization
+    anchor: decreased myofibrillar organization, as shown by immunostaining for ACTN1 and cardiac troponin T (cTnT)
+# measure: number of EthD1-positive cells over calcein AM-positive cells, a dead/live ratio
+- add_synonym:
+    id: measure:dead_live_ratio
+    text: EthD1/calcein AM ratio
+    anchor: 'EthD1/calcein AM ratio: 0.47 ± 0.06 with Nec-1'
+# supplements: D-glucose already adopted for treatment; this paper lists it as a maturation-medium component
+- adopt:
+    field: supplements
+    id: CHEBI:17634
+    label: D-glucose
+    lookup: "lookup chebi 'D-glucose': exact label match CHEBI:17634; second field for an id already adopted in treatment"
+# supplements: the Gibco lipid concentrate exists only as an own term of treatment; own ids are per field
+- adopt_own:
+    field: supplements
+    id: supplements:chemically_defined_lipid_concentrate
+    label: chemically defined lipid concentrate
+    definition: Gibco Chemically Defined Lipid Concentrate, a defined mixture of fatty acids and other lipids added to the culture medium.
+    scope: The named Gibco lipid mixture; a lipid concentrate whose product is not named is lipid supplement, and lipid-rich albumin is AlbuMAX.
+    lookup: "lookup chebi 'chemically defined lipid concentrate', 'lipid concentrate' and 'chemically defined lipid': no entry (a proprietary mixture); treatment:chemically_defined_lipid_concentrate is an own term of another field"
+# treatment: necrostatin-1 (Nec-1) preconditioning
+- adopt_own:
+    field: treatment
+    id: treatment:necrostatin_1
+    label: necrostatin-1
+    definition: Necrostatin-1 (Nec-1), a small-molecule inhibitor of RIPK1 kinase that blocks necroptosis.
+    scope: Necrostatin-1 itself; not the more stable analogue Nec-1s (CHEBI:167705), and not other cell-death inhibitors.
+    lookup: "lookup chebi 'necrostatin-1', 'necrostatin 1', 'Nec-1', 'thiohydantoin', 'indol-3-ylmethyl': only Nec-1s (CHEBI:167705, a different compound), no entry for necrostatin-1"
+    synonyms:
+    - text: Nec-1
+      anchor: necrostatin-1 (Nec-1, Abcam ab141053) for 24 hours
+mappings:
+- field: measure
+  stated: ACTN1-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: ACTN1}
+  note: flow cytometry (Fig. 1C)
+- field: measure
+  stated: cardiac troponin T-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cardiac troponin T}
+  note: flow cytometry (Fig. 1C)
+- field: measure
+  stated: Ki-67-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: Ki-67}
+- field: measure
+  stated: TUNEL-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TUNEL}
+  note: apoptotic (TUNEL+) share of iPSC-CMs, in per cent
+- field: measure
+  stated: lactate dehydrogenase in media
+  terms: [measure:enzyme_activity]
+  qualifiers: {enzyme: lactate dehydrogenase, expressed_as: absolute}
+  note: values in U/l from a colorimetric LDH assay kit, i.e. activity in collected medium, not a protein amount (released protein level)
+- field: measure
+  stated: glucose concentration in media
+  terms: [measure:spent_medium_concentration]
+  qualifiers: {component: glucose}
+  note: glucose left in medium on the cells for 4 or 24 h (Fig. 3F); not a fall over an interval (glucose consumption)
+- field: measure
+  stated: TOMM20 intensity/nuclei
+  terms: [measure:staining_signal_per_cell]
+  qualifiers: {protein: TOMM20, expressed_as: normalised, normalised_to: nuclei}
+  note: TOMM20 immunostaining intensity divided by the nuclei counted in the image (Fig. 5G)

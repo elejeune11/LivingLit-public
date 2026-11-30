@@ -1,0 +1,582 @@
+record: 2020_Thavandiran
+formula_library_version: 92
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F1E_slope.second_moment:
+    item: F1E_slope
+    formula: I = pi*r**4/4
+    anchor:
+      quote: Beam bending formula for calculating force versus displacement curve
+      where: Supplementary Fig. 1 legend
+      file: 41598_2020_62955_MOESM1_ESM.docx
+    library:
+      formula: circular_second_moment
+      vars:
+        I: I
+        R: r
+    inputs:
+      r:
+        not_stated: true
+        kind: constant
+        note: dimensions are in the picture of Supplementary Fig. 1A, which the formula agent could not open; no value in
+          the record
+    note: the equation is figure text of Supplementary Fig. 1D, taken from the record (F1E_slope definition); the legend names
+      the symbols
+  F1E_slope.beam:
+    item: F1E_slope
+    formula: delta = F*L**3/(3*E*I)
+    anchor:
+      quote: Beam bending formula for calculating force versus displacement curve
+      where: Supplementary Fig. 1 legend
+      file: 41598_2020_62955_MOESM1_ESM.docx
+    library:
+      formula: cantilever_tip_force
+      vars:
+        F: F
+        E: E
+        I: I
+        d: delta
+        L: L
+    inputs:
+      F:
+        not_stated: true
+        kind: not stated
+      L:
+        not_stated: true
+        kind: constant
+        note: dimensions are in the picture of Supplementary Fig. 1A, which the formula agent could not open; no value in
+          the record
+      E:
+        not_stated: true
+        kind: constant
+        note: 'Young''s modulus of the PDMS: no number in the text or the record'
+      I:
+        derived: F1E_slope.second_moment
+        kind: constant
+    note: theoretical force-displacement curve; no output, because the printed slope 5.6946 is the measured curve
+  F1E_slope.fit:
+    item: F1E_slope
+    formula: not stated
+    anchor: not stated
+    no_formula: fitted straight line through the measured force-displacement curve; the fitting method is not stated and no
+      library entry is a line fit
+    inputs: {}
+    output: F1E_slope.values.slope
+  F5C_corr.fit:
+    item: F5C_corr
+    group: all
+    formula: not stated
+    anchor: not stated
+    no_formula: line fit of automated on manual amplitude (b, r2); the fitting method is not stated and no library entry is
+      a line fit
+    inputs: {}
+    output: F5C_corr.values.b
+  F4A_all.force:
+    item: F4A_all
+    formula: F = k*x
+    anchor:
+      quote: to determine a force-displacement standard curve for force measurements
+      where: Results, Development
+    library:
+      formula: hooke_spring
+      vars:
+        F: F
+        k: k
+        x: x
+    inputs:
+      k:
+        value: F1E_slope.values.slope
+        kind: constant
+      x:
+        not_stated: true
+        kind: per sample
+        note: cantilever deflections behind this panel are not printed
+    alternatives:
+    - label: measured curve, F = 5.6946*x
+    - label: theoretical beam formula
+      formula: F = 3*E*I*x/L**3
+    - label: both cantilevers summed
+      formula: F = k*(x1 + x2)
+      note: Results say 'a total contractile force' without saying over what
+    note: the paper does not say that this curve was applied to this panel, nor whether the measured or the theoretical one
+      was used
+  F4B_all.force:
+    item: F4B_all
+    formula: F = k*x
+    anchor:
+      quote: to determine a force-displacement standard curve for force measurements
+      where: Results, Development
+    library:
+      formula: hooke_spring
+      vars:
+        F: F
+        k: k
+        x: x
+    inputs:
+      k:
+        value: F1E_slope.values.slope
+        kind: constant
+      x:
+        not_stated: true
+        kind: per sample
+        note: cantilever deflections behind this panel are not printed
+    alternatives:
+    - label: measured curve, F = 5.6946*x
+    - label: theoretical beam formula
+      formula: F = 3*E*I*x/L**3
+    - label: both cantilevers summed
+      formula: F = k*(x1 + x2)
+      note: Results say 'a total contractile force' without saying over what
+    note: the paper does not say that this curve was applied to this panel, nor whether the measured or the theoretical one
+      was used
+  F4C_all.force:
+    item: F4C_all
+    formula: F = k*x
+    anchor:
+      quote: to determine a force-displacement standard curve for force measurements
+      where: Results, Development
+    library:
+      formula: hooke_spring
+      vars:
+        F: F
+        k: k
+        x: x
+    inputs:
+      k:
+        value: F1E_slope.values.slope
+        kind: constant
+      x:
+        not_stated: true
+        kind: per sample
+        note: cantilever deflections behind this panel are not printed
+    alternatives:
+    - label: measured curve, F = 5.6946*x
+    - label: theoretical beam formula
+      formula: F = 3*E*I*x/L**3
+    - label: both cantilevers summed
+      formula: F = k*(x1 + x2)
+      note: Results say 'a total contractile force' without saying over what
+    note: the paper does not say that this curve was applied to this panel, nor whether the measured or the theoretical one
+      was used
+  F6C_force.force:
+    item: F6C_force
+    formula: F = k*x
+    anchor:
+      quote: to determine a force-displacement standard curve for force measurements
+      where: Results, Development
+    library:
+      formula: hooke_spring
+      vars:
+        F: F
+        k: k
+        x: x
+    inputs:
+      k:
+        value: F1E_slope.values.slope
+        kind: constant
+      x:
+        not_stated: true
+        kind: per sample
+        note: cantilever deflections behind this panel are not printed
+    alternatives:
+    - label: measured curve, F = 5.6946*x
+    - label: theoretical beam formula
+      formula: F = 3*E*I*x/L**3
+    - label: both cantilevers summed
+      formula: F = k*(x1 + x2)
+      note: Results say 'a total contractile force' without saying over what
+    note: the paper does not say that this curve was applied to this panel, nor whether the measured or the theoretical one
+      was used
+  F4A_all.relative:
+    item: F4A_all
+    formula: r = a/a0
+    anchor:
+      quote: assayed relative to a vehicle control
+      where: Results, cardiotropic drugs
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: a0
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+      a0:
+        not_stated: true
+        kind: not stated
+        note: vehicle control
+    aggregation: not stated
+    alternatives:
+    - label: ratio to the vehicle control (control bar is 1)
+    - label: relative change (legend wording)
+      formula: r = (a - a0)/a0
+      note: 'legend: ''relative change in contraction amplitude''; would put the control at 0'
+  F4A_1uM.relative:
+    item: F4A_1uM
+    formula: r = a/a0
+    anchor:
+      quote: assayed relative to a vehicle control
+      where: Results, cardiotropic drugs
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: a0
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+      a0:
+        not_stated: true
+        kind: not stated
+        note: vehicle control
+    aggregation: not stated
+    alternatives:
+    - label: ratio to the vehicle control (control bar is 1)
+    - label: relative change (legend wording)
+      formula: r = (a - a0)/a0
+      note: 'legend: ''relative change in contraction amplitude''; would put the control at 0'
+  F4A_10uM.relative:
+    item: F4A_10uM
+    formula: r = a/a0
+    anchor:
+      quote: assayed relative to a vehicle control
+      where: Results, cardiotropic drugs
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: a0
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+      a0:
+        not_stated: true
+        kind: not stated
+        note: vehicle control
+    aggregation: not stated
+    alternatives:
+    - label: ratio to the vehicle control (control bar is 1)
+    - label: relative change (legend wording)
+      formula: r = (a - a0)/a0
+      note: 'legend: ''relative change in contraction amplitude''; would put the control at 0'
+  F4B_all.relative:
+    item: F4B_all
+    formula: r = a/a0
+    anchor:
+      quote: assayed relative to a vehicle control
+      where: Results, cardiotropic drugs
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: a0
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+      a0:
+        not_stated: true
+        kind: not stated
+        note: vehicle control
+    aggregation: not stated
+    alternatives:
+    - label: ratio to the vehicle control (control bar is 1)
+    - label: relative change (legend wording)
+      formula: r = (a - a0)/a0
+      note: 'legend: ''relative change in contraction amplitude''; would put the control at 0'
+  F4B_1uM.relative:
+    item: F4B_1uM
+    formula: r = a/a0
+    anchor:
+      quote: assayed relative to a vehicle control
+      where: Results, cardiotropic drugs
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: a0
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+      a0:
+        not_stated: true
+        kind: not stated
+        note: vehicle control
+    aggregation: not stated
+    alternatives:
+    - label: ratio to the vehicle control (control bar is 1)
+    - label: relative change (legend wording)
+      formula: r = (a - a0)/a0
+      note: 'legend: ''relative change in contraction amplitude''; would put the control at 0'
+  F4C_all.relative:
+    item: F4C_all
+    formula: r = a/a0
+    anchor:
+      quote: assayed relative to a vehicle control
+      where: Results, cardiotropic drugs
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: a0
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+      a0:
+        not_stated: true
+        kind: not stated
+        note: vehicle control
+    aggregation: not stated
+    alternatives:
+    - label: ratio to the vehicle control (control bar is 1)
+    - label: relative change (legend wording)
+      formula: r = (a - a0)/a0
+      note: 'legend: ''relative change in contraction amplitude''; would put the control at 0'
+  F4C_1uM.relative:
+    item: F4C_1uM
+    formula: r = a/a0
+    anchor:
+      quote: assayed relative to a vehicle control
+      where: Results, cardiotropic drugs
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: a0
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+      a0:
+        not_stated: true
+        kind: not stated
+        note: vehicle control
+    aggregation: not stated
+    alternatives:
+    - label: ratio to the vehicle control (control bar is 1)
+    - label: relative change (legend wording)
+      formula: r = (a - a0)/a0
+      note: 'legend: ''relative change in contraction amplitude''; would put the control at 0'
+  F4C_10uM.relative:
+    item: F4C_10uM
+    formula: r = a/a0
+    anchor:
+      quote: assayed relative to a vehicle control
+      where: Results, cardiotropic drugs
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: a0
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+      a0:
+        not_stated: true
+        kind: not stated
+        note: vehicle control
+    aggregation: not stated
+    alternatives:
+    - label: ratio to the vehicle control (control bar is 1)
+    - label: relative change (legend wording)
+      formula: r = (a - a0)/a0
+      note: 'legend: ''relative change in contraction amplitude''; would put the control at 0'
+  F5D.relative:
+    item: F5D
+    formula: not stated
+    anchor: not stated
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: contraction amplitude
+      a0:
+        not_stated: true
+        kind: not stated
+        note: the reference is not stated in words; vehicle or own baseline
+    alternatives:
+    - label: to the vehicle group
+    - label: to the well's own baseline, then the vehicle
+      note: Methods acquire a baseline video and a post-compound video per well
+    no_formula: normalisation stated only by the axis title 'Relative Force'; the text gives no operation and no reference
+    note: bars are the median with its median absolute deviation (Fig. 5 legend)
+  F5E.relative:
+    item: F5E
+    formula: r = a/a0
+    anchor:
+      quote: along with relative beating frequency
+      where: Results, Assay automation
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: beats per minute
+      a0:
+        not_stated: true
+        kind: not stated
+        note: the reference is not stated in words; vehicle or own baseline
+    alternatives:
+    - label: to the vehicle group
+    - label: to the well's own baseline, then the vehicle
+      note: Methods acquire a baseline video and a post-compound video per well
+    aggregation: not stated
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: a0
+    note: bars are the median with its median absolute deviation (Fig. 5 legend)
+  F5E.bpm:
+    item: F5E
+    formula: f = 1/T
+    anchor: not stated
+    library:
+      formula: frequency_def
+      vars:
+        f: f
+        T: T
+    inputs:
+      T:
+        not_stated: true
+        kind: per sample
+        note: time between beats
+    note: 'Fig. 5B figure text: ''time between beats used to calculate beats per minutes''; no equation is printed'
+  F6C_epi9_control.relative:
+    item: F6C_epi9_control
+    formula: not stated
+    anchor: not stated
+    no_formula: normalisation stated only by the axis title 'Relative force'; the text gives no operation and no reference
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F0:
+        not_stated: true
+        kind: not stated
+        note: the Control bars are 1
+  F6C_epi9_cfb9.relative:
+    item: F6C_epi9_cfb9
+    formula: not stated
+    anchor: not stated
+    no_formula: normalisation stated only by the axis title 'Relative force'; the text gives no operation and no reference
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F0:
+        not_stated: true
+        kind: not stated
+        note: the Control bars are 1
+  F6C_force.relative:
+    item: F6C_force
+    formula: not stated
+    anchor: not stated
+    no_formula: normalisation stated only by the axis title 'Relative force'; the text gives no operation and no reference
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F0:
+        not_stated: true
+        kind: not stated
+        note: the Control bars are 1
+  F6C_force.fold:
+    item: F6C_force
+    formula: fold = a/b
+    anchor:
+      quote: ~2-fold higher than the associated controls
+      where: Results, Cell mixing
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: not stated
+        note: epi9 bar; no printed value
+      b:
+        not_stated: true
+        kind: not stated
+        note: the associated control; not named
+    output: F6C_force.values.fold
+    aggregation: not stated
+    alternatives:
+    - label: over control
+    - label: over cfb9
+    - label: relative increase
+      formula: fold = (a - b)/b
+      note: '''2-fold higher'' read as +200 %'
+assumptions:
+  F4A_all.force:
+    model: hooke_spring
+    assumptions:
+      linear spring:
+        reported:
+          slope: F1E_slope.values.slope
+          r2: F1E_slope.values.r2
+      small deflection:
+        reported: not stated
+  F4B_all.force:
+    model: hooke_spring
+    assumptions:
+      linear spring:
+        reported:
+          slope: F1E_slope.values.slope
+          r2: F1E_slope.values.r2
+      small deflection:
+        reported: not stated
+  F4C_all.force:
+    model: hooke_spring
+    assumptions:
+      linear spring:
+        reported:
+          slope: F1E_slope.values.slope
+          r2: F1E_slope.values.r2
+      small deflection:
+        reported: not stated
+  F6C_force.force:
+    model: hooke_spring
+    assumptions:
+      linear spring:
+        reported:
+          slope: F1E_slope.values.slope
+          r2: F1E_slope.values.r2
+      small deflection:
+        reported: not stated
+  F1E_slope.beam:
+    model: cantilever_tip_force
+    assumptions:
+      linear elastic material:
+        reported: not stated
+      linear spring:
+        reported:
+          slope: F1E_slope.values.slope
+          r2: F1E_slope.values.r2
+      point load at the free end:
+        reported: not stated
+      slender beam:
+        reported: not stated
+      small deflection:
+        reported: not stated
+bounds: []
+proposals: []

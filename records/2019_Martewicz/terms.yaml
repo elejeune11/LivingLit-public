@@ -1,0 +1,1277 @@
+record: 2019_Martewicz
+vocabulary_version: 214
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: hipsc_coating:gfr_matrigel
+    text: MRGF
+    anchor: Matrigel Reduced Growth Factors (MRGF)
+- add_synonym:
+    id: hipsc_coating:gfr_matrigel
+    text: Matrigel Reduced Growth Factors
+    anchor: Matrigel Reduced Growth Factors (MRGF)
+- add_synonym:
+    id: replating_coating:gfr_matrigel
+    text: MRGF
+    anchor: attach and spread on MRGF-coated PDMS membranes
+- add_synonym:
+    id: platform:unpatterned_culture
+    text: unpatterned surface
+    anchor: When plated on an unpatterned surface, hiPS-CMs
+- add_term:
+    field: hipsc_medium
+    id: hipsc_medium:stemmacs_ips_brew_xf
+    label: StemMACS iPS-Brew XF
+    parent: null
+    definition: The StemMACS iPS-Brew XF xeno-free medium (Miltenyi) for feeder-free culture of hiPSCs.
+    scope: The Miltenyi StemMACS iPS-Brew XF product; not Essential 8, StemFlex, mTeSR-family or other named media.
+    synonyms: []
+- adopt_own:
+    field: cell_line
+    id: cell_line:rna_1
+    label: RNA#1
+    definition: hiPSC line RNA#1, reprogrammed from the BJ fibroblast line by a modified-mRNA protocol and used as a healthy
+      control.
+    scope: The line named RNA#1; not other BJ-derived iPSC lines with Cellosaurus accessions (BJ RiPS-A, BJ-RiPS-1.1 and others).
+    lookup: 'searched Cellosaurus for ''RNA#1'', ''RNA1'' and ''BJ RiPS'': no accession for this line (only BJ RiPS-A/D/E
+      and BJ-RiPS-1.x, not stated to be it)'
+    synonyms: []
+- adopt_own:
+    field: cell_line
+    id: cell_line:jk_11
+    label: JK#11
+    definition: hiPSC line JK#11, from a patient with arrhythmogenic cardiomyopathy carrying a homozygous PKP2 c.2484C>T frame-shift
+      variant.
+    scope: The line named JK#11; not other PKP2-variant patient lines.
+    lookup: 'searched Cellosaurus for ''JK#11'' and ''JK11'': no match'
+    synonyms: []
+- add_qualifier:
+    id: measure:protein_staining
+    name: epitope
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:gene_set_activity
+    label: gene set activity
+    parent: measure:gene_set_expression
+    dimension: dimensionless
+    definition: Combined fold change of a stated gene set (qualifier gene_set) between two compared conditions, estimated
+      from the expression of its genes (as by the qusage package).
+    scope: One between-condition activity change of a whole set; not a per-sample summary score (pathway score), not a test
+      of the set's fold-change distribution against all genes (shift of a gene set's fold-change distribution), and not the
+      set's genes shown separately (the parent).
+    synonyms:
+    - text: gene set activity
+      anchor: mean log2(gene set activity) higher or lower than 0.2
+- add_term:
+    field: measure
+    id: measure:tissue_identity_score
+    label: tissue identity score
+    parent: measure:transcriptional_similarity
+    dimension: dimensionless
+    definition: Score from zero (no similarity) to one (identity) of how closely a sample's transcriptome matches each tissue
+      of a stated reference training set (qualifier reference), from a classifier such as KeyGenes.
+    scope: A numeric classifier score against a set of reference tissues; not a qualitative closeness judged from clustering
+      (the parent) and not the PluriTest pluripotency score.
+    synonyms:
+    - text: identity score
+      anchor: Identity scores obtained by Keygenes algorithm
+- add_term:
+    field: measure
+    id: measure:transcript_variant_detection
+    label: detection of a variant in a transcript
+    parent: measure:genomic_variant_detection
+    dimension: categorical
+    definition: Whether the mRNA of a stated gene (qualifier gene) carries a sequence variant in a stated region (qualifier
+      region), read by sequencing the transcript.
+    scope: A variant read on mRNA, which shows the allele is transcribed; genotyping of genomic DNA stays on the parent.
+    synonyms: []
+- standing_key:
+    measure: measure:gene_set_activity
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - contrast
+      - measure.gene_set
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.gene_set
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:tissue_identity_score
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - measure.reference
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.reference
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:transcript_variant_detection
+    value:
+      must_match:
+      - cell_line
+      - measure.gene
+      - measure.region
+      may_vary: []
+    direction:
+      must_match:
+      - contrast
+      - measure.gene
+      - measure.region
+      may_vary: []
+mappings:
+- field: supplements
+  stated: B27 supplement without insulin + B27 complete supplement
+  terms:
+  - supplements:b27
+  qualifiers:
+    insulin: without insulin; complete
+  note: both B27 formulations named for cardiomyocyte media; which stage used which is not stated
+- field: platform
+  stated: pattern on glass
+  terms:
+  - platform:micropatterned_lines
+  qualifiers:
+    width: 50 µm
+  split:
+  - words: glass
+    field: substrate
+  note: acrylamide photopatterned 50-µm lanes on a glass slide (Fig. 1 legend; Methods, Acrylamide photopatterning)
+- field: platform
+  stated: PDMS microgroove membrane
+  terms:
+  - platform:grooved_surface
+  qualifiers:
+    groove_maker: photo- and soft-lithography
+    groove_width: 50 µm
+    groove_distance: 50 µm
+    groove_height: 50 µm
+  split:
+  - words: PDMS
+    field: substrate
+  note: design values from Methods (lanes 50 µm wide, 50 µm apart, 50 µm high); measured 61 and 58 µm are evidence items
+- field: dissociation_reagent
+  stated: Collagenase I/Collagenase IV + TrypLE Select
+  terms:
+  - dissociation_reagent:collagenase
+  - dissociation_reagent:tryple_select
+  qualifiers:
+    type: Collagenase I/Collagenase IV
+- field: genotype
+  stated: PKP2 c.2484C>T homozygous
+  terms:
+  - genotype:pkp2_variant
+  qualifiers:
+    variant: c.2484C>T
+    zygosity: homozygous
+- field: disease_model
+  stated: arrhythmogenic cardiomyopathy
+  terms:
+  - MONDO:0004994
+  no_ontology_term: arrhythmogenic cardiomyopathy as a whole (MONDO has arrhythmogenic right ventricular cardiomyopathy and
+    numbered gene subtypes, not the umbrella class)
+- field: measure
+  stated: PKP2 immunostaining
+  terms:
+  - measure:protein_staining
+  qualifiers:
+    protein: PKP2
+- field: measure
+  stated: contraction direction
+  terms:
+  - measure:contraction_direction
+- field: measure
+  stated: cell alignment
+  terms:
+  - measure:qualitative_cell_alignment
+  qualifiers:
+    structure: cardiomyocytes
+- field: measure
+  stated: microgroove height
+  terms:
+  - measure:topography_depth
+  qualifiers:
+    feature: microgrooves
+- field: measure
+  stated: microgroove width
+  terms:
+  - measure:topography_feature_width
+  qualifiers:
+    feature: microgrooves
+- field: measure
+  stated: cTnT immunostaining
+  terms:
+  - measure:protein_staining
+  qualifiers:
+    protein: cTnT
+- field: measure
+  stated: KeyGenes identity score, first-trimester fetal tissues
+  terms:
+  - measure:tissue_identity_score
+  qualifiers:
+    reference: first-trimester fetal tissues
+- field: measure
+  stated: KeyGenes identity score, second-trimester fetal tissues
+  terms:
+  - measure:tissue_identity_score
+  qualifiers:
+    reference: second-trimester fetal tissues
+- field: measure
+  stated: expression of cardiac differentiation genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: cardiac differentiation genes
+- field: measure
+  stated: expression of pluripotency and early mesoderm markers
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: pluripotency and early mesoderm markers
+- field: measure
+  stated: MYOCD and MYOG expression
+  flag:
+    kind: several measures
+    note: two genes' expression in one value (high MYOCD, low MYOG); write one item per gene
+- field: measure
+  stated: expression of late cardiac-specific genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: late cardiac-specific genes
+- field: measure
+  stated: atrial/ventricular versus nodal marker expression
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: atrial/ventricular and nodal markers
+  note: one panel of chamber and nodal markers read together
+- field: measure
+  stated: KDR expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KDR
+- field: measure
+  stated: MYH6/MYH7 ratio
+  terms:
+  - measure:gene_expression_ratio
+  qualifiers:
+    gene: MYH6/MYH7
+- field: measure
+  stated: principal component analysis of RNA-seq profiles
+  terms:
+  - measure:pca_variance_explained
+  note: the item's values are PC1 and PC2 % variance; component left to the values
+- field: measure
+  stated: PKP2 N-terminus immunoreactivity
+  terms:
+  - measure:protein_staining
+  qualifiers:
+    protein: PKP2
+    epitope: N-terminus
+- field: measure
+  stated: PKP2 C-terminus immunoreactivity
+  terms:
+  - measure:protein_staining
+  qualifiers:
+    protein: PKP2
+    epitope: C-terminus
+- field: measure
+  stated: PKG immunoreactivity
+  terms:
+  - measure:protein_staining
+  qualifiers:
+    protein: PKG
+- field: measure
+  stated: NaV1.5 distribution
+  terms:
+  - measure:protein_staining
+  qualifiers:
+    protein: NaV1.5
+- field: measure
+  stated: NaV1.5 co-localization with PKP2
+  terms:
+  - measure:staining_colocalisation
+  qualifiers:
+    protein: NaV1.5 and PKP2
+- field: measure
+  stated: expression of GO-CC Desmosome genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-CC Desmosome genes
+- field: measure
+  stated: PKP4 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PKP4
+- field: measure
+  stated: DSC3 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: DSC3
+- field: measure
+  stated: CDSN expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CDSN
+- field: measure
+  stated: PKP2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PKP2
+- field: measure
+  stated: expression of AC-linked genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: AC-linked genes
+- field: measure
+  stated: MYL2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL2
+- field: measure
+  stated: SCN5A expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SCN5A
+- field: measure
+  stated: GJA1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: GJA1
+- field: measure
+  stated: TTN expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TTN
+- field: measure
+  stated: DES expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: DES
+- field: measure
+  stated: number of differentially expressed genes, change higher than twofold
+  terms:
+  - measure:differentially_expressed_gene_count
+  qualifiers:
+    threshold: change higher than twofold
+- field: measure
+  stated: number of differentially expressed genes, change higher than threefold
+  terms:
+  - measure:differentially_expressed_gene_count
+  qualifiers:
+    threshold: change higher than threefold
+- field: measure
+  stated: ECM-related genes among the top 20 most significant DEGs
+  terms:
+  - measure:go_term_gene_count
+  qualifiers:
+    gene_set: top 20 most significant DEGs
+    go_term: related to the extracellular matrix
+- field: measure
+  stated: COL3A1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL3A1
+- field: measure
+  stated: FN1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: FN1
+- field: measure
+  stated: COL1A2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL1A2
+- field: measure
+  stated: COL1A1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL1A1
+- field: measure
+  stated: FBN1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: FBN1
+- field: measure
+  stated: COL6A3 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL6A3
+- field: measure
+  stated: ITGA1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGA1
+- field: measure
+  stated: NRAP expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NRAP
+- field: measure
+  stated: COL11A2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL11A2
+- field: measure
+  stated: gene set activity, GO-CC "Extracellular matrix"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Extracellular matrix"
+- field: measure
+  stated: gene set activity, GO-CC "Lysosomal lumen"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Lysosomal lumen"
+- field: measure
+  stated: gene set activity, GO-CC "Multivesicular body"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Multivesicular body"
+- field: measure
+  stated: gene set activity, GO-CC "Endolysosome"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Endolysosome"
+- field: measure
+  stated: gene set activity, GO-CC "ER to Golgi transport vesicle"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "ER to Golgi transport vesicle"
+- field: measure
+  stated: gene set activity, GO-CC "Phagocytic vesicle"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Phagocytic vesicle"
+- field: measure
+  stated: gene set activity, GO-CC "Aggresome"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Aggresome"
+- field: measure
+  stated: gene set activity, GO-CC "Kinesin complex"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Kinesin complex"
+- field: measure
+  stated: gene set activity, GO-CC "Nuclear envelope"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Nuclear envelope"
+- field: measure
+  stated: gene set activity, GO-CC "Filopodium"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Filopodium"
+- field: measure
+  stated: gene set activity, GO-CC "Immunological synapse"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Immunological synapse"
+- field: measure
+  stated: gene set activity, GO-CC "Centriole"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Centriole"
+- field: measure
+  stated: gene set activity, GO-CC "Filopodium membrane"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Filopodium membrane"
+- field: measure
+  stated: gene set activity, GO-CC "Nuclear outer membrane"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Nuclear outer membrane"
+- field: measure
+  stated: gene set activity, GO-CC "Holo TFIIH complex"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Holo TFIIH complex"
+- field: measure
+  stated: gene set activity, GO-CC "Low density lipoprotein particle"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Low density lipoprotein particle"
+- field: measure
+  stated: gene set activity, GO-CC "U1 SNRNP"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "U1 SNRNP"
+- field: measure
+  stated: gene set activity, GO-CC "Transcription factor tfiid complex"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Transcription factor tfiid complex"
+- field: measure
+  stated: gene set activity, GO-CC "RNA cap binding complex"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "RNA cap binding complex"
+- field: measure
+  stated: gene set activity, GO-CC "Cytochrome complex"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Cytochrome complex"
+- field: measure
+  stated: gene set activity, GO-CC "Muscle myosin complex"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Muscle myosin complex"
+- field: measure
+  stated: gene set activity, GO-CC "I band"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "I band"
+- field: measure
+  stated: gene set activity, GO-CC "Cell-cell contact zone"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "Cell-cell contact zone"
+- field: measure
+  stated: gene set activity, GO-CC "GABA receptor complex"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-CC "GABA receptor complex"
+- field: measure
+  stated: gene set activity, GO-BP "Negative regulation of kidney development"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Negative regulation of kidney development"
+- field: measure
+  stated: gene set activity, GO-BP "Endothelial cell development"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Endothelial cell development"
+- field: measure
+  stated: gene set activity, GO-BP "Positive regulation of protein maturation"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Positive regulation of protein maturation"
+- field: measure
+  stated: gene set activity, GO-BP "Negative regulation of myotube differentiation"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Negative regulation of myotube differentiation"
+- field: measure
+  stated: gene set activity, GO-BP "Negative regulation of epithelial cell proliferation"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Negative regulation of epithelial cell proliferation"
+- field: measure
+  stated: gene set activity, GO-BP "PDGF receptor signaling pathway"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "PDGF receptor signaling pathway"
+- field: measure
+  stated: gene set activity, GO-BP "Positive regulation of epithelial cell differentiation"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Positive regulation of epithelial cell differentiation"
+- field: measure
+  stated: gene set activity, GO-BP "Positive regulation of calcium ion transport"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Positive regulation of calcium ion transport"
+- field: measure
+  stated: gene set activity, GO-BP "Memory"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Memory"
+- field: measure
+  stated: gene set activity, GO-BP "G protein coupled receptor internalization"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "G protein coupled receptor internalization"
+- field: measure
+  stated: gene set activity, GO-BP "Cellular response to lipoprotein particle stimulus"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Cellular response to lipoprotein particle stimulus"
+- field: measure
+  stated: gene set activity, GO-BP "Phosphatidylserine acyl chain remodeling"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Phosphatidylserine acyl chain remodeling"
+- field: measure
+  stated: gene set activity, GO-BP "Anatomical structure form. involved in morphogenesis"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Anatomical structure form. involved in morphogenesis"
+- field: measure
+  stated: gene set activity, GO-BP "Neuron development"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Neuron development"
+- field: measure
+  stated: gene set activity, GO-BP "Regulation of GPCR protein signaling pathway"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Regulation of GPCR protein signaling pathway"
+- field: measure
+  stated: gene set activity, GO-BP "Regulation of establishment of planar polarity"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Regulation of establishment of planar polarity"
+- field: measure
+  stated: gene set activity, GO-BP "Spinal cord development"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Spinal cord development"
+- field: measure
+  stated: gene set activity, GO-BP "Regulation of cell activation"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Regulation of cell activation"
+- field: measure
+  stated: gene set activity, GO-BP "Positive regulation of kinase activity"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Positive regulation of kinase activity"
+- field: measure
+  stated: gene set activity, GO-BP "Mitotic cytokinesis"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Mitotic cytokinesis"
+- field: measure
+  stated: gene set activity, GO-BP "Cardiac chamber development"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Cardiac chamber development"
+- field: measure
+  stated: gene set activity, GO-BP "Neuromuscular junction development"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Neuromuscular junction development"
+- field: measure
+  stated: gene set activity, GO-BP "Forebrain neuron development"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Forebrain neuron development"
+- field: measure
+  stated: gene set activity, GO-BP "ATP-dependent chromatin remodeling"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "ATP-dependent chromatin remodeling"
+- field: measure
+  stated: gene set activity, GO-BP "Circadian rhythm"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Circadian rhythm"
+- field: measure
+  stated: gene set activity, GO-BP "Regulation of NLRP3 inflammasome complex assembly"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Regulation of NLRP3 inflammasome complex assembly"
+- field: measure
+  stated: gene set activity, GO-BP "Regulation of Golgi organization"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Regulation of Golgi organization"
+- field: measure
+  stated: gene set activity, GO-BP "Cardiac muscle adaptation"
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP "Cardiac muscle adaptation"
+- field: measure
+  stated: expression of GO-BP cardiac muscle adaptation genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-BP cardiac muscle adaptation genes
+- field: measure
+  stated: expression of GO-CC cell-cell contact zone genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-CC cell-cell contact zone genes
+- field: measure
+  stated: expression of GO-CC I band genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-CC I band genes
+- field: measure
+  stated: NPPA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NPPA
+- field: measure
+  stated: TCAP expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TCAP
+- field: measure
+  stated: HEY2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: HEY2
+- field: measure
+  stated: connexin and NaV1.5 expression
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: connexins and NaV1.5
+  note: genes of the Fig. 4d cell-cell contact zone panel read together
+- field: measure
+  stated: expression of GO-CC extracellular matrix genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-CC extracellular matrix genes
+- field: measure
+  stated: expression of GO-BP positive regulation of calcium ion transport genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-BP positive regulation of calcium ion transport genes
+- field: measure
+  stated: expression of GO-CC muscle myosin complex genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-CC muscle myosin complex genes
+- field: measure
+  stated: COL9A1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL9A1
+- field: measure
+  stated: COL12A1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL12A1
+- field: measure
+  stated: COL19A1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL19A1
+- field: measure
+  stated: COL21A1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL21A1
+- field: measure
+  stated: COL22A1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL22A1
+- field: measure
+  stated: COL5A3 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL5A3
+- field: measure
+  stated: COL11A1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL11A1
+- field: measure
+  stated: SPARC expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SPARC
+- field: measure
+  stated: TIMP1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TIMP1
+- field: measure
+  stated: expression of GO-BP regulation of lipid storage genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-BP regulation of lipid storage genes
+- field: measure
+  stated: gene set activity, GO-BP regulation of lipid storage
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP regulation of lipid storage
+- field: measure
+  stated: expression of GO-BP regulation of fat cell differentiation genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-BP regulation of fat cell differentiation genes
+- field: measure
+  stated: gene set activity, GO-BP regulation of fat cell differentiation
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: GO-BP regulation of fat cell differentiation
+- field: measure
+  stated: expression of KEGG WNT signaling pathway genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: KEGG WNT signaling pathway genes
+- field: measure
+  stated: gene set activity, KEGG WNT signaling pathway
+  terms:
+  - measure:gene_set_activity
+  qualifiers:
+    gene_set: KEGG WNT signaling pathway
+- field: measure
+  stated: PPARG expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PPARG
+- field: measure
+  stated: number of DEGs between stretch and non-stretch
+  terms:
+  - measure:differentially_expressed_gene_count
+- field: measure
+  stated: enrichment of FOXO4 recognition sequences among DEGs
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: FOXO4
+    gene_set: stretch DEGs
+- field: measure
+  stated: enrichment of NFAT recognition sequences among DEGs
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: NFAT
+    gene_set: stretch DEGs
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Response to external stimulus"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Response to external stimulus"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Positive regulation of multicellular organism process"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Positive regulation of multicellular organism process"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Positive regulation of responses to stimulus"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Positive regulation of responses to stimulus"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Tissue development"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Tissue development"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Regulation of cell proliferation"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Regulation of cell proliferation"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Regulation of immune system process"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Regulation of immune system process"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Regulation of transport"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Regulation of transport"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Defense response"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Defense response"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Ion transport"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Ion transport"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Regulations of multicellular organism development"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Regulations of multicellular organism development"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Extracellular space"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Extracellular space"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Intrinsic component of plasma membrane"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Intrinsic component of plasma membrane"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Plasma membrane region"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Plasma membrane region"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Membrane region"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Membrane region"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Golgi apparatus"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Golgi apparatus"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Golgi apparatus part"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Golgi apparatus part"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Somatodendritic compartment"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Somatodendritic compartment"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Receptor complex"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Receptor complex"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Cell body"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Cell body"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Synaptic membrane"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Synaptic membrane"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Biological adhesion"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Biological adhesion"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Cell-to-cell adhesion"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Cell-to-cell adhesion"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Inflammatory response"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Inflammatory response"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Positive regulations of stress activated protein kinase signaling
+    cascade"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Positive regulations of stress activated protein kinase signaling cascade"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Cell-cell adhesion via plasma membrane adhesion molecules"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Cell-cell adhesion via plasma membrane adhesion molecules"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Ion transmembrane transport"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Ion transmembrane transport"
+- field: measure
+  stated: GO-BP term over-representation among stretch DEGs, "Sensory reception"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-BP "Sensory reception"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Extracellular matrix"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Extracellular matrix"
+- field: measure
+  stated: GO-CC term over-representation among stretch DEGs, "Acrosomal vesicle"
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    gene_set: stretch DEGs
+    annotation: GO-CC "Acrosomal vesicle"
+- field: measure
+  stated: expression of GO-BP "Response to mechanical stimulus" genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: GO-BP "Response to mechanical stimulus" genes
+- field: measure
+  stated: KCNA1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCNA1
+- field: measure
+  stated: NRXN1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NRXN1
+- field: measure
+  stated: NTRK2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NTRK2
+- field: measure
+  stated: DCN expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: DCN
+- field: measure
+  stated: PDZD7 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PDZD7
+- field: measure
+  stated: PTGER4 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PTGER4
+- field: measure
+  stated: CRADD expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CRADD
+- field: measure
+  stated: BGLAP expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: BGLAP
+- field: measure
+  stated: CCNB1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CCNB1
+- field: measure
+  stated: JUN expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: JUN
+- field: measure
+  stated: FOSB expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: FOSB
+- field: measure
+  stated: CASP1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CASP1
+- field: measure
+  stated: DRD2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: DRD2
+- field: measure
+  stated: P2RX7 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: P2RX7
+- field: measure
+  stated: KCNA5 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCNA5
+- field: measure
+  stated: LTBR expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: LTBR
+- field: measure
+  stated: LOXHD1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: LOXHD1
+- field: measure
+  stated: '"Response to mechanical stimulus" genes that are DEGs under stretch'
+  terms:
+  - measure:go_term_gene_count
+  qualifiers:
+    gene_set: DEGs under stretch
+    go_term: GO-BP "Response to mechanical stimulus"
+- field: measure
+  stated: clean reads per sample
+  terms:
+  - measure:sequencing_read_count
+  qualifiers:
+    criterion: clean reads
+- field: measure
+  stated: PKP2 exon 12 transcript sequence
+  terms:
+  - measure:transcript_variant_detection
+  qualifiers:
+    gene: PKP2
+    region: exon 12

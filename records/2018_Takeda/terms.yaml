@@ -1,0 +1,138 @@
+record: 2018_Takeda
+vocabulary_version: 273
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: hipsc_coating:mouse_embryonic_fibroblasts
+    text: mouse embryonic fibroblast cells
+    anchor: on mouse embryonic fibroblast cells (ReproCELL)
+- add_synonym:
+    id: substrate:fn_gelatin_nanofilm
+    text: fibronectin and gelatin nanofilms
+    anchor: and fibronectin and gelatin nanofilms (FG) were coated over a single-cell surface
+- add_synonym:
+    id: preparation:intact_tissue
+    text: entire 3D-hiPSC-CT
+    anchor: The electrical potential of the entire 3D-hiPSC-CT was
+- add_synonym:
+    id: preparation:collected_medium
+    text: supernatants
+    anchor: 24 h, the supernatants were then collected
+- add_synonym:
+    id: measurement_medium:culture_medium
+    text: fresh media
+    anchor: the media were then changed to fresh media
+- add_synonym:
+    id: measure:twitch_duration
+    text: contraction–relaxation duration (CRD)
+    anchor: a significant increase in the contraction–relaxation duration (CRD)
+- add_term:
+    field: measure
+    id: measure:calcium_transient_interval
+    label: calcium transient interval
+    parent: measure:inter_beat_interval
+    dimension: time
+    definition: Time between the peaks of successive calcium transients, read from a calcium-dye recording.
+    scope: The beat interval read from calcium transients; an interval read from contraction motion, field potentials or action potentials stays on inter-beat interval, and calcium transients per minute are calcium transient frequency.
+    synonyms:
+    - text: Ca2+ peak interval
+      anchor: a significant decrease in the Ca2+ peak interval
+- standing_key:
+    measure: measure:calcium_transient_interval
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: number_of_lines
+  stated: single
+  flag:
+    kind: not a context
+    note: a quantity field holding a word code cannot parse; the paper says "the use of a single cell line of iPSCs", so the reader should write the number (1).
+- field: platform
+  stated: multilayer tissue
+  terms: [platform:cell_accumulation_tissue]
+  note: FG nanofilm-coated hiPSC-CMs accumulated as a multilayer tissue (Methods, Construction of 3D-hiPSC-CT). No synonym added, "multilayer tissue" is broader than this format. The insert qualifier is left out because the methods name either a 6.5-mm transwell or a 96-well plate.
+- field: treatment
+  stated: vehicle control
+  terms: [treatment:vehicle_not_stated]
+  qualifiers:
+    control: vehicle control
+  note: the paper names no solvent for doxorubicin, E-4031 or isoproterenol.
+- field: measure
+  stated: Oct3/4 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Oct3/4, normalised_to: GAPDH}
+- field: measure
+  stated: Nanog mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Nanog, normalised_to: GAPDH}
+- field: measure
+  stated: Lin28 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Lin28, normalised_to: GAPDH}
+- field: measure
+  stated: αMHC mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: αMHC, normalised_to: GAPDH}
+- field: measure
+  stated: cTnT mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: cTnT, normalised_to: GAPDH}
+- field: measure
+  stated: Nkx2.5 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Nkx2.5, normalised_to: GAPDH}
+- field: measure
+  stated: cTnT, α-actinin, MLC2a and MLC2v immunostaining
+  terms: [measure:cardiac_marker_panel_staining]
+  qualifiers: {markers: 'cTnT, α-actinin, MLC2a, MLC2v'}
+- field: measure
+  stated: cTnT, α-actinin and connexin43 immunostaining
+  terms: [measure:cardiac_marker_panel_staining]
+  qualifiers: {markers: 'cTnT, α-actinin, connexin43'}
+- field: measure
+  stated: MLC2v and MLC2a immunostaining
+  terms: [measure:atrial_ventricular_marker_staining]
+  qualifiers: {markers: 'MLC2v, MLC2a'}
+- field: measure
+  stated: fibronectin, laminin, collagen type I and III immunostaining
+  terms: [measure:ecm_protein_panel_staining]
+  qualifiers: {markers: 'fibronectin, laminin, collagen type I, collagen type III'}
+- field: measure
+  stated: cardiac troponin-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cardiac troponin}
+- field: measure
+  stated: vimentin-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: vimentin}
+- field: measure
+  stated: extracellular field potential
+  terms: [measure:field_potential_morphology]
+  note: a recording, not a quantity; the item's finding describes the recorded pattern (spontaneous, synchronous, regular, continuous beating), so it maps to field potential waveform morphology. No synonym, the wording is broader than this term.
+- field: measure
+  stated: LDH release
+  terms: [measure:released_protein_level]
+  qualifiers: {protein: LDH, expressed_as: normalised, normalised_to: vehicle control}
+- field: measure
+  stated: Ca2+ peak ratio
+  terms: [measure:calcium_transient_frequency]
+  note: despite the word "ratio", every value is printed per minute (e.g. 38.3 ± 2.6/min), so it counts calcium transient peaks per minute. No synonym, because another paper's "peak ratio" may be an amplitude ratio.
+- field: measure
+  stated: downstroke slope
+  terms: [measure:calcium_transient_decay_rate]
+  note: the downstroke slope of the Cal-520 Ca2+ transient (Fig. 4A, c). No synonym, the bare wording could also mean an action potential downstroke.
+- field: measure
+  stated: upstroke slope
+  terms: [measure:calcium_transient_rise_rate]
+  note: the upstroke slope of the Cal-520 Ca2+ transient (Fig. 4A, b). No synonym, the bare wording could also mean an action potential upstroke.
+- field: measure
+  stated: 90% peak width duration (PWD90)
+  terms: [measure:calcium_transient_duration]
+  qualifiers: {level: PWD90}
+  note: Ca2+ transient width at 90% (Fig. 4A, d), FDSS/µCELL.

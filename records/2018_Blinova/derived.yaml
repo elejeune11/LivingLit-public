@@ -1,0 +1,3420 @@
+# Formula agent, 2018_Blinova (instructions formulas_v3).
+record: 2018_Blinova
+formula_library_version: 104
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  ST5_pred4_model1.odds_ratio:
+    item: ST5_pred4_model1
+    formula: OR = exp(b)
+    anchor:
+      quote: Odds Ratio Estimates
+      where: Table S5
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: odds_ratio_from_logit_coefficient
+      vars:
+        OR: OR
+        b: b
+    inputs:
+      b:
+        value: ST5_pred4_model1.values.estimate
+        kind: constant
+    output: ST5_pred4_model1.values.odds_ratio
+  ST5_pred7_model1.odds_ratio:
+    item: ST5_pred7_model1
+    formula: OR = exp(b)
+    anchor:
+      quote: Odds Ratio Estimates
+      where: Table S5
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: odds_ratio_from_logit_coefficient
+      vars:
+        OR: OR
+        b: b
+    inputs:
+      b:
+        value: ST5_pred7_model1.values.estimate
+        kind: constant
+    output: ST5_pred7_model1.values.odds_ratio
+  ST5_pred1_model1.odds_ratio_a:
+    item: ST5_pred1_model1
+    formula: OR = exp(b)
+    anchor:
+      quote: Odds Ratio Estimates
+      where: Table S5
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: odds_ratio_from_logit_coefficient
+      vars:
+        OR: OR
+        b: b
+    inputs:
+      b:
+        value: ST5_pred1_model1.values.estimate_a
+        kind: constant
+    output: ST5_pred1_model1.values.odds_ratio_a
+  ST5_pred1_model1.odds_ratio_o:
+    item: ST5_pred1_model1
+    formula: OR = exp(b)
+    anchor:
+      quote: Odds Ratio Estimates
+      where: Table S5
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: odds_ratio_from_logit_coefficient
+      vars:
+        OR: OR
+        b: b
+    inputs:
+      b:
+        value: ST5_pred1_model1.values.estimate_o
+        kind: constant
+    output: ST5_pred1_model1.values.odds_ratio_o
+  ST5_celltype_model2.odds_ratio:
+    item: ST5_celltype_model2
+    formula: OR = exp(b)
+    anchor:
+      quote: Odds Ratio Estimates
+      where: Table S5
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: odds_ratio_from_logit_coefficient
+      vars:
+        OR: OR
+        b: b
+    inputs:
+      b:
+        value: ST5_celltype_model2.values.estimate
+        kind: constant
+    output: ST5_celltype_model2.values.odds_ratio
+    alternatives:
+    - label: effect (deviation) coding of the two-level cell type
+      formula: OR = exp(2*b)
+      note: not stated; with cell type coded +1/-1 the odds ratio between the two levels is exp(2b)
+    note: The table labels the row 'Cell_Type (AXG vs CDI)'; Figure S1 enters cell type as 0 in Formula (2), i.e. a 0/1 indicator,
+      under which the odds ratio is exp(b).
+  ST5_celltype_model2.or_ci_low:
+    item: ST5_celltype_model2
+    formula: lo = exp(b - 1.959964*se)
+    anchor:
+      quote: 95% Wald
+      where: Table S5, Model 2
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: wald_ci_odds_ratio
+      vars:
+        lo: lo
+        b: b
+        se: se
+    inputs:
+      b:
+        value: ST5_celltype_model2.values.estimate
+        kind: constant
+      se:
+        printed: '0.1094'
+        unit: logit
+        anchor:
+          quote: Cell_Type            Cor.4U                    0.2211              0.1094          4.0855       0.0433
+          where: Table S5, Model 2
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST5_celltype_model2.values.ci_low
+    alternatives:
+    - label: effect (deviation) coding of the two-level cell type
+      formula: lo = exp(2*(b - 1.959964*se))
+  ST5_celltype_model2.or_ci_high:
+    item: ST5_celltype_model2
+    formula: hi = exp(b + 1.959964*se)
+    anchor:
+      quote: 95% Wald
+      where: Table S5, Model 2
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: wald_ci_odds_ratio
+      vars:
+        hi: hi
+        b: b
+        se: se
+    inputs:
+      b:
+        value: ST5_celltype_model2.values.estimate
+        kind: constant
+      se:
+        printed: '0.1094'
+        unit: logit
+        anchor:
+          quote: Cell_Type            Cor.4U                    0.2211              0.1094          4.0855       0.0433
+          where: Table S5, Model 2
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST5_celltype_model2.values.ci_high
+    alternatives:
+    - label: effect (deviation) coding of the two-level cell type
+      formula: hi = exp(2*(b + 1.959964*se))
+  ST5_somers1.from_auc_table:
+    item: ST5_somers1
+    formula: D = 2*c - 1
+    anchor:
+      quote: Concordance indices (Somers' deltas [Somers' D], a measure of ordinal association
+      where: Results, Modeling of Drug Proarrhythmic Potential Based on Its hiPSC-CM Effects
+    library:
+      formula: somers_d_from_c
+      vars:
+        D: D
+        c: c
+    inputs:
+      c:
+        value: ST5_auc1.values.auc_table
+        kind: constant
+    output: ST5_somers1.values.somers_table
+    note: 'Model 1: Somers'' D from the table''s AUC (c index); the paper names Somers'' D a concordance index.'
+  ST5_somers1.from_auc_text:
+    item: ST5_somers1
+    formula: D = 2*c - 1
+    anchor:
+      quote: Concordance indices (Somers' deltas [Somers' D], a measure of ordinal association
+      where: Results, Modeling of Drug Proarrhythmic Potential Based on Its hiPSC-CM Effects
+    library:
+      formula: somers_d_from_c
+      vars:
+        D: D
+        c: c
+    inputs:
+      c:
+        value: ST5_auc1.values.auc_text
+        kind: constant
+    output: ST5_somers1.values.somers_text
+    note: 'Model 1: Somers'' D from the text''s AUC (c index); the paper names Somers'' D a concordance index.'
+  ST5_somers2.from_auc_table:
+    item: ST5_somers2
+    formula: D = 2*c - 1
+    anchor:
+      quote: Concordance indices (Somers' deltas [Somers' D], a measure of ordinal association
+      where: Results, Modeling of Drug Proarrhythmic Potential Based on Its hiPSC-CM Effects
+    library:
+      formula: somers_d_from_c
+      vars:
+        D: D
+        c: c
+    inputs:
+      c:
+        value: ST5_auc2.values.auc_table
+        kind: constant
+    output: ST5_somers2.values.somers_table
+    note: 'Model 2: Somers'' D from the table''s AUC (c index); the paper names Somers'' D a concordance index.'
+  ST5_somers2.from_auc_text:
+    item: ST5_somers2
+    formula: D = 2*c - 1
+    anchor:
+      quote: Concordance indices (Somers' deltas [Somers' D], a measure of ordinal association
+      where: Results, Modeling of Drug Proarrhythmic Potential Based on Its hiPSC-CM Effects
+    library:
+      formula: somers_d_from_c
+      vars:
+        D: D
+        c: c
+    inputs:
+      c:
+        value: ST5_auc2.values.auc_text
+        kind: constant
+    output: ST5_somers2.values.somers_text
+    note: 'Model 2: Somers'' D from the text''s AUC (c index); the paper names Somers'' D a concordance index.'
+  ST5_somers1.from_pairs:
+    item: ST5_somers1
+    formula: D = pc - pd
+    anchor:
+      quote: Association of Predicted Probabilities and
+      where: Table S5, Model 1
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: rank_concordance_indices
+      vars:
+        D: D
+        pc: pc
+        pd: pd
+    inputs:
+      pc:
+        printed: '87.2'
+        unit: '%'
+        anchor:
+          quote: Percent Concordant                  87.2     Somers' D                           0.744
+          where: Table S5, Model 1
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      pd:
+        printed: '12.8'
+        unit: '%'
+        anchor:
+          quote: Percent Discordant                  12.8     Gamma                               0.744
+          where: Table S5, Model 1
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST5_somers1.values.somers_table
+  ST5_auc1.from_pairs:
+    item: ST5_auc1
+    formula: c = pc + (1 - pc - pd)/2
+    anchor:
+      quote: Association of Predicted Probabilities and
+      where: Table S5, Model 1
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: rank_concordance_indices
+      vars:
+        c: c
+        pc: pc
+        pd: pd
+    inputs:
+      pc:
+        printed: '87.2'
+        unit: '%'
+        anchor:
+          quote: Percent Concordant                  87.2     Somers' D                           0.744
+          where: Table S5, Model 1
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      pd:
+        printed: '12.8'
+        unit: '%'
+        anchor:
+          quote: Percent Discordant                  12.8     Gamma                               0.744
+          where: Table S5, Model 1
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST5_auc1.values.auc_table
+    note: The c index (AUC) as concordant pairs plus half the tied pairs; percent tied is printed as 0.
+  ST5_somers2.from_pairs:
+    item: ST5_somers2
+    formula: D = pc - pd
+    anchor:
+      quote: Association of Predicted Probabilities and
+      where: Table S5, Model 2
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: rank_concordance_indices
+      vars:
+        D: D
+        pc: pc
+        pd: pd
+    inputs:
+      pc:
+        printed: '81.7'
+        unit: '%'
+        anchor:
+          quote: Percent Concordant                          81.7   Somers' D          0.637
+          where: Table S5, Model 2
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      pd:
+        printed: '18.0'
+        unit: '%'
+        anchor:
+          quote: Percent Discordant                          18.0   Gamma              0.638
+          where: Table S5, Model 2
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST5_somers2.values.somers_table
+  ST5_auc2.from_pairs:
+    item: ST5_auc2
+    formula: c = pc + (1 - pc - pd)/2
+    anchor:
+      quote: Association of Predicted Probabilities and
+      where: Table S5, Model 2
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: rank_concordance_indices
+      vars:
+        c: c
+        pc: pc
+        pd: pd
+    inputs:
+      pc:
+        printed: '81.7'
+        unit: '%'
+        anchor:
+          quote: Percent Concordant                          81.7   Somers' D          0.637
+          where: Table S5, Model 2
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      pd:
+        printed: '18.0'
+        unit: '%'
+        anchor:
+          quote: Percent Discordant                          18.0   Gamma              0.638
+          where: Table S5, Model 2
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST5_auc2.values.auc_table
+    note: The c index (AUC) as concordant pairs plus half the tied pairs; percent tied is printed as 0.2.
+  ST6_average.row_mean_site1:
+    item: ST6_average
+    group: site1
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.75'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.89'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.77'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.90'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.73'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.94'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.94'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site1_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site1
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site1:
+    item: ST6_average
+    group: site1
+    formula: m = (r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r2
+        a2: r3
+        a3: r4
+        a4: r5
+        a5: r6
+        a6: r7
+        a7: r8
+        a8: r9
+        a9: r10
+        m: m
+    inputs:
+      r2:
+        printed: '0.75'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.89'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.77'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.90'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.73'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.94'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.94'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 1           1    0.75     0.89    0.77    0.90     0.73    0.94      0.95    0.94       0.92      0.88
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site1_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site2:
+    item: ST6_average
+    group: site2
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.75'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.37'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.70'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site2_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site2
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site2:
+    item: ST6_average
+    group: site2
+    formula: m = (r1 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r1
+        a2: r3
+        a3: r4
+        a4: r5
+        a5: r6
+        a6: r7
+        a7: r8
+        a8: r9
+        a9: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.75'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.37'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.70'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site2_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site3:
+    item: ST6_average
+    group: site3
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.89'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.46'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.74'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site3_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site3
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site3:
+    item: ST6_average
+    group: site3
+    formula: m = (r1 + r2 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r1
+        a2: r2
+        a3: r4
+        a4: r5
+        a5: r6
+        a6: r7
+        a7: r8
+        a8: r9
+        a9: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.89'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.46'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.74'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 3        0.89    0.63        1    0.46    0.78     0.78    0.74      0.78    0.78       0.78      0.76
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site3_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site4:
+    item: ST6_average
+    group: site4
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.77'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.37'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.46'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.61'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.74'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.80'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.76'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.79'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site4_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site4
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site4:
+    item: ST6_average
+    group: site4
+    formula: m = (r1 + r2 + r3 + r5 + r6 + r7 + r8 + r9 + r10)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r5
+        a5: r6
+        a6: r7
+        a7: r8
+        a8: r9
+        a9: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.77'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.37'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.46'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.61'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.74'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.80'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.76'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.79'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site4_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site5:
+    item: ST6_average
+    group: site5
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.90'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.88'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.71'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.80'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.90'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site5_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site5
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site5:
+    item: ST6_average
+    group: site5
+    formula: m = (r1 + r2 + r3 + r4 + r6 + r7 + r8 + r9 + r10)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r6
+        a6: r7
+        a7: r8
+        a8: r9
+        a9: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.90'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.88'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.71'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.80'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.90'
+        unit: dimensionless
+        anchor:
+          quote: 5        0.90    0.66     0.78    0.66        1    0.88    0.71      0.92    0.80       0.90      0.82
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site5_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site6:
+    item: ST6_average
+    group: site6
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.73'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.61'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.88'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.79'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.81'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.69'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site6_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site6
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site6:
+    item: ST6_average
+    group: site6
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r7 + r8 + r9 + r10)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r7
+        a7: r8
+        a8: r9
+        a9: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.73'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.61'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.88'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.79'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.81'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.69'
+        unit: dimensionless
+        anchor:
+          quote: 6        0.73    0.78     0.78    0.61    0.88        1    0.79      0.81    0.78       0.69      0.78
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site6_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site7:
+    item: ST6_average
+    group: site7
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.94'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.70'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.74'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.74'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.71'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.79'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.89'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.91'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site7_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site7
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site7:
+    item: ST6_average
+    group: site7
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r8 + r9 + r10)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r8
+        a8: r9
+        a9: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.94'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.70'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.74'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.74'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.71'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.79'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.89'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.91'
+        unit: dimensionless
+        anchor:
+          quote: 7        0.94    0.70     0.74    0.74    0.71     0.79       1      0.89    0.92       0.91      0.83
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site7_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site8:
+    item: ST6_average
+    group: site8
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.80'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.81'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.89'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site8_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site8
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site8:
+    item: ST6_average
+    group: site8
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r9 + r10)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r9
+        a9: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.80'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.81'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.89'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 8        0.95    0.67     0.78    0.80    0.92     0.81    0.89         1    0.95       0.95      0.87
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site8_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site9:
+    item: ST6_average
+    group: site9
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.94'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.76'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.80'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site9_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site9
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site9:
+    item: ST6_average
+    group: site9
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r10)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.94'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.76'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.80'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 9        0.94    0.67     0.78    0.76    0.80     0.78    0.92      0.95       1       0.92      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site9_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site10:
+    item: ST6_average
+    group: site10
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.79'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.90'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.69'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.91'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site10_table
+    alternatives:
+    - label: mean of the nine cross-site coefficients (self-correlation of 1 excluded)
+      note: run as derivation ST6_average.offdiagonal_mean_site10
+    note: Which cells the 'Average' column averages is not stated; this reading takes the whole printed row, including the
+      site's correlation with itself (1).
+  ST6_average.offdiagonal_mean_site10:
+    item: ST6_average
+    group: site10
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9)/9
+    anchor:
+      quote: Test Site       1        2       3       4        5       6       7         8       9         10   Average
+      where: Table S6
+      file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+      kind: table cell
+    library:
+      formula: mean_of_nine
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        m: m
+    inputs:
+      r1:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.79'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.90'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.69'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.91'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.95'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.92'
+        unit: dimensionless
+        anchor:
+          quote: 10        0.92    0.63     0.78    0.79    0.90     0.69    0.91      0.95    0.92          1      0.85
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site10_table
+    note: 'Labelled alternative to row_mean: the site''s own correlation (1) left out.'
+  ST6_average.row_mean_site2_text:
+    item: ST6_average
+    group: site2
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: while sites 2 and 4 had lower correlation coefficients (69% and 70%,
+      where: Discussion
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.75'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '0.37'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.78'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.70'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.67'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.63'
+        unit: dimensionless
+        anchor:
+          quote: 2        0.75        1    0.63    0.37    0.66     0.78    0.70      0.67    0.67       0.63      0.69
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site2_text
+    alternatives: []
+    note: The Discussion's percentage for the same average, rebuilt from the Table S6 row.
+  ST6_average.row_mean_site4_text:
+    item: ST6_average
+    group: site4
+    formula: m = (r1 + r2 + r3 + r4 + r5 + r6 + r7 + r8 + r9 + r10)/10
+    anchor:
+      quote: while sites 2 and 4 had lower correlation coefficients (69% and 70%,
+      where: Discussion
+    library:
+      formula: mean_of_ten
+      vars:
+        a1: r1
+        a2: r2
+        a3: r3
+        a4: r4
+        a5: r5
+        a6: r6
+        a7: r7
+        a8: r8
+        a9: r9
+        a10: r10
+        m: m
+    inputs:
+      r1:
+        printed: '0.77'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r2:
+        printed: '0.37'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r3:
+        printed: '0.46'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r4:
+        printed: '1'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r5:
+        printed: '0.66'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r6:
+        printed: '0.61'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r7:
+        printed: '0.74'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r8:
+        printed: '0.80'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r9:
+        printed: '0.76'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+      r10:
+        printed: '0.79'
+        unit: dimensionless
+        anchor:
+          quote: 4        0.77    0.37     0.46       1    0.66     0.61    0.74      0.80    0.76       0.79      0.70
+          where: Table S6
+          file: NIHMS1508943-supplement-Supplemental_Figures_and_Tables.pdf
+          kind: table cell
+        kind: constant
+    output: ST6_average.values.average_site4_text
+    alternatives: []
+    note: The Discussion's percentage for the same average, rebuilt from the Table S6 row.
+assumptions:
+  ST5_celltype_model2.or_ci_low:
+    model: wald_ci_odds_ratio
+    assumptions:
+      maximum likelihood estimate approximately normal (large sample):
+        reported:
+          pairs: Pairs                                      57675   cAUC               0.819
+      odds ratio for a one-unit change (or a 0/1 indicator):
+        reported: not stated
+  ST5_celltype_model2.or_ci_high:
+    model: wald_ci_odds_ratio
+    assumptions:
+      maximum likelihood estimate approximately normal (large sample):
+        reported:
+          pairs: Pairs                                      57675   cAUC               0.819
+      odds ratio for a one-unit change (or a 0/1 indicator):
+        reported: not stated
+bounds:
+- item: ST5_auc1
+  value: ST5_auc1.values.auc_table
+  formula: fraction_bounds
+- item: ST5_auc1
+  value: ST5_auc1.values.auc_text
+  formula: fraction_bounds
+- item: ST5_auc2
+  value: ST5_auc2.values.auc_table
+  formula: fraction_bounds
+- item: ST5_auc2
+  value: ST5_auc2.values.auc_text
+  formula: fraction_bounds
+- item: TXT1_bootstrap_model1
+  value: TXT1_bootstrap_model1.values.original_auc
+  formula: fraction_bounds
+- item: TXT1_bootstrap_model1
+  value: TXT1_bootstrap_model1.values.resampled_auc
+  formula: fraction_bounds
+- item: TXT1_crossvalidation_model1
+  value: TXT1_crossvalidation_model1.values.original_auc
+  formula: fraction_bounds
+- item: TXT1_crossvalidation_model1
+  value: TXT1_crossvalidation_model1.values.validated_auc
+  formula: fraction_bounds
+- item: TXT1_bootstrap_model2
+  value: TXT1_bootstrap_model2.values.original_auc
+  formula: fraction_bounds
+- item: TXT1_bootstrap_model2
+  value: TXT1_bootstrap_model2.values.resampled_auc
+  formula: fraction_bounds
+- item: TXT1_threshold_model1
+  value: TXT1_threshold_model1.values.specificity
+  formula: fraction_bounds
+- item: TXT1_threshold_model1
+  value: TXT1_threshold_model1.values.sensitivity
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.amd_icell2_c06
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.amd_icell2_c07
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.amd_icell2_c08
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.axn_cor4u_c06
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.axn_cor4u_c07
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.axn_cor4u_c08
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.axn_icell2_c06
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.axn_icell2_c07
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.axn_icell2_c08
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.cly_cor4u_c06
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.cly_cor4u_c07
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.cly_cor4u_c08
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.cly_icell2_c06
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.cly_icell2_c07
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.cly_icell2_c08
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.ecr_cor4u_c06
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.ecr_cor4u_c07
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.ecr_cor4u_c08
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.ecr_icell2_c06
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.ecr_icell2_c07
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.ecr_icell2_c08
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.mcs_cor4u_c06
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.mcs_cor4u_c07
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.mcs_cor4u_c08
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.mcs_icell2_c06
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.mcs_icell2_c07
+  formula: fraction_bounds
+- item: ST8_low_risk
+  value: ST8_low_risk.values.mcs_icell2_c08
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.amd_icell2_c06
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.amd_icell2_c07
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.amd_icell2_c08
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.axn_cor4u_c06
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.axn_cor4u_c07
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.axn_cor4u_c08
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.axn_icell2_c06
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.axn_icell2_c07
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.axn_icell2_c08
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.cly_cor4u_c06
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.cly_cor4u_c07
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.cly_cor4u_c08
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.cly_icell2_c06
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.cly_icell2_c07
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.cly_icell2_c08
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.ecr_cor4u_c06
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.ecr_cor4u_c07
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.ecr_cor4u_c08
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.ecr_icell2_c06
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.ecr_icell2_c07
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.ecr_icell2_c08
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.mcs_cor4u_c06
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.mcs_cor4u_c07
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.mcs_cor4u_c08
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.mcs_icell2_c06
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.mcs_icell2_c07
+  formula: fraction_bounds
+- item: ST8_high_or_intermediate_risk
+  value: ST8_high_or_intermediate_risk.values.mcs_icell2_c08
+  formula: fraction_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site1_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site2_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site3_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site4_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site5_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site6_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site7_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site8_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site9_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site10_table
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site2_text
+  formula: correlation_coefficient_bounds
+- item: ST6_average
+  value: ST6_average.values.average_site4_text
+  formula: correlation_coefficient_bounds
+- item: ST6_sites2and4
+  value: ST6_sites2and4.values.pair_table
+  formula: correlation_coefficient_bounds
+- item: ST6_sites2and4
+  value: ST6_sites2and4.values.pair_text
+  formula: correlation_coefficient_bounds
+- item: ST6_most_sites
+  value: ST6_most_sites.values.range_low_text
+  formula: correlation_coefficient_bounds
+- item: ST6_most_sites
+  value: ST6_most_sites.values.range_high_text
+  formula: correlation_coefficient_bounds
+- item: ST5_somers1
+  value: ST5_somers1.values.somers_table
+  formula: correlation_coefficient_bounds
+- item: ST5_somers1
+  value: ST5_somers1.values.somers_text
+  formula: correlation_coefficient_bounds
+- item: ST5_somers2
+  value: ST5_somers2.values.somers_table
+  formula: correlation_coefficient_bounds
+- item: ST5_somers2
+  value: ST5_somers2.values.somers_text
+  formula: correlation_coefficient_bounds
+proposals:
+- formula: odds_ratio_from_logit_coefficient
+  kind: definition
+  statement: In a logistic (logit-link) regression, the odds ratio for a one-unit increase of a predictor, or between a level
+    coded 1 and the reference level coded 0, is the exponential of its coefficient.
+  equations:
+  - OR = exp(b)
+  variables:
+    OR: dimensionless
+    b: dimensionless
+  does_not_apply: a two-level factor in effect (deviation, +1/-1) coding, where the odds ratio between the levels is exp(2b);
+    a log-linear or probit coefficient; a change of more than one unit
+  tests:
+  - given:
+      b: 0.0
+    expect:
+      OR: 1.0
+  - given:
+      b: 0.6931471805599453
+    expect:
+      OR: 2.0
+  - given:
+      b: 0.2
+    does_not_apply: effect coding gives exp(0.4) = 1.4918, not exp(0.2) = 1.2214
+  cites:
+    text: Hosmer DW, Lemeshow S, Sturdivant RX (2013). Applied Logistic Regression, 3rd ed. Wiley. Section 3.3 (dichotomous
+      independent variable) and Section 1.4 (confidence interval estimation)
+    quote: the odds ratio is OR = e^{beta_1}
+- formula: wald_ci_odds_ratio
+  kind: model
+  statement: The 95 % Wald confidence limits of an odds ratio are the exponentials of the coefficient minus and plus 1.96
+    standard errors.
+  equations:
+  - lo = exp(b - 1.959964*se)
+  - hi = exp(b + 1.959964*se)
+  variables:
+    lo: dimensionless
+    hi: dimensionless
+    b: dimensionless
+    se: dimensionless
+  assumes:
+  - maximum likelihood estimate approximately normal (large sample)
+  - odds ratio for a one-unit change (or a 0/1 indicator)
+  does_not_apply: profile-likelihood or exact limits; effect-coded factors (limits exp(2(b -/+ 1.96 se))); other confidence
+    levels
+  tests:
+  - given:
+      b: 0.0
+      se: 0.5
+    expect:
+      lo: 0.37531785451197963
+      hi: 2.6644082821487016
+  - given:
+      b: 0.5
+      se: 0.1
+    expect:
+      lo: 1.3552739350670557
+      hi: 2.005706564647059
+  - given:
+      b: 0.5
+      se: 0.1
+    does_not_apply: 'a 90 % interval uses 1.645: lower limit 1.3986, not 1.3553'
+  cites:
+    text: Hosmer DW, Lemeshow S, Sturdivant RX (2013). Applied Logistic Regression, 3rd ed. Wiley. Section 3.3 (dichotomous
+      independent variable) and Section 1.4 (confidence interval estimation)
+    quote: the endpoints of a 100(1 - alpha)% confidence interval for the odds ratio are exp[beta_1 +/- z_{1-alpha/2} x SE(beta_1)]
+- formula: rank_concordance_indices
+  kind: definition
+  statement: Over all pairs of observations with different outcomes, Somers' D is the fraction of concordant pairs minus the
+    fraction of discordant pairs, and the c index (area under the ROC curve) is the fraction of concordant pairs plus half
+    the fraction of tied pairs.
+  equations:
+  - D = pc - pd
+  - c = pc + (1 - pc - pd)/2
+  variables:
+    D: dimensionless
+    c: dimensionless
+    pc: dimensionless
+    pd: dimensionless
+  does_not_apply: Goodman-Kruskal gamma, (pc - pd)/(pc + pd), and Kendall's tau-a, which count pairs differently when ties
+    exist
+  tests:
+  - given:
+      pc: 0.8
+      pd: 0.1
+    expect:
+      D: 0.7
+      c: 0.85
+  - given:
+      pc: 0.6
+      pd: 0.4
+    expect:
+      D: 0.2
+      c: 0.6
+  - given:
+      pc: 0.8
+      pd: 0.1
+    does_not_apply: gamma is 0.7/0.9 = 0.778, not Somers' D 0.7
+  cites:
+    text: 'SAS/STAT User''s Guide, The LOGISTIC Procedure: Rank Correlation of Observed Responses'
+    quote: c = (nc + 0.5(t - nc - nd))/t; Somers' D = (nc - nd)/t
+    url: https://documentation.sas.com/doc/en/statug/latest/statug_logistic_details32.htm
+- formula: somers_d_from_c
+  kind: derived
+  statement: Somers' D equals twice the c index (area under the ROC curve) minus one.
+  equations:
+  - D = 2*c - 1
+  variables:
+    D: dimensionless
+    c: dimensionless
+    pc: dimensionless
+    pd: dimensionless
+  uses:
+  - formula: rank_concordance_indices
+    subs:
+      D: D
+      c: c
+      pc: pc
+      pd: pd
+  does_not_apply: Goodman-Kruskal gamma or Kendall's tau-a; an AUC computed by a different rule for ties
+  tests:
+  - given:
+      c: 0.872
+    expect:
+      D: 0.744
+  - given:
+      c: 0.5
+    expect:
+      D: 0.0
+  - given:
+      c: 0.85
+    does_not_apply: D is 0.7, not the c index 0.85 itself
+- formula: mean_of_nine
+  kind: derived
+  statement: The mean of nine values is a ninth of their sum.
+  equations:
+  - m = (a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8 + a9)/9
+  variables:
+    m: D
+    a1: D
+    a2: D
+    a3: D
+    a4: D
+    a5: D
+    a6: D
+    a7: D
+    a8: D
+    a9: D
+    t: D
+    n: count
+  assumes:
+  - n = 9
+  uses:
+  - formula: sum_of_nine_parts
+    subs:
+      t: t
+      a1: a1
+      a2: a2
+      a3: a3
+      a4: a4
+      a5: a5
+      a6: a6
+      a7: a7
+      a8: a8
+      a9: a9
+  - formula: mean_def
+    subs:
+      m: m
+      S: t
+      n: n
+  does_not_apply: a weighted mean, a median, or a different number of values
+  tests:
+  - given:
+      a1: 1.0
+      a2: 2.0
+      a3: 3.0
+      a4: 4.0
+      a5: 5.0
+      a6: 6.0
+      a7: 7.0
+      a8: 8.0
+      a9: 9.0
+    expect:
+      m: 5.0
+  - given:
+      a1: 1.0
+      a2: 2.0
+      a3: 3.0
+      a4: 4.0
+      a5: 5.0
+      a6: 6.0
+      a7: 7.0
+      a8: 8.0
+      a9: 9.0
+    does_not_apply: the mean of ten values including a tenth of 10 is 5.5, not 5
+- formula: mean_of_ten
+  kind: derived
+  statement: The mean of ten values is a tenth of their sum.
+  equations:
+  - m = (a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8 + a9 + a10)/10
+  variables:
+    m: D
+    a1: D
+    a2: D
+    a3: D
+    a4: D
+    a5: D
+    a6: D
+    a7: D
+    a8: D
+    a9: D
+    a10: D
+    t: D
+    n: count
+  assumes:
+  - n = 10
+  uses:
+  - formula: sum_of_ten_parts
+    subs:
+      t: t
+      a1: a1
+      a2: a2
+      a3: a3
+      a4: a4
+      a5: a5
+      a6: a6
+      a7: a7
+      a8: a8
+      a9: a9
+      a10: a10
+  - formula: mean_def
+    subs:
+      m: m
+      S: t
+      n: n
+  does_not_apply: a weighted mean, a median, or a different number of values
+  tests:
+  - given:
+      a1: 1.0
+      a2: 2.0
+      a3: 3.0
+      a4: 4.0
+      a5: 5.0
+      a6: 6.0
+      a7: 7.0
+      a8: 8.0
+      a9: 9.0
+      a10: 10.0
+    expect:
+      m: 5.5
+  - given:
+      a1: 1.0
+      a2: 2.0
+      a3: 3.0
+      a4: 4.0
+      a5: 5.0
+      a6: 6.0
+      a7: 7.0
+      a8: 8.0
+      a9: 9.0
+      a10: 10.0
+    does_not_apply: the mean of the first nine values is 5, not 5.5
+- formula: correlation_coefficient_bounds
+  kind: bound
+  statement: A correlation or rank-association coefficient (Pearson r, Somers' D) lies between -1 and 1.
+  equations:
+  - r >= -1
+  - r <= 1
+  variables:
+    r: dimensionless
+  does_not_apply: a covariance, a regression slope, or an R-squared reported as a percentage of variance
+  tests:
+  - given:
+      r: 0.37
+  - given:
+      r: -0.5
+  - given:
+      r: 1.4
+    does_not_apply: a regression slope of 1.4 is not a correlation coefficient
+  cites:
+    text: NIST/SEMATECH e-Handbook of Statistical Methods, 7.1.6 What are outliers / correlation; Pearson's correlation coefficient
+    quote: The correlation coefficient ... takes values between -1 and +1
+    url: https://www.itl.nist.gov/div898/handbook/

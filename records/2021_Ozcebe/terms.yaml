@@ -1,0 +1,264 @@
+record: 2021_Ozcebe
+vocabulary_version: 160
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context
+- add_synonym:
+    id: preparation:decellularized_tissue
+    text: decellularized
+    anchor: tissues both in native and decellularized forms
+- add_synonym:
+    id: preparation:live_cells
+    text: cells in culture
+    anchor: Cells in culture were washed with PBS
+- add_term:
+    field: replating_coating
+    id: replating_coating:decellularized_heart_ecm
+    label: decellularized heart ECM
+    parent: null
+    definition: Extracellular matrix from decellularized heart tissue, solubilized and coated onto the culture surface before the cells are seeded.
+    scope: A coating made from a decellularized native heart matrix (donor age and species as qualifiers); not a single purified matrix protein (fibronectin, laminin, collagen I) and not a basement-membrane extract (Matrigel, Geltrex).
+    synonyms:
+    - text: decellularized heart ECMs
+      anchor: We seeded these aged cells and their controls (1-2-month-old young cells) on decellularized heart ECMs
+    qualifiers:
+      mouse age:
+        dimension: time
+      concentration:
+        dimension: concentration
+- adopt_own:
+    field: treatment
+    id: treatment:simulated_ischemia_reperfusion
+    label: simulated ischemia/reperfusion
+    parent: treatment:simulated_ischemia
+    definition: An in vitro exposure mimicking ischemia (low oxygen, often without glucose) followed by a return to normoxic medium that mimics reperfusion, each for a stated time.
+    scope: Ischemia followed by a reperfusion phase; ischemia-mimicking exposure without a reperfusion phase stays on the parent.
+    lookup: lookup chebi 'ischemia', 'reperfusion' and 'hypoxia' found no matching entity; an exposure regime, not a compound
+    synonyms:
+    - text: ischemia/reperfusion injury
+      anchor: Ischemia/reperfusion injury experiment
+    qualifiers:
+      ischemia:
+        dimension: time
+      reperfusion:
+        dimension: time
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:contractile_velocity
+    text: maximum beating velocity
+    anchor: beating with almost 3 times higher maximum beating velocity than the
+- add_synonym:
+    id: measure:contractile_velocity
+    text: beating velocity
+    anchor: The beating velocity, however, did not show any
+- add_synonym:
+    id: measure:cell_viability
+    text: cell survival rate
+    anchor: Quantification of (B) cell survival rate calculated as live cell percentage
+- add_synonym:
+    id: measure:lipofuscin_granules
+    text: lipofuscin accumulation
+    anchor: Lipofuscin accumulation was quantified
+- add_term:
+    field: measure
+    id: measure:lipofuscin_area_fraction
+    label: lipofuscin-covered area fraction
+    parent: measure:lipofuscin_granules
+    dimension: dimensionless
+    definition: Share of the imaged area covered by lipofuscin droplets stained with a lipofuscin stain such as Sudan black B.
+    scope: A quantified lipofuscin-stained area; presence or qualitative amount of lipofuscin granules stays on the parent.
+    synonyms:
+    - text: lipofuscin covered area
+      anchor: where lipofuscin covered area was significantly larger on the aged ECM
+- add_term:
+    field: measure
+    id: measure:cytochrome_c_release
+    label: cytochrome c release
+    parent: null
+    dimension: dimensionless
+    definition: Release of cytochrome c from mitochondria into the cytosol, an early step of apoptosis, read from cytochrome c staining of cells.
+    scope: Mitochondrial cytochrome c release as an apoptosis readout; caspase activity is caspase activation, cells positive for cleaved caspase-3 are marker-positive cells, and a dead-cell share is cell death.
+    synonyms:
+    - text: Cytochrome C release
+      anchor: (C) ROS generation, (D) Cytochrome C release, and (E) apoptotic
+- standing_key:
+    measure: measure:lipofuscin_area_fraction
+    value:
+      must_match: [platform@1, preparation, method, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cytochrome_c_release
+    value:
+      must_match: [platform@1, preparation, method, incubator_atmosphere, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: preparation
+  stated: native
+  terms: [preparation:excised_tissue_sample]
+  note: native (not decellularized) mouse heart tissue, the counterpart of the decellularized groups; no synonym added because "native" alone is broader than an excised sample
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: cTnT-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: cell size and shape
+  flag: {kind: several measures, note: size (cell area) and shape (cell morphology) are two measures in one value}
+- field: measure
+  stated: Ki67-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: Ki67}
+- field: measure
+  stated: Ki67-positive cell percentage
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: Ki67}
+- field: measure
+  stated: SA β-gal activity
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: senescence-associated β-galactosidase}
+  note: staining for SA β-gal activity read as presence in cells; the lipofuscin term's scope sends SA β-gal-positive cells here
+- field: measure
+  stated: lipofuscin accumulation rate
+  terms: [measure:lipofuscin_granules]
+  note: the paper does not say what the "rate" is (r = 0.85 with chronological aging); mapped to the broader lipofuscin term
+- field: measure
+  stated: nuclei after decellularization
+  terms: [measure:nuclear_stain_presence]
+  qualifiers: {stain: hematoxylin & eosin}
+- field: measure
+  stated: collagen abundance and unit fiber thickness
+  flag: {kind: several measures, note: collagen abundance and collagen fibre thickness are two measures in one value}
+- field: measure
+  stated: relative abundance of structural ECM proteins (collagen I, collagen IV, laminin)
+  terms: [measure:matrisome_share]
+  qualifiers: {component: 'collagen I, collagen IV, laminin'}
+  note: Fig. 2B legend "relative percentage of the most ... abundant proteins detected by mass spectroscopy"
+- field: measure
+  stated: relative abundance of fibrillin-1 and periostin
+  terms: [measure:matrisome_share]
+  qualifiers: {component: 'fibrillin-1, periostin'}
+- field: measure
+  stated: relative abundance of fibronectin, elastin, emilin-1 and fibulin-5
+  terms: [measure:matrisome_share]
+  qualifiers: {component: 'fibronectin, elastin, emilin-1, fibulin-5'}
+- field: measure
+  stated: relative cytokine content
+  terms: [measure:protein_level]
+  note: cytokine array of decellularized ECM extracts; the cytokines differ by item and are named in each finding, so no protein qualifier is set
+- field: measure
+  stated: relative expression of cellular stress related proteins
+  terms: [measure:protein_class_abundance]
+  qualifiers: {protein_class: cellular stress related proteins, summary: per-protein spot pixel density (heat map)}
+- field: measure
+  stated: stress related protein expression
+  terms: [measure:protein_class_abundance]
+  qualifiers: {protein_class: cellular stress related proteins, summary: per-protein spot pixel density (heat map)}
+- field: measure
+  stated: basal stress related protein levels
+  terms: [measure:protein_class_abundance]
+  qualifiers: {protein_class: cellular stress related proteins, summary: per-protein spot pixel density (heat map)}
+- field: measure
+  stated: apoptosis-related protein expression
+  terms: [measure:protein_class_abundance]
+  qualifiers: {protein_class: apoptosis-related proteins, summary: per-protein spot pixel density (heat map)}
+- field: measure
+  stated: pro-survival and antioxidant proteins (SOD2, TXN, HSPs)
+  terms: [measure:protein_level]
+  qualifiers: {protein: 'SOD2, TXN, HSPs'}
+- field: measure
+  stated: ADAMTS1 and p21 expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: 'ADAMTS1, p21'}
+- field: measure
+  stated: PON2 and HSP27 expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: 'PON2, HSP27'}
+- field: measure
+  stated: PON2, HSP27 and catalase expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: 'PON2, HSP27, catalase'}
+- field: measure
+  stated: TRAILR1 and TRAILR2 expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: 'TRAILR1, TRAILR2'}
+- field: measure
+  stated: PON2, HSP27, HIF1a and catalase expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: 'PON2, HSP27, HIF1a, catalase'}
+- field: measure
+  stated: Bax to Bcl-2 ratio
+  terms: [measure:protein_level_ratio]
+  qualifiers: {protein: 'Bax:Bcl-2'}
+- field: measure
+  stated: clvCas3 to proCas3 ratio
+  terms: [measure:protein_level_ratio]
+  qualifiers: {protein: 'cleaved caspase-3:pro-caspase-3'}
+- field: measure
+  stated: beating velocity magnitude and distribution
+  flag: {kind: several measures, note: velocity magnitude and its spatial distribution (heat maps) are two measures in one value}
+- field: measure
+  stated: maximum displacement
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers: {metric: maximum displacement of a pixel in a frame (block matching)}
+  note: no unit printed for Fig. 4C, so the parent motion term, not contraction displacement in length units
+- field: measure
+  stated: maximum displacement of a pixel in a frame
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers: {metric: maximum displacement of a pixel in a frame (block matching)}
+  note: no unit printed for Fig. 4C, so the parent motion term, not contraction displacement in length units
+- field: measure
+  stated: calcium transient profile
+  terms: [measure:calcium_transient_shape]
+  qualifiers: {feature: ventricular-type profile}
+- field: measure
+  stated: time-to-peak
+  terms: [measure:calcium_transient_rise_time]
+  note: Methods "Rate of Ca2+ release (time to peak Ca2+ transient amplitude)", from Fluo-4 recordings; no synonym because time-to-peak also names contraction time to peak
+- field: measure
+  stated: APD50
+  terms: [measure:calcium_transient_duration]
+  qualifiers: {level: APD50}
+  note: computed from Fluo-4 calcium intensity traces ("50% decay"), so a calcium transient duration, not an action potential duration; no synonym added
+- field: measure
+  stated: APD90
+  terms: [measure:calcium_transient_duration]
+  qualifiers: {level: APD90}
+  note: computed from Fluo-4 calcium intensity traces ("90% decay"), so a calcium transient duration, not an action potential duration; no synonym added
+- field: measure
+  stated: post-ISO beat fold increase
+  terms: [measure:chronotropic_response]
+  qualifiers: {agonist: isoproterenol, expressed_as: fold, normalised_to: pre-ISO beating}
+- field: measure
+  stated: ROS generation
+  terms: [measure:reactive_oxygen_species_level]
+  qualifiers: {probe: Mitochondrial ROS Activity Assay Kit (eEnzyme), compartment: mitochondria, normalised_to: total cell number}
+- field: measure
+  stated: apoptotic cell percentage (clvCas3+)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cleaved caspase-3}
+- field: measure
+  stated: cytochrome c release and clvCas3 activity
+  flag: {kind: several measures, note: cytochrome c release and cleaved caspase-3 are two measures in one value}
+- field: measure
+  stated: I/RI response
+  flag: {kind: several measures, note: 'names the whole response to ischemia/reperfusion (survival, ROS, cytochrome c, caspase-3), not one measure'}
+- field: measure
+  stated: post-I/RI dead cells
+  terms: [measure:cell_death]
+  note: the condition (after ischemia/reperfusion) is context, not part of the measure
+- field: measure
+  stated: Ki67 expression and mitosis
+  flag: {kind: several measures, note: Ki67 staining and mitotic figures are two measures in one value}
+- field: measure
+  stated: deposited ECM proteins (fibronectin, collagen-I, collagen-IV, laminin)
+  terms: [measure:protein_staining]
+  qualifiers: {protein: 'fibronectin, collagen-I, collagen-IV, laminin'}

@@ -1,0 +1,168 @@
+record: 2020_Ng
+vocabulary_version: 188
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: mechanical_load:isometric
+    field: mechanical_load
+    text: isometric culture
+    anchor: normalized to untreated isometric culture (IC)
+- add_synonym:
+    id: CL:0002548
+    field: cell_types
+    text: human adult cardiac fibroblast
+    anchor: cocultured with human adult cardiac fibroblast at a ratio of 10:1
+- add_term:
+    field: mechanical_load
+    id: mechanical_load:active_length_control
+    label: actively controlled length transients
+    parent: null
+    definition: Culture in which an actuator imposes a prescribed change of tissue length in time with each paced contraction
+      (shortening during systole, restretch in diastole), so that the tissue does work against a set load.
+    scope: Length driven by an actuator in step with the tissue's own contraction (work-loop culture); not isometric load
+      (fixed length), not auxotonic load (a passive elastic load), not cyclic stretch (stretch imposed without regard to the
+      contraction), not static stretch or shear, not fluid shear, not unloaded or static culture, and not a load whose regime
+      is not stated.
+    qualifiers:
+      protocol: {dimension: text}
+- add_qualifier:
+    id: measure:contractile_power
+    name: statistic
+    dimension: text
+- add_qualifier:
+    id: measure:contractile_work
+    name: test_protocol
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:force_time_integral
+    label: force-time integral
+    parent: null
+    dimension: force_time
+    definition: Area under the force transient of one contraction (force integrated over the twitch).
+    scope: Integral of force over time; not peak force (twitch force), not work (force integrated over length change) and not
+      the integral of a calcium transient.
+    qualifiers:
+      contraction_mode: {dimension: text}
+- standing_key:
+    measure: measure:force_time_integral
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, mechanical_load, measure.expressed_as,
+        measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: differentiation_factors
+  stated: CHIR99021 + IWP
+  terms: [CHEBI:91091, CHEBI:78031]
+  note: '"IWP" without a number (IWP-2, -3 and -4 are distinct compounds); mapped to the broader Wnt signalling inhibitor.'
+- field: substrate
+  stated: decellularized porcine myocardium
+  terms: [substrate:decellularized_myocardium]
+  qualifiers: {species: porcine}
+- field: preparation
+  stated: tissues
+  terms: [preparation:intact_tissue]
+  note: '"tissues" is too generic to be a synonym of intact tissue; here whole EHTs tested in Tyrode''s solution.'
+- field: mechanical_load
+  stated: working culture
+  terms: [mechanical_load:active_length_control]
+  qualifiers: {protocol: working culture}
+  note: shortening during systole, restretch to original length in early diastole, in a voice-coil bioreactor.
+- field: mechanical_load
+  stated: delayed shortening culture
+  terms: [mechanical_load:active_length_control]
+  qualifiers: {protocol: delayed shortening culture}
+  note: shortening delayed until peak tension.
+- field: mechanical_load
+  stated: high afterload culture
+  terms: [mechanical_load:active_length_control]
+  qualifiers: {protocol: high afterload culture}
+- field: mechanical_load
+  stated: low afterload culture
+  terms: [mechanical_load:active_length_control]
+  qualifiers: {protocol: low afterload culture}
+- field: measure
+  stated: peak isometric force
+  terms: [measure:twitch_force]
+  qualifiers: {contraction_mode: isometric}
+- field: measure
+  stated: isometric time to peak force
+  terms: [measure:contraction_time_to_peak]
+  qualifiers: {contraction_mode: isometric, level: from stimulus}
+- field: measure
+  stated: isometric time from peak force to 50% relaxation
+  terms: [measure:relaxation_time]
+  qualifiers: {contraction_mode: isometric, level: RT50}
+- field: measure
+  stated: calcium transient peak 340/380 ratio
+  terms: [measure:peak_calcium_signal]
+  qualifiers: {indicator: Fura-2 340/380 ratio}
+- field: measure
+  stated: peak force during shortening
+  terms: [measure:twitch_force]
+  qualifiers: {contraction_mode: shortening}
+- field: measure
+  stated: normalized force-time integral
+  terms: [measure:force_time_integral]
+  qualifiers: {contraction_mode: shortening, expressed_as: normalised, normalised_to: maximum isometric force}
+- field: measure
+  stated: instantaneous maximum power
+  terms: [measure:contractile_power]
+  qualifiers: {statistic: instantaneous maximum}
+- field: measure
+  stated: tropomyosin protein level
+  terms: [measure:protein_level]
+  qualifiers: {protein: tropomyosin}
+- field: measure
+  stated: work performed in culture
+  terms: [measure:contractile_work]
+  qualifiers: {test_protocol: each group's culture protocol}
+- field: measure
+  stated: PGC1α protein level
+  terms: [measure:protein_level]
+  qualifiers: {protein: PGC1α}
+- field: measure
+  stated: ATP5H protein level
+  terms: [measure:protein_level]
+  qualifiers: {protein: ATP5H}
+- field: measure
+  stated: MCU protein level
+  terms: [measure:protein_level]
+  qualifiers: {protein: MCU}
+- field: measure
+  stated: VDAC protein level
+  terms: [measure:protein_level]
+  qualifiers: {protein: VDAC}
+- field: measure
+  stated: TOM20 protein level
+  terms: [measure:protein_level]
+  qualifiers: {protein: TOM20}
+- field: measure
+  stated: PINK1 protein level
+  terms: [measure:protein_level]
+  qualifiers: {protein: PINK1}
+- field: measure
+  stated: maximal afterload
+  terms: [measure:twitch_force]
+  qualifiers: {contraction_mode: shortening}
+  note: the paper's afterload is the peak force reached while the tissue shortens under its culture protocol (% of isometric
+    force); a second dimension of twitch force, not a new measure.
+- field: measure
+  stated: contractile work per cycle
+  terms: [measure:contractile_work]
+  qualifiers: {test_protocol: each group's culture protocol}
+- field: measure
+  stated: afterload
+  terms: [measure:twitch_force]
+  qualifiers: {contraction_mode: shortening}
+  note: as for "maximal afterload".
+- field: measure
+  stated: shortening
+  terms: [measure:contractile_shortening]
+  note: '"shortening" alone is too generic for a synonym (sarcomere or cell shortening); here tissue shortening as % of resting
+    length.'

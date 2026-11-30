@@ -1,0 +1,198 @@
+record: 2019_Yoshida
+formula_library_version: 110
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ------------------------------------------------------------------ Fig. 3: double-layer capacitance from CV current
+  F3_cap.capacitance:
+    item: F3_cap
+    measure: double-layer capacitance
+    formula: "C = I/s"
+    anchor: {quote: "Double-layer capacitance was calculated as division of the electric current at 0.3 V", where: "Experimental Section, Measurement of Double-Layer Capacitance"}
+    library: {formula: capacitance_from_sweep_current, vars: {C: C, I: I, s: s}}
+    inputs:
+      I:
+        item: F3_cv
+        kind: per sample
+        note: current read from each electrode's voltammogram (Fig. 3a) at 0.3 V vs Ag/AgCl; no readings exist (figures.yaml is empty), and whether the anodic or cathodic branch was taken is not stated
+      s:
+        printed: "5"
+        unit: mV/s
+        anchor: {quote: "Cyclic voltammetry was performed at scanning speed 5 mV", where: "Experimental Section, Measurement of Double-Layer Capacitance"}
+        kind: constant
+        note: the methods name the scan speed for CF-PEDOT electrodes; that Au and CF were swept at the same speed is assumed from "measured separately" under one method
+    alternatives:
+      - label: half the anodic-cathodic current difference
+        formula: "C = (Ia - Ic)/(2*s)"
+        note: the usual double-layer estimate from a voltammogram; the paper states a single current, so this is not what it did
+    note: No capacitance values are printed (Fig. 3b bars only) and no per-area normalisation is stated; the derivation has no printed output.
+  F3_cap_cfp_au.cap_ratio:
+    item: F3_cap_cfp_au
+    measure: double-layer capacitance
+    formula: "r = Ccfp/Cau"
+    anchor: {quote: "464 times higher than that of the conventional Au electrode", where: "Section 2.1"}
+    library: {formula: ratio_def, vars: {r: r, a: Ccfp, b: Cau}}
+    inputs:
+      Ccfp: {item: F3_cap, kind: not stated, note: "group cfp; Fig. 3b bar, not read (no readings)"}
+      Cau: {item: F3_cap, kind: not stated, note: "group au; Fig. 3b bar, not read (no readings)"}
+    output: F3_cap_cfp_au.values.cap_ratio_text
+    output_unit: times
+  # ------------------------------------------------------------------ Fig. 4c: viability, live fraction normalised to the plate
+  F4_via.live_fraction:
+    item: F4_via
+    measure: viability
+    formula: "f = (T - D)/T"
+    anchor: {quote: "Number of live cells was counted by subtracting dead cells from total cells", where: "Experimental Section, Molecular Permeability Test"}
+    library: {formula: complement_of_ratio, vars: {c: f, a: D, b: T}}
+    inputs:
+      T: {not_stated: true, kind: per sample, note: "total cells counted from DAPI; counts not printed"}
+      D: {not_stated: true, kind: per sample, note: "dead cells counted from PI; counts not printed"}
+  F4_via.normalised:
+    item: F4_via
+    measure: viability
+    formula: "v = 100*f/f0"
+    anchor: {quote: "Percentage of viability was calculated as division of number of live cells by total cells, then normalized by the value of the culture plate.", where: "Experimental Section, Molecular Permeability Test"}
+    library: {formula: percent_of_ratio, vars: {p: v, a: f, b: f0}}
+    inputs:
+      f: {derived: F4_via.live_fraction, kind: per sample}
+      f0: {not_stated: true, kind: not stated, note: "live fraction of the culture plate (group plate); whether each experiment is normalised to its own plate or to the plate mean is not stated"}
+    aggregation: not stated
+    alternatives:
+      - label: normalised as a fraction (plate = 1)
+        formula: "v = f/f0"
+        note: '"Percentage of viability" suggests x100; the axis of Fig. 4c was not read'
+    note: The plate group normalised to itself is 100 % with no spread (normalized_to_own_control), yet Fig. 4c is said to show mean ± SE for all three groups. No values printed.
+  # ------------------------------------------------------------------ Fig. 5: change in contraction distance
+  F5_dist_change.change:
+    item: F5_dist_change
+    measure: change in contraction distance between day 0 and day 7
+    formula: not stated
+    anchor: {quote: "change in contraction distance of hiPSC-CM spheroids between day 0 and 7", where: "Section 2.3"}
+    no_formula: '"change" between day 0 and day 7 is not defined (difference or ratio), and no values are printed; only representative traces with different scale bars'
+    inputs:
+      x7: {item: F5_disp, kind: not stated, note: "day 7 trace of the same arm"}
+      x0: {item: F5_disp, kind: not stated, note: "day 0 trace of the same arm"}
+    alternatives:
+      - {label: difference, formula: "d = x7 - x0"}
+      - {label: relative change, formula: "d = (x7 - x0)/x0"}
+  # ------------------------------------------------------------------ Fig. 6a: conductivity from admittance; % of medium
+  F6a_cond.conductivity:
+    item: F6a_cond
+    measure: electrical conductivity
+    formula: not stated
+    anchor: {quote: "its admittance was measured by alternate current impedance spectroscopy at 250 ± 5 mV and shown as conductivity", where: "Experimental Section, Measurement of Conductivity"}
+    no_formula: the conversion from admittance to conductivity is not stated (no cell constant is printed); cell_constant_def (R = K/sigma, so sigma = K*Y) would apply if the cell constant were given
+    inputs:
+      Y: {item: F6a_cond, kind: per sample, note: "admittance over 1 to 10^4 Hz; not printed"}
+      K: {not_stated: true, kind: constant}
+    alternatives:
+      - label: parallel-plate cell constant from the gel's printed size
+        formula: "sigma = Y*l/(w*L)"
+        note: 'gel sandwiched between two Pt electrodes, "width: 20 mm, length: 20 mm, height: 2 mm" (l = 2 mm, plate area 20 mm x 20 mm); not stated as the method, and how the medium alone was held is not stated'
+  F6a_cond_ratio.pct_10k:
+    item: F6a_cond_ratio
+    measure: electrical conductivity
+    formula: "p = 100*sg/sm"
+    anchor: {quote: "PVA hydrogel was 90% conductive of the culture medium at high frequency", where: "Section 2.4"}
+    library: {formula: percent_of_ratio, vars: {p: p, a: sg, b: sm}}
+    inputs:
+      sg: {item: F6a_cond, kind: not stated, note: "group pva at 10^4 Hz; Fig. 6a curve not read (no readings)"}
+      sm: {item: F6a_cond, kind: not stated, note: "group medium at 10^4 Hz; Fig. 6a curve not read (no readings)"}
+    output: F6a_cond_ratio.values.cond_pct_10k_text
+  F6a_cond_ratio.pct_1:
+    item: F6a_cond_ratio
+    measure: electrical conductivity
+    formula: "p = 100*sg/sm"
+    anchor: {quote: "54% conductive at low frequency (1 Hz)", where: "Section 2.4"}
+    library: {formula: percent_of_ratio, vars: {p: p, a: sg, b: sm}}
+    inputs:
+      sg: {item: F6a_cond, kind: not stated, note: "group pva at 1 Hz; Fig. 6a curve not read (no readings)"}
+      sm: {item: F6a_cond, kind: not stated, note: "group medium at 1 Hz; Fig. 6a curve not read (no readings)"}
+    output: F6a_cond_ratio.values.cond_pct_1_text
+  # ------------------------------------------------------------------ Fig. 6b: minimum charge = current x duration
+  F6b_charge.charge:
+    item: F6b_charge
+    measure: minimum electrical charge to synchronize beating
+    formula: "Q = I*t"
+    anchor: {quote: "calculated as multiplication of electric current and duration", where: "Experimental Section, Electrical Stimulation"}
+    library: {formula: current_def, vars: {I: I, Q: Q, t: t}}
+    inputs:
+      I: {item: F6b_current, kind: per sample, note: "minimum current for the same electrode configuration; Fig. 6b, not read"}
+      t: {not_stated: true, kind: per sample, note: "minimum pulse duration; measured but not plotted or printed per configuration"}
+    aggregation: not stated
+    note: Pulse shape (mono- or biphasic) is not stated; charge per phase is assumed.
+  # ------------------------------------------------------------------ Fig. 7b: troponin T area per nucleus and its ratios
+  F7_ctnt.area_per_nucleus:
+    item: F7_ctnt
+    measure: troponin T area per nucleus
+    formula: "a = A/N"
+    anchor: {quote: "Area of green fluorescent indicating troponin T expression was measured by binarization with heuristic thresholding, and divided by number of cells counted from DAPI signals.", where: "Experimental Section, Immunostaining"}
+    library: {formula: ratio_def, vars: {r: a, a: A, b: N}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: "binarised troponin T area per image; not printed"}
+      N: {not_stated: true, kind: per sample, note: "DAPI nucleus count per image; not printed"}
+    aggregation: not stated
+  F7_ctnt_d7_d0.ratio:
+    item: F7_ctnt_d7_d0
+    measure: troponin T area per nucleus
+    formula: "r = a7/a0"
+    anchor: {quote: "increased 2.17 times on day 7 compared to that on day 0", where: "Section 2.5"}
+    library: {formula: ratio_def, vars: {r: r, a: a7, b: a0}}
+    inputs:
+      a7: {item: F7_ctnt, kind: not stated, note: "group ctrl_d7; Fig. 7b bar, not read (no readings)"}
+      a0: {item: F7_ctnt, kind: not stated, note: "group ctrl_d0; Fig. 7b bar, not read (no readings)"}
+    output: F7_ctnt_d7_d0.values.ratio_text
+    output_unit: times
+  F7_ctnt_1hz.ratio:
+    item: F7_ctnt_1hz
+    measure: troponin T area per nucleus
+    formula: "r = a1/ac"
+    anchor: {quote: "showed 1.18 or 1.82 times greater expression level of troponin T than the control on day 7", where: "Section 2.5"}
+    library: {formula: ratio_def, vars: {r: r, a: a1, b: ac}}
+    inputs:
+      a1: {item: F7_ctnt, kind: not stated, note: "group hz1_d7; Fig. 7b bar, not read (no readings)"}
+      ac: {item: F7_ctnt, kind: not stated, note: "group ctrl_d7; Fig. 7b bar, not read (no readings)"}
+    output: F7_ctnt_1hz.values.ratio_text
+    output_unit: times
+  F7_ctnt_2hz.ratio:
+    item: F7_ctnt_2hz
+    measure: troponin T area per nucleus
+    formula: "r = a2/ac"
+    anchor: {quote: "showed 1.18 or 1.82 times greater expression level of troponin T than the control on day 7", where: "Section 2.5"}
+    library: {formula: ratio_def, vars: {r: r, a: a2, b: ac}}
+    inputs:
+      a2: {item: F7_ctnt, kind: not stated, note: "group hz2_d7; Fig. 7b bar, not read (no readings)"}
+      ac: {item: F7_ctnt, kind: not stated, note: "group ctrl_d7; Fig. 7b bar, not read (no readings)"}
+    output: F7_ctnt_2hz.values.ratio_text
+    output_unit: times
+assumptions: {}
+bounds: []
+proposals:
+  - formula: current_def
+    kind: definition
+    statement: Electric current is the rate at which charge passes; a constant current I flowing for a time t carries the charge Q = I*t (I = Q/t).
+    equations: ["I = Q/t"]
+    variables: {I: current, Q: charge, t: time}
+    does_not_apply: a current that varies within the interval (I is then only the mean current), or a biphasic pulse whose net charge is taken instead of the charge of one phase
+    tests:
+      - {given: {Q: 10, t: 2}, expect: {I: 5}}
+      - {given: {I: 0.5, t: 4}, expect: {Q: 2}}
+      - {given: {Q: 10, t: 2}, does_not_apply: "current ramping linearly from 0 to its peak over t: the peak is 10, not 5"}
+    cites:
+      text: OpenStax, University Physics Volume 2, section 9.1 Electrical Current (I = dQ/dt; average current I = ΔQ/Δt)
+      url: https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current
+  - formula: capacitance_from_sweep_current
+    kind: derived
+    statement: For a capacitor charged by a potential swept linearly at rate s (V = s*t), the charging current is constant and the capacitance is the current divided by the sweep rate, C = I/s (the double-layer capacitance from a voltammogram).
+    equations: ["C = I/s"]
+    variables: {C: capacitance, I: current, s: voltage/time, Q: charge, V: voltage, t: time}
+    assumes: ["V = s*t"]
+    uses:
+      - {formula: capacitance_def, subs: {C: C, Q: Q, V: V}}
+      - {formula: current_def, subs: {I: I, Q: Q, t: t}}
+    does_not_apply: a current with a Faradaic (redox) part, a capacitance that varies with potential, or the half anodic-cathodic difference (Ia - Ic)/(2*s) taken as I
+    tests:
+      - {given: {I: 2, s: 4}, expect: {C: 0.5}}
+      - {given: {I: 0.003, s: 0.005}, expect: {C: 0.6}}
+      - {given: {I: 2, s: 4}, does_not_apply: "a Faradaic current of 1 included in I: the double-layer capacitance is 0.25, not 0.5"}

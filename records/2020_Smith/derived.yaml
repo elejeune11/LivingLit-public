@@ -1,0 +1,500 @@
+# Formula agent, instructions formulas_v3
+record: 2020_Smith
+formula_library_version: 69
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---------------------------------------------------------------- impedance fold decrease (Table S1, p. 1563)
+  # "over 100-fold" is printed once for the three gold/PEDOT pairs; one derivation per pair, each judged
+  # could be judged against the same printed value. No output is named: the printed "over 100-fold" is a
+  # lower bound, and code reads it as the point value 100 (a spurious constant-factor flag); see ambiguity log.
+  ST1_fold.fold_bare:
+    item: ST1_fold
+    measure: impedance magnitude
+    formula: "fold = Zg/Zp"
+    anchor: {quote: "a decrease in impedance of over 100-fold", where: p. 1563}
+    library: {formula: ratio_def, vars: {r: fold, a: Zg, b: Zp}}
+    inputs:
+      Zg: {value: ST1_imp_bare.values.imp_bare_gold_table, part: mean, kind: per sample}
+      Zp: {value: ST1_imp_bare.values.imp_bare_pedot_table, part: mean, kind: per sample}
+    aggregation: of means
+    note: Bare electrodes, gold against PEDOT. The fold decrease is a ratio of the two group means (different electrodes).
+  ST1_fold.fold_flat:
+    item: ST1_fold
+    measure: impedance magnitude
+    formula: "fold = Zg/Zp"
+    anchor: {quote: "a decrease in impedance of over 100-fold", where: p. 1563}
+    library: {formula: ratio_def, vars: {r: fold, a: Zg, b: Zp}}
+    inputs:
+      Zg: {value: ST1_imp_flat.values.imp_flat_gold_table, part: mean, kind: per sample}
+      Zp: {value: ST1_imp_flat.values.imp_flat_pedot_table, part: mean, kind: per sample}
+    aggregation: of means
+    note: Flat Nafion electrodes, gold against PEDOT.
+  ST1_fold.fold_pat:
+    item: ST1_fold
+    measure: impedance magnitude
+    formula: "fold = Zg/Zp"
+    anchor: {quote: "a decrease in impedance of over 100-fold", where: p. 1563}
+    library: {formula: ratio_def, vars: {r: fold, a: Zg, b: Zp}}
+    inputs:
+      Zg: {value: ST1_imp_pat.values.imp_pat_gold_table, part: mean, kind: per sample}
+      Zp: {value: ST1_imp_pat.values.imp_pat_pedot_table, part: mean, kind: per sample}
+    aggregation: of means
+    note: Patterned Nafion electrodes, gold against PEDOT.
+
+  # ---------------------------------------------------------------- calcium transient, % prolongation (p. 1566)
+  F2ij_t90_pat.change:
+    item: F2ij_t90_pat
+    measure: time to 90% recovery of calcium transient
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "time to 90% recovery was significantly prolonged by about 20% in bepridil-treated compared with untreated cells", where: p. 1566}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F2ij_t90_pat.values.t90_pat_bep_text, part: mean, kind: per sample}
+      x0: {value: F2ij_t90_pat.values.t90_pat_car_text, part: mean, kind: per sample}
+    output: F2ij_t90_pat.values.t90_pat_change_text
+    aggregation: of means
+    note: Treated and untreated are different cells (n = 16 and 11), so the % prolongation can only be of the group means.
+
+  # ---------------------------------------------------------------- bepridil FPDc change at 1 uM (p. 1565; SI Methods)
+  F2eg_prolong_flat.change:
+    item: F2eg_prolong_flat
+    measure: field potential duration corrected for beat rate
+    formula: "d = (x/x0)/(v/v0) - 1"
+    anchor: {quote: "Data from drug-treated samples were normalized to baseline initially, then expressed as a percent change from vehicle-treated wells", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: vehicle_corrected_relative_change, vars: {d: d, x: x, x0: x0, v: v, v0: v0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: FPDc of the well after 1 uM bepridil; Fig. 2g is not digitized (no per-well points)}
+      x0: {not_stated: true, kind: per sample, note: FPDc of the same well at baseline}
+      v: {not_stated: true, kind: per sample, note: FPDc of DMSO-only wells after vehicle}
+      v0: {not_stated: true, kind: per sample, note: FPDc of DMSO-only wells at baseline}
+    output: F2eg_prolong_flat.values.chg_flat_1uM_text
+    aggregation: mean of per-sample
+    alternatives:
+      - {label: uncorrected change from baseline, formula: "d = (x - x0)/x0", note: "the p. 1565 sentence says only 'compared with baseline'"}
+      - {label: vehicle change subtracted, formula: "d = (x - x0)/x0 - (v - v0)/v0", note: "SI Drug treatments: changes 'corrected based on differences observed between baseline and DMSO treated controls'; the form of the correction is not stated"}
+    note: Per-well fold change relative to that well's baseline (SI Drug treatments), corrected by DMSO-only wells. The FPDc of each well is itself rate-corrected by an unstated formula (see S5_short_* derivations).
+  F2eg_prolong_pat.change:
+    item: F2eg_prolong_pat
+    measure: field potential duration corrected for beat rate
+    formula: "d = (x/x0)/(v/v0) - 1"
+    anchor: {quote: "Data from drug-treated samples were normalized to baseline initially, then expressed as a percent change from vehicle-treated wells", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: vehicle_corrected_relative_change, vars: {d: d, x: x, x0: x0, v: v, v0: v0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: FPDc of the well after 1 uM bepridil; Fig. 2g is not digitized (no per-well points)}
+      x0: {not_stated: true, kind: per sample, note: FPDc of the same well at baseline}
+      v: {not_stated: true, kind: per sample, note: FPDc of DMSO-only wells after vehicle}
+      v0: {not_stated: true, kind: per sample, note: FPDc of DMSO-only wells at baseline}
+    output: F2eg_prolong_pat.values.chg_pat_1uM_text
+    aggregation: mean of per-sample
+    alternatives:
+      - {label: uncorrected change from baseline, formula: "d = (x - x0)/x0"}
+      - {label: vehicle change subtracted, formula: "d = (x - x0)/x0 - (v - v0)/v0"}
+
+  # ---------------------------------------------------------------- normalised dose-response curves (SI Statistical analyses)
+  S5_curve.normalised:
+    item: S5_curve
+    measure: field potential duration corrected for beat rate, dose response
+    formula: "n = (x - xmin)/(xmax - xmin)"
+    anchor: {quote: "Dose response curves were normalized by expressing untreated values as 0% change, and the % change observed in patterned samples at the highest dose tested as 100% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: min_max_normalised, vars: {n: n, x: x, xmin: xmin, xmax: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: vehicle-corrected % change of FPDc at one dose (as in F2eg_prolong_*.change)}
+      xmin: {printed: "0%", unit: '%', anchor: {quote: "expressing untreated values as 0% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}, kind: constant}
+      xmax: {not_stated: true, kind: constant, note: "% change of patterned wells at the highest dose tested; its value is not printed"}
+  F2eg_curve.normalised:
+    item: F2eg_curve
+    measure: field potential duration corrected for beat rate, dose response
+    formula: "n = (x - xmin)/(xmax - xmin)"
+    anchor: {quote: "Dose response curves were normalized by expressing untreated values as 0% change, and the % change observed in patterned samples at the highest dose tested as 100% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: min_max_normalised, vars: {n: n, x: x, xmin: xmin, xmax: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: vehicle-corrected % change of FPDc at one dose}
+      xmin: {printed: "0%", unit: '%', anchor: {quote: "expressing untreated values as 0% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}, kind: constant}
+      xmax: {not_stated: true, kind: constant, note: "% change of patterned wells at the highest bepridil dose; not printed"}
+  F2h_curve.normalised:
+    item: F2h_curve
+    measure: field potential duration corrected for beat rate, dose response
+    formula: "n = (x - xmin)/(xmax - xmin)"
+    anchor: {quote: "Dose response curves were normalized by expressing untreated values as 0% change, and the % change observed in patterned samples at the highest dose tested as 100% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: min_max_normalised, vars: {n: n, x: x, xmin: xmin, xmax: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: vehicle-corrected % change of FPDc at one dose}
+      xmin: {printed: "0%", unit: '%', anchor: {quote: "expressing untreated values as 0% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}, kind: constant}
+      xmax: {not_stated: true, kind: constant, note: "% change of patterned wells at the highest cisapride dose; not printed"}
+  F2kl_flat_TvL.normalised:
+    item: F2kl_flat_TvL
+    measure: carbenoxolone dose response of transverse against longitudinal conduction velocity
+    formula: "n = (x - xmin)/(xmax - xmin)"
+    anchor: {quote: "Dose response curves were normalized by expressing untreated values as 0% change, and the % change observed in patterned samples at the highest dose tested as 100% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: min_max_normalised, vars: {n: n, x: x, xmin: xmin, xmax: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: vehicle-corrected % change of TCV or LCV at one dose}
+      xmin: {printed: "0%", unit: '%', anchor: {quote: "expressing untreated values as 0% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}, kind: constant}
+      xmax: {not_stated: true, kind: constant, note: "for flat wells the scale is set by patterned wells at the highest dose; which direction (TCV or LCV) sets it is not stated"}
+  F2kl_pat_TvL.normalised:
+    item: F2kl_pat_TvL
+    measure: carbenoxolone dose response of transverse against longitudinal conduction velocity
+    formula: "n = (x - xmin)/(xmax - xmin)"
+    anchor: {quote: "Dose response curves were normalized by expressing untreated values as 0% change, and the % change observed in patterned samples at the highest dose tested as 100% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: min_max_normalised, vars: {n: n, x: x, xmin: xmin, xmax: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: vehicle-corrected % change of TCV or LCV at one dose}
+      xmin: {printed: "0%", unit: '%', anchor: {quote: "expressing untreated values as 0% change", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}, kind: constant}
+      xmax: {not_stated: true, kind: constant, note: "% change of patterned wells at the highest dose; whether TCV and LCV each have their own 100% is not stated"}
+
+  # ---------------------------------------------------------------- IC50 from curve fits (out of closed-form scope)
+  F2kl_IC50_TCV.ic50:
+    item: F2kl_IC50_TCV
+    formula: not stated
+    anchor: {quote: "Fitting of dose response data was performed by running a nonlinear regression (log(agonist) versus normalized response) with a least squares fit in GraphPad Prism", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    no_formula: IC50 is a parameter of a nonlinear least-squares fit in GraphPad Prism; the fitted model's equation is named only by the software option, and curve fitting is outside closed-form algebra (BoxGraph).
+  F2kl_IC50_LCV.ic50:
+    item: F2kl_IC50_LCV
+    formula: not stated
+    anchor: {quote: "Fitting of dose response data was performed by running a nonlinear regression (log(agonist) versus normalized response) with a least squares fit in GraphPad Prism", where: 'SI Methods, Statistical analyses', file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    no_formula: IC50 is a parameter of a nonlinear least-squares fit in GraphPad Prism; curve fitting is outside closed-form algebra (BoxGraph).
+
+  # ---------------------------------------------------------------- rate-corrected FPD (formula not stated)
+  F1hj_fpdc.fpdc:
+    item: F1hj_fpdc
+    formula: not stated
+    anchor: {quote: "field potential duration corrected for beat period (FPDc)", where: Fig. 1 legend (j)}
+    no_formula: The correction formula is not stated (Axis software output); the FPD and beat period inputs are not printed.
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      RR: {not_stated: true, kind: per sample}
+    alternatives:
+      - {label: Bazett (bazett_rate_correction), formula: "FPDc = FPD/sqrt(RR)"}
+      - {label: Fridericia (fridericia_rate_correction), formula: "FPDc = FPD/RR**(1/3)"}
+  S5_short_flat.fpdc_base:
+    item: S5_short_flat
+    group: flat_base
+    formula: not stated
+    anchor: {quote: "field potential duration (corrected for beat rate; FPDc)", where: p. 1565}
+    no_formula: The rate-correction formula is not stated (Axis software output); FPD and beat period are not printed.
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      RR: {not_stated: true, kind: per sample}
+    output: S5_short_flat.values.fpdc_flat_base_text
+    alternatives:
+      - {label: Bazett (bazett_rate_correction), formula: "FPDc = FPD/sqrt(RR)"}
+      - {label: Fridericia (fridericia_rate_correction), formula: "FPDc = FPD/RR**(1/3)"}
+  S5_short_flat.fpdc_ver:
+    item: S5_short_flat
+    group: flat_ver
+    formula: not stated
+    anchor: {quote: "field potential duration (corrected for beat rate; FPDc)", where: p. 1565}
+    no_formula: The rate-correction formula is not stated (Axis software output); FPD and beat period are not printed.
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      RR: {not_stated: true, kind: per sample}
+    output: S5_short_flat.values.fpdc_flat_ver_text
+    alternatives:
+      - {label: Bazett (bazett_rate_correction), formula: "FPDc = FPD/sqrt(RR)"}
+      - {label: Fridericia (fridericia_rate_correction), formula: "FPDc = FPD/RR**(1/3)"}
+  S5_short_pat.fpdc_base:
+    item: S5_short_pat
+    group: pat_base
+    formula: not stated
+    anchor: {quote: "field potential duration (corrected for beat rate; FPDc)", where: p. 1565}
+    no_formula: The rate-correction formula is not stated (Axis software output); FPD and beat period are not printed.
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      RR: {not_stated: true, kind: per sample}
+    output: S5_short_pat.values.fpdc_pat_base_text
+    alternatives:
+      - {label: Bazett (bazett_rate_correction), formula: "FPDc = FPD/sqrt(RR)"}
+      - {label: Fridericia (fridericia_rate_correction), formula: "FPDc = FPD/RR**(1/3)"}
+  S5_short_pat.fpdc_ver:
+    item: S5_short_pat
+    group: pat_ver
+    formula: not stated
+    anchor: {quote: "field potential duration (corrected for beat rate; FPDc)", where: p. 1565}
+    no_formula: The rate-correction formula is not stated (Axis software output); FPD and beat period are not printed.
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      RR: {not_stated: true, kind: per sample}
+    output: S5_short_pat.values.fpdc_pat_ver_text
+    alternatives:
+      - {label: Bazett (bazett_rate_correction), formula: "FPDc = FPD/sqrt(RR)"}
+      - {label: Fridericia (fridericia_rate_correction), formula: "FPDc = FPD/RR**(1/3)"}
+
+  # ---------------------------------------------------------------- conduction velocity (SI Methods, MATLAB)
+  F2c_LCV.lcv_pat:
+    item: F2c_LCV
+    group: patterned
+    formula: "CV = d/(t - t0)"
+    anchor: {quote: "a custom written MATLAB program was prepared that measured the time delay for each electrode in comparison to the activation point for a given beat", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: conduction_velocity_def, vars: {v: CV, d: d, t2: t, t1: t0}}
+    inputs:
+      d: {not_stated: true, kind: per sample, note: "distance from the activation point to each electrode along the longitudinal axis; electrodes sit on a grid of printed pitch, but the distance used is not stated"}
+      t: {not_stated: true, kind: per sample, note: activation time at the electrode}
+      t0: {not_stated: true, kind: per sample, note: activation time at the activation point}
+    output: F2c_LCV.values.lcv_pat_text
+    aggregation: mean of per-sample
+    note: The methods name the inputs (per-electrode time delays) and call the outputs "conduction velocity component magnitudes"; how delays are reduced to one LCV per well (fit, projection or average) is not stated. Code is said to be at github.com/KimLab1/nanoMEA.
+  F2c_LCV.lcv_flat:
+    item: F2c_LCV
+    group: flat
+    formula: "CV = d/(t - t0)"
+    anchor: {quote: "a custom written MATLAB program was prepared that measured the time delay for each electrode in comparison to the activation point for a given beat", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: conduction_velocity_def, vars: {v: CV, d: d, t2: t, t1: t0}}
+    inputs:
+      d: {not_stated: true, kind: per sample}
+      t: {not_stated: true, kind: per sample}
+      t0: {not_stated: true, kind: per sample}
+    output: F2c_LCV.values.lcv_flat_text
+    aggregation: mean of per-sample
+    note: Flat wells have no longitudinal axis per se (p. 1564); which axis was called longitudinal is not stated.
+  F2c_TCV.tcv_pat:
+    item: F2c_TCV
+    group: patterned
+    formula: "CV = d/(t - t0)"
+    anchor: {quote: "a custom written MATLAB program was prepared that measured the time delay for each electrode in comparison to the activation point for a given beat", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: conduction_velocity_def, vars: {v: CV, d: d, t2: t, t1: t0}}
+    inputs:
+      d: {not_stated: true, kind: per sample}
+      t: {not_stated: true, kind: per sample}
+      t0: {not_stated: true, kind: per sample}
+    output: F2c_TCV.values.tcv_pat_text
+    aggregation: mean of per-sample
+  F2c_TCV.tcv_flat:
+    item: F2c_TCV
+    group: flat
+    formula: "CV = d/(t - t0)"
+    anchor: {quote: "a custom written MATLAB program was prepared that measured the time delay for each electrode in comparison to the activation point for a given beat", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: conduction_velocity_def, vars: {v: CV, d: d, t2: t, t1: t0}}
+    inputs:
+      d: {not_stated: true, kind: per sample}
+      t: {not_stated: true, kind: per sample}
+      t0: {not_stated: true, kind: per sample}
+    output: F2c_TCV.values.tcv_flat_text
+    aggregation: mean of per-sample
+  F2c_global.gcv:
+    item: F2c_global
+    formula: not stated
+    anchor: {quote: "Field potentials were analyzed with the platform software for the following outputs", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    no_formula: Global conduction velocity is an output of the Axion platform software; its computation is not stated.
+
+  # ---------------------------------------------------------------- paired tests between two measures of the same samples
+  F2c_LCVvTCV_pat.diff:
+    item: F2c_LCVvTCV_pat
+    group: patterned
+    formula: "dv = LCV - TCV"
+    anchor: {quote: "longitudinal conduction velocities (LCVs) measured from patterned cells were significantly faster than transverse conduction velocities (TCVs) measured in the same cells", where: p. 1564}
+    library: {formula: difference_from_reference, vars: {d: dv, x: LCV, x0: TCV}}
+    inputs:
+      LCV: {value: F2c_LCV.values.lcv_pat_text, part: mean, kind: per sample}
+      TCV: {value: F2c_TCV.values.tcv_pat_text, part: mean, kind: per sample}
+    note: A within-well comparison of two measures; the stated test is ANOVA with post hoc tests, not a paired test. No difference or ratio is printed.
+  F2d_pat.diff:
+    item: F2d_pat
+    group: patterned
+    formula: "dI = IT - IL"
+    anchor: {quote: "Cx43 intensity in transverse and longitudinal orientations was calculated using ImageJ", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: difference_from_reference, vars: {d: dI, x: IT, x0: IL}}
+    inputs:
+      IT: {not_stated: true, kind: per sample, note: mean ROI intensity along the transverse axis; Fig. 2d bars not digitized}
+      IL: {not_stated: true, kind: per sample, note: mean ROI intensity along the longitudinal axis}
+    note: Two measures in the same images; the stated test is an unpaired t or Mann-Whitney test (Methods).
+  F2d_flat.diff:
+    item: F2d_flat
+    group: flat
+    formula: "dI = IT - IL"
+    anchor: {quote: "Cx43 intensity in transverse and longitudinal orientations was calculated using ImageJ", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: difference_from_reference, vars: {d: dI, x: IT, x0: IL}}
+    inputs:
+      IT: {not_stated: true, kind: per sample}
+      IL: {not_stated: true, kind: per sample}
+
+  # ---------------------------------------------------------------- neurons: spikes per burst per channel (p. 1567)
+  F3cde_perch.perch_pat:
+    item: F3cde_perch
+    group: patterned
+    formula: "spc = s/e"
+    anchor: {quote: "spikes per burst per channel", where: p. 1567}
+    library: {formula: ratio_def, vars: {r: spc, a: s, b: e}}
+    inputs:
+      s: {value: F3cde_spikes.values.spikes_pat_text, part: mean, kind: per sample}
+      e: {value: F3cde_electrodes.values.el_pat_text, part: mean, kind: per sample}
+    output: F3cde_perch.values.perch_pat_text
+    aggregation: not stated
+    note: A named operation ("per channel"); channels taken as the electrodes participating in the burst. The Axis software computes it; whether per burst, per well or from means is not stated. Values carry the record's suspected group-order error.
+  F3cde_perch.perch_flat:
+    item: F3cde_perch
+    group: flat
+    formula: "spc = s/e"
+    anchor: {quote: "spikes per burst per channel", where: p. 1567}
+    library: {formula: ratio_def, vars: {r: spc, a: s, b: e}}
+    inputs:
+      s: {value: F3cde_spikes.values.spikes_flat_text, part: mean, kind: per sample}
+      e: {value: F3cde_electrodes.values.el_flat_text, part: mean, kind: per sample}
+    output: F3cde_perch.values.perch_flat_text
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- neuron migration and neurite outgrowth speed (SI Methods)
+  F3fg_mig.speed_pat:
+    item: F3fg_mig
+    group: patterned
+    formula: "v = d/t"
+    anchor: {quote: "The distances traversed in the 30-minute intervals recorded were then used to calculate overall migration speed for each individual cell analyzed", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: v, a: d, b: t}}
+    inputs:
+      d: {not_stated: true, kind: per sample, note: total distance over the tracked 30-minute intervals}
+      t: {not_stated: true, kind: per sample, note: tracked time; cells were followed until they left the field of view or stopped migrating}
+    output: F3fg_mig.values.mig_pat_text
+    aggregation: mean of per-sample
+    alternatives:
+      - {label: mean of the per-interval speeds, note: 'each 30-minute distance over 0.5 h, averaged per cell; equal to d/t when every interval is counted'}
+  F3fg_mig.speed_flat:
+    item: F3fg_mig
+    group: flat
+    formula: "v = d/t"
+    anchor: {quote: "The distances traversed in the 30-minute intervals recorded were then used to calculate overall migration speed for each individual cell analyzed", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: v, a: d, b: t}}
+    inputs:
+      d: {not_stated: true, kind: per sample}
+      t: {not_stated: true, kind: per sample}
+    output: F3fg_mig.values.mig_flat_text
+    aggregation: mean of per-sample
+  F3fg_neurite.speed_pat:
+    item: F3fg_neurite
+    group: patterned
+    formula: "v = d/t"
+    anchor: {quote: "Likewise, distances covered by extending neurites from non-migrating cells were measured", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: v, a: d, b: t}}
+    inputs:
+      d: {not_stated: true, kind: per sample, note: neurite extension distance}
+      t: {not_stated: true, kind: per sample, note: 'tracked time, until the growth cone left the field of view or was obscured'}
+    output: F3fg_neurite.values.neu_pat_text
+    aggregation: mean of per-sample
+  F3fg_neurite.speed_flat:
+    item: F3fg_neurite
+    group: flat
+    formula: "v = d/t"
+    anchor: {quote: "Likewise, distances covered by extending neurites from non-migrating cells were measured", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: v, a: d, b: t}}
+    inputs:
+      d: {not_stated: true, kind: per sample}
+      t: {not_stated: true, kind: per sample}
+    output: F3fg_neurite.values.neu_flat_text
+    aggregation: mean of per-sample
+
+  # ---------------------------------------------------------------- percentage of active electrodes (Fig. 1f)
+  F1f_active.pct:
+    item: F1f_active
+    formula: "f = a/N"
+    anchor: {quote: "Percentage of MEA electrodes from which hPSC-CM signal detection could be clearly distinguished above background noise", where: Fig. 1 legend (f)}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: N}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: electrodes with a detectable signal}
+      N: {printed: "16", unit: count, anchor: {quote: "16 electrodes per well", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}, kind: constant}
+    alternatives:
+      - {label: 64 electrodes per well (Fig. 1 legend), note: the legend prints 64; the record flags it as a suspected error against the 16 of the Methods}
+    note: A named operation (percentage). No bar values are printed or read, so nothing is rebuilt.
+
+  # ---------------------------------------------------------------- beat interval variability (Fig. S4c)
+  S4c_mean.dbi:
+    item: S4c_mean
+    formula: "dBI = BI2 - BI1"
+    anchor: {quote: "median and mean difference in beat interval period from one beat to the next", where: p. 1564}
+    library: {formula: difference_from_reference, vars: {d: dBI, x: BI2, x0: BI1}}
+    inputs:
+      BI2: {not_stated: true, kind: per sample, note: interval of the next beat}
+      BI1: {not_stated: true, kind: per sample, note: interval of the beat before}
+    alternatives:
+      - {label: absolute difference, formula: "dBI = Abs(BI2 - BI1)", note: whether signed or absolute differences were taken is not stated (ref. 23)}
+    note: The mean of dBI is a reduction (mean_def) over beats; no values are printed or read.
+  S4c_median.dbi:
+    item: S4c_median
+    formula: "dBI = BI2 - BI1"
+    anchor: {quote: "median and mean difference in beat interval period from one beat to the next", where: p. 1564}
+    library: {formula: difference_from_reference, vars: {d: dBI, x: BI2, x0: BI1}}
+    inputs:
+      BI2: {not_stated: true, kind: per sample}
+      BI1: {not_stated: true, kind: per sample}
+    alternatives:
+      - {label: absolute difference, formula: "dBI = Abs(BI2 - BI1)"}
+    note: The median over beats has no library entry.
+  S4c_sd.dbi:
+    item: S4c_sd
+    formula: "dBI = BI2 - BI1"
+    anchor: {quote: "median and mean difference in beat interval period from one beat to the next", where: p. 1564}
+    library: {formula: difference_from_reference, vars: {d: dBI, x: BI2, x0: BI1}}
+    inputs:
+      BI2: {not_stated: true, kind: per sample}
+      BI1: {not_stated: true, kind: per sample}
+    alternatives:
+      - {label: absolute difference, formula: "dBI = Abs(BI2 - BI1)"}
+    note: The SD over beats is a reduction (sd_def).
+
+  # ---------------------------------------------------------------- immunoblot densitometry normalised to GAPDH (SI Methods)
+  S2eghi_cx43.norm:
+    item: S2eghi_cx43
+    formula: "r = B/G"
+    anchor: {quote: "The intensity of each protein band was quantified from tiff images using Photoshop, and the values were normalized to the intensity of GAPDH", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: r, a: B, b: G}}
+    inputs:
+      B: {not_stated: true, kind: per sample, note: Cx43 band intensity}
+      G: {not_stated: true, kind: per sample, note: GAPDH band intensity on the same blot}
+    note: Fig. S2f plots patterned relative to flat (a second ratio, not stated in words); no values printed or read.
+  S2eghi_bmyh.norm:
+    item: S2eghi_bmyh
+    formula: "r = B/G"
+    anchor: {quote: "The intensity of each protein band was quantified from tiff images using Photoshop, and the values were normalized to the intensity of GAPDH", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: r, a: B, b: G}}
+    inputs:
+      B: {not_stated: true, kind: per sample}
+      G: {not_stated: true, kind: per sample}
+  S2eghi_ctni.norm:
+    item: S2eghi_ctni
+    formula: "r = B/G"
+    anchor: {quote: "The intensity of each protein band was quantified from tiff images using Photoshop, and the values were normalized to the intensity of GAPDH", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: r, a: B, b: G}}
+    inputs:
+      B: {not_stated: true, kind: per sample}
+      G: {not_stated: true, kind: per sample}
+  S2eghi_sstni.norm:
+    item: S2eghi_sstni
+    formula: "r = B/G"
+    anchor: {quote: "Data is normalized to GAPDH and expressed in arbitrary units", where: Fig. S2 legend (h), file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: r, a: B, b: G}}
+    inputs:
+      B: {not_stated: true, kind: per sample}
+      G: {not_stated: true, kind: per sample}
+  S2eghi_pgc.norm:
+    item: S2eghi_pgc
+    formula: "r = B/G"
+    anchor: {quote: "The intensity of each protein band was quantified from tiff images using Photoshop, and the values were normalized to the intensity of GAPDH", where: SI Methods, file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: r, a: B, b: G}}
+    inputs:
+      B: {not_stated: true, kind: per sample}
+      G: {not_stated: true, kind: per sample}
+  S6_kv111.norm:
+    item: S6_kv111
+    formula: "r = B/G"
+    anchor: {quote: "Data was normalized to GAPDH and expressed in arbitrary units", where: Fig. S6 legend (b), file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: r, a: B, b: G}}
+    inputs:
+      B: {not_stated: true, kind: per sample}
+      G: {not_stated: true, kind: per sample}
+  S6_kir21.norm:
+    item: S6_kir21
+    formula: "r = B/G"
+    anchor: {quote: "Data was normalized to GAPDH and expressed in arbitrary units", where: Fig. S6 legend (b), file: NIHMS1632206-supplement-Supplementary_Material.docx}
+    library: {formula: ratio_def, vars: {r: r, a: B, b: G}}
+    inputs:
+      B: {not_stated: true, kind: per sample}
+      G: {not_stated: true, kind: per sample}
+
+  # ---------------------------------------------------------------- Pearson correlation (Fig. 3l)
+  F3jkl_pcc.pcc:
+    item: F3jkl_pcc
+    formula: not stated
+    anchor: {quote: "Pearson correlation coefficients calculated from analysis of scatter plots", where: Fig. 3 legend (l)}
+    no_formula: Pearson's r is a statistical entry, not in the shared library (shared entries are written by the build, not proposed per paper); per-pixel intensities are not printed.
+
+assumptions: {}
+bounds: []
+proposals: []

@@ -1,0 +1,171 @@
+record: 2015_Khan
+vocabulary_version: 319
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---- synonyms (paper's exact words, so code matches them next time)
+  - add_synonym:
+      id: preparation:material_specimen
+      text: tensile dogbones
+      anchor: "Five tensile dogbones were cut from aligned PLGA nanofiber sheets"
+  - add_synonym:
+      id: platform:culture_2d
+      text: Permanox Chamber slides
+      anchor: "cardiomyocyte monolayers were grown on Permanox Chamber slides"
+  - add_synonym:
+      id: pacing:current_clamp_stimulation
+      text: depolarizing current pulse
+      anchor: "evoked with 4 ms depolarizing current pulse with amplitude 50% above the threshold"
+  - add_synonym:
+      id: measure:elongation_at_break
+      text: elongation to failure
+      anchor: evidence.T2_elong.anchor
+
+  # ---- a new kind of orientation index with its own scale
+  - add_term:
+      field: measure
+      id: measure:cell_anisotropic_index
+      label: cell anisotropic index
+      parent: measure:orientation_index
+      definition: >-
+        Share of a culture's FFT intensity-orientation histogram lying within a stated angle (qualifier tolerance) of the
+        principal axis, divided by the same share for a purely random sample, so that round cells give 0 and higher values
+        mean stronger alignment.
+      scope: >-
+        The random-normalised window share (CAI) on its own scale; the plain window share of the histogram peak is fraction
+        of orientations within a window of the peak, the Fourier-ellipse axis ratio is orientation intensity from the 2D
+        Fourier spectrum, and other single histogram indices stay on orientation index.
+      synonyms:
+        - text: cell anisotropic index
+          anchor: "Aligned nanofiber characterized by cell anisotropic index (CAI)"
+      qualifiers:
+        tolerance: {dimension: angle}
+      dimension: dimensionless
+
+  - standing_key:
+      measure: measure:cell_anisotropic_index
+      value:
+        must_match: [platform@1, preparation, measure.structure, measure.tolerance, treatment, genotype, disease_model]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast, measure.structure]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: platform
+    stated: aligned nanofiber
+    terms: [platform:electrospun_fibrous_scaffold]
+    qualifiers: {alignment: aligned}
+    note: >-
+      Methods: PLGA nanofibers deposited on a rotating wheel by electrospinning; alignment is the scaffold term's qualifier.
+      The same wording names the cell-free scaffold in T2 and TXT1 (preparation tells them apart).
+  - field: platform
+    stated: decellularized myocardium
+    terms: [platform:decellularized_cardiac_matrix]
+    note: "Paper prints 'decellularized rat myocardium' (no synonym: the stated words are not contiguous in the text)."
+  - field: platform
+    stated: left ventricular tissue
+    terms: [platform:native_tissue]
+    qualifiers: {region: left ventricle}
+    note: >-
+      Non-failing donor hearts; donor age is not stated, so not adult heart tissue (broader term). No synonym: the
+      paper hyphenates 'Left ventricu-lar' across a line.
+  - field: preparation
+    stated: multicellular preparation
+    terms: [preparation:live_cells]
+    note: >-
+      High-density syncytium loaded with voltage-sensitive dye and recorded live. No synonym: 'multicellular preparation'
+      could also name intact 3D tissue, so it would be broader than live cells.
+  - field: seeding_density
+    stated: low density
+    flag:
+      kind: placeholder
+      note: >-
+        A relative word with no number in a quantity field ('hiPSC-CMs were seeded at low density'); not a declared state.
+        The reader may keep it as 'not stated' with the words in a note or other_conditions.
+  - field: seeding_density
+    stated: high density
+    flag:
+      kind: placeholder
+      note: >-
+        A relative word with no number in a quantity field ('seeded at high density to form multiple electrical
+        connections'); not a declared state.
+
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: nanofiber alignment
+    terms: [measure:alignment_coefficient]
+    qualifiers: {structure: nanofibers}
+    note: "'>90% alignment' from SEM; how the percentage was computed is not stated."
+  - field: measure
+    stated: cell anisotropic index
+    terms: [measure:cell_anisotropic_index]
+    qualifiers: {structure: F-actin (phalloidin), tolerance: "± 20 degrees"}
+  - field: measure
+    stated: CX-43 positive area fraction per cell
+    terms: [measure:stained_area_ratio]
+    qualifiers: {protein: connexin-43, normalised_to: total cell area}
+    note: "Positive pixels (gray value 128-255) divided by the cell area traced on actin staining."
+  - field: measure
+    stated: mitochondrial orientation
+    terms: [measure:mitochondrial_distribution]
+    note: "Qualitative arrangement of MitoTracker-stained mitochondria relative to the nanofiber direction."
+  - field: measure
+    stated: mitochondrial cristae density
+    terms: [measure:mitochondrial_morphology]
+    qualifiers: {feature: cristae density}
+    note: "Judged qualitatively from TEM."
+  - field: measure
+    stated: Ca2+ transient time to peak
+    terms: [measure:calcium_transient_rise_time]
+  - field: measure
+    stated: "Ca2+ transient exponential decay constant (τ)"
+    terms: [measure:calcium_transient_decay_constant]
+  - field: measure
+    stated: action potential duration at 50% repolarization (APD50)
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD50}
+  - field: measure
+    stated: action potential duration at 90% repolarization (APD90)
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD90}
+  - field: measure
+    stated: "optical action potential amplitude (ΔF/F0)"
+    terms: [measure:action_potential_amplitude]
+    qualifiers: {expressed_as: "% change"}
+    note: "Voltage-sensitive dye signal expressed as (F-F0)/F0; F0 is the background signal."
+  - field: measure
+    stated: optical action potential duration at 50% repolarization (APD50)
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD50}
+    note: "Voltage-sensitive dye, not patch clamp; the item's method carries the difference."
+  - field: measure
+    stated: optical action potential duration at 90% repolarization (APD90)
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD90}
+    note: "Voltage-sensitive dye, not patch clamp; the item's method carries the difference."
+  - field: measure
+    stated: coordination of spontaneous contraction
+    terms: [measure:beating_synchrony]
+    note: "Judged from light-microscopy movies (S1, S2 Movie)."
+  - field: measure
+    stated: synchronized beating of the patch
+    terms: [measure:beating_synchrony]
+    qualifiers: {region: entire patch}
+    note: >-
+      Spontaneous beating of the whole layer judged from S3 Movie, not entrainment to pacing. No synonym: 'synchronized
+      beating' is already a synonym of pacing entrainment.
+  - field: measure
+    stated: GJA1 (connexin-43) relative mRNA level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: GJA1}
+    note: "expressed_as and normalised_to left to the values (normalised levels and fold ratios both printed)."
+  - field: measure
+    stated: ACTN2 (alpha-actinin) relative mRNA level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: ACTN2}
+  - field: measure
+    stated: TNNC1 relative mRNA level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: TNNC1}

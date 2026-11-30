@@ -1,0 +1,135 @@
+record: 2019_Treat
+formula_library_version: 95
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # Current densities: a current printed in pA/pF is the cell's current divided by its membrane capacitance.
+  # The paper names the operation ("density") and states how capacitance was measured; neither the currents
+  # nor the capacitances are printed, so code can check the formula's identity and dimensions only.
+  F2_IKr_density.density:
+    item: F2_IKr_density
+    group: ctrl
+    measure: "IKr tail current density"
+    formula: "J = I/Cm"
+    anchor: {quote: "The amplitude of IKr tail current reached a plateau at +40 mV and had a density of 1.03 ± 0.14 pA/pF", where: "Results 3.1"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "IKr tail current amplitude on repolarization to −50 mV after the +40 mV step; not printed"}
+      Cm: {not_stated: true, kind: per sample, note: "membrane capacitance, measured from −5 mV voltage steps (Methods 2.3); no values printed"}
+    output: F2_IKr_density.values.ikr_ctrl
+    aggregation: not stated
+    note: "density as current over capacitance is implied by the word 'density' and the unit pA/pF; the division itself is not written out"
+  F6_Ito.density_ctrl:
+    item: F6_Ito
+    group: ctrl
+    measure: "Ito density"
+    formula: "J = I/Cm"
+    anchor: {quote: "The agonist failed to enhance Ito in iPSC-CM (12.1 ± 1.0 pA/pF control vs. 13.0 ± 1.6 pA/pF at +50 mV following NS3623", where: "Results 3.2"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "Ito amplitude at +50 mV; how the amplitude is taken is given only by citation [14,15]"}
+      Cm: {not_stated: true, kind: per sample, note: "membrane capacitance, measured from −5 mV voltage steps (Methods 2.3); no values printed"}
+    output: F6_Ito.values.ito_ctrl
+    aggregation: not stated
+    note: "density stated only by the unit pA/pF"
+  F6_Ito.density_ns3623:
+    item: F6_Ito
+    group: ns3623
+    measure: "Ito density"
+    formula: "J = I/Cm"
+    anchor: {quote: "The agonist failed to enhance Ito in iPSC-CM (12.1 ± 1.0 pA/pF control vs. 13.0 ± 1.6 pA/pF at +50 mV following NS3623", where: "Results 3.2"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: Cm}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "Ito amplitude at +50 mV in 5 µM NS3623"}
+      Cm: {not_stated: true, kind: per sample, note: "membrane capacitance; whether the same cell's capacitance before drug is used is not stated"}
+    output: F6_Ito.values.ito_ns3623
+    aggregation: not stated
+    note: "density stated only by the unit pA/pF"
+
+  # Ito at 10 and 30 µM NS3623 printed in % (record: % of baseline): current in drug over the same cell's current before drug.
+  TXT1_Ito_10.pct_of_control:
+    item: TXT1_Ito_10
+    group: ns10
+    measure: "Ito"
+    formula: "p = I/I0"
+    anchor: {quote: "Ito was recorded in absence and presence of NS3623. Application of higher concentrations of NS3623 failed to alter Ito (108.9 ± 4.5% at 10 µM", where: "Results 3.2"}
+    library: {formula: ratio_def, vars: {r: p, a: I, b: I0}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "Ito at +40 mV in 10 µM NS3623"}
+      I0: {not_stated: true, kind: per sample, note: "Ito at +40 mV in the same cell before NS3623 ('in absence and presence')"}
+    output: TXT1_Ito_10.values.ito_10
+    aggregation: not stated
+    note: "the paper prints '%' without naming the reference; 'recorded in absence and presence' makes the drug-free recording the denominator"
+  TXT1_Ito_30.pct_of_control:
+    item: TXT1_Ito_30
+    group: ns30
+    measure: "Ito"
+    formula: "p = I/I0"
+    anchor: {quote: "failed to alter Ito (108.9 ± 4.5% at 10 µM, n = 6, N = 1 and 89.4 ± 5.0% at 30 µM", where: "Results 3.2"}
+    library: {formula: ratio_def, vars: {r: p, a: I, b: I0}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "Ito at +40 mV in 30 µM NS3623"}
+      I0: {not_stated: true, kind: per sample, note: "Ito at +40 mV in the same cell before NS3623"}
+    output: TXT1_Ito_30.values.ito_30
+    aggregation: not stated
+    note: "as for 10 µM"
+
+  # E-4031-sensitive current under AP clamp: current without drug minus current with drug. Traces only; no value printed.
+  F8C_IKr.difference_current:
+    item: F8C_IKr
+    group: hipsc
+    measure: "E-4031-sensitive difference current during an action potential clamp"
+    formula: "d = I - Ie"
+    anchor: {quote: "applied to myocytes in the absence and presence of 5 µM E-4031", where: "Results 3.2"}
+    library: {formula: difference_from_reference, vars: {d: d, x: I, x0: Ie}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "current under AP clamp without E-4031 (trace, Fig. 8C)"}
+      Ie: {not_stated: true, kind: per sample, note: "current under AP clamp with 5 µM E-4031"}
+    note: "'E-4031-sensitive difference current' names the subtraction; the sign convention (control minus drug) is the usual one but not written; no value is printed, so nothing is rebuilt"
+
+  # qPCR: ΔΔCt relative quantification referenced to 18S, plotted × 100000. Fig. 9 prints no numbers and has no readings.
+  F9_KCNH2.relative_expression: &qpcr
+    item: F9_KCNH2
+    group: hipsc
+    measure: "KCNH2 mRNA level"
+    formula: "r = 2^(-ddct)"
+    anchor: {quote: "mRNA levels were referenced to 18s, and the ΔΔCt relative quantiﬁ", where: "Methods 2.5"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample, note: "Ct values not printed; method by citation [19] (Livak and Schmittgen)"}
+    note: "plotted values are 'relative to 18S expression × 100000' (Fig. 9 legend): a constant display factor of 100000 on r; no calibrator sample is named, so ΔΔCt may in practice be ΔCt against 18S"
+  F9_KCND3.relative_expression:
+    <<: *qpcr
+    item: F9_KCND3
+    measure: "KCND3 mRNA level"
+  F9_KCNJ2.relative_expression:
+    <<: *qpcr
+    item: F9_KCNJ2
+    measure: "KCNJ2 mRNA level"
+  F9_KCNA4.relative_expression:
+    <<: *qpcr
+    item: F9_KCNA4
+    measure: "KCNA4 mRNA level"
+  F9_DPP6.relative_expression:
+    <<: *qpcr
+    item: F9_DPP6
+    measure: "DPP6 mRNA level"
+  F9_KCNIP2.relative_expression:
+    <<: *qpcr
+    item: F9_KCNIP2
+    measure: "KCNIP2 mRNA level"
+
+assumptions:
+  F9_KCNH2.relative_expression: &qpcr_assume
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F9_KCND3.relative_expression: *qpcr_assume
+  F9_KCNJ2.relative_expression: *qpcr_assume
+  F9_KCNA4.relative_expression: *qpcr_assume
+  F9_DPP6.relative_expression: *qpcr_assume
+  F9_KCNIP2.relative_expression: *qpcr_assume
+
+bounds:
+  - {item: F1B_EAD, value: F1B_EAD.values.ead_e4031, formula: fraction_bounds}

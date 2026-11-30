@@ -1,0 +1,558 @@
+record: 2019_Murphy
+vocabulary_version: 142
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: CL:0000746
+    text: hCM
+    anchor: containing either hCM only, or hCM + hCSC
+- adopt:
+    field: cell_types
+    id: CL:0000723
+    label: somatic stem cell
+    lookup: 'lookup cl ''cardiac stem cell'', ''stem cell'', ''somatic stem cell'', ''cardiac'', ''c-kit'': CL has no cardiac stem cell class;
+      somatic stem cell (CL:0000723) is the nearest broader class for adult c-Kit+ cardiac stem cells'
+- add_synonym:
+    id: cell_line:ipsc_clone_31_3
+    text: SKiPS-31.3
+    anchor: from a healthy cell line (SKiPS-31.3)
+- adopt:
+    field: cell_line
+    id: CVCL_JJ92
+    label: ISMMSi005-B
+    lookup: 'lookup cellosaurus ''MSN02-4'': exact synonym of CVCL_JJ92 ISMMSi005-B'
+    synonyms:
+    - text: MSN02–4
+      anchor: second hiPSC healthy cell line (MSN02–4)
+- add_term:
+    field: platform
+    id: platform:multi_tissue_post_bioreactor
+    label: multi-tissue bioreactor with flexible post pairs
+    parent: platform:tissue_between_pillars
+    definition: A bioreactor of a removable plate of wells and a rack of paired flexible posts, in which up to six engineered tissues each form
+      as a strip between one pair of posts whose deflection gives their force.
+    scope: The multi-well rack-of-post-pairs bioreactor format; not the hCTS PDMS mould, the Heart-Dyno insert, the microfabricated tissue gauge,
+      the milliPillar, the printed thin-and-thick pillar gauge or a two-post tissue with an embedded aggregate; other two-pillar tissues stay
+      on the parent.
+    synonyms:
+    - text: custom multi-tissue bioreactors
+      anchor: and then pipetted into custom multi-tissue bioreactors
+- add_synonym:
+    id: measure:twitch_stress
+    text: developed stress
+    anchor: Developed stress (force/area) calculated from data in panels a and c
+- add_synonym:
+    id: measure:max_force_rise_rate
+    text: maximum contraction rate (+dF/dt)
+    anchor: maximum contraction rate (+dF/dt), maximum relaxation rate (−dF/dt)
+- add_synonym:
+    id: measure:max_force_decay_rate
+    text: maximum relaxation rate (−dF/dt)
+    anchor: maximum contraction rate (+dF/dt), maximum relaxation rate (−dF/dt)
+- add_term:
+    field: measure
+    id: measure:dead_live_ratio
+    label: dead-to-live ratio
+    parent: measure:cell_death
+    dimension: dimensionless
+    definition: Amount of dead-cell stain divided by the amount of live-cell stain in images of a sample, from a live/dead assay.
+    scope: A ratio of dead to live signal (rises as cells die, unbounded); a share of dead cells among all cells stays on the parent cell death,
+      and living cells as a share is cell viability.
+    synonyms:
+    - text: dead/live ratio
+      anchor: with a dead/live ratio of 48 ± 7% and 32 ± 18% respectively
+- add_term:
+    field: measure
+    id: measure:force_frequency_slope
+    label: force-frequency slope
+    parent: measure:force_frequency_relationship
+    dimension: time
+    definition: Slope of a linear regression of twitch force, normalised to its value at the lowest pacing frequency, against pacing frequency,
+      in reciprocal frequency.
+    scope: The fitted slope of force against frequency as a number; the categorical shape (positive, flat, negative) stays on the parent, and
+      the share of tissues with a positive relationship is the fraction of tissues reaching a positive force-frequency relationship.
+    synonyms:
+    - text: force-frequency regression slope
+      anchor: such that the force-frequency regression slope for hCSC-supplemented hECTs
+- standing_key:
+    measure: measure:dead_live_ratio
+    value:
+      must_match:
+      - platform@1
+      - cm_medium
+      - incubator_atmosphere
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:force_frequency_slope
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - temperature
+      - measurement_calcium_mM
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+mappings:
+- field: cm_medium
+  stated: RPMI/B27
+  terms:
+  - cm_medium:rpmi_1640
+  note: B27 is a supplement, not the base medium
+  split:
+  - words: B27
+    field: supplements
+- field: substrate
+  stated: Collagen/Matrigel
+  terms:
+  - substrate:collagen_hydrogel
+  - substrate:matrigel
+  note: 'the paper states type I collagen: ''a solution of type-I collagen and Matrigel'' (Methods) and ''Collagen type-I plus Matrigel'' (Fig.
+    1 legend)'
+- field: cell_types
+  stated: hCM + hCSC
+  terms:
+  - CL:0000746
+  - CL:0000723
+  note: hCSC mapped to the nearest broader CL class, somatic stem cell
+  no_ontology_term: adult human c-Kit+ cardiac stem cell (hCSC); CL has no cardiac stem cell class
+- field: measure
+  stated: collagen fiber mean angle
+  terms:
+  - measure:mean_orientation_angle
+  qualifiers:
+    structure: collagen fibers
+- field: measure
+  stated: collagen fiber circular standard deviation
+  terms:
+  - measure:angle_dispersion
+  qualifiers:
+    structure: collagen fibers
+- field: measure
+  stated: hCSCs relative to total nuclei count (Qtracker/DAPI)
+  terms:
+  - measure:cell_type_fraction_by_number
+  qualifiers:
+    cell_type: hCSC
+- field: measure
+  stated: hECTs per batch of differentiated hCMs
+  terms:
+  - measure:construct_count
+  qualifiers:
+    criterion: per batch of differentiated hCMs
+- field: measure
+  stated: 1:1 capture at 1.0 Hz pacing
+  terms:
+  - measure:pacing_entrainment
+  note: the frequency is the group's pacing context
+- field: measure
+  stated: 1:1 capture over the full frequency range
+  terms:
+  - measure:pacing_entrainment
+  note: the frequency range (0.25 to 1.0 Hz) is the unit's pacing context
+- field: measure
+  stated: cross-sectional area
+  terms:
+  - measure:tissue_cross_sectional_area
+  note: 'no synonym added: ''cross-sectional area'' alone would also fit cell cross-sectional area'
+- field: measure
+  stated: beat rate variability (COV)
+  terms:
+  - measure:beat_to_beat_variability
+  qualifiers:
+    of_measure: beat rate
+    statistic: coefficient of variation
+- field: measure
+  stated: hECTs with detectable post deflection without electrical stimulation
+  terms:
+  - measure:beating_construct_fraction
+  qualifiers:
+    mode: spontaneous post deflection
+- field: measure
+  stated: ACTA1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ACTA1
+- field: measure
+  stated: ACTA2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ACTA2
+- field: measure
+  stated: ACTN2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ACTN2
+- field: measure
+  stated: ADRB1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ADRB1
+- field: measure
+  stated: ADRB2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ADRB2
+- field: measure
+  stated: ADRB3 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ADRB3
+- field: measure
+  stated: AGTR1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: AGTR1
+- field: measure
+  stated: ATP2A2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ATP2A2
+- field: measure
+  stated: BAX mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: BAX
+- field: measure
+  stated: BCL2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: BCL2
+- field: measure
+  stated: BCL2L1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: BCL2L1
+- field: measure
+  stated: BCL2L2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: BCL2L2
+- field: measure
+  stated: CACNA1C mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CACNA1C
+- field: measure
+  stated: CASP3 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CASP3
+- field: measure
+  stated: CASP8 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CASP8
+- field: measure
+  stated: CASP9 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CASP9
+- field: measure
+  stated: CASQ2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CASQ2
+- field: measure
+  stated: CD34 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CD34
+- field: measure
+  stated: CD44 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CD44
+- field: measure
+  stated: CDK1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CDK1
+- field: measure
+  stated: CNTN2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CNTN2
+- field: measure
+  stated: COL1A1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL1A1
+- field: measure
+  stated: COL3A1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COL3A1
+- field: measure
+  stated: CTGF mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CTGF
+- field: measure
+  stated: DDR2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: DDR2
+- field: measure
+  stated: ENG mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ENG
+- field: measure
+  stated: GATA 4 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: GATA4
+  note: gene written as the HGNC symbol GATA4
+- field: measure
+  stated: GJA1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: GJA1
+- field: measure
+  stated: GJA5 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: GJA5
+- field: measure
+  stated: HCN1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: HCN1
+- field: measure
+  stated: HCN2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: HCN2
+- field: measure
+  stated: HCN3 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: HCN3
+- field: measure
+  stated: HCN4 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: HCN4
+- field: measure
+  stated: IRX4 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: IRX4
+- field: measure
+  stated: JUP mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: JUP
+- field: measure
+  stated: KCNH2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCNH2
+- field: measure
+  stated: KCNQ1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCNQ1
+- field: measure
+  stated: MESP1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MESP1
+- field: measure
+  stated: MYC mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYC
+- field: measure
+  stated: MYH6 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH6
+- field: measure
+  stated: MYH7 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH7
+- field: measure
+  stated: MYL2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL2
+- field: measure
+  stated: MYL7 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL7
+- field: measure
+  stated: NFATC1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NFATC1
+- field: measure
+  stated: NKX2–5 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NKX2-5
+  note: gene written as the HGNC symbol NKX2-5
+- field: measure
+  stated: NPPA mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NPPA
+- field: measure
+  stated: NPPB mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NPPB
+- field: measure
+  stated: PECAM1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PECAM1
+- field: measure
+  stated: PLN mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PLN
+- field: measure
+  stated: POSTN mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: POSTN
+- field: measure
+  stated: RYR2 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: RYR2
+- field: measure
+  stated: SLC8A1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SLC8A1
+- field: measure
+  stated: TGFB1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TGFB1
+- field: measure
+  stated: TNNI1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNI1
+- field: measure
+  stated: TNNI3 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNI3
+- field: measure
+  stated: TP53 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TP53
+- field: measure
+  stated: VIM mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: VIM
+- field: measure
+  stated: WT1 mRNA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: WT1
+- field: measure
+  stated: MYH7/MYH6 ratio
+  terms:
+  - measure:gene_expression_ratio
+  qualifiers:
+    gene: MYH7/MYH6
+- field: measure
+  stated: MYL2/MYL7 ratio
+  terms:
+  - measure:gene_expression_ratio
+  qualifiers:
+    gene: MYL2/MYL7
+- field: measure
+  stated: TNNI3/TNNI1 ratio
+  terms:
+  - measure:gene_expression_ratio
+  qualifiers:
+    gene: TNNI3/TNNI1

@@ -1,0 +1,324 @@
+record: 2019_Zaunbrecher
+formula_library_version: 34
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---------------------------------------------------------------- EHT twitch force: F = k * x (Cronos KO, printed means)
+  F6B_force.force_WT:
+    item: F6B_force
+    group: WT
+    measure: measure:twitch_force
+    formula: F = k*x
+    anchor: &eht_force
+      quote: Force was calculated by multiplying the flexible post stiffness (k=0.95 μN/μm) by the measured post deflection
+      where: Methods, Engineered Heart Tissues
+      file: journal_version.pdf
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs:
+      k: &k_eht {printed: '0.95', unit: μN/μm, anchor: *eht_force, kind: constant}
+      x: &x_eht {not_stated: true, kind: per sample, note: post deflection per EHT; no deflection value or dataset is printed}
+    output: F6B_force.values.force_WT
+    aggregation: not stated
+    note: with one constant k the mean of per-sample forces equals k times the mean deflection, so the aggregation does not matter here
+  F6B_force.force_KO1:
+    item: F6B_force
+    group: KO1
+    measure: measure:twitch_force
+    formula: F = k*x
+    anchor: *eht_force
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs: {k: *k_eht, x: *x_eht}
+    output: F6B_force.values.force_KO1
+    aggregation: not stated
+  F6B_force.force_KO2:
+    item: F6B_force
+    group: KO2
+    measure: measure:twitch_force
+    formula: F = k*x
+    anchor: *eht_force
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs: {k: *k_eht, x: *x_eht}
+    output: F6B_force.values.force_KO2
+    aggregation: not stated
+  # EHT forces with no printed value (Fig. 3B, Supplemental Figures III and XI): the same stated formula
+  F3B_force_omnibus.force:
+    item: F3B_force_omnibus
+    formula: F = k*x
+    anchor: *eht_force
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs: {k: *k_eht, x: *x_eht}
+    note: no group value is printed (Fig. 3B is a bar chart with no readings); the same formula stands behind F3B_force_Z1 and F3B_force_Z2
+  S3B_passive_force_Z1.force:
+    item: S3B_passive_force_Z1
+    formula: F = k*x
+    anchor: *eht_force
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs:
+      k: *k_eht
+      x: {not_stated: true, kind: per sample, note: resting (diastolic) post deflection per EHT; not printed}
+    note: the same stated formula stands behind S3B_passive_force_Z2, _A1 and _A2; no values printed
+  S11A_passive_force.force:
+    item: S11A_passive_force
+    formula: F = k*x
+    anchor: *eht_force
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs:
+      k: *k_eht
+      x: {not_stated: true, kind: per sample, note: resting (diastolic) post deflection per EHT; not printed}
+  # ---------------------------------------------------------------- EHT tension: sigma = F / A ("normalized to cross-sectional area")
+  F6C_tension.tension_WT:
+    item: F6C_tension
+    group: WT
+    measure: measure:active_tension
+    formula: sigma = F/A
+    anchor: &tension_anchor
+      quote: produce lower (B) twitch force and (C) active tension normalized to cross-sectional area compared with wild-type (WT)
+      where: Fig. 6 legend
+      file: journal_version.pdf
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {item: F6B_force, kind: per sample}
+      A: &a_ko {item: S11G_cross_section, kind: per sample, note: tissue cross-sectional area per EHT (Supplemental Figure XIG in mm2); no value printed and the panel is not read}
+    output: F6C_tension.values.tension_WT
+    aggregation: not stated
+  F6C_tension.tension_KO1:
+    item: F6C_tension
+    group: KO1
+    measure: measure:active_tension
+    formula: sigma = F/A
+    anchor: *tension_anchor
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {item: F6B_force, kind: per sample}
+      A: *a_ko
+    output: F6C_tension.values.tension_KO1
+    aggregation: not stated
+  F6C_tension.tension_KO2:
+    item: F6C_tension
+    group: KO2
+    measure: measure:active_tension
+    formula: sigma = F/A
+    anchor: *tension_anchor
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {item: F6B_force, kind: per sample}
+      A: *a_ko
+    output: F6C_tension.values.tension_KO2
+    aggregation: not stated
+  F3C_tension_omnibus.tension:
+    item: F3C_tension_omnibus
+    formula: sigma = F/A
+    anchor:
+      quote: (C) active tension normalized to cross-sectional area are significantly reduced
+      where: Fig. 3 legend
+      file: journal_version.pdf
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {derived: F3B_force_omnibus.force, kind: per sample, note: twitch force per EHT (Fig. 3B); the item's only printed value is the ≈10% ratio}
+      A: {item: S3A_csa, kind: per sample, note: tissue cross-sectional area per EHT (Supplemental Figure IIIA); no value printed}
+    aggregation: not stated
+    note: no group value is printed (Fig. 3C not read)
+  S3C_passive_tension.tension:
+    item: S3C_passive_tension
+    formula: sigma = F/A
+    anchor:
+      quote: (C) passive tension normalized to cross-sectional area is not significantly different
+      where: Supplemental Figure III legend
+      file: circ_circulationaha-2018-039521_supp1.pdf
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {derived: S3B_passive_force_Z1.force, kind: per sample, note: passive force of every group (Supplemental Figure IIIB)}
+      A: {item: S3A_csa, kind: per sample}
+    aggregation: not stated
+  S11B_passive_tension.tension:
+    item: S11B_passive_tension
+    formula: sigma = F/A
+    anchor:
+      quote: (A) passive force and (B) passive tension are not significantly different compared to WT
+      where: Supplemental Figure XI legend
+      file: circ_circulationaha-2018-039521_supp1.pdf
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {derived: S11A_passive_force.force, kind: per sample}
+      A: *a_ko
+    aggregation: not stated
+    note: the legend says only "passive tension"; division by cross-sectional area is read from the analogous Supplemental Figure III legend and the panel's axis (µN/mm2)
+  # ---------------------------------------------------------------- percentages of WT (≈10 %, ≈25 %)
+  F3B_force_omnibus.force_pct:
+    item: F3B_force_omnibus
+    formula: r = a/b
+    anchor:
+      quote: TTN-Z−/− EHTs produced only ≈10% of absolute force produced by WT EHTs
+      where: Results, Force Production in EHTs and Single Cells
+      file: journal_version.pdf
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: mean twitch force of TTN-Z−/− EHTs in Fig. 3B; not printed and the panel is not read; how Z1 and Z2 are combined is not stated}
+      b: {not_stated: true, kind: not stated, note: mean twitch force of WT EHTs in Fig. 3B; not printed and the panel is not read}
+    output: F3B_force_omnibus.values.force_pct_text
+    alternatives:
+      - {label: TTN-Z−/−-1 only, note: a is the Z1 mean}
+      - {label: TTN-Z−/−-2 only, note: a is the Z2 mean}
+      - {label: pooled TTN-Z−/−, note: a is the mean over all Z1 and Z2 EHTs (n = 21)}
+    aggregation: of means
+  F3C_tension_omnibus.tension_pct:
+    item: F3C_tension_omnibus
+    formula: r = a/b
+    anchor:
+      quote: and ≈25% of active tension compared with WT (Figure 3C)
+      where: Results, Force Production in EHTs and Single Cells
+      file: journal_version.pdf
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: mean active tension of TTN-Z−/− EHTs in Fig. 3C; not printed and the panel is not read; how Z1 and Z2 are combined is not stated}
+      b: {not_stated: true, kind: not stated, note: mean active tension of WT EHTs in Fig. 3C; not printed and the panel is not read}
+    output: F3C_tension_omnibus.values.tension_pct_text
+    alternatives:
+      - {label: TTN-Z−/−-1 only, note: a is the Z1 mean}
+      - {label: TTN-Z−/−-2 only, note: a is the Z2 mean}
+      - {label: pooled TTN-Z−/−, note: a is the mean over all Z1 and Z2 EHTs (n = 21)}
+    aggregation: of means
+  # ---------------------------------------------------------------- single cells on microposts
+  F3E_force.force:
+    item: F3E_force
+    formula: not stated
+    anchor: not stated
+    no_formula: whole-cell force from micropost deflections is stated only by citation ("analyzed to determine force magnitude and kinetics as previously described"); per-post force k*x and how posts are combined into a whole-cell force are not stated
+    inputs:
+      k: {printed: '56.91', unit: nN/μm, kind: constant, anchor: {quote: Single-cell forces were measured using PDMS micropost arrays as previously described using posts with a stiffness of 56.91nN/μm, where: 'Supplemental Methods, Single cell force mechanics', file: circ_circulationaha-2018-039521_supp1.pdf}}
+      method: {by_reference: {citation: rodriguez2014, anchor: {quote: we characterized single-cell contractility using a micropost-based assay system39, where: 'Results, Force Production in EHTs and Single Cells', file: journal_version.pdf}}, kind: not stated}
+  F3F_force_area.force_per_size:
+    item: F3F_force_area
+    formula: r = a/b
+    anchor:
+      quote: (F) twitch force when normalized to cell size
+      where: Fig. 3 legend
+      file: journal_version.pdf
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {item: F3E_force, kind: per sample}
+      b: {not_stated: true, kind: per sample, note: the cell-size measure is not stated; the Results say "normalized for cell area" and Supplemental Figure VF measures cell size as the number of posts occupied (S5F_cell_size)}
+    alternatives:
+      - {label: per post occupied, note: b is the number of posts the cell occupies (S5F_cell_size)}
+      - {label: per cell area, note: b is the cell's spread area as the Results word it}
+    aggregation: not stated
+  S5_twitch_power.power:
+    item: S5_twitch_power
+    formula: not stated
+    anchor: not stated
+    no_formula: twitch power is named but its formula (force times velocity, or work per twitch over time) is not stated in the paper; analysis is by citation ("as previously described")
+  # ---------------------------------------------------------------- twitch velocity from traces
+  S11C_max_velocity.vmax:
+    item: S11C_max_velocity
+    formula: not stated
+    anchor: not stated
+    no_formula: the maximum of the time derivative of the twitch trace; no formula is stated ("the twitch kinetics were obtained from the force profiles"), and the printed unit (μm/s) is that of post deflection rather than force
+  # ---------------------------------------------------------------- calcium amplitude F/F0
+  S6A_amplitude_Z1.f_over_f0:
+    item: S6A_amplitude_Z1
+    formula: r = F/F0
+    anchor: &ff0
+      quote: Amplitude (F/F0)
+      where: Supplemental Figure VI, axis label
+      file: circ_circulationaha-2018-039521_supp1.pdf
+      kind: figure text
+    library: {formula: ratio_def, vars: {r: r, a: F, b: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: peak Fura-2 signal per cell; the paper does not say which wavelength or whether the 340/380 ratio is used}
+      F0: {not_stated: true, kind: per sample, note: diastolic (baseline) signal per cell}
+    note: the same axis stands behind S6A_amplitude_Z2, _A1 and _A2
+  S12E_amplitude.f_over_f0:
+    item: S12E_amplitude
+    formula: r = F/F0
+    anchor:
+      quote: Amplitude (F/F0)
+      where: Supplemental Figure XII, axis label
+      file: circ_circulationaha-2018-039521_supp1.pdf
+      kind: figure text
+    library: {formula: ratio_def, vars: {r: r, a: F, b: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: peak Fura-2 signal per cell}
+      F0: {not_stated: true, kind: per sample, note: diastolic (baseline) signal per cell}
+  # ---------------------------------------------------------------- qPCR: 2^-ΔΔCt
+  F5B_cronos_transcript.ddct:
+    item: F5B_cronos_transcript
+    formula: r = 2^(-ddct)
+    anchor: &ddct_main
+      quote: Expression calculated relative to hypoxanthine phosphoribosyltransferase with the ΔΔCT method.
+      where: Fig. 5 legend
+      file: journal_version.pdf
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample, note: ΔΔCt against HPRT; the calibrator sample is not stated}
+  F5C_full_transcript.ddct:
+    item: F5C_full_transcript
+    formula: r = 2^(-ddct)
+    anchor: *ddct_main
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample, note: ΔΔCt against HPRT; the calibrator sample is not stated}
+  S2B_ttn_transcript.ddct:
+    item: S2B_ttn_transcript
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Relative expression levels were determined using the ΔΔCt method with HPRT as the internal housekeeping gene.
+      where: Supplemental Methods, RT-qPCR
+      file: circ_circulationaha-2018-039521_supp1.pdf
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample, note: ΔΔCt against HPRT; calibrator not stated (presumably WT)}
+  # ---------------------------------------------------------------- ChIP-seq fold change over baseline
+  F5D_h3k4me3.fold:
+    item: F5D_h3k4me3
+    formula: r = a/b
+    anchor:
+      quote: expressed as fold change over baseline
+      where: Fig. 5 legend
+      file: journal_version.pdf
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: H3K4me3 read signal along TTN (ENCODE tracks)}
+      b: {not_stated: true, kind: not stated, note: baseline (control or genomic background) signal; not stated which}
+  # ---------------------------------------------------------------- per-cell mean bundle width
+  F4E_width.cell_mean:
+    item: F4E_width
+    formula: m = S/n
+    anchor:
+      quote: The maximal myofibril bundle width was measured for 3 consecutive Z-disks in 3 regions of the cell and averaged for the value for a single cell
+      where: Supplemental Methods, Live Cell Imaging & Analysis
+      file: circ_circulationaha-2018-039521_supp1.pdf
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: sum of the region widths of one cell}
+      n: {printed: '3', unit: count, kind: constant, anchor: {quote: 3 regions of the cell and averaged for the value for a single cell, where: 'Supplemental Methods, Live Cell Imaging & Analysis', file: circ_circulationaha-2018-039521_supp1.pdf}}
+    note: the regions are 3; whether each region contributes one width (over 3 consecutive Z-disks) or three is not clear
+  # ---------------------------------------------------------------- circular variance (by citation)
+  F6E_circvar_KO1.circvar:
+    item: F6E_circvar_KO1
+    formula: not stated
+    anchor: not stated
+    no_formula: circular variance is computed by CytoSpectre and stated only by citation
+    inputs:
+      method: {by_reference: {citation: kartasalo2015, anchor: {quote: Circular variance was measured using CytoSpectre9., where: 'Supplemental Methods, Fluorescent image acquisition & analysis', file: circ_circulationaha-2018-039521_supp1.pdf}}, kind: not stated}
+    note: the same method stands behind F6E_circvar_KO2 and S7G
+assumptions:
+  F6B_force.force_WT: &hooke_rep
+    model: hooke_spring
+    assumptions:
+      linear spring: {reported: not stated}
+      small deflection: {reported: not stated}
+  F6B_force.force_KO1: *hooke_rep
+  F6B_force.force_KO2: *hooke_rep
+  F3B_force_omnibus.force: *hooke_rep
+  S3B_passive_force_Z1.force: *hooke_rep
+  S11A_passive_force.force: *hooke_rep
+  F5B_cronos_transcript.ddct: &ddct_rep
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F5C_full_transcript.ddct: *ddct_rep
+  S2B_ttn_transcript.ddct: *ddct_rep
+bounds: []
+proposals: []

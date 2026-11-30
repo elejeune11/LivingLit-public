@@ -1,0 +1,194 @@
+record: 2020_Madsen
+vocabulary_version: 124
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---- synonyms (the paper's own words for existing terms)
+- add_synonym: {id: 'pacing:electrical_pacing', text: electric stimulation,
+    anchor: Short-term electric stimulation using carbon electrodes of EHTs was performed as published}
+- add_synonym: {id: 'mechanical_load:auxotonic', text: flexible silicone posts,
+    anchor: pipetted into agarose casting molds between pairs of flexible silicone posts}
+- add_synonym: {id: 'platform:culture_2d', text: XF96 well plate,
+    anchor: XF96 well plates at an approximate density of 6,000 cells/mm2}
+- add_synonym: {id: 'measure:tissue_width', text: EHT width, anchor: EHT width over culture time}
+- add_synonym: {id: 'measure:non_mitochondrial_ocr', text: non-mitochondrial respiration,
+    anchor: "(D) non-mitochondrial respiration, and (E) ATP production"}
+- add_synonym: {id: 'measure:vacuole_formation', text: vacuolic structures,
+    anchor: revealed large vacuolic structures inside the cells of all knockout EHTs}
+- add_synonym: {id: 'CHEBI:18258', field: supplements, text: triiodothyronine,
+    anchor: "0.5 ng/mL triiodothyronine, 50 ng/mL hydrocortisone"}
+# ---- adopted ids
+- adopt: {field: supplements, id: 'CHEBI:17650', label: cortisol,
+    lookup: "lookup chebi 'hydrocortisone' gave only esters and derivatives; check-id CHEBI:17650 gives cortisol, the ChEBI entry for hydrocortisone",
+    synonyms: [{text: hydrocortisone, anchor: "0.5 ng/mL triiodothyronine, 50 ng/mL hydrocortisone"}]}
+- adopt: {field: treatment, id: 'CHEBI:17634', label: D-glucose,
+    lookup: "lookup chebi 'D-glucose': exact match CHEBI:17634 (D-glucose); narrower than the glucose already adopted (CHEBI:17234)"}
+# ---- qualifiers
+- add_qualifier: {id: 'genotype:gene_variant', name: clone, dimension: text}
+# ---- new measure terms
+- add_term:
+    field: measure
+    id: 'measure:dna_methylation'
+    label: DNA methylation
+    parent: null
+    definition: Share of methylated cytosines in genomic DNA, globally or at a stated locus (qualifier locus), by bisulfite-based sequencing.
+    scope: Cytosine methylation of DNA; not a histone mark signal at a locus, not chromatin accessibility and not the expression of the gene.
+    qualifiers: {locus: {dimension: text}}
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: 'measure:ecm_protein_concentration'
+    label: matrix protein concentration
+    parent: 'measure:ecm_component_content'
+    definition: Protein concentration of the extracellular matrix fraction left after a tissue is digested and its cells removed, by a protein assay.
+    scope: Total matrix protein per volume of digest; not a single named matrix component per tissue mass (the parent).
+    dimension: mass_per_volume
+- add_term:
+    field: measure
+    id: 'measure:unintended_editing_changes'
+    label: unintended genome-editing changes
+    parent: null
+    definition: Presence of unwanted sequence changes of a stated kind (qualifier change) in a stated region (qualifier region) after genome editing, such as off-target mutations or large insertions or deletions at the cut site.
+    scope: A quality check of an edited line for unwanted changes; not the share of clones carrying the intended edit (gene-editing efficiency), not colony counts and not the karyotype.
+    qualifiers: {region: {dimension: text}, change: {dimension: text}}
+    dimension: categorical
+# ---- standing keys for the measures this paper adds
+- standing_key:
+    measure: 'measure:dna_methylation'
+    value: {must_match: [platform@1, preparation, measure.locus, measure.expressed_as, treatment, genotype, disease_model],
+            may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.locus], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: 'measure:ecm_protein_concentration'
+    value: {must_match: [platform@1, preparation, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: 'measure:unintended_editing_changes'
+    value: {must_match: [measure.region, measure.change, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.region, measure.change], may_vary: [cell_line]}
+mappings:
+# ---- context
+- {field: purity_method, stated: flow cytometry for cardiac troponin T, terms: ['purity_method:flow_cytometry'],
+   qualifiers: {marker: cardiac troponin T}}
+- field: platform
+  stated: fibrin-based engineered heart tissue
+  terms: ['platform:engineered_3d']
+  split: [{words: fibrin-based, field: substrate}]
+  note: The value names an EHT but not its format; the methods cast it between flexible silicone posts (tissue between two pillars), which the value does not say, so the broader term.
+- {field: dissociation_reagent, stated: collagenase II, terms: ['dissociation_reagent:collagenase'], qualifiers: {type: II}}
+- {field: genotype, stated: "DNMT3A+/−", terms: ['genotype:gene_knockout'], qualifiers: {gene: DNMT3A, zygosity: "+/−"}}
+- {field: genotype, stated: "DNMT3A−/− #1", terms: ['genotype:gene_knockout'], qualifiers: {gene: DNMT3A, zygosity: "−/−", clone: "#1"},
+   note: The paper calls this clone a compound heterozygous knockout; zygosity kept as printed.}
+- {field: genotype, stated: "DNMT3A−/− #2", terms: ['genotype:gene_knockout'], qualifiers: {gene: DNMT3A, zygosity: "−/−", clone: "#2"}}
+- {field: genotype, stated: "DNMT3A−/−", terms: ['genotype:gene_knockout'], qualifiers: {gene: DNMT3A, zygosity: "−/−"}}
+- field: genotype
+  stated: isogenic control
+  terms: ['genotype:wild_type']
+  qualifiers: {gene: DNMT3A}
+  note: The paper's isogenic control is the parent line unedited at DNMT3A but carrying the same chromosome 1 trisomy as the knockouts; the trisomy is not in the stated value.
+- {field: preparation, stated: RNA isolated from EHT, terms: ['preparation:rna_extract']}
+- {field: preparation, stated: DNA isolated from homogenized EHT, terms: ['preparation:dna_extract']}
+- {field: preparation, stated: RNA isolated from hiPSC, terms: ['preparation:rna_extract']}
+- {field: preparation, stated: papain-digested EHT, terms: ['preparation:dissociated_cells'],
+   note: One papain digest gives the cell pellet (cell volume) and the matrix supernatant (matrix protein).}
+- {field: preparation, stated: cryopreserved cardiomyocytes, terms: ['preparation:dissociated_cells'],
+   note: "Thawed cryopreserved cells seeded on XF96 plates for 1 week; no term for cryopreserved cells, so the broader term."}
+- {field: preparation, stated: cross-linked cardiomyocytes, terms: ['preparation:fixed'], qualifiers: {fixative: 1% formaldehyde}}
+- field: day_of_measurement
+  stated: over culture time
+  flag: {kind: several conditions, note: "A time course over many days of culture, not one day; each point's day belongs on its x value (the legend's culture days, d0 to d33)."}
+- field: day_of_measurement
+  stated: freshly dissociated
+  flag: {kind: not a context, note: "Not a day: the supplement says 'directly after dissociation at the end of differentiation' without a day number; write the day if printed, else not stated with a note."}
+- field: incubator_atmosphere
+  stated: hypoxic conditions
+  flag: {kind: not a context, note: "A quantity field needs an O2 or CO2 level; the supplement says only 'cultured and expanded under hypoxic conditions' with no level (method by reference to r24)."}
+# ---- measures
+- {field: measure, stated: normalized average contraction peak, terms: ['measure:force_trace'], qualifiers: {expressed_as: normalised}}
+- {field: measure, stated: relaxation time from peak to 80% relaxation, terms: ['measure:relaxation_time'], qualifiers: {level: 80% relaxation}}
+- {field: measure, stated: ratio MYH7/MYH6, terms: ['measure:gene_expression_ratio'], qualifiers: {gene: MYH7/MYH6}}
+- {field: measure, stated: ratio MLC2A/MLC2V, terms: ['measure:gene_expression_ratio'], qualifiers: {gene: MLC2A/MLC2V}}
+- {field: measure, stated: relative expression of PITX2, terms: ['measure:gene_expression'], qualifiers: {gene: PITX2}}
+- {field: measure, stated: relative expression of NR2F2, terms: ['measure:gene_expression'], qualifiers: {gene: NR2F2}}
+- {field: measure, stated: relative expression of KCNA5, terms: ['measure:gene_expression'], qualifiers: {gene: KCNA5}}
+- {field: measure, stated: relative expression of KCNJ3, terms: ['measure:gene_expression'], qualifiers: {gene: KCNJ3}}
+- {field: measure, stated: PITX2 promoter CpG methylation, terms: ['measure:dna_methylation'], qualifiers: {locus: PITX2 promoter}}
+- {field: measure, stated: PPARγ promoter methylation, terms: ['measure:dna_methylation'], qualifiers: {locus: PPARγ promoter}}
+- {field: measure, stated: global DNA methylation (% methylated cytosines), terms: ['measure:dna_methylation'],
+   qualifiers: {locus: global, expressed_as: absolute}, note: "% methylated cytosines is an absolute share, not a % change."}
+- {field: measure, stated: methylation of differentially methylated cytosines, terms: ['measure:dna_methylation'],
+   qualifiers: {locus: differentially methylated cytosines}}
+- {field: measure, stated: highest pacing frequency followed, terms: ['measure:maximum_capture_rate']}
+- {field: measure, stated: pacing capture, terms: ['measure:maximum_capture_rate'],
+   note: "Beating frequency plotted against pacing from 0.7 to 6 Hz, read for the highest frequency followed (as in Fig. 1G)."}
+- {field: measure, stated: force, terms: ['measure:twitch_force'],
+   note: "Printed in mN in some figures and normalized to control in others; expressed_as left to the values."}
+- {field: measure, stated: RR scatter, terms: ['measure:beat_to_beat_variability'], qualifiers: {of_measure: RR interval, statistic: RR scatter}}
+- {field: measure, stated: transcript abundance of COL1A1, terms: ['measure:gene_expression'], qualifiers: {gene: COL1A1, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of COL3A1, terms: ['measure:gene_expression'], qualifiers: {gene: COL3A1, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of BCL2, terms: ['measure:gene_expression'], qualifiers: {gene: BCL2, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of SRF, terms: ['measure:gene_expression'], qualifiers: {gene: SRF, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of FHL1, terms: ['measure:gene_expression'], qualifiers: {gene: FHL1, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of RYR2, terms: ['measure:gene_expression'], qualifiers: {gene: RYR2, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of PPP1R1A, terms: ['measure:gene_expression'], qualifiers: {gene: PPP1R1A, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of CDH5, terms: ['measure:gene_expression'], qualifiers: {gene: CDH5, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of S100A4, terms: ['measure:gene_expression'], qualifiers: {gene: S100A4, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of POSTN, terms: ['measure:gene_expression'], qualifiers: {gene: POSTN, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of KCNJ2, terms: ['measure:gene_expression'], qualifiers: {gene: KCNJ2, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of KCNH2, terms: ['measure:gene_expression'], qualifiers: {gene: KCNH2, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of KCNJ11, terms: ['measure:gene_expression'], qualifiers: {gene: KCNJ11, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of ATP1A2, terms: ['measure:gene_expression'], qualifiers: {gene: ATP1A2, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of SCN5A, terms: ['measure:gene_expression'], qualifiers: {gene: SCN5A, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of CACNA1C, terms: ['measure:gene_expression'], qualifiers: {gene: CACNA1C, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of CACNA1G, terms: ['measure:gene_expression'], qualifiers: {gene: CACNA1G, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of KCNMA1, terms: ['measure:gene_expression'], qualifiers: {gene: KCNMA1, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of MYH6, terms: ['measure:gene_expression'], qualifiers: {gene: MYH6, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of MYH7, terms: ['measure:gene_expression'], qualifiers: {gene: MYH7, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of NPPA, terms: ['measure:gene_expression'], qualifiers: {gene: NPPA, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of NPPB, terms: ['measure:gene_expression'], qualifiers: {gene: NPPB, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of PLN, terms: ['measure:gene_expression'], qualifiers: {gene: PLN, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of ATP2A2, terms: ['measure:gene_expression'], qualifiers: {gene: ATP2A2, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of FHL2, terms: ['measure:gene_expression'], qualifiers: {gene: FHL2, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of ACTN2, terms: ['measure:gene_expression'], qualifiers: {gene: ACTN2, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of ATP1A1, terms: ['measure:gene_expression'], qualifiers: {gene: ATP1A1, expressed_as: fold, normalised_to: wild-type}}
+- {field: measure, stated: transcript abundance of SLC8A1, terms: ['measure:gene_expression'], qualifiers: {gene: SLC8A1, expressed_as: fold, normalised_to: wild-type}}
+- field: measure
+  stated: transcript abundance of glycolytic genes
+  flag: {kind: several measures, note: "A panel of glycolytic genes (GAPDH, LDHA, LDHB, ENO3, HK2, GLUT3 and others) in one value; gene_expression is per gene, so write one item per gene."}
+- field: measure
+  stated: transcript abundance of low- and high-abundance genes
+  flag: {kind: several measures, note: "Two NanoString gene panels (about 28 genes) in one value; write one item per gene, as for Fig. 3."}
+- field: measure
+  stated: histological appearance (H&E, MLC2V, Oil Red O)
+  flag: {kind: several measures, note: "Three stains in one value (H&E vacuoles, MLC2V immunostaining, Oil Red O lipid); write one item per stain, as for Fig. 4A."}
+- {field: measure, stated: vacuolic structures in the cells, terms: ['measure:vacuole_formation']}
+- {field: measure, stated: MLC2V staining around the vacuoles, terms: ['measure:protein_staining'], qualifiers: {protein: MLC2V, region: around the vacuoles}}
+- {field: measure, stated: Oil Red O lipid staining, terms: ['measure:lipid_droplet_content'],
+   note: "A qualitative Oil Red O staining pattern; no area fraction was measured, so the parent term."}
+- {field: measure, stated: lipid accumulation, terms: ['measure:lipid_droplet_content']}
+- {field: measure, stated: lipid droplets in (pre)apoptotic cells, terms: ['measure:ultrastructure'],
+   qualifiers: {feature: lipid droplets in (pre)apoptotic cells}}
+- {field: measure, stated: sarcomeric structure alignment, terms: ['measure:ultrastructure'], qualifiers: {feature: sarcomeric structure alignment},
+   note: "Judged by transmission electron microscopy, so ultrastructure, not sarcomere organisation (immunostaining)."}
+- {field: measure, stated: mitochondrial swelling and cristae structure, terms: ['measure:mitochondrial_morphology'],
+   qualifiers: {feature: swelling and cristae structure}, note: One TEM observation of mitochondrial morphology naming two of its features.}
+- {field: measure, stated: PPARγ transcript abundance, terms: ['measure:gene_expression'], qualifiers: {gene: PPARγ},
+   note: "Normalized transcripts in Fig. 5A, fold change over wild-type in Fig. V; expressed_as and normalised_to left to the values."}
+- {field: measure, stated: PPARγ transcripts normalized to GUSB, terms: ['measure:gene_expression'], qualifiers: {gene: PPARγ, expressed_as: normalised, normalised_to: GUSB}}
+- {field: measure, stated: DNMT1 transcripts normalized to GUSB, terms: ['measure:gene_expression'], qualifiers: {gene: DNMT1, expressed_as: normalised, normalised_to: GUSB}}
+- {field: measure, stated: DNMT3A transcripts normalized to GUSB, terms: ['measure:gene_expression'], qualifiers: {gene: DNMT3A, expressed_as: normalised, normalised_to: GUSB}}
+- {field: measure, stated: DNMT3B transcripts normalized to GUSB, terms: ['measure:gene_expression'], qualifiers: {gene: DNMT3B, expressed_as: normalised, normalised_to: GUSB}}
+- {field: measure, stated: HIF-1α protein normalized to ERK1/2, terms: ['measure:protein_level'], qualifiers: {protein: HIF-1α, expressed_as: normalised, normalised_to: ERK1/2}}
+- {field: measure, stated: DNMT3A protein normalized to ERK1/2, terms: ['measure:protein_level'], qualifiers: {protein: DNMT3A, normalised_to: ERK1/2},
+   note: "The printed ≈40% is a % change against the isogenic control; expressed_as left to the values."}
+- {field: measure, stated: cTnT-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: cTnT}}
+- {field: measure, stated: differentiation efficiency, terms: ['measure:cardiomyocyte_yield'],
+   note: "Defined in the supplement as output cells after differentiation per input cell (all output cells, not only cardiomyocytes)."}
+- {field: measure, stated: Ki-67 staining, terms: ['measure:protein_staining'], qualifiers: {protein: Ki-67}}
+- {field: measure, stated: MYH6 promoter enrichment after H3K27me3-ChIP, terms: ['measure:histone_mark_signal'],
+   qualifiers: {mark: H3K27me3, locus: MYH6 promoter}, note: ChIP-qPCR rather than ChIP-seq.}
+- {field: measure, stated: MYH7 promoter enrichment after H3K27me3-ChIP, terms: ['measure:histone_mark_signal'],
+   qualifiers: {mark: H3K27me3, locus: MYH7 promoter}, note: ChIP-qPCR rather than ChIP-seq.}
+- {field: measure, stated: mutations at the 10 most likely off-target regions, terms: ['measure:unintended_editing_changes'],
+   qualifiers: {region: 10 most likely off-target regions, change: mutations}}
+- {field: measure, stated: insertions or deletions around the cutting site, terms: ['measure:unintended_editing_changes'],
+   qualifiers: {region: around the cutting site, change: large insertions or deletions}}

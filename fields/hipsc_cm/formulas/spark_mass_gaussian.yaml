@@ -1,0 +1,36 @@
+# Written by code from changes.yaml (version 58); never edited.
+formula: spark_mass_gaussian
+kind: model
+statement: The signal mass of a Ca spark (its dF/F0 integrated over volume) is 1.206 x amplitude x FWHM^3, where 1.206 is
+  (pi/(4 ln 2))^(3/2), the volume integral of a three-dimensional Gaussian of unit amplitude and unit full width at half maximum.
+equations:
+- m = 1.206*a*w**3
+variables:
+  m: volume
+  a: dimensionless
+  w: length
+assumes:
+- spark fluorescence a three-dimensional Gaussian
+- spark width equal in all three dimensions
+- scan line through the spark centre
+does_not_apply: sparks wider along one axis than the scanned one, sparks scanned off their centre (out of focus), or non-Gaussian
+  profiles; a spark taken as a uniform sphere of diameter FWHM has mass pi/6 a w^3
+tests:
+- given:
+    a: 1.0
+    w: 1.0
+  expect:
+    m: 1.206
+- given:
+    a: 0.5
+    w: 2.0
+  expect:
+    m: 4.824
+- given:
+    a: 1.0
+    w: 2.0
+  does_not_apply: 'a uniform sphere of diameter FWHM: pi/6*8 = 4.19, not 9.648'
+cites:
+  text: Hollingworth S, Peet J, Chandler WK, Baylor SM. Calcium sparks in intact skeletal muscle fibers of the frog. J Gen
+    Physiol 2001;118:653-678 (spark mass = 1.206 x amplitude x FWHM^3)
+  url: https://doi.org/10.1085/jgp.118.6.653

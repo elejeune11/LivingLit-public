@@ -1,0 +1,245 @@
+record: 2017_Giacomelli
+vocabulary_version: 107
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms
+- add_synonym:
+    id: hipsc_coating:vitronectin
+    text: Vitronectin Recombinant Human Protein
+    anchor: seeded on Vitronectin Recombinant Human Protein (Life technologies)
+- add_synonym:
+    id: CVCL_A8JS
+    field: cell_line
+    text: NKX2-5eGFP/w hESC
+    anchor: Previously described NKX2-5eGFP/w hESCs and wild-type hiPSCs
+- add_synonym:
+    id: preparation:dissociated_cells
+    text: cell suspensions
+    anchor: analysis on cell suspensions before and after isolation
+- add_synonym:
+    id: platform:cell_aggregate
+    text: spheroid MTs
+    anchor: Spheroid MTs were formed
+- add_synonym:
+    id: CL:0002618
+    field: cell_types
+    text: HUVEC
+    anchor: Human Umbilical Vein Endothelial Cell (HUVEC)
+# ---------------------------------------------------------------- adopted ids (cell_types)
+- adopt:
+    field: cell_types
+    id: CL:2000052
+    label: umbilical artery endothelial cell
+    lookup: "livinglit lookup cl 'umbilical artery endothelial' -> CL:2000052; primary HUAECs from PromoCell"
+    synonyms:
+    - text: HUAEC
+      anchor: Human Umbilical Artery Endothelial Cell (HUAEC)
+- adopt:
+    field: cell_types
+    id: CL:2000010
+    label: dermis blood vessel endothelial cell
+    lookup: "livinglit lookup cl 'dermis blood vessel endothelial' -> CL:2000010; primary human dermal blood endothelial cells (PromoCell)"
+    synonyms:
+    - text: HDBEC
+      anchor: Human Dermal Blood Endothelial Cell (HDBEC)
+- adopt:
+    field: cell_types
+    id: CL:0010008
+    label: cardiac endothelial cell
+    lookup: "livinglit lookup cl 'cardiac microvascular endothelial', 'microvascular endothelial cell', 'heart capillary endothelial', 'cardiac endothelial cell': no cardiac microvascular class; nearest is CL:0010008 (already adopted for endothelial_cell)"
+mappings:
+# ---------------------------------------------------------------- context
+- field: transgene
+  stated: eGFP
+  terms: [transgene:nkx2_5_egfp_knock_in]
+  note: The paper's eGFP is the knock-in reporter of the NKX2-5eGFP/w hESC line (Elliott et al., 2011); the record carries
+    locus NKX2.5 as a qualifier. No synonym added; "eGFP" alone is broader than this knock-in.
+- field: pacing
+  stated: APs elicited
+  terms: [pacing:current_clamp_stimulation]
+  note: APs elicited in perforated-patch current clamp at 1, 2 and 3 Hz (frequency is the record's qualifier). No synonym
+    ("APs elicited" would also fit field stimulation in other papers).
+- field: purification
+  stated: Human Cord Blood CD34 Positive Selection kit II
+  terms: [purification:immunomagnetic_selection]
+  qualifiers: {marker: CD34}
+  note: StemCell Technologies EasySep magnetic kit.
+- field: purification
+  stated: Human PE Selection kit
+  terms: [purification:immunomagnetic_selection]
+  qualifiers: {marker: VCAM1}
+  note: Anti-VCAM1-PE-labelled antibody with magnetic beads ("enriched by immunomagnetic selection with anti-VCAM1-PE").
+- field: purification
+  stated: Human PE Selection kit + Human Cord Blood CD34 Positive Selection kit II
+  terms: [purification:immunomagnetic_selection]
+  qualifiers: {marker: VCAM1; CD34}
+  note: VCAM1 selection of the cardiomyocytes and CD34 selection of the endothelial cells, both immunomagnetic.
+- field: cell_types
+  stated: CD34+ endothelial cells
+  terms: [CL:0000115]
+  note: hPSC-derived endothelial cells isolated by CD34 selection (marker is in purification). No synonym (narrower population).
+- field: endothelial_cell
+  stated: CD34+ endothelial cells
+  terms: [CL:0000115]
+  note: As in cell_types; the CD34 selection is in purification.
+- field: cell_types
+  stated: HCMEC
+  terms: [CL:0010008]
+  no_ontology_term: cardiac microvascular endothelial cell
+  note: Primary human cardiac microvascular endothelial cells (PromoCell).
+- field: cell_types
+  stated: VCAM1+ cardiomyocytes
+  terms: [CL:0000746]
+  note: VCAM1 is the selection marker, recorded in purification; the cells are cardiomyocytes.
+- field: cell_types
+  stated: non-enriched cardiomyocytes
+  terms: [CL:0000746]
+  note: Non-enriched (purification 'none' in the same groups, consistent); the cells are cardiomyocytes.
+- field: time_point
+  stated: after cryopreservation and re-plating
+  flag:
+    kind: not a context
+    note: Not a time point (no number or declared state); it names handling steps (cryopreservation, then re-plating) that
+      belong in other_conditions or preparation, not time_point.
+- field: replating_coating
+  stated: human Fibronectin
+  terms: [replating_coating:fibronectin]
+  qualifiers: {source: human}
+  note: MEA chambers coated with human fibronectin (40 µg/ml, Alfa Aesar) before MT seeding.
+- field: preparation
+  stated: MTs
+  terms: [preparation:intact_tissue]
+  note: Whole microtissues on MEA or filmed for contraction. No synonym ("MTs" names the tissue, not the preparation).
+- field: measurement_medium
+  stated: BPEL medium
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: BPEL}
+  note: '"All the experiments were performed at 37 °C in BPEL medium" (MEA).'
+# ---------------------------------------------------------------- measures: flow cytometry fractions
+- {field: measure, stated: eGFP+ cardiomyocytes, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP+}}
+- {field: measure, stated: eGFP−CD31+ endothelial cells, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP−CD31+}}
+- {field: measure, stated: eGFP+CD31− cells, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP+CD31−}}
+- {field: measure, stated: eGFP+CD31+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP+CD31+}}
+- {field: measure, stated: eGFP−CD31− cells, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP−CD31−}}
+- {field: measure, stated: eGFP−CD31+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP−CD31+}}
+- {field: measure, stated: CD34+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD34+}}
+- {field: measure, stated: KDR+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: KDR+}}
+- {field: measure, stated: VEC+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: VEC+}}
+- {field: measure, stated: CD31+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD31+}}
+- {field: measure, stated: CXCR4+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CXCR4+}}
+- {field: measure, stated: VCAM1+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: VCAM1+}}
+- {field: measure, stated: eGFP+VCAM1− cells, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP+VCAM1−}}
+- {field: measure, stated: eGFP+VCAM1+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP+VCAM1+}}
+- {field: measure, stated: eGFP−VCAM1− cells, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP−VCAM1−}}
+- {field: measure, stated: eGFP−VCAM1+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: eGFP−VCAM1+}}
+- {field: measure, stated: CD34+KDR− cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD34+KDR−}}
+- {field: measure, stated: CD34+KDR+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD34+KDR+}}
+- {field: measure, stated: CD34−KDR− cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD34−KDR−}}
+- {field: measure, stated: CD34−KDR+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD34−KDR+}}
+- {field: measure, stated: CD31+VCAM1− cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD31+VCAM1−}}
+- {field: measure, stated: CD31+VCAM1+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD31+VCAM1+}}
+- {field: measure, stated: CD31−VCAM1− cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD31−VCAM1−}}
+- {field: measure, stated: CD31−VCAM1+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD31−VCAM1+}}
+# ---------------------------------------------------------------- measures: qRT-PCR (gene as HGNC symbol; printed alias in note)
+- {field: measure, stated: MESP1 expression, terms: [measure:gene_expression], qualifiers: {gene: MESP1}}
+- {field: measure, stated: ISL1 expression, terms: [measure:gene_expression], qualifiers: {gene: ISL1}}
+- {field: measure, stated: TBX5 expression, terms: [measure:gene_expression], qualifiers: {gene: TBX5}}
+- {field: measure, stated: NKX2.5 expression, terms: [measure:gene_expression], qualifiers: {gene: NKX2-5}, note: printed NKX2.5}
+- {field: measure, stated: TNNT2 expression, terms: [measure:gene_expression], qualifiers: {gene: TNNT2}}
+- {field: measure, stated: ETV2 expression, terms: [measure:gene_expression], qualifiers: {gene: ETV2}}
+- {field: measure, stated: KDR expression, terms: [measure:gene_expression], qualifiers: {gene: KDR}}
+- {field: measure, stated: VEC expression, terms: [measure:gene_expression], qualifiers: {gene: CDH5}, note: printed VEC (VE-cadherin)}
+- {field: measure, stated: CD31 expression, terms: [measure:gene_expression], qualifiers: {gene: PECAM1}, note: printed CD31}
+- {field: measure, stated: MEOX2 expression, terms: [measure:gene_expression], qualifiers: {gene: MEOX2}}
+- {field: measure, stated: GATA4 expression, terms: [measure:gene_expression], qualifiers: {gene: GATA4}}
+- {field: measure, stated: GATA6 expression, terms: [measure:gene_expression], qualifiers: {gene: GATA6}}
+- {field: measure, stated: MYL7 expression, terms: [measure:gene_expression], qualifiers: {gene: MYL7}}
+- {field: measure, stated: MYL2 expression, terms: [measure:gene_expression], qualifiers: {gene: MYL2}}
+- {field: measure, stated: MYL4 expression, terms: [measure:gene_expression], qualifiers: {gene: MYL4}}
+- {field: measure, stated: MYL3 expression, terms: [measure:gene_expression], qualifiers: {gene: MYL3}}
+- {field: measure, stated: MYH6 expression, terms: [measure:gene_expression], qualifiers: {gene: MYH6}}
+- {field: measure, stated: MYH7 expression, terms: [measure:gene_expression], qualifiers: {gene: MYH7}}
+- {field: measure, stated: TNNI1 expression, terms: [measure:gene_expression], qualifiers: {gene: TNNI1}}
+- {field: measure, stated: TNNI3 expression, terms: [measure:gene_expression], qualifiers: {gene: TNNI3}}
+- {field: measure, stated: ACTN2 expression, terms: [measure:gene_expression], qualifiers: {gene: ACTN2}}
+- {field: measure, stated: TCAP expression, terms: [measure:gene_expression], qualifiers: {gene: TCAP}}
+- {field: measure, stated: ACTA1 expression, terms: [measure:gene_expression], qualifiers: {gene: ACTA1}}
+- {field: measure, stated: SCN5A expression, terms: [measure:gene_expression], qualifiers: {gene: SCN5A}}
+- {field: measure, stated: CACNA1C expression, terms: [measure:gene_expression], qualifiers: {gene: CACNA1C}}
+- {field: measure, stated: KCNQ1 expression, terms: [measure:gene_expression], qualifiers: {gene: KCNQ1}}
+- {field: measure, stated: KCNE1 expression, terms: [measure:gene_expression], qualifiers: {gene: KCNE1}}
+- {field: measure, stated: KCNH2 expression, terms: [measure:gene_expression], qualifiers: {gene: KCNH2}}
+- {field: measure, stated: KCNJ12 expression, terms: [measure:gene_expression], qualifiers: {gene: KCNJ12}}
+- {field: measure, stated: KCNJ2 expression, terms: [measure:gene_expression], qualifiers: {gene: KCNJ2}}
+- {field: measure, stated: HCN4 expression, terms: [measure:gene_expression], qualifiers: {gene: HCN4}}
+- {field: measure, stated: NCX1 expression, terms: [measure:gene_expression], qualifiers: {gene: SLC8A1}, note: printed NCX1}
+- {field: measure, stated: SERCA2A expression, terms: [measure:gene_expression], qualifiers: {gene: ATP2A2, isoform: SERCA2a}, note: printed SERCA2A}
+- {field: measure, stated: PLN expression, terms: [measure:gene_expression], qualifiers: {gene: PLN}}
+- {field: measure, stated: RYR2 expression, terms: [measure:gene_expression], qualifiers: {gene: RYR2}}
+- {field: measure, stated: CASQ2 expression, terms: [measure:gene_expression], qualifiers: {gene: CASQ2}}
+- {field: measure, stated: S100A1 expression, terms: [measure:gene_expression], qualifiers: {gene: S100A1}}
+- {field: measure, stated: TRDN expression, terms: [measure:gene_expression], qualifiers: {gene: TRDN}}
+- {field: measure, stated: NPPA expression, terms: [measure:gene_expression], qualifiers: {gene: NPPA}}
+- {field: measure, stated: NPPB expression, terms: [measure:gene_expression], qualifiers: {gene: NPPB}}
+- {field: measure, stated: CKMT2 expression, terms: [measure:gene_expression], qualifiers: {gene: CKMT2}}
+- {field: measure, stated: ITGA7 expression, terms: [measure:gene_expression], qualifiers: {gene: ITGA7}}
+- {field: measure, stated: β1 adrenoreceptor (ADRB1) expression, terms: [measure:gene_expression], qualifiers: {gene: ADRB1}}
+- {field: measure, stated: β2 adrenoreceptor (ADRB2) expression, terms: [measure:gene_expression], qualifiers: {gene: ADRB2}}
+- {field: measure, stated: MYL2/MYL7 ratio, terms: [measure:gene_expression_ratio], qualifiers: {gene: MYL2/MYL7}}
+- {field: measure, stated: MYH7/MYH6 ratio, terms: [measure:gene_expression_ratio], qualifiers: {gene: MYH7/MYH6}}
+- field: measure
+  stated: ion-channel and Ca2+-handling gene expression
+  flag:
+    kind: several measures
+    note: One item for a panel of ion-channel and Ca2+-handling genes (Fig. 1E); each gene is its own measure (gene qualifier).
+      Re-read as one item per gene, or per printed result.
+- field: measure
+  stated: hierarchical clustering of endothelial and cardiac genes
+  terms: [measure:sample_clustering]
+  qualifiers: {features: endothelial and cardiac gene expression (qRT-PCR panel)}
+  note: The finding is about samples (day 6 CD34+ cells cluster with HCMEC), so clustering of samples, not of genes.
+# ---------------------------------------------------------------- measures: electrophysiology, contraction, other
+- {field: measure, stated: APD50, terms: [measure:action_potential_duration], qualifiers: {level: APD50}}
+- {field: measure, stated: APD70, terms: [measure:action_potential_duration], qualifiers: {level: APD70}}
+- {field: measure, stated: APD90, terms: [measure:action_potential_duration], qualifiers: {level: APD90}}
+- field: measure
+  stated: QT-RR relationship
+  terms: [measure:between_measure_relation]
+  qualifiers: {measures: QT interval; RR interval}
+  note: Fig. S6 plots QT against RR with no slope or coefficient stated.
+- field: measure
+  stated: contraction amplitude
+  terms: [measure:contraction_motion_amplitude]
+  note: From movies at 100 fps with a custom ImageJ macro; the motion metric is not stated, so no metric qualifier. No
+    synonym ("contraction amplitude" elsewhere can mean force).
+- field: measure
+  stated: time to confluence
+  terms: [measure:time_to_confluency]
+  note: Isolated CD34+ cells "reached confluence within 3 or 4 days"; the wording "time to confluence" is the reader's, so no synonym.
+- field: measure
+  stated: time to re-form contracting networks
+  terms: [measure:beating_onset_time]
+  qualifiers: {reference: re-plating after VCAM1 bead sorting, extent: spontaneously contracting networks}
+  note: '"VCAM1+ cells re-plated in culture re-formed spontaneously contracting networks within 3-4 days".'
+- field: measure
+  stated: endothelial cell organization and distribution
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: endothelial cell organization and distribution}
+  note: Judged from whole-mount TNNI/CD31 immunostaining of MTs (Fig. S4A). Not endothelial network formation (the paper
+    does not speak of networks); histological organisation is the broader term.
+- field: measure
+  stated: TNNI and CD31 expression
+  flag:
+    kind: several measures
+    note: Staining of two proteins (TNNI, CD31) in one item; each is its own protein_staining measure (protein qualifier).
+- field: measure
+  stated: sarcomeric structure (TNNI and α-actinin staining)
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: sarcomeric structure}
+  note: Qualitative sarcomeric structure by TNNI and α-actinin immunofluorescence.
+- field: measure
+  stated: number of cells per cardiac tissue
+  terms: [measure:cell_number]
+  note: Table S3 compares cells per tissue across published models and this study (5000 cells per MT).

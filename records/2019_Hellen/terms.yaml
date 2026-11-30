@@ -1,0 +1,877 @@
+record: 2019_Hellen
+vocabulary_version: 175
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: measure
+    id: measure:protein_subset_percentage
+    label: percentage of proteins meeting a criterion
+    parent: null
+    definition: Per cent of the proteins quantified in a proteomic comparison that meet a stated criterion (qualifier criterion), such as lying within a fold-change
+      threshold or being altered.
+    scope: A per cent of the quantified proteins meeting a criterion; a count of them is number of proteins meeting a criterion, the count of all identified is number
+      of proteins identified, and the spread of global expression across replicates is variability across samples.
+    dimension: dimensionless
+    qualifiers:
+      criterion:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:shared_de_protein_count
+    label: number of differentially expressed proteins shared by comparisons
+    parent: measure:differentially_expressed_protein_count
+    definition: Count of proteins found differentially expressed in each of two or more stated comparisons (qualifier comparisons), a Venn overlap.
+    scope: Proteins altered in several comparisons at once; the count altered in one comparison is the parent.
+    dimension: dimensionless
+    qualifiers:
+      comparisons:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:pathway_regulated_protein_count
+    label: number of up- or down-regulated proteins in a pathway
+    parent: measure:pathway_regulation
+    definition: Numbers of the proteins of a stated pathway (qualifier pathway) that go up or down between compared conditions in a canonical pathway analysis.
+    scope: Counts of the up- and down-regulated members of one pathway; a predicted activation z-score of a pathway or regulator is predicted activation z-score,
+      and an up or down call alone stays on pathway regulation.
+    dimension: dimensionless
+- add_term:
+    field: cm_medium
+    id: cm_medium:supplier_plating_medium
+    label: hiPSC-CM supplier's plating medium, product not named
+    parent: null
+    definition: The cardiomyocyte supplier's own medium used to thaw and plate the cells, named only as plating medium.
+    scope: Use only for the supplier's unnamed plating (thawing) medium; the supplier's unnamed maintenance medium is hiPSC-CM supplier's maintenance medium, product
+      not named, and named products (iCell Cardiomyocytes Maintenance Medium, Cor.4U, Pluricyte) and base media (RPMI 1640, DMEM) take their own terms.
+    qualifiers:
+      supplier:
+        dimension: text
+- add_synonym:
+    id: pacing:field_stimulation
+    text: electrically field stimulated
+    anchor: Cells were electrically field stimulated at 1 Hz
+- add_synonym:
+    id: measure:contraction_frequency
+    text: basal beating rate
+    anchor: Comparison of basal beating rate at 2 weeks
+- add_synonym:
+    id: measure:calcium_transient_rise_time
+    text: time to transient peak
+    anchor: a subtle nonsignificant temporal decrease in time to transient peak
+- add_synonym:
+    id: measure:calcium_transient_trace
+    text: representative calcium transients
+    anchor: Representative calcium transients from hiPSC-CM at 2 weeks
+- add_synonym:
+    id: measure:action_potential_rise_time
+    text: time to maximum depolarization
+    anchor: revealed a temporal decrease in time to maximum depolarization
+- add_synonym:
+    id: measure:action_potential
+    text: representative action potentials
+    anchor: Representative action potentials from hiPSC-CM 2 weeks
+- add_synonym:
+    id: measure:maximal_oxygen_consumption_rate
+    text: maximum respiration
+    anchor: a trend toward a slight increase in maximum respiration
+- add_synonym:
+    id: measure:ocr_ecar_ratio
+    text: OCR:ECAR ratio
+    anchor: Scatter plot comparing temporal changes in OCR:ECAR ratio in hiPSC-CM
+- standing_key:
+    measure: measure:protein_subset_percentage
+    value:
+      must_match:
+      - measure.criterion
+      - platform@1
+      - preparation
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.criterion
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:shared_de_protein_count
+    value:
+      must_match:
+      - measure.comparisons
+      - platform@1
+      - preparation
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.comparisons
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:pathway_regulated_protein_count
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - contrast
+      - measure.pathway
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.pathway
+      may_vary:
+      - cell_line
+      - day_of_measurement
+mappings:
+- field: cm_medium
+  stated: plating + maintenance media
+  terms:
+  - cm_medium:supplier_plating_medium
+  - cm_medium:supplier_maintenance_medium
+  qualifiers:
+    supplier: Cellular Dynamics International
+  note: '''thawed and cultured in plating and maintenance media, respectively, as supplied'' (CDI); the products are not named, so the supplier''s unnamed media,
+    not the named iCell product.'
+- field: preparation
+  stated: monolayer
+  flag:
+    kind: not a context
+    note: '''monolayer'' names the platform (already two-dimensional monolayer by default), not how the sample was prepared for measurement; re-read preparation for
+      F2b, F3b, F3c and S3b.'
+- field: measure
+  stated: variation in global protein expression between batches
+  terms:
+  - measure:between_sample_variability
+  qualifiers:
+    of_measure: global protein expression
+    statistic: '% variation'
+- field: measure
+  stated: proteins within fold change of ± 1.2
+  terms:
+  - measure:protein_subset_percentage
+  qualifiers:
+    criterion: within fold change of ± 1.2
+- field: measure
+  stated: proteins identified
+  terms:
+  - measure:identified_protein_count
+- field: measure
+  stated: proteins identified and quantified
+  terms:
+  - measure:identified_protein_count
+  note: the item's values also hold the 1,138 proteins consistently expressed, a subset count (logged).
+- field: measure
+  stated: proteins identified per comparison (Venn regions)
+  terms:
+  - measure:protein_subset_count
+  qualifiers:
+    criterion: Venn region of proteins identified in the time-point comparisons
+  note: each value's region is in its value key.
+- field: measure
+  stated: change in protein expression
+  terms:
+  - measure:protein_subset_percentage
+  qualifiers:
+    criterion: altered expression (fold change threshold 1.2, P < 0.05)
+  note: '''16% change in protein expression'' read with the item''s definition as the per cent of proteins altered (logged).'
+- field: measure
+  stated: protein expression ratio between time points
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: all quantified proteins
+    expressed_as: fold
+  note: per-protein ratio scatter plots; no values.
+- field: measure
+  stated: proteins with altered expression
+  terms:
+  - measure:differentially_expressed_protein_count
+- field: measure
+  stated: proteins with altered expression (Venn overlaps)
+  terms:
+  - measure:shared_de_protein_count
+  note: each value's comparisons are in its value key.
+- field: measure
+  stated: 'canonical pathway: tRNA charging'
+  terms:
+  - measure:pathway_regulated_protein_count
+  qualifiers:
+    pathway: tRNA charging
+- field: measure
+  stated: 'canonical pathway: Protein ubiquitin pathway'
+  terms:
+  - measure:pathway_regulated_protein_count
+  qualifiers:
+    pathway: Protein ubiquitin pathway
+- field: measure
+  stated: 'canonical pathway: Regulation of eIF4 and p70S6K signaling'
+  terms:
+  - measure:pathway_regulated_protein_count
+  qualifiers:
+    pathway: Regulation of eIF4 and p70S6K signaling
+- field: measure
+  stated: 'canonical pathway: EIF2 signaling'
+  terms:
+  - measure:pathway_regulated_protein_count
+  qualifiers:
+    pathway: EIF2 signaling
+- field: measure
+  stated: 'canonical pathway: Valine degradation 1'
+  terms:
+  - measure:pathway_regulated_protein_count
+  qualifiers:
+    pathway: Valine degradation 1
+- field: measure
+  stated: 'canonical pathway: Oxidative phosphorylation'
+  terms:
+  - measure:pathway_regulated_protein_count
+  qualifiers:
+    pathway: Oxidative phosphorylation
+- field: measure
+  stated: 'canonical pathway: Glycolysis 1'
+  terms:
+  - measure:pathway_regulated_protein_count
+  qualifiers:
+    pathway: Glycolysis 1
+- field: measure
+  stated: 'canonical pathway: Granzyme A signaling'
+  terms:
+  - measure:pathway_regulated_protein_count
+  qualifiers:
+    pathway: Granzyme A signaling
+- field: measure
+  stated: 'canonical pathway: Protein kinase A signaling'
+  terms:
+  - measure:pathway_regulated_protein_count
+  qualifiers:
+    pathway: Protein kinase A signaling
+- field: measure
+  stated: 'upstream regulator z score: INSR'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: INSR
+- field: measure
+  stated: 'upstream regulator z score: PTEN'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: PTEN
+- field: measure
+  stated: 'upstream regulator z score: ARNT'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: ARNT
+- field: measure
+  stated: 'upstream regulator z score: PPARGC1A'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: PPARGC1A
+- field: measure
+  stated: 'upstream regulator z score: miR-30C-5p'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: miR-30C-5p
+- field: measure
+  stated: 'upstream regulator z score: miR-21'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: miR-21
+- field: measure
+  stated: 'upstream regulator z score: MAX'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: MAX
+- field: measure
+  stated: 'upstream regulator z score: SRF'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: SRF
+- field: measure
+  stated: 'upstream regulator z score: miR-122'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: miR-122
+- field: measure
+  stated: 'upstream regulator z score: RB1'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: RB1
+- field: measure
+  stated: 'upstream regulator z score: MEF2C'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: MEF2C
+- field: measure
+  stated: 'upstream regulator z score: Esrra'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: Esrra
+- field: measure
+  stated: 'upstream regulator z score: TBX5'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: TBX5
+- field: measure
+  stated: 'upstream regulator z score: miR-133a-3p'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: miR-133a-3p
+- field: measure
+  stated: 'upstream regulator z score: GATA4'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: GATA4
+- field: measure
+  stated: 'pathway: Cell Death and Survival'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Cell Death and Survival
+- field: measure
+  stated: 'pathway: Cellular Growth and Proliferation'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Cellular Growth and Proliferation
+- field: measure
+  stated: 'pathway: Protein Synthesis'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Protein Synthesis
+- field: measure
+  stated: 'pathway: Cellular Assembly and Organization'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Cellular Assembly and Organization
+- field: measure
+  stated: 'pathway: Cellular Development'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Cellular Development
+- field: measure
+  stated: 'pathway: Organismal Survival'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Organismal Survival
+- field: measure
+  stated: 'pathway: Cardiovascular System Development & Function'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Cardiovascular System Development & Function
+- field: measure
+  stated: 'pathway: Organ Morphology'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Organ Morphology
+- field: measure
+  stated: 'pathway: Embryonic Development'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Embryonic Development
+- field: measure
+  stated: 'pathway: Organ Development'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Organ Development
+- field: measure
+  stated: 'protein expression: Calsequestrin 2'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Calsequestrin 2
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Nebulin related anchoring protein'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Nebulin related anchoring protein
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: HtrA serine peptidase 1'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: HtrA serine peptidase 1
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Monocarboxylate transporter 4 (MCT4)'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Monocarboxylate transporter 4 (MCT4)
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Glucose transporter protein type 1'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Glucose transporter protein type 1
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Histone Cluster 1 H1 Family Member E'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Histone Cluster 1 H1 Family Member E
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Regulator of chromosome condensation 2'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Regulator of chromosome condensation 2
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Aldolase A'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Aldolase A
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Myosin light chain 2'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Myosin light chain 2
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: apurinic/apyrimidinic endodeoxyribonuclease 1'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: apurinic/apyrimidinic endodeoxyribonuclease 1
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Glycogen phosphorylase'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Glycogen phosphorylase
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Chloride intracellular channel 1'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Chloride intracellular channel 1
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Thymosin beta 1'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Thymosin beta 1
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Asparagine synthase (glutamine-hydrolysing)'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Asparagine synthase (glutamine-hydrolysing)
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Natriuretic peptide A'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Natriuretic peptide A
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Transforming growth factor beta-1-induced transcript 1 protein'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Transforming growth factor beta-1-induced transcript 1 protein
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: BCL2 associated athanogene 2'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: BCL2 associated athanogene 2
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: DNA fragmentation factor subunit alpha'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: DNA fragmentation factor subunit alpha
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Pro-apoptotic WT1 regulator'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Pro-apoptotic WT1 regulator
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Eukaryotic translation initiation factor 4A1'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Eukaryotic translation initiation factor 4A1
+    expressed_as: fold
+- field: measure
+  stated: 'pathway: Cellular Movement'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Cellular Movement
+- field: measure
+  stated: 'pathway: Carbohydrate Metabolism'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Carbohydrate Metabolism
+- field: measure
+  stated: 'pathway: Skeletal & Muscular System Development & Function'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Skeletal & Muscular System Development & Function
+- field: measure
+  stated: 'pathway: Organismal Development'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Organismal Development
+- field: measure
+  stated: 'pathway: Tissue Development'
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: Tissue Development
+- field: measure
+  stated: 'protein expression: Glycoprotein NMB'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Glycoprotein NMB
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Protein C10'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Protein C10
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Mitochondrial ribosomal protein S10'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Mitochondrial ribosomal protein S10
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Adenylate Cyclase 5'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Adenylate Cyclase 5
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Long chain fatty acid transport protein 6'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Long chain fatty acid transport protein 6
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Myomesin 2'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Myomesin 2
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Myoglobin'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Myoglobin
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Oxysterol-binding protein-related protein 8'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Oxysterol-binding protein-related protein 8
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Endoplasmic oxidoreductin-1-like protein alpha'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Endoplasmic oxidoreductin-1-like protein alpha
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Facilitated glucose transporter member 1'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Facilitated glucose transporter member 1
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Lactate dehydrogenase A'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Lactate dehydrogenase A
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Ubiquitin thiolesterase'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Ubiquitin thiolesterase
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Monocarboxylate transporter 4'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Monocarboxylate transporter 4
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Hexokinase 2'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Hexokinase 2
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Myosin heavy chain 9'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Myosin heavy chain 9
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: COP9 signalosome complex subunit 8'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: COP9 signalosome complex subunit 8
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Glycogen synthase 1'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Glycogen synthase 1
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: tropomyosin 1 alpha'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: tropomyosin 1 alpha
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: tropomyosin 3 alpha 3 chain'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: tropomyosin 3 alpha 3 chain
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: tropomyosin alpha 1 chain'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: tropomyosin alpha 1 chain
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: tropomyosin beta chain'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: tropomyosin beta chain
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: myosin regulatory light chain 2, atrial'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: myosin regulatory light chain 2, atrial
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: myosin regulatory light chain 2, ventricular'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: myosin regulatory light chain 2, ventricular
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: cofilin 1'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: cofilin 1
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: cofilin 2'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: cofilin 2
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: palladin'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: palladin
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: titin'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: titin
+    expressed_as: fold
+- field: measure
+  stated: troponin T and sarcomeric α-actinin immunostaining
+  terms:
+  - measure:cardiac_marker_panel_staining
+  qualifiers:
+    markers: troponin T, sarcomeric α-actinin
+- field: measure
+  stated: cardiac-specific pathway alteration
+  terms:
+  - measure:pathway_regulation
+  qualifiers:
+    pathway: cardiac-specific pathways
+- field: measure
+  stated: 'protein expression: sarcoplasmic reticulum Ca(2+) ATPase (SERCA)'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: sarcoplasmic reticulum Ca(2+) ATPase (SERCA)
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: ryanodine receptor'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ryanodine receptor
+    expressed_as: fold
+- field: measure
+  stated: 'protein expression: Nav1.5 sodium channel subunit'
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: Nav1.5 sodium channel subunit
+    expressed_as: fold
+- field: measure
+  stated: time to 50% transient decay
+  terms:
+  - measure:calcium_transient_decay_time
+  qualifiers:
+    level: 50% transient decay
+- field: measure
+  stated: time to 50% repolarization
+  terms:
+  - measure:action_potential_repolarisation_time
+  qualifiers:
+    level: 50% repolarization
+  note: reported beside APD50, so read as a time within repolarisation, not the duration from the upstroke; its start point is not stated (logged).
+- field: measure
+  stated: action potential duration at 50% repolarization (APD50)
+  terms:
+  - measure:action_potential_duration
+  qualifiers:
+    level: APD50
+- field: measure
+  stated: expression of proteins downstream of b-AR signaling
+  terms:
+  - measure:protein_class_abundance
+  qualifiers:
+    protein_class: proteins downstream of β-AR signaling
+- field: measure
+  stated: AKAP protein expression
+  terms:
+  - measure:protein_class_abundance
+  qualifiers:
+    protein_class: AKAP proteins
+- field: measure
+  stated: maximum isoprenaline response
+  terms:
+  - measure:contraction_frequency
+  qualifiers:
+    statistic: maximum response
+    expressed_as: '% of baseline'
+    normalised_to: basal beating rate
+  note: 'beating rate after isoprenaline as a per cent of the basal rate (Results: 186% ± 18%).'
+- field: measure
+  stated: detection of glycolysis, oxidative phosphorylation and fatty acid metabolism proteins
+  flag:
+    kind: several measures
+    note: detection of three protein classes (glycolysis, oxidative phosphorylation, fatty acid metabolism) in one item; write one item per class.
+- field: measure
+  stated: glycolysis-associated protein expression
+  terms:
+  - measure:protein_class_abundance
+  qualifiers:
+    protein_class: glycolysis-associated proteins
+- field: measure
+  stated: NADH dehydrogenase alpha subunit expression
+  terms:
+  - measure:protein_class_abundance
+  qualifiers:
+    protein_class: NADH dehydrogenase alpha subunits

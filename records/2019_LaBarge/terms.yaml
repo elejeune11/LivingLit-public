@@ -1,0 +1,193 @@
+record: 2019_LaBarge
+vocabulary_version: 320
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---- synonyms (the paper's exact words, so code matches them next time)
+- add_synonym: {id: purification:metabolic_selection, text: metabolically selected,
+    anchor: the cells were then further metabolically selected}
+- add_synonym: {id: platform:cell_aggregate, text: scaffold-free spheroid,
+    anchor: exposing a scaffold-free spheroid model composed of hiPSC-CMs}
+- add_synonym: {id: maturation_strategy:electrical_stimulation, text: chronic electrical stimulation,
+    anchor: "regimens of chronic electrical stimulation or cyclic, uniaxial stretch"}
+- add_synonym: {id: mechanical_load:static_stretch, text: statically stretched,
+    anchor: statically stretched to distances ranging from 0 to 3 mm}
+- add_synonym: {id: mechanical_load:static_culture, text: unstretched,
+    anchor: stretched spheroids compared to the unstretched group}
+- add_synonym: {id: measure:shortest_captured_cycle_length, text: minimum pacing cycle length,
+    anchor: "conduction velocity, and minimum pacing cycle length"}
+# ---- qualifier: uniaxial vs biaxial stretch is a second dimension of cyclic stretch
+- add_qualifier: {id: mechanical_load:cyclic_stretch, name: axis, dimension: text}
+# ---- new measures
+- add_term:
+    field: measure
+    id: measure:substrate_strain
+    label: strain of a stretched culture substrate
+    parent: null
+    dimension: dimensionless
+    definition: Strain a stretching device produces in a culture substrate (a membrane or channel), measured on the substrate itself, for example from the change in distance between embedded markers.
+    scope: Strain of the substrate the device stretches; not the device's own actuator strain (maximum actuator strain), not the strain of contracting tissue (myocardial strain, cumulative contraction strain), and not the stretch distance applied (applied stretch distance).
+- add_term:
+    field: measure
+    id: measure:fiducial_marker_distance
+    label: distance between fiducial markers
+    parent: null
+    dimension: length
+    definition: Distance between two fiducial markers (such as fluorescent microspheres) embedded in or on a substrate, measured from images, used to follow its deformation.
+    scope: A distance between tracked markers in a substrate; not the strain computed from it (strain of a stretched culture substrate), not the distance between nuclei, and not the displacement of a contracting structure.
+- add_term:
+    field: measure
+    id: measure:z_band_density
+    label: Z-band and Z-body density
+    parent: null
+    dimension: number_per_area
+    definition: Number of Z-bands and groups of Z-bodies counted per area of electron micrograph section.
+    scope: A count of Z-line structures per section area; not Z-disk width, not the number of sarcomeres or sarcomeric bands per sarcomere, and not qualitative ultrastructure.
+# ---- standing keys for the measures this paper adds (loose; spec tab 5)
+- standing_key:
+    measure: measure:substrate_strain
+    value: {must_match: [platform@1, substrate, mechanical_load], may_vary: []}
+    direction: {must_match: [contrast], may_vary: []}
+- standing_key:
+    measure: measure:fiducial_marker_distance
+    value: {must_match: [platform@1, substrate, mechanical_load], may_vary: []}
+    direction: {must_match: [contrast], may_vary: []}
+- standing_key:
+    measure: measure:z_band_density
+    value: {must_match: [platform@1, preparation, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---- context
+- field: number_of_lines
+  stated: single
+  flag: {kind: not a context, note: "a word, not a number: number_of_lines is a quantity and takes no terms; the paper says 'from a single cell line', so the reader should write '1' (or 'one')"}
+- field: platform
+  stated: PDMS channels
+  terms: [platform:cell_free_device_structure]
+  note: cell-free PDMS channels of the stretching device, tested for strain (Fig 2A–E) and imaged by SEM (Fig 2F–H); no synonym, since 'PDMS channels' elsewhere may hold cells
+- field: mechanical_load
+  stated: cyclic, uniaxial stretch
+  terms: [mechanical_load:cyclic_stretch]
+  qualifiers: {axis: uniaxial}
+- field: preparation
+  stated: intact spheroid
+  terms: [preparation:intact_tissue]
+  note: the paper does not print 'intact spheroid' (no synonym anchor); the existing synonym is the plural 'intact spheroids'
+# ---- measures
+- field: measure
+  stated: cardiac marker immunolabeling (Nkx 2.5, hcTnT, MLC2v, MLC2a, cTnI, CX43)
+  terms: [measure:cardiac_marker_panel_staining]
+  qualifiers: {markers: "Nkx 2.5, hcTnT, MLC2v, MLC2a, cTnI, CX43"}
+- field: measure
+  stated: measured strain
+  terms: [measure:substrate_strain]
+  note: values are a fit slope (% per mm of stretch) and R², not strains; see ambiguity log
+- field: measure
+  stated: distance between microspheres
+  terms: [measure:fiducial_marker_distance]
+- field: measure
+  stated: surface morphology (SEM)
+  terms: [measure:topography_morphology]
+  note: SEM is the method, not part of the measure
+- field: measure
+  stated: cTnI transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: cTnI, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: cTnT transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: cTnT, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: MLC2v transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2v, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: MLC2a transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2a, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: CX43 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CX43, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: N-Cad transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: N-Cad, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: SERCA2a transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SERCA2a, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: RYR2 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: CASQ2 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: αMHC transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: αMHC, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: βMHC transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: βMHC, expressed_as: fold, normalised_to: GAPDH; control group}
+- field: measure
+  stated: βMHC/αMHC transcript ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: βMHC/αMHC}
+  note: expressed_as left out; whether the ratio is of control-relative values is not stated
+- field: measure
+  stated: CX43 protein expression (immunolabeling)
+  terms: [measure:protein_staining]
+  qualifiers: {protein: CX43}
+- field: measure
+  stated: N-Cad protein expression (immunolabeling)
+  terms: [measure:protein_staining]
+  qualifiers: {protein: N-Cad}
+- field: measure
+  stated: MLC2v protein expression (immunolabeling)
+  terms: [measure:protein_staining]
+  qualifiers: {protein: MLC2v}
+- field: measure
+  stated: cTnT protein expression (immunolabeling)
+  terms: [measure:protein_staining]
+  qualifiers: {protein: cTnT}
+- field: measure
+  stated: MLC2a protein expression (immunolabeling)
+  terms: [measure:protein_staining]
+  qualifiers: {protein: MLC2a}
+- field: measure
+  stated: striated muscle formation (phalloidin, cTnT immunolabeling)
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: striated muscle formation, marker: "phalloidin, cTnT"}
+- field: measure
+  stated: cTnT and phalloidin labeling
+  flag: {kind: several measures, note: "two stainings in one measure (cTnT immunolabeling and phalloidin F-actin labeling), with no result stated for either; the legend also lists MLC2v"}
+- field: measure
+  stated: number of Z-bands/bodies per 100 μm2
+  terms: [measure:z_band_density]
+- field: measure
+  stated: Z-band formation and structure (TEM)
+  terms: [measure:ultrastructure]
+  qualifiers: {feature: Z-band formation and structure}
+- field: measure
+  stated: Z-body formation (TEM)
+  terms: [measure:ultrastructure]
+  qualifiers: {feature: Z-body formation}
+- field: measure
+  stated: mitochondrial arrangement around contractile fibers (TEM)
+  terms: [measure:ultrastructure]
+  qualifiers: {feature: mitochondrial arrangement around contractile fibers}
+- field: measure
+  stated: fiber orientation (TEM)
+  terms: [measure:ultrastructure]
+  qualifiers: {feature: fiber orientation}
+- field: measure
+  stated: adherens junction expression (TEM)
+  terms: [measure:ultrastructure]
+  qualifiers: {feature: adherens junctions}
+- field: measure
+  stated: APD50
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50, expressed_as: absolute}

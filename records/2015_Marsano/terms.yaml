@@ -1,0 +1,148 @@
+record: 2015_Marsano
+vocabulary_version: 213
+agent: {model: llm, instructions: terms_v4}
+edits:
+- add_term:
+    field: platform
+    id: platform:pneumatic_hanging_post_gel_chip
+    label: pneumatically actuated hanging-post gel chip
+    parent: platform:microfluidic_cardiac_mps
+    definition: A two-compartment PDMS microfluidic chip in which a cell-laden hydrogel fills a central channel between rows of hanging posts, fed through side channels, above a membrane that a pressurised lower chamber pushes up to compress the gel against the posts.
+    scope: A post-confined gel in a chip with a pneumatically deformed floor membrane; a microtissue self-assembled in a post-held chamber without an actuated membrane stays on the parent, and the strain the membrane imposes is mechanical_load, not this term.
+- add_term:
+    field: platform
+    id: platform:cardiac_microwire
+    label: cardiac microwire
+    parent: platform:tissue_between_pillars
+    definition: A microscale cardiac tissue that self-assembles from cells in a collagen gel inside a microfabricated well and is held by a pair of flexible cantilevers that constrain it as it forms.
+    scope: The cardiac microwire (CMW) format, held by two flexible cantilevers in a microwell; the Heart-Dyno, milliPillar, microfabricated tissue gauge and other two-pillar tissues are siblings or stay on the parent.
+    synonyms:
+    - {text: cardiac microwire, anchor: 'An attempt to generate 3D micro-heart tissues is represented by the so-called cardiac microwire (CMW) technology.'}
+    - {text: cardiac microwires, anchor: 'These results were achieved by generating cardiac microwires (CMW) in an elegant microscale platform'}
+- add_synonym: {id: platform:engineered_3d, text: 3D constructs, anchor: 'cells were seeded either in monolayer at a density of 60 000 cells per mm2 or in 3D constructs for 4 hours'}
+- add_synonym: {id: mechanical_load:auxotonic, text: auxotonic stimulation, anchor: 'auxotonic stimulation yielded unstable CMW tissues, able to generate asynchronous contractions'}
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:dye_solution
+    label: dye solution
+    parent: null
+    definition: A coloured dye solution filling a device chamber so that the device's deformation or contact can be seen, in a cell-free characterisation of the device.
+    scope: A dye solution used to visualise a device; not a physiological bath (Tyrode's, extracellular, Krebs or Ringer's solution), not PBS and not a culture or assay medium.
+    synonyms:
+    - {text: blue dye solution, anchor: 'while a blue dye solution was injected into the microfluidic chamber'}
+- add_synonym: {id: preparation:rna_extract, text: digested in TRI-Reagent, anchor: 'Micro-cardiac tissues were digested in TRI-Reagent (Sigma); the total RNA was isolated'}
+- add_synonym: {id: supplements:antibiotic_antimycotic, text: penicillin–streptomycin–fungizone, anchor: 'DMEM (Sigma Aldrich) supplemented with 1% Hepes (Life Technologies), 1% penicillin–streptomycin–fungizone'}
+- add_synonym: {id: measure:beating_synchrony, text: beating synchronicity, anchor: 'The beating synchronicity was estimated by quantifying the variation of the averaged pixel intensity'}
+- add_qualifier: {id: measure:actuator_maximum_strain, name: axis, dimension: text}
+- add_term:
+    field: measure
+    id: measure:membrane_contact_pressure
+    label: minimum actuation pressure for membrane contact
+    parent: null
+    dimension: pressure
+    definition: The smallest pressure applied to a device's actuation chamber at which its deformable membrane reaches and touches a stated structure of the device (qualifier structure, such as micro-posts).
+    scope: A pressure that calibrates a device's actuation stroke; not the pressure of medium in a culture chamber (device chamber pressure), not a sensor's detection limit (pressure detection limit), not a rupture pressure (burst pressure) and not a strain or displacement per pressure.
+    qualifiers: {structure: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:stained_area_per_cell
+    label: stained area per cell of a stated type
+    parent: null
+    dimension: area
+    definition: Image area covered by immunofluorescence for a stated protein (qualifier protein) divided by the number of cells of a stated type (qualifier cell_type) in the imaged region.
+    scope: Stained area per counted cell of one type (such as cardiomyocytes); not stained area per nucleus of all cells (stained area per nucleus), not a ratio of two labelled areas (stained area ratio) and not a fraction of positive cells (marker-positive cells).
+    qualifiers: {protein: {dimension: text}, cell_type: {dimension: text}}
+- standing_key:
+    measure: measure:membrane_contact_pressure
+    value: {must_match: [platform, measure.structure], may_vary: []}
+    direction: {must_match: [contrast, platform], may_vary: []}
+- standing_key:
+    measure: measure:stained_area_per_cell
+    value: {must_match: [platform@1, preparation, measure.protein, measure.cell_type, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.protein, measure.cell_type], may_vary: [cell_line, day_of_measurement]}
+mappings:
+- field: platform
+  stated: heart-on-a-chip microdevice
+  terms: [platform:pneumatic_hanging_post_gel_chip]
+  note: no synonym added, since 'heart-on-a-chip microdevice' is a generic name other papers use for other chips. The same text also names the cell-free device in units F2d and S4 (cell types not applicable there).
+- field: mechanical_load
+  stated: cyclic mechanical stimulation
+  terms: [mechanical_load:cyclic_stretch]
+  note: the membrane compresses the gel against the posts, which the paper reports as a 10% uniaxial strain at 1 Hz ('cyclic uniaxial strain'); mapped to cyclic stretch, not cyclic compression. No synonym, because the wording is broader than stretch. The value carries its own strain and frequency qualifiers.
+- field: dissociation_reagent
+  stated: trypsin + type II collagenase
+  terms: [dissociation_reagent:trypsin, dissociation_reagent:collagenase]
+  qualifiers: {type: type II}
+  note: the type qualifier applies to collagenase
+- field: measure
+  stated: gel nominal strain εxx at maximal elevation
+  terms: [measure:actuator_maximum_strain]
+  qualifiers: {axis: εxx}
+- field: measure
+  stated: gel nominal strain εzz at maximal elevation
+  terms: [measure:actuator_maximum_strain]
+  qualifiers: {axis: εzz}
+- field: measure
+  stated: minimum pressure for membrane–micro-post contact
+  terms: [measure:membrane_contact_pressure]
+  qualifiers: {structure: micro-posts}
+- field: measure
+  stated: fraction of cardiomyocytes
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: cardiomyocytes}
+  note: counted as cardiac troponin I-positive cells over DAPI nuclei; the paper names cell types, so this is a cell type fraction, not marker-positive cells
+- field: measure
+  stated: fraction of fibroblasts
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: fibroblasts}
+  note: counted as vimentin-positive cells over DAPI nuclei
+- field: measure
+  stated: percentage of proliferating cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: Ki67}
+  note: Ki67+ cells over all nuclei (record definition); no synonym, because the wording does not name the marker
+- field: measure
+  stated: total Cx43+ area normalized to the number of cardiomyocytes
+  terms: [measure:stained_area_per_cell]
+  qualifiers: {protein: Cx43, cell_type: cardiomyocytes}
+- field: measure
+  stated: MYH7/MYH6 mRNA ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: MYH7/MYH6, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: MLC2v/MLC2a mRNA ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: MLC2v/MLC2a, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: MYH-6 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: MYH-7 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: MLC-2a mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC-2a, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: MLC-2v mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC-2v, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: Tpn-I mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Tpn-I, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: Cx43 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Cx43, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: N-Cadh mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: N-Cadh, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: onset of spontaneous contraction
+  terms: [measure:beating_onset_time]
+  qualifiers: {reference: start of culture in the device}
+  note: the wording is not in the paper's text verbatim, so no synonym ('after three days in culture')

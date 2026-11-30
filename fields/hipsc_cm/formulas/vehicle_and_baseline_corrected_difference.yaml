@@ -1,0 +1,49 @@
+# Written by code from changes.yaml (version 82); never edited.
+formula: vehicle_and_baseline_corrected_difference
+kind: derived
+statement: 'A vehicle- and baseline-corrected change (a double delta) is the treated sample''s change from its baseline minus
+  the control''s change from its baseline: dd = (x - x0) - (v - v0).'
+equations:
+- dd = (x - x0) - (v - v0)
+variables:
+  dd: D
+  x: D
+  x0: D
+  v: D
+  v0: D
+  d1: D
+  d0: D
+assumes:
+- d1 = x - x0
+- d0 = v - v0
+uses:
+- formula: difference_from_reference
+  subs:
+    d: dd
+    x: d1
+    x0: d0
+does_not_apply: a change corrected by dividing by the control's change (a ratio of ratios), or a change from baseline that
+  is not corrected by a control
+tests:
+- given:
+    x: 500.0
+    x0: 450.0
+    v: 455.0
+    v0: 450.0
+  expect:
+    dd: 45.0
+    d1: 50.0
+    d0: 5.0
+- given:
+    x: 3.0
+    x0: 2.0
+    v: 1.1
+    v0: 1.0
+  expect:
+    dd: 0.9
+- given:
+    x: 500.0
+    x0: 450.0
+    v: 455.0
+    v0: 450.0
+  does_not_apply: vehicle-corrected ratio (500/450)/(455/450) - 1 = 0.0989, not a difference of 45

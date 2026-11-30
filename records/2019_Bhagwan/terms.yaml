@@ -1,0 +1,301 @@
+record: 2019_Bhagwan
+vocabulary_version: 327
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+  # --- platform: wordings this paper prints for flat culture vessels
+  - add_synonym:
+      id: platform:culture_2d
+      field: platform
+      text: Matrigel-coated flasks
+      anchor: "and seeded into new Matrigel-coated flasks at approximately 20000 cells/cm2"
+  - add_synonym:
+      id: platform:culture_2d
+      field: platform
+      text: MatTek dishes
+      anchor: hiPSC-CMs were seeded at a density of 150,000 cells per well in vitronectin-N coated MatTek dishes
+
+  # --- transgene
+  - add_synonym:
+      id: transgene:r_geco1
+      field: transgene
+      text: R-GECO1.0
+      anchor: we targeted a cassette containing R-GECO1.0 reporter and a puromycin resistance cassette, driven by the CAG promoter, into the AAVS1 locus
+  - add_term:
+      field: transgene
+      id: transgene:mscarlet
+      label: mScarlet
+      parent: transgene:rfp
+      definition: The bright monomeric red fluorescent protein mScarlet, introduced as a reporter of an inducible transgene cassette.
+      scope: The named mScarlet protein; not mCherry, and not a red fluorescent reporter whose variant the source does not name.
+      synonyms:
+        - text: mScarlet
+          anchor: Live imaging of mScarlet fluorescence in differentiating hiPSCs was performed using
+
+  # --- genotype
+  - add_term:
+      field: genotype
+      id: genotype:actc1_variant
+      label: ACTC1 variant
+      parent: genotype:gene_variant
+      definition: Cells carrying a variant in ACTC1, the gene encoding cardiac alpha-actin.
+      scope: A variant in ACTC1; the variant itself and its zygosity are qualifiers; not a variant in MYH7, MYH6, MYBPC3, TNNT2, PKP2, DSP or another gene.
+
+  # --- cell_types (adopted, CL): a culture sampled through haematopoietic differentiation
+  - adopt_own:
+      field: cell_types
+      id: cell_types:differentiating_ipsc_haematopoietic
+      label: haematopoietically differentiating iPSC culture
+      definition: Induced pluripotent stem cells sampled during directed haematopoietic differentiation, from the pluripotent state onward.
+      lookup: >-
+        livinglit lookup cl 'hematopoietic', 'hematopoietic progenitor', 'differentiating': CL has hematopoietic cell
+        (CL:0000988) and hematopoietic precursor cell (CL:0008001), but no class for a mixed culture sampled over the course
+        of a directed differentiation, whose day-2 cells are mesoderm and not yet haematopoietic.
+      scope: >-
+        A culture sampled over time while being directed to blood; not a culture directed to cardiomyocytes (differentiating
+        iPSC culture), not one progenitor stage (mesendoderm progenitor cell), not the non-cardiomyocyte fraction of a cardiac
+        culture, and not a named line (HepG2/C3A).
+
+  # --- measures
+  - add_term:
+      field: measure
+      id: measure:pcr_product_size
+      label: PCR product size
+      definition: The length in base pairs of the product a stated PCR amplifies (qualifier amplicon), read from a gel or from sequencing.
+      scope: >-
+        The size of an amplified DNA fragment, used to score an editing or genotyping screen; not a count of colonies or
+        clones (gene-editing colony count), not an expression level and not a cell fraction.
+      dimension: dimensionless
+      qualifiers:
+        amplicon:
+          dimension: text
+  - add_term:
+      field: measure
+      id: measure:reporter_fluorescence
+      label: reporter fluorescence signal
+      parent: measure:reporter_activity
+      definition: The fluorescence of an introduced fluorescent reporter (qualifier reporter), quantified from images of the cells.
+      scope: >-
+        A fluorescent reporter's signal read by imaging; the parent covers reporter activity read another way, such as a
+        luciferase ratio, and the mRNA level of a gene is gene expression.
+      dimension: dimensionless
+
+  # --- preparation (re-map after the source-data re-read): the two fractions of a haematopoietic culture
+  - add_term:
+      field: preparation
+      id: preparation:culture_cell_fraction
+      label: cell fraction of a culture
+      definition: Cells collected from one stated fraction of a culture, such as the cells floating in the medium or those still attached, for a downstream measurement.
+      scope: >-
+        Cells taken by fraction (floating or attached) from a culture; cells freed from a tissue by enzyme are dissociated
+        cells, the medium itself is collected culture medium, and a subcellular fraction of a lysate is under lysate.
+  - add_term:
+      field: preparation
+      id: preparation:suspension_cell_fraction
+      label: suspension cell fraction
+      parent: preparation:culture_cell_fraction
+      definition: The cells floating in the medium of a culture, harvested apart from the attached cells.
+      scope: The floating cells of a culture; the cells left attached to the vessel are the adherent cell fraction.
+      synonyms:
+        - text: suspension cells
+          anchor: suspension cells were harvested for
+  - add_term:
+      field: preparation
+      id: preparation:adherent_cell_fraction
+      label: adherent cell fraction
+      parent: preparation:culture_cell_fraction
+      definition: The cells still attached to the culture vessel, harvested apart from the floating cells.
+      scope: The attached cells of a culture; the floating cells harvested from the medium are the suspension cell fraction.
+
+  # --- standing keys for the measures this paper adds
+  - standing_key:
+      measure: measure:pcr_product_size
+      value:
+        must_match: [measure.amplicon, genotype, transgene]
+        may_vary: [cell_line, platform, day_of_measurement, preparation]
+      direction:
+        must_match: [contrast, measure.amplicon]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:reporter_fluorescence
+      value:
+        must_match: [platform@1, preparation, measure.reporter, transgene, treatment, genotype, disease_model]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast, measure.reporter]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  # ---------------- context
+  - field: replating_coating
+    stated: MT
+    terms: [replating_coating:matrigel]
+    note: >-
+      The paper never expands MT; it writes "vitronectin- or MT-coated 96-well plates (…) respectively" for hPSC-CMs and
+      hPSCs, and hiPSCs are maintained on 1:100 Matrigel-coated plasticware, so MT is Matrigel. No synonym is added: "MT"
+      is too generic a string to carry into the vocabulary.
+
+  - field: cm_medium
+    stated: RPMI B27 without phenol red
+    terms: [cm_medium:rpmi_1640]
+    qualifiers: {formulation: without phenol red}
+
+  - field: purity_method
+    stated: alpha-actinin staining
+    terms: [purity_method:immunostaining]
+    qualifiers: {marker: alpha-actinin}
+    note: Stained cells were imaged on the Operetta high-content system, so the read-out is immunostaining, not flow cytometry.
+
+  - field: genotype
+    stated: MYH7WT/WT
+    terms: [genotype:wild_type]
+    qualifiers: {gene: MYH7, zygosity: homozygous wild type}
+    note: The paper calls this line "wild-type (MYH7WT/WT)" in an isogenic trio for c.MYH7C9123T.
+  - field: genotype
+    stated: MYH7WT/MUT
+    terms: [genotype:myh7_variant]
+    qualifiers: {gene: MYH7, variant: c.MYH7C9123T, zygosity: heterozygous}
+  - field: genotype
+    stated: MYH7MUT/MUT
+    terms: [genotype:myh7_variant]
+    qualifiers: {gene: MYH7, variant: c.MYH7C9123T, zygosity: homozygous}
+  - field: genotype
+    stated: ACTC1WT/WT
+    terms: [genotype:gene_corrected]
+    qualifiers: {gene: ACTC1, zygosity: homozygous wild type, corrected_variant: c.ACTC1G301A}
+    note: The paper calls this line "corrected (ACTC1WT/WT)" for c.ACTC1G301A, the isogenic control of the heterozygous line.
+  - field: genotype
+    stated: ACTC1WT/MUT
+    terms: [genotype:actc1_variant]
+    qualifiers: {gene: ACTC1, variant: c.ACTC1G301A, zygosity: heterozygous}
+
+  - field: transgene
+    stated: CAG-R-GECO1.0-IRES-Puro
+    terms: [transgene:r_geco1, transgene:drug_resistance_gene]
+    qualifiers: {promoter: CAG, locus: AAVS1, drug: puromycin}
+    note: One cassette carrying the calcium indicator and a puromycin-resistance gene, both under the CAG promoter.
+  - field: transgene
+    stated: pCAG-R-GECO1.0
+    terms: [transgene:r_geco1]
+    qualifiers: {promoter: CAG}
+    note: The Abstract's name for the targeting plasmid; it does not name the puromycin-resistance part of the cassette.
+  - field: transgene
+    stated: doxycycline-inducible HOXA9-T2A-mScarlet-CAG-G418
+    terms: [transgene:overexpressed_gene, transgene:mscarlet, transgene:drug_resistance_gene]
+    qualifiers: {gene: HOXA9, expression_mode: doxycycline-inducible pTRE promoter, locus: AAVS1, drug: G418}
+    note: >-
+      One cassette with three parts: HOXA9 under an inducible pTRE promoter, mScarlet translated from the same transcript
+      through T2A, and a G418-resistance gene under CAG. The promoter qualifier is left out because the two parts have
+      different promoters.
+  - field: transgene
+    stated: HOXA9-T2A-mScarlet
+    terms: [transgene:overexpressed_gene, transgene:mscarlet]
+    qualifiers: {gene: HOXA9, expression_mode: doxycycline-inducible pTRE promoter}
+
+  - field: cell_types
+    stated: hiPSCs undergoing cardiomyocyte differentiation
+    terms: [cell_types:differentiating_ipsc]
+  - field: cell_types
+    stated: hiPSCs undergoing haematopoietic differentiation
+    terms: [cell_types:differentiating_ipsc_haematopoietic]
+
+  - field: day_of_measurement
+    stated: day two
+    flag:
+      kind: placeholder
+      note: >-
+        A quantity code cannot read: it parses a number word only as the first word of a value ("four weeks"), so "day two"
+        is neither a number nor a declared state. The figure legend prints "from day two onwards" while Figure 4A's values
+        are printed for day 0, day 2 and day 10; the day is wanted as the figure prints it ("day 2").
+  - field: day_of_measurement
+    stated: day four
+    flag:
+      kind: placeholder
+      note: >-
+        Same as "day two": a quantity written in words after the field's name, which code cannot parse. The haematopoietic
+        panel prints day 2, day 4 and day 12 elsewhere.
+
+  - field: preparation
+    stated: adherent cells
+    terms: [preparation:adherent_cell_fraction]
+    note: >-
+      Stated only by the Fig 4D.xlsx column header (H1), so no synonym can be anchored in the paper's text; mapped here
+      instead.
+
+  - field: measure
+    stated: percentage of alpha-actinin-positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: alpha-actinin}
+    note: Named by the Fig 2D.xlsx column headers; immunocytochemistry read on the Operetta, beside R-GECO1.0 in the same clones.
+
+  # ---------------- measures
+  - field: measure
+    stated: 5' integration PCR product size
+    terms: [measure:pcr_product_size]
+    qualifiers: {amplicon: 5' AAVS1 integration junction}
+  - field: measure
+    stated: 3' integration PCR product size
+    terms: [measure:pcr_product_size]
+    qualifiers: {amplicon: 3' AAVS1 integration junction}
+  - field: measure
+    stated: biallelic targeting PCR product size
+    terms: [measure:pcr_product_size]
+    qualifiers: {amplicon: "biallelic targeting screen inside the AAVS1 homology arms"}
+
+  - field: measure
+    stated: percentage of cells expressing R-GECO1.0
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: R-GECO1.0}
+    note: Counted by immunostaining with an anti-RFP antibody on the Operetta; the population (hiPSCs or hiPSC-CMs) varies between units and is carried by cell_types.
+  - field: measure
+    stated: percentage of OCT4-positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: OCT4, population: hiPSCs}
+  - field: measure
+    stated: percentage purity for cardiomyocytes
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: alpha-actinin, population: cardiomyocytes}
+
+  - field: measure
+    stated: HOXA9 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: HOXA9, expressed_as: fold, normalised_to: untargeted hiPSC control}
+  - field: measure
+    stated: MIXL1 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: MIXL1}
+    note: Figure 4G prints no value and the panel states no normalisation, so expressed_as and normalised_to are left out.
+  - field: measure
+    stated: Brachyury (T) expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: Brachyury (T)}
+    note: Figure 4H prints no value and the panel states no normalisation.
+
+  - field: measure
+    stated: mScarlet expression
+    terms: [measure:reporter_fluorescence]
+    qualifiers: {reporter: mScarlet}
+    note: Quantified from live images (Operetta, Columbus software) as cell regions expressing mScarlet fluorescence, not as an mRNA level.
+
+  - field: measure
+    stated: percentage of Ca2+ transients deemed abnormal
+    terms: [measure:abnormal_calcium_event_frequency]
+    qualifiers: {criterion: aberrant Ca2+ transient events on the R-GECO1.0 confocal line-scan trace}
+    note: expressed_as is left out; the values are printed as a percentage of the transients recorded, and code reads that from the printed unit.
+
+  - field: measure
+    stated: number of AAVS1-targeted hiPSC clones expressing the transgene
+    terms: [measure:gene_editing_colony_count]
+    qualifiers: {outcome: "AAVS1-targeted clones and of those the clones expressing the transgene"}
+
+  - field: measure
+    stated: transgene expression
+    flag:
+      kind: several measures
+      note: >-
+        The Abstract's wording covers two different read-outs of the same cassette: HOXA9 mRNA by TaqMan qRT-PCR (Figure 4A
+        and 4D, in fold against untargeted hiPSC control) and mScarlet fluorescence by high-content imaging (Figure 4C and
+        4F). The "ten-thousand-fold" reduction cannot be assigned to one of them, and neither printed qRT-PCR pair gives
+        that size, which the reader already marked as a suspected error.

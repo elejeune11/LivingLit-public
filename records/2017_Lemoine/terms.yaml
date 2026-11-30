@@ -1,0 +1,461 @@
+record: 2017_Lemoine
+vocabulary_version: 106
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context fields
+- adopt_own:
+    field: differentiation_factors
+    id: differentiation_factors:growth_factors_not_named
+    label: growth factors, not named
+    definition: Protein growth factors used to differentiate the cells, which the source does not name (often by reference to an earlier protocol).
+    scope: Only when a source says 'growth factors' without naming them; a named factor (VEGF, Wnt3a, BMP4, bFGF) or a small molecule (DS-07, IWP4, IWR-1, KY02111, IWP-3) maps to its own term.
+    lookup: searched ChEBI for 'growth factor' and 'growth factors'; only named factors (FGF-1, bFGF, IGF-I/II, NGF) and receptor antagonists, no class for unnamed growth factors
+    synonyms:
+    - text: growth factors
+      anchor: differentiated in a three step protocol based on growth factors and a small molecule Wnt inhibitor DS07
+- adopt:
+    field: cell_types
+    id: CL:0000034
+    label: stem cell
+    lookup: livinglit lookup cl 'stem cell' (exact); the paper says only 'stem cells' for its undifferentiated and differentiating cultures (day 0 to 20)
+    synonyms:
+    - text: stem cells
+      anchor: Total RNA was extracted from stem cells, hiPSC-CM, cultured either in ML or EHT-format
+- add_synonym:
+    id: CL:2000046
+    text: ventricular CM
+    anchor: and ventricular CM recovery from inactivation could be fitted by a two-time constant function
+- add_synonym:
+    id: CL:0002129
+    text: atrial CM
+    anchor: Human atrial CM INa density measured under the same conditions
+- add_synonym:
+    id: disease_model:non_failing_heart
+    text: non-failing
+    anchor: without differences between EHT, ML and non-failing human left ventricular tissue
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:current_inactivation_time_constant
+    label: current inactivation time constant
+    parent: null
+    dimension: time
+    definition: Time constant of an exponential fit to the decay (inactivation) of a stated ionic current (qualifier current) during a depolarising test pulse.
+    scope: Decay kinetics of a channel current within one pulse; not the voltage dependence of steady-state inactivation, not the time constants of recovery from inactivation, and not calcium transient or relaxation time constants.
+    qualifiers:
+      current: {dimension: text}
+      test_potential: {dimension: voltage}
+- add_term:
+    field: measure
+    id: measure:voltage_dependent_activation
+    label: voltage dependence of activation
+    parent: null
+    dimension: voltage
+    definition: Voltage dependence of activation of a stated ionic current (qualifier current), summarised by a Boltzmann fit's half-activation voltage and slope factor (qualifier parameter).
+    scope: Gating of a channel's activation against voltage; not steady-state inactivation (its sibling for the inactivation curve), not the voltage at which current first appears or peaks on an I-V curve, and not membrane or action potential voltages.
+    qualifiers:
+      current: {dimension: text}
+      parameter: {dimension: text}
+- set_scope:
+    id: measure:steady_state_inactivation
+    scope: Gating of a channel current against voltage (the inactivation curve); not the activation curve (voltage dependence of activation), not the current's density and not membrane or action potential voltages.
+- add_term:
+    field: measure
+    id: measure:recovery_from_inactivation_time_constant
+    label: recovery from inactivation time constant
+    parent: null
+    dimension: time
+    definition: Time constant of the recovery of a stated ionic current (qualifier current) from inactivation, from an exponential fit to double-pulse data; a fit with two phases names the phase (qualifier phase).
+    scope: How fast a channel current recovers between pulses; not the decay of the current within a pulse (current inactivation time constant) and not the share of the fast phase (fast fraction of recovery from inactivation).
+    qualifiers:
+      current: {dimension: text}
+      phase: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:recovery_from_inactivation_fast_fraction
+    label: fast fraction of recovery from inactivation
+    parent: null
+    dimension: dimensionless
+    definition: Share of the recovery of a stated ionic current (qualifier current) from inactivation carried by the fast phase of a two-phase exponential fit.
+    scope: The amplitude share of the fast phase; not its time constant (recovery from inactivation time constant).
+    qualifiers:
+      current: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:current_voltage_relation
+    label: current-voltage relation
+    parent: measure:current_density
+    dimension: current_density
+    definition: Density of a stated ionic current (qualifier current) across a range of test potentials, as an I-V curve.
+    scope: The whole I-V curve of one current; a value at one test potential is the parent (current density), and the voltages read from the curve are the current's activation threshold and peak voltage.
+- add_term:
+    field: measure
+    id: measure:current_activation_threshold
+    label: current activation threshold voltage
+    parent: null
+    dimension: voltage
+    definition: Membrane potential at which a stated ionic current (qualifier current) first appears on its current-voltage curve.
+    scope: Where a current starts to activate on an I-V curve; not the Boltzmann half-activation voltage (voltage dependence of activation), not the voltage of peak current (current peak voltage) and not the excitation threshold of a stimulus.
+    qualifiers:
+      current: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:current_peak_voltage
+    label: current peak voltage
+    parent: null
+    dimension: voltage
+    definition: Test potential at which a stated ionic current (qualifier current) is largest on its current-voltage curve.
+    scope: The voltage of the I-V curve's peak; not where the current starts (current activation threshold voltage), not the half-activation voltage, and not the action potential's peak potential.
+    qualifiers:
+      current: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:late_current
+    label: late current
+    parent: null
+    dimension: current
+    definition: Sustained (persistent or late) component of a stated ionic current (qualifier current), measured at the end of a depolarising test pulse.
+    scope: The current left at the end of a pulse, as an amplitude; not the peak current normalised to capacitance (current density) and not a window current computed from gating curves.
+    qualifiers:
+      current: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:current_block
+    label: current block
+    parent: null
+    dimension: dimensionless
+    definition: Share of a stated ionic current (qualifier current) inhibited by a compound at a concentration, against the current before the compound.
+    scope: Block at stated concentrations (the compound is the treatment); the concentration giving half block is IC50, and potency stated without a statistic is compound potency.
+    qualifiers:
+      current: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:activation_inactivation_midpoint_difference
+    label: difference between half-activation and half-inactivation voltages
+    parent: null
+    dimension: voltage
+    definition: Difference between the half-activation and half-inactivation voltages of a stated ionic current (qualifier current), a measure of how far its activation and inactivation curves are apart.
+    scope: A difference of two Boltzmann midpoints; not either midpoint itself (voltage dependence of activation, steady-state inactivation) and not the potential where the curves overlap most (window overlap potential).
+    qualifiers:
+      current: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:window_overlap_potential
+    label: window overlap potential
+    parent: null
+    dimension: voltage
+    definition: Membrane potential at which the activation and steady-state inactivation curves of a stated ionic current (qualifier current) cross, where its window current is largest.
+    scope: The crossing voltage of the two gating curves; not the difference of their midpoints and not the availability of the current at that voltage (availability at window overlap potential).
+    qualifiers:
+      current: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:availability_at_window_overlap
+    label: availability at window overlap potential
+    parent: null
+    dimension: dimensionless
+    definition: Steady-state availability (share not inactivated) of a stated ionic current (qualifier current) at the potential where its activation and inactivation curves cross.
+    scope: A share of maximal availability at one computed voltage; not the overlap voltage itself (window overlap potential) and not a fraction of current blocked by a compound (current block).
+    qualifiers:
+      current: {dimension: text}
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:current_inactivation_time_constant
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:voltage_dependent_activation
+    value: {must_match: [platform@1, preparation, temperature, measure.current, measure.parameter, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current, measure.parameter], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:recovery_from_inactivation_time_constant
+    value: {must_match: [platform@1, preparation, temperature, measure.current, measure.phase, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current, measure.phase], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:recovery_from_inactivation_fast_fraction
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:current_voltage_relation
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:current_activation_threshold
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:current_peak_voltage
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:late_current
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:current_block
+    value: {must_match: [platform@1, preparation, temperature, measure.current, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:activation_inactivation_midpoint_difference
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:window_overlap_potential
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:availability_at_window_overlap
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: substrate
+  stated: gelatin
+  terms: [substrate:culture_plate]
+  qualifiers: {coating: gelatin}
+  note: 'Methods: "cultured conventionally in ML gelatin-coated 24-well plates"; the stated word names the coating'
+- field: dissociation_reagent
+  stated: collagenase II
+  terms: [dissociation_reagent:collagenase]
+  qualifiers: {type: II}
+- field: platform
+  stated: left ventricular tissue
+  terms: [platform:native_tissue]
+  qualifiers: {region: left ventricle}
+  note: not mapped to adult heart tissue; the stated words do not give the age (donor_age carries it)
+- field: platform
+  stated: single hiPSC
+  terms: [platform:single_cell_format_not_stated]
+  note: Table 2 column for Feaster et al. 2015, 'Single hiPSC (on Matri-gel)'; single hiPSC-CM, setup not given in this source
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: INa density
+  terms: [measure:current_density]
+  qualifiers: {current: INa, test_potential: −30 mV}
+- field: measure
+  stated: peak INa density
+  terms: [measure:current_density]
+  qualifiers: {current: INa}
+  note: Table 2 compares studies whose test potentials differ; none set here
+- field: measure
+  stated: INa inactivation time constant
+  terms: [measure:current_inactivation_time_constant]
+  qualifiers: {current: INa}
+  note: the same wording is used at −30 mV (Table 1) and at −45 to −15 mV (Fig. 2B), so no test potential here
+- field: measure
+  stated: half-maximal activation voltage of INa
+  terms: [measure:voltage_dependent_activation]
+  qualifiers: {current: INa, parameter: V0.5}
+- field: measure
+  stated: slope factor of INa activation
+  terms: [measure:voltage_dependent_activation]
+  qualifiers: {current: INa, parameter: k}
+- field: measure
+  stated: half-maximal steady-state inactivation voltage of INa
+  terms: [measure:steady_state_inactivation]
+  qualifiers: {current: INa, parameter: V0.5}
+- field: measure
+  stated: slope factor of INa steady-state inactivation
+  terms: [measure:steady_state_inactivation]
+  qualifiers: {current: INa, parameter: k}
+- field: measure
+  stated: proportion fast of INa recovery from inactivation
+  terms: [measure:recovery_from_inactivation_fast_fraction]
+  qualifiers: {current: INa}
+- field: measure
+  stated: fast time constant of INa recovery from inactivation
+  terms: [measure:recovery_from_inactivation_time_constant]
+  qualifiers: {current: INa, phase: fast}
+- field: measure
+  stated: slow time constant of INa recovery from inactivation
+  terms: [measure:recovery_from_inactivation_time_constant]
+  qualifiers: {current: INa, phase: slow}
+- field: measure
+  stated: slope of INa amplitude against cell capacitance
+  terms: [measure:between_measure_slope]
+  qualifiers: {measures: INa amplitude against cell capacitance}
+- field: measure
+  stated: INa current–voltage relationship
+  terms: [measure:current_voltage_relation]
+  qualifiers: {current: INa}
+- field: measure
+  stated: INa activation voltage
+  terms: [measure:current_activation_threshold]
+  qualifiers: {current: INa}
+- field: measure
+  stated: INa peak voltage
+  terms: [measure:current_peak_voltage]
+  qualifiers: {current: INa}
+- field: measure
+  stated: current at the end of the test pulse
+  terms: [measure:late_current]
+  qualifiers: {current: INa}
+  note: 'the paper tests for a "persistent/late INa" with it'
+- field: measure
+  stated: normalized block of INa
+  terms: [measure:current_block]
+  qualifiers: {current: INa, expressed_as: normalised}
+- field: measure
+  stated: IC50 of TTX on INa
+  terms: [measure:ic50]
+  qualifiers: {target: INa}
+  note: TTX is the treatment
+- field: measure
+  stated: SCN5A transcript level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN5A, expressed_as: normalised, normalised_to: GUSB}
+- field: measure
+  stated: SCN10A transcript level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN10A, expressed_as: normalised, normalised_to: GUSB}
+- field: measure
+  stated: SCN2A transcript level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN2A, expressed_as: normalised, normalised_to: GUSB}
+- field: measure
+  stated: SCN10A transcript level relative to SCN5A
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: SCN10A / SCN5A, expressed_as: fold}
+- field: measure
+  stated: brain-type Na channel isoform transcript levels
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'brain-type Na channel isoforms NaV1.1-1.3, 1.6 (SCN1A, SCN2A, SCN3A, SCN6A)'}
+- field: measure
+  stated: Na channel isoform transcript levels
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: Na channel isoforms}
+- field: measure
+  stated: TGFB1l1 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TGFB1l1}
+- field: measure
+  stated: EGF mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: EGF}
+- field: measure
+  stated: ANK3 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ANK3}
+- field: measure
+  stated: PKP2 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PKP2}
+- field: measure
+  stated: cardiomyocyte orientation and shape
+  flag:
+    kind: several measures
+    note: two measures in one item, the orientation of cardiomyocytes to each other (parallel in EHT and LV) and their shape (rod-shaped vs increased circularity in ML); write them as two items
+- field: measure
+  stated: sarcomere alignment
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: alignment}
+- field: measure
+  stated: NaV1.5 subcellular distribution
+  terms: [measure:protein_staining]
+  qualifiers: {protein: NaV1.5}
+- field: measure
+  stated: NaV1.5 co-localisation with α-actinin at Z-disks
+  terms: [measure:staining_colocalisation]
+  qualifiers: {protein: 'NaV1.5, α-actinin', region: Z-disks}
+- field: measure
+  stated: connexin-43 subcellular distribution
+  terms: [measure:protein_staining]
+  qualifiers: {protein: connexin-43}
+- field: measure
+  stated: 'patients: number of patients'
+  terms: [measure:donor_count]
+  note: the patients are the donors of the left ventricular samples
+- field: measure
+  stated: 'patients: gender [m / f]'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: gender (m / f)}
+- field: measure
+  stated: 'patients: LVAD'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: LVAD}
+- field: measure
+  stated: 'patients: heart transplantation'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: heart transplantation}
+- field: measure
+  stated: 'patients: hypertension'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: hypertension}
+- field: measure
+  stated: 'patients: diabetes mellitus'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: diabetes mellitus}
+- field: measure
+  stated: 'patients: hyperlipidaemia'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: hyperlipidaemia}
+- field: measure
+  stated: 'patients: coronary artery disease'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: coronary artery disease}
+- field: measure
+  stated: 'patients: dilated cardiomyopathy'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: dilated cardiomyopathy}
+- field: measure
+  stated: 'patients: valve disease'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: valve disease}
+- field: measure
+  stated: 'patients: digitalis'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: digitalis}
+- field: measure
+  stated: 'patients: β-blockers'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: β-blockers}
+- field: measure
+  stated: 'patients: Ca2+-channel-blockers'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: Ca2+-channel-blockers}
+- field: measure
+  stated: 'patients: Na+-channel blocker'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: Na+-channel blocker}
+- field: measure
+  stated: 'patients: amiodarone'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: amiodarone}
+- field: measure
+  stated: 'patients: diuretics'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: diuretics}
+- field: measure
+  stated: 'patients: ACE-inhibitors'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: ACE-inhibitors}
+- field: measure
+  stated: 'patients: AT1-blockers'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: AT1-blockers}
+- field: measure
+  stated: 'patients: nitrates'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: nitrates}
+- field: measure
+  stated: 'patients: lipid-lowering drugs'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: lipid-lowering drugs}
+- field: measure
+  stated: patient age
+  terms: [measure:donor_age]
+  note: age of the patients who gave the left ventricular samples
+- field: measure
+  stated: difference between V0.5 activation and V0.5 inactivation
+  terms: [measure:activation_inactivation_midpoint_difference]
+  qualifiers: {current: INa}
+- field: measure
+  stated: overlap potential of INa activation and steady-state inactivation
+  terms: [measure:window_overlap_potential]
+  qualifiers: {current: INa}
+- field: measure
+  stated: INa availability at overlap potential
+  terms: [measure:availability_at_window_overlap]
+  qualifiers: {current: INa}

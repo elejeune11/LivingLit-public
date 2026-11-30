@@ -1,0 +1,724 @@
+record: 2020_Block
+vocabulary_version: 151
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: substrate
+    id: substrate:cell_derived_ecm
+    label: cell-derived extracellular matrix
+    parent: null
+    definition: Extracellular matrix laid down on a culture surface by cultured cells and kept as the substrate after the cells are removed.
+    scope: Matrix deposited in vitro by cultured cells; not matrix from a decellularized tissue (decellularized myocardium, pericardium, bone
+      or umbilical artery, cardiac ECM hydrogel), not a purified matrix protein (fibronectin, laminin, collagen) and not a basement membrane extract
+      (Matrigel, Geltrex).
+- add_term:
+    field: substrate
+    id: substrate:matrix_plus
+    label: Matrix Plus
+    parent: substrate:cell_derived_ecm
+    definition: Commercial human cell-derived extracellular matrix deposited by perinatal stem cells (StemBioSys).
+    scope: Matrix made by human perinatal stem cells; CELLvo Matrix is made by bone marrow cells.
+    synonyms:
+    - text: MatrixPLUS
+      anchor: split evenly for plating on Matrigel, CELLvo Matrix and MatrixPLUS
+- add_term:
+    field: substrate
+    id: substrate:cellvo_matrix
+    label: CELLvo Matrix
+    parent: substrate:cell_derived_ecm
+    definition: Commercial human cell-derived extracellular matrix deposited by bone marrow cells (StemBioSys).
+    scope: Matrix made by human bone marrow cells; Matrix Plus is made by perinatal stem cells.
+- add_synonym:
+    id: cell_line:icell2_cardiomyocytes
+    text: iCell2 Cardiomyocytes
+    anchor: iCell2 Cardiomyocytes (Cellular Dynamics International) were thawed at 37 °C for 4 min
+- adopt_own:
+    field: cell_line
+    id: cell_line:block_mycell_hcm_r403q
+    label: MyCell Cardiomyocytes, HCM R403Q line of the Block 2020 study
+    definition: Commercial MyCell hiPSC-derived cardiomyocytes from a hypertrophic cardiomyopathy line carrying R403Q, as used in the Block 2020
+      study (donor and line not named).
+    scope: Only the HCM R403Q MyCell cardiomyocytes of this study; iCell and iCell2 cardiomyocytes and every other named or study-specific line
+      are separate terms.
+    lookup: 'searched Cellosaurus for ''MyCell'' and ''R403Q'': no entry; the source names no line or donor'
+- add_term:
+    field: cm_medium
+    id: cm_medium:eb20
+    label: EB20 medium
+    parent: cm_medium:dmem_f12
+    definition: DMEM/F12 with 20 % fetal bovine serum, glutamine and nonessential amino acids, used to thaw and plate hiPSC-CMs.
+    scope: Serum-rich DMEM/F12 plating medium named EB20; plain DMEM/F12 stays on the parent.
+    synonyms:
+    - text: EB20
+      anchor: hiPSC-CMs were maintained in cardiomyocyte EB20 supplemented with blebbistatin for 2 days
+- adopt:
+    field: supplements
+    id: CHEBI:75379
+    label: blebbistatin
+    lookup: 'livinglit lookup chebi blebbistatin: exact match CHEBI:75379 (already adopted in treatment); added to supplements'
+- add_synonym:
+    id: preparation:live_cells
+    text: syncytia
+    anchor: Functional syncytia were perfused with a warm (37 ± 1.5 °C) external solution
+- adopt:
+    field: treatment
+    id: CHEBI:23888
+    label: drug
+    lookup: 'livinglit lookup chebi drug: exact match CHEBI:23888; ChEBI has no class for a CiPA torsade risk category'
+- add_qualifier:
+    id: CHEBI:23888
+    name: risk_category
+    dimension: text
+- add_synonym:
+    id: measure:surface_roughness
+    text: roughness
+    anchor: lower roughness, adhesion and Young’s modulus compared to CELLvo Matrix
+- add_synonym:
+    id: measure:conduction_velocity
+    text: action potential conduction velocity
+    anchor: rapid action potential upstroke velocity and action potential conduction velocity more consistent with adult CM phenotype
+- add_term:
+    field: measure
+    id: measure:surface_adhesion_force
+    label: surface adhesion force
+    parent: null
+    dimension: force
+    definition: Pull-off force between a probe tip and the surface of a material or coating, as in atomic force microscopy.
+    scope: Probe-surface adhesive force of an acellular material; not the size or area of cell focal adhesions (adhesion area, adhesion size),
+      not surface roughness and not elastic modulus.
+    synonyms:
+    - text: adhesive forces
+      anchor: force microscopy analysis revealed higher adhesive forces, but lower stiffness of Matrix Plus relative to CELLvo
+- add_term:
+    field: measure
+    id: measure:proteome_similarity
+    label: proteome composition similarity
+    parent: null
+    dimension: dimensionless
+    definition: Per cent similarity of the protein composition of two samples, where the source does not say how it is computed.
+    scope: An overall similarity score between two samples' compositions with no stated formula; shared presence of detected proteins is proteome
+      overlap, agreement of binned levels is expression level agreement, a correlation of profiles is expression profile correlation.
+- add_term:
+    field: measure
+    id: measure:screened_compound_count
+    label: screened compound count
+    parent: null
+    dimension: dimensionless
+    definition: Number of compounds tested in a drug screen.
+    scope: How many compounds a screen tested; compounds passing a selection criterion are screen hit count, and constructs and donors have their
+      own counts.
+- standing_key:
+    measure: measure:surface_adhesion_force
+    value:
+      must_match:
+      - substrate
+      - measurement_medium
+      may_vary: []
+    direction:
+      must_match:
+      - contrast
+      may_vary: []
+- standing_key:
+    measure: measure:proteome_similarity
+    value:
+      must_match:
+      - preparation
+      - method
+      may_vary: []
+    direction:
+      must_match:
+      - contrast
+      may_vary: []
+- standing_key:
+    measure: measure:screened_compound_count
+    value:
+      must_match:
+      - platform@1
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+mappings:
+- field: cell_line
+  stated: MyCell Cardiomyocytes
+  terms:
+  - cell_line:block_mycell_hcm_r403q
+  note: product line not in Cellosaurus; own term with a study-specific label
+- field: genotype
+  stated: R403Q
+  terms:
+  - genotype:gene_variant
+  qualifiers:
+    variant: R403Q
+  note: the source names the variant but not the gene; the gene is left unstated, not inferred
+- field: preparation
+  stated: isolated myocytes
+  terms:
+  - preparation:dissociated_cells
+  note: 'methods: ''Isolated murine myocytes were plated''; the stated wording is not verbatim, so no synonym'
+- field: treatment
+  stated: low risk drugs
+  terms:
+  - CHEBI:23888
+  qualifiers:
+    risk_category: CiPA low TdP risk
+  no_ontology_term: a CiPA torsade-de-pointes risk category (a pooled class of several drugs)
+  note: the group pools wells given different drugs of one CiPA risk class; mapped to the broader 'drug' with the class as a qualifier
+- field: treatment
+  stated: intermediate risk drugs
+  terms:
+  - CHEBI:23888
+  qualifiers:
+    risk_category: CiPA intermediate TdP risk
+  no_ontology_term: a CiPA torsade-de-pointes risk category (a pooled class of several drugs)
+  note: the group pools wells given different drugs of one CiPA risk class; mapped to the broader 'drug' with the class as a qualifier
+- field: treatment
+  stated: high risk drugs
+  terms:
+  - CHEBI:23888
+  qualifiers:
+    risk_category: CiPA high TdP risk
+  no_ontology_term: a CiPA torsade-de-pointes risk category (a pooled class of several drugs)
+  note: the group pools wells given different drugs of one CiPA risk class; mapped to the broader 'drug' with the class as a qualifier
+- field: measure
+  stated: adhesion
+  terms:
+  - measure:surface_adhesion_force
+  note: AFM adhesion of the matrix coatings; 'adhesion' alone is too broad for a synonym
+- field: measure
+  stated: stiffness (elastic modulus)
+  terms:
+  - measure:elastic_modulus
+  qualifiers:
+    specimen: cell-derived ECM coating
+- field: measure
+  stated: ADAMTSL1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: ADAMTSL1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: AGRN relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: AGRN
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: ANXA2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: ANXA2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: BGN relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: BGN
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: CALR relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: CALR
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL12A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL12A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL16A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL16A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL18A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL18A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL1A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL1A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL1A2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL1A2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL2A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL2A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL3A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL3A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL4A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL4A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL4A2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL4A2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL4A5 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL4A5
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL5A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL5A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL5A2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL5A2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL6A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL6A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL6A2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL6A2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL6A3 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL6A3
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: COL8A1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: COL8A1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: CSPG4 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: CSPG4
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: CTHRC1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: CTHRC1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: CYR61 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: CYR61
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: DCN relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: DCN
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: EFEMP2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: EFEMP2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: EMILIN1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: EMILIN1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: FBLN1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: FBLN1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: FBN1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: FBN1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: FBN2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: FBN2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: FN1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: FN1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: GDF15 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: GDF15
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: GREM1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: GREM1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: HAPLN1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: HAPLN1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: HSPG2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: HSPG2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: IGFBP7 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: IGFBP7
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: LAMA5 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: LAMA5
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: LAMB1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: LAMB1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: LAMC1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: LAMC1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: LRRC17 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: LRRC17
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: LTBP2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: LTBP2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: MUC16 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: MUC16
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: NID2 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: NID2
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: POSTN relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: POSTN
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: PXDN relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: PXDN
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: SEMA7A relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: SEMA7A
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: TGFBI relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: TGFBI
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: THBS1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: THBS1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: TIMP3 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: TIMP3
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: TINAGL1 relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: TINAGL1
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: TNC relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: TNC
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: VCAN relative abundance
+  terms:
+  - measure:protein_spectral_count
+  qualifiers:
+    protein: VCAN
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: laminins relative abundance
+  terms:
+  - measure:protein_class_abundance
+  qualifiers:
+    protein_class: laminins
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: collagens relative abundance
+  terms:
+  - measure:protein_class_abundance
+  qualifiers:
+    protein_class: collagens
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: proteoglycans relative abundance
+  terms:
+  - measure:protein_class_abundance
+  qualifiers:
+    protein_class: proteoglycans
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: glycoproteins relative abundance
+  terms:
+  - measure:protein_class_abundance
+  qualifiers:
+    protein_class: glycoproteins
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: ECM-associated proteins relative abundance
+  terms:
+  - measure:protein_class_abundance
+  qualifiers:
+    protein_class: ECM-associated proteins
+    expressed_as: normalised
+    normalised_to: total spectra
+- field: measure
+  stated: similarity in biomolecular composition
+  terms:
+  - measure:proteome_similarity
+- field: measure
+  stated: APD80
+  terms:
+  - measure:action_potential_duration
+  qualifiers:
+    level: APD80
+- field: measure
+  stated: APD90
+  terms:
+  - measure:action_potential_duration
+  qualifiers:
+    level: APD90
+- field: measure
+  stated: incidence of TdP-like arrhythmias
+  terms:
+  - measure:arrhythmia_incidence
+  qualifiers:
+    outcome: TdP-like arrhythmia
+    counted: monolayers
+- field: measure
+  stated: wells with arrhythmias
+  terms:
+  - measure:arrhythmia_incidence
+  qualifiers:
+    outcome: arrhythmia
+    counted: wells
+- field: measure
+  stated: proportion of wells with arrhythmias
+  terms:
+  - measure:arrhythmia_incidence
+  qualifiers:
+    outcome: arrhythmia
+    counted: wells
+- field: measure
+  stated: baseline beat rate variation
+  terms:
+  - measure:between_sample_variability
+  qualifiers:
+    of_measure: baseline beat rate
+    statistic: coefficient of variation
+  note: plate to plate; the text calls it the coefficient of variance of beat rate
+- field: measure
+  stated: number of compounds screened
+  terms:
+  - measure:screened_compound_count
+- field: measure
+  stated: cTnI expression
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: cTnI
+    normalised_to: GAPDH
+  note: western blot, cTnI/GAPDH
+- field: measure
+  stated: MitoTracker intensity per cell
+  terms:
+  - measure:mitochondrial_mass
+- field: measure
+  stated: JC-1 red/green fluorescence ratio
+  terms:
+  - measure:mitochondrial_membrane_potential
+- field: measure
+  stated: cell-to-cell alignment
+  terms:
+  - measure:qualitative_cell_alignment
+  note: judged from phalloidin and cTnI images, no index

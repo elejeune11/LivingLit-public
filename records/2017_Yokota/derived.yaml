@@ -1,0 +1,323 @@
+record: 2017_Yokota
+formula_library_version: 102
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ------------------------------------------------------------------ Seahorse mito stress test (Fig. 1d, 2f, 3f)
+  # Step 1: basal respiration or ATP production per well, "calculated ... according to the manufacturer's instructions"
+  # (the Mito Stress Test's own definitions). Step 2: "each plotted value was normalized relative to the number of cells".
+  # No OCR traces, injection-phase rates or cell counts are printed, so every input is not stated.
+  F1d_basal_P1_90.basal_well: &basal_well
+    item: F1d_basal_P1_90
+    measure: basal respiration OCR
+    formula: basal = b - n
+    anchor: &anc_calc {quote: Basal respiration and ATP production were calculated, where: 'Methods, Analysis of mitochondrial respiration'}
+    library: {formula: mito_basal_respiration, vars: {basal: basal, b: b, n: n}}
+    inputs: &basal_inputs
+      b: {not_stated: true, kind: per sample, note: OCR before oligomycin (well level); traces not shown}
+      n: {not_stated: true, kind: per sample, note: OCR after rotenone/antimycin A (non-mitochondrial); traces not shown}
+    note: The paper names the quantity and defers its calculation to the Seahorse XF Cell Mito Stress Test instructions; mapped to the kit's definition (basal = last rate before oligomycin minus non-mitochondrial rate).
+  F1d_basal_P1_90.per_cell: &per_cell
+    item: F1d_basal_P1_90
+    formula: q = Q/N
+    anchor: &anc_norm {quote: each plotted value was normalized relative to the number of cells used, where: 'Methods, Analysis of mitochondrial respiration'}
+    library: {formula: ratio_def, vars: {r: q, a: Q, b: N}}
+    inputs:
+      Q: {derived: F1d_basal_P1_90.basal_well, kind: per sample}
+      N: &cells {not_stated: true, kind: per sample, note: cells counted per well after the measurement; counts not printed}
+    output_unit: fmole / min / cell
+    note: The plotted unit is fmole/min/cell, so a factor 1000 converts the well rate (pmol/min) to fmol. No printed value is the output; the Fig. 1d bars are not read.
+  F1d_basal_P2_90.basal_well:
+    <<: *basal_well
+    item: F1d_basal_P2_90
+  F1d_basal_P2_90.per_cell:
+    <<: *per_cell
+    item: F1d_basal_P2_90
+    inputs:
+      Q: {derived: F1d_basal_P2_90.basal_well, kind: per sample}
+      N: *cells
+  F1d_atp_P1_90.atp_well: &atp_well
+    item: F1d_atp_P1_90
+    measure: ATP production OCR
+    formula: atp = b - o
+    anchor: *anc_calc
+    library: {formula: mito_stress_test_partition, vars: {atp: atp, b: b, o: o}}
+    inputs: &atp_inputs
+      b: {not_stated: true, kind: per sample, note: OCR before oligomycin (well level); traces not shown}
+      o: {not_stated: true, kind: per sample, note: minimum OCR after oligomycin; traces not shown}
+    note: ATP production as the Mito Stress Test kit defines it (last rate before oligomycin minus minimum rate after oligomycin); the paper defers to the manufacturer's instructions.
+  F1d_atp_P1_90.per_cell:
+    <<: *per_cell
+    item: F1d_atp_P1_90
+    inputs:
+      Q: {derived: F1d_atp_P1_90.atp_well, kind: per sample}
+      N: *cells
+  F1d_atp_P2_90.atp_well:
+    <<: *atp_well
+    item: F1d_atp_P2_90
+  F1d_atp_P2_90.per_cell:
+    <<: *per_cell
+    item: F1d_atp_P2_90
+    inputs:
+      Q: {derived: F1d_atp_P2_90.atp_well, kind: per sample}
+      N: *cells
+  F2f_basal.basal_well:
+    <<: *basal_well
+    item: F2f_basal
+  F2f_basal.per_cell:
+    <<: *per_cell
+    item: F2f_basal
+    inputs:
+      Q: {derived: F2f_basal.basal_well, kind: per sample}
+      N: *cells
+    note: Fig. 2f per-cell values are read (readings F2f), but they are this step's output, not its inputs; no printed value is the output.
+  F2f_atp.atp_well:
+    <<: *atp_well
+    item: F2f_atp
+  F2f_atp.per_cell:
+    <<: *per_cell
+    item: F2f_atp
+    inputs:
+      Q: {derived: F2f_atp.atp_well, kind: per sample}
+      N: *cells
+    note: Fig. 2f per-cell values are read (readings F2f), but they are this step's output, not its inputs; no printed value is the output.
+  F3f_basal.basal_well:
+    <<: *basal_well
+    item: F3f_basal
+  F3f_basal.per_cell:
+    <<: *per_cell
+    item: F3f_basal
+    inputs:
+      Q: {derived: F3f_basal.basal_well, kind: per sample}
+      N: *cells
+  F3f_atp.atp_well:
+    <<: *atp_well
+    item: F3f_atp
+  F3f_atp.per_cell:
+    <<: *per_cell
+    item: F3f_atp
+    inputs:
+      Q: {derived: F3f_atp.atp_well, kind: per sample}
+      N: *cells
+  # ------------------------------------------------------------------ respiratory chain complex activity (Fig. 1e, 4b)
+  F1e_cI_P1_90.activity: &cI
+    item: F1e_cI_P1_90
+    measure: mitochondrial respiratory chain complex I activity
+    formula: not stated
+    anchor: not stated
+    no_formula: Stated only by reference (the authors' previous report, ref. 20, and the Abcam kit instructions). The axis unit (pmole/min/ug protein) implies a rate from time-dependent absorbance divided by the protein loaded, but no formula, extinction coefficient or path length is printed.
+    inputs:
+      rate: &cref {by_reference: {citation: ref20, anchor: {quote: was performed according to our previous report, where: 'Methods, Analysis of mitochondrial respiratory chain complex activity'}}, kind: per sample}
+      protein: {printed: '150', unit: ug, anchor: &anc_prot {quote: 'Cell extracts (150 μg for complex I, 50 μg for complex IV)', where: 'Methods, Analysis of mitochondrial respiratory chain complex activity'}, kind: constant}
+  F1e_cI_P2_90.activity:
+    <<: *cI
+    item: F1e_cI_P2_90
+  F4b_cI.activity:
+    <<: *cI
+    item: F4b_cI
+  F1e_cIV_P1_90.activity: &cIV
+    item: F1e_cIV_P1_90
+    measure: mitochondrial respiratory chain complex IV activity
+    formula: not stated
+    anchor: not stated
+    no_formula: Stated only by reference (the authors' previous report, ref. 20, and the Abcam kit instructions). The axis unit (pmole/min/ug protein) implies a rate from time-dependent absorbance divided by the protein loaded, but no formula, extinction coefficient or path length is printed.
+    inputs:
+      rate: *cref
+      protein: {printed: '50', unit: ug, anchor: *anc_prot, kind: constant}
+  F1e_cIV_P2_90.activity:
+    <<: *cIV
+    item: F1e_cIV_P2_90
+  F4b_cIV.activity:
+    <<: *cIV
+    item: F4b_cIV
+  # ------------------------------------------------------------------ qPCR, comparative Ct (Suppl. Fig. S1-S3)
+  S2_CM_vs_iPSC_P1_40.ddct: &ddct
+    item: S2_CM_vs_iPSC_P1_40
+    measure: mtDNA copy number per cell
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor: &anc_ddct {quote: ΔΔCT-based relative quantification method was adopted for data analysis, where: 'Methods, Analysis of mtDNA copy number'}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs: &ddct_inputs
+      ct: {not_stated: true, kind: per sample, note: mtDNA target Ct; Ct values not printed}
+      cr: {not_stated: true, kind: per sample, note: nuclear reference Ct; the reference gene is in Suppl. Table S1 (not machine-readable)}
+      c0t: {not_stated: true, kind: not stated, note: calibrator target Ct; the calibrator sample is not named}
+      c0r: {not_stated: true, kind: not stated, note: calibrator reference Ct}
+    alternatives:
+      - {label: absolute copies per diploid cell, formula: c = 2*2^(-(ct - cr)), note: 'mtDNA copy number "per cell" is often 2 x 2^-dCt against a single-copy nuclear gene; the paper names only the ddCT method'}
+    note: Named operation (ddCT relative quantification); the rest of the method is by reference to the authors' previous report (ref. 20). No values are printed (bars in Suppl. Fig. S2/S3, not read).
+  S2_CM_vs_iPSC_P1_90.ddct:
+    <<: *ddct
+    item: S2_CM_vs_iPSC_P1_90
+  S2_iPSC.ddct:
+    <<: *ddct
+    item: S2_iPSC
+  S2_CM.ddct:
+    <<: *ddct
+    item: S2_CM
+  S3_N_vs_iPSC_P1_40.ddct:
+    <<: *ddct
+    item: S3_N_vs_iPSC_P1_40
+  S3_N_vs_iPSC_P1_90.ddct:
+    <<: *ddct
+    item: S3_N_vs_iPSC_P1_90
+  S3_iPSC.ddct:
+    <<: *ddct
+    item: S3_iPSC
+  S3_N.ddct:
+    <<: *ddct
+    item: S3_N
+  S1_pluripotency_genes.ddct: &ddct_s1
+    item: S1_pluripotency_genes
+    measure: pluripotency genes expression (NANOG, LIN28, TDGF1, SALL4, DNMT3B)
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor: {quote: ΔΔCT-based relative quantification method was adopted for data analysis, where: 'Methods, Analyses of pluripotency genes expression and transgenes silencing'}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: target gene Ct; not printed}
+      cr: {not_stated: true, kind: per sample, note: reference gene Ct; the reference gene is not named in the main text}
+      c0t: {not_stated: true, kind: not stated, note: calibrator target Ct; calibrator not named}
+      c0r: {not_stated: true, kind: not stated, note: calibrator reference Ct}
+    note: Named operation (ddCT relative quantification). No values are printed.
+  S1_transgene_silencing.ddct:
+    <<: *ddct_s1
+    item: S1_transgene_silencing
+    measure: transgene expression (episomal OCT4, SOX2, KLF4, L-MYC, LIN28)
+  # ------------------------------------------------------------------ m.3243A>G proportion by pyrosequencing
+  F3e_P1_90.prop_dead: &prop
+    item: F3e_P1_90
+    group: P1_90_dead
+    measure: m.3243A>G heteroplasmy of neurons and neurospheres
+    formula: h = m/(m + w)
+    anchor: &anc_pyro {quote: Pyrosequencing was performed to determine m.3243 A4G proportions, where: 'Methods, Analysis of mtDNA mutation'}
+    library: {formula: part_of_whole, vars: {f: h, a: m, b: w}}
+    inputs: &prop_inputs
+      m: {not_stated: true, kind: per sample, note: 'mutant (G) allele signal; computed by PyroMark software, not printed'}
+      w: {not_stated: true, kind: per sample, note: wild-type (A) allele signal; not printed}
+    output: F3e_P1_90.values.dead_results
+    aggregation: mean of per-sample
+    note: '"Proportions of mutant mtDNA" names the share of mutant among all mtDNA at the site; the PyroMark software computes it from allele peak heights. Fig. 3e plots each sample, and the printed 86 ± 12 is their mean.'
+  F3e_P1_90.prop_surv:
+    <<: *prop
+    group: P1_90_surv
+    output: F3e_P1_90.values.surv_results
+  F2e_P1_90_segregation.prop_low:
+    <<: *prop
+    item: F2e_P1_90_segregation
+    group: P1_90
+    measure: m.3243A>G heteroplasmy of cardiomyocytes
+    output: F2e_P1_90_segregation.values.low_sample_results
+    aggregation: null
+    note: One cardiomyocyte sample's proportion, printed as "approximately 60".
+  F1f_P1_90_range.prop_lo:
+    <<: *prop
+    item: F1f_P1_90_range
+    group: null
+    measure: m.3243A>G heteroplasmy at single-iPSC-colony level
+    output: F1f_P1_90_range.values.range_lo_results
+    aggregation: null
+    note: The lowest single-colony proportion of the printed range (77–92%).
+  F1f_P1_90_range.prop_hi:
+    <<: *prop
+    item: F1f_P1_90_range
+    group: null
+    measure: m.3243A>G heteroplasmy at single-iPSC-colony level
+    output: F1f_P1_90_range.values.range_hi_results
+    aggregation: null
+    note: The highest single-colony proportion of the printed range (77–92%).
+  # ------------------------------------------------------------------ neurosphere survival (Fig. 3d)
+  F3d_survival_P1_40.survival: &surv
+    item: F3d_survival_P1_40
+    group: P1_40
+    measure: survival of neurospheres during induction
+    formula: s = 1 - d/n
+    anchor: &anc_dead {quote: we evaluated these detached neurospheres as, where: Fig. 3d legend}
+    library: {formula: complement_of_ratio, vars: {c: s, a: d, b: n}}
+    inputs:
+      d: {value: F3d_survival_P1_40.values.detached_legend, kind: constant}
+      n: {value: F3d_survival_P1_40.values.n_legend, kind: constant}
+    note: Survival (%) on the Fig. 3d axis is the share of neurospheres not scored 'dead'; the curve is not read, so no printed value is the output (2/34 dead gives 94% at the end of the curve).
+  F3d_survival_P1_90.survival:
+    <<: *surv
+    item: F3d_survival_P1_90
+    group: P1_90
+    inputs:
+      d: {not_stated: true, kind: constant, note: number of dead neurospheres not printed}
+      n: {value: F3d_survival_P1_90.values.n_fig_P1_90, kind: constant}
+    note: Survival (%) on the Fig. 3d axis; dead count not printed and the curve not read.
+  F3d_survival_P2_90.survival:
+    <<: *surv
+    item: F3d_survival_P2_90
+    group: P2_90
+    inputs:
+      d: {not_stated: true, kind: constant, note: number of dead neurospheres not printed}
+      n: {value: F3d_survival_P2_90.values.n_fig_P2_90, kind: constant}
+    note: Survival (%) on the Fig. 3d axis; dead count not printed and the curve not read.
+  F3d_survival_Ctrl.survival:
+    <<: *surv
+    item: F3d_survival_Ctrl
+    group: Ctrl
+    inputs:
+      d: {not_stated: true, kind: constant, note: number of dead neurospheres not printed}
+      n: {value: F3d_survival_Ctrl.values.n_fig_Ctrl, kind: constant}
+    note: Survival (%) on the Fig. 3d axis; dead count not printed and the curve not read.
+  # ------------------------------------------------------------------ beating aggregates pooled over inductions (Fig. 2c)
+  F2c_beating_aggregates.total:
+    item: F2c_beating_aggregates
+    measure: total number of beating aggregates
+    formula: t = a + b + c
+    anchor: {quote: 'Cardiac induction was independently performed three times, and data were gathered for graph preparation', where: Fig. 2c legend}
+    library: {formula: sum_of_three_parts, vars: {t: t, a: a, b: b, c: c}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: count from induction 1}
+      b: {not_stated: true, kind: per sample, note: count from induction 2}
+      c: {not_stated: true, kind: per sample, note: count from induction 3}
+    alternatives:
+      - {label: mean over inductions, formula: t = (a + b + c)/3, note: '"data were gathered" does not say summed; the axis reads "Number of beating aggregates" and the legend "Total number"'}
+    note: Bars are not read and no count is printed.
+assumptions:
+  F1d_basal_P1_90.basal_well: &mito_asm
+    model: mito_stress_test_partition
+    assumptions:
+      oligomycin fully inhibits ATP synthase:
+        reported: {oligomycin_iPSC: 'sequential injections of 2 μM oligomycin'}
+      rotenone and antimycin A abolish mitochondrial respiration:
+        reported: {rotenone_antimycin: 'each 2 μM of rotenone'}
+      oligomycin does not change proton leak:
+        reported: not stated
+  F1d_basal_P2_90.basal_well: *mito_asm
+  F1d_atp_P1_90.atp_well: *mito_asm
+  F1d_atp_P2_90.atp_well: *mito_asm
+  F2f_basal.basal_well: &mito_asm_cm
+    model: mito_stress_test_partition
+    assumptions:
+      oligomycin fully inhibits ATP synthase:
+        reported: {oligomycin_CM: 'sequential injections of 1 μM oligomycin'}
+      rotenone and antimycin A abolish mitochondrial respiration:
+        reported: {rotenone_antimycin: 'each 2 μM of rotenone'}
+      oligomycin does not change proton leak:
+        reported: not stated
+  F2f_atp.atp_well: *mito_asm_cm
+  F3f_basal.basal_well: *mito_asm
+  F3f_atp.atp_well: *mito_asm
+  S2_CM_vs_iPSC_P1_40.ddct: &ddct_asm
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  S2_CM_vs_iPSC_P1_90.ddct: *ddct_asm
+  S2_iPSC.ddct: *ddct_asm
+  S2_CM.ddct: *ddct_asm
+  S3_N_vs_iPSC_P1_40.ddct: *ddct_asm
+  S3_N_vs_iPSC_P1_90.ddct: *ddct_asm
+  S3_iPSC.ddct: *ddct_asm
+  S3_N.ddct: *ddct_asm
+  S1_pluripotency_genes.ddct: *ddct_asm
+  S1_transgene_silencing.ddct: *ddct_asm
+bounds:
+  - {item: F3e_P1_90, value: F3e_P1_90.values.dead_results, formula: fraction_bounds}
+  - {item: F3e_P1_90, value: F3e_P1_90.values.surv_results, formula: fraction_bounds}
+  - {item: F1f_P1_90_range, value: F1f_P1_90_range.values.range_lo_results, formula: fraction_bounds}
+  - {item: F1f_P1_90_range, value: F1f_P1_90_range.values.range_hi_results, formula: fraction_bounds}
+  - {item: F2e_P1_90_segregation, value: F2e_P1_90_segregation.values.low_sample_results, formula: fraction_bounds}
+proposals: []

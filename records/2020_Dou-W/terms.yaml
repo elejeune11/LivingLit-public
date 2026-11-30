@@ -1,0 +1,228 @@
+record: 2020_Dou-W
+vocabulary_version: 283
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: measure
+    id: measure:image_intensity_cv
+    label: coefficient of variation of pixel intensity
+    definition: Coefficient of variation of the pixel intensities of a brightfield image of a culture, used to judge the focus plane or the contrast of the image.
+    scope: A statistic of an image's pixel intensities used to set up imaging; a brightfield image feature read as the culture's structural state is transmitted light image signal, and the ratio of a signal to its noise is signal-to-noise ratio.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:segmentation_success_rate
+    label: segmentation success rate
+    definition: Share of the cells in an image region that an automated image segmentation detects, against a reference count of the same region (for example DAPI-stained nuclei).
+    scope: Detection yield of a cell segmentation method; the share of beats an automated analysis detects is share of beats detected by an automated analysis, and the misclassification share of a trained classifier is classifier error rate.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:non_beating_cell_fraction
+    label: fraction of cells not beating
+    parent: measure:beating_presence
+    definition: Share of the single cells of a culture that show no beating cycles, by a stated criterion (qualifier criterion).
+    scope: A share of individual cells that do not beat; the share that beat is fraction of cells beating, constructs that stopped beating is fraction of constructs that stopped beating, and a share of area is fraction of area beating.
+    qualifiers:
+      criterion:
+        dimension: text
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:contraction_trajectory_class_distribution
+    label: distribution of cells over contraction trajectory classes
+    definition: The shares of cells across classes of the path a tracked point of each cell (such as its centroid) follows during a beat, read together as one distribution (qualifier classification).
+    scope: All trajectory classes together; the share of one class is fraction of cells in a contraction trajectory class, shares over cell shape classes are distribution of cells over shape classes, and a qualitative axis of motion is direction of contraction.
+    qualifiers:
+      classification:
+        dimension: text
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:contraction_trajectory_class_fraction
+    label: fraction of cells in a contraction trajectory class
+    parent: measure:contraction_trajectory_class_distribution
+    definition: Share of cells whose tracked point follows a stated class of trajectory or displacement curve during a beat (qualifier class), such as a line, an oval or more than one displacement peak.
+    scope: The share of one trajectory class; all classes tested together stay on the parent.
+    qualifiers:
+      class:
+        dimension: text
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:cell_contour_pixel_count
+    label: number of pixels per cell contour
+    definition: Number of image pixels on the segmented outline of one cell.
+    scope: Size of a segmented cell outline in pixels, a property of the image analysis; not a cell area or perimeter in length units and not a count of cells.
+    dimension: dimensionless
+- add_qualifier:
+    id: measure:contraction_frequency
+    name: population
+    dimension: text
+- add_qualifier:
+    id: measure:calcium_to_motion_delay
+    name: calcium_point
+    dimension: text
+- standing_key:
+    measure: measure:image_intensity_cv
+    value:
+      must_match: [method]
+      may_vary: []
+    direction:
+      must_match: [contrast]
+      may_vary: []
+- standing_key:
+    measure: measure:segmentation_success_rate
+    value:
+      must_match: [method]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:cell_contour_pixel_count
+    value:
+      must_match: [method]
+      may_vary: []
+    direction:
+      must_match: [contrast]
+      may_vary: []
+- standing_key:
+    measure: measure:non_beating_cell_fraction
+    value:
+      must_match: [platform@1, preparation, pacing, time_point, measure.criterion, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:contraction_trajectory_class_distribution
+    value:
+      must_match: [platform@1, preparation, pacing, measure.classification, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.classification]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:contraction_trajectory_class_fraction
+    value:
+      must_match: [platform@1, preparation, pacing, measure.class, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.class]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: cm_medium
+  stated: serum-depleted media
+  terms: [cm_medium:serum_free_not_named]
+  qualifiers:
+    called: serum-depleted media
+  note: base medium not named here (Methods cite Wang et al., 2018); 'serum-depleted' read as serum-free, no synonym added because it may also mean reduced serum.
+- field: substrate
+  stated: standard culture surface
+  terms: [substrate:culture_plate]
+  note: Methods 2.2 plate the cells in 96-well plates; no synonym because 'standard culture surface' is broader than a culture plate.
+- field: transgene
+  stated: non-silencing control
+  terms: [transgene:control_shrna]
+  note: the group is labelled 'N/S shRNA' (Fig. 4c); no synonym because 'non-silencing control' may name an siRNA control elsewhere.
+- field: transgene
+  stated: shRNA-PKP2
+  terms: [transgene:shrna_knockdown]
+  qualifiers:
+    target: PKP2
+    vector: lentivirus
+- field: disease_model
+  stated: arrhythmogenic cardiomyopathy
+  terms: ['MONDO:0016587']
+  note: MONDO has no arrhythmogenic cardiomyopathy class; the paper writes 'Arrhythmogenic Cardiomyopathy (ARVC)' and 'arrhythmogenic right ventricular cardiomyopathy (ARVC)' for the same model, so the existing ARVC id is used; no synonym because ACM is broader in general use.
+- field: measure
+  stated: maximum centroid displacement
+  terms: [measure:contraction_displacement]
+  qualifiers:
+    component: cell centroid
+    statistic: maximum
+- field: measure
+  stated: fraction of cells with no apparent beating cycles
+  terms: [measure:non_beating_cell_fraction]
+  qualifiers:
+    criterion: displacement amplitude smaller than 0.2 μm
+- field: measure
+  stated: fraction of cells with a single displacement peak
+  terms: [measure:contraction_trajectory_class_fraction]
+  qualifiers:
+    class: single displacement peak
+- field: measure
+  stated: fraction of cells with line-shaped trajectories
+  terms: [measure:contraction_trajectory_class_fraction]
+  qualifiers:
+    class: line
+- field: measure
+  stated: fraction of cells with oval-shaped trajectories
+  terms: [measure:contraction_trajectory_class_fraction]
+  qualifiers:
+    class: oval
+- field: measure
+  stated: fraction of cells with triangular trajectories
+  terms: [measure:contraction_trajectory_class_fraction]
+  qualifiers:
+    class: triangle
+- field: measure
+  stated: fraction of cells with figure-8 shaped trajectories
+  terms: [measure:contraction_trajectory_class_fraction]
+  qualifiers:
+    class: figure-8
+- field: measure
+  stated: fraction of cells with more than one displacement peak
+  terms: [measure:contraction_trajectory_class_fraction]
+  qualifiers:
+    class: more than one displacement peak
+- field: measure
+  stated: beating frequency of cells with multiple displacement peaks
+  terms: [measure:contraction_frequency]
+  qualifiers:
+    population: cells with multiple displacement peaks
+- field: measure
+  stated: spatial distribution of trajectory shapes
+  terms: [measure:cell_spatial_distribution]
+  qualifiers:
+    population: cells by centroid trajectory shape
+- field: measure
+  stated: time interval between calcium peak and start of cell contraction
+  terms: [measure:calcium_to_motion_delay]
+  qualifiers:
+    calcium_point: calcium peak
+  note: the term's definition times from the calcium rise; this paper times from the calcium peak, carried by the new qualifier calcium_point.
+- field: measure
+  stated: time interval between start time and peak time of contraction
+  terms: [measure:contraction_time_to_peak]
+  note: peak of centroid displacement, not of force; the term already carries 'time to peak contraction'.
+- field: measure
+  stated: relative CV mapping error
+  terms: [measure:inter_method_deviation]
+  qualifiers:
+    of_measure: conduction velocity
+    methods: label-free contraction timing vs calcium imaging
+- field: measure
+  stated: PKP2 expression
+  terms: [measure:protein_level]
+  qualifiers:
+    protein: PKP2
+  note: Western blot; normalised_to (GAPDH) is carried by the value.
+- field: measure
+  stated: spatial standard deviation of conduction velocity
+  terms: [measure:spatial_variability]
+  qualifiers:
+    of_measure: conduction velocity
+    statistic: standard deviation
+- field: measure
+  stated: trajectory shape distribution
+  terms: [measure:contraction_trajectory_class_distribution]
+  qualifiers:
+    classification: centroid trajectory shape
+- field: measure
+  stated: centroid displacement detection resolution
+  terms: [measure:displacement_resolution]
+  note: detection limit of image-based cell centroid tracking, not of a device sensor; nearest existing term.

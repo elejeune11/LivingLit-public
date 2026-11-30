@@ -1,0 +1,410 @@
+record: 2021_Kit-Anan
+formula_library_version: 49
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---------------------------------------------------------------- AFM, Hertz model (substrates, Fig. 2B)
+  F2B_modulus.hertz_r3: &hertz_r3
+    item: F2B_modulus
+    group: r3
+    measure: Young's modulus
+    formula: not stated
+    anchor: &hertz_anchor
+      quote: analyzed using the Hertz model for 200 nm indentation with AtomicJ
+      where: Methods 2.8
+    library: &hertz_lib
+      formula: hertz_sphere_indentation
+      vars: {F: F, E: E, R: R, d: d, nu: nu}
+    inputs: &hertz_inputs
+      F:
+        not_stated: true
+        kind: per sample
+        note: force-distance curves; not released
+      d:
+        printed: '200'
+        unit: nm
+        kind: constant
+        anchor:
+          quote: analyzed using the Hertz model for 200 nm indentation
+          where: Methods 2.8
+      R:
+        not_stated: true
+        kind: constant
+        note: probe named (Nanosensors qp-BioAC); tip radius and geometry not stated
+      nu:
+        not_stated: true
+        kind: not stated
+        note: Poisson's ratio not stated
+    output: F2B_modulus.values.ym_r3_methods
+    alternatives: &hertz_alt
+    - label: conical or pyramidal tip (Sneddon)
+      note: the tip geometry is not stated; a Hertz-type fit for a cone or pyramid has F proportional to d^2, not d^(3/2)
+    - label: paraboloid tip
+      note: AtomicJ offers several tip shapes; the one used is not stated
+    aggregation: not stated
+    note: The Hertz model is named without the indenter geometry; mapped to the spherical entry, other shapes run as alternatives.
+  F2B_modulus.hertz_r75:
+    <<: *hertz_r3
+    group: r75
+    output: F2B_modulus.values.ym_r75_methods
+  F2B_modulus.hertz_r14:
+    <<: *hertz_r3
+    group: r14
+    output: F2B_modulus.values.ym_r14_methods
+  F2B_modulus.hertz_r16:
+    <<: *hertz_r3
+    group: r16
+    output: F2B_modulus.values.ym_r16_methods
+  # ---------------------------------------------------------------- AFM, Hertz model (cells, Fig. 3H; no values printed)
+  F3H_W983_F983.hertz: &hertz_cell
+    item: F3H_W983_F983
+    measure: cell membrane stiffness
+    formula: not stated
+    anchor: *hertz_anchor
+    library: *hertz_lib
+    inputs: *hertz_inputs
+    alternatives: *hertz_alt
+    aggregation: not stated
+    note: No value printed for cell stiffness (Fig. 3H bars only); recorded for the method and its assumptions.
+  F3H_W112_F112.hertz:
+    <<: *hertz_cell
+    item: F3H_W112_F112
+  F3H_stiff_main.hertz:
+    <<: *hertz_cell
+    item: F3H_stiff_main
+  # ---------------------------------------------------------------- carboxylic groups from a standard curve (Fig. 2C)
+  F2C_r75_r3.std_curve_r3: &stdcurve
+    item: F2C_r75_r3
+    group: r3
+    measure: carboxylic group concentration
+    formula: not stated
+    anchor:
+      quote: measure carboxylic acid concentration from a standard curve
+      where: Methods 2.3
+    no_formula: concentration read from a Toluidine Blue O absorbance standard curve; the curve (its form and coefficients) is not stated
+    inputs:
+      absorbance:
+        not_stated: true
+        kind: per sample
+        note: absorbance at 630 nm; not released
+      curve:
+        not_stated: true
+        kind: constant
+        note: standard curve not stated
+    output: F2C_r75_r3.values.cooh_r3_text
+  F2C_r75_r3.std_curve_r75:
+    <<: *stdcurve
+    group: r75
+    output: F2C_r75_r3.values.cooh_r75_text
+  F2C_r14_r3.std_curve_r14:
+    <<: *stdcurve
+    item: F2C_r14_r3
+    group: r14
+    output: F2C_r14_r3.values.cooh_r14_text
+  F2C_r16_r3.std_curve_r16:
+    <<: *stdcurve
+    item: F2C_r16_r3
+    group: r16
+    output: F2C_r16_r3.values.cooh_r16_text
+  # ---------------------------------------------------------------- swelling ratio, day 7 over day 0 (Fig. 2D; no values printed)
+  F2D_r3_W.swelling_ratio: &swell
+    item: F2D_r3_W
+    measure: microwell width
+    formula: sr = x7/x0
+    anchor:
+      quote: Swelling ratio of the 3D microwells showing no significant effect on the width (W) and length (L) directions after 7 d incubation in cell culture media
+      where: Fig. 2 legend
+    library:
+      formula: ratio_def
+      vars: {r: sr, a: x7, b: x0}
+    inputs:
+      x7:
+        not_stated: true
+        kind: per sample
+        note: microwell dimension after 7 d in medium; not printed
+      x0:
+        not_stated: true
+        kind: per sample
+        note: microwell dimension imaged immediately after removal from the master; not printed
+    aggregation: not stated
+    note: Swelling ratio read as the day-7 over the day-0 dimension (Methods 2.4 images the hydrogel after removal and again after 7 d; the dashed line marks ratio = 1).
+  F2D_r3_L.swelling_ratio:
+    <<: *swell
+    item: F2D_r3_L
+    measure: microwell length
+  F2D_r75_W.swelling_ratio:
+    <<: *swell
+    item: F2D_r75_W
+  F2D_r75_L.swelling_ratio:
+    <<: *swell
+    item: F2D_r75_L
+    measure: microwell length
+  F2D_r14_W.swelling_ratio:
+    <<: *swell
+    item: F2D_r14_W
+  F2D_r14_L.swelling_ratio:
+    <<: *swell
+    item: F2D_r14_L
+    measure: microwell length
+  F2D_r16_W.swelling_ratio:
+    <<: *swell
+    item: F2D_r16_W
+  F2D_r16_L.swelling_ratio:
+    <<: *swell
+    item: F2D_r16_L
+    measure: microwell length
+  # ---------------------------------------------------------------- sarcomere length = line length / number of peaks (Fig. 3C)
+  F3C_stiff_F.sarcomere_length_F983: &sl
+    item: F3C_stiff_F
+    group: F983
+    measure: sarcomere length
+    formula: sl = Lline/npk
+    anchor:
+      quote: The length of the line was then divided by the number of peaks
+      where: Methods 2.10
+    library:
+      formula: ratio_def
+      vars: {r: sl, a: Lline, b: npk}
+    inputs:
+      Lline:
+        not_stated: true
+        kind: per sample
+        note: length of the line drawn across consecutive sarcomeres
+      npk:
+        not_stated: true
+        kind: per sample
+        note: number of Z-line peaks on the line
+    output: F3C_stiff_F.values.sl_F983_results
+    aggregation: mean of per-sample
+    note: Each cell is measured and the group mean ± SEM printed. A line across k peaks spans k - 1 sarcomeres; dividing by the number of peaks is the formula as stated.
+  F3C_stiff_F.sarcomere_length_F112:
+    <<: *sl
+    group: F112
+    output: F3C_stiff_F.values.sl_F112_results
+  F3C_stiff_W.sarcomere_length_W983:
+    <<: *sl
+    item: F3C_stiff_W
+    group: W983
+    output: F3C_stiff_W.values.sl_W983_results
+  F3C_stiff_W.sarcomere_length_W112:
+    <<: *sl
+    item: F3C_stiff_W
+    group: W112
+    output: F3C_stiff_W.values.sl_W112_results
+  # ---------------------------------------------------------------- single-cell qPCR, 2^-ddCt (Fig. 4A; no values printed)
+  F4A_MYL2_983.fold_change: &ddct
+    item: F4A_MYL2_983
+    measure: MYL2 expression
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor:
+      quote: The ∆∆Ct method was used to compare expression between single hiPSCCMs cultured on 3D micropatterned substrates and flat control surfaces and normalized to hiPSC-CMs before plating
+      where: Methods 2.11
+    library:
+      formula: fold_change_from_ct
+      vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}
+    inputs:
+      ct:
+        not_stated: true
+        kind: per sample
+        note: target-gene Ct per single cell
+      cr:
+        not_stated: true
+        kind: per sample
+        note: GAPDH Ct per single cell (the only reference probe listed)
+      c0t:
+        not_stated: true
+        kind: not stated
+        note: target-gene Ct of hiPSC-CMs before plating (calibrator); one mean or per sample is not stated
+      c0r:
+        not_stated: true
+        kind: not stated
+        note: GAPDH Ct of the calibrator
+    aggregation: not stated
+    note: The ∆∆Ct method is named (2^-∆∆Ct); reference GAPDH, calibrator hiPSC-CMs day 0 before plating (Fig. 4 legend). No fold-change values printed.
+  F4A_MYL2_112.fold_change: {<<: *ddct, item: F4A_MYL2_112}
+  F4A_MYL7_983.fold_change: {<<: *ddct, item: F4A_MYL7_983, measure: MYL7 expression}
+  F4A_MYL7_112.fold_change: {<<: *ddct, item: F4A_MYL7_112, measure: MYL7 expression}
+  F4A_MYH6_983.fold_change: {<<: *ddct, item: F4A_MYH6_983, measure: MYH6 expression}
+  F4A_MYH6_112.fold_change: {<<: *ddct, item: F4A_MYH6_112, measure: MYH6 expression}
+  F4A_MYH7_983.fold_change: {<<: *ddct, item: F4A_MYH7_983, measure: MYH7 expression}
+  F4A_MYH7_112.fold_change: {<<: *ddct, item: F4A_MYH7_112, measure: MYH7 expression}
+  F4A_TNNI1_983.fold_change: {<<: *ddct, item: F4A_TNNI1_983, measure: TNNI1 expression}
+  F4A_TNNI1_112.fold_change: {<<: *ddct, item: F4A_TNNI1_112, measure: TNNI1 expression}
+  F4A_TNNI3_983.fold_change: {<<: *ddct, item: F4A_TNNI3_983, measure: TNNI3 expression}
+  F4A_TNNI3_112.fold_change: {<<: *ddct, item: F4A_TNNI3_112, measure: TNNI3 expression}
+  # ---------------------------------------------------------------- marker ratios (Fig. 4B)
+  F4B_MYL2_MYL7_983.ratio: &ratio
+    item: F4B_MYL2_MYL7_983
+    measure: MYL2/MYL7 ratio
+    formula: R = a/b
+    anchor: &ratio_anchor
+      quote: Normalized relative fold change values for each gene of interest were incorporated individually and as a ratio
+      where: Methods 2.14
+    library: &ratio_lib
+      formula: ratio_def
+      vars: {r: R, a: a, b: b}
+    inputs:
+      a: {derived: F4A_MYL2_983.fold_change, kind: per sample}
+      b: {derived: F4A_MYL7_983.fold_change, kind: per sample}
+    aggregation: not stated
+    note: Per-cell ratio of fold changes or ratio of group means is not stated. No values printed.
+  F4B_MYL2_MYL7_112.ratio:
+    <<: *ratio
+    item: F4B_MYL2_MYL7_112
+    inputs:
+      a: {derived: F4A_MYL2_112.fold_change, kind: per sample}
+      b: {derived: F4A_MYL7_112.fold_change, kind: per sample}
+  F4B_MYH7_MYH6_983.ratio:
+    <<: *ratio
+    item: F4B_MYH7_MYH6_983
+    measure: MYH7/MYH6 ratio
+    inputs:
+      a: {derived: F4A_MYH7_983.fold_change, kind: per sample}
+      b: {derived: F4A_MYH6_983.fold_change, kind: per sample}
+  F4B_MYH7_MYH6_112.ratio:
+    <<: *ratio
+    item: F4B_MYH7_MYH6_112
+    measure: MYH7/MYH6 ratio
+    inputs:
+      a: {derived: F4A_MYH7_112.fold_change, kind: per sample}
+      b: {derived: F4A_MYH6_112.fold_change, kind: per sample}
+  F4B_TNNI3_TNNI1_983.ratio_W983: &tnni
+    item: F4B_TNNI3_TNNI1_983
+    group: W983
+    measure: TNNI3/TNNI1 ratio
+    formula: R = a/b
+    anchor: *ratio_anchor
+    library: *ratio_lib
+    inputs:
+      a: {derived: F4A_TNNI3_983.fold_change, kind: per sample}
+      b: {derived: F4A_TNNI1_983.fold_change, kind: per sample}
+    aggregation: not stated
+  F4B_TNNI3_TNNI1_983.ratio_F983: {<<: *tnni, group: F983}
+  F4B_TNNI3_TNNI1_112.ratio_W112:
+    <<: *tnni
+    item: F4B_TNNI3_TNNI1_112
+    group: W112
+    inputs:
+      a: {derived: F4A_TNNI3_112.fold_change, kind: per sample}
+      b: {derived: F4A_TNNI1_112.fold_change, kind: per sample}
+  F4B_TNNI3_TNNI1_112.ratio_F112:
+    <<: *tnni
+    item: F4B_TNNI3_TNNI1_112
+    group: F112
+    inputs:
+      a: {derived: F4A_TNNI3_112.fold_change, kind: per sample}
+      b: {derived: F4A_TNNI1_112.fold_change, kind: per sample}
+  F4B_TNNI3_TNNI1_983.fold: &tnnifold
+    item: F4B_TNNI3_TNNI1_983
+    measure: TNNI3/TNNI1 ratio
+    formula: fc = rw/rf
+    anchor: &tnnifold_anchor
+      quote: showed a four-fold and three-fold upregulation (physiologic and pathologic stiffnesses, respectively) in the 3D microwells
+      where: Results 3.4
+    library:
+      formula: ratio_def
+      vars: {r: fc, a: rw, b: rf}
+    inputs:
+      rw: {derived: F4B_TNNI3_TNNI1_983.ratio_W983, kind: not stated, note: group W983}
+      rf: {derived: F4B_TNNI3_TNNI1_983.ratio_F983, kind: not stated, note: group F983}
+    output: F4B_TNNI3_TNNI1_983.values.tnni_fold_983_text
+    note: Microwell TNNI3/TNNI1 ratio over the flat ratio at the same stiffness ('as compared to their respective stiffnesses in flat control surfaces').
+  F4B_TNNI3_TNNI1_112.fold:
+    <<: *tnnifold
+    item: F4B_TNNI3_TNNI1_112
+    inputs:
+      rw: {derived: F4B_TNNI3_TNNI1_112.ratio_W112, kind: not stated, note: group W112}
+      rf: {derived: F4B_TNNI3_TNNI1_112.ratio_F112, kind: not stated, note: group F112}
+    output: F4B_TNNI3_TNNI1_112.values.tnni_fold_112_text
+  # ---------------------------------------------------------------- GLM accuracy from the confusion matrix (Fig. 4C)
+  F4C_acc_flat.accuracy:
+    item: F4C_acc_flat
+    group: Flat
+    measure: GLM classification accuracy
+    formula: acc = c/(c + w)
+    anchor:
+      quote: The model correctly assigns the geometrical culture condition, with 78.5% accuracy for predicting that isolated single hiPSC-CMs were cultured on a flat control surface
+      where: Results 3.4
+    library:
+      formula: part_of_whole
+      vars: {f: acc, a: c, b: w}
+    inputs:
+      c: {value: F4C_matrix.values.flat_pred_flat, kind: constant}
+      w: {value: F4C_matrix.values.flat_pred_well, kind: constant}
+    output: F4C_acc_flat.values.acc_flat_text
+    note: Accuracy for a class, named; read as correctly assigned cells over all cells of that actual class (Fig. 4C row Flat).
+  F4C_acc_well.accuracy:
+    item: F4C_acc_well
+    group: Well
+    measure: GLM classification accuracy
+    formula: acc = c/(c + w)
+    anchor:
+      quote: and 95.9% accuracy for cells inside the 3D microwells
+      where: Results 3.4
+    library:
+      formula: part_of_whole
+      vars: {f: acc, a: c, b: w}
+    inputs:
+      c: {value: F4C_matrix.values.well_pred_well, kind: constant}
+      w: {value: F4C_matrix.values.well_pred_flat, kind: constant}
+    output: F4C_acc_well.values.acc_well_text
+    note: Correctly assigned microwell cells over all microwell cells (Fig. 4C row Well).
+  # ---------------------------------------------------------------- calcium transients (Fig. 5)
+  F5_amp_stiff.amplitude:
+    item: F5_amp_stiff
+    measure: calcium transient amplitude
+    formula: not stated
+    anchor: not stated
+    no_formula: amplitude is plotted as F/F0 (Fig. 5 axis only); the baseline F0 and the normalisation are not stated in the text
+    inputs:
+      F: {not_stated: true, kind: per sample}
+      F0: {not_stated: true, kind: per sample}
+  F5_decay_shape.kappa:
+    item: F5_decay_shape
+    measure: calcium transient decay rate constant
+    formula: not stated
+    anchor:
+      quote: The records were analyzed using a custom MATLAB
+      where: Methods 2.12
+    no_formula: the decay rate constant (κ, s−1, Fig. 5F) comes from custom MATLAB code; the fitted function is not stated
+    inputs:
+      trace: {not_stated: true, kind: per sample, note: GCaMP6f fluorescence trace}
+assumptions:
+  F2B_modulus.hertz_r3: &hertz_ass
+    model: hertz_sphere_indentation
+    assumptions:
+      homogeneous isotropic linear elastic material: {reported: not stated}
+      frictionless contact: {reported: not stated}
+      indentation depth small relative to the probe radius:
+        reported: {depth: analyzed using the Hertz model for 200 nm indentation}
+      sample thickness much larger than the contact radius: {reported: not stated}
+      rigid spherical indenter: {reported: not stated}
+  F2B_modulus.hertz_r75: *hertz_ass
+  F2B_modulus.hertz_r14: *hertz_ass
+  F2B_modulus.hertz_r16: *hertz_ass
+  F3H_W983_F983.hertz: *hertz_ass
+  F3H_W112_F112.hertz: *hertz_ass
+  F3H_stiff_main.hertz: *hertz_ass
+  F4A_MYL2_983.fold_change: &ddct_ass
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F4A_MYL2_112.fold_change: *ddct_ass
+  F4A_MYL7_983.fold_change: *ddct_ass
+  F4A_MYL7_112.fold_change: *ddct_ass
+  F4A_MYH6_983.fold_change: *ddct_ass
+  F4A_MYH6_112.fold_change: *ddct_ass
+  F4A_MYH7_983.fold_change: *ddct_ass
+  F4A_MYH7_112.fold_change: *ddct_ass
+  F4A_TNNI1_983.fold_change: *ddct_ass
+  F4A_TNNI1_112.fold_change: *ddct_ass
+  F4A_TNNI3_983.fold_change: *ddct_ass
+  F4A_TNNI3_112.fold_change: *ddct_ass
+bounds:
+- {item: F4C_acc_flat, value: F4C_acc_flat.values.acc_flat_text, formula: fraction_bounds}
+- {item: F4C_acc_well, value: F4C_acc_well.values.acc_well_text, formula: fraction_bounds}
+- {item: F3E_60deg, value: F3E_60deg.values.frac60_discussion, formula: fraction_bounds}
+- {item: S2_purity, value: S2_purity.values.eff_text, formula: fraction_bounds}
+proposals: []

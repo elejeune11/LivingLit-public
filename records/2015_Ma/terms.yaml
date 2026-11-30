@@ -1,0 +1,331 @@
+record: 2015_Ma
+vocabulary_version: 217
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---------------------------------------------------------------- platform
+- add_term:
+    field: platform
+    id: platform:micropatterned_colony
+    label: micropatterned stem-cell colony
+    parent: platform:micropatterned_culture
+    definition: Undifferentiated pluripotent stem cells grown as one colony confined to a large adhesive island of defined
+      shape (hundreds of micrometres across) on a non-fouling patterned surface, often differentiated in place.
+    scope: A colony of many stem cells confined to one patterned island (its shape is the island qualifier, its size the
+      diameter qualifier); one cell per island is micropatterned single cell, a small group of cells on an island is
+      micropatterned multicellular patch, parallel printed lines are micropatterned parallel lines, and an unconfined
+      colony is adherent stem-cell colony.
+    qualifiers: {diameter: {dimension: length}}
+- set_scope:
+    id: platform:micropatterned_cell_patch
+    scope: Several cells (a small group) per island; not a single cell per island (micropatterned single cell) and not a
+      colony of many stem cells on one large island (micropatterned stem-cell colony).
+# ---------------------------------------------------------------- hipsc_coating
+- add_term:
+    field: hipsc_coating
+    id: hipsc_coating:fibronectin
+    label: fibronectin
+    definition: Fibronectin protein used as the adhesive coating for undifferentiated pluripotent stem cells.
+    scope: Fibronectin alone; Matrigel, Geltrex, vitronectin, laminin-based coatings, Synthemax and feeder layers are their
+      own terms.
+# ---------------------------------------------------------------- cell_types
+- adopt:
+    field: cell_types
+    id: CL:0000186
+    label: myofibroblast cell
+    lookup: searched CL for "myofibroblast"; CL:0000186 myofibroblast cell is the general class (others are lung or kidney
+      specific)
+    synonyms:
+    - {text: myofibroblasts, anchor: the formation of 3D cardiac microchambers with cardiomyocytes in the centre and myofibroblasts
+        on the perimeter}
+# ---------------------------------------------------------------- cell_line
+- add_synonym:
+    id: CVCL_Y803
+    text: WTC hiPSC
+    anchor: H9 hESCs, WTC hiPSCs, WTC H2B-mCherry hiPSCs were a gift from Bruce R. Conklin
+- adopt_own:
+    field: cell_line
+    id: cell_line:wtc_h2b_mcherry
+    label: WTC H2B-mCherry hiPSC
+    definition: A WTC hiPSC line carrying a nuclear-localized histone H2B-mCherry reporter, given by the Conklin lab.
+    scope: The H2B-mCherry reporter derivative of WTC; the parental WTC line is GM25256 (CVCL_Y803) and other WTC reporter
+      lines have their own ids.
+    lookup: searched Cellosaurus for "H2B-mCherry", "WTC H2B", "WTC mCherry" and "WTC"; the WTC derivatives listed (Allen
+      Institute mEGFP lines, GCaMP6, RB1KO) include no H2B-mCherry line
+# ---------------------------------------------------------------- transgene
+- add_term:
+    field: transgene
+    id: transgene:h2b_fusion
+    label: histone H2B fluorescent fusion
+    parent: transgene:fluorescent_fusion_protein
+    definition: A fusion of histone H2B to a fluorescent protein, which labels cell nuclei.
+    scope: Histone H2B fusions used as a nuclear label (the fluorophore is a qualifier); fusions to sarcomeric, junctional
+      or other proteins have their own terms.
+# ---------------------------------------------------------------- treatment
+- adopt:
+    field: treatment
+    id: CHEBI:144984
+    label: NSC 23766
+    lookup: searched ChEBI for "NSC23766" and "NSC 23766"; exact match CHEBI:144984 (the trihydrochloride salt is CHEBI:144949;
+      the paper does not name the salt)
+    synonyms:
+    - {text: NSC23766, anchor: NSC23766 Rac1 inhibitor 10 µM}
+- adopt:
+    field: treatment
+    id: CHEBI:9513
+    label: thalidomide
+    lookup: searched ChEBI for "thalidomide"; exact match CHEBI:9513 (the paper does not name an enantiomer)
+- adopt_own:
+    field: treatment
+    id: treatment:wnt5a_recombinant_protein
+    label: WNT5A recombinant protein
+    definition: Recombinant WNT5A protein added to the medium to enhance non-canonical WNT signalling.
+    scope: Recombinant WNT5A only; WNT3A, DKK1, R-spondin 1 and small-molecule Wnt modulators have their own terms.
+    lookup: searched ChEBI for "WNT5A", "WNT-5A", "Wnt5a protein" and "Wnt"; ChEBI has Wnt signalling activator and inhibitor
+      roles and small molecules, but no WNT5A protein entry
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:cell_migration_speed
+    text: migratory velocity
+    anchor: to migrate directionally towards the perimeter during the EMT with a higher (b) migratory velocity, motility coefficient
+- add_synonym:
+    id: measure:nuclear_elongation_ratio
+    text: nuclei shape index
+    anchor: Cells at the perimeter had a higher nuclei shape index compared to
+- add_synonym:
+    id: measure:tissue_thickness
+    text: microchamber height
+    anchor: (d) lowered the microchamber height, (e) reduced the microchamber half width half maximum
+- add_term:
+    field: measure
+    id: measure:culture_cell_density
+    label: cell density in a culture region
+    dimension: number_per_area
+    definition: Number of cells per unit area within a 2D culture or a stated region of it, counted from stained nuclei in
+      images of the culture in place.
+    scope: Cells counted in place in images of a culture or a region of a patterned colony; cells harvested per dish area
+      are cells per culture area, cells still attached after seeding and washing are adherent cells per area, counts in
+      tissue sections are cells per tissue area, and a share of marker-positive cells is marker-positive cells.
+- add_term:
+    field: measure
+    id: measure:cell_motility_coefficient
+    label: cell motility coefficient
+    dimension: area_per_time
+    definition: Random-motility (diffusion-like) coefficient of single migrating cells, obtained by fitting tracked cell displacements
+      to a persistence random walk model.
+    scope: The spreading rate of tracked cells (area per time) from a random-walk fit; their speed is cell migration speed,
+      the time between direction changes is migration persistence time and the share of directed cells is biased migration
+      fraction.
+    synonyms:
+    - text: motility coefficient
+      anchor: with a higher (b) migratory velocity, motility coefficient, persistent time and percentage of
+- add_term:
+    field: measure
+    id: measure:migration_persistence_time
+    label: migration persistence time
+    dimension: time
+    definition: Average time a tracked migrating cell keeps its direction before turning sharply, from a persistence random
+      walk fit.
+    scope: Directional persistence of single migrating cells; their speed is cell migration speed, the random-walk spreading
+      rate is cell motility coefficient and the share of directed cells is biased migration fraction.
+    synonyms:
+    - {text: persistent time, anchor: we could obtain the persistent time (P)}
+- add_term:
+    field: measure
+    id: measure:biased_migration_fraction
+    label: biased migration fraction
+    dimension: dimensionless
+    definition: Share of tracked cells whose displacements follow a directed (biased) persistence random walk rather than
+      a random one.
+    scope: A share of tracked cells classed as migrating directionally; their speed is cell migration speed, their persistence
+      is migration persistence time, cells crossing a membrane are transwell migration, and a share of marker-positive cells
+      is marker-positive cells.
+    synonyms:
+    - text: percentage of ‘biased’ cell migration
+      anchor: motility coefficient, persistent time and percentage of ‘biased’ cell migration
+- standing_key:
+    measure: measure:culture_cell_density
+    value: {must_match: [platform@1, cell_types, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model],
+      may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:cell_motility_coefficient
+    value: {must_match: [platform@1, substrate, cell_types, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:migration_persistence_time
+    value: {must_match: [platform@1, substrate, cell_types, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:biased_migration_fraction
+    value: {must_match: [platform@1, substrate, cell_types, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: maturation_strategy
+  stated: geometric confinement
+  flag: {kind: not a context, note: "taken from the title; the paper uses geometric confinement (PEG-patterned islands) to
+      organise hiPSC differentiation, not as an intervention to mature cardiomyocytes. The confinement is already the platform
+      (micropatterned colony); re-read whether this field is 'none' or 'not stated'."}
+- field: cell_line
+  stated: H9 hESC and WTC hiPSC
+  flag: {kind: several conditions, note: "Fig. 3c shows H9 hESCs and Fig. 3a,d-f WTC hiPSCs: two separate samples, one per
+      line, not one construct of both lines. Write the lines as groups (or two units)."}
+- field: platform
+  stated: PEG-patterned circle
+  terms: [platform:micropatterned_colony]
+  qualifiers: {island: circle}
+  note: the diameter (200, 400, 600 μm) stays the group's qualifier
+- field: platform
+  stated: triangle pattern
+  terms: [platform:micropatterned_colony]
+  qualifiers: {island: triangle}
+  note: the record's qualifier 'leg length' is the parent's edge_length
+- field: platform
+  stated: asymmetric donut-shape pattern
+  terms: [platform:micropatterned_colony]
+  qualifiers: {island: asymmetric donut shape}
+- field: supplements
+  stated: B27 supplement without insulin
+  terms: [supplements:b27]
+  qualifiers: {insulin: without insulin}
+- field: supplements
+  stated: B27 complete supplement
+  terms: [supplements:b27]
+  qualifiers: {formulation: complete}
+- field: transgene
+  stated: H2B-mCherry
+  terms: [transgene:h2b_fusion]
+  qualifiers: {fluorophore: mCherry}
+- field: preparation
+  stated: homogenized with TRIzol LS reagent
+  terms: [preparation:rna_extract]
+  note: cells homogenized in TRIzol LS for RNA extraction before RT-qPCR
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: NANOG expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: NANOG}
+- field: measure
+  stated: OCT4 expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: OCT4}
+- field: measure
+  stated: SOX2 expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: SOX2}
+- field: measure
+  stated: E-cadherin fluorescent intensity
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers: {protein: E-cadherin}
+- field: measure
+  stated: RhoA fluorescent intensity
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers: {protein: RhoA}
+- field: measure
+  stated: E-cadherin expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: E-cadherin}
+  note: S4 is read from images; S6 also quantifies E-cadherin intensity along a line trace (see the ambiguity log)
+- field: measure
+  stated: N-cadherin expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: N-cadherin}
+- field: measure
+  stated: cell density
+  terms: [measure:culture_cell_density]
+  qualifiers: {expressed_as: absolute}
+- field: measure
+  stated: spatial cell density ratio
+  terms: [measure:culture_cell_density]
+  qualifiers: {expressed_as: fold, normalised_to: cell density at the pattern centre}
+- field: measure
+  stated: OCT4+ cell percentage
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: OCT4}
+- field: measure
+  stated: '% OCT4+ cells'
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: OCT4}
+- field: measure
+  stated: OCT4+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: OCT4}
+- field: measure
+  stated: '% EdU+ cells'
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: EdU}
+- field: measure
+  stated: OCT4+ band
+  terms: [measure:protein_staining]
+  qualifiers: {protein: OCT4, region: band at the pattern perimeter}
+- field: measure
+  stated: NANOG, POUSF1, SOX2 and CDH1 expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'NANOG, POUSF1, SOX2 and CDH1', expressed_as: fold, normalised_to: 400-μm diameter patterns}
+- field: measure
+  stated: SOX17 and FOXA2 expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: SOX17 and FOXA2, expressed_as: fold, normalised_to: 400-μm diameter patterns}
+- field: measure
+  stated: WNT3A, SNAI2, AXIN1, CCND1 and FZD7 expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'WNT3A, SNAI2, AXIN1, CCND1 and FZD7', expressed_as: fold, normalised_to: 400-μm diameter patterns}
+- field: measure
+  stated: T and MIXL1 expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: T and MIXL1, expressed_as: fold, normalised_to: 400-μm diameter patterns}
+- field: measure
+  stated: MESP1, GATA4 and GATA6 expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'MESP1, GATA4 and GATA6', expressed_as: fold, normalised_to: 400-μm diameter patterns}
+- field: measure
+  stated: WNT5A, DAAM1 and DVL2 expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'WNT5A, DAAM1 and DVL2', expressed_as: fold}
+  note: normalised_to left out; the finding (increase after CHIR) may use the before-CHIR normalisation of the Methods
+- field: measure
+  stated: RAC1, CDC42, RHOA and ROCK2 expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'RAC1, CDC42, RHOA and ROCK2', expressed_as: fold}
+  note: normalised_to left out; the finding (increase after CHIR) may use the before-CHIR normalisation of the Methods
+- field: measure
+  stated: RAC1 and CDC42 expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: RAC1 and CDC42, expressed_as: fold, normalised_to: 400-μm diameter patterns}
+- field: measure
+  stated: RHOA and ROCK2 expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: RHOA and ROCK2, expressed_as: fold, normalised_to: 400-μm diameter patterns}
+- field: measure
+  stated: cardiac differentiation success
+  terms: [measure:differentiation_success_fraction]
+  qualifiers: {criterion: cardiac differentiation on Day 15 in bright-field and confocal images}
+  note: reported per pattern as succeeded or not
+- field: measure
+  stated: cell-free region inside the microchamber
+  terms: [measure:tissue_morphology]
+  qualifiers: {feature: cell-free region inside the microchamber}
+- field: measure
+  stated: cardiomyocyte marker expression (cardiac troponin T, sarcomeric α-actinin and myosin heavy chain)
+  flag: {kind: several measures, note: "three proteins stained in one value; protein staining takes one protein. Write one
+      item per marker (cardiac troponin T, sarcomeric α-actinin, myosin heavy chain)."}
+- field: measure
+  stated: myofibroblast marker expression (SM22, calponin and smooth muscle actin)
+  flag: {kind: several measures, note: "three proteins stained in one value; protein staining takes one protein. Write one
+      item per marker (SM22, calponin, smooth muscle actin)."}
+- field: measure
+  stated: mean maximal contraction velocity
+  terms: [measure:contractile_velocity]
+  qualifiers: {statistic: mean maximal}
+- field: measure
+  stated: '% beating microchamber per plate'
+  terms: [measure:beating_construct_fraction]
+  note: the paper calls it cardiac differentiation efficiency
+- field: measure
+  stated: microchamber half width half maximum
+  terms: [measure:tissue_width]
+  qualifiers: {portion: half width at half maximum}
+- field: measure
+  stated: day of beating onset
+  terms: [measure:beating_onset_time]
+  qualifiers: {reference: 'Day 0, seeding on the patterns'}

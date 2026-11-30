@@ -1,0 +1,270 @@
+record: 2017_Werley
+formula_library_version: 81
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---- Fig. 3: fold changes, 1 mm islands against 50 um islands (a named operation: "fold larger")
+  F3_ca_amplitude.fold:
+    item: F3_ca_amplitude
+    measure: measure:calcium_transient_amplitude
+    formula: "fc = a1000/a50"
+    anchor: {quote: "In comparison to the 50 μm islands, in the 1 mm islands Ca2+ transient amplitudes were 1.23-fold larger", where: "Results, Island size affects action potential parameters"}
+    library: {formula: ratio_def, vars: {r: fc, a: a1000, b: a50}}
+    inputs:
+      a1000: {not_stated: true, kind: per sample, note: "mean calcium transient amplitude (ΔF/F0) of the 1 mm islands; plotted in Fig. 3c only, not read"}
+      a50: {not_stated: true, kind: per sample, note: "mean calcium transient amplitude (ΔF/F0) of the 50 μm islands; plotted in Fig. 3c only, not read"}
+    output: F3_ca_amplitude.values.ca_fold
+    aggregation: not stated
+
+  F3_v_amplitude.fold:
+    item: F3_v_amplitude
+    measure: measure:action_potential_amplitude
+    formula: "fc = v1000/v50"
+    anchor: {quote: "voltage amplitudes were 1.81-fold larger", where: "Results, Island size affects action potential parameters"}
+    library: {formula: ratio_def, vars: {r: fc, a: v1000, b: v50}}
+    inputs:
+      v1000: {not_stated: true, kind: per sample, note: "mean voltage amplitude (ΔF/F0) of the 1 mm islands; plotted in Fig. 3d only"}
+      v50: {not_stated: true, kind: per sample, note: "mean voltage amplitude (ΔF/F0) of the 50 μm islands; plotted in Fig. 3d only"}
+    output: F3_v_amplitude.values.v_fold
+    aggregation: not stated
+
+  F3_upstroke.fold:
+    item: F3_upstroke
+    measure: measure:upstroke_velocity
+    formula: "fc = u1000/u50"
+    anchor: {quote: "the upstroke velocity of the voltage was 1.51-fold faster", where: "Results, Island size affects action potential parameters"}
+    library: {formula: ratio_def, vars: {r: fc, a: u1000, b: u50}}
+    inputs:
+      u1000: {not_stated: true, kind: per sample, note: "mean max(ΔF/F0/dt) of the 1 mm islands; plotted in Fig. 3e only"}
+      u50: {not_stated: true, kind: per sample, note: "mean max(ΔF/F0/dt) of the 50 μm islands; plotted in Fig. 3e only"}
+    output: F3_upstroke.values.rise_fold
+    aggregation: not stated
+
+  # ---- typical transient magnitudes as ΔF/F0 (a named operation, stated in the S3 Fig legend)
+  TXT1_amplitudes.ca_dff:
+    item: TXT1_amplitudes
+    measure: measure:calcium_transient_amplitude
+    formula: "dff = (F - F0)/F0"
+    anchor: {quote: "The baseline drift (black trace) was subtracted from the recordings. Each trace was then divided by baseline to calculate ΔF/F0 traces", where: "S3 Fig legend"}
+    library: {formula: relative_change, vars: {d: dff, x: F, x0: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: "GCaMP6f fluorescence at the peak of the transient, per pixel"}
+      F0: {not_stated: true, kind: per sample, note: "baseline from a sliding minimum filter, per pixel"}
+    output: TXT1_amplitudes.values.ca_typical
+    aggregation: mean of per-sample
+    note: "The paper averages ΔF/F0 over all beating pixels ('calculated the mean of ΔF/F0 from all pixels that showed beating'); the ~180% is called typical and geometry-dependent, not tied to one island size."
+
+  TXT1_amplitudes.v_dff:
+    item: TXT1_amplitudes
+    measure: measure:action_potential_amplitude
+    formula: "dff = (F - F0)/F0"
+    anchor: {quote: "The baseline drift (black trace) was subtracted from the recordings. Each trace was then divided by baseline to calculate ΔF/F0 traces", where: "S3 Fig legend"}
+    library: {formula: relative_change, vars: {d: dff, x: F, x0: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: "QuasAr2 fluorescence at the action potential peak, per pixel"}
+      F0: {not_stated: true, kind: per sample, note: "baseline from a sliding minimum filter, per pixel"}
+    output: TXT1_amplitudes.values.v_typical
+    aggregation: mean of per-sample
+
+  # ---- total islands: a count over the five sizes is their sum; which per-size counts it sums is not stated
+  TXT1_islands_total.sum_s6:
+    item: TXT1_islands_total
+    formula: "N = n50 + n100 + n250 + n500 + n1000"
+    anchor: {quote: "optical recordings of voltage and calcium from 970 islands of different sizes", where: "Abstract"}
+    library: {formula: sum_of_five_parts, vars: {t: N, a1: n50, a2: n100, a3: n250, a4: n500, a5: n1000}}
+    inputs:
+      n50: {printed: "55", unit: "islands", kind: constant, anchor: {quote: "number of islands in the histogram is indicated in the upper right of each pane", where: "S6 Fig legend; count printed in panel C"}}
+      n100: {printed: "485", unit: "islands", kind: constant, anchor: {quote: "number of islands in the histogram is indicated in the upper right of each pane", where: "S6 Fig legend; count printed in panel C"}}
+      n250: {printed: "332", unit: "islands", kind: constant, anchor: {quote: "number of islands in the histogram is indicated in the upper right of each pane", where: "S6 Fig legend; count printed in panel C"}}
+      n500: {printed: "66", unit: "islands", kind: constant, anchor: {quote: "number of islands in the histogram is indicated in the upper right of each pane", where: "S6 Fig legend; count printed in panel C"}}
+      n1000: {printed: "32", unit: "islands", kind: constant, anchor: {quote: "number of islands in the histogram is indicated in the upper right of each pane", where: "S6 Fig legend; count printed in panel C"}}
+    output: TXT1_islands_total.values.islands_abstract
+    alternatives:
+      - {label: "Results per-size counts", formula: "N = 65 + 322 + 211 + 57 + 31", note: "the same sum over the counts the Results print as used in analysis gives 686, not 970; not written as a derivation because the paper does not say 970 counts the analysed islands"}
+    note: "The S6 counts are printed inside the S6 Fig image (pone.0172671.s006.png), as in the record's S6_island_counts item."
+
+  # ---- percentage of cells on the perimeter: approximate, method not stated
+  TXT1_perimeter.perim_g50:
+    item: TXT1_perimeter
+    group: g50
+    measure: measure:perimeter_cell_fraction
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "the paper prints approximate percentages without saying how they were obtained"
+    inputs:
+      L: {printed: "50", unit: "μm", kind: constant, anchor: {quote: "We seeded hiPSC-CM on square islands of edge length 50, 100, 250, 500 and 1000 μm", where: "Results, Functional mapping"}}
+      d: {value: TXT1_cell_diameter.values.diameter, part: mean, kind: constant}
+    output: TXT1_perimeter.values.perim_50
+    alternatives:
+      - {label: "square island, perimeter band one cell diameter wide", formula: "f = 1 - (L - 2*d)**2/L**2", note: "gives 0.64, 0.36 and 0.19 for 250, 500 and 1000 μm; for 50 and 100 μm the interior is empty (L <= 2d) and the fraction is 1. Not stated by the paper."}
+
+  TXT1_perimeter.perim_g100:
+    item: TXT1_perimeter
+    group: g100
+    measure: measure:perimeter_cell_fraction
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "the paper prints approximate percentages without saying how they were obtained"
+    inputs:
+      L: {printed: "100", unit: "μm", kind: constant, anchor: {quote: "We seeded hiPSC-CM on square islands of edge length 50, 100, 250, 500 and 1000 μm", where: "Results, Functional mapping"}}
+      d: {value: TXT1_cell_diameter.values.diameter, part: mean, kind: constant}
+    output: TXT1_perimeter.values.perim_100
+    alternatives:
+      - {label: "square island, perimeter band one cell diameter wide", formula: "f = 1 - (L - 2*d)**2/L**2", note: "not stated by the paper; L <= 2d here, so the fraction is 1"}
+
+  TXT1_perimeter.perim_g250:
+    item: TXT1_perimeter
+    group: g250
+    measure: measure:perimeter_cell_fraction
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "the paper prints approximate percentages without saying how they were obtained"
+    inputs:
+      L: {printed: "250", unit: "μm", kind: constant, anchor: {quote: "We seeded hiPSC-CM on square islands of edge length 50, 100, 250, 500 and 1000 μm", where: "Results, Functional mapping"}}
+      d: {value: TXT1_cell_diameter.values.diameter, part: mean, kind: constant}
+    output: TXT1_perimeter.values.perim_250
+    alternatives:
+      - {label: "square island, perimeter band one cell diameter wide", formula: "f = 1 - (L - 2*d)**2/L**2", note: "not stated by the paper; gives 0.64"}
+
+  TXT1_perimeter.perim_g500:
+    item: TXT1_perimeter
+    group: g500
+    measure: measure:perimeter_cell_fraction
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "the paper prints approximate percentages without saying how they were obtained"
+    inputs:
+      L: {printed: "500", unit: "μm", kind: constant, anchor: {quote: "We seeded hiPSC-CM on square islands of edge length 50, 100, 250, 500 and 1000 μm", where: "Results, Functional mapping"}}
+      d: {value: TXT1_cell_diameter.values.diameter, part: mean, kind: constant}
+    output: TXT1_perimeter.values.perim_500
+    alternatives:
+      - {label: "square island, perimeter band one cell diameter wide", formula: "f = 1 - (L - 2*d)**2/L**2", note: "not stated by the paper; gives 0.36"}
+
+  TXT1_perimeter.perim_g1000:
+    item: TXT1_perimeter
+    group: g1000
+    measure: measure:perimeter_cell_fraction
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "the paper prints approximate percentages without saying how they were obtained"
+    inputs:
+      L: {printed: "1000", unit: "μm", kind: constant, anchor: {quote: "We seeded hiPSC-CM on square islands of edge length 50, 100, 250, 500 and 1000 μm", where: "Results, Functional mapping"}}
+      d: {value: TXT1_cell_diameter.values.diameter, part: mean, kind: constant}
+    output: TXT1_perimeter.values.perim_1000
+    alternatives:
+      - {label: "square island, perimeter band one cell diameter wide", formula: "f = 1 - (L - 2*d)**2/L**2", note: "not stated by the paper; gives 0.19"}
+
+  # ---- S8: conduction velocity from a fit, and the AP wavelength
+  S8_conduction_velocity.cv_fit:
+    item: S8_conduction_velocity
+    group: conf
+    measure: measure:conduction_velocity
+    formula: "not stated"
+    anchor: {quote: "Mean AP rise time (50% of max) as a function of ROI coordinate. The fit shows the conduction velocity.", where: "S8 Fig legend"}
+    no_formula: "conduction velocity from a fit of activation time against ROI position; the fit's form is not stated and a regression slope is not a library entry (conduction_velocity_def is two sites)"
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "ROI coordinates, plotted in S8 Fig C only"}
+      t: {not_stated: true, kind: per sample, note: "AP rise times (50% of max) per ROI, plotted in S8 Fig C only"}
+    output: S8_conduction_velocity.values.cv_text
+    note: "S8_conduction_velocity_figure prints the same velocity as 0.12 m/sec; the two are one value in two units, not a derivation."
+
+  S8_wavelength.lambda:
+    item: S8_wavelength
+    group: conf
+    measure: measure:excitation_wavelength
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "the paper prints the AP wavelength without saying how it was obtained or which duration it used"
+    inputs:
+      v: {value: S8_conduction_velocity.values.cv_text, kind: constant}
+      T: {not_stated: true, kind: not stated, note: "action potential duration or refractory period; not printed"}
+    output: S8_wavelength.values.wavelength
+    alternatives:
+      - {label: "wavelength = conduction velocity x action potential duration", formula: "lam = v*T", note: "not stated; with v = 120 mm/s it implies T of about 0.27 s, which the paper does not print"}
+
+  # ---- Fig. 4: projections onto the CP to Adult-CM axis
+  F4_projection_149.share:
+    item: F4_projection_149
+    measure: measure:transcriptomic_maturation_index
+    formula: "s = (pc - ps)/(pa - pp)"
+    anchor: {quote: "the difference between the small islands and confluent monolayers accounted for 58% ± 18% (mean ± s.e.m.) of the difference between CP and Adult-CM", where: "Results, Island size affects gene expression profile"}
+    library: {formula: ratio_of_differences, vars: {r: s, x1: pc, x2: ps, y1: pa, y2: pp}}
+    inputs:
+      pc: {not_stated: true, kind: per sample, note: "projection of each confluent-monolayer library onto the 149-gene CP to Adult-CM axis; plotted in Fig. 4b, markers overlap"}
+      ps: {not_stated: true, kind: per sample, note: "projection of each small-island library; plotted in Fig. 4b"}
+      pa: {by_reference: {citation: ref38, anchor: {quote: "These samples have been described in Ref. [38].", where: "Results, Island size affects gene expression profile"}}, kind: constant, note: "projection of the Adult-CM samples"}
+      pp: {by_reference: {citation: ref38, anchor: {quote: "These samples have been described in Ref. [38].", where: "Results, Island size affects gene expression profile"}}, kind: constant, note: "projection of the CP samples"}
+    output: F4_projection_149.values.share_149
+    aggregation: not stated
+    note: "The projection itself (log2 TPM vectors onto a fold-change vector) is a vector operation with no library entry; only the final ratio of differences is mapped."
+
+  F4_projection_all.closer:
+    item: F4_projection_all
+    measure: measure:transcriptomic_maturation_index
+    formula: "not stated"
+    anchor: {quote: "used the gene expression vectors (log2 TPM) for each of the other samples and projected them onto the CP to Adult-CM axis", where: "Results, Island size affects gene expression profile"}
+    no_formula: "'closer to Adult-CM' by 4.7% does not say what the 4.7% is relative to; the projection is a vector operation with no library entry"
+    inputs:
+      pc: {not_stated: true, kind: per sample, note: "projection of each confluent-monolayer library onto the 3,463-gene axis"}
+      ps: {not_stated: true, kind: per sample, note: "projection of each small-island library"}
+      pa: {by_reference: {citation: ref38, anchor: {quote: "These samples have been described in Ref. [38].", where: "Results, Island size affects gene expression profile"}}, kind: constant}
+      pp: {by_reference: {citation: ref38, anchor: {quote: "These samples have been described in Ref. [38].", where: "Results, Island size affects gene expression profile"}}, kind: constant}
+    output: F4_projection_all.values.closer_all
+    alternatives:
+      - {label: "share of the CP to Adult-CM distance, as for the 149 genes", formula: "c = (pc - ps)/(pa - pp)", note: "the parallel sentence for the 149 genes suggests this; not stated"}
+
+  # ---- S1 Table: DESeq2 log2 fold changes (method stated by citation)
+  ST1_TNNI3.log2fc: &deseq
+    item: ST1_TNNI3
+    measure: measure:gene_expression
+    formula: "not stated"
+    anchor: {quote: "Differential expression analysis was performed using the R package DESeq2 [36]", where: "Methods, Analysis of RNA sequencing data"}
+    no_formula: "a DESeq2 log2 fold change is a negative-binomial GLM estimate, stated by citation [36]; not a closed-form ratio of the printed values"
+    inputs:
+      counts: {by_reference: {citation: ref36, anchor: {quote: "Differential expression analysis was performed using the R package DESeq2 [36]", where: "Methods, Analysis of RNA sequencing data"}}, kind: per sample, note: "normalized read counts per library; not released per gene and group"}
+    output: ST1_TNNI3.values.log2fc
+  ST1_MYL2.log2fc:
+    <<: *deseq
+    item: ST1_MYL2
+    output: ST1_MYL2.values.log2fc
+  ST1_ACTA1.log2fc:
+    <<: *deseq
+    item: ST1_ACTA1
+    output: ST1_ACTA1.values.log2fc
+  ST1_PDLIM3.log2fc:
+    <<: *deseq
+    item: ST1_PDLIM3
+    output: ST1_PDLIM3.values.log2fc
+  ST1_TCAP.log2fc:
+    <<: *deseq
+    item: ST1_TCAP
+    output: ST1_TCAP.values.log2fc
+  ST1_MYH7.log2fc:
+    <<: *deseq
+    item: ST1_MYH7
+    output: ST1_MYH7.values.log2fc
+  ST1_MYH6.log2fc:
+    <<: *deseq
+    item: ST1_MYH6
+    output: ST1_MYH6.values.log2fc
+  ST1_FN1.log2fc:
+    <<: *deseq
+    item: ST1_FN1
+    output: ST1_FN1.values.log2fc
+
+assumptions: {}
+
+bounds:
+  - {item: TXT1_perimeter, value: TXT1_perimeter.values.perim_50, formula: fraction_bounds}
+  - {item: TXT1_perimeter, value: TXT1_perimeter.values.perim_100, formula: fraction_bounds}
+  - {item: TXT1_perimeter, value: TXT1_perimeter.values.perim_250, formula: fraction_bounds}
+  - {item: TXT1_perimeter, value: TXT1_perimeter.values.perim_500, formula: fraction_bounds}
+  - {item: TXT1_perimeter, value: TXT1_perimeter.values.perim_1000, formula: fraction_bounds}
+  - {item: F4_mapping_rate, value: F4_mapping_rate.values.genome_mean, formula: fraction_bounds}
+  - {item: F4_mapping_rate, value: F4_mapping_rate.values.genome_lo, formula: fraction_bounds}
+  - {item: F4_mapping_rate, value: F4_mapping_rate.values.genome_hi, formula: fraction_bounds}
+  - {item: F4_mapping_rate, value: F4_mapping_rate.values.transcriptome_mean, formula: fraction_bounds}
+  - {item: F4_mapping_rate, value: F4_mapping_rate.values.transcriptome_lo, formula: fraction_bounds}
+  - {item: F4_mapping_rate, value: F4_mapping_rate.values.transcriptome_hi, formula: fraction_bounds}
+
+proposals: []

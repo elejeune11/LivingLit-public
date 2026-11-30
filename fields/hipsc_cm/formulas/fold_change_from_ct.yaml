@@ -1,0 +1,49 @@
+# Written by code from changes.yaml (version 42); never edited.
+formula: fold_change_from_ct
+kind: derived
+statement: 'Relative expression by the comparative Ct method from raw Ct values: 2 to the minus (target minus reference Ct
+  in the sample, minus the same difference in the calibrator).'
+equations:
+- r = 2^(-((ct - cr) - (c0t - c0r)))
+variables:
+  r: dimensionless
+  ct: dimensionless
+  cr: dimensionless
+  c0t: dimensionless
+  c0r: dimensionless
+  ddct: dimensionless
+uses:
+- formula: ddct_relative_expression
+  subs:
+    r: r
+    ddct: ddct
+- formula: delta_delta_ct
+  subs:
+    ddct: ddct
+    ct: ct
+    cr: cr
+    c0t: c0t
+    c0r: c0r
+does_not_apply: Ct values not normalised to a reference gene, efficiencies far from 100 % or unequal between target and reference,
+  or a mean of per-sample fold changes compared with the fold change of mean Ct
+tests:
+- given:
+    ct: 25.0
+    cr: 20.0
+    c0t: 27.0
+    c0r: 21.0
+  expect:
+    r: 2.0
+- given:
+    ct: 24.0
+    cr: 20.0
+    c0t: 24.0
+    c0r: 21.0
+  expect:
+    r: 0.5
+- given:
+    ct: 25.0
+    cr: 20.0
+    c0t: 27.0
+    c0r: 21.0
+  does_not_apply: 'target Ct alone without the reference: 2^(27 - 25) = 4, not 2'

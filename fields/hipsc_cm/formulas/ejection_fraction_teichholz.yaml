@@ -1,0 +1,55 @@
+# Written by code from changes.yaml (version 112); never edited.
+formula: ejection_fraction_teichholz
+kind: derived
+statement: With end-diastolic and end-systolic volumes from the Teichholz formula, the ejection fraction (EDV - ESV)/EDV is
+  1 - ds^3*(b + dd)/(dd^3*(b + ds)).
+equations:
+- EF = 1 - ds**3*(b + dd)/(dd**3*(b + ds))
+variables:
+  EF: dimensionless
+  dd: length
+  ds: length
+  a: length
+  b: length
+  Vd: volume
+  Vs: volume
+uses:
+- formula: relative_decrease
+  subs:
+    s: EF
+    x0: Vd
+    x: Vs
+- formula: teichholz_lv_volume
+  subs:
+    V: Vd
+    d: dd
+    a: a
+    b: b
+- formula: teichholz_lv_volume
+  subs:
+    V: Vs
+    d: ds
+    a: a
+    b: b
+does_not_apply: the fractional shortening (dd - ds)/dd, or the cube-method ejection fraction (dd^3 - ds^3)/dd^3
+tests:
+- given:
+    dd: 4.0
+    ds: 3.0
+    a: 7.0
+    b: 2.4
+  expect:
+    EF: 0.5
+- given:
+    dd: 2.0
+    ds: 1.0
+    a: 7.0
+    b: 2.4
+  expect:
+    EF: 0.8382352941176471
+- given:
+    dd: 2.0
+    ds: 1.0
+    a: 7.0
+    b: 2.4
+  does_not_apply: cube-method EF (8 - 1)/8 = 0.875, not 0.838

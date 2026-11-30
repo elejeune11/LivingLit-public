@@ -1,0 +1,300 @@
+record: 2020_Qu
+formula_library_version: 85
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  T2_s2vs1_dob.fold:
+    item: T2_s2vs1_dob
+    formula: r = a/b
+    anchor:
+      quote: 4-fold difference for dobutamine and approximately 2-fold for milrinone and levosimendan
+      where: Results 3.6
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        value: T2_ec50_s2_dob.values.ec50_s2_dob_table
+        kind: constant
+      b:
+        value: T2_ec50_s1_dob.values.ec50_s1_dob_table
+        kind: constant
+    output: T2_s2vs1_dob.values.fold_dob_text
+    alternatives:
+    - label: other study as numerator
+      formula: r = b/a
+      note: the paper does not say which study is the numerator; a fold 'difference' is read as larger over smaller
+  T2_s2vs1_mil.fold:
+    item: T2_s2vs1_mil
+    formula: r = a/b
+    anchor:
+      quote: 4-fold difference for dobutamine and approximately 2-fold for milrinone and levosimendan
+      where: Results 3.6
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        value: T2_ec50_s2_mil.values.ec50_s2_mil_table
+        kind: constant
+      b:
+        value: T2_ec50_s1_mil.values.ec50_s1_mil_table
+        kind: constant
+    output: T2_s2vs1_mil.values.fold_mil_text
+    alternatives:
+    - label: other study as numerator
+      formula: r = b/a
+      note: the paper does not say which study is the numerator; a fold 'difference' is read as larger over smaller
+  T2_s2vs1_lev.fold:
+    item: T2_s2vs1_lev
+    formula: r = a/b
+    anchor:
+      quote: 4-fold difference for dobutamine and approximately 2-fold for milrinone and levosimendan
+      where: Results 3.6
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        value: T2_ec50_s2_lev.values.ec50_s2_lev_table
+        kind: constant
+      b:
+        value: T2_ec50_s1_lev.values.ec50_s1_lev_table
+        kind: constant
+    output: T2_s2vs1_lev.values.fold_lev_text
+    alternatives:
+    - label: other study as numerator
+      formula: r = b/a
+      note: the paper does not say which study is the numerator; a fold 'difference' is read as larger over smaller
+  T2_s2vs1_pim.fold:
+    item: T2_s2vs1_pim
+    formula: r = a/b
+    anchor:
+      quote: EC50s of pimobendan have greater than 10-fold differences between the 2 studies
+      where: Results 3.6
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        value: T2_ec50_s1_pim.values.ec50_s1_pim_table
+        kind: constant
+      b:
+        value: T2_ec50_s2_pim.values.ec50_s2_pim_table
+        kind: constant
+    output: T2_s2vs1_pim.values.fold_pim_text
+    alternatives:
+    - label: other study as numerator
+      formula: r = b/a
+      note: the paper does not say which study is the numerator; a fold 'difference' is read as larger over smaller
+  F2_iso_peak_c4.force:
+    item: F2_iso_peak_c4
+    group: c4
+    formula: not stated
+    anchor: &id001
+      quote: converted to force values using an
+      where: Methods 2.3
+    no_formula: displacement converted to force with an experimentally derived force-displacement equation stated only by
+      citation (Feric 2019)
+    inputs:
+      d:
+        by_reference:
+          citation: feric2019
+          anchor: *id001
+        kind: per sample
+        note: polymer wire displacement; the equation and its constants are in Feric 2019
+    note: the conversion precedes every force parameter (Peak, Vsys, Vrel) of Figs 2-6; written once here; no absolute force
+      is printed
+  F2_iso_peak_c4.fold:
+    item: F2_iso_peak_c4
+    group: c4
+    formula: r = x/x0
+    anchor: &id002
+      quote: and then normalized to the baseline value
+      where: Methods 2.3
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: x
+        b: x0
+    inputs:
+      x:
+        derived: F2_iso_peak_c4.force
+        kind: per sample
+      x0:
+        not_stated: true
+        kind: per sample
+        note: the same tissue's baseline value; absolute value not printed
+    output: F2_iso_peak_c4.values.peak_c4_text
+    aggregation: not stated
+    note: fold printed as mean ± SEM (n = 5); per-tissue normalisation is likely but not stated
+  F2_iso_vsys_c4.fold:
+    item: F2_iso_vsys_c4
+    group: c4
+    formula: r = x/x0
+    anchor: *id002
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: x
+        b: x0
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+        note: the parameter at 100 nM ISO, from the force curve; absolute value not printed
+      x0:
+        not_stated: true
+        kind: per sample
+        note: the same tissue's baseline value; absolute value not printed
+    output: F2_iso_vsys_c4.values.vsys_c4_text
+    aggregation: not stated
+    note: fold printed as mean ± SEM (n = 5); per-tissue normalisation is likely but not stated
+  F2_iso_vrel_c4.fold:
+    item: F2_iso_vrel_c4
+    group: c4
+    formula: r = x/x0
+    anchor: *id002
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: x
+        b: x0
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+        note: the parameter at 100 nM ISO, from the force curve; absolute value not printed
+      x0:
+        not_stated: true
+        kind: per sample
+        note: the same tissue's baseline value; absolute value not printed
+    output: F2_iso_vrel_c4.values.vrel_c4_text
+    aggregation: not stated
+    note: fold printed as mean ± SEM (n = 5); per-tissue normalisation is likely but not stated
+  T2_ec50_s1_iso.ec50:
+    item: T2_ec50_s1_iso
+    formula: not stated
+    anchor: &id003
+      quote: The EC50s derived from amplitude increase are listed in Table 2
+      where: Results 3.6
+    no_formula: EC50 from a concentration-response fit of peak amplitude; the fit model (e.g. Hill) and its parameters are
+      not stated, and a fit is not closed-form algebra
+    inputs:
+      responses:
+        not_stated: true
+        kind: per sample
+        note: peak amplitude per concentration; which tissues feed each study is not stated
+    output: T2_ec50_s1_iso.values.ec50_s1_iso_table
+  T2_ec50_s1_dob.ec50:
+    item: T2_ec50_s1_dob
+    formula: not stated
+    anchor: *id003
+    no_formula: EC50 from a concentration-response fit of peak amplitude; the fit model (e.g. Hill) and its parameters are
+      not stated, and a fit is not closed-form algebra
+    inputs:
+      responses:
+        not_stated: true
+        kind: per sample
+        note: peak amplitude per concentration; which tissues feed each study is not stated
+    output: T2_ec50_s1_dob.values.ec50_s1_dob_table
+  T2_ec50_s2_dob.ec50:
+    item: T2_ec50_s2_dob
+    formula: not stated
+    anchor: *id003
+    no_formula: EC50 from a concentration-response fit of peak amplitude; the fit model (e.g. Hill) and its parameters are
+      not stated, and a fit is not closed-form algebra
+    inputs:
+      responses:
+        not_stated: true
+        kind: per sample
+        note: peak amplitude per concentration; which tissues feed each study is not stated
+    output: T2_ec50_s2_dob.values.ec50_s2_dob_table
+  T2_ec50_s1_mil.ec50:
+    item: T2_ec50_s1_mil
+    formula: not stated
+    anchor: *id003
+    no_formula: EC50 from a concentration-response fit of peak amplitude; the fit model (e.g. Hill) and its parameters are
+      not stated, and a fit is not closed-form algebra
+    inputs:
+      responses:
+        not_stated: true
+        kind: per sample
+        note: peak amplitude per concentration; which tissues feed each study is not stated
+    output: T2_ec50_s1_mil.values.ec50_s1_mil_table
+  T2_ec50_s2_mil.ec50:
+    item: T2_ec50_s2_mil
+    formula: not stated
+    anchor: *id003
+    no_formula: EC50 from a concentration-response fit of peak amplitude; the fit model (e.g. Hill) and its parameters are
+      not stated, and a fit is not closed-form algebra
+    inputs:
+      responses:
+        not_stated: true
+        kind: per sample
+        note: peak amplitude per concentration; which tissues feed each study is not stated
+    output: T2_ec50_s2_mil.values.ec50_s2_mil_table
+  T2_ec50_s1_pim.ec50:
+    item: T2_ec50_s1_pim
+    formula: not stated
+    anchor: *id003
+    no_formula: EC50 from a concentration-response fit of peak amplitude; the fit model (e.g. Hill) and its parameters are
+      not stated, and a fit is not closed-form algebra
+    inputs:
+      responses:
+        not_stated: true
+        kind: per sample
+        note: peak amplitude per concentration; which tissues feed each study is not stated
+    output: T2_ec50_s1_pim.values.ec50_s1_pim_table
+  T2_ec50_s2_pim.ec50:
+    item: T2_ec50_s2_pim
+    formula: not stated
+    anchor: *id003
+    no_formula: EC50 from a concentration-response fit of peak amplitude; the fit model (e.g. Hill) and its parameters are
+      not stated, and a fit is not closed-form algebra
+    inputs:
+      responses:
+        not_stated: true
+        kind: per sample
+        note: peak amplitude per concentration; which tissues feed each study is not stated
+    output: T2_ec50_s2_pim.values.ec50_s2_pim_table
+  T2_ec50_s1_lev.ec50:
+    item: T2_ec50_s1_lev
+    formula: not stated
+    anchor: *id003
+    no_formula: EC50 from a concentration-response fit of peak amplitude; the fit model (e.g. Hill) and its parameters are
+      not stated, and a fit is not closed-form algebra
+    inputs:
+      responses:
+        not_stated: true
+        kind: per sample
+        note: peak amplitude per concentration; which tissues feed each study is not stated
+    output: T2_ec50_s1_lev.values.ec50_s1_lev_table
+  T2_ec50_s2_lev.ec50:
+    item: T2_ec50_s2_lev
+    formula: not stated
+    anchor: *id003
+    no_formula: EC50 from a concentration-response fit of peak amplitude; the fit model (e.g. Hill) and its parameters are
+      not stated, and a fit is not closed-form algebra
+    inputs:
+      responses:
+        not_stated: true
+        kind: per sample
+        note: peak amplitude per concentration; which tissues feed each study is not stated
+    output: T2_ec50_s2_lev.values.ec50_s2_lev_table

@@ -1,0 +1,180 @@
+record: 2016_Amano
+vocabulary_version: 268
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---------------------------------------------------------------- synonyms (same thing as an existing term)
+- add_synonym: {id: CL:0000746, text: rCMs, anchor: "The rat-cardiomyocytes (rCMs) were prepared from 0 to 1 day-old neonatal rats"}
+- add_synonym: {id: CL:0002548, text: NHCFs, anchor: "of normal human cardiac fibroblasts (NHCFs) into the iPSC–CM tissues"}
+- add_synonym: {id: cm_medium:medium_199, text: MED199, anchor: "cultured with MED199 containing 10% FBS"}
+- add_synonym: {id: supplements:serum_free, text: without FBS, anchor: "were cultured in DMEM without FBS for 5 days"}
+- add_synonym: {id: measure:beating_synchrony, text: synchronous beating, anchor: "NHCF50 tissue showed more synchronous beating than the NHCF0"}
+- add_synonym: {id: measure:contraction_frequency, text: beats per minute, anchor: "beats per minute (BPM) was counted and the tissues were"}
+# ---------------------------------------------------------------- new measures
+- add_term:
+    field: measure
+    id: measure:filtration_solution_removal
+    label: solution removal through a filter membrane
+    parent: null
+    dimension: categorical
+    definition: Whether the solution of a cell suspension drains through a porous membrane when the suspension is filtered on it.
+    scope: Drainage of the suspending solution during filtration of cells, judged as possible or not; not cell viability or cell yield after the processing step (cell yield after a processing step), and not barrier permeability to a tracer.
+    qualifiers:
+      membrane: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:processing_cell_yield
+    label: cell yield after a processing step
+    parent: null
+    dimension: dimensionless
+    definition: Living cells recovered after a stated processing step (qualifier step), such as layer-by-layer nanofilm coating, as a share of the cells put in.
+    scope: Recovery of input cells through a handling step; not cardiomyocyte yield per input hiPSC from differentiation, not cell viability (share of the recovered cells alive) and not recovery after cryopreservation.
+    qualifiers:
+      step: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:marker_positive_cell_count
+    label: marker-positive cell count
+    parent: null
+    dimension: dimensionless
+    definition: Number of cells or flow-cytometry events positive for a stated marker (qualifier marker) above a stated intensity threshold (qualifier threshold).
+    scope: An absolute count of positive cells; a share of cells positive for a marker is marker-positive cells, and positive cells per microscope field is marker-positive cells per field.
+    qualifiers:
+      marker: {dimension: text}
+      threshold: {dimension: text}
+# ---------------------------------------------------------------- standing keys for the new measures
+- standing_key:
+    measure: measure:filtration_solution_removal
+    value: {must_match: [cell_types, measure.membrane, treatment, genotype, disease_model], may_vary: [cell_line, species]}
+    direction: {must_match: [contrast], may_vary: [cell_line, species]}
+- standing_key:
+    measure: measure:processing_cell_yield
+    value: {must_match: [measure.step, cell_types, treatment, genotype, disease_model], may_vary: [cell_line, species]}
+    direction: {must_match: [contrast, measure.step], may_vary: [cell_line, species]}
+- standing_key:
+    measure: measure:marker_positive_cell_count
+    value: {must_match: [measure.marker, measure.threshold, cell_types, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.marker], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: 3D-tissue
+  terms: [platform:cell_accumulation_tissue]
+  note: Tissues built by filtering FN–G nanofilm-coated cells onto a 24-well culture insert membrane (filtration-LbL, cell accumulation); the paper names no gel frame, so the parent, not the unframed child. "3D-tissue" is too generic to be a synonym.
+- field: hipsc_medium
+  stated: ES Cell Medium
+  terms: [hipsc_medium:primate_es_cell_medium]
+  note: Printed "ES Cell Medium (ReproCELL, Japan)"; ReproCELL's product is Primate ES Cell Medium. Not a synonym because "ES cell medium" in other papers may name a generic medium.
+- field: endothelial_cell
+  stated: NHCMECs
+  terms: [CL:0010008]
+  no_ontology_term: cardiac microvascular endothelial cell (normal human cardiac microvascular endothelial cells)
+  note: lookup cl 'cardiac microvascular endothelial cell', 'heart microvascular', 'cardiac capillary' gave nothing; mapped to the broader cardiac endothelial cell.
+- field: day_of_measurement
+  stated: D4
+  flag:
+    kind: not a context
+    note: '"D4" is a series code in the Fig. 6b legend ("D4 5L 0%"), not a printed day; it does not parse as a quantity. Re-read: the text states "cultured for 4 days" for other F-units; write "4 days" only if the paper says so for Fig. 6, else "not stated".'
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: solution removal and cell collection
+  flag:
+    kind: several measures
+    note: Two outcomes of one filtration test (solution drained through the membrane; cells collected on it), marked per pore size in Fig. S1. Write them as two items.
+- field: measure
+  stated: solution removal
+  terms: [measure:filtration_solution_removal]
+- field: measure
+  stated: yield
+  terms: [measure:processing_cell_yield]
+  qualifiers: {step: layer-by-layer nanofilm coating}
+- field: measure
+  stated: LDH leakage
+  terms: [measure:released_protein_level]
+  qualifiers: {protein: LDH}
+- field: measure
+  stated: number of layers
+  terms: [measure:tissue_thickness_cell_layers]
+  note: Not a synonym; "number of layers" could also be printed layers elsewhere.
+- field: measure
+  stated: TnT and Cx43 immunostaining
+  flag:
+    kind: several measures
+    note: Staining of two proteins (troponin T and connexin 43) in one item; write one item per protein.
+- field: measure
+  stated: coated cell count
+  terms: [measure:marker_positive_cell_count]
+  qualifiers: {marker: fibronectin (FN–G nanofilm), threshold: over 10^1 fluorescence intensity}
+- field: measure
+  stated: tissue structure (HE staining)
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: tissue structure}
+- field: measure
+  stated: cell number or viability
+  flag:
+    kind: alternatives
+    note: '"over 90% of either cell number or viability" names two measures as alternatives; the record cannot say which was measured.'
+- field: measure
+  stated: muscle fiber area (azan, red)
+  terms: [measure:tissue_area_fraction]
+  qualifiers: {component: muscle fiber}
+- field: measure
+  stated: collagen fiber area (azan, blue)
+  terms: [measure:tissue_area_fraction]
+  qualifiers: {component: collagen fiber}
+- field: measure
+  stated: TnT-positive area
+  terms: [measure:tissue_area_fraction]
+  qualifiers: {component: TnT-positive area}
+- field: measure
+  stated: vimentin-positive area
+  terms: [measure:tissue_area_fraction]
+  qualifiers: {component: vimentin-positive area}
+- field: measure
+  stated: negative area
+  terms: [measure:tissue_area_fraction]
+  qualifiers: {component: TnT- and vimentin-negative area}
+- field: measure
+  stated: vimentin-positive cells
+  terms: [measure:protein_staining]
+  qualifiers: {protein: vimentin}
+  note: Qualitative ("a small amount"), from CLSM images; no fraction is printed.
+- field: measure
+  stated: maximum detection speed (colour scale)
+  flag:
+    kind: not a context
+    note: The upper end of each panel's colour scale in Fig. 6a, a display setting, not a measured result (the reader's own note says so). Remove the item or keep it as a note.
+- field: measure
+  stated: average velocity
+  terms: [measure:contraction_motion_trace]
+  qualifiers: {metric: average velocity}
+- field: measure
+  stated: time interval of beating
+  terms: [measure:inter_beat_interval]
+  note: As printed in the legend and Results; the Fig. 6d axis reads "Time interval between relaxation and contraction (s)", which could be the rest interval rather than the full beat interval. Logged as an ambiguity.
+- field: measure
+  stated: time interval between contraction and relaxation
+  terms: [measure:contraction_relaxation_interval]
+  note: Not a synonym; the axis wording is split across lines in the extracted text, so no anchor holds it.
+- field: measure
+  stated: CD31-positive capillary networks
+  terms: [measure:endothelial_network_formation]
+  qualifiers: {marker: CD31}
+- field: measure
+  stated: capillary lumen structure
+  terms: [measure:lumen_formation]
+- field: measure
+  stated: capillary area (CD31-positive)
+  terms: [measure:tissue_area_fraction]
+  qualifiers: {component: CD31-positive capillaries}
+- field: measure
+  stated: secreted VEGF-A
+  terms: [measure:secreted_protein_level]
+  qualifiers: {protein: VEGF-A}
+- field: measure
+  stated: TnT immunostaining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: TnT}
+- field: measure
+  stated: encapsulated amount of Dox
+  terms: [measure:drug_uptake]
+  qualifiers: {drug: doxorubicin}

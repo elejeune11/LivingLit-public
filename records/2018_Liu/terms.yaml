@@ -1,0 +1,263 @@
+record: 2018_Liu
+vocabulary_version: 92
+agent: {model: llm, instructions: terms_v4}
+edits:
+  # ---------------------------------------------------------------- platform
+  - add_term:
+      field: platform
+      id: platform:net_shaped_cluster
+      label: net-shaped CM cluster
+      parent: platform:culture_2d
+      definition: A self-organised net-like multicellular formation of cardiomyocytes that arises in the differentiation dish
+        without replating or a patterned surface.
+      scope: Use for net-like cardiomyocyte clusters formed during differentiation in the dish; a continuous sheet from the
+        same culture is sheet-shaped CM cluster, a replated layer is monolayer, a sheet lifted from a temperature-responsive
+        surface is cell sheet, and a shape imposed by a pattern is micropatterned culture.
+      synonyms:
+        - {text: net-shaped, anchor: "net-shaped and sheet-shaped CMs, we changed the"}
+  - add_term:
+      field: platform
+      id: platform:sheet_shaped_cluster
+      label: sheet-shaped CM cluster
+      parent: platform:culture_2d
+      definition: A self-organised continuous sheet-like multicellular formation of cardiomyocytes that arises in the
+        differentiation dish without replating or a patterned surface.
+      scope: Use for continuous sheet-like cardiomyocyte clusters formed during differentiation in the dish; the net-like
+        form from the same culture is net-shaped CM cluster, a replated layer is monolayer, and a sheet lifted from a
+        temperature-responsive surface is cell sheet.
+      synonyms:
+        - {text: sheet-shaped, anchor: "net-shaped and sheet-shaped CMs, we changed the"}
+  # ---------------------------------------------------------------- preparation
+  - add_synonym:
+      id: preparation:dissociated_cells
+      text: dissociated into single cells
+      anchor: "After the clusters were dissociated into single cells"
+  # ---------------------------------------------------------------- dissociation_reagent
+  - add_term:
+      field: dissociation_reagent
+      id: dissociation_reagent:cardioeasy_enzyme_set
+      label: CardioEasy CM dissociation enzyme set
+      definition: A commercial two-step cardiomyocyte dissociation kit (Cellapy) of a collagen-based enzyme followed by a
+        trypsin-based enzyme.
+      scope: Use for this named two-enzyme kit; a single named enzyme (collagenase, trypsin, TrypLE, Accutase) has its own
+        term, and an unnamed protease is protease, type not stated.
+      synonyms:
+        - {text: CardioEasy CM dissociation enzyme set, anchor: "commercially available CardioEasy CM dissociation enzyme set (Cellapy, Beijing China)"}
+  # ---------------------------------------------------------------- cell_line
+  - adopt_own:
+      field: cell_line
+      id: cell_line:ac_hipsc
+      label: AC-hiPSCs (Cellapy)
+      definition: A commercial human iPSC line from Cellapy (Beijing), derived from skin fibroblasts.
+      scope: Use only for the line sold by Cellapy as AC-hiPSCs; every other own cell-line term names a different line from
+        another lab or vendor.
+      lookup: searched Cellosaurus 57.0 for "AC-hiPSC", "AC-iPSC" and "Cellapy"; no entry.
+      synonyms:
+        - {text: AC-hiPSCs, anchor: "AC-hiPSCs (derived from skin fibroblasts, Cellapy"}
+  - adopt:
+      field: cell_line
+      id: CVCL_A8JS
+      label: HES-3 NKX2.5eGFP/w
+      lookup: searched Cellosaurus 57.0 for "NKX2-5" and "NKX2-5eGFP/w"; CVCL_A8JS is the HES-3 NKX2-5 eGFP knock-in reporter
+        line (CVCL_A8JT is the dual MESP1mCherry line, not this one).
+      synonyms:
+        - {text: NKX2.5eGFP/W-hESCs, anchor: "NKX2.5eGFP/W-hESCs (provided"}
+  # ---------------------------------------------------------------- treatment
+  - adopt:
+      field: treatment
+      id: CHEBI:7577
+      label: nisoldipine
+      lookup: searched ChEBI 257 for "nisoldipine"; exact match (the racemate as named; enantiomer entries not used).
+  # ---------------------------------------------------------------- measures
+  - add_synonym:
+      id: measure:inter_beat_interval
+      text: motion cycle time
+      anchor: "the motion cycle time of the net-shaped CMs"
+  - add_qualifier:
+      id: measure:contractile_velocity
+      name: component
+      dimension: text
+  - add_term:
+      field: measure
+      id: measure:differentiation_success_fraction
+      label: fraction of differentiations meeting a criterion
+      definition: Share of differentiation runs or wells that meet a stated success criterion (qualifier criterion), such as
+        producing a stated multicellular form.
+      scope: A share of differentiation runs judged by a stated criterion; a share of runs that beat is fraction of
+        differentiations beating, the fraction of marker-positive cells within one run is marker-positive cells, and
+        cardiomyocytes per input hiPSC is cardiomyocyte yield.
+      dimension: dimensionless
+      qualifiers:
+        criterion: {dimension: text}
+  - standing_key:
+      measure: measure:differentiation_success_fraction
+      value:
+        must_match: [differentiation_factors, measure.criterion, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.criterion]
+        may_vary: [cell_line]
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: cm_medium
+    stated: RPMI + B27
+    terms: [cm_medium:rpmi_1640]
+    split: [{words: B27, field: supplements}]
+    note: B27 is a supplement to the RPMI base medium; supplements is not stated in the record.
+  - field: preparation
+    stated: CM clusters
+    terms: [preparation:live_cells]
+    note: Beating clusters filmed in the differentiation dish (Fig. 1B); no synonym, since "CM clusters" in another paper may
+      be dissociated small clusters.
+  - field: preparation
+    stated: single contracting iPSC-CMs
+    terms: [preparation:live_cells]
+    note: Methods do not say whether the cells were dissociated or are single contracting clusters; live cells holds under
+      both readings, so no finer term and no synonym.
+  - field: transgene
+    stated: NKX2.5-GFP
+    terms: [transgene:gfp]
+    qualifiers: {locus: NKX2.5}
+    note: eGFP knocked into the NKX2-5 locus of the HES-3 reporter line; no synonym (it is narrower than GFP).
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: efficiency of net-shaped CM production
+    terms: [measure:differentiation_success_fraction]
+    qualifiers: {criterion: net-shaped CM production}
+  - field: measure
+    stated: success rate of differentiation
+    terms: [measure:differentiation_success_fraction]
+    note: The success criterion is not stated.
+  - field: measure
+    stated: cTnT fluorescence intensity
+    terms: [measure:protein_fluorescence_intensity]
+    qualifiers: {protein: cTnT, expressed_as: normalised, normalised_to: DAPI}
+    note: Axis TNNT2/DAPI (AU); the legend also says data were normalised to the sheet-day 15 group.
+  - field: measure
+    stated: average MitoTracker density
+    terms: [measure:mitochondrial_mass]
+    qualifiers: {expressed_as: normalised, normalised_to: sheet-day 15 group}
+    note: MitoTracker Red dye signal in live cells; Fig. 2 legend normalises all data to the sheet-day 15 group.
+  - field: measure
+    stated: fold change in cardiac maturation-related gene expression
+    terms: [measure:gene_set_expression]
+    qualifiers: {gene_set: cardiac maturation-related genes, expressed_as: fold}
+  - field: measure
+    stated: TNNT2 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: TNNT2, expressed_as: fold}
+    note: Used in Fig. 2H (normalised to sheet-day 15) and Fig. 3B (reference not stated), so normalised_to is left out.
+  - field: measure
+    stated: LRRC39 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: LRRC39, expressed_as: fold}
+  - field: measure
+    stated: MYH6 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: MYH6, expressed_as: fold}
+  - field: measure
+    stated: MYH7 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: MYH7, expressed_as: fold}
+  - field: measure
+    stated: TNNI3 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: TNNI3, expressed_as: fold}
+  - field: measure
+    stated: MYL2 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: MYL2, expressed_as: fold}
+  - field: measure
+    stated: MYL7 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: MYL7, expressed_as: fold}
+  - field: measure
+    stated: NPPA mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: NPPA, expressed_as: fold}
+  - field: measure
+    stated: SERCA2 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: SERCA2, expressed_as: fold}
+    note: SERCA2 is the gene ATP2A2; kept as printed.
+  - field: measure
+    stated: RYR2 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: RYR2, expressed_as: fold}
+  - field: measure
+    stated: SCN5A mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: SCN5A, expressed_as: fold}
+  - field: measure
+    stated: CACNA1C mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: CACNA1C, expressed_as: fold}
+  - field: measure
+    stated: KCNH2 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNH2, expressed_as: fold}
+  - field: measure
+    stated: KCNQ1 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNQ1, expressed_as: fold}
+  - field: measure
+    stated: KCNJ2 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNJ2, expressed_as: fold}
+  - field: measure
+    stated: N-CAD mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: N-CAD, expressed_as: fold}
+    note: N-cadherin is the gene CDH2; kept as printed.
+  - field: measure
+    stated: JUP mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: JUP, expressed_as: fold}
+  - field: measure
+    stated: CX43 mRNA expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: CX43, expressed_as: fold}
+    note: CX43 is the gene GJA1; kept as printed.
+  - field: measure
+    stated: maximum horizontal motion amplitude
+    terms: [measure:contraction_displacement]
+    qualifiers: {component: horizontal, statistic: maximum}
+  - field: measure
+    stated: maximum longitudinal motion amplitude
+    terms: [measure:contraction_displacement]
+    qualifiers: {component: longitudinal, statistic: maximum}
+  - field: measure
+    stated: maximum motion amplitude
+    terms: [measure:contraction_displacement]
+    qualifiers: {statistic: maximum}
+  - field: measure
+    stated: maximum horizontal velocity
+    terms: [measure:contractile_velocity]
+    qualifiers: {component: horizontal, statistic: maximum}
+    note: Peak speckle-tracking velocity of the beating cluster; not separated into contraction and relaxation.
+  - field: measure
+    stated: maximum longitudinal velocity
+    terms: [measure:contractile_velocity]
+    qualifiers: {component: longitudinal, statistic: maximum}
+    note: Peak speckle-tracking velocity of the beating cluster; not separated into contraction and relaxation.
+  - field: measure
+    stated: CX43/DAPI
+    terms: [measure:protein_fluorescence_intensity]
+    qualifiers: {protein: CX43, expressed_as: normalised, normalised_to: DAPI}
+    note: Immunostaining quantification; whether intensity or stained area is not stated.
+  - field: measure
+    stated: density ratio of CX43/GAPDH
+    terms: [measure:protein_level]
+    qualifiers: {protein: CX43, expressed_as: normalised, normalised_to: GAPDH}
+  - field: measure
+    stated: percentage of TNNT2+ cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: TNNT2}
+  - field: measure
+    stated: percentage of MYL2 positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: MYL2}
+  - field: measure
+    stated: percentage of MYL7 positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: MYL7}

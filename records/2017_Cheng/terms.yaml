@@ -1,0 +1,248 @@
+record: 2017_Cheng
+vocabulary_version: 316
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- cell line
+- add_synonym:
+    id: CVCL_0045
+    text: HEK293 cells
+    anchor: with the standard whole-cell patch clamp method at 22°C in both HEK293 cells and iPS-CMs
+# ---------------------------------------------------------------- genotype
+- add_term:
+    field: genotype
+    id: genotype:vcl_variant
+    label: VCL variant
+    parent: genotype:gene_variant
+    definition: A sequence variant in VCL, the gene for vinculin (and its isoform metavinculin), carried by a donor or line.
+    scope: A variant in VCL; the variant itself and its zygosity are qualifiers; not a variant in SCN5A, PKP2, DSP, MYBPC3 or other genes, and not a VCL construct introduced into cells (transgene).
+# ---------------------------------------------------------------- preparation
+- add_qualifier:
+    id: preparation:paraffin_section
+    name: region
+    dimension: text
+# ---------------------------------------------------------------- transgene
+- add_term:
+    field: transgene
+    id: transgene:scn5a_expression
+    label: Nav1.5 (SCN5A) channel expression
+    parent: transgene:overexpressed_gene
+    definition: An introduced SCN5A construct expressing the cardiac sodium channel Nav1.5, wild type or variant not distinguished.
+    scope: Introduced SCN5A; not hERG (KCNH2), Kir2.1 (KCNJ2), connexin-43, caveolin-3, vinculin (VCL), β-catenin, YAP1, plakoglobin or adrenergic receptor constructs, and not the line's own SCN5A genotype.
+    synonyms:
+    - text: SCN5A
+      anchor: SCN5A+empty vector
+- add_term:
+    field: transgene
+    id: transgene:scn5a_wt_expression
+    label: wild-type Nav1.5 (SCN5A) expression
+    parent: transgene:scn5a_expression
+    definition: An introduced construct expressing wild-type SCN5A (Nav1.5).
+    scope: Wild-type SCN5A named as such; not SCN5A carrying the H558R polymorphism or another variant.
+    synonyms:
+    - text: SCN5A-WT
+      anchor: SCN5A-WT+VCL-WT
+- add_term:
+    field: transgene
+    id: transgene:scn5a_h558r
+    label: SCN5A-H558R
+    parent: transgene:scn5a_expression
+    definition: An introduced SCN5A (Nav1.5) construct carrying the common polymorphism p.His558Arg.
+    scope: SCN5A with H558R; not wild-type SCN5A expression.
+    synonyms:
+    - text: SCN5A-H558R
+      anchor: associated with SCN5A-H558R+VCL-D841H compared with
+- add_term:
+    field: transgene
+    id: transgene:vcl_overexpression
+    label: vinculin (VCL) overexpression
+    parent: transgene:overexpressed_gene
+    definition: An introduced VCL construct expressing vinculin, wild type or variant not distinguished.
+    scope: Introduced vinculin; not Nav1.5 (SCN5A), hERG, Kir2.1, connexin-43, caveolin-3, β-catenin, YAP1, plakoglobin or adrenergic receptor constructs, and not the line's own VCL genotype.
+    synonyms:
+    - text: VCL
+      anchor: SCN5A+VCL
+- add_term:
+    field: transgene
+    id: transgene:vcl_wt_overexpression
+    label: wild-type vinculin (VCL) overexpression
+    parent: transgene:vcl_overexpression
+    definition: An introduced construct expressing wild-type vinculin.
+    scope: Wild-type VCL named as such; not VCL carrying D841H or another variant.
+    synonyms:
+    - text: VCL-WT
+      anchor: expressing either wild-type vinculin (VCL-WT) or VCL-D841H
+- add_term:
+    field: transgene
+    id: transgene:vcl_d841h
+    label: VCL-D841H
+    parent: transgene:vcl_overexpression
+    definition: An introduced vinculin construct carrying the variant p.Asp841His.
+    scope: VCL with D841H; not wild-type VCL overexpression.
+    synonyms:
+    - text: VCL-D841H
+      anchor: expressing either wild-type vinculin (VCL-WT) or VCL-D841H
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:age_at_death
+    label: age at death
+    parent: measure:donor_age
+    definition: Age at death of the deceased cases of an autopsy or sudden-death cohort, reported as a statistic over the cohort.
+    dimension: time
+    synonyms:
+    - text: death age
+      anchor: The average death age was
+- add_term:
+    field: measure
+    id: measure:allele_frequency
+    label: variant allele frequency
+    definition: Share of the alleles in a sequenced cohort or population database that carry a stated variant (qualifier variant), with the cohort or database as qualifier source.
+    dimension: dimensionless
+    scope: A fraction of alleles; not the raw count of variant alleles in a database (variant allele count in a population database), not a share of patients with a genotype (fraction of a patient cohort with a characteristic), and not allele-specific expression.
+    qualifiers:
+      variant: {dimension: text}
+      source: {dimension: text}
+    synonyms:
+    - text: allele frequency
+      anchor: comparing allele frequency of H in SUNDS
+- add_term:
+    field: measure
+    id: measure:hardy_weinberg_deviation
+    label: deviation from Hardy–Weinberg equilibrium
+    definition: Departure of a cohort's observed genotype counts at a stated variant (qualifier variant) from the counts expected under Hardy–Weinberg equilibrium, tested by chi-square.
+    dimension: dimensionless
+    scope: A test of one cohort's genotype counts against expectation; not the allele frequency itself (variant allele frequency) and not one genotype's share of a cohort (fraction of a patient cohort with a characteristic).
+    qualifiers:
+      variant: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:recovery_from_inactivation_slow_fraction
+    label: slow fraction of recovery from inactivation
+    definition: Share of the recovery of a stated ionic current (qualifier current) from inactivation carried by the slow phase of a two-phase exponential fit.
+    dimension: dimensionless
+    scope: The amplitude share of the slow phase; not the share of the fast phase (fast fraction of recovery from inactivation) and not either phase's time constant (recovery from inactivation time constant).
+    qualifiers:
+      current: {dimension: text}
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:age_at_death
+    value: {must_match: [species, disease_model, genotype], may_vary: []}
+    direction: {must_match: [contrast, species], may_vary: []}
+- standing_key:
+    measure: measure:allele_frequency
+    value: {must_match: [measure.variant, species, disease_model], may_vary: []}
+    direction: {must_match: [contrast, measure.variant], may_vary: []}
+- standing_key:
+    measure: measure:hardy_weinberg_deviation
+    value: {must_match: [measure.variant, species, disease_model], may_vary: []}
+    direction: {must_match: [contrast, measure.variant], may_vary: []}
+- standing_key:
+    measure: measure:recovery_from_inactivation_slow_fraction
+    value: {must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: genotype
+  stated: D841H
+  terms: [genotype:vcl_variant]
+  qualifiers: {variant: D841H}
+  note: Table 2 groups 8 SUNDS victims carrying VCL D841H (heterozygous and homozygous together), so zygosity is left out; the gene is from the table's own context ("D841H in VCL").
+- field: genotype
+  stated: homozygous D841H carrier
+  terms: [genotype:vcl_variant]
+  qualifiers: {variant: D841H, zygosity: homozygous}
+- field: preparation
+  stated: paraffin-embedded left ventricle sections
+  terms: [preparation:paraffin_section]
+  qualifiers: {region: left ventricle}
+- field: preparation
+  stated: heart tissue (HT) lysates
+  terms: [preparation:lysate]
+  split:
+  - {words: heart tissue, field: platform}
+  note: The source of the lysate (mouse heart tissue) is platform content; the group's platform is not stated.
+- field: cell_types
+  stated: HEK293 cells
+  terms: [CL:1000497]
+  no_ontology_term: CL has no class for the HEK293 line (human embryonic kidney cells); kidney cell is the nearest broader class.
+  note: livinglit lookup cl 'kidney epithelial cell', 'HEK293'; follows the earlier mapping of the HEK293-derived 293FT line.
+- field: replating_coating
+  stated: precoated coverslips
+  flag:
+    kind: placeholder
+    note: The paper says only "12-mm precoated coverslips" and never names the coating, so no coating can be mapped; "coverslips" is platform content, already in platform. Re-read; if no coating is named, write "not stated".
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: heart weight and ventricle thickness
+  flag:
+    kind: several measures
+    note: One item holds heart weight and LV and RV wall thickness (three measures); split into one item per measure.
+- field: measure
+  stated: gross autopsy findings of the heart
+  flag:
+    kind: several measures
+    note: Table 2 holds age, height, heart weight, LV and RV thickness and four valve circumferences per case; split into one item per measure.
+- field: measure
+  stated: number of SUNDS cases carrying VCL missense variants
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: carries a VCL missense variant}
+- field: measure
+  stated: HH genotype frequency
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: VCL D841H HH genotype}
+  note: Values are counts of cases (2 of 120 against 0 of 909), the share of a cohort with a genotype.
+- field: measure
+  stated: minor allele frequency of H841
+  terms: [measure:allele_frequency]
+  qualifiers: {variant: VCL D841H}
+- field: measure
+  stated: H allele frequency
+  terms: [measure:allele_frequency]
+  qualifiers: {variant: VCL D841H}
+- field: measure
+  stated: D841H allele frequency
+  terms: [measure:allele_frequency]
+  qualifiers: {variant: VCL D841H, source: ExAC}
+- field: measure
+  stated: deviation of genotype frequencies from Hardy–Weinberg equilibrium
+  terms: [measure:hardy_weinberg_deviation]
+  qualifiers: {variant: VCL D841H}
+- field: measure
+  stated: colocalization of SCN5A and VCL at the intercalated disk
+  terms: [measure:staining_colocalisation]
+  qualifiers: {protein: SCN5A and VCL, region: intercalated disk}
+- field: measure
+  stated: co-immunoprecipitation of VCL and SCN5A
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: SCN5A and VCL}
+  note: Reciprocal pull-downs (SCN5A or VCL antibody), read as association present or unchanged; bait is left out because both proteins served as bait.
+- field: measure
+  stated: peak INa density
+  terms: [measure:current_density]
+  qualifiers: {current: INa, component: peak}
+- field: measure
+  stated: voltage of half-maximal activation (V1/2)
+  terms: [measure:voltage_dependent_activation]
+  qualifiers: {current: INa, parameter: V1/2}
+- field: measure
+  stated: voltage of half-maximal inactivation (V1/2)
+  terms: [measure:steady_state_inactivation]
+  qualifiers: {current: INa, parameter: V1/2}
+- field: measure
+  stated: late INa as a percentage of peak INa
+  terms: [measure:late_current]
+  qualifiers: {current: INa, expressed_as: normalised, normalised_to: peak INa}
+- field: measure
+  stated: fast time constant of recovery from inactivation (τf)
+  terms: [measure:recovery_from_inactivation_time_constant]
+  qualifiers: {current: INa, phase: fast}
+- field: measure
+  stated: slow time constant of recovery from inactivation (τS)
+  terms: [measure:recovery_from_inactivation_time_constant]
+  qualifiers: {current: INa, phase: slow}
+- field: measure
+  stated: fractional amplitude of the slow component of recovery (AS)
+  terms: [measure:recovery_from_inactivation_slow_fraction]
+  qualifiers: {current: INa}

@@ -1,0 +1,293 @@
+record: 2019_Xu
+formula_library_version: 97
+agent:
+  model: llm
+  instructions: formulas_v3
+
+derived:
+  # ------------------------------------------------------------ qRT-PCR, 2^-ddCt (Methods, Quantitative real-time PCR analysis)
+  F3D.fold_change: &ddct
+    item: F3D
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor:
+      quote: "The mRNA and miRNA relative expression was quantified by measuring the cycle threshold (Ct) values and standardized using the 2−ΔΔCt method relative to GAPDH"
+      where: "Methods, Quantitative real-time PCR analysis"
+    library:
+      formula: fold_change_from_ct
+      vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}
+    inputs: &ddct_inputs
+      ct: {not_stated: true, kind: per sample, note: "target Ct in the treated sample"}
+      cr: {not_stated: true, kind: per sample, note: "reference (GAPDH) Ct in the treated sample"}
+      c0t: {not_stated: true, kind: not stated, note: "target Ct in the calibrator (control group; which sample or mean is not stated)"}
+      c0r: {not_stated: true, kind: not stated, note: "reference Ct in the calibrator"}
+    aggregation: not stated
+    output: F3D.values.lats2_rel
+    note: "printed as % of the negative control: 45 % is a fold change of 0.45"
+  F1E.fold_change: &ddct_mirna
+    <<: *ddct
+    item: F1E
+    output: null
+    inputs:
+      <<: *ddct_inputs
+      cr: {not_stated: true, kind: per sample, note: "reference Ct: hU6 for miRNA ('hU6 (TIANGEN) was utilized as a control for normalization of miRNAs'), though the 2−ΔΔCt sentence says relative to GAPDH"}
+    note: "no values printed; the calibrator day is not stated"
+  S1B.fold_change:
+    <<: *ddct_mirna
+    item: S1B
+    note: "no values printed"
+  S5B_TNNI1.fold_change: &ddct_none
+    <<: *ddct
+    item: S5B_TNNI1
+    output: null
+    note: "no values printed"
+  S5B_TNNI3.fold_change: {<<: *ddct_none, item: S5B_TNNI3}
+  S5B_TNNT2.fold_change: {<<: *ddct_none, item: S5B_TNNT2}
+  S5B_MYH6.fold_change: {<<: *ddct_none, item: S5B_MYH6}
+  S5B_MYH7.fold_change: {<<: *ddct_none, item: S5B_MYH7}
+  S5B_MYL2.fold_change: {<<: *ddct_none, item: S5B_MYL2}
+  S5B_MYL4.fold_change: {<<: *ddct_none, item: S5B_MYL4}
+  S5B_MYL7.fold_change: {<<: *ddct_none, item: S5B_MYL7}
+  S5B_SCN5A.fold_change: {<<: *ddct_none, item: S5B_SCN5A}
+  S5B_KCNJ2.fold_change: {<<: *ddct_none, item: S5B_KCNJ2}
+  F3E.fold_change: {<<: *ddct_none, item: F3E}
+  F3I_AREG_mir.fold_change: {<<: *ddct_none, item: F3I_AREG_mir}
+  F3I_AREG_si.fold_change: {<<: *ddct_none, item: F3I_AREG_si}
+  F3I_CTGF_mir.fold_change: {<<: *ddct_none, item: F3I_CTGF_mir}
+  F3I_CTGF_si.fold_change: {<<: *ddct_none, item: F3I_CTGF_si}
+  F3I_CXCL5_mir.fold_change: {<<: *ddct_none, item: F3I_CXCL5_mir}
+  F3I_CXCL5_si.fold_change: {<<: *ddct_none, item: F3I_CXCL5_si}
+  F4E_CCND1.fold_change: {<<: *ddct_none, item: F4E_CCND1}
+  F4E_CDKN1.fold_change: {<<: *ddct_none, item: F4E_CDKN1}
+  F4E_TP53.fold_change: {<<: *ddct_none, item: F4E_TP53}
+  F4E_CCND2.fold_change: {<<: *ddct_none, item: F4E_CCND2}
+  F4E_CDK1.fold_change: {<<: *ddct_none, item: F4E_CDK1}
+  F4E_PTEN.fold_change: {<<: *ddct_none, item: F4E_PTEN}
+  F4E_PCNA.fold_change: {<<: *ddct_none, item: F4E_PCNA}
+  F4F_CCND1.fold_change: {<<: *ddct_none, item: F4F_CCND1}
+  F4F_CDKN1.fold_change: {<<: *ddct_none, item: F4F_CDKN1}
+  F4F_PTEN.fold_change: {<<: *ddct_none, item: F4F_PTEN}
+  F4F_TP53.fold_change: {<<: *ddct_none, item: F4F_TP53}
+  F4G.fold_change: {<<: *ddct_none, item: F4G}
+  S8A.fold_change: {<<: *ddct_none, item: S8A}
+  S8B.fold_change: {<<: *ddct_none, item: S8B}
+  S8C.fold_change: {<<: *ddct_none, item: S8C}
+  S8D.fold_change: {<<: *ddct_none, item: S8D}
+  S8E.fold_change: {<<: *ddct_none, item: S8E}
+
+  # ------------------------------------------------------------ luciferase activity as % of the negative control (Fig. 3C)
+  F3C_wt.relative_activity: &luc
+    item: F3C_wt
+    group: wt
+    formula: "r = a/b"
+    anchor:
+      quote: "Compared with cotransfection of the negative control with the WT-3 UTR, cotransfection of miR-302d mimics with WT-3 UTR, MT1 or MT2 resulted in 58.4, 75.1 and 74.1% luciferase activity"
+      where: "Results, miR-302d induced hESC-CM proliferation by inhibiting the LATS2 gene"
+    library:
+      formula: ratio_def
+      vars: {r: r, a: a, b: b}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "luciferase activity with miR-302d mimics and this construct (whether firefly was normalised to Renilla is not stated)"}
+      b: {not_stated: true, kind: not stated, note: "luciferase activity of the negative control with the WT 3' UTR, the stated reference for every construct"}
+    aggregation: not stated
+    alternatives:
+      - label: "denominator: negative control with the same construct"
+        note: "the usual design; the Results name the WT construct as the reference for all three"
+    output: F3C_wt.values.act_wt
+  F3C_mt1.relative_activity: {<<: *luc, item: F3C_mt1, group: mt1, output: F3C_mt1.values.act_mt1}
+  F3C_mt2.relative_activity: {<<: *luc, item: F3C_mt2, group: mt2, output: F3C_mt2.values.act_mt2}
+  F3C_mt1mt2.relative_activity: {<<: *luc, item: F3C_mt1mt2, group: mt1mt2, output: null, note: "no value printed"}
+
+  # ------------------------------------------------------------ percentages of counted CMs
+  F2D_mir.percent_NC: &pct
+    item: F2D_mir
+    group: NC
+    formula: "p = a/b"
+    anchor:
+      quote: "miR-302d transfection increased the percentage of EdU-positive hESC-CMs from 2.4 to 14.4%"
+      where: "Results, Overexpression of miRNA-302d was sufficient to induce proliferation of hPSC-CMs"
+    library:
+      formula: ratio_def
+      vars: {r: p, a: a, b: b}
+    inputs: &pct_inputs
+      a: {not_stated: true, kind: per sample, note: "EdU-positive CMs counted"}
+      b:
+        printed: "300"
+        unit: cells
+        anchor: {quote: "Approximately 300 cells were analyzed per replicate", where: "Fig. 2 legend (D)"}
+        kind: per sample
+        note: "printed as 'approximately 300' cells per replicate"
+    aggregation: not stated
+    output: F2D_mir.values.edu_NC
+  F2D_mir.percent_mir302d: {<<: *pct, group: mir302d, output: F2D_mir.values.edu_mir}
+  F2F_mir.percent_NC: &pct_ki
+    <<: *pct
+    item: F2F_mir
+    anchor:
+      quote: "The Ki-67-positive cells increased from 4.9 to 12.4% after miR-302d transfection"
+      where: "Results, Overexpression of miRNA-302d was sufficient to induce proliferation of hPSC-CMs"
+    inputs:
+      <<: *pct_inputs
+      a: {not_stated: true, kind: per sample, note: "Ki-67-positive CMs counted"}
+    output: F2F_mir.values.ki67_NC
+  F2F_mir.percent_mir302d: {<<: *pct_ki, group: mir302d, output: F2F_mir.values.ki67_mir}
+  S2B.percent_NC: &pct_s2
+    <<: *pct
+    item: S2B
+    anchor:
+      quote: "EdU-positive hiPSC-CMs increased from 2.6 to 5.7% after miR-302d transfection"
+      where: "Results, Overexpression of miRNA-302d was sufficient to induce proliferation of hPSC-CMs"
+    inputs:
+      <<: *pct_inputs
+      b:
+        printed: "300"
+        unit: cells
+        anchor: {quote: "Relative numbers of EdU-positive hiPSC-CMs treated with miRNA-302d mimics or negative control. Approximately 300 cells were analyzed per replicate", where: "Fig. S2 legend (B)", file: supp.pdf}
+        kind: per sample
+        note: "printed as 'approximately 300' cells per replicate"
+    output: S2B.values.edu_NC
+  S2B.percent_mir302d: {<<: *pct_s2, group: mir302d, output: S2B.values.edu_mir}
+  S5A_bi.percent_NC: &pct_bi
+    <<: *pct
+    item: S5A_bi
+    anchor:
+      quote: "we counted the proportion of binucleated and multinucleated cells [35]"
+      where: "Results, Overexpression of miRNA-302d was sufficient to induce proliferation of hPSC-CMs"
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "binucleated CMs counted (criterion by citation [35])"}
+      b:
+        printed: "500"
+        unit: cells
+        anchor: {quote: "approximately 500 cells were analyzed per replicate", where: "Fig. S5 legend (A)", file: supp.pdf}
+        kind: per sample
+        note: "printed as 'approximately 500' cells per replicate"
+    output: S5A_bi.values.bi_NC
+  S5A_bi.percent_mir302d: {<<: *pct_bi, group: mir302d, output: S5A_bi.values.bi_mir}
+
+  # ------------------------------------------------------------ "times higher" ratios of EdU percentages
+  F3F_si.fold: &times
+    item: F3F_si
+    formula: "r = a/b"
+    anchor:
+      quote: "The percentage of EdU-positive hiPSC-CMs in the si-LATS2 group was approximately two times higher than that in the control group"
+      where: "Results, miR-302d induced hESC-CM proliferation by inhibiting the LATS2 gene"
+    library:
+      formula: ratio_def
+      vars: {r: r, a: a, b: b}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "percentage of EdU-positive CMs, si-LATS2 (no value printed)"}
+      b: {not_stated: true, kind: per sample, note: "percentage of EdU-positive CMs, negative control (no value printed)"}
+    aggregation: not stated
+    alternatives:
+      - label: "'times higher' read as a relative change"
+        formula: "d = a/b - 1"
+        note: "relative_change_from_ratio: 'two times higher' would then be a ratio of 3"
+    output: F3F_si.values.edu_ratio
+  S6B.fold:
+    <<: *times
+    item: S6B
+    anchor:
+      quote: "the percentage of EdU-positive cells was approximately six times higher than that in the control group"
+      where: "Results, miR-302d induced hESC-CM proliferation by inhibiting the LATS2 gene"
+    alternatives:
+      - label: "'times higher' read as a relative change"
+        formula: "d = a/b - 1"
+        note: "relative_change_from_ratio: 'six times higher' would then be a ratio of 7"
+    output: S6B.values.edu_ratio
+
+  # ------------------------------------------------------------ DEG total (Fig. 4A)
+  F4A_degs.total:
+    item: F4A_degs
+    formula: "t = a + b"
+    anchor:
+      quote: "A total of 711 DEGs (q-value < 0.05) were identified, including 459 up-regulated genes and 252 down-regulated genes"
+      where: "Results, miR-302d overexpression influenced the expression of cell cycle-related genes in hESC-CMs"
+    library:
+      formula: sum_of_parts
+      vars: {t: t, a: a, b: b}
+    inputs:
+      a: {value: F4A_degs.values.degs_up, kind: constant}
+      b: {value: F4A_degs.values.degs_down, kind: constant}
+    output: F4A_degs.values.degs_total
+
+  # ------------------------------------------------------------ Fridericia-corrected FPD (Fig. S3A)
+  S3A.fpdc:
+    item: S3A
+    formula: "FPDc = FPD/RR**(1/3)"
+    anchor:
+      quote: "FPD was subsequently corrected (FPDc) using Fridericia's formula (FDP/3 RR, where RR = interspike interval)"
+      where: "Methods, Electrophysiology study"
+    library:
+      formula: fridericia_rate_correction
+      vars: {dcf: FPDc, dur: FPD, RR: RR}
+    inputs:
+      FPD: {not_stated: true, kind: per sample, note: "field potential duration; no values printed"}
+      RR: {item: S3B, kind: per sample, note: "interspike interval, taken as the beat period of S3B (no values printed)"}
+    aggregation: not stated
+    note: "printed as 'FDP/3 RR' with the root sign set apart in the text; read as FPD divided by the cube root of RR (Fridericia)"
+
+  # ------------------------------------------------------------ no formula
+  F2B.relative_number:
+    item: F2B
+    formula: not stated
+    anchor: not stated
+    no_formula: "'relative numbers' of hESC-CMs: what the counts are normalised to is not stated (presumably the negative control); no values printed"
+  F1D.fpkm:
+    item: F1D
+    formula: not stated
+    anchor: not stated
+    no_formula: "FPKM normalisation is named in the Methods ('normalized to fragments per kilobase of exon model per million mapped reads'), no library entry covers it, and no values are printed to check"
+
+assumptions:
+  F3D.fold_change: &ddct_assume
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F1E.fold_change: *ddct_assume
+  S1B.fold_change: *ddct_assume
+  S5B_TNNI1.fold_change: *ddct_assume
+  S5B_TNNI3.fold_change: *ddct_assume
+  S5B_TNNT2.fold_change: *ddct_assume
+  S5B_MYH6.fold_change: *ddct_assume
+  S5B_MYH7.fold_change: *ddct_assume
+  S5B_MYL2.fold_change: *ddct_assume
+  S5B_MYL4.fold_change: *ddct_assume
+  S5B_MYL7.fold_change: *ddct_assume
+  S5B_SCN5A.fold_change: *ddct_assume
+  S5B_KCNJ2.fold_change: *ddct_assume
+  F3E.fold_change: *ddct_assume
+  F3I_AREG_mir.fold_change: *ddct_assume
+  F3I_AREG_si.fold_change: *ddct_assume
+  F3I_CTGF_mir.fold_change: *ddct_assume
+  F3I_CTGF_si.fold_change: *ddct_assume
+  F3I_CXCL5_mir.fold_change: *ddct_assume
+  F3I_CXCL5_si.fold_change: *ddct_assume
+  F4E_CCND1.fold_change: *ddct_assume
+  F4E_CDKN1.fold_change: *ddct_assume
+  F4E_TP53.fold_change: *ddct_assume
+  F4E_CCND2.fold_change: *ddct_assume
+  F4E_CDK1.fold_change: *ddct_assume
+  F4E_PTEN.fold_change: *ddct_assume
+  F4E_PCNA.fold_change: *ddct_assume
+  F4F_CCND1.fold_change: *ddct_assume
+  F4F_CDKN1.fold_change: *ddct_assume
+  F4F_PTEN.fold_change: *ddct_assume
+  F4F_TP53.fold_change: *ddct_assume
+  F4G.fold_change: *ddct_assume
+  S8A.fold_change: *ddct_assume
+  S8B.fold_change: *ddct_assume
+  S8C.fold_change: *ddct_assume
+  S8D.fold_change: *ddct_assume
+  S8E.fold_change: *ddct_assume
+
+bounds:
+  - {item: F2D_mir, value: F2D_mir.values.edu_NC, formula: fraction_bounds}
+  - {item: F2D_mir, value: F2D_mir.values.edu_mir, formula: fraction_bounds}
+  - {item: F2F_mir, value: F2F_mir.values.ki67_NC, formula: fraction_bounds}
+  - {item: F2F_mir, value: F2F_mir.values.ki67_mir, formula: fraction_bounds}
+  - {item: S2B, value: S2B.values.edu_NC, formula: fraction_bounds}
+  - {item: S2B, value: S2B.values.edu_mir, formula: fraction_bounds}
+  - {item: S5A_bi, value: S5A_bi.values.bi_NC, formula: fraction_bounds}
+  - {item: S5A_bi, value: S5A_bi.values.bi_mir, formula: fraction_bounds}
+
+proposals: []

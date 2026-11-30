@@ -1,0 +1,462 @@
+record: 2017_Valarmathi
+vocabulary_version: 154
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms on existing terms
+- add_synonym:
+    id: cell_line:icell_cardiomyocytes
+    text: iCells
+    anchor: International (iCells; CDI, Madison, WI)
+- add_synonym:
+    id: CL:0000746
+    text: hiPSC-ECMs
+    anchor: embryonic cardiac myocytes (hiPSC-ECMs)
+- add_synonym:
+    id: pacing:spontaneous
+    text: spontaneously contracting
+    anchor: spontaneously contracting juxtaposed and coupled hiPSC-ECMs
+- add_synonym:
+    id: CHEBI:760509
+    text: hFGF-β
+    anchor: growth factor-beta (hFGF-β)
+- add_synonym:
+    id: supplements:neonatal_calf_serum
+    text: newborn calf serum
+    anchor: 5% newborn calf serum, NCS
+- add_synonym:
+    id: preparation:rna_extract
+    text: total cellular RNA
+    anchor: Total cellular RNA isolation from three independent CCC
+# ---------------------------------------------------------------- adopted fields
+- adopt:
+    field: treatment
+    id: CHEBI:174690
+    label: clenbuterol
+    lookup: livinglit lookup chebi 'clenbuterol' (exact label CHEBI:174690; the hydrochloride and enantiomers are separate entries, the paper names
+      neither)
+- adopt_own:
+    field: supplements
+    id: supplements:egf
+    label: epidermal growth factor
+    definition: Epidermal growth factor, a growth factor protein added routinely to the culture medium (here as part of an endothelial growth medium
+      kit).
+    scope: EGF as a routine medium component; not other growth factors (VEGF, VEGF165, bFGF, TGF-β1, R3-IGF-1, Long R3 IGF-1), not a whole
+      supplement kit (EGM-2MV) or unnamed growth factors, and not EGF varied as an exposure (treatment).
+    lookup: 'livinglit lookup chebi ''epidermal growth factor'' and ''EGF'': only EGF receptor antagonists and unrelated names; no entry for the
+      protein (treatment:egf is the same protein as a varied exposure)'
+    synonyms:
+    - text: hEGF
+      anchor: human epidermal growth factor (hEGF)
+- adopt_own:
+    field: supplements
+    id: supplements:r3_igf_1
+    label: R3-IGF-1
+    definition: A recombinant analogue of insulin-like growth factor I with arginine at position 3, named R3-IGF-1 without saying whether it is
+      the Long R3 form, used as a medium supplement.
+    scope: An IGF-1 analogue printed as R3-IGF-1; the Long R3 form when the source names it (Long R3 IGF-1), native IGF-1 is Insulin-like growth
+      factor I, and other growth factors (EGF, VEGF, bFGF, TGF-β1) and whole kits (EGM-2MV) have their own terms.
+    lookup: 'livinglit lookup chebi ''R3-IGF-1'' (nothing) and ''insulin-like growth factor'' (only Insulin-like growth factor I, CHEBI:80343,
+      the native protein); Long R3 IGF-1 (own term) has an N-terminal extension the paper does not name'
+    synonyms:
+    - text: R3-IGF-1
+      anchor: R3-insuling-like growth factor-1 (R3-IGF-1)
+# ---------------------------------------------------------------- own trees: platform and substrate
+- add_term:
+    field: platform
+    id: platform:collagen_cell_carrier
+    label: collagen cell carrier construct
+    parent: platform:engineered_3d
+    definition: Cells seeded from above onto a thin, pre-formed planar membrane of fibrillar collagen (the collagen cell carrier) fixed to the bottom
+      of a culture well.
+    scope: A seeded pre-formed collagen membrane; not cells cast in a hydrogel (ring, tissue between pillars or anchors, cast patch), not a porous
+      synthetic polymer mesh or a perfused porous scaffold, not a recellularized decellularized matrix and not a bioprinted tissue.
+    synonyms:
+    - text: collagen cell carrier
+      anchor: 3-D collagen cell carrier (CCC)
+- add_term:
+    field: substrate
+    id: substrate:collagen_membrane
+    label: planar collagen membrane
+    definition: A thin, pre-formed planar film of fibrillar collagen on which cells are seeded.
+    scope: A pre-formed planar collagen film; not a collagen I hydrogel cast from solution (collagen I hydrogel), not a porous collagen sponge (collagen
+      sponge) and not a thin collagen layer adsorbed onto another surface (collagen coating, type not stated).
+    qualifiers:
+      collagen_source:
+        dimension: text
+    synonyms:
+    - text: planar collagen scaffold
+      anchor: thin, and planar collagen scaffold
+# ---------------------------------------------------------------- measures
+- add_qualifier:
+    id: measure:endothelial_network_formation
+    name: region
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:acetylated_ldl_uptake
+    label: acetylated LDL uptake
+    definition: Whether cells take up fluorescently labelled acetylated low-density lipoprotein added to the medium, judged from images, as a test
+      of endothelial function.
+    scope: Uptake of labelled acetylated LDL; not uptake of added vesicles (exosome uptake), not fatty acid uptake and not staining of an endothelial
+      protein (protein staining).
+    dimension: categorical
+    qualifiers:
+      label:
+        dimension: text
+    synonyms:
+    - text: Dil-Ac-LDL uptake
+      anchor: prevascularized CCCs by Dil-Ac-LDL uptake assay
+- add_term:
+    field: measure
+    id: measure:mural_cell_vessel_investment
+    label: mural cell investment of vessels
+    definition: Whether smooth muscle or other mural cells (qualifier marker) attach to, wrap around or sheathe endothelial tubes or vessels in a construct,
+      judged from images.
+    scope: Qualitative coverage of vessels by mural cells; not a counted fraction of marker-positive vessels (marker-positive vessel fraction), not
+      formation of the endothelial network itself (endothelial network formation) and not lumens (lumen formation).
+    dimension: categorical
+    qualifiers:
+      marker:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:capillary_lining_cell_count
+    label: endothelial cells lining a capillary
+    definition: Number of endothelial cells that line one capillary in cross-section, counted in micrographs.
+    scope: Cells around one capillary's lumen; not lumens per construct, not vessel count density and not the presence of lumens (lumen formation).
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:heterocellular_mechanical_coupling
+    label: mechanical coupling of non-myocytes to cardiomyocytes
+    definition: Whether non-myocyte cells (qualifier cell_type) attach to adjacent cardiomyocytes and are deformed or moved by their contractions,
+      judged from live imaging.
+    scope: Mechanical linkage of another cell type to contracting cardiomyocytes; not electrical coupling (electrical coupling, measure not stated;
+      coupling time), not synchrony of beating within a culture (beating synchrony) and not single-cell shape (cell morphology).
+    dimension: categorical
+    qualifiers:
+      cell_type:
+        dimension: text
+# ---------------------------------------------------------------- standing keys for the measures this paper adds
+- standing_key:
+    measure: measure:acetylated_ldl_uptake
+    value:
+      must_match: [platform@1, cell_types, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:mural_cell_vessel_investment
+    value:
+      must_match: [platform@1, preparation, measure.marker, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.marker]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:capillary_lining_cell_count
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:heterocellular_mechanical_coupling
+    value:
+      must_match: [platform@1, preparation, pacing, measure.cell_type, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.cell_type]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: cell_types
+  stated: hCMVECs + hiPSC-ECMs + hMSCs
+  terms: [CL:0010008, CL:0000746, CL:0000134]
+  no_ontology_term: cardiac microvascular endothelial cell (hCMVECs); CL has cardiac endothelial cell and microvascular endothelial cell but not both
+  note: hCMVECs (human cardiac microvascular endothelial cells, Lonza) mapped to the nearest broader CL class, cardiac endothelial cell.
+- field: cell_types
+  stated: hCMVECs + hMSCs
+  terms: [CL:0010008, CL:0000134]
+  no_ontology_term: cardiac microvascular endothelial cell (hCMVECs)
+- field: cell_types
+  stated: hCMVECs
+  terms: [CL:0010008]
+  no_ontology_term: cardiac microvascular endothelial cell (hCMVECs)
+- field: endothelial_cell
+  stated: hCMVECs
+  terms: [CL:0010008]
+  no_ontology_term: cardiac microvascular endothelial cell (hCMVECs)
+- field: cm_medium
+  stated: complete myogenic medium
+  terms: [cm_medium:dmem]
+  qualifiers:
+    formulation: complete myogenic medium
+  note: Methods define complete myocyte medium as DMEM with 8% horse serum and 5% newborn calf serum, and the Fig. 11 legend names the same co-cultures
+    as cultured in complete myocyte medium; no synonym, as 'myogenic medium' names other media elsewhere.
+- field: cm_medium
+  stated: myocyte maintenance medium
+  terms: [cm_medium:icell_maintenance_medium]
+  note: The Fig. 7 legend reads 'myocyte maintenance medium (maintenance medium, iCell)'; the record marks a suspected error against the Methods'
+    DMEM medium, left to the reader. No synonym, as the words are generic.
+- field: preparation
+  stated: O-GTA-O-GTA-O method
+  terms: [preparation:fixed]
+  qualifiers:
+    fixative: O-GTA-O-GTA-O method
+  note: An osmium and glutaraldehyde/tannic acid fixation and conductive staining protocol for SEM (Hanaichi et al., 1986).
+- field: substrate
+  stated: bovine collagen type I
+  terms: [substrate:collagen_membrane]
+  qualifiers:
+    collagen_source: bovine collagen type I
+  note: The substrate is the collagen cell carrier, which the paper describes as a thin, planar scaffold of fibrillary bovine collagen type I (40
+    µm); not a hydrogel, so not collagen I hydrogel.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: hMSC surface marker immunophenotype
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: BD Stemflow human MSC panel (positive CD90/CD105/CD73; negative CD11B/CD19/CD34/CD45/HLA-DR)
+    population: hMSCs
+- field: measure
+  stated: spontaneous beating
+  terms: [measure:beating_presence]
+  qualifiers:
+    mode: spontaneous
+- field: measure
+  stated: PECAM1 immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: PECAM1
+- field: measure
+  stated: VE-cadherin immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: VE-cadherin
+- field: measure
+  stated: lectin immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: lectin
+  note: The paper lists lectin (Vector Laboratories) among its endothelium-associated stains; a lectin binds glycans rather than being an antibody
+    target.
+- field: measure
+  stated: VWF immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: VWF
+- field: measure
+  stated: laminin immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: laminin
+- field: measure
+  stated: α-SMA immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: α-SMA
+- field: measure
+  stated: desmin immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: desmin
+- field: measure
+  stated: cTnI immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: cTnI
+- field: measure
+  stated: α/β-MHC immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: α/β-MHC
+- field: measure
+  stated: Cx45 immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: Cx45
+- field: measure
+  stated: GATA4 immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: GATA4
+- field: measure
+  stated: BNP immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: BNP
+- field: measure
+  stated: N-cadherin immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: N-cadherin
+- field: measure
+  stated: cardiac MHC immunostaining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: cardiac MHC
+- field: measure
+  stated: connexin 45 and 43 immunostaining
+  flag:
+    kind: several measures
+    note: Staining of two proteins (connexin 45 and connexin 43) in one item; the reader should split it into one item per protein.
+- field: measure
+  stated: intercalated discs
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: N-cadherin or desmin
+    region: intercalated discs
+  note: Intercalated discs identified as N-cadherin- or desmin-stained lines crossing the fibres.
+- field: measure
+  stated: VWF and α-SMA co-localization
+  terms: [measure:staining_colocalisation]
+  qualifiers:
+    protein: VWF; α-SMA
+- field: measure
+  stated: endothelial cell organization
+  terms: [measure:histological_organisation]
+  qualifiers:
+    feature: endothelial cell organization
+  note: Cobble-stone sheets, column arrays and occasional capillaries of hCMVECs on whole CCCs by immunostaining.
+- field: measure
+  stated: myocyte organization
+  terms: [measure:histological_organisation]
+  qualifiers:
+    feature: myocyte organization
+  note: Strap-like striated cells in an aligned multilayered syncytium, by immunostaining.
+- field: measure
+  stated: microvascular network formation
+  terms: [measure:endothelial_network_formation]
+- field: measure
+  stated: microvascular network among myocytes
+  terms: [measure:endothelial_network_formation]
+  qualifiers:
+    region: between cardiac myocytes
+- field: measure
+  stated: smooth muscle investment of vessels
+  terms: [measure:mural_cell_vessel_investment]
+  qualifiers:
+    marker: α-SMA
+- field: measure
+  stated: smooth muscle cell wrapping of tubular structures
+  terms: [measure:mural_cell_vessel_investment]
+  note: Seen by SEM, without a marker.
+- field: measure
+  stated: endothelial cells lining capillary structures
+  terms: [measure:capillary_lining_cell_count]
+- field: measure
+  stated: endothelial cell junctions
+  terms: [measure:ultrastructure]
+  qualifiers:
+    feature: endothelial cell junctions
+- field: measure
+  stated: caveolae in endothelial cells
+  terms: [measure:ultrastructure]
+  qualifiers:
+    feature: caveolae in endothelial cells
+  note: The item carries a printed bound ('up to a quarter of the endothelial cells') under a categorical measure.
+- field: measure
+  stated: basal lamina
+  terms: [measure:ultrastructure]
+  qualifiers:
+    feature: basal lamina
+- field: measure
+  stated: cell ultrastructure
+  terms: [measure:ultrastructure]
+  qualifiers:
+    feature: cell ultrastructure
+- field: measure
+  stated: myofibril ultrastructure
+  terms: [measure:ultrastructure]
+  qualifiers:
+    feature: myofibril ultrastructure
+- field: measure
+  stated: myocyte–hMSC boundaries
+  terms: [measure:ultrastructure]
+  qualifiers:
+    feature: myocyte–hMSC boundaries
+- field: measure
+  stated: hMSC coupling to hiPSC-ECMs
+  terms: [measure:heterocellular_mechanical_coupling]
+  qualifiers:
+    cell_type: hMSCs
+- field: measure
+  stated: hMSC movement frequency relative to hiPSC-ECM contraction frequency
+  terms: [measure:beating_synchrony]
+  note: Whether GFP-hMSC movement follows the hiPSC-ECM contractions in the same co-culture, judged from live imaging.
+- field: measure
+  stated: hMSC cell shape
+  terms: [measure:cell_morphology]
+  qualifiers:
+    feature: hMSC cell shape
+- field: measure
+  stated: hMSC movement
+  terms: [measure:structure_motion]
+  qualifiers:
+    structure: whole hMSC
+  note: Random migration-related movement of hMSCs in hMSC-only CCCs, described without a number.
+- field: measure
+  stated: intracellular calcium spikes
+  terms: [measure:calcium_transient_presence]
+  note: Presence of calcium spikes in GFP-hMSCs coupled to hiPSC-ECMs.
+- field: measure
+  stated: intracellular calcium oscillations
+  terms: [measure:calcium_transient_presence]
+  note: Coupled GFP-hMSCs against hMSC-only controls with negligible oscillations.
+- field: measure
+  stated: PECAM1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PECAM1, expressed_as: fold}
+- field: measure
+  stated: KDR mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KDR, expressed_as: fold}
+- field: measure
+  stated: TIE1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TIE1, expressed_as: fold}
+- field: measure
+  stated: TEK mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TEK, expressed_as: fold}
+- field: measure
+  stated: VWF mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: VWF, expressed_as: fold}
+- field: measure
+  stated: MYH6 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold}
+- field: measure
+  stated: MYH7 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold}
+- field: measure
+  stated: ACTC1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACTC1, expressed_as: fold}
+- field: measure
+  stated: TNNI3 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3, expressed_as: fold}
+- field: measure
+  stated: GATA4 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GATA4, expressed_as: fold}
+- field: measure
+  stated: NPPA mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NPPA, expressed_as: fold}
+- field: measure
+  stated: NPPB mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NPPB, expressed_as: fold}
+- field: measure
+  stated: GJA1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJA1, expressed_as: fold}

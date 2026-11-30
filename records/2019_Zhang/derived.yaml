@@ -1,0 +1,373 @@
+record: 2019_Zhang
+formula_library_version: 44
+
+derived:
+
+  # ------------------------------------------------ Fig. 1C: the day-6 split into G+ and G−
+  F1bd_pct_Gminus_d6.complement:
+    item: F1bd_pct_Gminus_d6
+    group: culture
+    measure: "percentage of TBX5− (G−) cells"
+    formula: "c = 1 - f"
+    anchor: {quote: "~55% of cells were TBX5+ (G+), and the remaining 45% was TBX5− (G−)",
+             where: "Results, Generation of hiPSC TBX5Clover2/NKX2-5TagRFP dual reporter"}
+    library: {formula: complement_fraction, vars: {c: c, f: f}}
+    inputs:
+      f: {value: F1bd_pct_Gplus_d6.values.pct_gplus, kind: "per sample"}
+    output: F1bd_pct_Gminus_d6.values.pct_gminus
+    note: "'the remaining' names the complement of a two-way split (G+ or G−) of the day-6 culture."
+
+  # ------------------------------------------------ subtype percentages from the recorded cell counts
+  F2ab_subtypes_gprp.pct_ventricular:
+    item: F2ab_subtypes_gprp
+    group: gprp
+    measure: "percentage of CM subtypes"
+    formula: "p = v/(v + a)"
+    anchor: {quote: "Percentage of subtypes in G+R+ and non-sorted hiPSC-CMs. Numbers indicate the recorded cell number",
+             where: "Fig. 2B legend"}
+    library: {formula: part_of_whole, vars: {f: p, a: v, b: a}}
+    inputs:
+      v: {value: F2ab_subtypes_gprp.values.count_ventricular, kind: "per sample"}
+      a: {value: F2ab_subtypes_gprp.values.count_atrial, kind: "per sample"}
+    output: F2ab_subtypes_gprp.values.pct_ventricular
+    note: "Only ventricular and atrial APs were captured in G+R+ (Results), so the whole has two parts; 81 + 11 = 92 is the G+R+ n of Fig. 2O–Q."
+
+  F2cd_subtypes_gprp.pct_ventricular:
+    item: F2cd_subtypes_gprp
+    group: gprp
+    measure: "percentage of CM subtypes"
+    formula: "p = v/(v + a)"
+    anchor: {quote: "Percentage of subtypes in G+R+ and non-sorted hiPSC-CMs by patch clamp. Numbers indicate the recorded cell number",
+             where: "Fig. 2D legend"}
+    library: {formula: part_of_whole, vars: {f: p, a: v, b: a}}
+    inputs:
+      v: {value: F2cd_subtypes_gprp.values.count_ventricular, kind: "per sample"}
+      a: {not_stated: true, kind: "per sample",
+          note: "the G+R+ atrial cell count is printed in the Fig. 2D bar but was not legible to the record reader"}
+    output: F2cd_subtypes_gprp.values.pct_ventricular
+    note: "No nodal cells were identified in G+R+ by patch clamp (Results), so the whole has two parts."
+
+  F2mn_subtypes_gprm.pct_nodal:
+    item: F2mn_subtypes_gprm
+    group: gprm
+    measure: "percentage of CM subtypes"
+    formula: "p = nd/(nd + a + v)"
+    anchor: {quote: "Percentage of subtypes in G+R and GR+ hiPSC-CMs. Numbers indicate the recorded cell number",
+             where: "Fig. 2N legend", file: journal_version.pdf}
+    library: {formula: part_of_whole_three, vars: {f: p, k1: nd, k2: a, k3: v}}
+    inputs:
+      nd: {value: F2mn_subtypes_gprm.values.count_nodal, kind: "per sample"}
+      a: {value: F2mn_subtypes_gprm.values.count_atrial, kind: "per sample"}
+      v: {value: F2mn_subtypes_gprm.values.count_ventricular, kind: "per sample"}
+    output: F2mn_subtypes_gprm.values.pct_nodal
+    note: "46 + 9 + 3 = 58 is the G+R− n of Fig. 2O–Q."
+
+  F2mn_subtypes_gmrp.pct_atrial:
+    item: F2mn_subtypes_gmrp
+    group: gmrp
+    measure: "percentage of CM subtypes"
+    formula: "p = a/(a + v)"
+    anchor: {quote: "Percentage of subtypes in G+R and GR+ hiPSC-CMs. Numbers indicate the recorded cell number",
+             where: "Fig. 2N legend", file: journal_version.pdf}
+    library: {formula: part_of_whole, vars: {f: p, a: a, b: v}}
+    inputs:
+      a: {value: F2mn_subtypes_gmrp.values.count_atrial, kind: "per sample"}
+      v: {value: F2mn_subtypes_gmrp.values.count_ventricular, kind: "per sample"}
+    output: F2mn_subtypes_gmrp.values.pct_atrial
+    note: "Two categories are recorded for G−R+ (atrial, ventricular); 61 + 7 = 68 is the G−R+ n of Fig. 2O–Q."
+
+  F4q_arrhythmia.pct_arrhythmic:
+    item: F4q_arrhythmia
+    group: gmrp_vern
+    measure: "percentage of cells with arrhythmias"
+    formula: "p = k/N"
+    anchor: {quote: "Vernakalant also caused arrhythmias in 9% of G−R+ CMs but not in G+R+ CMs",
+             where: "Results, Application of lineage-specific CMs in precise drug testing"}
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {value: F4q_arrhythmia.values.count_arrhythmic, kind: "per sample"}
+      N: {printed: "47", unit: "cells", kind: "per sample",
+          anchor: {quote: "vernakalant, n = 47", where: "Fig. 4O–P legend", file: journal_version.pdf}}
+    output: F4q_arrhythmia.values.pct_arrhythmic
+    note: "The denominator is taken as the G−R+ vernakalant n of Fig. 4O–P; the legend of Fig. 4Q gives no n of its own."
+
+  # ------------------------------------------------ Fig. 4L–M: drug effects stated as % changes
+  F4l_apd50_gprm_iva1.pct_change:
+    item: F4l_apd50_gprm_iva1
+    measure: "APD50"
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "Ivabradine (1 μM) significantly prolonged APD50 by 38% in G+R− CMs",
+             where: "Results, Application of lineage-specific CMs in precise drug testing"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: "per sample", note: "mean APD50 of G+R− CMs with 1 μM ivabradine; plotted in Fig. 4L, not printed and not read (no points)"}
+      x0: {not_stated: true, kind: "per sample", note: "mean APD50 of G+R− CMs at baseline; plotted in Fig. 4L, not printed and not read"}
+    output: F4l_apd50_gprm_iva1.values.pct_change
+    note: "Baseline and drug groups are different cells (n 36 and 21), so the change can only be of group means."
+  F4l_apd70_gprm_iva1.pct_change:
+    item: F4l_apd70_gprm_iva1
+    measure: "APD70"
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "its effect on G+R− CMs was greater than G+R+ CMs (31% vs 21% in APD70, and 37% vs 29% in APD90)",
+             where: "Results, Application of lineage-specific CMs in precise drug testing"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: "per sample", note: "mean APD70, G+R− 1 μM ivabradine; plotted in Fig. 4L, not read"}
+      x0: {not_stated: true, kind: "per sample", note: "mean APD70, G+R− baseline; plotted in Fig. 4L, not read"}
+    output: F4l_apd70_gprm_iva1.values.pct_change
+  F4l_apd70_gprp_iva1.pct_change:
+    item: F4l_apd70_gprp_iva1
+    measure: "APD70"
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "its effect on G+R− CMs was greater than G+R+ CMs (31% vs 21% in APD70, and 37% vs 29% in APD90)",
+             where: "Results, Application of lineage-specific CMs in precise drug testing"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: "per sample", note: "mean APD70, G+R+ 1 μM ivabradine; plotted in Fig. 4L, not read"}
+      x0: {not_stated: true, kind: "per sample", note: "mean APD70, G+R+ baseline; plotted in Fig. 4L, not read"}
+    output: F4l_apd70_gprp_iva1.values.pct_change
+  F4l_apd90_gprm_iva1.pct_change:
+    item: F4l_apd90_gprm_iva1
+    measure: "APD90"
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "its effect on G+R− CMs was greater than G+R+ CMs (31% vs 21% in APD70, and 37% vs 29% in APD90)",
+             where: "Results, Application of lineage-specific CMs in precise drug testing"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: "per sample", note: "mean APD90, G+R− 1 μM ivabradine; plotted in Fig. 4L, not read"}
+      x0: {not_stated: true, kind: "per sample", note: "mean APD90, G+R− baseline; plotted in Fig. 4L, not read"}
+    output: F4l_apd90_gprm_iva1.values.pct_change
+  F4l_apd90_gprp_iva1.pct_change:
+    item: F4l_apd90_gprp_iva1
+    measure: "APD90"
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "its effect on G+R− CMs was greater than G+R+ CMs (31% vs 21% in APD70, and 37% vs 29% in APD90)",
+             where: "Results, Application of lineage-specific CMs in precise drug testing"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: "per sample", note: "mean APD90, G+R+ 1 μM ivabradine; plotted in Fig. 4L, not read"}
+      x0: {not_stated: true, kind: "per sample", note: "mean APD90, G+R+ baseline; plotted in Fig. 4L, not read"}
+    output: F4l_apd90_gprp_iva1.values.pct_change
+  F4m_beating_rate_gprm_iva1.pct_change:
+    item: F4m_beating_rate_gprm_iva1
+    measure: "beating rate"
+    formula: "s = (x0 - x)/x0"
+    anchor: {quote: "led to a concurrent reduction in beating rate to a greater extent (45%) in G+R− CMs than G+R+ CMs (20%)",
+             where: "Results, Application of lineage-specific CMs in precise drug testing"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: "per sample", note: "mean beating rate, G+R− 1 μM ivabradine; plotted in Fig. 4M, not read"}
+      x0: {not_stated: true, kind: "per sample", note: "mean beating rate, G+R− baseline; plotted in Fig. 4M, not read"}
+    output: F4m_beating_rate_gprm_iva1.values.pct_change
+  F4m_beating_rate_gprp_iva1.pct_change:
+    item: F4m_beating_rate_gprp_iva1
+    measure: "beating rate"
+    formula: "s = (x0 - x)/x0"
+    anchor: {quote: "led to a concurrent reduction in beating rate to a greater extent (45%) in G+R− CMs than G+R+ CMs (20%)",
+             where: "Results, Application of lineage-specific CMs in precise drug testing"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: "per sample", note: "mean beating rate, G+R+ 1 μM ivabradine; plotted in Fig. 4M, not read"}
+      x0: {not_stated: true, kind: "per sample", note: "mean beating rate, G+R+ baseline; plotted in Fig. 4M, not read"}
+    output: F4m_beating_rate_gprp_iva1.values.pct_change
+
+  # ------------------------------------------------ Fig. 1E: fold changes of 18S-normalised mRNA
+  F1e_TBX5.fold:
+    item: F1e_TBX5
+    measure: "TBX5 expression"
+    formula: "r = (Tg/Sg)/(Tr/Sr)"
+    anchor: {quote: "Relative mRNA levels were normalized to those of 18S mRNA in each reaction",
+             where: "STAR Methods, RNA extraction and qPCR", file: journal_version.pdf}
+    library: {formula: ratio_of_products, vars: {r: r, a1: Tg, b1: Sg, a2: Sr, b2: Tr}}
+    inputs:
+      Tg: {not_stated: true, kind: "per sample", note: "TBX5 mRNA in G+R+ / G+R−"}
+      Sg: {not_stated: true, kind: "per sample", note: "18S mRNA in the same reaction"}
+      Tr: {not_stated: true, kind: "not stated", note: "TBX5 mRNA in the reference the fold is taken against; the reference group is not stated"}
+      Sr: {not_stated: true, kind: "not stated", note: "18S mRNA of the reference"}
+    output: F1e_TBX5.values.fold_gprp_gprm
+    alternatives:
+      - {label: "2^-ΔΔCt (not stated; the Methods give no Ct formula)", formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"}
+    note: "'upregulated over 60-fold' names a fold change; the reference it is taken against is not stated. Printed as a lower bound."
+  F1e_NKX25.fold_gprp:
+    item: F1e_NKX25
+    group: gprp
+    measure: "NKX2-5 expression"
+    formula: "r = (Tg/Sg)/(Tr/Sr)"
+    anchor: {quote: "Relative mRNA levels were normalized to those of 18S mRNA in each reaction",
+             where: "STAR Methods, RNA extraction and qPCR", file: journal_version.pdf}
+    library: {formula: ratio_of_products, vars: {r: r, a1: Tg, b1: Sg, a2: Sr, b2: Tr}}
+    inputs:
+      Tg: {not_stated: true, kind: "per sample", note: "NKX2-5 mRNA in G+R+"}
+      Sg: {not_stated: true, kind: "per sample", note: "18S mRNA in the same reaction"}
+      Tr: {not_stated: true, kind: "not stated", note: "NKX2-5 mRNA in the reference; the reference group is not stated"}
+      Sr: {not_stated: true, kind: "not stated", note: "18S mRNA of the reference"}
+    output: F1e_NKX25.values.fold_gprp
+    alternatives:
+      - {label: "2^-ΔΔCt (not stated)", formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"}
+  F1e_NKX25.fold_gmrp:
+    item: F1e_NKX25
+    group: gmrp
+    measure: "NKX2-5 expression"
+    formula: "r = (Tg/Sg)/(Tr/Sr)"
+    anchor: {quote: "Relative mRNA levels were normalized to those of 18S mRNA in each reaction",
+             where: "STAR Methods, RNA extraction and qPCR", file: journal_version.pdf}
+    library: {formula: ratio_of_products, vars: {r: r, a1: Tg, b1: Sg, a2: Sr, b2: Tr}}
+    inputs:
+      Tg: {not_stated: true, kind: "per sample", note: "NKX2-5 mRNA in G−R+"}
+      Sg: {not_stated: true, kind: "per sample", note: "18S mRNA in the same reaction"}
+      Tr: {not_stated: true, kind: "not stated", note: "NKX2-5 mRNA in the reference; the reference group is not stated"}
+      Sr: {not_stated: true, kind: "not stated", note: "18S mRNA of the reference"}
+    output: F1e_NKX25.values.fold_gmrp
+    alternatives:
+      - {label: "2^-ΔΔCt (not stated)", formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"}
+  F1e_HCN4.fold:
+    item: F1e_HCN4
+    measure: "HCN4 expression"
+    formula: "r = (Tg/Sg)/(Tr/Sr)"
+    anchor: {quote: "Relative mRNA levels were normalized to those of 18S mRNA in each reaction",
+             where: "STAR Methods, RNA extraction and qPCR", file: journal_version.pdf}
+    library: {formula: ratio_of_products, vars: {r: r, a1: Tg, b1: Sg, a2: Sr, b2: Tr}}
+    inputs:
+      Tg: {not_stated: true, kind: "per sample", note: "HCN4 mRNA in G+R+ / G+R−"}
+      Sg: {not_stated: true, kind: "per sample", note: "18S mRNA in the same reaction"}
+      Tr: {not_stated: true, kind: "not stated", note: "HCN4 mRNA in the reference; the reference group is not stated"}
+      Sr: {not_stated: true, kind: "not stated", note: "18S mRNA of the reference"}
+    output: F1e_HCN4.values.fold_gprp_gprm
+    alternatives:
+      - {label: "2^-ΔΔCt (not stated)", formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"}
+
+  # ------------------------------------------------ ASAP2 AP amplitude, presented as −ΔF/F
+  F2p_ap_amplitude.dff:
+    item: F2p_ap_amplitude
+    measure: "AP amplitude (−ΔF/F)"
+    formula: "A = -(F - F0)/F0"
+    anchor: {quote: "ASAP2 data were presented as -DF/F", where: "STAR Methods, Lentiviral vector infection and optical imaging of ASAP2",
+             file: journal_version.pdf}
+    library: {formula: relative_decrease, vars: {s: A, x: F, x0: F0}}
+    inputs:
+      F: {not_stated: true, kind: "per sample", note: "ASAP2 fluorescence at the AP peak (ASAP2 dims on depolarisation)"}
+      F0: {not_stated: true, kind: "per sample", note: "resting (baseline) ASAP2 fluorescence; how F0 was taken is not stated"}
+    note: "ΔF written out as F − F0. No values are printed; Fig. 2P is bars only."
+  F4i_ap_amplitude.dff:
+    item: F4i_ap_amplitude
+    measure: "AP amplitude (−ΔF/F)"
+    formula: "A = -(F - F0)/F0"
+    anchor: {quote: "ASAP2 data were presented as -DF/F", where: "STAR Methods, Lentiviral vector infection and optical imaging of ASAP2",
+             file: journal_version.pdf}
+    library: {formula: relative_decrease, vars: {s: A, x: F, x0: F0}}
+    inputs:
+      F: {not_stated: true, kind: "per sample", note: "ASAP2 fluorescence at the AP peak"}
+      F0: {not_stated: true, kind: "per sample", note: "baseline ASAP2 fluorescence"}
+  S3h_ap_amplitude.dff:
+    item: S3h_ap_amplitude
+    measure: "AP amplitude (−ΔF/F)"
+    formula: "A = -(F - F0)/F0"
+    anchor: {quote: "ASAP2 data were presented as -DF/F", where: "STAR Methods, Lentiviral vector infection and optical imaging of ASAP2",
+             file: journal_version.pdf}
+    library: {formula: relative_decrease, vars: {s: A, x: F, x0: F0}}
+    inputs:
+      F: {not_stated: true, kind: "per sample", note: "ASAP2 fluorescence at the AP peak"}
+      F0: {not_stated: true, kind: "per sample", note: "baseline ASAP2 fluorescence"}
+
+  # ------------------------------------------------ Fig. S3A: MLC-2v+ share of cTnT+ cells
+  S3a_mlc2v.pct_gprp:
+    item: S3a_mlc2v
+    group: gprp
+    measure: "percentage of MLC-2v+ cells out of total cTnT+ cells"
+    formula: "p = m/c"
+    anchor: {quote: "Average percentage of MLC-2v+ cells out of total cTnT+ cells", where: "Fig. S3A legend",
+             file: NIHMS1523461-supplement-3.pdf}
+    library: {formula: ratio_def, vars: {r: p, a: m, b: c}}
+    inputs:
+      m: {not_stated: true, kind: "per sample", note: "MLC-2v+ cells per region of interest"}
+      c: {not_stated: true, kind: "per sample", note: "cTnT+ cells per region; whether the 1,385 analysed cells are all cTnT+ is not stated"}
+    aggregation: "mean of per-sample"
+    note: "'Average percentage' over 7 regions of interest: a mean of per-region ratios. No percentage is printed."
+  S3a_mlc2v.pct_ns:
+    item: S3a_mlc2v
+    group: ns
+    measure: "percentage of MLC-2v+ cells out of total cTnT+ cells"
+    formula: "p = m/c"
+    anchor: {quote: "Average percentage of MLC-2v+ cells out of total cTnT+ cells", where: "Fig. S3A legend",
+             file: NIHMS1523461-supplement-3.pdf}
+    library: {formula: ratio_def, vars: {r: p, a: m, b: c}}
+    inputs:
+      m: {not_stated: true, kind: "per sample", note: "MLC-2v+ cells per region of interest"}
+      c: {not_stated: true, kind: "per sample", note: "cTnT+ cells per region; whether the 933 analysed cells are all cTnT+ is not stated"}
+    aggregation: "mean of per-sample"
+
+  # ------------------------------------------------ Seahorse: OCR normalised to live cell count
+  SEA_basal_resp_basal.normalised: &sea_norm
+    item: SEA_basal_resp_basal
+    measure: "basal respiration (oxygen consumption rate)"
+    formula: "o = R/N"
+    anchor: {quote: "OCR was normalized to live cell count using a PrestoBlue dye", where: "STAR Methods, Seahorse extracellular metabolic-flux assay",
+             file: journal_version.pdf}
+    library: {formula: ratio_def, vars: {r: o, a: R, b: N}}
+    inputs:
+      R: {not_stated: true, kind: "per sample", note: "OCR of one well"}
+      N: {not_stated: true, kind: "per sample", note: "live cell count of the well (PrestoBlue)"}
+  SEA_max_resp_basal.normalised: {<<: *sea_norm, item: SEA_max_resp_basal, measure: "maximal respiration (oxygen consumption rate)"}
+  SEA_atp_basal.normalised: {<<: *sea_norm, item: SEA_atp_basal, measure: "ATP production (oxygen consumption rate)"}
+  SEA_basal_resp_pyr.normalised: {<<: *sea_norm, item: SEA_basal_resp_pyr}
+  SEA_max_resp_pyr.normalised: {<<: *sea_norm, item: SEA_max_resp_pyr, measure: "maximal respiration (oxygen consumption rate)"}
+  SEA_atp_pyr.normalised: {<<: *sea_norm, item: SEA_atp_pyr, measure: "ATP production (oxygen consumption rate)"}
+  SEA_basal_resp_pal.normalised: {<<: *sea_norm, item: SEA_basal_resp_pal}
+  SEA_max_resp_pal.normalised: {<<: *sea_norm, item: SEA_max_resp_pal, measure: "maximal respiration (oxygen consumption rate)"}
+  SEA_atp_pal.normalised: {<<: *sea_norm, item: SEA_atp_pal, measure: "ATP production (oxygen consumption rate)"}
+
+  # ------------------------------------------------ Seahorse: respiration parameters, method by reference only
+  SEA_basal_resp_basal.partition: &sea_part
+    item: SEA_basal_resp_basal
+    measure: "basal respiration (oxygen consumption rate)"
+    formula: "not stated"
+    anchor: {quote: "following instruction in the XF cell Mito Stress Test Kit User Guider", where: "STAR Methods, Seahorse extracellular metabolic-flux assay",
+             file: journal_version.pdf}
+    no_formula: "how basal respiration, maximal respiration and ATP production were computed from the OCR trace is stated only by reference to the kit's user guide (not a citation in the record)"
+  SEA_max_resp_basal.partition: {<<: *sea_part, item: SEA_max_resp_basal, measure: "maximal respiration (oxygen consumption rate)"}
+  SEA_atp_basal.partition: {<<: *sea_part, item: SEA_atp_basal, measure: "ATP production (oxygen consumption rate)"}
+  SEA_basal_resp_pyr.partition: {<<: *sea_part, item: SEA_basal_resp_pyr}
+  SEA_max_resp_pyr.partition: {<<: *sea_part, item: SEA_max_resp_pyr, measure: "maximal respiration (oxygen consumption rate)"}
+  SEA_atp_pyr.partition: {<<: *sea_part, item: SEA_atp_pyr, measure: "ATP production (oxygen consumption rate)"}
+  SEA_basal_resp_pal.partition: {<<: *sea_part, item: SEA_basal_resp_pal}
+  SEA_max_resp_pal.partition: {<<: *sea_part, item: SEA_max_resp_pal, measure: "maximal respiration (oxygen consumption rate)"}
+  SEA_atp_pal.partition: {<<: *sea_part, item: SEA_atp_pal, measure: "ATP production (oxygen consumption rate)"}
+
+assumptions: {}
+
+bounds:
+  - {item: F1bd_pct_Gplus_d6, value: F1bd_pct_Gplus_d6.values.pct_gplus, formula: fraction_bounds}
+  - {item: F1bd_pct_Gminus_d6, value: F1bd_pct_Gminus_d6.values.pct_gminus, formula: fraction_bounds}
+  - {item: F2ab_subtypes_gprp, value: F2ab_subtypes_gprp.values.pct_ventricular, formula: fraction_bounds}
+  - {item: F2cd_subtypes_gprp, value: F2cd_subtypes_gprp.values.pct_ventricular, formula: fraction_bounds}
+  - {item: F2mn_subtypes_gprm, value: F2mn_subtypes_gprm.values.pct_nodal, formula: fraction_bounds}
+  - {item: F2mn_subtypes_gmrp, value: F2mn_subtypes_gmrp.values.pct_atrial, formula: fraction_bounds}
+  - {item: F4b_corin_mlc2v, value: F4b_corin_mlc2v.values.pct_double_positive, formula: fraction_bounds}
+  - {item: F4f_pct_corin, value: F4f_pct_corin.values.pct_corinp, formula: fraction_bounds}
+  - {item: F4f_pct_corin, value: F4f_pct_corin.values.pct_corinm, formula: fraction_bounds}
+  - {item: F4q_arrhythmia, value: F4q_arrhythmia.values.pct_arrhythmic, formula: fraction_bounds}
+  - {item: S2c_WT1_positive, value: S2c_WT1_positive.values.pct_gprm_text, formula: fraction_bounds}
+  - {item: S2c_WT1_positive, value: S2c_WT1_positive.values.pct_gprm_figure, formula: fraction_bounds}
+  - {item: S2c_WT1_positive, value: S2c_WT1_positive.values.pct_epi_text, formula: fraction_bounds}
+  - {item: S2c_WT1_positive, value: S2c_WT1_positive.values.pct_epi_figure, formula: fraction_bounds}
+  - {item: S2e_cTnT, value: S2e_cTnT.values.pct_text, formula: fraction_bounds}
+  - {item: S2e_cTnT, value: S2e_cTnT.values.pct_figure, formula: fraction_bounds}
+  - {item: S2i_gprm_to_gprp, value: S2i_gprm_to_gprp.values.pct, formula: fraction_bounds}
+  - {item: S2i_gprm_to_gmrm, value: S2i_gprm_to_gmrm.values.pct, formula: fraction_bounds}
+  - {item: S3k_cd31, value: S3k_cd31.values.pct_gmrm, formula: fraction_bounds}
+  - {item: S3k_cd31, value: S3k_cd31.values.pct_ec, formula: fraction_bounds}
+
+proposals:
+  - formula: part_of_whole_three
+    kind: derived
+    statement: The share of one part in a whole made of three non-overlapping parts is the part divided by the sum of the three parts.
+    equations: ["f = k1/(k1 + k2 + k3)"]
+    variables: {f: dimensionless, k1: D, k2: D, k3: D, w: D}
+    assumes: ["w = k1 + k2 + k3"]
+    uses:
+      - {formula: ratio_def, subs: {r: f, a: k1, b: w}}
+      - {formula: sum_of_three_parts, subs: {t: w, a: k1, b: k2, c: k3}}
+    does_not_apply: a whole with a fourth part, or parts that overlap (the denominator is then not k1 + k2 + k3)
+    tests:
+      - {given: {k1: 2.0, k2: 1.0, k3: 1.0}, expect: {f: 0.5, w: 4.0}}
+      - {given: {k1: 2.0, k2: 1.0, k3: 1.0, w: 8.0}, does_not_apply: "a fourth part of 4 in the whole: 2/8, not 2/4"}

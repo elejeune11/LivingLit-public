@@ -1,0 +1,57 @@
+# Written by code from changes.yaml (version 61); never edited.
+formula: pooled_mean_two_groups
+kind: derived
+statement: The mean of two groups pooled is the n-weighted mean of the group means, m = (n1*m1 + n2*m2)/(n1 + n2).
+equations:
+- m = (n1*m1 + n2*m2)/(n1 + n2)
+variables:
+  m: D
+  m1: D
+  m2: D
+  n: count
+  n1: count
+  n2: count
+  S: D
+  S1: D
+  S2: D
+assumes:
+- S = S1 + S2
+- n = n1 + n2
+uses:
+- formula: mean_def
+  subs:
+    m: m
+    S: S
+    n: n
+- formula: mean_def
+  subs:
+    m: m1
+    S: S1
+    n: n1
+- formula: mean_def
+  subs:
+    m: m2
+    S: S2
+    n: n2
+does_not_apply: groups that share samples, or medians; an unweighted mean of the two group means
+tests:
+- given:
+    n1: 2.0
+    m1: 2.0
+    n2: 2.0
+    m2: 6.0
+  expect:
+    m: 4.0
+- given:
+    n1: 2.0
+    m1: 2.0
+    n2: 1.0
+    m2: 5.0
+  expect:
+    m: 3.0
+- given:
+    n1: 2.0
+    m1: 2.0
+    n2: 1.0
+    m2: 5.0
+  does_not_apply: 'unweighted mean of the means: (2 + 5)/2 = 3.5, not 3'

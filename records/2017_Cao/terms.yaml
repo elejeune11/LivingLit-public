@@ -1,0 +1,472 @@
+record: 2017_Cao
+vocabulary_version: 325
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context: platform, substrate, preparation
+- add_term:
+    field: platform
+    id: platform:nanostraw_membrane
+    label: nanostraw membrane
+    parent: platform:culture_2d
+    definition: Cells cultured on a porous polymer membrane from which hollow nanostraws protrude into the cells, with
+      a buffer chamber beneath through which cell contents can be sampled or cargo delivered.
+    scope: A flat membrane with protruding nanostraws for intracellular access; not a porous mesh insert without
+      nanostraws, not a nanopatterned or nanowrinkled surface (topography only) and not a bulging membrane device.
+    qualifiers:
+      nanostraw_diameter: {dimension: length}
+    synonyms:
+    - text: NS membrane
+      anchor: GFP-expressing CHO cells were cultured on the NS membrane
+- add_synonym:
+    id: substrate:polycarbonate
+    text: polycarbonate membrane
+    anchor: The NEX platform is based on a polycarbonate membrane
+- add_synonym:
+    id: preparation:lysate
+    text: lysed cells
+    anchor: from living cells (black bars) and from lysed cells (gray
+# ---------------------------------------------------------------- cell line, transgene
+- adopt_own:
+    field: cell_line
+    id: cell_line:cho
+    label: CHO
+    definition: Chinese hamster ovary cell line, named by the source without a sub-line (CHO-K1, CHO-S and others).
+    scope: A non-human (hamster) epithelial line used as a generic host cell; not an hiPSC line, not other non-human
+      lines (Vero, NIH 3T3, C2C12, H9c2), and not a named CHO sub-line.
+    lookup: "livinglit lookup cellosaurus 'CHO', 'CHO-K1', 'CHO cells', 'Chinese hamster ovary': no hit; the pinned
+      Cellosaurus index holds human lines only, and the source names no sub-line."
+- add_term:
+    field: transgene
+    id: transgene:gfap_promoter_egfp
+    label: GFAP-promoter eGFP reporter
+    parent: transgene:fluorescent_reporter
+    definition: Enhanced GFP expressed from the human GFAP promoter, so that green fluorescence marks astrocytes.
+    scope: An astrocyte GFAP-driven eGFP reporter; not GFP or RFP expressed on their own, not cell-type promoter
+      reporters for other cells (CDH5, αMHC), not knock-ins at an endogenous locus and not a fluorescent fusion protein.
+    synonyms:
+    - text: hGFAP::eGFP
+      anchor: Astrocytes were fluorescently labeled with a cell-specific reporter (hGFAP::eGFP)
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:extracted_protein_amount
+    label: protein amount extracted from living cells
+    parent: null
+    definition: Amount of a stated intracellular protein (qualifier protein) sampled out of living cells into an
+      extraction buffer, for example through nanostraws, without lysing them.
+    scope: Protein taken out of living cells by an intracellular sampling device; not a protein the cells secrete
+      into the medium (secreted protein level), not one released by damage (released protein level), and not the
+      protein still inside the cell.
+    dimension: mass
+    qualifiers:
+      protein: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:extracted_protein_concentration
+    label: concentration of a protein extracted from living cells
+    parent: measure:extracted_protein_amount
+    definition: Concentration in the extraction buffer of a stated intracellular protein (qualifier protein) sampled
+      out of living cells, for example by ELISA of the extract.
+    scope: A concentration in the extraction buffer; the parent is the amount (mass) extracted.
+    dimension: mass_per_volume
+- add_term:
+    field: measure
+    id: measure:intracellular_reporter_mass
+    label: mass of a fluorescent reporter inside a cell
+    parent: measure:reporter_fluorescence
+    definition: Mass of a fluorescent reporter protein (qualifier reporter) inside a cell, calculated from its
+      fluorescence intensity with a calibration curve.
+    scope: A reporter's in-cell amount in mass units from calibrated fluorescence; the parent is the fluorescence
+      signal itself.
+    dimension: mass
+- add_term:
+    field: measure
+    id: measure:cells_in_sampling_region
+    label: cells in a device sampling region
+    parent: measure:cells_per_field
+    definition: Number of cells within the defined active or sampling region of a culture device (qualifier
+      region_size).
+    scope: Cells counted in a device-defined region; not cells per microscope field of a tissue, and not
+      marker-positive cells per field.
+    dimension: dimensionless
+    qualifiers:
+      region_size: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:cells_accessed_by_sampling
+    label: cells accessed during intracellular sampling
+    parent: null
+    definition: Number or share of cells that show signs of being opened by an intracellular sampling device, such as
+      local dark spots of lost reporter fluorescence at open nanostraws.
+    scope: Cells showing access during sampling; not cell viability after sampling and not marker-positive cells.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:panel_detected_gene_count
+    label: number of genes detected in a targeted qPCR panel
+    parent: measure:detected_gene_count
+    definition: Number of genes of a targeted qPCR panel (qualifier gene_set) whose signal is detected in a sample.
+    scope: Detection within a chosen qPCR gene panel; not genes detected per sequencing library and not genes
+      retained for analysis (number of genes retained for analysis).
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:gene_criterion_count
+    label: number of genes meeting a criterion
+    parent: null
+    definition: Number or share of genes in a measured set that meet a stated criterion (qualifier criterion), such as
+      a level matching a reference sample or a level consistent over repeated samplings.
+    scope: A count of genes by a stated quality or agreement criterion; not differentially expressed genes, not genes
+      detected, and not proteins meeting a criterion.
+    dimension: dimensionless
+    qualifiers:
+      criterion: {dimension: text}
+      gene_set: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:transcript_length
+    label: mRNA length
+    parent: null
+    definition: Length of a gene's mRNA in nucleotides (qualifier gene).
+    scope: A property of the transcript; not a gene's expression level and not an RNA concentration.
+    dimension: dimensionless
+    qualifiers:
+      gene: {dimension: text}
+# ---------------------------------------------------------------- supplement re-map (vocabulary 325)
+- add_term:
+    field: preparation
+    id: preparation:dried_fixed_cells
+    label: fixed and dried cells for SEM
+    parent: preparation:fixed
+    definition: Cells fixed, dehydrated through an ethanol series and dried (for example by critical point drying) on
+      their substrate, then coated for scanning electron microscopy.
+    scope: Whole fixed cells dried for SEM, whose shape no longer shows the cells in culture; not a fixed sample imaged
+      hydrated (whole mount), not resin sections for TEM (resin-embedded ultrathin section), not paraffin sections,
+      cytospins or metaphase spreads, and not a cell-free dried material (dried material sample).
+    qualifiers:
+      drying: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:access_site_location
+    label: location of sampling access sites in cells
+    parent: measure:cells_accessed_by_sampling
+    definition: Where in each cell an intracellular sampling device opened the membrane, seen as local dark spots of
+      lost reporter fluorescence and marked on images.
+    scope: The positions of access sites within cells, shown on images; the parent counts the cells (or their share)
+      that show access.
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:device_feature_culture_integrity
+    label: integrity of a device feature after culture
+    parent: null
+    definition: Whether a feature of a culture device (qualifier feature), such as nanostraws or pillars, stays intact
+      after cells were cultured on it, judged from images.
+    scope: Survival of a device feature through culture with cells; not survival through demolding (integrity of a
+      device feature after demolding), not a construct keeping its shape on handling (shape retention of a construct
+      on handling) and not separation of a construct's chambers (integrity of separate compartments of a construct).
+    dimension: categorical
+    qualifiers:
+      feature: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:gene_product_localisation_confidence
+    label: confidence of a gene product's subcellular localisation
+    parent: null
+    definition: Confidence score, taken from annotation of where a gene's protein product is found, that the products of
+      a set of genes (qualifier gene_set) lie in a stated subcellular compartment (qualifier compartment).
+    scope: An annotation-based score for genes, not an imaged location; where a stained protein is seen is protein
+      subcellular localisation, and where an RNA is seen by in situ hybridisation is RNA subcellular localisation.
+    dimension: dimensionless
+    qualifiers:
+      compartment: {dimension: text}
+      gene_set: {dimension: text}
+- standing_key:
+    measure: measure:access_site_location
+    value:
+      must_match: [platform, cell_types, species, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:device_feature_culture_integrity
+    value:
+      must_match: [platform, measure.feature, cell_types, preparation]
+      may_vary: [cell_line, species]
+    direction:
+      must_match: [contrast, measure.feature]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:gene_product_localisation_confidence
+    value:
+      must_match: [measure.compartment, measure.gene_set]
+    direction:
+      must_match: [contrast, measure.compartment]
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:extracted_protein_amount
+    value:
+      must_match: [platform@1, preparation, cell_types, species, transgene, measure.protein, measure.expressed_as,
+        measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:extracted_protein_concentration
+    value:
+      must_match: [platform@1, preparation, cell_types, species, measure.protein, measure.expressed_as,
+        measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:intracellular_reporter_mass
+    value:
+      must_match: [platform@1, preparation, cell_types, species, transgene, measure.reporter, treatment, genotype,
+        disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.reporter]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cells_in_sampling_region
+    value:
+      must_match: [platform, measure.region_size, cell_types, species]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:cells_accessed_by_sampling
+    value:
+      must_match: [platform, cell_types, species, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:panel_detected_gene_count
+    value:
+      must_match: [preparation, cell_types, measure.gene_set]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.gene_set]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:gene_criterion_count
+    value:
+      must_match: [preparation, cell_types, measure.criterion, measure.gene_set, measure.expressed_as]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.criterion]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:transcript_length
+    value:
+      must_match: [measure.gene]
+    direction:
+      must_match: [contrast]
+mappings:
+# ---------------------------------------------------------------- context
+- field: transgene
+  stated: RFP plasmid
+  terms: [transgene:rfp]
+  qualifiers: {vector: plasmid}
+- field: time_point
+  stated: before sampling
+  flag:
+    kind: not a context
+    note: A relative time with no number; time_point takes a printed time or the state 'baseline'. Re-read Fig. 4 and
+      the text ('before sampling'); the paper's own label may fit 'baseline'.
+- field: time_point
+  stated: after sampling
+  flag:
+    kind: not a context
+    note: A relative time with no number; the Fig. 4 legend prints 'immediately after sampling'. Re-read and write a
+      printed time, or move the wording to the group label.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: cells in sampling region
+  terms: [measure:cells_in_sampling_region]
+- field: measure
+  stated: extracted GFP
+  terms: [measure:extracted_protein_amount]
+  qualifiers: {protein: GFP, expressed_as: normalised}
+  note: Fig. 2B values are normalised to the highest value in each run (record note); normalised_to left to the values.
+- field: measure
+  stated: extracted RFP
+  terms: [measure:extracted_protein_amount]
+  qualifiers: {protein: RFP, expressed_as: normalised}
+- field: measure
+  stated: extracted RFP mass
+  terms: [measure:extracted_protein_amount]
+  qualifiers: {protein: RFP, expressed_as: absolute}
+- field: measure
+  stated: GFP in extraction buffer
+  terms: [measure:extracted_protein_amount]
+  qualifiers: {protein: GFP}
+  note: The item carries an absolute mass (fg) and a percent of the amount lost; each value's unit sets expressed_as.
+- field: measure
+  stated: extraction yield
+  terms: [measure:extracted_protein_amount]
+  qualifiers: {protein: RFP, expressed_as: normalised, normalised_to: total cellular RFP}
+- field: measure
+  stated: HSP27 concentration
+  terms: [measure:extracted_protein_concentration]
+  qualifiers: {protein: HSP27}
+  note: HSP27 measured by ELISA in the nanostraw extraction buffer (pg/ml), not in the culture medium.
+- field: measure
+  stated: GFP in cell
+  terms: [measure:reporter_fluorescence]
+  qualifiers: {reporter: GFP, expressed_as: normalised}
+- field: measure
+  stated: RFP in cell
+  terms: [measure:reporter_fluorescence]
+  qualifiers: {reporter: RFP, expressed_as: normalised}
+- field: measure
+  stated: RFP mass in the cell
+  terms: [measure:intracellular_reporter_mass]
+  qualifiers: {reporter: RFP}
+- field: measure
+  stated: GFP in a cell
+  terms: [measure:intracellular_reporter_mass]
+  qualifiers: {reporter: GFP}
+- field: measure
+  stated: GFP lost from cells
+  terms: [measure:intracellular_reporter_mass]
+  qualifiers: {reporter: GFP}
+  note: The values are the before-minus-after difference of in-cell GFP mass (fg) and that difference as a percent.
+- field: measure
+  stated: normalized GFP
+  flag:
+    kind: several measures
+    note: The two-way ANOVA time factor covers both the extracted GFP and the in-cell GFP series; write one item per
+      measure or say which series the test refers to.
+- field: measure
+  stated: normalized RFP
+  flag:
+    kind: several measures
+    note: Used for the two-way ANOVA time factor over both RFP series and for Fig. 2C brackets that the record says
+      do not state whether they refer to the extracted or the in-cell series.
+- field: measure
+  stated: extracted GFP against GFP in cell
+  flag:
+    kind: several measures
+    note: Names two measures (extracted GFP and in-cell GFP) compared with each other; not one measure.
+- field: measure
+  stated: extracted RFP against RFP in cell
+  flag:
+    kind: several measures
+    note: Names two measures (extracted RFP and in-cell RFP) compared with each other; not one measure.
+- field: measure
+  stated: extracted and cellular GFP/RFP
+  flag:
+    kind: several measures
+    note: Names four series (extracted and cellular, GFP and RFP) in one value.
+- field: measure
+  stated: cells showing dark spots during sampling
+  terms: [measure:cells_accessed_by_sampling]
+- field: measure
+  stated: astrocyte morphology
+  terms: [measure:cell_morphology]
+  note: The cell type (astrocytes) is already in cell_types; no feature is named beyond overall morphology.
+- field: measure
+  stated: genes detected
+  terms: [measure:panel_detected_gene_count]
+  qualifiers: {gene_set: 48-gene qPCR panel}
+- field: measure
+  stated: mRNA signal
+  terms: [measure:panel_detected_gene_count]
+  qualifiers: {gene_set: 48-gene qPCR panel}
+  note: Negative control without electroporation showed no detectable signal on the qPCR panel.
+- field: measure
+  stated: genes accurately quantified
+  terms: [measure:gene_criterion_count]
+  qualifiers: {criterion: accurately quantified (no statistical difference from cell lysis), gene_set: 48-gene qPCR panel}
+- field: measure
+  stated: genes with consistent expression
+  terms: [measure:gene_criterion_count]
+  qualifiers: {criterion: highly consistent over 3 d, gene_set: 18 genes sampled daily}
+- field: measure
+  stated: CASQ2 mRNA ΔCt
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2, scale: ΔCt, normalised_to: GAPDH, expressed_as: normalised}
+- field: measure
+  stated: HCN4 mRNA ΔCt
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HCN4, scale: ΔCt, normalised_to: GAPDH, expressed_as: normalised}
+- field: measure
+  stated: PPARGC1A mRNA ΔCt
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PPARGC1A, scale: ΔCt, normalised_to: GAPDH, expressed_as: normalised}
+- field: measure
+  stated: RYR2 mRNA ΔCt
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2, scale: ΔCt, normalised_to: GAPDH, expressed_as: normalised}
+- field: measure
+  stated: SCL2A4 mRNA ΔCt
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCL2A4, scale: ΔCt, normalised_to: GAPDH, expressed_as: normalised}
+  note: Gene as printed (SCL2A4); the record labels it a suspected error.
+- field: measure
+  stated: TGFBR2 mRNA ΔCt
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TGFBR2, scale: ΔCt, normalised_to: GAPDH, expressed_as: normalised}
+- field: measure
+  stated: VCAM1 mRNA ΔCt
+  terms: [measure:gene_expression]
+  qualifiers: {gene: VCAM1, scale: ΔCt, normalised_to: GAPDH, expressed_as: normalised}
+- field: measure
+  stated: correlation of ΔCt between living cell extraction and cell lysis
+  terms: [measure:expression_profile_correlation]
+  qualifiers: {profile: ΔCt of the matched genes, reference: cell lysis}
+- field: measure
+  stated: mRNA size
+  terms: [measure:transcript_length]
+- field: measure
+  stated: Ct value
+  terms: [measure:gene_expression]
+  qualifiers: {scale: Ct}
+  note: The item (Fig. 6D) pools Ct values of 18 genes; the gene is not named per item.
+# ---------------------------------------------------------------- supplement re-map (vocabulary 325)
+- field: preparation
+  stated: dehydrated
+  terms: [preparation:dried_fixed_cells]
+  qualifiers: {fixative: 2% glutaraldehyde with 4% PFA, drying: critical point drying}
+  note: Methods, Sample Preparation for SEM; the record's word 'dehydrated' alone is too generic for a synonym.
+- field: measure
+  stated: ΔCt
+  terms: [measure:gene_expression]
+  qualifiers: {scale: ΔCt, expressed_as: normalised}
+  note: Fig. S8 heat map pools 48 genes (no gene per item); the legend says ΔCt then 'Ct level', colour scale 10–40.
+- field: measure
+  stated: RFP expression
+  terms: [measure:reporter_fluorescence_presence]
+  qualifiers: {reporter: RFP}
+  note: Onset of visible RFP after transfection, judged from images every 4 h; no intensity measured.
+- field: measure
+  stated: location of dark spots in cells
+  terms: [measure:access_site_location]
+- field: measure
+  stated: nanostraw integrity
+  terms: [measure:device_feature_culture_integrity]
+  qualifiers: {feature: nanostraws}
+- field: measure
+  stated: colocalization of MAP2 with hGFAP::eGFP
+  terms: [measure:staining_colocalisation]
+  qualifiers: {protein: 'MAP2; hGFAP::eGFP'}
+  note: MAP2 is immunostained and eGFP is the reporter's own fluorescence; overlap judged by eye.
+- field: measure
+  stated: degree of confidence of plasma membrane localization
+  terms: [measure:gene_product_localisation_confidence]
+  qualifiers: {compartment: plasma membrane, gene_set: 48-gene qPCR panel}
+- field: measure
+  stated: degree of confidence of subcellular localization
+  terms: [measure:gene_product_localisation_confidence]
+  qualifiers: {gene_set: 48-gene qPCR panel}
+  note: One item spans 11 compartments shown (legend says 12); compartment left out, as for the pooled heat maps.

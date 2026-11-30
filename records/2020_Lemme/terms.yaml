@@ -1,0 +1,550 @@
+record: 2020_Lemme
+vocabulary_version: 82
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+
+  # ---------------------------------------------------------------- a field for the rhythm state
+  - add_field:
+      name: rhythm
+      kind: terms
+      scope: >-
+        The heart-rhythm state of the tissue during the measurement (spontaneous baseline rhythm, an
+        induced tachycardia or other sustained arrhythmia, and which phase of it was measured). The
+        stimulus that drives or induces beats goes to pacing; a time within the experiment, such as
+        "1.5 min after induction", goes to time_point, which is a quantity and holds no words.
+
+  # ---------------------------------------------------------------- context
+  - adopt_own:
+      field: cell_line
+      id: cell_line:ukei1
+      label: UKEi1
+      definition: >-
+        The hiPSC control line the Eschenhagen lab calls UKEi1, expanded in FTDA medium and used here
+        for all engineered heart tissues.
+      scope: >-
+        Use for the line a paper names UKEi1 without a clone suffix; not for the Cellosaurus-listed
+        UKEi001/UKEi002/UKEi003 clones, and not for any other lab's control or patient line.
+      lookup: >-
+        Searched the pinned Cellosaurus release for "UKEi1" (no hit) and for "UKEi" (UKEi001-A,
+        UKEi001-B, UKEi001-C, UKEi002-A…, UKEi003-A…, UKEi070-A and clones); the paper names only
+        "UKEi1", with no clone suffix, so no single accession can be matched to it.
+      synonyms:
+        - text: UKEi1
+          anchor: "Expansion of a hiPSC control cell line (UKEi1) was performed in FTDA medium as recently described"
+
+  - adopt:
+      field: treatment
+      id: CHEBI:43679
+      label: 4-[3-(4-benzylpiperidin-1-yl)propanoyl]-7-methoxy-2,3,4,5-tetrahydro-1,4-benzothiazepine
+      lookup: >-
+        Searched the pinned ChEBI release for "JTV-519" and "K201" (no hit) and then for
+        "1,4-benzothiazepine"; CHEBI:43679 is the systematic name of JTV-519
+        (4-[3-(4-benzylpiperidin-1-yl)propionyl]-7-methoxy-2,3,4,5-tetrahydro-1,4-benzothiazepine).
+      synonyms:
+        - text: JTV-519
+          anchor: "ivabradine (1 µmol/L), flecainide (1 µmol/L), JTV-519 (1 µmol/L), SEA0400 (10 µmol/L) and E-4031 (1 µmol/L)"
+
+  - add_synonym:
+      id: hipsc_medium:ftda
+      field: hipsc_medium
+      text: FTDA
+      anchor: "Expansion of a hiPSC control cell line (UKEi1) was performed in FTDA medium as recently described"
+
+  - add_synonym:
+      id: preparation:intact_tissue
+      field: preparation
+      text: EHT
+      anchor: "EHTs were cultured with EHT medium that contains DMEM, heat-inactivated horse serum (10% (vol/vol)), penicillin/streptomycin (1% (vol/vol)), aprotinin (0.1% (wt/vol); 33 µg/ml), and insulin (0.1% (wt/vol); 10 µg/ml)."
+
+  - add_term:
+      field: transgene
+      id: transgene:chr2
+      label: channelrhodopsin-2
+      parent: transgene:optogenetic_actuator
+      definition: >-
+        The light-gated cation channel channelrhodopsin-2, introduced so that blue light depolarises
+        the cells; the point variant and the vector are qualifiers.
+      scope: >-
+        Channelrhodopsin-2 and its point variants (H134R and others); not the oChIEF-tdTomato
+        construct, and not a fluorescent reporter or indicator carried alone.
+      qualifiers:
+        variant: {dimension: text}
+      synonyms:
+        - text: ChR2
+          anchor: "Blue LEDs were used for the optical pacing of ChR2 transduced EHTs."
+
+  - add_qualifier:
+      id: pacing:optical_pacing
+      name: protocol
+      dimension: text
+
+  # ---------------------------------------------------------------- measures
+  - add_term:
+      field: measure
+      id: measure:repolarisation_fraction
+      label: repolarisation fraction
+      parent: measure:action_potential
+      dimension: dimensionless
+      definition: >-
+        The share of the action potential spent in late repolarisation, the difference between two
+        repolarisation durations divided by the longer one, such as (APD90−APD50)/APD90.
+      scope: >-
+        A difference of action potential durations divided by a duration, used to class ventricular-
+        from atrial-like cells; not a ratio of two such differences (ratio of late to early
+        repolarisation duration), not one duration divided by another (ratio of action potential
+        durations), and not a duration, amplitude, rise time or velocity.
+      synonyms:
+        - text: repolarization fraction
+          anchor: "HiPSC-CMs used in this study for EHT casting were predominantly ventricular-like CMs characterized by a repolarization fraction of 0.22 ± 0.01 (n = 13 EHTs)."
+
+  - add_term:
+      field: measure
+      id: measure:diastolic_depolarisation_rate
+      label: diastolic depolarisation rate
+      parent: measure:action_potential
+      dimension: voltage_rate
+      definition: >-
+        The rate at which the membrane potential drifts upward during diastole, the slope of phase 4
+        between the end of repolarisation and the next upstroke.
+      scope: >-
+        The phase-4 slope between beats; not the upstroke velocity of the action potential, not the
+        take-off or resting potential, and not a duration or a beat rate.
+      synonyms:
+        - text: diastolic depolarization
+          anchor: "One phase association demonstrated a weak correlation between diastolic depolarization and cycle length (R 2=0.27)."
+
+  - add_term:
+      field: measure
+      id: measure:effective_refractory_period
+      label: effective refractory period
+      dimension: time
+      definition: >-
+        The longest coupling interval between a driving stimulus and a premature stimulus that still
+        fails to produce a propagated response, at a stated basic cycle length.
+      scope: >-
+        The interval over which a premature stimulus cannot capture; not the action potential
+        duration, not the shortest captured pacing cycle length and not the maximum capture rate.
+
+  - add_term:
+      field: measure
+      id: measure:optical_pacing_threshold_irradiance
+      label: optical pacing threshold irradiance
+      dimension: irradiance
+      definition: >-
+        The lowest light intensity, at a stated pulse duration, that still couples a beat or action
+        potential in cells carrying an optogenetic actuator.
+      scope: >-
+        The strength of a light stimulus needed to excite; not the strength of an electrical stimulus
+        (excitation threshold), and not the highest rate still followed (maximum capture rate).
+
+  - add_term:
+      field: measure
+      id: measure:arrhythmia_episode_duration
+      label: duration of arrhythmia episodes
+      dimension: time
+      definition: >-
+        How long a sustained arrhythmia episode, such as an induced tachycardia, lasts from its
+        induction until it stops.
+      scope: >-
+        The length in time of an arrhythmia episode; not how often an arrhythmia occurs (arrhythmia
+        incidence), not the cycle length within the episode (inter-beat interval) and not whether an
+        intervention ends it (arrhythmia termination).
+
+  - add_term:
+      field: measure
+      id: measure:arrhythmia_termination
+      label: arrhythmia termination
+      dimension: categorical
+      definition: >-
+        Whether an intervention applied during a sustained arrhythmia ends it and restores the
+        previous rhythm.
+      scope: >-
+        Whether an episode already running is stopped; not whether an arrhythmia can be induced
+        (arrhythmia incidence) and not how long an episode lasts without intervention (duration of
+        arrhythmia episodes).
+      synonyms:
+        - text: tachycardia termination
+          anchor: "Burst pacing and blue light illumination showed maximum tachycardia termination efficiency."
+
+  - add_term:
+      field: measure
+      id: measure:arrhythmia_termination_efficacy
+      label: arrhythmia termination efficacy
+      parent: measure:arrhythmia_termination
+      dimension: dimensionless
+      definition: >-
+        The share of sustained arrhythmia episodes that a stated intervention ends.
+      scope: >-
+        A share of episodes terminated; whether one episode was terminated at all stays on the parent
+        term.
+
+  - add_synonym:
+      id: measure:inter_beat_interval
+      field: measure
+      text: cycle length
+      anchor: "Mean values of cycle length and duration of tachycardia episodes."
+
+  - add_synonym:
+      id: measure:arrhythmia_episode_duration
+      field: measure
+      text: duration of tachycardia episodes
+      anchor: "Mean values of cycle length and duration of tachycardia episodes."
+
+  # ---------------------------------------------------------------- standing keys for the new measures
+  - standing_key:
+      measure: measure:repolarisation_fraction
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:diastolic_depolarisation_rate
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, treatment,
+                     genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:effective_refractory_period
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, treatment,
+                     genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:optical_pacing_threshold_irradiance
+      value:
+        must_match: [platform@1, preparation, temperature, transgene, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:arrhythmia_episode_duration
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, treatment,
+                     genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:arrhythmia_termination
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:arrhythmia_termination_efficacy
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+
+  # ---------------------------------------------------------------- context
+  - field: substrate
+    stated: "fibrinogen + thrombin"
+    terms: [substrate:fibrin_hydrogel]
+    note: "thrombin is the enzyme that polymerises the fibrinogen into the fibrin gel, not a second substrate."
+
+  - field: dissociation_reagent
+    stated: "collagenase II"
+    terms: [dissociation_reagent:collagenase]
+    qualifiers: {type: "II"}
+
+  - field: transgene
+    stated: "ChR2 (H134R) lentivirus"
+    terms: [transgene:chr2]
+    qualifiers: {variant: "H134R", vector: "lentivirus"}
+
+  - field: preparation
+    stated: "freshly dissociated live cells"
+    terms: [preparation:dissociated_cells, preparation:live_cells]
+
+
+  - field: preparation
+    stated: "EHT lysate"
+    terms: [preparation:lysate]
+
+  - field: preparation
+    stated: "total RNA extract"
+    terms: [preparation:rna_extract]
+
+  - field: measurement_medium
+    stated: "EHT medium"
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: "EHT medium (DMEM with horse serum, penicillin/streptomycin, aprotinin and insulin)"}
+
+  - field: measurement_medium
+    stated: "Tetraethylammonium-chloride bath solution"
+    terms: [measurement_medium:extracellular_solution]
+    note: "the patch-clamp bath: tetraethylammonium-chloride 120, CsCl 10, HEPES 10, CaCl2 2, MgCl2 1, glucose 20 mM."
+
+  - field: pacing
+    stated: "optical interval pacing"
+    terms: [pacing:optical_pacing]
+    qualifiers: {protocol: "interval pacing: 15 s bursts at 3 Hz separated by 15 s without pacing, for 3 weeks"}
+
+  - field: pacing
+    stated: "optical interval pacing + field stimulation"
+    terms: [pacing:optical_pacing, pacing:field_stimulation]
+    qualifiers: {protocol: "chronic interval pacing: 15 s bursts at 3 Hz separated by 15 s; action potentials then elicited by field stimulation"}
+
+  - field: pacing
+    stated: "continuous optical tachypacing"
+    terms: [pacing:optical_pacing]
+    qualifiers: {protocol: "continuous tachypacing at 3 Hz"}
+
+  - field: pacing
+    stated: "electrical burst pacing"
+    terms: [pacing:electrical_pacing]
+    qualifiers: {protocol: "burst pacing (20 Hz, 500 ms) to induce tachycardia"}
+
+  - field: pacing
+    stated: "burst pacing"
+    terms: [pacing:electrical_pacing]
+    qualifiers: {protocol: "burst pacing (CL 50 ms, 100-200 ms) to terminate tachycardia"}
+
+  - field: pacing
+    stated: "illumination with blue light"
+    terms: [pacing:optical_pacing]
+    qualifiers: {protocol: "continuous blue light for 500 ms at 0.3 mW/mm2, to terminate tachycardia"}
+
+  # ---------------------------------------------------------------- time_point: rhythm states in a quantity field
+  - field: time_point
+    stated: "tachycardia episode"
+    flag:
+      kind: not a context
+      note: >-
+        Names the rhythm the tissue was in, not a time within the experiment, and time_point is a
+        quantity field that holds no words; the new field rhythm is where it belongs.
+    split: [{words: "tachycardia episode", field: rhythm}]
+
+  - field: time_point
+    stated: "basal rate"
+    flag:
+      kind: not a context
+      note: >-
+        The spontaneous rhythm before tachycardia induction, a rhythm state rather than a time;
+        time_point is a quantity field.
+    split: [{words: "basal rate", field: rhythm}]
+
+  - field: time_point
+    stated: "spontaneous activity"
+    flag:
+      kind: not a context
+      note: "A rhythm state (spontaneous beating), not a time within the experiment."
+    split: [{words: "spontaneous activity", field: rhythm}]
+
+  - field: time_point
+    stated: "tachycardia"
+    flag:
+      kind: not a context
+      note: "A rhythm state, not a time within the experiment."
+    split: [{words: "tachycardia", field: rhythm}]
+
+  - field: time_point
+    stated: "during a stable tachycardia"
+    flag:
+      kind: not a context
+      note: "A rhythm state (a sustained tachycardia under way), not a time within the experiment."
+    split: [{words: "during a stable tachycardia", field: rhythm}]
+
+  - field: time_point
+    stated: "after tachycardia induction"
+    flag:
+      kind: not a context
+      note: >-
+        A time stated in words with no number or unit, so it cannot be a quantity; the phase of the
+        episode belongs in rhythm, and the record reader may be able to print a time instead.
+    split: [{words: "after tachycardia induction", field: rhythm}]
+
+  - field: time_point
+    stated: "the end of tachycardia"
+    flag:
+      kind: not a context
+      note: >-
+        A time stated in words with no number or unit, so it cannot be a quantity; the phase of the
+        episode belongs in rhythm.
+    split: [{words: "the end of tachycardia", field: rhythm}]
+
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: "percentage of cardiac troponin-T (cTnT)-positive cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cardiac troponin T (cTnT)", population: "hiPSC-CMs used for EHT casting"}
+
+  - field: measure
+    stated: "percentage of ChR2-YFP positive cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "ChR2-YFP", population: "cells within the EHT"}
+
+  - field: measure
+    stated: "fraction of EHTs that formed functional contracting tissues"
+    terms: [measure:beating_construct_fraction]
+    qualifiers: {mode: "spontaneous contraction after casting"}
+
+  - field: measure
+    stated: "ChR2 localization"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "ChR2", region: "sarcolemma"}
+
+  - field: measure
+    stated: "capture of optical pacing"
+    terms: [measure:pacing_entrainment]
+
+  - field: measure
+    stated: "force"
+    terms: [measure:twitch_force]
+
+  - field: measure
+    stated: "TTP-80%"
+    terms: [measure:contraction_time_to_peak]
+    qualifiers: {level: "TTP-80%"}
+
+  - field: measure
+    stated: "RT80%"
+    terms: [measure:relaxation_time]
+    qualifiers: {level: "RT80%"}
+
+  - field: measure
+    stated: "take-off potential (TOP)"
+    terms: [measure:takeoff_potential]
+
+
+  - field: measure
+    stated: "action potential amplitude (APA)"
+    terms: [measure:action_potential_amplitude]
+
+  - field: measure
+    stated: "APD90"
+    terms: [measure:rate_corrected_apd]
+    qualifiers: {level: "APD90"}
+    note: "all APD parameters in this paper were corrected for beating rate with Bazett correction."
+
+  - field: measure
+    stated: "effective refractory period (ERP)"
+    terms: [measure:effective_refractory_period]
+
+  - field: measure
+    stated: "fraction of EHTs in which tachycardia could be induced"
+    terms: [measure:arrhythmia_incidence]
+    qualifiers: {outcome: "sustained tachycardia induced by burst pacing", counted: "EHTs"}
+
+  - field: measure
+    stated: "cycle length variability"
+    terms: [measure:beat_to_beat_variability]
+    qualifiers: {of_measure: "cycle length", statistic: "standard deviation of 50 consecutive beats"}
+
+  - field: measure
+    stated: "correlation between diastolic depolarization and cycle length"
+    terms: [measure:between_measure_correlation]
+    qualifiers: {measures: "diastolic depolarisation rate and cycle length"}
+
+  - field: measure
+    stated: "HCN4 mRNA level"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "HCN4"}
+
+  - field: measure
+    stated: "SLC8A1 mRNA level"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "SLC8A1"}
+
+  - field: measure
+    stated: "CACNA1C mRNA level"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "CACNA1C"}
+
+  - field: measure
+    stated: "CASQ2 mRNA level"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "CASQ2"}
+
+  - field: measure
+    stated: "KCNJ3 mRNA level"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCNJ3"}
+
+  - field: measure
+    stated: "KCNJ5 mRNA level"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCNJ5"}
+
+  - field: measure
+    stated: "SCN5A mRNA level"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "SCN5A"}
+
+  - field: measure
+    stated: "KCNH2 mRNA level"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCNH2"}
+
+  - field: measure
+    stated: "KCNQ1 mRNA level"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCNQ1"}
+
+  - field: measure
+    stated: "mRNA levels of genes involved in hypertrophy"
+    flag:
+      kind: several measures
+      note: >-
+        One value for the expression of several genes, none of them named; each gene is its own
+        measure and the paper names them only in Supplementary Figure S6.
+
+  - field: measure
+    stated: "L-type Ca2+ current density"
+    terms: [measure:current_density]
+    qualifiers: {current: "L-type Ca2+ current (ICaL)", test_potential: "+10 mV"}
+
+  - field: measure
+    stated: "CASQ2 protein level"
+    terms: [measure:protein_level]
+    qualifiers: {protein: "CASQ2"}
+
+  - field: measure
+    stated: "CASQ2 immunofluorescence"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "CASQ2", region: "whole-mount EHT"}
+
+  - field: measure
+    stated: "SERCA protein level"
+    terms: [measure:protein_level]
+    qualifiers: {protein: "SERCA"}
+
+  - field: measure
+    stated: "NCX protein level"
+    terms: [measure:protein_level]
+    qualifiers: {protein: "NCX"}
+
+  - field: measure
+    stated: "phospho-CaMKII (Thr286) protein level"
+    terms: [measure:protein_level]
+    qualifiers: {protein: "phospho-CaMKII (Thr286)"}
+
+  - field: measure
+    stated: "tachycardia termination efficacy"
+    terms: [measure:arrhythmia_termination_efficacy]

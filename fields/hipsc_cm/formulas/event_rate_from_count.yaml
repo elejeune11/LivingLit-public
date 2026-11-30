@@ -1,0 +1,34 @@
+# Written by code from changes.yaml (version 94); never edited.
+formula: event_rate_from_count
+kind: derived
+statement: N evenly counted events in a time window T have a mean period P = T/N, so their frequency is f = 1/P = N/T.
+equations:
+- f = N/T
+variables:
+  f: frequency
+  N: count
+  T: time
+  P: time
+assumes:
+- P = T/N
+uses:
+- formula: frequency_def
+  subs:
+    f: f
+    T: P
+does_not_apply: intervals counted instead of events ((N - 1)/T), or a mean of instantaneous rates 1/RR over irregular intervals
+tests:
+- given:
+    N: 10.0
+    T: 2.0
+  expect:
+    f: 5.0
+- given:
+    N: 90.0
+    T: 60.0
+  expect:
+    f: 1.5
+- given:
+    N: 10.0
+    T: 2.0
+  does_not_apply: 'intervals counted: (10 - 1)/2 = 4.5, not 5'

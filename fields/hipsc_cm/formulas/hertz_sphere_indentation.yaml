@@ -1,0 +1,46 @@
+# Written by code from changes.yaml (version 34); never edited.
+formula: hertz_sphere_indentation
+kind: model
+statement: A rigid sphere of radius R pressed a depth d into an elastic half-space of Young's modulus E and Poisson's ratio
+  nu needs the normal force F = (4/3) E/(1 - nu^2) R^(1/2) d^(3/2) (Hertz).
+equations:
+- F = 4*E*sqrt(R)*d^(3/2)/(3*(1 - nu^2))
+variables:
+  F: force
+  E: modulus
+  R: length
+  d: length
+  nu: dimensionless
+assumes:
+- homogeneous isotropic linear elastic material
+- frictionless contact
+- indentation depth small relative to the probe radius
+- sample thickness much larger than the contact radius
+- rigid spherical indenter
+does_not_apply: thin or layered samples on a stiff substrate, depths comparable to R, adhesive contact (JKR/DMT), or a conical
+  or flat-punch tip
+tests:
+- given:
+    E: 10000.0
+    R: 5.0e-05
+    d: 1.0e-06
+    nu: 0.5
+  expect:
+    F: 1.257078722109418e-07
+- given:
+    E: 3.0
+    R: 4.0
+    d: 1.0
+    nu: 0.0
+  expect:
+    F: 8.0
+- given:
+    E: 3.0
+    R: 4.0
+    d: 1.0
+    nu: 0.0
+  does_not_apply: a flat cylindrical punch of radius R gives F = 2*E*R*d/(1 - nu^2) = 24, not 8
+cites:
+  text: K. L. Johnson, Contact Mechanics, Cambridge University Press, 1985, section 4.2 (Hertz theory), eq. 4.22
+  quote: P = (4/3) E* R^(1/2) δ^(3/2), with 1/E* = (1 - ν1²)/E1 + (1 - ν2²)/E2
+  url: https://en.wikipedia.org/wiki/Contact_mechanics#Contact_between_a_sphere_and_a_half-space

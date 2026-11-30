@@ -1,0 +1,242 @@
+record: 2018_Schaefer
+vocabulary_version: 207
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- adopted fields
+- add_synonym:
+    id: CHEBI:16586
+    text: ACA
+    anchor: Medium was changed to EB-2 + ACA after 24 hours
+- adopt:
+    field: endothelial_cell
+    id: CL:0009090
+    label: endothelial colony forming cell
+    lookup: CL (pinned) 'blood outgrowth endothelial' gave nothing exact; 'endothelial colony forming' gave CL:0009090 (ECFC), the late-outgrowth endothelial cell grown from circulating blood that the paper calls BOECs (Lin et al., 2000).
+    synonyms:
+    - text: BOECs
+      anchor: blood outgrowth endothelial cells (BOECs) and pericytes (PCs)
+- adopt:
+    field: stromal_cell
+    id: CL:0000669
+    label: pericyte
+    lookup: CL (pinned) 'pericyte' is exact (CL:0000669); the paper's PCs are GFP-labelled human pericytes of unstated tissue origin, so no tissue-specific pericyte class.
+    synonyms:
+    - text: pericytes
+      anchor: blood outgrowth endothelial cells (BOECs) and pericytes (PCs)
+    - text: hPCs
+      anchor: replaced the non-CM fraction with hPCs
+# ---- own fields
+- add_term:
+    field: cm_medium
+    id: cm_medium:eb2
+    label: EB-2 medium
+    parent: cm_medium:dmem_f12
+    definition: The low-serum (2 % FBS) version of the DMEM/F12-based EB medium, used to maintain hiPSC-CMs after plating in EB20.
+    scope: The 2 % FBS maintenance medium named EB-2; the 20 % FBS plating medium is EB20, and plain DMEM/F12 stays on the parent.
+    synonyms:
+    - text: EB-2
+      anchor: changed to 2% FBS medium (EB-2) 48 hours post thaw
+- set_scope:
+    id: cm_medium:eb20
+    scope: Serum-rich (20 % FBS) DMEM/F12 plating medium named EB20; the 2 % FBS maintenance medium is EB-2, and plain DMEM/F12 stays on the parent.
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:medium_199
+    label: Medium 199
+    definition: Medium 199 basal medium used as the bath during the measurement.
+    scope: Named Medium 199 as the bath; not the cells' own culture medium kept for the measurement (culture medium as bath), not an unnamed serum-free medium, not DMEM and not a physiological salt solution such as Tyrode's.
+    synonyms:
+    - text: M199
+      anchor: serum-free culture medium (M199, Gibco) supplemented with 2 mM CaCl2
+- add_term:
+    field: purification
+    id: purification:purified_method_not_stated
+    label: purified, method not stated
+    definition: Cardiomyocytes enriched by a purification the source does not name.
+    scope: Use only when a source says cells were purified without naming how; a named method (metabolic, genetic, immunomagnetic, FACS, density gradient, pre-plating, suspension culture, antimitotic, manual dissection) goes to that term, and unsorted cells to unsorted.
+    synonyms:
+    - text: purified
+      anchor: where we purified the differentiated hiPSCs for CMs
+- add_qualifier:
+    id: platform:tissue_between_anchors
+    name: layers
+    dimension: dimensionless
+# ---- measure qualifiers
+- add_qualifier:
+    id: measure:tissue_thickness
+    name: portion
+    dimension: text
+- add_qualifier:
+    id: measure:vessel_perfusion
+    name: vessels
+    dimension: text
+- add_qualifier:
+    id: measure:vessel_perfusion
+    name: tracer
+    dimension: text
+mappings:
+# ---- context
+- field: cm_medium
+  stated: BOEC medium
+  terms: [cm_medium:egm_2]
+  note: BOEC medium is EGM-2 bulletkit medium with 10% FBS and 1% penicillin/streptomycin (Supplemental Methods); no synonym, since another lab's 'BOEC medium' may differ.
+- field: platform
+  stated: bi-layer patch
+  terms: [platform:tissue_between_anchors]
+  qualifiers: {layers: '2', fabrication: fibrin gel cast between two porous polyethylene spacers; microvessel patch cut from its spacers and laid on the hiPSC-CM patch}
+  note: each layer is a fibrin gel cast in an 8.4 x 5 mm well with its ends integrated into porous spacers that anchor it and prevent longitudinal compaction (Methods 2.1-2.3).
+- field: platform
+  stated: BPC-only patch
+  terms: [platform:tissue_between_anchors]
+  qualifiers: {layers: '1', fabrication: fibrin gel cast between two porous polyethylene spacers}
+  split:
+  - {words: BPC-only, field: endothelial_cell}
+  - {words: BPC-only, field: stromal_cell}
+- field: platform
+  stated: CM-only patch
+  terms: [platform:tissue_between_anchors]
+  qualifiers: {layers: '1', fabrication: fibrin gel cast between two porous polyethylene spacers}
+  split:
+  - {words: CM-only, field: cell_types}
+- field: purity_method
+  stated: flow cytometry for cardiac troponin-T
+  terms: [purity_method:flow_cytometry]
+  qualifiers: {marker: cardiac troponin-T}
+- field: preparation
+  stated: cross-sectional slices
+  terms: [preparation:tissue_section_embedding_not_stated]
+  note: patch-size cross-sections labelled for cTnT and CD31 (Supplemental Methods); embedding not stated for this measurement.
+- field: preparation
+  stated: cut free from spacers
+  terms: [preparation:intact_tissue]
+  qualifiers: {mounting: cut free from the porous spacers and affixed to two posts of a force-transducer system}
+- field: preparation
+  stated: NP40 buffer digest
+  terms: [preparation:lysate]
+- field: preparation
+  stated: in vivo
+  terms: [preparation:living_animal_heart]
+  note: echocardiography of the host rat heart (Supplemental Figure 4).
+- field: cell_types
+  stated: neonatal rat heart isolates
+  terms: [CL:0002494]
+  split:
+  - {words: neonatal, field: donor_age}
+  - {words: rat, field: species}
+  note: cells isolated from whole neonatal rat hearts (a cited study), not only cardiomyocytes; CL 'cardiocyte' (a cell of the heart) is the class.
+# ---- measures
+- field: measure
+  stated: lumen density
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: CD31, region: BPC layer}
+- field: measure
+  stated: alignment of CM and BPC layers
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers: {structure: CMs (cTnT) and microvessels (CD31) in the CM and BPC layers, reference_axis: patch long axis}
+- field: measure
+  stated: CM density
+  terms: [measure:cells_per_tissue_area]
+  qualifiers: {cell_type: CM}
+- field: measure
+  stated: estimated total CM count
+  terms: [measure:cell_number]
+  qualifiers: {cell_type: CM, proxy: 'cross-sectional CM density scaled to the patch, assuming even distribution and limited migration'}
+- field: measure
+  stated: cTnT+ cells undergoing apoptosis (annexin V)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: annexin V, population: cTnT+ cells}
+  note: apoptosis by a marker stain goes to marker-positive cells (scope of apoptotic cell fraction).
+- field: measure
+  stated: patch length
+  terms: [measure:tissue_length]
+- field: measure
+  stated: total patch height
+  terms: [measure:tissue_thickness]
+  qualifiers: {portion: whole bi-layer patch}
+  note: height of the patch cross-section, i.e. its thickness.
+- field: measure
+  stated: BPC layer height
+  terms: [measure:tissue_thickness]
+  qualifiers: {portion: BPC layer}
+- field: measure
+  stated: CM layer height
+  terms: [measure:tissue_thickness]
+  qualifiers: {portion: CM layer}
+- field: measure
+  stated: total patch width
+  terms: [measure:tissue_width]
+  qualifiers: {portion: whole bi-layer patch}
+- field: measure
+  stated: BPC layer width
+  terms: [measure:tissue_width]
+  qualifiers: {portion: BPC layer}
+- field: measure
+  stated: CM layer width
+  terms: [measure:tissue_width]
+  qualifiers: {portion: CM layer}
+- field: measure
+  stated: twitch force per input CM
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: normalised, normalised_to: number of input CMs at casting}
+- field: measure
+  stated: cTnI:ssTnI ratio
+  terms: [measure:protein_level_ratio]
+  qualifiers: {protein: cTnI:ssTnI, expressed_as: fold, normalised_to: 'cTnC loading control, then the CM-only patch'}
+- field: measure
+  stated: SERCA2A expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: SERCA2A, expressed_as: fold, normalised_to: 'cTnC loading control, then the CM-only patch'}
+  note: Western blot (Supplemental Figure 1), so protein, not mRNA.
+- field: measure
+  stated: patch thickness (CM layer)
+  terms: [measure:graft_thickness]
+  qualifiers: {portion: CM layer}
+- field: measure
+  stated: CM orientation
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers: {structure: CMs (f-actin), reference_axis: circumferential direction of the heart}
+- field: measure
+  stated: difference in mean angle alignment, human vessels vs CMs
+  terms: [measure:mean_orientation_angle]
+  qualifiers: {structure: human vessels, reference_axis: average CM angle of each subsection}
+- field: measure
+  stated: difference in mean angle alignment, rat vessels vs CMs
+  terms: [measure:mean_orientation_angle]
+  qualifiers: {structure: rat vessels, reference_axis: average CM angle of each subsection}
+- field: measure
+  stated: human nuclear antigen staining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: human nuclear antigen, region: patch on the epicardial surface}
+- field: measure
+  stated: rat RBCs in human microvessels
+  terms: [measure:vessel_perfusion]
+  qualifiers: {vessels: human microvessels, tracer: rat RBC immunostain}
+- field: measure
+  stated: blood-filled human microvessels
+  terms: [measure:vessel_perfusion]
+  qualifiers: {vessels: human microvessels, tracer: blood in the lumen}
+- field: measure
+  stated: human vessels
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: hCD31, region: CM layer}
+- field: measure
+  stated: perfused fraction of human vessels
+  terms: [measure:marker_positive_vessel_fraction]
+  qualifiers: {marker: UEA-I perfusion label among hCD31+ vessels}
+- field: measure
+  stated: perfused rat vessels
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: IB4 perfusion label, region: CM layer}
+- field: measure
+  stated: total vessels (human and perfused rat)
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: hCD31 or IB4 perfusion label, region: CM layer}
+- field: measure
+  stated: infarct size (% area of LV free wall occupied by scar)
+  terms: [measure:infarct_size]
+- field: measure
+  stated: LV scar thickness
+  terms: [measure:lv_wall_thickness]
+  qualifiers: {region: scar, statistic: average of 9-12 measurements}

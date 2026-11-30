@@ -1,0 +1,235 @@
+record: 2016_Vaidyanathan
+vocabulary_version: 191
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- transgene
+- add_term:
+    field: transgene
+    id: transgene:kcnj2_overexpression
+    label: Kir2.1 (KCNJ2) overexpression
+    parent: transgene:overexpressed_gene
+    definition: An introduced KCNJ2 gene that overexpresses the inward rectifier potassium channel Kir2.1, raising IK1.
+    scope: Overexpressed Kir2.1; not connexin-43 (GJA1) overexpression, ΔN90 β-catenin, YAP1(S127A), YAP1(S112A), or wild-type or F97C caveolin-3.
+    synonyms:
+    - text: Kir2.1
+      anchor: 'serial infections were done as follows: 1) iPS-CMs were infected with Kir2.1'
+- add_term:
+    field: transgene
+    id: transgene:cav3_overexpression
+    label: wild-type caveolin-3 (CAV3) overexpression
+    parent: transgene:overexpressed_gene
+    definition: An introduced wild-type CAV3 gene that overexpresses caveolin-3.
+    scope: Overexpressed wild-type caveolin-3; a CAV3 carrying a disease mutation takes its own term (F97C-CAV3), and not Kir2.1, connexin-43, ΔN90 β-catenin or YAP1 mutants.
+    synonyms:
+    - text: WT-CAV3
+      anchor: infected again with WT-CAV3 or F97C-CAV3 IRES GFP adenoviral
+- add_term:
+    field: transgene
+    id: transgene:cav3_f97c
+    label: F97C-CAV3
+    parent: transgene:overexpressed_gene
+    definition: An introduced CAV3 gene carrying the long QT syndrome 9 mutation F97C, overexpressing mutant caveolin-3.
+    scope: The F97C mutant of caveolin-3; not wild-type CAV3 overexpression, Kir2.1, connexin-43, ΔN90 β-catenin or YAP1 mutants.
+    synonyms:
+    - text: F97C-CAV3
+      anchor: infected again with WT-CAV3 or F97C-CAV3 IRES GFP adenoviral
+# ---------------------------------------------------------------- adopted
+- adopt:
+    field: treatment
+    id: CHEBI:472552
+    label: 5-bromo-2'-deoxyuridine
+    lookup: 'searched chebi "5-bromo-2''-deoxyuridine" (exact) and "BrdU" (no hit)'
+    synonyms:
+    - text: BrdU
+      anchor: 5-bromo-2-deoxyuridine (BrdU; Invitrogen)
+- adopt:
+    field: treatment
+    id: CHEBI:52081
+    label: fura-2 dye
+    lookup: 'searched chebi "fura-2 AM", "fura-2AM", "fura-2 acetoxymethyl ester" (no hits) and "fura-2" (fura-2 dye, fura-2(5-)); the AM ester is absent'
+- adopt:
+    field: disease_model
+    id: MONDO:0012736
+    label: long QT syndrome 9
+    lookup: 'searched mondo "long QT syndrome 9" and "LQT9" (exact; MONDO lists "long QT syndrome type 9" as a synonym)'
+    synonyms:
+    - text: long QT syndrome type 9
+      anchor: long QT syndrome type 9 (LQT9)
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:resting_calcium_signal
+    text: basal calcium
+    anchor: average data of the basal calcium concentration
+- add_term:
+    field: measure
+    id: measure:calcium_frequency_relationship
+    label: calcium-frequency relationship
+    parent: null
+    dimension: categorical
+    definition: The trend of intracellular calcium (diastolic level or transient) against stimulation frequency (positive staircase, flat or negative), read over a range of pacing rates.
+    scope: The trend of calcium across frequencies as a whole; not the calcium transient amplitude or resting calcium signal at one frequency, and not the force-frequency relationship.
+- add_term:
+    field: measure
+    id: measure:trinucleated_cell_fraction
+    label: trinucleated cell fraction
+    parent: measure:multinucleated_cell_fraction
+    dimension: dimensionless
+    definition: Fraction of cells with exactly three nuclei.
+    scope: Share of cells with three nuclei only; a share of cells with more than two nuclei of any number is multinucleated cell fraction.
+- standing_key:
+    measure: measure:calcium_frequency_relationship
+    value:
+      must_match: [platform@1, preparation, temperature, measurement_calcium_mM, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:trinucleated_cell_fraction
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: cm_medium
+  stated: maintenance media
+  terms: [cm_medium:supplier_maintenance_medium]
+  qualifiers: {supplier: Cellular Dynamics International}
+  note: iCells "handled according to manufacturer specifications"; plating media changed to maintenance media (ref. 18); the product is not named.
+- field: dissociation_reagent
+  stated: trypsin (0.25%)
+  terms: [dissociation_reagent:trypsin]
+  qualifiers: {concentration: 0.25%}
+- field: treatment
+  stated: fura-2AM
+  terms: [CHEBI:52081]
+  no_ontology_term: fura-2 AM (the acetoxymethyl ester loaded into cells)
+  note: a calcium indicator dye loaded for imaging, recorded in treatment as earlier papers did for dyes.
+- field: transgene
+  stated: Kir2.1 IRES GFP
+  terms: [transgene:kcnj2_overexpression, transgene:gfp]
+  qualifiers: {vector: adenovirus}
+  note: bicistronic adenoviral construct, Kir2.1 with an IRES GFP marker.
+- field: transgene
+  stated: Kir2.1 IRES GFP and CAV3 IRES GFP
+  terms: [transgene:kcnj2_overexpression, transgene:cav3_overexpression, transgene:gfp]
+  qualifiers: {vector: adenovirus}
+  note: serial infection with two IRES GFP adenoviruses; CAV3 is wild-type (WT-CAV3 in Methods).
+- field: transgene
+  stated: Kir2.1 IRES GFP and F97C-CAV3 IRES GFP
+  terms: [transgene:kcnj2_overexpression, transgene:cav3_f97c, transgene:gfp]
+  qualifiers: {vector: adenovirus}
+- field: transgene
+  stated: GFP viral control
+  terms: [transgene:gfp]
+  qualifiers: {vector: adenovirus}
+  note: the GFP-only adenovirus used as the infection control.
+- field: transgene
+  stated: CAV3 IRES GFP
+  terms: [transgene:cav3_overexpression, transgene:gfp]
+  qualifiers: {vector: adenovirus}
+  note: wild-type CAV3 (WT-CAV3 in Methods).
+- field: transgene
+  stated: F97C-CAV3 IRES GFP
+  terms: [transgene:cav3_f97c, transgene:gfp]
+  qualifiers: {vector: adenovirus}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: IK1 current density
+  terms: [measure:current_density]
+  qualifiers: {current: IK1}
+- field: measure
+  stated: IK1 current density at depolarized voltages
+  terms: [measure:current_density]
+  qualifiers: {current: IK1, component: at depolarized voltages}
+  note: no test potential is printed for this comparison, so the voltage range goes to component as text.
+- field: measure
+  stated: endogenous IK1 density
+  terms: [measure:current_density]
+  qualifiers: {current: IK1}
+  note: '"endogenous" names the uninfected group (transgene none), not a different measure.'
+- field: measure
+  stated: APD10
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD10}
+- field: measure
+  stated: APD50
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: APD70
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD70}
+- field: measure
+  stated: APD90
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: percentage of ventricular-like cells
+  terms: [measure:cardiomyocyte_subtype_proportion]
+  qualifiers: {subtype: ventricular-like}
+- field: measure
+  stated: spontaneous calcium transients
+  terms: [measure:calcium_transient_presence]
+  note: presence or absence of transients in unpaced cells (pacing none in the groups); no synonym added, since other papers use the phrase for the transients' properties.
+- field: measure
+  stated: basal calcium (fura ratio 340/380)
+  terms: [measure:resting_calcium_signal]
+  qualifiers: {indicator: fura-2 (340/380 ratio)}
+- field: measure
+  stated: calcium transient amplitude (Δ fura ratio 340/380)
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {normalisation: Δ fura-2 340/380 ratio}
+  note: expressed_as left out; the values carry their own (fold between groups).
+- field: measure
+  stated: time constant of calcium transient decline
+  terms: [measure:calcium_transient_decay_constant]
+- field: measure
+  stated: positive staircase pattern of intracellular calcium
+  terms: [measure:calcium_frequency_relationship]
+- field: measure
+  stated: MLC2V staining density
+  terms: [measure:protein_staining]
+  qualifiers: {protein: MLC2V}
+  note: denser staining pattern judged from images, not a quantified intensity.
+- field: measure
+  stated: MLC2V-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2V}
+- field: measure
+  stated: percentage of BrdU-positive nuclei
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: BrdU}
+- field: measure
+  stated: number of binucleated cells
+  terms: [measure:binucleated_cell_fraction]
+  note: printed as counts out of stated totals (100/1,692 vs 33/1,785).
+- field: measure
+  stated: number of trinucleated cells
+  terms: [measure:trinucleated_cell_fraction]
+  note: printed as counts out of stated totals (9/1,692 vs 6/1,785).
+- field: measure
+  stated: percentage of mononucleated cells
+  terms: [measure:mononucleated_cell_fraction]
+- field: measure
+  stated: Kir2.1 expression in BrdU-positive nuclei
+  terms: [measure:staining_colocalisation]
+  qualifiers: {protein: Kir2.1 with BrdU}
+  note: co-labelling judged by eye; BrdU is detected with an anti-BrdU antibody.
+- field: measure
+  stated: peak sodium current density (INa-P)
+  terms: [measure:current_density]
+  qualifiers: {current: INa, component: peak}
+- field: measure
+  stated: late sodium current as a percentage of peak sodium current (INa-L/INa-P)
+  terms: [measure:late_current]
+  qualifiers: {current: INa, expressed_as: normalised, normalised_to: peak sodium current (INa-P)}
+- field: measure
+  stated: capability for electrical pacing
+  terms: [measure:pacing_entrainment]
+  note: whether cells could be paced at 2 Hz (pacing in the group context).

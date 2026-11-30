@@ -1,0 +1,248 @@
+record: 2016_Kujala
+formula_library_version: 80
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---- Table 1 / Results: gel swelling from spacer and gel thickness
+  T1_swell.swelling:
+    item: T1_swell
+    measure: gelatin swelling
+    formula: "s = (h - h0)/h0"
+    anchor: {quote: "they had swelled 48% from their initial height", where: "p. 3536, Results"}
+    library: {formula: relative_change, vars: {d: s, x: h, x0: h0}}
+    inputs:
+      h: {value: T1_gelthick.values.T1_gelthick_mean_text, part: mean, kind: constant,
+          note: "gel height as the sentence prints it (86 µm); the table prints 86.46"}
+      h0: {value: T1_spacer.values.T1_spacer_mean_text, part: mean, kind: constant,
+           note: "initial height taken as the spacer thickness (58 µm); the table prints 58.02"}
+    output: T1_swell.values.T1_swell_text
+    aggregation: of means
+    alternatives:
+      - label: table means
+        formula: "s = (86.46 - 58.02)/58.02"
+        note: "the Table 1 means give 49.0 %, not the printed 48 %; the sentence's rounded 86 and 58 give 48.3 %"
+    note: "gels and spacers are different samples, so the ratio can only be of means"
+
+  # ---- Fig. 6F: cFPD shortening after isoproterenol, one tissue
+  F6F_cfpd.shortening:
+    item: F6F_cfpd
+    measure: rate-corrected field potential duration
+    formula: "s = (c0 - c)/c0"
+    anchor: {quote: "cFPD shortened by 46% to 199 ms", where: "p. 3540, Results"}
+    library: {formula: relative_decrease, vars: {s: s, x: c, x0: c0}}
+    inputs:
+      c: {value: F6F_cfpd.values.cfpd_iso_text, kind: constant}
+      c0: {value: F6F_cfpd.values.cfpd_base_text, kind: constant}
+    output: F6F_cfpd.values.cfpd_change_text
+  F6F_cfpd.cfpd_base:
+    item: F6F_cfpd
+    group: base
+    measure: rate-corrected field potential duration
+    formula: "cFPD = FPD/PPI**(1/3)"
+    anchor: {quote: "cFPD = FPD/PPI(1/3), where cFPD is the", where: "p. 3536, Methods"}
+    library: {formula: fridericia_rate_correction, vars: {dcf: cFPD, dur: FPD, RR: PPI}}
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      PPI: {not_stated: true, kind: per sample,
+            note: "PPI is not printed; the printed beating rate (F6F_rate, 105 bpm) implies PPI = 60/105 s if rate = 60/PPI"}
+    output: F6F_cfpd.values.cfpd_base_text
+  F6F_cfpd.cfpd_iso:
+    item: F6F_cfpd
+    group: iso
+    measure: rate-corrected field potential duration
+    formula: "cFPD = FPD/PPI**(1/3)"
+    anchor: {quote: "cFPD = FPD/PPI(1/3), where cFPD is the", where: "p. 3536, Methods"}
+    library: {formula: fridericia_rate_correction, vars: {dcf: cFPD, dur: FPD, RR: PPI}}
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      PPI: {not_stated: true, kind: per sample,
+            note: "PPI is not printed; the printed beating rate (F6F_rate, 189 bpm) implies PPI = 60/189 s if rate = 60/PPI"}
+    output: F6F_cfpd.values.cfpd_iso_text
+
+  # ---- Fig. 5A: cFPD (Fridericia) and its change from each tissue's baseline; values only plotted, no points read
+  F5A_terf100n_vs_media.cfpd:
+    item: F5A_terf100n_vs_media
+    measure: rate-corrected field potential duration
+    formula: "cFPD = FPD/PPI**(1/3)"
+    anchor: {quote: "cFPD = FPD/PPI(1/3), where cFPD is the", where: "p. 3536, Methods"}
+    library: {formula: fridericia_rate_correction, vars: {dcf: cFPD, dur: FPD, RR: PPI}}
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      PPI: {not_stated: true, kind: per sample}
+  F5A_terf100n_vs_media.change:
+    item: F5A_terf100n_vs_media
+    measure: rate-corrected field potential duration
+    formula: "d = (c - c0)/c0"
+    anchor: {quote: "Changes in cFPD after 3 hour drug exposure in each condition were compared to their baseline values", where: "Fig. 5A legend"}
+    library: {formula: relative_change, vars: {d: d, x: c, x0: c0}}
+    inputs:
+      c: {derived: F5A_terf100n_vs_media.cfpd, kind: per sample, note: "cFPD after 3 h exposure"}
+      c0: {not_stated: true, kind: per sample, note: "cFPD of the same tissue at baseline (same Fridericia step)"}
+    aggregation: not stated
+    alternatives:
+      - {label: absolute change, formula: "d = c - c0", note: "the legend says only 'changes'; the % reading rests on the figure's axis label"}
+  F5A_fex100n_vs_media.cfpd:
+    item: F5A_fex100n_vs_media
+    measure: rate-corrected field potential duration
+    formula: "cFPD = FPD/PPI**(1/3)"
+    anchor: {quote: "cFPD = FPD/PPI(1/3), where cFPD is the", where: "p. 3536, Methods"}
+    library: {formula: fridericia_rate_correction, vars: {dcf: cFPD, dur: FPD, RR: PPI}}
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      PPI: {not_stated: true, kind: per sample}
+  F5A_fex100n_vs_media.change:
+    item: F5A_fex100n_vs_media
+    measure: rate-corrected field potential duration
+    formula: "d = (c - c0)/c0"
+    anchor: {quote: "Changes in cFPD after 3 hour drug exposure in each condition were compared to their baseline values", where: "Fig. 5A legend"}
+    library: {formula: relative_change, vars: {d: d, x: c, x0: c0}}
+    inputs:
+      c: {derived: F5A_fex100n_vs_media.cfpd, kind: per sample, note: "cFPD after 3 h exposure"}
+      c0: {not_stated: true, kind: per sample, note: "cFPD of the same tissue at baseline"}
+    aggregation: not stated
+    alternatives:
+      - {label: absolute change, formula: "d = c - c0", note: "the legend says only 'changes'"}
+  F5A_fex1u_vs_media.cfpd:
+    item: F5A_fex1u_vs_media
+    measure: rate-corrected field potential duration
+    formula: "cFPD = FPD/PPI**(1/3)"
+    anchor: {quote: "cFPD = FPD/PPI(1/3), where cFPD is the", where: "p. 3536, Methods"}
+    library: {formula: fridericia_rate_correction, vars: {dcf: cFPD, dur: FPD, RR: PPI}}
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      PPI: {not_stated: true, kind: per sample}
+  F5A_fex1u_vs_media.change:
+    item: F5A_fex1u_vs_media
+    measure: rate-corrected field potential duration
+    formula: "d = (c - c0)/c0"
+    anchor: {quote: "Changes in cFPD after 3 hour drug exposure in each condition were compared to their baseline values", where: "Fig. 5A legend"}
+    library: {formula: relative_change, vars: {d: d, x: c, x0: c0}}
+    inputs:
+      c: {derived: F5A_fex1u_vs_media.cfpd, kind: per sample, note: "cFPD after 3 h exposure"}
+      c0: {not_stated: true, kind: per sample, note: "cFPD of the same tissue at baseline"}
+    aggregation: not stated
+    alternatives:
+      - {label: absolute change, formula: "d = c - c0", note: "the legend says only 'changes'"}
+  F5A_terf10n_vs_media.cfpd:
+    item: F5A_terf10n_vs_media
+    measure: rate-corrected field potential duration
+    formula: "cFPD = FPD/PPI**(1/3)"
+    anchor: {quote: "cFPD = FPD/PPI(1/3), where cFPD is the", where: "p. 3536, Methods"}
+    library: {formula: fridericia_rate_correction, vars: {dcf: cFPD, dur: FPD, RR: PPI}}
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      PPI: {not_stated: true, kind: per sample}
+  F5A_terf10n_vs_media.change:
+    item: F5A_terf10n_vs_media
+    measure: rate-corrected field potential duration
+    formula: "d = (c - c0)/c0"
+    anchor: {quote: "Changes in cFPD after 3 hour drug exposure in each condition were compared to their baseline values", where: "Fig. 5A legend"}
+    library: {formula: relative_change, vars: {d: d, x: c, x0: c0}}
+    inputs:
+      c: {derived: F5A_terf10n_vs_media.cfpd, kind: per sample, note: "cFPD after 3 h exposure"}
+      c0: {not_stated: true, kind: per sample, note: "cFPD of the same tissue at baseline"}
+    aggregation: not stated
+    alternatives:
+      - {label: absolute change, formula: "d = c - c0", note: "the legend says only 'changes'"}
+  F5A_dmso_vs_media.cfpd:
+    item: F5A_dmso_vs_media
+    measure: rate-corrected field potential duration
+    formula: "cFPD = FPD/PPI**(1/3)"
+    anchor: {quote: "cFPD = FPD/PPI(1/3), where cFPD is the", where: "p. 3536, Methods"}
+    library: {formula: fridericia_rate_correction, vars: {dcf: cFPD, dur: FPD, RR: PPI}}
+    inputs:
+      FPD: {not_stated: true, kind: per sample}
+      PPI: {not_stated: true, kind: per sample}
+  F5A_dmso_vs_media.change:
+    item: F5A_dmso_vs_media
+    measure: rate-corrected field potential duration
+    formula: "d = (c - c0)/c0"
+    anchor: {quote: "Changes in cFPD after 3 hour drug exposure in each condition were compared to their baseline values", where: "Fig. 5A legend"}
+    library: {formula: relative_change, vars: {d: d, x: c, x0: c0}}
+    inputs:
+      c: {derived: F5A_dmso_vs_media.cfpd, kind: per sample, note: "cFPD after 3 h exposure"}
+      c0: {not_stated: true, kind: per sample, note: "cFPD of the same tissue at baseline"}
+    aggregation: not stated
+    alternatives:
+      - {label: absolute change, formula: "d = c - c0", note: "the legend says only 'changes'"}
+
+  # ---- Fig. 4: beat rate as % from baseline (axis label is image text only)
+  F4_rate_curve.pct_baseline:
+    item: F4_rate_curve
+    measure: beat rate
+    formula: not stated
+    anchor: not stated
+    no_formula: "the normalisation to baseline appears only in the raster figure's axis label ('% from baseline'), not in text the gate can find; relative_change would apply"
+    inputs:
+      r: {not_stated: true, kind: per sample, note: "beat rate after each ISO dose"}
+      r0: {not_stated: true, kind: per sample, note: "beat rate of the same tissue at baseline"}
+  F4_rate_iso_6_vs_base.pct_baseline:
+    item: F4_rate_iso_6_vs_base
+    measure: beat rate
+    formula: not stated
+    anchor: not stated
+    no_formula: "as F4_rate_curve.pct_baseline: normalisation only on the raster axis label"
+    inputs:
+      r: {not_stated: true, kind: per sample}
+      r0: {not_stated: true, kind: per sample}
+  F4_rate_iso_5_vs_base.pct_baseline:
+    item: F4_rate_iso_5_vs_base
+    measure: beat rate
+    formula: not stated
+    anchor: not stated
+    no_formula: "as F4_rate_curve.pct_baseline: normalisation only on the raster axis label"
+    inputs:
+      r: {not_stated: true, kind: per sample}
+      r0: {not_stated: true, kind: per sample}
+
+  # ---- Fig. 1G: conduction velocity computed by the analysis software
+  F1G_cv.cv:
+    item: F1G_cv
+    group: gel
+    measure: conduction velocity
+    formula: not stated
+    anchor: not stated
+    no_formula: "CV was exported from Cardio2D+ software; how it is computed (electrode pairs, activation-time fit) is not stated"
+    inputs:
+      d: {printed: "200", unit: µm, anchor: {quote: "Interelectrode distance is 200", where: "Fig. 1 legend"}, kind: constant}
+      t: {not_stated: true, kind: per sample, note: "activation times not printed"}
+    output: F1G_cv.values.cv_gel_legend
+
+  # ---- Fig. 3: OOP and SPD, method by citation only
+  F3_OOP_molded_vs_plastic.oop:
+    item: F3_OOP_molded_vs_plastic
+    measure: orientational order parameter
+    formula: not stated
+    anchor: {quote: "Orientational order parameter (OOP) and sarcomere packing density (SPD) were determined as previously described", where: "p. 3535, Methods"}
+    no_formula: "method stated only by citation (ref. 31)"
+    inputs:
+      method: {by_reference: {citation: c31, anchor: {quote: "Orientational order parameter (OOP) and sarcomere packing density (SPD) were determined as previously described", where: "p. 3535, Methods"}}}
+  F3_OOP_molded_vs_isogel.oop:
+    item: F3_OOP_molded_vs_isogel
+    measure: orientational order parameter
+    formula: not stated
+    anchor: {quote: "Orientational order parameter (OOP) and sarcomere packing density (SPD) were determined as previously described", where: "p. 3535, Methods"}
+    no_formula: "method stated only by citation (ref. 31)"
+    inputs:
+      method: {by_reference: {citation: c31, anchor: {quote: "Orientational order parameter (OOP) and sarcomere packing density (SPD) were determined as previously described", where: "p. 3535, Methods"}}}
+  F3_SPD_molded_vs_plastic.spd:
+    item: F3_SPD_molded_vs_plastic
+    measure: sarcomere packing density
+    formula: not stated
+    anchor: {quote: "Orientational order parameter (OOP) and sarcomere packing density (SPD) were determined as previously described", where: "p. 3535, Methods"}
+    no_formula: "method stated only by citation (ref. 31)"
+    inputs:
+      method: {by_reference: {citation: c31, anchor: {quote: "Orientational order parameter (OOP) and sarcomere packing density (SPD) were determined as previously described", where: "p. 3535, Methods"}}}
+  F3_SPD_molded_vs_isogel.spd:
+    item: F3_SPD_molded_vs_isogel
+    measure: sarcomere packing density
+    formula: not stated
+    anchor: {quote: "Orientational order parameter (OOP) and sarcomere packing density (SPD) were determined as previously described", where: "p. 3535, Methods"}
+    no_formula: "method stated only by citation (ref. 31)"
+    inputs:
+      method: {by_reference: {citation: c31, anchor: {quote: "Orientational order parameter (OOP) and sarcomere packing density (SPD) were determined as previously described", where: "p. 3535, Methods"}}}
+assumptions: {}
+bounds:
+  - {item: F6F_cfpd, value: F6F_cfpd.values.cfpd_change_text, formula: fraction_bounds}
+proposals: []

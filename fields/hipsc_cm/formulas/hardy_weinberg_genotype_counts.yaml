@@ -1,0 +1,37 @@
+# Written by code from changes.yaml (version 113); never edited.
+formula: hardy_weinberg_genotype_counts
+kind: model
+statement: Under Hardy–Weinberg equilibrium, a sample of N individuals with allele frequency q at a biallelic locus has expected
+  genotype counts N(1 - q)^2, 2Nq(1 - q) and Nq^2.
+equations:
+- e0 = N*(1 - q)**2
+- e1 = 2*N*q*(1 - q)
+- e2 = N*q**2
+variables:
+  N: count
+  q: dimensionless
+  e0: count
+  e1: count
+  e2: count
+assumes:
+- random mating
+- no selection, migration or mutation
+- large population (no drift)
+- allele frequencies equal in both sexes
+does_not_apply: inbreeding or population substructure (excess homozygotes); loci with more than two alleles; sex-linked loci
+tests:
+- given:
+    N: 100.0
+    q: 0.1
+  expect:
+    e0: 81.0
+    e1: 18.0
+    e2: 1.0
+- given:
+    N: 100.0
+    q: 0.1
+  does_not_apply: 'inbreeding coefficient 0.5: e2 = N*(q^2 + 0.5*q*(1 - q)) = 5.5, not 1'
+cites:
+  text: 'Hartl DL, Clark AG. Principles of Population Genetics, 4th ed. Sinauer, 2007, ch. 2 (Hardy–Weinberg principle: genotype
+    frequencies p^2, 2pq, q^2)'
+  url: https://en.wikipedia.org/wiki/Hardy%E2%80%93Weinberg_principle

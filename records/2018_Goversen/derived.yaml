@@ -1,0 +1,118 @@
+record: 2018_Goversen
+formula_library_version: 107
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  T1_capture.capture_rate_table:
+    item: T1_capture
+    group: g1
+    measure: capture rate
+    formula: "c = s/p"
+    anchor:
+      quote: "58 (28/48) 71 (20/28) 68 (19/28)"
+      where: "Table 1, row"
+    library: {formula: ratio_def, vars: {r: c, a: s, b: p}}
+    inputs:
+      s:
+        printed: "28"
+        unit: cells
+        anchor: {quote: "48 potential sites on the chip were available and 28 Cellartis iPSC-CMs were captured", where: "Table 1 footnote"}
+        kind: constant
+      p:
+        printed: "48"
+        unit: sites
+        anchor: {quote: "48 potential sites on the chip were available and 28 Cellartis iPSC-CMs were captured", where: "Table 1 footnote"}
+        kind: constant
+    output: T1_capture.values.capture_rate_table
+    note: "the table prints the percentage with its count in brackets, 58 (28/48); the footnote calls it a success rate for capture"
+  T1_capture.capture_rate_text:
+    item: T1_capture
+    group: g1
+    measure: capture rate
+    formula: "c = s/p"
+    anchor:
+      quote: "resulting in a success rate of 58% for capture"
+      where: "Table 1 footnote"
+    library: {formula: ratio_def, vars: {r: c, a: s, b: p}}
+    inputs:
+      s:
+        printed: "28"
+        unit: cells
+        anchor: {quote: "48 potential sites on the chip were available and 28 Cellartis iPSC-CMs were captured", where: "Table 1 footnote"}
+        kind: constant
+      p:
+        printed: "48"
+        unit: sites
+        anchor: {quote: "48 potential sites on the chip were available and 28 Cellartis iPSC-CMs were captured", where: "Table 1 footnote"}
+        kind: constant
+    output: T1_capture.values.capture_rate_text
+    note: "the Results sentence calls 58% a share of captured cells; the record labels that as a suspected error; written here with the denominator the table prints (48 sites)"
+  T1_ina.fraction_table:
+    item: T1_ina
+    group: g1
+    measure: "cells with INa larger than 50 pA"
+    formula: "f = k/n"
+    anchor:
+      quote: "58 (28/48) 71 (20/28) 68 (19/28)"
+      where: "Table 1, row"
+    library: {formula: ratio_def, vars: {r: f, a: k, b: n}}
+    inputs:
+      k:
+        printed: "20"
+        unit: cells
+        anchor: {quote: "58 (28/48) 71 (20/28) 68 (19/28)", where: "Table 1, row"}
+        kind: constant
+      n:
+        printed: "28"
+        unit: cells
+        anchor: {quote: "58 (28/48) 71 (20/28) 68 (19/28)", where: "Table 1, row"}
+        kind: constant
+    output: T1_ina.values.fraction_table
+  T1_ical.fraction_table:
+    item: T1_ical
+    group: g1
+    measure: "cells with ICa,L larger than 50 pA"
+    formula: "f = k/n"
+    anchor:
+      quote: "58 (28/48) 71 (20/28) 68 (19/28)"
+      where: "Table 1, row"
+    library: {formula: ratio_def, vars: {r: f, a: k, b: n}}
+    inputs:
+      k:
+        printed: "19"
+        unit: cells
+        anchor: {quote: "58 (28/48) 71 (20/28) 68 (19/28)", where: "Table 1, row"}
+        kind: constant
+      n:
+        printed: "28"
+        unit: cells
+        anchor: {quote: "58 (28/48) 71 (20/28) 68 (19/28)", where: "Table 1, row"}
+        kind: constant
+    output: T1_ical.values.fraction_table
+  S3_success.success_rate:
+    item: S3_success
+    group: g1
+    measure: "dynamic clamp success rate"
+    formula: "r = w/n"
+    anchor:
+      quote: "we could perform a dynamic clamp experiment in 20 out of 28 wells in 7 experimental runs that used 4 wells per run (71% success rate)"
+      where: "Results, Hybrid Models of Suspended iPSC-CMs and Simulated Ik1 Channels"
+    library: {formula: ratio_def, vars: {r: r, a: w, b: n}}
+    inputs:
+      w:
+        value: S3_success.values.wells_successful
+        kind: constant
+      n:
+        printed: "28"
+        unit: wells
+        anchor: {quote: "we could perform a dynamic clamp experiment in 20 out of 28 wells in 7 experimental runs", where: "Results, Hybrid Models of Suspended iPSC-CMs and Simulated Ik1 Channels"}
+        kind: constant
+    output: S3_success.values.success_rate
+bounds:
+  - {item: T1_capture, value: T1_capture.values.capture_rate_table, formula: fraction_bounds}
+  - {item: T1_capture, value: T1_capture.values.capture_rate_text, formula: fraction_bounds}
+  - {item: T1_ina, value: T1_ina.values.fraction_table, formula: fraction_bounds}
+  - {item: T1_ina, value: T1_ina.values.fraction_text, formula: fraction_bounds}
+  - {item: T1_ical, value: T1_ical.values.fraction_table, formula: fraction_bounds}
+  - {item: S3_success, value: S3_success.values.success_rate, formula: fraction_bounds}

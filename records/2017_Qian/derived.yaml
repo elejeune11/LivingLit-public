@@ -1,0 +1,398 @@
+record: 2017_Qian
+formula_library_version: 100
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ------------------------------------------------ measured cell constant K = Rs·σ (ESI Fig. S3b from Table S2 Rs)
+  S3_measured_K.K_A:
+    item: S3_measured_K
+    group: A
+    measure: measured cell constant
+    formula: K = Rs*sigma
+    anchor: {quote: "conductivity (σ) through Rs = K/σ", where: p. 1735, file: main.pdf}
+    library: {formula: cell_constant_def, vars: {K: K, R: Rs, sigma: sigma}}
+    inputs:
+      Rs: {value: ST2_Rs.values.Rs_A_table, part: mean, kind: per sample}
+      sigma: {printed: "100", unit: μS cm−1, anchor: {quote: "100 μS cm−1 conductivity standard solution", where: p. 1733, file: main.pdf}, kind: constant}
+    output: S3_measured_K.values.K_A_figtable
+    note: printed as Rs = K/σ; written with K on the left so code can rebuild it. Rs is the mean of several assemblies for A.
+  S3_measured_K.K_B:
+    item: S3_measured_K
+    group: B
+    measure: measured cell constant
+    formula: K = Rs*sigma
+    anchor: {quote: "conductivity (σ) through Rs = K/σ", where: p. 1735, file: main.pdf}
+    library: {formula: cell_constant_def, vars: {K: K, R: Rs, sigma: sigma}}
+    inputs:
+      Rs: {value: ST2_Rs.values.Rs_B_table, part: mean, kind: per sample}
+      sigma: {printed: "100", unit: μS cm−1, anchor: {quote: "100 μS cm−1 conductivity standard solution", where: p. 1733, file: main.pdf}, kind: constant}
+    output: S3_measured_K.values.K_B_figtable
+  S3_measured_K.K_C:
+    item: S3_measured_K
+    group: C
+    measure: measured cell constant
+    formula: K = Rs*sigma
+    anchor: {quote: "conductivity (σ) through Rs = K/σ", where: p. 1735, file: main.pdf}
+    library: {formula: cell_constant_def, vars: {K: K, R: Rs, sigma: sigma}}
+    inputs:
+      Rs: {value: ST2_Rs.values.Rs_C_table, kind: per sample}
+      sigma: {printed: "100", unit: μS cm−1, anchor: {quote: "100 μS cm−1 conductivity standard solution", where: p. 1733, file: main.pdf}, kind: constant}
+    output: S3_measured_K.values.K_C_figtable
+  S3_measured_K.K_D:
+    item: S3_measured_K
+    group: D
+    measure: measured cell constant
+    formula: K = Rs*sigma
+    anchor: {quote: "conductivity (σ) through Rs = K/σ", where: p. 1735, file: main.pdf}
+    library: {formula: cell_constant_def, vars: {K: K, R: Rs, sigma: sigma}}
+    inputs:
+      Rs: {value: ST2_Rs.values.Rs_D_table, kind: per sample}
+      sigma: {printed: "100", unit: μS cm−1, anchor: {quote: "100 μS cm−1 conductivity standard solution", where: p. 1733, file: main.pdf}, kind: constant}
+    output: S3_measured_K.values.K_D_figtable
+  # ------------------------------------------------ theoretical cell constant from Table S1 geometry (not printed in text)
+  S3_K_deviation.K_calc_A:
+    item: S3_K_deviation
+    group: A
+    measure: theoretical cell constant
+    formula: Kc = 2*(S/W)**(1/3)/(n*L*(N - 1))
+    anchor: {quote: "For IDE structures composed of several IDE cells (n) connected in parallel cell constant diminishes n", where: ESI p. 2, file: c7lc00210f1_suppl.pdf}
+    library: {formula: ide_cell_constant_equal_gap, vars: {K: Kc, n: n, L: L, N: N}}
+    inputs:
+      S: {value: ST1_interspace.values.interspace_A_table, kind: constant}
+      W: {value: ST1_finger_width.values.finger_width_A_table, kind: constant}
+      L: {value: ST1_overlay_length.values.overlay_length_A_table, kind: constant, note: "L is the overlay finger length (main text: where L is the overlay finger length)"}
+      N: {value: ST1_fingers.values.fingers_A_table, kind: constant}
+      n: {value: ST1_cells.values.cells_A_table, kind: constant}
+    note: the ESI equation image extracts as '3 S/W ... K 2 / L(N-1)', read as K = 2·∛(S/W)/(L(N−1)), then K/n for n cells. Kc is
+      printed only in the Fig. S3b image (25.25, 1.06, 0.144, 0.036 /cm), so it has no output; it feeds the deviation.
+  S3_K_deviation.K_calc_B:
+    item: S3_K_deviation
+    group: B
+    measure: theoretical cell constant
+    formula: Kc = 2*(S/W)**(1/3)/(n*L*(N - 1))
+    anchor: {quote: "For IDE structures composed of several IDE cells (n) connected in parallel cell constant diminishes n", where: ESI p. 2, file: c7lc00210f1_suppl.pdf}
+    library: {formula: ide_cell_constant_equal_gap, vars: {K: Kc, n: n, L: L, N: N}}
+    inputs:
+      S: {value: ST1_interspace.values.interspace_B_table, kind: constant}
+      W: {value: ST1_finger_width.values.finger_width_B_table, kind: constant}
+      L: {value: ST1_overlay_length.values.overlay_length_B_table, kind: constant}
+      N: {value: ST1_fingers.values.fingers_B_table, kind: constant}
+      n: {value: ST1_cells.values.cells_B_table, kind: constant}
+  S3_K_deviation.K_calc_C:
+    item: S3_K_deviation
+    group: C
+    measure: theoretical cell constant
+    formula: Kc = 2*(S/W)**(1/3)/(n*L*(N - 1))
+    anchor: {quote: "For IDE structures composed of several IDE cells (n) connected in parallel cell constant diminishes n", where: ESI p. 2, file: c7lc00210f1_suppl.pdf}
+    library: {formula: ide_cell_constant_equal_gap, vars: {K: Kc, n: n, L: L, N: N}}
+    inputs:
+      S: {value: ST1_interspace.values.interspace_C_table, kind: constant}
+      W: {value: ST1_finger_width.values.finger_width_C_table, kind: constant}
+      L: {value: ST1_overlay_length.values.overlay_length_C_table, kind: constant}
+      N: {value: ST1_fingers.values.fingers_C_table, kind: constant}
+      n: {value: ST1_cells.values.cells_C_table, kind: constant}
+  S3_K_deviation.K_calc_D:
+    item: S3_K_deviation
+    group: D
+    measure: theoretical cell constant
+    formula: Kc = 2*(S/W)**(1/3)/(n*L*(N - 1))
+    anchor: {quote: "For IDE structures composed of several IDE cells (n) connected in parallel cell constant diminishes n", where: ESI p. 2, file: c7lc00210f1_suppl.pdf}
+    library: {formula: ide_cell_constant_equal_gap, vars: {K: Kc, n: n, L: L, N: N}}
+    inputs:
+      S: {value: ST1_interspace.values.interspace_D_table, kind: constant}
+      W: {value: ST1_finger_width.values.finger_width_D_table, kind: constant}
+      L: {value: ST1_overlay_length.values.overlay_length_D_table, kind: constant}
+      N: {value: ST1_fingers.values.fingers_D_table, kind: constant}
+      n: {value: ST1_cells.values.cells_D_table, kind: constant}
+  # ------------------------------------------------ deviation of measured from theoretical cell constant (%)
+  S3_K_deviation.dev_A:
+    item: S3_K_deviation
+    group: A
+    measure: cell constant deviation from theory
+    formula: dev = (Kc - Km)/Kc
+    anchor: {quote: "measured cell constant for geometry A deviates from theoretical the most (by 40%)", where: ESI p. 2, file: c7lc00210f1_suppl.pdf}
+    library: {formula: relative_decrease, vars: {s: dev, x: Km, x0: Kc}}
+    inputs:
+      Kc: {derived: S3_K_deviation.K_calc_A, kind: constant}
+      Km: {value: S3_measured_K.values.K_A_figtable, kind: per sample}
+    output: S3_K_deviation.values.dev_A_figtable
+    alternatives:
+    - {label: unsigned deviation from theory, formula: "dev = Abs(Km - Kc)/Kc"}
+    - {label: deviation relative to the measured value, formula: "dev = (Kc - Km)/Km"}
+    note: the reference (theory) and sign are not stated; 'deviates from theoretical' and 'measurements are lower than from
+      calculation' read as a drop relative to theory.
+  S3_K_deviation.dev_A_text:
+    item: S3_K_deviation
+    group: A
+    measure: cell constant deviation from theory
+    formula: dev = (Kc - Km)/Kc
+    anchor: {quote: "measured cell constant for geometry A deviates from theoretical the most (by 40%)", where: ESI p. 2, file: c7lc00210f1_suppl.pdf}
+    library: {formula: relative_decrease, vars: {s: dev, x: Km, x0: Kc}}
+    inputs:
+      Kc: {derived: S3_K_deviation.K_calc_A, kind: constant}
+      Km: {value: S3_measured_K.values.K_A_figtable, kind: per sample}
+    output: S3_K_deviation.values.dev_A_text
+  S3_K_deviation.dev_B:
+    item: S3_K_deviation
+    group: B
+    measure: cell constant deviation from theory
+    formula: dev = (Kc - Km)/Kc
+    anchor: {quote: "measured cell constant for geometry A deviates from theoretical the most (by 40%)", where: ESI p. 2, file: c7lc00210f1_suppl.pdf}
+    library: {formula: relative_decrease, vars: {s: dev, x: Km, x0: Kc}}
+    inputs:
+      Kc: {derived: S3_K_deviation.K_calc_B, kind: constant}
+      Km: {value: S3_measured_K.values.K_B_figtable, kind: per sample}
+    output: S3_K_deviation.values.dev_B_figtable
+    alternatives:
+    - {label: unsigned deviation from theory, formula: "dev = Abs(Km - Kc)/Kc"}
+  S3_K_deviation.dev_C:
+    item: S3_K_deviation
+    group: C
+    measure: cell constant deviation from theory
+    formula: dev = (Kc - Km)/Kc
+    anchor: {quote: "measured cell constant for geometry A deviates from theoretical the most (by 40%)", where: ESI p. 2, file: c7lc00210f1_suppl.pdf}
+    library: {formula: relative_decrease, vars: {s: dev, x: Km, x0: Kc}}
+    inputs:
+      Kc: {derived: S3_K_deviation.K_calc_C, kind: constant}
+      Km: {value: S3_measured_K.values.K_C_figtable, kind: per sample}
+    output: S3_K_deviation.values.dev_C_figtable
+    alternatives:
+    - {label: unsigned deviation from theory, formula: "dev = Abs(Km - Kc)/Kc"}
+  S3_K_deviation.dev_D:
+    item: S3_K_deviation
+    group: D
+    measure: cell constant deviation from theory
+    formula: dev = (Kc - Km)/Kc
+    anchor: {quote: "measured cell constant for geometry A deviates from theoretical the most (by 40%)", where: ESI p. 2, file: c7lc00210f1_suppl.pdf}
+    library: {formula: relative_decrease, vars: {s: dev, x: Km, x0: Kc}}
+    inputs:
+      Kc: {derived: S3_K_deviation.K_calc_D, kind: constant}
+      Km: {value: S3_measured_K.values.K_D_figtable, kind: per sample}
+    output: S3_K_deviation.values.dev_D_figtable
+    alternatives:
+    - {label: unsigned deviation from theory, formula: "dev = Abs(Km - Kc)/Kc"}
+    note: for D the measured K (0.038) is above the theoretical one printed in Fig. S3b (0.036), so the signed drop is negative.
+  # ------------------------------------------------ tissue capacitance from the Nyquist apex: 2π f* R C = 1
+  F2bc_C.C_esi:
+    item: F2bc_C
+    group: DIV4
+    measure: tissue layer capacitance
+    formula: C = 1/(2*pi*f*R)
+    anchor: {quote: "was calculated from frequency f* at maximum Y value (278 kHz) from equation 2 π f* RC = 1", where: ESI p. 3, file: c7lc00210f1_suppl.pdf}
+    library: {formula: parallel_rc_characteristic_frequency, vars: {C: C, f: f, R: R}}
+    inputs:
+      f: {value: F2bc_fstar.values.fstar_esi_text, kind: per sample}
+      R: {value: F2bc_R.values.R_esi_text, kind: per sample}
+    output: F2bc_C.values.C_esi_text
+    note: printed as 2πf*RC = 1; written with C on the left.
+  F2bc_C.C_main:
+    item: F2bc_C
+    group: DIV4
+    measure: tissue layer capacitance
+    formula: C = 1/(2*pi*f*R)
+    anchor: {quote: "was calculated from frequency f* at maximum Y value (278 kHz) from equation 2 π f* RC = 1", where: ESI p. 3, file: c7lc00210f1_suppl.pdf}
+    library: {formula: parallel_rc_characteristic_frequency, vars: {C: C, f: f, R: R}}
+    inputs:
+      f: {value: F2bc_fstar.values.fstar_figlabel, kind: per sample}
+      R: {value: F2bc_R.values.R_main_text, kind: per sample}
+    output: F2bc_C.values.C_main_text
+  # ------------------------------------------------ conduction velocity change with norepinephrine
+  F5_cv.change:
+    item: F5_cv
+    measure: conduction velocity
+    formula: d = (v1 - v0)/v0
+    anchor: {quote: "the conduction velocity inside the tissue mono- layer increased 38% from 9.2 to 12.7", where: p. 1737, file: main.pdf}
+    library: {formula: relative_change, vars: {d: d, x: v1, x0: v0}}
+    inputs:
+      v1: {value: F5_cv.values.cv_NE_text, kind: per sample}
+      v0: {value: F5_cv.values.cv_pre_text, kind: per sample}
+    output: F5_cv.values.cv_change_text
+  # ------------------------------------------------ steps with no stated formula (completeness list)
+  F3_cv.global_cv:
+    item: F3_cv
+    group: tissue
+    measure: conduction velocity
+    formula: not stated
+    anchor: not stated
+    no_formula: the global conduction velocity was 'calculated' from the activation map of 16 electrodes; neither the formula
+      (which distance, which electrodes, fit or two-point) nor the distances and activation times are printed
+    inputs:
+      d: {not_stated: true, kind: not stated}
+      dt: {not_stated: true, kind: not stated}
+    output: F3_cv.values.cv_text
+  F5_cv.cv_pre:
+    item: F5_cv
+    group: pre
+    measure: conduction velocity
+    formula: not stated
+    anchor: not stated
+    no_formula: conduction velocity from the activation map; formula, distances and activation times not stated
+    inputs:
+      d: {not_stated: true, kind: not stated}
+      dt: {not_stated: true, kind: not stated}
+    output: F5_cv.values.cv_pre_text
+  F5_cv.cv_NE:
+    item: F5_cv
+    group: NE
+    measure: conduction velocity
+    formula: not stated
+    anchor: not stated
+    no_formula: conduction velocity from the activation map; formula, distances and activation times not stated
+    inputs:
+      d: {not_stated: true, kind: not stated}
+      dt: {not_stated: true, kind: not stated}
+    output: F5_cv.values.cv_NE_text
+  ST1_area.electrode_area:
+    item: ST1_area
+    measure: electrode area
+    formula: not stated
+    anchor: not stated
+    no_formula: how the electrode area of Table S1 was computed from the geometry is not stated
+    inputs:
+      N: {item: ST1_fingers, kind: constant}
+      Lf: {item: ST1_finger_length, kind: constant}
+      W: {item: ST1_finger_width, kind: constant}
+      n: {item: ST1_cells, kind: constant}
+    alternatives:
+    - {label: "finger area N·Lf·W·n (full finger length, agent's reading)", formula: "A = N*Lf*W*n"}
+    note: the agent's reading N·Lf·W·n with the full (not overlay) finger length gives 5.00E-05, 1.00E-03, 7.35E-03 and
+      6.20E-02 cm2; it is not stated, so it is an alternative only.
+  S11_transparency.this_work:
+    item: S11_transparency
+    group: this_work
+    measure: device transparency
+    formula: not stated
+    anchor: not stated
+    no_formula: transparency was 'estimated by measuring the black-to-white ratio of the design'; which colour is transparent
+      and whether the ratio is to the other colour or to the whole area are not stated, and the areas are not printed
+    inputs:
+      white: {not_stated: true, kind: not stated}
+      black: {not_stated: true, kind: not stated}
+    output: S11_transparency.values.tr_this_text
+assumptions:
+  S3_K_deviation.K_calc_A:
+    model: ide_cell_constant_equal_gap
+    assumptions:
+      finger width equal to the gap between fingers (S = W):
+        reported: {S: ST1_interspace.values.interspace_A_table, W: ST1_finger_width.values.finger_width_A_table}
+      n identical IDE cells connected in parallel:
+        reported: {cells: ST1_cells.values.cells_A_table}
+      fingers long compared with the gap (end effects negligible):
+        reported: {L: ST1_overlay_length.values.overlay_length_A_table, S: ST1_interspace.values.interspace_A_table}
+        limit: {ratio: [ST1_interspace.values.interspace_A_table, ST1_overlay_length.values.overlay_length_A_table], max: 0.1}
+      electrolyte layer much thicker than the electrode period:
+        reported: not stated
+  S3_K_deviation.K_calc_B:
+    model: ide_cell_constant_equal_gap
+    assumptions:
+      finger width equal to the gap between fingers (S = W):
+        reported: {S: ST1_interspace.values.interspace_B_table, W: ST1_finger_width.values.finger_width_B_table}
+      n identical IDE cells connected in parallel:
+        reported: {cells: ST1_cells.values.cells_B_table}
+      fingers long compared with the gap (end effects negligible):
+        reported: {L: ST1_overlay_length.values.overlay_length_B_table, S: ST1_interspace.values.interspace_B_table}
+        limit: {ratio: [ST1_interspace.values.interspace_B_table, ST1_overlay_length.values.overlay_length_B_table], max: 0.1}
+      electrolyte layer much thicker than the electrode period:
+        reported: not stated
+  S3_K_deviation.K_calc_C:
+    model: ide_cell_constant_equal_gap
+    assumptions:
+      finger width equal to the gap between fingers (S = W):
+        reported: {S: ST1_interspace.values.interspace_C_table, W: ST1_finger_width.values.finger_width_C_table}
+      n identical IDE cells connected in parallel:
+        reported: {quote: "IDE structures composed of several IDE cells (n) connected in parallel", cells: ST1_cells.values.cells_C_table}
+      fingers long compared with the gap (end effects negligible):
+        reported: {L: ST1_overlay_length.values.overlay_length_C_table, S: ST1_interspace.values.interspace_C_table}
+        limit: {ratio: [ST1_interspace.values.interspace_C_table, ST1_overlay_length.values.overlay_length_C_table], max: 0.1}
+      electrolyte layer much thicker than the electrode period:
+        reported: not stated
+  S3_K_deviation.K_calc_D:
+    model: ide_cell_constant_equal_gap
+    assumptions:
+      finger width equal to the gap between fingers (S = W):
+        reported: {S: ST1_interspace.values.interspace_D_table, W: ST1_finger_width.values.finger_width_D_table}
+      n identical IDE cells connected in parallel:
+        reported: {quote: "IDE structures composed of several IDE cells (n) connected in parallel", cells: ST1_cells.values.cells_D_table}
+      fingers long compared with the gap (end effects negligible):
+        reported: {L: ST1_overlay_length.values.overlay_length_D_table, S: ST1_interspace.values.interspace_D_table}
+        limit: {ratio: [ST1_interspace.values.interspace_D_table, ST1_overlay_length.values.overlay_length_D_table], max: 0.1}
+      electrolyte layer much thicker than the electrode period:
+        reported: not stated
+  F2bc_C.C_esi:
+    model: parallel_rc_characteristic_frequency
+    assumptions:
+      ideal resistor in parallel with an ideal capacitor (one undepressed semicircle on the Nyquist plot):
+        reported: {quote: "considered simply as a resistance in parallel with a capacitance"}
+      f taken at the maximum of the imaginary impedance (apex of the semicircle):
+        reported: {quote: "frequency f* at maximum Y value"}
+  F2bc_C.C_main:
+    model: parallel_rc_characteristic_frequency
+    assumptions:
+      ideal resistor in parallel with an ideal capacitor (one undepressed semicircle on the Nyquist plot):
+        reported: {quote: "considered simply as a resistance in parallel with a capacitance"}
+      f taken at the maximum of the imaginary impedance (apex of the semicircle):
+        reported: {quote: "frequency f* at maximum Y value"}
+bounds:
+- {item: S11_transparency, value: S11_transparency.values.tr_this_text, formula: fraction_bounds}
+- {item: S11_transparency, value: S11_transparency.values.tr_this_figtable, formula: fraction_bounds}
+- {item: S11_transparency, value: S11_transparency.values.tr_rtca_figtable, formula: fraction_bounds}
+proposals:
+- formula: cell_constant_def
+  kind: definition
+  statement: The cell constant K of a conductivity cell relates the resistance R of the electrolyte between its electrodes
+    to the electrolyte's conductivity sigma, R = K/sigma (for parallel plates K = l/A).
+  equations: [R = K/sigma]
+  variables: {R: voltage/current, K: 1/length, sigma: current/(voltage*length)}
+  does_not_apply: a resistance that includes trace, lead or electrode-interface contributions, or a conductivity other than
+    that of the solution filling the cell
+  tests:
+  - {given: {K: 1.0, sigma: 0.01}, expect: {R: 100.0}}
+  - {given: {K: 0.5, sigma: 0.02}, expect: {R: 25.0}}
+  - {given: {K: 1.0, sigma: 0.01}, does_not_apply: "total resistance including a 10 Ω trace taken as R: 110, not 100"}
+  cites:
+    text: Atkins and de Paula, Physical Chemistry, ch. on ion mobility (conductivity κ = C/R with C the cell constant); IUPAC
+      Gold Book, cell constant
+    url: https://en.wikipedia.org/wiki/Conductivity_(electrolytic)
+- formula: ide_cell_constant_equal_gap
+  kind: model
+  statement: For a planar interdigitated electrode of N fingers overlapping over length L, with finger width equal to the gap
+    (S = W) and a thick electrolyte layer, the conformal-mapping cell constant is K = 2/((N - 1)L) (the elliptic-integral factor
+    K(k)/K(k') equals 1 for k = cos(π/4)); n identical cells connected in parallel divide it by n.
+  equations: [K = 2/(n*(N - 1)*L)]
+  variables: {K: 1/length, L: length, N: count, n: count}
+  assumes:
+  - finger width equal to the gap between fingers (S = W)
+  - n identical IDE cells connected in parallel
+  - fingers long compared with the gap (end effects negligible)
+  - electrolyte layer much thicker than the electrode period
+  does_not_apply: finger width different from the gap (the factor K(k)/K(k') is then not 1), cells in series, a thin
+    electrolyte layer, or L taken as the full finger length rather than the overlap
+  tests:
+  - {given: {n: 1, N: 11, L: 0.1}, expect: {K: 2.0}}
+  - {given: {n: 2, N: 11, L: 0.1}, expect: {K: 1.0}}
+  - {given: {n: 1, N: 11, L: 0.1}, does_not_apply: "cells in series multiply rather than divide: two cells give 4.0, not 1.0"}
+  cites:
+    text: 'W. Olthuis, W. Streekstra and P. Bergveld, Theoretical and experimental determination of cell constants of planar-interdigitated
+      electrolyte conductivity sensors, Sensors and Actuators B 24-25 (1995) 252-256: K = 2/((N-1)L) · K(k)/K(sqrt(1-k^2)),
+      k = cos(π/2 · W/(S+W))'
+    url: https://doi.org/10.1016/0925-4005(95)85053-8
+- formula: parallel_rc_characteristic_frequency
+  kind: model
+  statement: For a resistor R in parallel with a capacitor C, the impedance traces a semicircle on the Nyquist plot whose apex
+    (maximum of the imaginary part) lies at the characteristic frequency f with 2·pi·f·R·C = 1.
+  equations: [2*pi*f*R*C = 1]
+  variables: {f: frequency, R: voltage/current, C: capacitance}
+  assumes:
+  - ideal resistor in parallel with an ideal capacitor (one undepressed semicircle on the Nyquist plot)
+  - f taken at the maximum of the imaginary impedance (apex of the semicircle)
+  does_not_apply: a constant phase element in place of the capacitor (depressed semicircle), overlapping arcs, or a frequency
+    other than the apex (e.g. a -3 dB corner of a series circuit taken from a magnitude plot)
+  tests:
+  - {given: {R: 1000.0, C: 1.0e-06}, expect: {f: 159.15494309189535}}
+  - {given: {R: 85.0, f: 278000.0}, expect: {C: 6.735291709348089e-09}}
+  - {given: {R: 1000.0, C: 1.0e-06}, does_not_apply: "angular frequency taken as f: 1000, not 159.15"}
+  cites:
+    text: V. F. Lvovich, Impedance Spectroscopy, Wiley 2012, ch. 2 (parallel RC element, maximum of −Z'' at ω = 1/RC); A. J. Bard
+      and L. R. Faulkner, Electrochemical Methods, 2nd ed., ch. 10
+    url: https://en.wikipedia.org/wiki/RC_time_constant

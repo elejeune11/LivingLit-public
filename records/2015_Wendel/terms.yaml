@@ -1,0 +1,324 @@
+record: 2015_Wendel
+vocabulary_version: 323
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- context fields
+- add_synonym:
+    id: purification:metabolic_selection
+    text: lactate media
+    anchor: The cells were treated with lactate media
+- adopt:
+    field: stromal_cell
+    id: CL:2000043
+    label: brain pericyte
+    lookup: 'livinglit lookup cl "brain pericyte": exact CL:2000043; the paper''s PCs are GFP-labelled human brain pericytes,
+      so the tissue-specific class rather than pericyte (CL:0000669)'
+    synonyms:
+    - text: human brain pericytes
+      anchor: Green fluorescent protein (GFP)-labeled human brain pericytes
+- adopt:
+    field: cell_types
+    id: CL:0000669
+    label: pericyte
+    lookup: 'CL (pinned) ''pericyte'' is exact (CL:0000669), already adopted for stromal_cell; adopted for cell_types too, where
+      the paper lists pericytes as a cell type of the construct'
+- adopt:
+    field: treatment
+    id: CHEBI:35720
+    label: enrofloxacin
+    lookup: 'livinglit lookup chebi enrofloxacin: exact CHEBI:35720 (not the hydrochloride salt CHEBI:201393)'
+- add_qualifier:
+    id: transgene:gfp
+    name: compartment
+    dimension: text
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:dmem_f12
+    label: DMEM/F12 as bath
+    parent: measurement_medium:dmem
+    definition: A 1:1 mix of DMEM and Ham's F-12 medium used as the bath during the measurement.
+    scope: DMEM/F12 as printed, with any added salts as qualifiers or in the calcium field; plain DMEM stays on the parent.
+    qualifiers:
+      formulation:
+        dimension: text
+    synonyms:
+    - text: DMEM/F12 basal medium
+      anchor: placed in a media bath containing DMEM/F12 basal medium
+- add_term:
+    field: mechanical_load
+    id: mechanical_load:stretch_regime_not_stated
+    label: stretch, regime not stated
+    parent: mechanical_load:load_regime_not_stated
+    definition: Culture under stretch where the source does not say whether the stretch was static, cyclic or incremental.
+    scope: Stretch named without its regime; a stated cyclic stretch is cyclic stretch, a stated fixed stretch is static stretch,
+      and a load not named as stretch stays on the parent.
+    synonyms:
+    - text: stretch conditioned
+      anchor: rat CM patches were stretch conditioned before implantation
+# ---- measures
+- add_synonym:
+    id: measure:lv_end_systolic_dimension
+    text: systolic LVID
+    anchor: higher LVEF (Fig. 4B), systolic LVID, stroke volume
+- add_synonym:
+    id: measure:lv_end_diastolic_dimension
+    text: diastolic LVID
+    anchor: a smaller diastolic LVID compared with the MI-only controls
+- add_term:
+    field: measure
+    id: measure:graft_host_interface_thickness
+    label: graft-host interface zone thickness
+    definition: Thickness of the zone of non-myocyte tissue separating an implanted graft from the host myocardium, measured
+      on histological sections.
+    scope: The layer between graft and host; the graft itself is graft thickness, the host wall is left ventricular wall thickness,
+      and a layer within a construct in culture is thickness of a marker-positive tissue layer.
+    dimension: length
+- add_term:
+    field: measure
+    id: measure:graft_donor_cell_presence
+    label: presence of donor cells of a stated type in a graft
+    parent: measure:engraftment
+    definition: Whether implanted cells of a stated type (qualifier cell_type), identified by a stated label (qualifier marker),
+      are found in the graft in the host, judged from sections.
+    scope: Presence of one donor cell type by its label, by eye; a count per section is donor cells per host heart section,
+      an all-heart estimate is grafted cardiomyocyte number, and survival of the graft as a whole stays on the parent.
+    dimension: categorical
+    qualifiers:
+      cell_type:
+        dimension: text
+      marker:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:donor_cell_invasion_into_host
+    label: invasion of donor cells into host tissue
+    parent: measure:engraftment
+    definition: Whether implanted cells of a stated type (qualifier cell_type) migrate out of the graft into the host tissue,
+      judged from sections.
+    scope: Spread of donor cells beyond the graft into the host; their presence within the graft is presence of donor cells
+      of a stated type in a graft, and cell movement in culture is cell migration speed or transwell migration.
+    dimension: categorical
+    qualifiers:
+      cell_type:
+        dimension: text
+- standing_key:
+    measure: measure:graft_host_interface_thickness
+    value:
+      must_match: [species, disease_model, treatment, genotype, time_point]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, time_point]
+- standing_key:
+    measure: measure:graft_donor_cell_presence
+    value:
+      must_match: [species, disease_model, treatment, genotype, time_point, measure.cell_type, measure.marker]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.cell_type]
+      may_vary: [cell_line, time_point]
+- standing_key:
+    measure: measure:donor_cell_invasion_into_host
+    value:
+      must_match: [species, disease_model, treatment, genotype, time_point, measure.cell_type]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.cell_type]
+      may_vary: [cell_line, time_point]
+# ---- supplement re-read (Tables S3, S4)
+- add_term:
+    field: measure
+    id: measure:rv_wall_thickness
+    label: right ventricular wall thickness
+    definition: Thickness of the right ventricular free wall, from histological sections or imaging.
+    scope: The right ventricular free wall; the left ventricular wall and the interventricular septum are left ventricular wall
+      thickness, and an engineered tissue or graft is tissue thickness or graft thickness.
+    dimension: length
+- standing_key:
+    measure: measure:rv_wall_thickness
+    value:
+      must_match: [species, disease_model, treatment, genotype, time_point]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, species]
+      may_vary: [cell_line, time_point]
+mappings:
+# ---- context
+- field: platform
+  stated: tubular mold
+  terms: [platform:mould_cast_hydrogel]
+  qualifiers: {shape: tubular}
+  note: Only the casting mould is named in the stated value; the paper's rings on a mandrel are not in the value, so the
+    format stays not stated.
+- field: time_point
+  stated: before implantation
+  flag:
+    kind: not a context
+    note: time_point is a quantity and holds no words; 'before implantation' names a phase of the study, not a time. Re-read
+      (a day, 'not applicable', or the culture day in day_of_measurement).
+- field: transgene
+  stated: nuclear GFP
+  terms: [transgene:gfp]
+  qualifiers: {compartment: nuclear}
+- field: preparation
+  stated: CM-containing patches
+  flag:
+    kind: not a context
+    note: The value names which constructs were measured, not how the sample was prepared; the Methods describe whole patches
+      pretensioned between two posts in a bath. Re-read preparation.
+# ---- measures
+- field: measure
+  stated: patch length
+  terms: [measure:tissue_length]
+- field: measure
+  stated: patch thickness
+  terms: [measure:tissue_thickness]
+- field: measure
+  stated: cardiomyocyte fraction (cTnT+ cells)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: pericyte fraction (GFP+ cells)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: GFP}
+- field: measure
+  stated: noncardiomyocyte fraction (not purified from the CM culture)
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: noncardiomyocytes remaining after purification}
+  note: Counted as cells neither cTnT+ nor GFP+, so not one marker's positive fraction.
+- field: measure
+  stated: total cross-sectional cell density
+  terms: [measure:cells_per_tissue_area]
+  qualifiers: {cell_type: all cells}
+- field: measure
+  stated: cardiomyocyte cross-sectional density
+  terms: [measure:cells_per_tissue_area]
+  qualifiers: {cell_type: cardiomyocytes}
+- field: measure
+  stated: pericyte cross-sectional density
+  terms: [measure:cells_per_tissue_area]
+  qualifiers: {cell_type: pericytes}
+- field: measure
+  stated: cell alignment
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers: {structure: cells, reference_axis: circumferential}
+- field: measure
+  stated: twitch force per input cardiomyocyte
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: normalised, normalised_to: number of cardiomyocytes seeded}
+- field: measure
+  stated: collagen IV staining intensity per noncardiomyocyte
+  terms: [measure:staining_signal_per_cell]
+  qualifiers: {protein: collagen IV, expressed_as: normalised, normalised_to: number of noncardiomyocytes}
+- field: measure
+  stated: collagen I staining intensity per noncardiomyocyte
+  terms: [measure:staining_signal_per_cell]
+  qualifiers: {protein: collagen I, expressed_as: normalised, normalised_to: number of noncardiomyocytes}
+- field: measure
+  stated: laminin staining intensity per noncardiomyocyte
+  terms: [measure:staining_signal_per_cell]
+  qualifiers: {protein: laminin, expressed_as: normalised, normalised_to: number of noncardiomyocytes}
+- field: measure
+  stated: collagen I, collagen IV and laminin presence
+  flag:
+    kind: several measures
+    note: Staining of three proteins in one item; protein staining is keyed on the protein, so each protein is its own item.
+- field: measure
+  stated: ECM composition (Masson's trichrome)
+  terms: [measure:matrix_deposition_histology]
+  qualifiers: {component: overall ECM (collagen against fibrin)}
+- field: measure
+  stated: left ventricular inner diameter in systole
+  terms: [measure:lv_end_systolic_dimension]
+- field: measure
+  stated: left ventricular inner diameter in diastole
+  terms: [measure:lv_end_diastolic_dimension]
+- field: measure
+  stated: left ventricular anterior wall thickness
+  terms: [measure:lv_wall_thickness]
+  qualifiers: {region: 'anterior wall, infarct area'}
+- field: measure
+  stated: engrafted patch layer thickness
+  terms: [measure:graft_thickness]
+- field: measure
+  stated: nonmyocyte interface zone thickness
+  terms: [measure:graft_host_interface_thickness]
+- field: measure
+  stated: Ki-67+ fraction of donor cardiomyocytes
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: Ki-67, population: donor cardiomyocytes}
+- field: measure
+  stated: Ki-67+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: Ki-67}
+- field: measure
+  stated: number of cTnT+ nuclei in the patch
+  terms: [measure:cell_number]
+  qualifiers: {cell_type: cardiomyocytes, proxy: cTnT+ nuclei}
+  note: A change in number between implantation and 4 weeks, printed as % increase and fold; expressed_as is taken from the
+    values' units.
+- field: measure
+  stated: human nuclear antigen staining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: human nuclear antigen}
+- field: measure
+  stated: patch coverage
+  terms: [measure:engraftment]
+  note: Where the engrafted patch lay (over infarcted and intact myocardium), judged by eye; no narrower term.
+- field: measure
+  stated: pericytes in patch
+  terms: [measure:graft_donor_cell_presence]
+  qualifiers: {cell_type: pericytes, marker: GFP}
+- field: measure
+  stated: connexin 43 between cardiomyocytes
+  terms: [measure:protein_staining]
+  qualifiers: {protein: connexin 43, region: between adjacent cardiomyocytes}
+- field: measure
+  stated: GFP+ and HNA+ cells
+  terms: [measure:graft_donor_cell_presence]
+  qualifiers: {marker: GFP and HNA}
+- field: measure
+  stated: cardiomyocytes and pericytes in patch
+  flag:
+    kind: several measures
+    note: Presence of two donor cell types (and Ki-67+ CMs, per the finding) in one item; presence of donor cells is keyed
+      on the cell type, so each is its own item.
+- field: measure
+  stated: noncardiomyocyte invasion into the host
+  terms: [measure:donor_cell_invasion_into_host]
+  qualifiers: {cell_type: noncardiomyocytes}
+- field: measure
+  stated: vessels in patch (IB4)
+  terms: [measure:host_vessel_ingrowth]
+  note: The Results say the patches were vascularised by angiogenesis from the host based on IB4 staining.
+- field: measure
+  stated: red blood cells in patch vessels
+  terms: [measure:implant_erythrocytes]
+- field: measure
+  stated: microvessel density in infarct zone
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: IB4, region: infarct zone}
+- field: measure
+  stated: microvessel density in border zone
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: IB4, region: border zone}
+# ---- supplement re-read (Tables S3, S4)
+- field: measure
+  stated: left ventricular volume in systole
+  terms: [measure:lv_end_systolic_volume]
+  note: Table S3 prints 'Volume;s (μL)' among the M-mode echo rows; too bare to add as a synonym.
+- field: measure
+  stated: left ventricular volume in diastole
+  terms: [measure:lv_end_diastolic_volume]
+  note: Table S3 prints 'Volume;d (μL)'; too bare to add as a synonym.
+- field: measure
+  stated: interventricular septum thickness
+  terms: [measure:lv_wall_thickness]
+  qualifiers: {region: interventricular septum}
+  note: The septum is taken as a left ventricular wall region, as echocardiography reports it, not a term of its own.
+- field: measure
+  stated: left ventricular anterior wall remote zone thickness
+  terms: [measure:lv_wall_thickness]
+  qualifiers: {region: 'anterior wall, non-infarcted remote zone'}

@@ -1,0 +1,158 @@
+record: 2020_Thavandiran
+vocabulary_version: 234
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: platform
+    id: platform:cardiac_microring
+    label: Cardiac MicroRing (CaMiRi)
+    parent: platform:ring_tissue
+    definition: A 96-well PDMS platform in which a cell-laden gel cast in a circular reservoir closes into a ring around
+      two flexible microcantilevers in the same well, whose deflection gives the force.
+    scope: The CaMiRi format, where the ring stays in its casting well around two bending cantilevers; a ring cast in a
+      mould and moved onto poles or holders stays on the parent, and a linear tissue between two pillars is not a ring.
+    synonyms:
+    - text: Cardiac MicroRings
+      anchor: termed Cardiac MicroRings (CaMiRi)
+- add_synonym:
+    id: substrate:collagen_hydrogel
+    text: Collagen 1
+    anchor: Collagen 1 (3.66 mg/mL) (BD)
+- add_synonym:
+    id: substrate:gfr_matrigel
+    text: GFR Matrigel
+    anchor: GFR Matrigel (BD)
+- add_term:
+    field: replating_coating
+    id: replating_coating:pluronic
+    label: Pluronic, grade not stated
+    definition: A poloxamer (Pluronic) surface treatment, its grade not stated by the source, applied to culture wells
+      before cells are seeded.
+    scope: A poloxamer surface treatment; not an adhesive protein or peptide coating, not albumin pre-treatment and not a
+      non-adhesive agarose mold.
+    qualifiers:
+      concentration: {dimension: text}
+    synonyms:
+    - text: Pluronic Acid
+      anchor: coating with 5% Pluronic Acid for at least an hour each
+- add_synonym:
+    id: preparation:intact_tissue
+    text: cardiac microtissues
+    anchor: of cardiac microtissues in all tested conditions
+- adopt:
+    field: treatment
+    id: CHEBI:749689
+    label: glp-1
+    lookup: chebi lookup "GLP-1" gives CHEBI:749689 (exact label); "glucagon-like peptide" also gives CHEBI:80270
+      (Glucagon-like peptide 1). The exact label is used.
+- adopt_own:
+    field: treatment
+    id: treatment:g_csf
+    label: G-CSF
+    definition: Granulocyte colony-stimulating factor, a cytokine added to the culture, product not named.
+    scope: The cytokine G-CSF, product not named; the named drug filgrastim is its own id, and GM-CSF is another cytokine.
+    lookup: chebi lookups "G-CSF" and "colony-stimulating factor" give no entry for the cytokine; "filgrastim" gives
+      CHEBI:749461, a specific drug product the paper does not name.
+- adopt_own:
+    field: treatment
+    id: treatment:hrg_identity_not_clear
+    label: HRG, printed as Histidine-glyco-protein
+    definition: A growth factor the source abbreviates HRG and expands as Histidine-glyco-protein, its identity not
+      otherwise stated.
+    scope: HRG whose identity the source leaves unclear; heregulin or neuregulin-1 named as such is not this term.
+    lookup: chebi lookups "HRG", "histidine-rich glycoprotein" give no such protein; "heregulin" gives CHEBI:231555 (Human
+      Heregulin-b1) and "neuregulin" CHEBI:758072, neither of which the paper names.
+- add_synonym:
+    id: supplements:antibiotic_antimycotic
+    text: antibiotic/antimycotic
+    anchor: 1x antibiotic/antimycotic (ThermoFisher)
+- add_term:
+    field: measure
+    id: measure:device_feature_demolding_integrity
+    label: integrity of a device feature after demolding
+    definition: Whether a moulded feature of a culture device (qualifier feature) stays intact when the device is taken out
+      of its mould.
+    scope: Survival of a feature of the device through demolding; not agreement of a fabricated structure with its template
+      image (fabrication fidelity), not tissues breaking (tissue breakage) or coming off anchors (detachment from anchors).
+    qualifiers:
+      feature: {dimension: text}
+    dimension: categorical
+- standing_key:
+    measure: measure:device_feature_demolding_integrity
+    value: {must_match: [platform, measure.feature], may_vary: []}
+    direction: {must_match: [contrast, measure.feature], may_vary: []}
+- add_term:
+    field: measure
+    id: measure:tissue_formation_time
+    label: time to formation of an engineered tissue
+    parent: measure:tissue_formation
+    definition: Culture time after casting at which a cell-matrix mixture has remodelled into an engineered tissue that meets
+      a stated criterion (qualifier criterion, on the parent).
+    scope: The time a construct takes to form; whether it forms stays on the parent, the share of moulds that form a tissue
+      is tissue_formation_fraction, and embryoid bodies are embryoid_body_formation.
+    dimension: time
+- standing_key:
+    measure: measure:tissue_formation_time
+    value: {must_match: [platform@1, measure.criterion, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.criterion], may_vary: [cell_line]}
+- add_synonym:
+    id: measure:tissue_condensation
+    text: tissue compaction
+    anchor: Spatial organization and tissue compaction of hPSC-CM and epicardial cells in CaMiRi
+mappings:
+- field: pacing
+  stated: stimulation
+  terms: [pacing:paced_stimulus_not_stated]
+  note: The paper does not say what kind of stimulus drives the capture-rate and threshold assay; no synonym added, the bare
+    word is too general.
+- field: treatment
+  stated: HRG
+  terms: [treatment:hrg_identity_not_clear]
+  no_ontology_term: HRG, expanded in the source as Histidine-glyco-protein
+- field: measure
+  stated: cantilever anchor integrity after demolding
+  terms: [measure:device_feature_demolding_integrity]
+  qualifiers: {feature: cantilever anchor}
+- field: measure
+  stated: cantilever force-displacement slope
+  terms: [measure:post_spring_constant]
+  note: Slope of the cantilever's force against deflection (µN/µm), the force per unit deflection.
+- field: measure
+  stated: CaMiRi formation time
+  terms: [measure:tissue_formation_time]
+  note: Criterion left out; the two items use different ones (tethered tissue within 24 hours, uniform CaMiRi within 7 days).
+- field: measure
+  stated: CaMiRi remodeling time
+  terms: [measure:tissue_formation_time]
+- field: measure
+  stated: CaMiRi formation
+  terms: [measure:tissue_formation]
+- field: measure
+  stated: cantilever deflection
+  terms: [measure:post_deflection]
+  note: The flexible cantilevers the ring holds are its posts; no synonym added, a thin-film cantilever also deflects.
+- field: measure
+  stated: cardiac troponin T alignment
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers: {structure: cardiac troponin T}
+- field: measure
+  stated: relative force
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: fold}
+  note: Control bars are 1 in Figs 4, 5D and 6C. normalised_to left out; the reference differs between figures (vehicle in
+    Figs 4 and 5D, Control in Fig. 6C).
+- field: measure
+  stated: relative beating frequency
+  terms: [measure:contraction_frequency]
+  qualifiers: {expressed_as: fold}
+  note: Plotted as Relative BPM with the vehicle at 1; the reference is not printed in words, so normalised_to is left out.
+- field: measure
+  stated: tissue failure
+  terms: [measure:tissue_breakage]
+  note: Failure by tension-induced tears.
+- field: measure
+  stated: tissue layer formation
+  terms: [measure:tissue_formation]
+  qualifiers: {criterion: secondary tissue layer in ring form around the initial ring}

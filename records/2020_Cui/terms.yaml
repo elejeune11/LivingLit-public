@@ -1,0 +1,333 @@
+record: 2020_Cui
+vocabulary_version: 157
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms
+- add_synonym:
+    id: platform:culture_2d
+    text: well plate
+    anchor: Beating rate of hiPSC-CMs on the patch and well plate on day 3 and day 7
+- add_synonym:
+    id: CL:0002618
+    text: hECs
+    anchor: hECs (human umbilical vein endothelial cells; Thermo Fisher Scientific)
+- add_synonym:
+    id: measure:infarct_size
+    text: infarct area
+    anchor: smaller infarct area (~5.6 ± 1.5%) in the cellularized patch
+- add_synonym:
+    id: measure:ejection_fraction
+    text: LV ejection fraction
+    anchor: The LV ejection fraction of all patch groups
+# ---------------------------------------------------------------- platform
+- add_term:
+    field: platform
+    id: platform:photocured_printed_hydrogel_patch
+    label: laser-printed photocured hydrogel fibre patch
+    parent: null
+    definition: A hydrogel patch whose layered fibre pattern is printed by laser-based photocuring (stereolithography), seeded
+      with cells after printing or printed from a cell-laden ink.
+    scope: A photocured printed fibre patch (fibre pattern and how cells were loaded are qualifiers); not a lattice extruded
+      by a bioprinter (bioprinted microfibrous scaffold), not a solid tissue extruded from a cell bioink (bioprinted tissue),
+      not a seeded scaffold whose format is not stated (cell-seeded biomaterial scaffold) and not a tissue cast in a mould.
+    qualifiers:
+      fiber_pattern: {dimension: text}
+      cell_loading: {dimension: text}
+      printing speed: {dimension: velocity}
+      fiber width: {dimension: length}
+      fill density: {dimension: dimensionless}
+      fiber angle: {dimension: angle}
+      layers: {dimension: dimensionless}
+# ---------------------------------------------------------------- maturation strategy and load
+- add_term:
+    field: maturation_strategy
+    id: maturation_strategy:device_cyclic_loading
+    label: device-imposed cyclic loading
+    parent: maturation_strategy:mechanical_loading
+    definition: Repeated deformation (compression, bending or stretch) imposed on a construct by an external device during
+      culture to mature its cells.
+    scope: The device drives the deformation cyclically; not a tissue contracting against an elastic element it deforms
+      (dynamic loading) and not a tissue held at fixed length (constrained loading).
+    qualifiers:
+      frequency: {dimension: frequency}
+- add_term:
+    field: mechanical_load
+    id: mechanical_load:cyclic_compression
+    label: cyclic compression
+    parent: null
+    definition: Repeated compression of a construct by an external device such as a piston, which may bend it out of plane,
+      with frequency and force as qualifiers.
+    scope: Device-driven compression or bending; not device stretch of a membrane (cyclic stretch), not a load the tissue
+      works against as it contracts (auxotonic, isometric, strip or end-anchored load), not flowing medium (fluid shear
+      stress) and not a load whose regime is not stated.
+    qualifiers:
+      frequency: {dimension: frequency}
+      force_per_area: {dimension: stress}
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:construct_curvature
+    label: construct curvature
+    parent: null
+    dimension: inverse_length
+    definition: Curvature (1/r, r the radius of curvature) a fabricated construct takes after a shape change such as 4D
+      self-morphing.
+    scope: The curvature of a whole construct's shape; not the angle of a structure (orientation angles), not a printed
+      feature's width or thickness and not agreement with a design (fabrication fidelity).
+- add_term:
+    field: measure
+    id: measure:swelling_ratio
+    label: swelling ratio
+    parent: null
+    dimension: dimensionless
+    definition: Weight a hydrogel gains on swelling to equilibrium in a liquid, relative to its original weight.
+    scope: Liquid uptake of a material by weight; not the mass left during degradation (remaining mass fraction) and not a
+      dimension of a printed feature.
+    synonyms:
+    - text: swelling ratio
+      anchor: The swelling ratios of hydrogel matrices were calculated as
+- add_term:
+    field: measure
+    id: measure:stress_strain_curve
+    label: stress-strain curve
+    parent: null
+    dimension: stress
+    definition: Stress of a specimen against its strain over a loading test, shown as a curve; the loading mode (tensile,
+      compressive) and the axis are qualifiers.
+    scope: The whole curve; not its linear slope (elastic modulus), not force against displacement of a calibrated
+      structure (force-displacement curve) and not pressure against strain (pressure–strain curve).
+    qualifiers:
+      loading: {dimension: text}
+      axis: {dimension: text}
+    synonyms:
+    - text: stress-strain curve
+      anchor: the stress-strain curve of the patch with 5% GelMA
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:construct_curvature
+    value: {must_match: ['platform', 'substrate', 'measurement_medium'], may_vary: []}
+    direction: {must_match: ['contrast'], may_vary: ['platform', 'substrate']}
+- standing_key:
+    measure: measure:swelling_ratio
+    value: {must_match: ['substrate', 'measurement_medium', 'temperature', 'preparation'], may_vary: ['platform']}
+    direction: {must_match: ['contrast'], may_vary: ['platform']}
+- standing_key:
+    measure: measure:stress_strain_curve
+    value: {must_match: ['platform@1', 'substrate', 'preparation', 'measure.loading', 'measure.axis'], may_vary: []}
+    direction: {must_match: ['contrast', 'measure.loading'], may_vary: ['substrate']}
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: wave-patterned patch
+  terms: [platform:photocured_printed_hydrogel_patch]
+  qualifiers: {fiber_pattern: wave}
+  note: Laser-printed GelMA/PEGDA patch with a wavy fibre pattern; seeding (post-seeded or cell-free) depends on the unit.
+- field: platform
+  stated: mesh-patterned patch
+  terms: [platform:photocured_printed_hydrogel_patch]
+  qualifiers: {fiber_pattern: mesh}
+- field: platform
+  stated: printed patch
+  terms: [platform:photocured_printed_hydrogel_patch]
+  note: Used for cell-free mechanical specimens, post-seeded patches and implanted patches alike; fibre pattern not stated
+    in this wording.
+- field: platform
+  stated: cell-laden ink
+  terms: [platform:photocured_printed_hydrogel_patch]
+  qualifiers: {cell_loading: cells mixed into the printing ink}
+  note: '"The cell-laden ink was printed by mixing 1 × 10^6 per ml of hiPSC-CMs"; the post-seeded arm is "printed patch".'
+- field: cm_medium
+  stated: cardiomyocyte basic medium
+  terms: [cm_medium:in_house_medium_not_described]
+  qualifiers: {called: cardiomyocyte basic medium}
+  note: Named only as the medium of the collaborators' NHLBI protocol (ref. 33); composition not given.
+- field: cm_medium
+  stated: mixed medium
+  terms: [cm_medium:mixed_cell_type_medium]
+  qualifiers: {components: 'cardiomyocyte, endothelial and hMSC media at a 1:1:1 ratio'}
+- field: maturation_strategy
+  stated: dual mechanical stimulation
+  terms: [maturation_strategy:device_cyclic_loading, maturation_strategy:dynamic_culture]
+  qualifiers: {frequency: 60 times/min}
+  note: '"dual MS (mechanical loading and dynamic flow)": piston compression at 60 times/min plus perfusion flow (shear
+    stress 10 dynes/cm2).'
+- field: mechanical_load
+  stated: mechanical loading
+  terms: [mechanical_load:cyclic_compression]
+  note: Patches compressed radially by a piston at 60 times/min (out-of-plane bending); preload ~50 mN/mm2.
+- field: preparation
+  stated: extracted RNA
+  terms: [preparation:rna_extract]
+- field: disease_model
+  stated: chronic MI
+  terms: [MONDO:0005068]
+  note: Chronic myocardial infarction after ischemia-reperfusion injury in NSG mice; chronicity and I/R stay in the record's
+    qualifiers.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: curvature (1/r)
+  terms: [measure:construct_curvature]
+- field: measure
+  stated: printing accuracy
+  terms: [measure:fabrication_fidelity]
+  qualifiers: {aspect: printed fibre trajectory against the designed shape}
+- field: measure
+  stated: tensile modulus
+  terms: [measure:elastic_modulus]
+  qualifiers: {specimen: printed GelMA/PEGDA hydrogel patch}
+  note: Young's modulus from the linear part of the uniaxial tensile stress-strain curve.
+- field: measure
+  stated: modulus
+  terms: [measure:elastic_modulus]
+  qualifiers: {specimen: native myocardium}
+  note: Benchmark range for native myocardium cited from refs 28-29.
+- field: measure
+  stated: tensile stress-strain curve
+  terms: [measure:stress_strain_curve]
+  qualifiers: {loading: tensile}
+- field: measure
+  stated: cell proliferation
+  terms: [measure:tetrazolium_salt_reduction]
+  qualifiers: {reagent: 'CCK-8 (printed as "cholecystokinin-8 solution", Dojindo)', wavelength: 570 and 600 nm}
+- field: measure
+  stated: proliferation of GFP+ hiPSC-CMs
+  terms: [measure:cell_proliferation]
+  note: Judged from autofluorescence 3D images of GFP+ hiPSC-CMs; no assay or marker count.
+- field: measure
+  stated: cellular proportion of hiPSC-CMs
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: hiPSC-CMs}
+- field: measure
+  stated: cellular proportion of hECs
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: hECs}
+- field: measure
+  stated: cellular proportion of hMSCs
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: hMSCs}
+- field: measure
+  stated: cellular proportion of cardiomyocytes
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: cardiomyocytes}
+- field: measure
+  stated: cellular proportion of endothelial cells
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: endothelial cells}
+- field: measure
+  stated: cellular proportion of supporting cells
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: supporting cells}
+- field: measure
+  stated: fraction of hiPSC-CMs
+  terms: [measure:cell_type_fraction_by_number]
+  qualifiers: {cell_type: hiPSC-CMs}
+  note: From cTnI and vWf immunostaining.
+- field: measure
+  stated: density of capillary-like hEC distribution (CD31)
+  terms: [measure:endothelial_network_formation]
+  qualifiers: {marker: CD31}
+- field: measure
+  stated: calcium transient peak amplitude
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {expressed_as: fold, normalised_to: background regions (F0)}
+  note: The item's definition is F/F0, with F0 the fluorescence of background regions, not the diastolic baseline.
+- field: measure
+  stated: cTnI expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: cTnI}
+- field: measure
+  stated: vWf expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: vWf}
+- field: measure
+  stated: desmin expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: desmin}
+- field: measure
+  stated: CD31 expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: CD31}
+- field: measure
+  stated: sarcomere density (α-actinin)
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: sarcomere density (α-actinin)}
+- field: measure
+  stated: sarcomeric structure (α-actinin)
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: sarcomeric structure (α-actinin)}
+- field: measure
+  stated: MYL2 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, expressed_as: fold}
+- field: measure
+  stated: RYR2 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2, expressed_as: fold}
+- field: measure
+  stated: CD31 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CD31, expressed_as: fold}
+- field: measure
+  stated: ACTN2 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACTN2, expressed_as: fold}
+- field: measure
+  stated: ATP2A2 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ATP2A2, expressed_as: fold}
+- field: measure
+  stated: CASQ2 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2, expressed_as: fold}
+- field: measure
+  stated: MYH6 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold}
+- field: measure
+  stated: vWf relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: vWf, expressed_as: fold}
+- field: measure
+  stated: PLN relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PLN, expressed_as: fold}
+- field: measure
+  stated: TNNI3 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3, expressed_as: fold}
+- field: measure
+  stated: MYL7 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL7, expressed_as: fold}
+- field: measure
+  stated: SLC8A1 relative gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SLC8A1, expressed_as: fold}
+- field: measure
+  stated: cardiac-related gene expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: cardiac-related genes, expressed_as: fold}
+- field: measure
+  stated: maturation gene expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: maturation genes, expressed_as: fold}
+- field: measure
+  stated: hEC direction
+  terms: [measure:mean_orientation_angle]
+  qualifiers: {structure: hECs}
+  note: Per-cell angles from directional distribution analysis (0-90°); the reference axis is not stated.
+- field: measure
+  stated: relative Cx43 expression
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers: {protein: Cx43, expressed_as: normalised}
+- field: measure
+  stated: capillary density
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: vWf}
+  note: Neovessels counted per section with vWf staining, five sections per sample.
+- field: measure
+  stated: fraction of humanized vessels
+  terms: [measure:marker_positive_vessel_fraction]
+  qualifiers: {marker: human-specific CD31}

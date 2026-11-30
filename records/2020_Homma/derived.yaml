@@ -1,0 +1,246 @@
+record: 2020_Homma
+formula_library_version: 80
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---------------------------------------------------------------- Fig. 2: stretching distance
+  F2_stretch_distance.distance:
+    item: F2_stretch_distance
+    group: stretched
+    measure: stretching distance
+    formula: "d = L1 - L0"
+    anchor: {quote: "the stretching distance was calculated as the difference between the two values", where: Section 2.5}
+    library: {formula: difference_from_reference, vars: {d: d, x: L1, x0: L0}}
+    inputs:
+      L1: {not_stated: true, kind: per sample, note: "length of the silicone base after stretching; not printed"}
+      L0: {not_stated: true, kind: per sample, note: "length of the silicone base before stretching; not printed"}
+    output: F2_stretch_distance.values.dist_mean_text
+    aggregation: mean of per-sample
+
+  # ---------------------------------------------------------------- Fig. 2c: control side length is the mean of two sides
+  F2c_ctrl_vs_well.side_control:
+    item: F2c_ctrl_vs_well
+    group: control
+    measure: sheet side length
+    formula: "s = (a + b)/2"
+    anchor: {quote: "The value for “Control sheet” was calculated as the average of the lengths of two orthogonal sides for each sheet", where: Figure 2 legend (c)}
+    library: {formula: mean_of_two, vars: {m: s, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "first side of each control sheet; not printed"}
+      b: {not_stated: true, kind: per sample, note: "orthogonal side of each control sheet; not printed"}
+    output: F2c_ctrl_vs_well.values.ctrl_mean_text
+    aggregation: mean of per-sample
+
+  # ---------------------------------------------------------------- Discussion: about 38% of the adherent side length
+  F2_ctrl_vs_well_38pct.percent_of_well:
+    item: F2_ctrl_vs_well_38pct
+    measure: sheet side length
+    formula: "p = s/s0"
+    anchor: {quote: "decreased to about 38% of the value for the adherent cell sheet", where: Discussion}
+    library: {formula: ratio_def, vars: {r: p, a: s, b: s0}}
+    inputs:
+      s: {value: F2c_ctrl_vs_well.values.ctrl_mean_text, part: mean, kind: per sample}
+      s0: {value: F2c_ctrl_vs_well.values.well_text, kind: constant}
+    output: F2_ctrl_vs_well_38pct.values.pct_disc
+    aggregation: not stated
+    note: "the well side is one constant (35 ± 0 mm), so the ratio of means equals the mean of per-sample ratios"
+
+  # ---------------------------------------------------------------- Section 3.1: cell density before and after detachment
+  F2_density.density_square_well:
+    item: F2_density
+    group: square_well
+    measure: cell density
+    formula: "not stated"
+    anchor: "not stated"
+    library: {formula: ratio_to_square, vars: {r: rho, a: N, h: s}}
+    inputs:
+      N: {printed: "2.6 × 10^6", unit: cells, anchor: {quote: "Then, 2.6 × 106", where: Section 2.4}, kind: constant,
+          note: "cells seeded onto the 35 mm × 35 mm culture area; the paper does not say density was computed from it"}
+      s: {value: F2c_ctrl_vs_well.values.well_text, kind: constant}
+    output: F2_density.values.well_text
+    alternatives:
+      - {label: "density counted from images (method not stated)", note: "no inputs printed; cannot be rebuilt"}
+    note: "how density was measured is not stated; seeded cells over the square area is the reading the printed numbers suggest (no loss of cells assumed)"
+  F2_density.density_control:
+    item: F2_density
+    group: control
+    measure: cell density
+    formula: "not stated"
+    anchor: "not stated"
+    library: {formula: ratio_to_square, vars: {r: rho, a: N, h: s}}
+    inputs:
+      N: {printed: "2.6 × 10^6", unit: cells, anchor: {quote: "Then, 2.6 × 106", where: Section 2.4}, kind: constant,
+          note: "cells seeded; assumes every seeded cell is in the detached sheet"}
+      s: {value: F2c_ctrl_vs_well.values.ctrl_mean_text, part: mean, kind: per sample,
+          note: "the control side is the mean of two orthogonal sides; their product is taken as the square of the mean"}
+    output: F2_density.values.ctrl_mean_text
+    aggregation: not stated
+    alternatives:
+      - {label: "density counted from images (method not stated)", note: "no inputs printed; cannot be rebuilt"}
+    note: "how density was measured is not stated; see density_square_well"
+
+  # ---------------------------------------------------------------- Fig. 2f: thickness = section area / section length
+  F2f_thickness.thickness_stretched:
+    item: F2f_thickness
+    group: stretched
+    measure: sheet thickness
+    formula: "t = A/l"
+    anchor: {quote: "calculated by the value of sheet area relative to the value of cross-sectional sheet length", where: Section 2.7}
+    library: {formula: ratio_def, vars: {r: t, a: A, b: l}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: "sheet area in each section field; not printed"}
+      l: {not_stated: true, kind: per sample, note: "cross-sectional sheet length in each field; not printed"}
+    output: F2f_thickness.values.str_mean_text
+    aggregation: mean of per-sample
+    note: "per field, averaged over three fields per section and three sections per sheet"
+  F2f_thickness.thickness_control:
+    item: F2f_thickness
+    group: control
+    measure: sheet thickness
+    formula: "t = A/l"
+    anchor: {quote: "calculated by the value of sheet area relative to the value of cross-sectional sheet length", where: Section 2.7}
+    library: {formula: ratio_def, vars: {r: t, a: A, b: l}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: "sheet area in each section field; not printed"}
+      l: {not_stated: true, kind: per sample, note: "cross-sectional sheet length in each field; not printed"}
+    output: F2f_thickness.values.ctrl_mean_text
+    aggregation: mean of per-sample
+
+  # ---------------------------------------------------------------- Fig. 2g: volume = thickness × area (area from the side lengths)
+  F2g_volume.area_stretched:
+    item: F2g_volume
+    group: stretched
+    measure: sheet area
+    formula: "A = l1*l2"
+    anchor: {quote: "Cell sheet volume calculated from the measurements of length and thickness", where: Section 3.1}
+    library: {formula: rectangle_area, vars: {A: A, w: l1, l: l2}}
+    output_unit: mm2
+    inputs:
+      l1: {value: F2c_elong_vs_ctrl.values.str_mean_text, part: mean, kind: per sample, note: "elongated (stretched) side"}
+      l2: {value: F2c_nonelong_vs_ctrl.values.str_mean_text, part: mean, kind: per sample, note: "orthogonal (edge) side"}
+    aggregation: not stated
+    note: "the legend says the area was measured from macroscopic images; the text says volume was calculated from length and thickness. Area as the product of the two printed side lengths is the text's reading; no area is printed"
+  F2g_volume.area_control:
+    item: F2g_volume
+    group: control
+    measure: sheet area
+    formula: "A = l1*l2"
+    anchor: {quote: "Cell sheet volume calculated from the measurements of length and thickness", where: Section 3.1}
+    library: {formula: rectangle_area, vars: {A: A, w: l1, l: l2}}
+    output_unit: mm2
+    inputs:
+      l1: {value: F2c_ctrl_vs_well.values.ctrl_mean_text, part: mean, kind: per sample,
+           note: "only the mean of the two orthogonal sides is printed; it stands for both sides"}
+      l2: {value: F2c_ctrl_vs_well.values.ctrl_mean_text, part: mean, kind: per sample,
+           note: "only the mean of the two orthogonal sides is printed; it stands for both sides"}
+    aggregation: not stated
+  F2g_volume.volume_stretched:
+    item: F2g_volume
+    group: stretched
+    measure: sheet volume
+    formula: "V = T*A"
+    anchor: {quote: "calculated as the thickness measured from HE-stained sections multiplied by the area measured from the macroscopic images", where: Figure 2 legend (g)}
+    library: {formula: slab_volume, vars: {V: V, A: A, h: T}}
+    inputs:
+      T: {value: F2f_thickness.values.str_mean_text, part: mean, kind: per sample}
+      A: {derived: F2g_volume.area_stretched, kind: per sample}
+    output: F2g_volume.values.str_mean_text
+    aggregation: not stated
+  F2g_volume.volume_control:
+    item: F2g_volume
+    group: control
+    measure: sheet volume
+    formula: "V = T*A"
+    anchor: {quote: "calculated as the thickness measured from HE-stained sections multiplied by the area measured from the macroscopic images", where: Figure 2 legend (g)}
+    library: {formula: slab_volume, vars: {V: V, A: A, h: T}}
+    inputs:
+      T: {value: F2f_thickness.values.ctrl_mean_text, part: mean, kind: per sample}
+      A: {derived: F2g_volume.area_control, kind: per sample}
+    output: F2g_volume.values.ctrl_mean_text
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- Fig. 2c: two sides of the same stretched sheets (paired measures)
+  F2c_elong_vs_nonelong.side_difference:
+    item: F2c_elong_vs_nonelong
+    group: stretched
+    measure: sheet side length
+    formula: "not stated"
+    anchor: "not stated"
+    library: {formula: difference_from_reference, vars: {d: d, x: a, x0: b}}
+    inputs:
+      a: {value: F2c_elong_vs_nonelong.values.elong_mean_text, part: mean, kind: per sample}
+      b: {value: F2c_elong_vs_nonelong.values.nonelong_mean_text, part: mean, kind: per sample}
+    note: "two measures of the same four sheets compared by Tukey's HSD as if independent groups; no difference is printed"
+
+  # ---------------------------------------------------------------- Fig. 3k: about 1.8 times longer
+  F3k_cm_length.ratio:
+    item: F3k_cm_length
+    measure: CM length along stretch direction
+    formula: "r = a/b"
+    anchor: {quote: "about 1.8 times longer for stretched sheets than for control sheets", where: Section 3.2}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {value: F3k_cm_length.values.str_mean_text, part: mean, kind: per sample}
+      b: {value: F3k_cm_length.values.ctrl_mean_text, part: mean, kind: per sample}
+    output: F3k_cm_length.values.ratio_text
+    aggregation: of means
+    note: "independent groups, so the only ratio available is of the group means"
+
+  # ---------------------------------------------------------------- orientation intensity: by citation only
+  F3j_orientation.orientation_intensity:
+    item: F3j_orientation
+    measure: orientation intensity
+    formula: "not stated"
+    anchor: {quote: "as described previously (Enomae, Han, & Isogai, 2006)", where: Section 2.9}
+    no_formula: "method stated only by citation (Enomae, Han, & Isogai, 2006: binarization and two-dimensional Fourier transformation); no formula is printed"
+    inputs:
+      image: {by_reference: {citation: enomae2006, anchor: {quote: "as described previously (Enomae, Han, & Isogai, 2006)", where: Section 2.9}}, kind: per sample}
+    output: F3j_orientation.values.str_mean_text
+  F4k_orientation.orientation_intensity:
+    item: F4k_orientation
+    measure: orientation intensity
+    formula: "not stated"
+    anchor: {quote: "as described previously (Enomae, Han, & Isogai, 2006)", where: Section 2.9}
+    no_formula: "method stated only by citation (Enomae, Han, & Isogai, 2006), 'calculated as above'; no formula is printed"
+    inputs:
+      image: {by_reference: {citation: enomae2006, anchor: {quote: "as described previously (Enomae, Han, & Isogai, 2006)", where: Section 2.9}}, kind: per sample}
+    output: F4k_orientation.values.str_mean_text
+  F4_native_orientation.orientation_intensity:
+    item: F4_native_orientation
+    measure: orientation intensity
+    formula: "not stated"
+    anchor: {quote: "as described previously (Enomae, Han, & Isogai, 2006)", where: Section 2.9}
+    no_formula: "method stated only by citation (Enomae, Han, & Isogai, 2006); no formula is printed"
+    inputs:
+      image: {by_reference: {citation: enomae2006, anchor: {quote: "as described previously (Enomae, Han, & Isogai, 2006)", where: Section 2.9}}, kind: per sample}
+    output: F4_native_orientation.values.native_mean_text
+
+assumptions: {}
+
+bounds: []
+
+proposals:
+  - formula: slab_volume
+    kind: derived
+    statement: The volume of a slab of uniform thickness h over a base of area A is V = A*h (its thickness is its volume divided by its base area).
+    equations: [V = A*h]
+    variables: {V: volume, A: area, h: length}
+    uses:
+      - {formula: ratio_def, subs: {r: h, a: V, b: A}}
+    does_not_apply: a thickness that varies over the base (a mean thickness from sections that do not represent the whole base), or a base area taken from a different state of the specimen than the thickness
+    tests:
+      - {given: {A: 10.0, h: 0.5}, expect: {V: 5.0}}
+      - {given: {A: 179.56, h: 0.047}, expect: {V: 8.43932}}
+      - {given: {A: 10.0, h: 0.5}, does_not_apply: "a wedge whose thickness falls linearly from 0.5 to 0 has volume 2.5, not 5.0"}
+  - formula: rectangle_area
+    kind: derived
+    statement: The area of a rectangle with sides w and l is A = w*l (one side is the area divided by the other).
+    equations: [A = w*l]
+    variables: {A: area, w: length, l: length}
+    uses:
+      - {formula: ratio_def, subs: {r: w, a: A, b: l}}
+    does_not_apply: a shape that is not a rectangle (a curled, rounded or irregular outline), or sides that are means of several lengths whose product is compared with a measured area
+    tests:
+      - {given: {w: 3.0, l: 4.0}, expect: {A: 12.0}}
+      - {given: {w: 22.6, l: 13.4}, expect: {A: 302.84}}
+      - {given: {w: 3.0, l: 4.0}, does_not_apply: "an ellipse with full axes 3 and 4 has area pi*3*4/4 = 9.42, not 12"}

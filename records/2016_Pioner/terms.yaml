@@ -1,0 +1,205 @@
+record: 2016_Pioner
+vocabulary_version: 109
+agent: {model: llm, instructions: terms_v4}
+edits:
+  # ---------------- context: synonyms for existing terms
+  - add_synonym:
+      id: platform:nanopatterned_surface
+      text: nanopatterned surfaces
+      anchor: "single hiPSC-CMs were replated at low density onto fibronectin-coated nanopatterned surfaces"
+  - add_synonym:
+      id: maturation_strategy:prolonged_culture
+      text: long-term culture
+      anchor: "in long-term culture can achieve a high degree of structural maturation"
+  - add_synonym:
+      id: preparation:isolated_myofibrils
+      text: myofibrils
+      anchor: "We then isolated myofibrils from hiPSC-CMs"
+  # ---------------- context: new terms and qualifiers
+  - add_term:
+      field: hipsc_medium
+      id: hipsc_medium:serum_free_not_named
+      label: serum-free hiPSC medium, formulation not named
+      parent: hipsc_medium:growth_medium_not_named
+      definition: An hiPSC maintenance medium the source describes only as serum-free, without naming the formulation.
+      scope: Use when the source says only that hiPSCs were kept serum-free; a named serum-free medium (Essential 8, mTeSR1) takes its own term, and a medium with no stated serum status stays on the parent.
+      synonyms:
+        - {text: serum-free conditions, anchor: "hiPSC are grown in serum-free conditions until a confluent monolayer"}
+  - add_term:
+      field: substrate
+      id: substrate:polyurethane
+      label: polyurethane
+      parent: null
+      definition: A polyurethane-based polymer that cells are cultured on, such as a UV-moulded nanogrooved film.
+      scope: A polyurethane polymer surface; not PDMS, polycaprolactone or other polymers, not glass or culture plastic, and not a hydrogel.
+      qualifiers:
+        groove_width: {dimension: length}
+        groove_depth: {dimension: length}
+  - add_qualifier: {id: preparation:isolated_myofibrils, name: skinning, dimension: text}
+  - add_qualifier: {id: preparation:isolated_myofibrils, name: storage, dimension: text}
+  # ---------------- adopted fields
+  - adopt:
+      field: disease_model
+      id: MONDO:0005217
+      label: familial cardiomyopathy
+      lookup: "livinglit lookup mondo 'familial cardiomyopathy' (exact label match); 'cardiomyopathy' and 'familial hypertrophic cardiomyopathy' also seen, but the paper says only familial cardiomyopathy"
+  - adopt_own:
+      field: cell_line
+      id: cell_line:pioner_control1_ipsc
+      label: control1 hiPSC line of the Pioner 2016 study (urine-derived, unnamed)
+      definition: The healthy-volunteer hiPSC line the Pioner 2016 study calls control1, generated from urine-derived cells (Guan et al. 2014).
+      scope: Only the Pioner 2016 control1 line; not its second control line (control2), its patient line (FCM), or lines other sources call Control 1.
+      lookup: "livinglit lookup cellosaurus 'control1' returns unrelated lines from other labs (GM20123 iPSC, ID 11599 iPSC); no Cellosaurus entry for this urine-derived Regnier/Murry-lab line"
+  - adopt_own:
+      field: cell_line
+      id: cell_line:pioner_control2_ipsc
+      label: control2 hiPSC line of the Pioner 2016 study (skin-fibroblast-derived, unnamed)
+      definition: The healthy-volunteer hiPSC line the Pioner 2016 study calls control2, generated from skin fibroblasts.
+      scope: Only the Pioner 2016 control2 line; not its urine-derived control1, its patient line (FCM), or lines other sources call Control 2.
+      lookup: "livinglit lookup cellosaurus 'control1'/'control2' returns only unrelated lines named Control 1; no Cellosaurus entry for this skin-fibroblast line"
+  - adopt_own:
+      field: cell_line
+      id: cell_line:pioner_fcm_ipsc
+      label: FCM patient hiPSC line of the Pioner 2016 study (MYH7 E848G, unnamed)
+      definition: The hiPSC line the Pioner 2016 study calls FCM, from skin fibroblasts of a familial cardiomyopathy patient carrying the MYH7 E848G mutation.
+      scope: Only the Pioner 2016 FCM patient line; not its healthy control lines (control1, control2) or other MYH7 patient lines.
+      lookup: "livinglit lookup cellosaurus 'FCM' and 'MYH7 E848G': no matching line (only HFF-Myc, MODY iPS)"
+  # ---------------- measures: synonyms
+  - add_synonym:
+      id: measure:sarcomere_alignment_index
+      text: myofibril alignment index
+      anchor: "the myofibril alignment index based on the regularity of"
+  - add_synonym:
+      id: measure:calcium_activated_tension
+      text: maximal isometric tension
+      anchor: "impairment of maximal isometric tension generation for"
+  - add_synonym:
+      id: measure:slow_phase_relaxation_rate
+      text: slow kREL
+      anchor: "In the slow linear phase (rate, slow kREL and duration slow tREL), force decay occurred under isometric"
+  - add_synonym:
+      id: measure:slow_phase_relaxation_duration
+      text: slow tREL
+      anchor: "In the slow linear phase (rate, slow kREL and duration slow tREL), force decay occurred under isometric"
+  - add_synonym:
+      id: measure:fast_phase_relaxation_rate
+      text: fast kREL
+      anchor: "The fast monoexponential phase of relaxation (fast kREL) was slower."
+  # ---------------- measures: new terms
+  - add_term:
+      field: measure
+      id: measure:myofibril_isolation_yield
+      label: myofibril yield of an isolation
+      parent: null
+      dimension: number_per_volume
+      definition: Density of myofibrils in the final suspension obtained by an isolation (skinning) procedure.
+      scope: The yield of a myofibril isolation; not the fraction of a cell's area occupied by myofibrils (myofibrillar density), not the number of myofibrils in a cell, and not cardiomyocyte yield of a differentiation.
+  - add_term:
+      field: measure
+      id: measure:isolated_myofibril_quality
+      label: quality of isolated myofibrils
+      parent: null
+      dimension: categorical
+      definition: Overall quality of isolated myofibrils as judged from their morphology and contractile behaviour.
+      scope: A qualitative judgement of an isolated myofibril preparation; not its yield (myofibril yield of an isolation) and not a measured tension or rate constant.
+  # ---------------- standing keys
+  - standing_key:
+      measure: measure:myofibril_isolation_yield
+      value: {must_match: [preparation, platform@1], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:isolated_myofibril_quality
+      value: {must_match: [preparation, platform@1], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:calcium_activated_tension
+      value: {must_match: [preparation, temperature, measurement_calcium_mM, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model, species], may_vary: [cell_line, platform]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+mappings:
+  # ---------------- context
+  - field: preparation
+    stated: skinning in suspension
+    terms: [preparation:isolated_myofibrils]
+    qualifiers: {skinning: in suspension}
+    note: "Fig. 3A: myofibrils isolated after Triton X-100 skinning of detached cells in suspension; the skinning route is a qualifier the unit's groups differ in"
+  - field: preparation
+    stated: skinning on plate
+    terms: [preparation:isolated_myofibrils]
+    qualifiers: {skinning: on plate}
+  - field: preparation
+    stated: frozen myofibril preparations
+    terms: [preparation:isolated_myofibrils]
+    qualifiers: {storage: frozen}
+    note: "SDS-PAGE and western blot on the frozen remains of myofibril preparations"
+  - field: measurement_medium
+    stated: relaxing and activating solution
+    terms: [measurement_medium:relaxing_solution, measurement_medium:activating_solution]
+    note: "fast switching between pCa 9.0 relaxing and pCa 4.0 activating solution"
+  - field: cell_line
+    stated: control1 + control2
+    terms: [cell_line:pioner_control1_ipsc, cell_line:pioner_control2_ipsc]
+    note: "Table 1 footnote: control1 and control2 data were merged"
+  - field: cell_line
+    stated: control1
+    terms: [cell_line:pioner_control1_ipsc]
+  - field: cell_line
+    stated: control2
+    terms: [cell_line:pioner_control2_ipsc]
+  - field: cell_line
+    stated: FCM
+    terms: [cell_line:pioner_fcm_ipsc]
+  - field: genotype
+    stated: MYH7 E848G
+    terms: [genotype:myh7_variant]
+    qualifiers: {gene: MYH7, variant: E848G}
+  # ---------------- measures
+  - field: measure
+    stated: CAV3 distribution (T-tubule-like structures)
+    terms: [measure:t_tubules]
+    qualifiers: {aspect: CAV3 distribution}
+    note: "CAV3 co-staining with α-actinin read as T-tubule-like invaginations at Z bands"
+  - field: measure
+    stated: myofibril density in the final suspension
+    terms: [measure:myofibril_isolation_yield]
+  - field: measure
+    stated: myofibril quality (morphological and contractile properties)
+    terms: [measure:isolated_myofibril_quality]
+    note: "the paper states one judgement ('quality ... as determined by the morphological and contractile properties'); not split into two measures"
+  - field: measure
+    stated: isometric tension
+    terms: [measure:calcium_activated_tension]
+    note: "used for pCa 4.0 (maximal) and pCa 5.8 (submaximal) items and the fold comparisons; measurement_calcium_mM, required by the key, keeps submaximal values apart from maximal ones"
+  - field: measure
+    stated: kACT (rate of tension development)
+    terms: [measure:myofibril_activation_rate]
+  - field: measure
+    stated: slow kREL (rate of the slow phase of relaxation)
+    terms: [measure:slow_phase_relaxation_rate]
+  - field: measure
+    stated: slow tREL (duration of the slow phase of relaxation)
+    terms: [measure:slow_phase_relaxation_duration]
+  - field: measure
+    stated: fast kREL (rate of the fast phase of relaxation)
+    terms: [measure:fast_phase_relaxation_rate]
+  - field: measure
+    stated: submaximal tension relative to maximal tension
+    terms: [measure:calcium_activated_tension]
+    qualifiers: {normalised_to: maximal tension (pCa 4.0)}
+    note: "values carry their own expressed_as (% change and fold)"
+  - field: measure
+    stated: CAV3 expression profile
+    terms: [measure:protein_staining]
+    qualifiers: {protein: CAV3}
+  - field: measure
+    stated: sarcomere ultrastructure (TEM)
+    terms: [measure:ultrastructure]
+    qualifiers: {feature: sarcomere}
+  - field: measure
+    stated: β-MHC expression
+    terms: [measure:protein_isoform_fraction]
+    qualifiers: {isoform: β-MHC, total: myosin heavy chain}
+    note: "western blot of myosin isoform composition; finding is that β-MHC predominates"
+  - field: measure
+    stated: TNI isoform expression (CTNI and SSTNI)
+    terms: [measure:protein_band_presence]
+    qualifiers: {protein: TNI, isoform: CTNI and SSTNI}

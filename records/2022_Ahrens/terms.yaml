@@ -1,0 +1,352 @@
+record: 2022_Ahrens
+vocabulary_version: 139
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- adopted fields
+- add_synonym:
+    id: CL:0002551
+    text: hNDFs
+    anchor: combined with human neonatal dermal fibroblasts (hNDFs) in a 9:1 ratio
+- adopt_own:
+    field: cell_line
+    id: cell_line:bjff
+    label: BJFF
+    definition: The BJFF human iPSC line from Washington University, named without a clone.
+    scope: BJFF as named, clone not stated; not BJ-derived lines named otherwise (hiPS-BJ, BJ1D, BJ-iPSC7, BJ RiPS) and not
+      any other line in this field.
+    lookup: "Searched Cellosaurus 57.0 for 'BJFF': only BJFF.6 (CVCL_VU02), a named clone; the paper names the line BJFF
+      with no clone, so the clone is not adopted."
+    synonyms:
+    - text: BJFF
+      anchor: We obtained BJFF hiPS cell line
+- adopt:
+    field: supplements
+    id: CHEBI:50925
+    label: EC 2.7.11.1 (non-specific serine/threonine protein kinase) inhibitor
+    lookup: "Searched ChEBI for 'Y-27635' (no hit), 'Y-27632' (CHEBI:75393), 'Rho', 'kinase inhibitor' and 'EC 2.7.11.1';
+      the paper names a rho-associated coiled-coil kinase inhibitor printed as Y-27635, which ChEBI lacks, so the
+      nearest broader class (ROCK is EC 2.7.11.1) is used."
+# ---------------------------------------------------------------- own context fields
+- add_term:
+    field: dissociation_reagent
+    id: dissociation_reagent:papain
+    label: papain
+    parent: null
+    definition: A cysteine protease from papaya used to digest tissue into single cells.
+    scope: Papain, its activity as a qualifier; not collagenase, trypsin, TrypLE, Accutase, Accumax, DNase or an unnamed
+      protease.
+    qualifiers:
+      concentration: {dimension: text}
+    synonyms:
+    - text: papain
+      anchor: of papain (Worthington, Inc.) in Earle’s Balanced Salt Solution
+- add_term:
+    field: platform
+    id: platform:bioprinted_tissue
+    label: bioprinted tissue
+    parent: platform:engineered_3d
+    definition: A three-dimensional tissue made by extrusion bioprinting a bioink of cells or cell building blocks, its
+      printed geometry in the qualifier geometry.
+    scope: A construct shaped by printing, anchoring not stated or not a pillar format; not a tissue cast in a mould,
+      between pillars or wires, on a strip or in a ring, and not a cell aggregate; a printed filament held on
+      macropillars is the narrower bioprinted macrofilament.
+    qualifiers:
+      geometry: {dimension: text}
+- add_term:
+    field: platform
+    id: platform:bioprinted_macrofilament
+    label: bioprinted macrofilament on macropillars
+    parent: platform:bioprinted_tissue
+    definition: A filament-shaped tissue bioprinted onto, and suspended between, elastomeric macropillars whose deflection
+      reports its force.
+    scope: A printed filament held on macropillars; a printed construct with no stated anchoring stays on bioprinted
+      tissue.
+    synonyms:
+    - text: cardiac macrofilament
+      anchor: aligned cardiac macrofilaments are printed
+- add_term:
+    field: platform
+    id: platform:aobb
+    label: anisotropic organ building block (aOBB)
+    parent: platform:engineered_3d
+    definition: An elongated, cell-dense microtissue that self-assembles from cells in a collagen gel seeded into a
+      micropillar array, used as a building block of bioinks.
+    scope: The microtissue made in a micropillar array, before or without printing; not a spheroid or other free cell
+      aggregate, not a tissue between two pillars of a force-gauge platform, and not a tissue bioprinted from such blocks
+      (bioprinted tissue).
+    synonyms:
+    - text: aOBB
+      anchor: Immunofluorescent staining of an individual aOBB demonstrates aligned sarcomeres by Day 3
+    - text: anisotropic organ building blocks
+      anchor: via bioprinting anisotropic organ building blocks (aOBBs)
+- add_synonym:
+    id: preparation:cryosection
+    text: cryo-sectioned slices
+    anchor: confocal images of cryo-sectioned slices from (a-c) control (spheroid)
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:contraction_frequency
+    text: contractile frequency
+    anchor: the contractile frequency of these cardiac tissue sheets increases upon incubation
+- add_synonym:
+    id: measure:mean_vector_length
+    text: resultant vector length
+    anchor: All the yellow bars indicate resultant vector lengths.
+- add_term:
+    field: measure
+    id: measure:primary_orientation_angle
+    label: primary orientation angle
+    parent: null
+    dimension: angle
+    definition: The angle at a peak of the orientation histogram of a stated structure (qualifier structure), against a
+      stated reference axis (qualifier reference_axis); a patterned sample may have more than one.
+    scope: The peak (modal) angle or angles of the distribution; not the averaged angle (mean orientation angle), not its
+      spread (angle dispersion), not the resultant length (mean vector length) and not the histogram itself (orientation
+      distribution).
+    qualifiers:
+      structure: {dimension: text}
+      reference_axis: {dimension: text}
+    synonyms:
+    - text: primary orientation angles
+      anchor: exhibited two primary orientation angles near 45°/135°
+- add_term:
+    field: measure
+    id: measure:cells_per_tissue_volume
+    label: cells per tissue volume
+    parent: null
+    dimension: number_per_volume
+    definition: Number of cells, of a stated type when given (qualifier cell_type), per unit volume of a tissue, counted
+      in sections or whole mounts.
+    scope: Cell density within a tissue by volume; not cells per volume of a harvested suspension (cell concentration),
+      not cells per tissue area, not cells per microscope field and not the cells in a whole construct (cell number).
+    qualifiers:
+      cell_type: {dimension: text}
+- standing_key:
+    measure: measure:primary_orientation_angle
+    value:
+      must_match: [platform@1, preparation, measure.structure, measure.reference_axis, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.structure]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cells_per_tissue_volume
+    value:
+      must_match: [platform@1, preparation, day_of_measurement, measure.cell_type, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.cell_type]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: cm_medium
+  stated: DMEM high glucose
+  terms: [cm_medium:dmem]
+  qualifiers: {glucose: high glucose}
+- field: dissociation_reagent
+  stated: CollagenaseB + TrypLE Express
+  terms: [dissociation_reagent:collagenase, dissociation_reagent:tryple]
+  qualifiers: {type: B}
+  note: CollagenaseB is collagenase type B; TrypLE Express is a synonym of TrypLE.
+- field: dissociation_reagent
+  stated: CollagenaseB + papain
+  terms: [dissociation_reagent:collagenase, dissociation_reagent:papain]
+  qualifiers: {type: B}
+- field: purification
+  stated: (-)Glucose
+  terms: [purification:metabolic_selection]
+  note: The Fig. S2 group key (-)Glucose names glucose-free culture of the spheroids, the paper's metabolic purification
+    (RPMI without glucose, Experimental Section); lactate is not named for this group, so no substrate qualifier.
+- field: supplements
+  stated: Y-27635
+  terms: [CHEBI:50925]
+  no_ontology_term: Y-27635 as printed (a rho-associated coiled-coil kinase inhibitor, Biogems); ChEBI has Y-27632 but
+    no Y-27635; the printed name is not corrected here.
+- field: platform
+  stated: bioprinted cylindrical tissue
+  terms: [platform:bioprinted_tissue]
+  qualifiers: {geometry: cylindrical}
+- field: platform
+  stated: tissue sheet
+  terms: [platform:bioprinted_tissue]
+  qualifiers: {geometry: sheet}
+  note: Fig. 2d–o bioprinted hNDF and cardiac sheets; anchoring of these sheets is not stated.
+- field: platform
+  stated: micropillar array
+  terms: [platform:cell_free_device_chip]
+  qualifiers: {device: micropillar array}
+  note: Fig. S12 characterises the micropillars themselves (modulus, length, radius), without cells.
+- field: platform
+  stated: macropillar platform
+  terms: [platform:cell_free_device_chip]
+  qualifiers: {device: macropillar platform}
+  note: Fig. S12 characterises the macropillars themselves, without cells.
+- field: preparation
+  stated: dissociation
+  terms: [preparation:dissociated_cells]
+  note: Fig. S14 viability measured after dissociating the macrofilaments.
+- field: time_point
+  stated: after washing
+  flag:
+    kind: not a context
+    note: time_point is a quantity (a time within an experiment); 'after washing' gives no time and names a washout of
+      Y-27632, which belongs with the treatment (e.g. a washout qualifier) or other_conditions, not as a time point.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: mean aOBB orientation angle
+  terms: [measure:mean_orientation_angle]
+  qualifiers: {structure: aOBB, reference_axis: print direction}
+- field: measure
+  stated: resultant vector length of aOBB orientation
+  terms: [measure:mean_vector_length]
+  qualifiers: {structure: aOBB}
+- field: measure
+  stated: primary aOBB orientation angles
+  terms: [measure:primary_orientation_angle]
+  qualifiers: {structure: aOBB}
+- field: measure
+  stated: resultant vector length of cellular alignment
+  terms: [measure:mean_vector_length]
+  qualifiers: {structure: cells}
+- field: measure
+  stated: force per input cardiomyocyte
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: normalised, normalised_to: number of input cardiomyocytes on Day 0}
+- field: measure
+  stated: specific force (force normalised by cross-sectional area)
+  terms: [measure:twitch_stress]
+- field: measure
+  stated: normalized displacement
+  terms: [measure:post_deflection]
+  qualifiers: {post: macropillar, expressed_as: normalised}
+  note: Fig. 4h macropillar displacement under 1–3 Hz field stimulation; what it is normalised to is not stated.
+- field: measure
+  stated: maintenance of electrical pacing (capture)
+  terms: [measure:pacing_entrainment]
+- field: measure
+  stated: TNNT2-positive cells (% of live cells)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TNNT2 (cTnT), population: live cells}
+- field: measure
+  stated: sarcomere orientation distribution (cTnT)
+  terms: [measure:orientation_distribution]
+  qualifiers: {structure: sarcomeres (cTnT)}
+- field: measure
+  stated: nuclear orientation distribution (DAPI)
+  terms: [measure:orientation_distribution]
+  qualifiers: {structure: nuclei (DAPI)}
+- field: measure
+  stated: aOBB stability (%)
+  terms: [measure:anchor_detachment]
+  note: Share of aOBBs still on their micropillars over days (they slide off without capped ends); the complement of
+    the share detached.
+- field: measure
+  stated: aOBB length
+  terms: [measure:tissue_length]
+  note: Length of aOBBs over minutes after harvest (compaction); not a beat phase, so no phase qualifier.
+- field: measure
+  stated: cell density
+  terms: [measure:cells_per_tissue_volume]
+  note: Nuclei counted in cryo-sectioned macrofilament slices (Fig. S7), cells per mL of tissue.
+- field: measure
+  stated: standard deviation of displacement values
+  terms: [measure:beat_to_beat_variability]
+  qualifiers: {of_measure: macropillar displacement, statistic: standard deviation}
+  note: Spread of the recorded pillar displacement across contractile cycles of each tissue (Results, p. 4; Fig. S9).
+- field: measure
+  stated: CACNA1C gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CACNA1C, expressed_as: fold}
+- field: measure
+  stated: HCN2 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HCN2, expressed_as: fold}
+- field: measure
+  stated: KCNJ4 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNJ4, expressed_as: fold}
+- field: measure
+  stated: SCN5A gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN5A, expressed_as: fold}
+- field: measure
+  stated: ACTN2 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACTN2, expressed_as: fold}
+- field: measure
+  stated: MLC2a gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2a, expressed_as: fold}
+- field: measure
+  stated: MLC2v gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2v, expressed_as: fold}
+- field: measure
+  stated: MYH6 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold}
+- field: measure
+  stated: MYH7 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold}
+- field: measure
+  stated: TNNT2 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT2, expressed_as: fold}
+- field: measure
+  stated: CASQ2 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2, expressed_as: fold}
+- field: measure
+  stated: PLN gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PLN, expressed_as: fold}
+- field: measure
+  stated: RYR2 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2, expressed_as: fold}
+- field: measure
+  stated: ATP2a2 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ATP2a2, expressed_as: fold}
+- field: measure
+  stated: GJA1 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJA1, expressed_as: fold}
+- field: measure
+  stated: GJA5 gene expression (fold change)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJA5, expressed_as: fold}
+- field: measure
+  stated: Young's modulus (E) of pillar material
+  terms: [measure:elastic_modulus]
+  qualifiers: {specimen: pillar material}
+- field: measure
+  stated: pillar length (L)
+  terms: [measure:device_pillar_dimension]
+  qualifiers: {feature: pillar length (L)}
+- field: measure
+  stated: height of force application (a)
+  terms: [measure:device_pillar_dimension]
+  qualifiers: {feature: height of force application (a)}
+- field: measure
+  stated: pillar radius (r)
+  terms: [measure:device_pillar_dimension]
+  qualifiers: {feature: pillar radius (r)}
+- field: measure
+  stated: live cells per filament
+  terms: [measure:cell_number]
+  qualifiers: {cell_type: live cells}
+- field: measure
+  stated: live cardiomyocytes per filament
+  terms: [measure:cell_number]
+  qualifiers: {cell_type: live cardiomyocytes (cTnT)}
+- field: measure
+  stated: live hNDFs per filament
+  terms: [measure:cell_number]
+  qualifiers: {cell_type: live hNDFs (vimentin)}
+- field: measure
+  stated: cell viability (%)
+  terms: [measure:cell_viability]

@@ -1,0 +1,212 @@
+record: 2019_Ma
+vocabulary_version: 99
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- platform
+- add_term:
+    field: platform
+    id: platform:printed_thin_thick_pillar_gauge
+    label: 3D-printed thin-and-thick micro-pillar force gauge
+    parent: platform:tissue_between_pillars
+    definition: A micro-tissue formed in a light-printed hydrogel micro-well around one thin bendable pillar, whose deflection gives its force, and one thick pillar that anchors it.
+    scope: A printed pair of one thin cantilever pillar and one thick anchor pillar; not the PDMS microfabricated tissue gauge with two flexible cantilevers, not the Heart-Dyno or milliPillar inserts, and other symmetric two-pillar tissues stay on the parent.
+    qualifiers:
+      inter_pillar_distance: {dimension: length}
+- add_term:
+    field: platform
+    id: platform:single_cell_format_not_stated
+    label: single cardiomyocyte, setup not stated
+    definition: A single isolated cardiomyocyte studied on its own, where the source does not say on what surface or device it was held.
+    scope: One isolated cell whose platform is not stated; not a micropatterned single cell, not a flat multicellular culture (2D culture) and not an engineered 3D tissue.
+    synonyms:
+    - text: single cell setup
+      anchor: including both the single cell setup and other micro-scale EHT
+- add_synonym:
+    id: platform:engineered_3d
+    text: micro-scale EHT
+    anchor: including both the single cell setup and other micro-scale EHT
+# ---------------------------------------------------------------- cell types
+- add_synonym:
+    id: CL:0000746
+    text: human iPSC-derived cardiomyocyte
+    anchor: For the studies on force produced by single human iPSC-derived cardiomyocyte
+- add_synonym:
+    id: CL:2000046
+    text: ventricular cardiomyocytes
+    anchor: tested first with neonatal mouse ventricular cardiomyocytes (NVCM)
+# ---------------------------------------------------------------- treatment
+- adopt:
+    field: treatment
+    id: CHEBI:50567
+    label: levosimendan
+    lookup: 'livinglit lookup chebi levosimendan: exact label match CHEBI:50567 (simendan CHEBI:748380 is the racemate, not used)'
+# ---------------------------------------------------------------- preparation
+- add_synonym:
+    id: preparation:rna_extract
+    text: TRIzol
+    anchor: Samples were treated with ice cold TRIzol reagent
+# ---------------------------------------------------------------- maturation strategy
+- add_synonym:
+    id: maturation_strategy:electrical_stimulation
+    text: electrical pacing
+    anchor: The 3D culture on pillars with additional electrical pacing
+- add_qualifier:
+    id: maturation_strategy:electrical_stimulation
+    name: frequency
+    dimension: frequency
+- add_qualifier:
+    id: maturation_strategy:electrical_stimulation
+    name: schedule
+    dimension: text
+# ---------------------------------------------------------------- pacing
+- add_synonym:
+    id: pacing:paced_stimulus_not_stated
+    text: paced
+    anchor: Bar chart showing force generated before and after treating ISO, LEVO or OM when paced at 0.3 Hz
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:device_pillar_dimension
+    label: pillar or post dimension
+    definition: A geometric dimension (width, thickness or cross-section) of a fabricated pillar or post of a culture device, the feature measured in the qualifier feature.
+    scope: Size of a device's pillar or post; not a printed filament's width or a printed layer's thickness, not a post's spring constant and not a tissue's width, length or thickness.
+    dimension: length
+    qualifiers:
+      feature: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:post_deflection
+    label: post deflection
+    definition: Displacement of a flexible pillar or post bent by the contraction of the tissue it holds, in length units, the post in the qualifier post.
+    scope: How far the device's post is bent during contraction, the input to a force calculation; not the force itself (twitch force), not contraction displacement of the tissue read from images and not the post's spring constant.
+    dimension: length
+    qualifiers:
+      post: {dimension: text}
+- add_synonym:
+    id: measure:twitch_stress
+    text: Force per unit tissue area
+    anchor: Force per unit tissue area was calculated based on tissue dimension
+- standing_key:
+    measure: measure:device_pillar_dimension
+    value: {must_match: [platform, measure.feature], may_vary: []}
+    direction: {must_match: [contrast, measure.feature], may_vary: [platform]}
+- standing_key:
+    measure: measure:post_deflection
+    value: {must_match: [platform, preparation, pacing, temperature, measurement_calcium_mM, measure.post, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing, measure.post], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: micro-pillar platform
+  terms: [platform:printed_thin_thick_pillar_gauge]
+  note: the paper's printed force gauge (one thin and one thick pillar); no synonym added because "micro-pillar platform" would match other pillar formats
+- field: platform
+  stated: tissue wire
+  terms: [platform:engineered_3d]
+  note: generic "tissue wire" cited for refs 10 and 13, which may be different formats; mapped to the broader term, no synonym
+- field: cm_medium
+  stated: dark medium
+  terms: [cm_medium:dmem, cm_medium:medium_199]
+  qualifiers:
+    formulation: 75% (vol/vol) DMEM and 25% (vol/vol) M199 with 10 mM HEPES
+  note: '"dark medium formulated by 75% (vol/vol) DMEM and 25% (vol/vol) M199 medium" (Methods 2.5); its sera are already in supplements'
+- field: cell_types
+  stated: neonatal mouse ventricular cardiomyocytes
+  terms: [CL:2000046]
+  split:
+  - words: neonatal
+    field: donor_age
+  - words: mouse
+    field: species
+  note: species (mouse) and donor_age (1-day-old to 2-day-old) are already filled in this unit and agree
+- field: dissociation_reagent
+  stated: type II Collagenase
+  terms: [dissociation_reagent:collagenase]
+  qualifiers:
+    type: II
+- field: mechanical_load
+  stated: unidirectional stretch
+  terms: [mechanical_load:cyclic_stretch]
+  qualifiers:
+    amplitude: 5%
+    frequency: 0.5 Hz
+    duration: 7 days
+    regimen: unidirectional, on laminin-coated UniFlex membranes before seeding into the gauge
+  note: no synonym added; "unidirectional stretch" elsewhere could be static
+- field: time_point
+  stated: before
+  flag:
+    kind: not a context
+    note: '"before" is a relative word, not a time or a declared state; the paper says "recorded before (paired untreated control)" (Results 3.4); the reader should write the declared state baseline if that is what the paper states'
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: pillar cross-section dimension
+  terms: [measure:device_pillar_dimension]
+  qualifiers:
+    feature: pillar cross-section
+- field: measure
+  stated: pillar elastic modulus
+  terms: [measure:elastic_modulus]
+  qualifiers:
+    specimen: printed PEGDA pillar, without cells
+- field: measure
+  stated: thin pillar elastic modulus
+  terms: [measure:elastic_modulus]
+  qualifiers:
+    specimen: thin printed pillar seeded with iPSC-CMs
+- field: measure
+  stated: fraction of cardiomyocytes with sarcomeres aligned with pillar bending direction
+  terms: [measure:orientation_index]
+  qualifiers:
+    structure: sarcomere
+  note: share of cells whose sarcomeres align with the pillar bending direction, from an ImageJ directionality histogram; no value printed (direction only)
+- field: measure
+  stated: sarcomere angle distribution
+  terms: [measure:orientation_distribution]
+  qualifiers:
+    structure: sarcomere
+- field: measure
+  stated: TNNT expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT, expressed_as: fold, normalised_to: GAPDH; iPSC-CM d10}
+- field: measure
+  stated: MYH7 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold, normalised_to: GAPDH; iPSC-CM d10}
+- field: measure
+  stated: MYH6 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold, normalised_to: GAPDH; iPSC-CM d10}
+- field: measure
+  stated: MLC2C expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2C, expressed_as: fold, normalised_to: GAPDH; iPSC-CM d10}
+- field: measure
+  stated: DES expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: DES, expressed_as: fold, normalised_to: GAPDH; iPSC-CM d10}
+- field: measure
+  stated: CNX43 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CNX43, expressed_as: fold, normalised_to: GAPDH; iPSC-CM d10}
+- field: measure
+  stated: RYR2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2, expressed_as: fold, normalised_to: GAPDH; iPSC-CM d10}
+- field: measure
+  stated: CACNA1C expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CACNA1C, expressed_as: fold, normalised_to: GAPDH; iPSC-CM d10}
+- field: measure
+  stated: thin pillar displacement
+  terms: [measure:post_deflection]
+  qualifiers:
+    post: thin pillar
+- field: measure
+  stated: percentage force increase
+  terms: [measure:twitch_force]
+  qualifiers:
+    expressed_as: '% change'
+    normalised_to: paired untreated control (same tissue before the drug)

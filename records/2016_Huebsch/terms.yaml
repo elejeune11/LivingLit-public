@@ -1,0 +1,275 @@
+record: 2016_Huebsch
+vocabulary_version: 97
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---- synonyms (the paper's own words for existing terms)
+  - add_synonym:
+      id: substrate:culture_plate
+      text: "tissue culture polystyrene"
+      anchor: "against substrates (tissue culture polystyrene plates or"
+  - add_synonym:
+      id: CL:0000746
+      text: "iPS-CM"
+      anchor: "Isogenic iPS-CM and EB-derived stromal cells were combined at a 50:50 ratio"
+  - add_synonym:
+      id: CL:0000499
+      text: "EB-derived stromal cells"
+      anchor: "Isogenic iPS-CM and EB-derived stromal cells were combined at a 50:50 ratio"
+  - add_synonym:
+      id: platform:monolayer
+      text: "confluent monolayer"
+      anchor: "aspect ratio of ACTN2-mKate2-positive iPS-CM within either μHM or confluent monolayers"
+  - add_synonym:
+      id: platform:stencil_microtissue
+      text: "dogbone stencil pattern"
+      anchor: "area occupied by tissue within the cell-adhesive region of dogbone stencil patterns"
+  - add_synonym:
+      id: platform:stencil_microtissue
+      text: "Micro-Heart Muscle"
+      anchor: "Physiology of iPS-CM within Micro-Heart Muscle Arrays"
+  - add_synonym:
+      id: cm_medium:rpmi_1640
+      text: "RPMI medium"
+      anchor: "precise volume of RPMI medium with B27 supplement (containing insulin)"
+  - add_synonym:
+      id: purity_method:flow_cytometry
+      text: "flow cytometric analysis"
+      anchor: "flow cytometric analysis of cTnT expression"
+  - add_synonym:
+      id: measure:cell_aspect_ratio
+      text: "cellular aspect ratio"
+      anchor: "Quantification of the cellular aspect ratio of ACTN2-mKate2-positive iPS-CM"
+  # ---- adopted id for a second field
+  - adopt:
+      field: treatment
+      id: CHEBI:50845
+      label: doxycycline
+      lookup: "ChEBI 'doxycycline': exact label match CHEBI:50845 (salts and hydrates such as doxycycline hyclate are separate entries)"
+  # ---- new own terms
+  - add_term:
+      field: platform
+      id: platform:stencil_hole_microtissue
+      label: "microtissue in a straight stencil through-hole"
+      parent: platform:engineered_3d
+      definition: "A microtissue formed by cells compacting inside a single straight-walled through-hole (a rectangular canal or a square) of a stencil placed on a flat substrate, to which the tissue adheres."
+      scope: "One plain hole shape (shape and width as qualifiers); not the dog-bone stencil microtissue with knob ends and a free shaft, not a tissue suspended between pillars, wires or anchors, and not a scaffold-free aggregate or a 2D monolayer."
+      qualifiers:
+        shape: {dimension: text}
+        width: {dimension: length}
+  - add_term:
+      field: measure
+      id: measure:contraction_transverse_fraction
+      label: "fraction of contraction across the tissue axis"
+      definition: "Share of a tissue's contractile motion that lies across (near perpendicular to) its long axis, from motion tracking."
+      scope: "Direction of contraction motion transverse to the tissue axis; not the fraction along the axis (fraction of contraction along the tissue axis), not structural alignment and not contraction amplitude."
+      dimension: dimensionless
+  - add_term:
+      field: measure
+      id: measure:pattern_area_coverage
+      label: "share of a mould's cell-adhesive area covered by tissue"
+      definition: "Fraction of the cell-adhesive area of a mould or stencil region that a compacting tissue still occupies, a sign of whether it stays attached."
+      scope: "Coverage of a mould region by the tissue seeded into it; not the area fraction of a component within a tissue section (tissue area fraction), not an absolute projected tissue area, and not the share of moulds that form a tissue."
+      dimension: dimensionless
+  - add_term:
+      field: measure
+      id: measure:chronotropic_response
+      label: "chronotropic response"
+      definition: "Change in beat rate on exposure to a stated agonist or drug (qualifier agonist), with a stated aspect such as being sustained or reproducible (qualifier aspect)."
+      scope: "The drug-induced change in beat rate; not the beat rate itself (contraction frequency), not a change in force (inotropic response) and not a potency (EC50 or IC50)."
+      dimension: dimensionless
+      qualifiers:
+        agonist: {dimension: text}
+        aspect: {dimension: text}
+  - add_term:
+      field: measure
+      id: measure:replicates_per_million_cells
+      label: "replicate constructs per million cardiomyocytes"
+      definition: "Number of replicate samples (tissues or wells) that one million cardiomyocytes can make in a given format."
+      scope: "A cell-economy figure of a culture format; not the cardiomyocytes yielded per input hiPSC (cardiomyocyte yield), not cells per tissue area and not the share of moulds that form a tissue."
+      dimension: dimensionless
+  - add_term:
+      field: measure
+      id: measure:tissue_formation_fraction
+      label: "fraction of moulds forming a tissue"
+      parent: measure:tissue_formation
+      definition: "Share of tissue-forming moulds or casts that give a tissue meeting a stated criterion (qualifier criterion)."
+      dimension: dimensionless
+  # ---- standing keys for the measures added here
+  - standing_key:
+      measure: measure:contraction_transverse_fraction
+      value: {must_match: [platform@1, preparation, pacing, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:pattern_area_coverage
+      value: {must_match: [platform@1, day_of_measurement, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:chronotropic_response
+      value: {must_match: [platform@1, preparation, pacing, temperature, measure.agonist, measure.aspect, measure.expressed_as,
+                           treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, pacing, measure.agonist], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:replicates_per_million_cells
+      value: {must_match: [platform@1], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:tissue_formation_fraction
+      value: {must_match: [platform@1, measure.criterion, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.criterion], may_vary: [cell_line, day_of_measurement]}
+
+mappings:
+  # ---- context
+  - field: purity_method
+    stated: "flow cytometric analysis of cTnT expression"
+    terms: [purity_method:flow_cytometry]
+    qualifiers: {marker: cTnT}
+  - field: cm_medium
+    stated: "RPMI medium with B-27 supplement"
+    terms: [cm_medium:rpmi_1640]
+    split: [{words: "B-27 supplement", field: supplements}]
+    note: "B-27 is a supplement (supplements:b27), not the base medium."
+  - field: measurement_medium
+    stated: "RPMI medium with B27 supplement"
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: "RPMI", additive: "B27 supplement"}
+  - field: dissociation_reagent
+    stated: "Accutase + 0.05% trypsin"
+    terms: [dissociation_reagent:accutase, dissociation_reagent:trypsin]
+    qualifiers: {concentration: "0.05%"}
+    note: "Accutase for the iPS-CM and 0.05% trypsin for the stromal cells ('respectively'); the concentration is trypsin's."
+  - field: dissociation_reagent
+    stated: "0.25% trypsin"
+    terms: [dissociation_reagent:trypsin]
+    qualifiers: {concentration: "0.25%"}
+  - field: platform
+    stated: "rectangular through-hole"
+    terms: [platform:stencil_hole_microtissue]
+    qualifiers: {shape: rectangular}
+  - field: platform
+    stated: "square hole"
+    terms: [platform:stencil_hole_microtissue]
+    qualifiers: {shape: square}
+  - field: transgene
+    stated: "TetO-ACTN2-mKate2"
+    terms: [transgene:actinin2_fusion]
+    note: "Doxycycline-inducible ACTN2-mKate2 in the AAVS1 locus; mapped to the broader fusion term (no synonym: the construct name is narrower than the term)."
+  - field: preparation
+    stated: "mounted with hooks"
+    terms: [preparation:intact_tissue]
+    qualifiers: {mounting: "mounted with hooks"}
+    note: "μHM micro-dissected out of the mould and mounted on hooks in an organ bath force apparatus."
+  - field: measurement_calcium_mM
+    stated: "varying concentrations of CaCl2"
+    flag: {kind: several conditions, note: "A calcium dose-response: several bath calcium concentrations in one value; the reader should write the concentrations (or the range) as groups or as the item's x values."}
+  - field: time_point
+    stated: "within five minutes"
+    flag: {kind: not a context, note: "An upper bound on when force was read, not a time point code can parse; the reader could write '5 min' with 'within' in a note, or not stated."}
+  - field: day_of_measurement
+    stated: "after six passages"
+    flag: {kind: not a context, note: "A passage number of the stromal cells, not a day of culture; it belongs in other_conditions (or note), and day_of_measurement is not stated."}
+  # ---- measures
+  - field: measure
+    stated: "percent of motion vectors longitudinal"
+    terms: [measure:contraction_axis_fraction]
+  - field: measure
+    stated: "percent of motion vectors transverse"
+    terms: [measure:contraction_transverse_fraction]
+  - field: measure
+    stated: "percent of cell-adhesive area occupied by tissue"
+    terms: [measure:pattern_area_coverage]
+  - field: measure
+    stated: "cellular aspect ratio"
+    terms: [measure:cell_aspect_ratio]
+    qualifiers: {cell_type: "ACTN2-mKate2-positive iPS-CM"}
+  - field: measure
+    stated: "sustained chronotropic response to isoproterenol"
+    terms: [measure:chronotropic_response]
+    qualifiers: {agonist: isoproterenol, aspect: sustained}
+  - field: measure
+    stated: "Verapamil IC50"
+    terms: [measure:ic50]
+    qualifiers: {response: "maximum contraction velocity"}
+    note: "Verapamil is the unit's treatment; the target is not stated by the paper."
+  - field: measure
+    stated: "replicates per 106 iPS-CM"
+    terms: [measure:replicates_per_million_cells]
+    note: "'106' is 10^6 with the exponent lost in extraction."
+  - field: measure
+    stated: "elongated iPS-CM morphology (yes/no)"
+    terms: [measure:cell_morphology]
+    qualifiers: {feature: elongated}
+  - field: measure
+    stated: "reproducible chronotropic drug response (yes/no)"
+    terms: [measure:chronotropic_response]
+    qualifiers: {aspect: reproducible}
+  - field: measure
+    stated: "allows organ bath force analysis (yes/no)"
+    flag: {kind: not a context, note: "A capability of the culture format (can it be mounted for force?), not a quantity measured on the samples; no measure term fits."}
+  - field: measure
+    stated: "inotropic response to isoproterenol (yes/no)"
+    terms: [measure:inotropic_response]
+    qualifiers: {agonist: isoproterenol}
+  - field: measure
+    stated: "calcium flux (GCaMP6f fluorescence)"
+    terms: [measure:calcium_indicator_signal_not_stated]
+    qualifiers: {indicator: GCaMP6f}
+  - field: measure
+    stated: "radial contraction velocity"
+    terms: [measure:contractile_velocity]
+    qualifiers: {component: radial}
+  - field: measure
+    stated: "percent of tissue-forming molds that formed robust μHM"
+    terms: [measure:tissue_formation_fraction]
+    qualifiers: {criterion: robust μHM}
+  - field: measure
+    stated: "percent of μHM beating spontaneously and responding to field pacing"
+    terms: [measure:beating_construct_fraction]
+    qualifiers: {mode: "spontaneous beating and capture by field pacing"}
+  - field: measure
+    stated: "cross-sectional area"
+    terms: [measure:tissue_cross_sectional_area]
+  - field: measure
+    stated: "baseline force"
+    terms: [measure:passive_force]
+    note: "Resting force of a μHM mounted on the force transducer at a set length (stretch not stated); no synonym, since 'baseline force' elsewhere may mean in-device diastolic force."
+  - field: measure
+    stated: "percent of cells expressing Cardiac Troponin T (TNNT2)"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: TNNT2}
+  - field: measure
+    stated: "percent of cells positive for CD90"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: CD90}
+  - field: measure
+    stated: "percent of cells positive for CD34"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: CD34}
+  - field: measure
+    stated: "percent of cells positive for CD105"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: CD105}
+  - field: measure
+    stated: "percent of cells positive for CD31"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: CD31}
+  - field: measure
+    stated: "percent of cells expressing Calponin"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: Calponin}
+  - field: measure
+    stated: "percent of cells positive for Vimentin"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: Vimentin}
+  - field: measure
+    stated: "percent of cells positive for SM22"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: SM22}
+  - field: measure
+    stated: "robust tissue formation"
+    terms: [measure:tissue_formation]
+    qualifiers: {criterion: robust}
+  - field: measure
+    stated: "percent of cTnT+ Actn2-mKate2+ cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cTnT+ Actn2-mKate2+"}

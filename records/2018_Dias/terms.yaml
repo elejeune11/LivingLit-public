@@ -1,0 +1,107 @@
+record: 2018_Dias
+vocabulary_version: 289
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: measure:cell_roundness
+    text: cardiomyocyte roundness
+    anchor: (D) Measurement of cardiomyocyte roundness and cardiac fiber density using Fiji software
+- add_synonym:
+    id: measure:myofibrillar_density
+    text: cardiac fiber density
+    anchor: Quantification showed that cardiac fiber density increased significantly from day 15
+- add_synonym:
+    id: measure:calcium_transient_interval
+    text: time between calcium transients
+    anchor: Calcium transient profile with an average time between calcium transients of 14.4, SD ± 2.1, at day 30
+- add_term:
+    field: measure
+    id: measure:cardiomyocyte_fraction
+    label: cardiomyocyte share of all cells, method not stated
+    parent: null
+    definition: Share of all cells of a tissue or culture that are cardiomyocytes, where the source does not say by which marker or assay they were identified.
+    scope: The cardiomyocyte share when no marker or assay is named; a share of cells positive for a named marker is marker-positive cells, a share assigned by single-cell clustering is proportion of cells assigned to a cell type, and an approximate composition judged from staining is cell-type composition judged by immunostaining.
+    dimension: dimensionless
+    synonyms:
+    - text: content of cardiomyocytes
+      anchor: average content of cardiomyocytes in the adult human heart tissue, 31.2 ± 5.6%, reported by Pinto et al.
+- add_term:
+    field: measure
+    id: measure:analysed_cell_count
+    label: number of cells analysed
+    parent: null
+    definition: Number of cells whose images or recordings were analysed for a stated measure (qualifier of_measure), as reported for a sample.
+    scope: A count of cells entering an analysis, a sample-size figure; not cells in a culture or construct (cell number per construct, cell number per well), not cells sequenced (number of cells sequenced) and not a computed requirement (required sample size).
+    dimension: dimensionless
+    qualifiers:
+      of_measure:
+        dimension: text
+- standing_key:
+    measure: measure:cardiomyocyte_fraction
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:analysed_cell_count
+    value:
+      must_match: [measure.of_measure]
+      may_vary: [cell_line, platform@1]
+    direction:
+      must_match: [contrast, measure.of_measure]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: platform
+  stated: microtissues
+  terms: [platform:differentiation_culture]
+  note: The paper calls its Wnt-protocol differentiation cultures (kept up to 120 days, then singularized or replated for analysis) microtissues; no 3D construct or culture format is stated. No synonym added, since other papers use microtissue for engineered 3D tissues.
+- field: measure
+  stated: cardiac fiber alignment
+  terms: [measure:angle_dispersion]
+  qualifiers:
+    structure: cardiac fibers (cTnT)
+  note: Defined as the standard deviation of fibre vector angles, but plotted as 100 - STD (higher = more aligned), so the plotted scale runs opposite to angle dispersion. No values are recorded, only an omnibus test with no difference. No synonym, since the wording names alignment rather than dispersion.
+- field: measure
+  stated: multinucleated cardiomyocytes
+  terms: [measure:polynucleated_cell_fraction]
+  note: The paper defines it as cells containing more than one nucleus (two or more), which is the bi- or multinucleated fraction, not the more-than-two-nuclei term. The Fig. 1G axis reads % Binucleated cells (suspected error in the record). No synonym, since other papers use the words for more than two nuclei.
+- field: measure
+  stated: cTnT positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cTnT
+  note: Flow cytometry of singularized microtissues.
+- field: measure
+  stated: 'number of cardiomyocytes analyzed: Alignment'
+  terms: [measure:analysed_cell_count]
+  qualifiers:
+    of_measure: Alignment
+- field: measure
+  stated: 'number of cardiomyocytes analyzed: Roundness'
+  terms: [measure:analysed_cell_count]
+  qualifiers:
+    of_measure: Roundness
+- field: measure
+  stated: 'number of cardiomyocytes analyzed: Fiber Density'
+  terms: [measure:analysed_cell_count]
+  qualifiers:
+    of_measure: Fiber Density
+- field: measure
+  stated: 'number of cardiomyocytes analyzed: Multinucleation'
+  terms: [measure:analysed_cell_count]
+  qualifiers:
+    of_measure: Multinucleation
+- field: measure
+  stated: 'number of cardiomyocytes analyzed: Fiber Quantification: cTnT'
+  terms: [measure:analysed_cell_count]
+  qualifiers:
+    of_measure: 'Fiber Quantification: cTnT'
+- field: measure
+  stated: 'number of cardiomyocytes analyzed: Fiber Quantification: Actinin'
+  terms: [measure:analysed_cell_count]
+  qualifiers:
+    of_measure: 'Fiber Quantification: Actinin'

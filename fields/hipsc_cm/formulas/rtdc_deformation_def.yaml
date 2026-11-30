@@ -1,0 +1,48 @@
+# Written by code from changes.yaml (version 103); never edited.
+formula: rtdc_deformation_def
+kind: derived
+statement: The deformation of a cell outline in real-time deformability cytometry is one minus its circularity taken as the
+  square root of the form factor, D = 1 - 2*sqrt(pi*A)/P (0 for a circle).
+equations:
+- D = 1 - 2*sqrt(pi*A)/P
+variables:
+  D: dimensionless
+  A: area
+  P: length
+  c: dimensionless
+  q: dimensionless
+  t: dimensionless
+assumes:
+- q = sqrt(c)
+- t = 1
+uses:
+- formula: circularity_def
+  subs:
+    c: c
+    A: A
+    P: P
+- formula: complement_fraction
+  subs:
+    c: D
+    f: q
+    t: t
+does_not_apply: one minus the form factor 4*pi*A/P**2 itself (not its square root), or a deformation from an aspect ratio
+  or from the convex hull
+tests:
+- given:
+    A: 3.141592653589793
+    P: 6.283185307179586
+    t: 1.0
+  expect:
+    D: 0.0
+- given:
+    A: 1.0
+    P: 4.0
+    t: 1.0
+  expect:
+    D: 0.11377307454724206
+- given:
+    A: 1.0
+    P: 4.0
+    t: 1.0
+  does_not_apply: one minus the form factor gives 1 - pi/4 = 0.2146, not 0.1138

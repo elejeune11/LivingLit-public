@@ -1,0 +1,466 @@
+record: 2020_Kumar
+formula_library_version: 109
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---------------------------------------------------------------- Fig. 7G arrhythmia percentages (checkable)
+  F7G_arrhythmia.percent_g2D_e50:
+    item: F7G_arrhythmia
+    group: g2D_e50
+    formula: p = k/N
+    anchor: &p2 {quote: 16.67% (4/24) and 33% (8/24) of the samples in 2D cultures, where: "Results, Electrophysiological Assessment"}
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {value: F7G_arrhythmia.values.arr_count_2D_e50_text, kind: constant}
+      N: {printed: '24', unit: samples, anchor: *p2, kind: constant}
+    output: F7G_arrhythmia.values.arr_2D_e50_text
+  F7G_arrhythmia.percent_g2D_e100:
+    item: F7G_arrhythmia
+    group: g2D_e100
+    formula: p = k/N
+    anchor: *p2
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {value: F7G_arrhythmia.values.arr_count_2D_e100_text, kind: constant}
+      N: {printed: '24', unit: samples, anchor: *p2, kind: constant}
+    output: F7G_arrhythmia.values.arr_2D_e100_text
+  F7G_arrhythmia.percent_g3D:
+    item: F7G_arrhythmia
+    formula: p = k/N
+    anchor: &p3 {quote: patches showed beat period irregularity of 60% following treatment with E4031(6/10), where: "Results, Electrophysiological Assessment"}
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {value: F7G_arrhythmia.values.arr_count_3D_text, kind: constant}
+      N: {printed: '10', unit: samples, anchor: *p3, kind: constant}
+    output: F7G_arrhythmia.values.arr_3D_text
+    note: The text gives 60% (6/10) for patches without a dose; the value is written over both 3D doses, so no group.
+
+  # ---------------------------------------------------------------- Fig. 2C ultimate tensile strength
+  F2C_uts_CoA_vs_PCL.stress_CoA:
+    item: F2C_uts_CoA_vs_PCL
+    group: CoA
+    formula: S = F/(w*t)
+    anchor: &uts {quote: "Ultimate tensile strength was determined at the point of greatest stress, before failure", where: "Methods, Mechanical Testing of Nanofiber Scaffolds"}
+    library: &utslib {formula: stress_rect_section, vars: {sigma: S, F: F, w: w, t: t}}
+    inputs: &utsin
+      F: {not_stated: true, kind: per sample, note: greatest force before failure; not printed}
+      w: {printed: '3', unit: mm, anchor: {quote: 3 mm gauge width, where: "Methods, Mechanical Testing of Nanofiber Scaffolds"}, kind: constant}
+      t: {not_stated: true, kind: per sample, note: each sample's thickness by digital calipers; not printed}
+    output: F2C_uts_CoA_vs_PCL.values.uts_CoA_text
+    aggregation: mean of per-sample
+    alternatives:
+    - label: t as the overall mean coaxial patch thickness (TXT1_thickness, 115 µm)
+      note: the tested samples' thicknesses are not printed; TXT1 is the patches' mean, measured by an unstated method
+    note: '"Stress" over the gauge cross-section (3 mm width × caliper thickness) is named, not written as an equation.'
+  F2C_uts_CoA_vs_PCL.stress_PCL:
+    item: F2C_uts_CoA_vs_PCL
+    group: PCL
+    formula: S = F/(w*t)
+    anchor: *uts
+    library: *utslib
+    inputs: *utsin
+    output: F2C_uts_CoA_vs_PCL.values.uts_PCL_text
+    aggregation: mean of per-sample
+  F2C_uts_CoA_vs_gelatin.stress_gelatin:
+    item: F2C_uts_CoA_vs_gelatin
+    group: gelatin
+    formula: S = F/(w*t)
+    anchor: *uts
+    library: *utslib
+    inputs: *utsin
+    output: F2C_uts_CoA_vs_gelatin.values.uts_gelatin_text
+    aggregation: mean of per-sample
+
+  # ---------------------------------------------------------------- Fig. 2D Young's modulus (model)
+  F2D_ym_CoA_vs_PCL.modulus_CoA:
+    item: F2D_ym_CoA_vs_PCL
+    group: CoA
+    formula: E = sigma/eps
+    anchor: &ym {quote: Young’s modulus was calculated from the stress-strain curve using linear regression analysis, where: "Methods, Mechanical Testing of Nanofiber Scaffolds"}
+    library: &ymlib {formula: linear_elastic_stress_strain, vars: {sigma: sigma, E: E, eps: eps}}
+    inputs: &ymin
+      sigma: {not_stated: true, kind: per sample, note: stress along the first linear region; curves not released}
+      eps: {not_stated: true, kind: per sample, note: strain over the 10 mm gauge length; curves not released}
+    output: F2D_ym_CoA_vs_PCL.values.ym_CoA_text
+    aggregation: mean of per-sample
+    note: E is the regression slope of stress on strain over the first linear region past the toe-in region.
+  F2D_ym_CoA_vs_PCL.modulus_PCL:
+    item: F2D_ym_CoA_vs_PCL
+    group: PCL
+    formula: E = sigma/eps
+    anchor: *ym
+    library: *ymlib
+    inputs: *ymin
+    output: F2D_ym_CoA_vs_PCL.values.ym_PCL_text
+    aggregation: mean of per-sample
+  F2D_ym_CoA_vs_gelatin.modulus_gelatin:
+    item: F2D_ym_CoA_vs_gelatin
+    group: gelatin
+    formula: E = sigma/eps
+    anchor: *ym
+    library: *ymlib
+    inputs: *ymin
+    output: F2D_ym_CoA_vs_gelatin.values.ym_gelatin_text
+    aggregation: mean of per-sample
+
+  # ---------------------------------------------------------------- Fig. 3C % scaffold weight
+  F3C_weight_d7_vs_d0.percent_weight:
+    item: F3C_weight_d7_vs_d0
+    formula: not stated
+    anchor: &wt {quote: weighed to determine their weight loss by degradation, where: "Methods, Degradation Studies"}
+    no_formula: &wtnf Fig. 3C plots '% scaffold weight' (figure text) but the paper states neither the formula nor the reference weight
+    inputs: &wtin
+      W: {not_stated: true, kind: per sample}
+      W0: {not_stated: true, kind: not stated}
+    alternatives: &wtalt
+    - {label: weight as % of the day-0 weight, formula: p = W/W0}
+    - {label: weight loss as % of the day-0 weight, formula: p = (W0 - W)/W0}
+    note: Bars only; no values printed.
+  F3C_weight_d14_vs_d0.percent_weight:
+    item: F3C_weight_d14_vs_d0
+    formula: not stated
+    anchor: *wt
+    no_formula: *wtnf
+    inputs: *wtin
+    alternatives: *wtalt
+    note: Bars only; no values printed.
+
+  # ---------------------------------------------------------------- Fig. 3F LDH
+  F3F_LDH_3D_vs_2D.absorbance:
+    item: F3F_LDH_3D_vs_2D
+    formula: A = Ap - Ab
+    anchor: {quote: by subtracting background absorbance from primary absorbance, where: "Methods, Lactate Dehydrogenase (LDH) Assay"}
+    library: {formula: difference_from_reference, vars: {d: A, x: Ap, x0: Ab}}
+    inputs:
+      Ap: {not_stated: true, kind: per sample, note: primary absorbance; not printed}
+      Ab: {not_stated: true, kind: not stated, note: background absorbance; not printed}
+  F3F_LDH_3D_vs_2D.fold_change:
+    item: F3F_LDH_3D_vs_2D
+    formula: fc = A/A0
+    anchor: {quote: Fold change in LDH released by hiPSC-CMs, where: Fig. 3 legend}
+    library: {formula: ratio_def, vars: {r: fc, a: A, b: A0}}
+    inputs:
+      A: {derived: F3F_LDH_3D_vs_2D.absorbance, kind: per sample}
+      A0: {not_stated: true, kind: not stated, note: "the 'control' is not named"}
+    aggregation: not stated
+    note: Fig. 3F y axis reads 'LDH release' (0 to 0.12), not a fold change; bars only.
+
+  # ---------------------------------------------------------------- Fig. 6I beat period fold change (VER)
+  F6I_beat_period_2D_ver01_vs_base.fold_change:
+    item: F6I_beat_period_2D_ver01_vs_base
+    formula: fc = BP/BP0
+    anchor: &bpfc {quote: A significant fold decrease in the beat period was observed in, where: "Results, Electrophysiological Assessment"}
+    library: &bplib {formula: ratio_def, vars: {r: fc, a: BP, b: BP0}}
+    inputs: &bpin
+      BP: {not_stated: true, kind: per sample, note: beat period after VER; not printed}
+      BP0: {not_stated: true, kind: per sample, note: beat period of the same well at baseline; not printed}
+    aggregation: not stated
+    note: &bpnote "'fold decrease' names a fold change; no values printed or plotted."
+  F6I_beat_period_2D_ver03_vs_base.fold_change:
+    item: F6I_beat_period_2D_ver03_vs_base
+    formula: fc = BP/BP0
+    anchor: *bpfc
+    library: *bplib
+    inputs: *bpin
+    aggregation: not stated
+    note: *bpnote
+  F6I_beat_period_3D_ver01_vs_base.fold_change:
+    item: F6I_beat_period_3D_ver01_vs_base
+    formula: fc = BP/BP0
+    anchor: *bpfc
+    library: *bplib
+    inputs: *bpin
+    aggregation: not stated
+    note: *bpnote
+  F6I_beat_period_3D_ver03_vs_base.fold_change:
+    item: F6I_beat_period_3D_ver03_vs_base
+    formula: fc = BP/BP0
+    anchor: *bpfc
+    library: *bplib
+    inputs: *bpin
+    aggregation: not stated
+    note: *bpnote
+
+  # ---------------------------------------------------------------- Fig. 7F spike amplitude change
+  F7F_spike_amplitude_2D_e100_vs_2D_base.change:
+    item: F7F_spike_amplitude_2D_e100_vs_2D_base
+    formula: not stated
+    anchor: &sa {quote: Quantitative assessment of change in (F) spike amplitude, where: Fig. 7 legend}
+    no_formula: &sanf "the legend says 'change in spike amplitude' without saying whether it is a fold change, a relative change or a difference"
+    inputs: &sain
+      SA: {not_stated: true, kind: per sample}
+      SA0: {not_stated: true, kind: per sample}
+    alternatives: &saalt
+    - {label: fold change to the corresponding baseline, formula: c = SA/SA0}
+    - {label: relative change from the corresponding baseline, formula: c = (SA - SA0)/SA0}
+    aggregation: not stated
+    note: Bars only; no values printed.
+  F7F_spike_amplitude_3D_e100_vs_3D_base.change:
+    item: F7F_spike_amplitude_3D_e100_vs_3D_base
+    formula: not stated
+    anchor: *sa
+    no_formula: *sanf
+    inputs: *sain
+    alternatives: *saalt
+    aggregation: not stated
+  F7F_spike_amplitude_3D_e100_vs_2D_e100.change:
+    item: F7F_spike_amplitude_3D_e100_vs_2D_e100
+    formula: not stated
+    anchor: *sa
+    no_formula: *sanf
+    inputs: *sain
+    alternatives: *saalt
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- FPDc: Fridericia's correction, then fold change to baseline
+  F6F_FPDc_2D_iso100_vs_2D_base.fpdc: &fpdc
+    item: F6F_FPDc_2D_iso100_vs_2D_base
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: &fred {quote: the Fredericia’s correction was applied to the FPD, where: "Methods, Functional Characterization Using a Multi-Electrode Array (MEA) System"}
+    library: &fredlib {formula: fridericia_rate_correction, vars: {dcf: FPDc, dur: FPD, RR: RR}}
+    inputs: &fredin
+      FPD: {not_stated: true, kind: per sample, note: FPD per well from the CiPA analysis tool; not printed}
+      RR: {not_stated: true, kind: per sample, note: beat period of the same recording; not printed}
+    note: &frednote Fridericia's correction is named, not written; no FPD or FPDc values are printed or plotted (only fold changes).
+  F6F_FPDc_2D_iso100_vs_2D_base.fold_change:
+    item: F6F_FPDc_2D_iso100_vs_2D_base
+    formula: fc = FPDc/FPDc0
+    anchor: &f6leg {quote: Quantitative assessment of change in corrected field potential duration (FPDc), where: Fig. 6 legend}
+    library: &fclib {formula: ratio_def, vars: {r: fc, a: FPDc, b: FPDc0}}
+    inputs:
+      FPDc: {derived: F6F_FPDc_2D_iso100_vs_2D_base.fpdc, kind: per sample}
+      FPDc0: &fpdc0 {not_stated: true, kind: per sample, note: FPDc of the same well at baseline; not printed}
+    aggregation: not stated
+    note: &f6note "The legend says 'change'; the Fig. 6F/6I y axes read 'FPDc (Fold-change)' (figure text). Bars only; no values printed."
+  F6F_FPDc_3D_iso100_vs_3D_base.fpdc:
+    item: F6F_FPDc_3D_iso100_vs_3D_base
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F6F_FPDc_3D_iso100_vs_3D_base.fold_change:
+    item: F6F_FPDc_3D_iso100_vs_3D_base
+    formula: fc = FPDc/FPDc0
+    anchor: *f6leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F6F_FPDc_3D_iso100_vs_3D_base.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f6note
+  F6F_FPDc_3D_iso10_vs_2D_iso10.fpdc:
+    item: F6F_FPDc_3D_iso10_vs_2D_iso10
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F6F_FPDc_3D_iso10_vs_2D_iso10.fold_change:
+    item: F6F_FPDc_3D_iso10_vs_2D_iso10
+    formula: fc = FPDc/FPDc0
+    anchor: *f6leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F6F_FPDc_3D_iso10_vs_2D_iso10.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f6note
+  F6F_FPDc_3D_iso100_vs_2D_iso100.fpdc:
+    item: F6F_FPDc_3D_iso100_vs_2D_iso100
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F6F_FPDc_3D_iso100_vs_2D_iso100.fold_change:
+    item: F6F_FPDc_3D_iso100_vs_2D_iso100
+    formula: fc = FPDc/FPDc0
+    anchor: *f6leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F6F_FPDc_3D_iso100_vs_2D_iso100.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f6note
+  F6I_FPDc_2D_ver01_vs_2D_base.fpdc:
+    item: F6I_FPDc_2D_ver01_vs_2D_base
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F6I_FPDc_2D_ver01_vs_2D_base.fold_change:
+    item: F6I_FPDc_2D_ver01_vs_2D_base
+    formula: fc = FPDc/FPDc0
+    anchor: *f6leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F6I_FPDc_2D_ver01_vs_2D_base.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f6note
+  F6I_FPDc_3D_ver01_vs_3D_base.fpdc:
+    item: F6I_FPDc_3D_ver01_vs_3D_base
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F6I_FPDc_3D_ver01_vs_3D_base.fold_change:
+    item: F6I_FPDc_3D_ver01_vs_3D_base
+    formula: fc = FPDc/FPDc0
+    anchor: *f6leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F6I_FPDc_3D_ver01_vs_3D_base.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f6note
+  F6I_FPDc_2D_ver03_vs_2D_base.fpdc:
+    item: F6I_FPDc_2D_ver03_vs_2D_base
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F6I_FPDc_2D_ver03_vs_2D_base.fold_change:
+    item: F6I_FPDc_2D_ver03_vs_2D_base
+    formula: fc = FPDc/FPDc0
+    anchor: *f6leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F6I_FPDc_2D_ver03_vs_2D_base.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f6note
+  F6I_FPDc_3D_ver03_vs_3D_base.fpdc:
+    item: F6I_FPDc_3D_ver03_vs_3D_base
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F6I_FPDc_3D_ver03_vs_3D_base.fold_change:
+    item: F6I_FPDc_3D_ver03_vs_3D_base
+    formula: fc = FPDc/FPDc0
+    anchor: *f6leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F6I_FPDc_3D_ver03_vs_3D_base.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f6note
+  F7C_FPDc_2D_e50_vs_2D_base.fpdc:
+    item: F7C_FPDc_2D_e50_vs_2D_base
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F7C_FPDc_2D_e50_vs_2D_base.fold_change:
+    item: F7C_FPDc_2D_e50_vs_2D_base
+    formula: fc = FPDc/FPDc0
+    anchor: &f7leg {quote: Quantitative assessment of fold change in corrected field potential duration (FPDc), where: Fig. 7 legend}
+    library: *fclib
+    inputs:
+      FPDc: {derived: F7C_FPDc_2D_e50_vs_2D_base.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: &f7note Bars only; no values printed.
+  F7C_FPDc_2D_e100_vs_2D_base.fpdc:
+    item: F7C_FPDc_2D_e100_vs_2D_base
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F7C_FPDc_2D_e100_vs_2D_base.fold_change:
+    item: F7C_FPDc_2D_e100_vs_2D_base
+    formula: fc = FPDc/FPDc0
+    anchor: *f7leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F7C_FPDc_2D_e100_vs_2D_base.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f7note
+  F7C_FPDc_3D_e100_vs_3D_base.fpdc:
+    item: F7C_FPDc_3D_e100_vs_3D_base
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F7C_FPDc_3D_e100_vs_3D_base.fold_change:
+    item: F7C_FPDc_3D_e100_vs_3D_base
+    formula: fc = FPDc/FPDc0
+    anchor: *f7leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F7C_FPDc_3D_e100_vs_3D_base.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f7note
+  F7C_FPDc_3D_e50_vs_2D_e50.fpdc:
+    item: F7C_FPDc_3D_e50_vs_2D_e50
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F7C_FPDc_3D_e50_vs_2D_e50.fold_change:
+    item: F7C_FPDc_3D_e50_vs_2D_e50
+    formula: fc = FPDc/FPDc0
+    anchor: *f7leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F7C_FPDc_3D_e50_vs_2D_e50.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f7note
+  F7C_FPDc_3D_e100_vs_2D_e100.fpdc:
+    item: F7C_FPDc_3D_e100_vs_2D_e100
+    measure: measure:field_potential_duration_corrected
+    formula: FPDc = FPD/RR**(1/3)
+    anchor: *fred
+    library: *fredlib
+    inputs: *fredin
+    note: *frednote
+  F7C_FPDc_3D_e100_vs_2D_e100.fold_change:
+    item: F7C_FPDc_3D_e100_vs_2D_e100
+    formula: fc = FPDc/FPDc0
+    anchor: *f7leg
+    library: *fclib
+    inputs:
+      FPDc: {derived: F7C_FPDc_3D_e100_vs_2D_e100.fpdc, kind: per sample}
+      FPDc0: *fpdc0
+    aggregation: not stated
+    note: *f7note
+assumptions:
+  F2D_ym_CoA_vs_PCL.modulus_CoA: &ymass
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {linear region: using linear regression analysis for the first linear region of the curve}
+      small strain:
+        reported: not stated
+  F2D_ym_CoA_vs_PCL.modulus_PCL: *ymass
+  F2D_ym_CoA_vs_gelatin.modulus_gelatin: *ymass
+bounds:
+- {item: F7G_arrhythmia, value: F7G_arrhythmia.values.arr_2D_e50_text, formula: fraction_bounds}
+- {item: F7G_arrhythmia, value: F7G_arrhythmia.values.arr_2D_e100_text, formula: fraction_bounds}
+- {item: F7G_arrhythmia, value: F7G_arrhythmia.values.arr_3D_text, formula: fraction_bounds}

@@ -1,0 +1,347 @@
+record: 2017_Li
+vocabulary_version: 114
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- platform
+- add_synonym:
+    id: platform:culture_2d
+    text: flat substrate
+    anchor: random nanofibers (RNFs), and gelatin-coated flat substrate (Flat)
+- add_qualifier:
+    id: platform:electrospun_fibrous_scaffold
+    name: fiber_density
+    dimension: text
+- add_qualifier:
+    id: platform:electrospun_fibrous_scaffold
+    name: spin_time
+    dimension: time
+# ---------------------------------------------------------------- substrate
+- add_term:
+    field: substrate
+    id: substrate:plga
+    label: poly(lactic-co-glycolic acid)
+    parent: null
+    definition: A synthetic biodegradable copolyester of lactic and glycolic acid, used as electrospun fibres or films.
+    scope: >-
+      PLGA as the material cells sit on; not polycaprolactone or poly(glycerol sebacate), other synthetic polyesters,
+      and not a hydrogel, glass, PDMS or a culture plate. The polymer concentration of the spinning solution is a qualifier.
+    synonyms:
+    - text: PLGA
+      anchor: PLGA nanofibers were fabricated by electrospinning
+    qualifiers:
+      concentration: {dimension: concentration}
+# ---------------------------------------------------------------- supplements
+- add_synonym:
+    id: supplements:nonessential_amino_acids
+    text: MEM nonessential amino acid solution
+    anchor: 1% MEM nonessential amino acid solution (Sigma-Aldrich)
+- adopt:
+    field: supplements
+    id: CHEBI:32145
+    label: sodium hydroxide
+    lookup: "livinglit lookup chebi 'sodium hydroxide' -> CHEBI:32145 (exact)"
+    synonyms:
+    - text: NaOH
+      anchor: 0.001% 2-mercaptoethanol (Gibco), and 0.005 N NaOH
+# ---------------------------------------------------------------- dissociation_reagent
+- add_synonym:
+    id: dissociation_reagent:dnase
+    text: DNase I
+    anchor: 0.25% trypsin, 1 U/mL DNase I
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:scaffold_thickness
+    label: scaffold thickness
+    parent: null
+    dimension: length
+    definition: Thickness of a cell-free scaffold, fibre sheet or material layer on which cells are later grown.
+    scope: >-
+      Thickness of the material alone; the thickness of a cellular tissue or construct is tissue thickness, a printed
+      device layer is printed layer thickness, and a single fibre's width is fiber diameter.
+- add_term:
+    field: measure
+    id: measure:water_contact_angle
+    label: water contact angle
+    parent: null
+    dimension: angle
+    definition: Angle between a water droplet's surface and a material surface at their contact line, a measure of wettability.
+    scope: >-
+      Wettability of a surface (the viewing direction relative to aligned fibres is qualifier direction); not an angle of
+      cells or fibres in an image (mean orientation angle, angle dispersion).
+    synonyms:
+    - text: contact angle
+      anchor: The sessile drop method was used to measure the contact angle
+    qualifiers:
+      direction: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:activation_delay
+    label: activation delay between two recording sites
+    parent: null
+    dimension: time
+    definition: Time between the activation of one recording site and that of a second stated site in the same tissue.
+    scope: >-
+      A delay between two named sites; not the latest activation time across a whole map (maximum activation time), not
+      conduction velocity (a speed) and not a beat interval.
+- add_term:
+    field: measure
+    id: measure:culture_detachment_time
+    label: time to detachment of a cultured cell layer
+    parent: null
+    dimension: time
+    definition: Culture time after which a cultured cell sheet or layer peels off or detaches from its substrate.
+    scope: >-
+      When a cell layer comes off its culture surface; not tissues pulling off pillars or anchors (detachment from anchors),
+      not adhesion of a transferred sheet to a new base (cell sheet attachment) and not how long cultures were kept
+      (longest culture duration).
+- add_term:
+    field: measure
+    id: measure:coupling_time
+    label: time to electrical coupling
+    parent: null
+    dimension: time
+    definition: Time after a construct is placed on host tissue until the two beat synchronously, showing electrical coupling.
+    scope: >-
+      A time to synchronous beating of grafted and host tissue; not coupling reported without a measure (electrical
+      coupling, measure not stated) and not conduction velocity.
+    synonyms:
+    - text: coupling time
+      anchor: The complete coupling time (81 ± 49 min) was 2-fold higher
+- add_term:
+    field: measure
+    id: measure:time_to_arrhythmia_termination
+    label: time to arrhythmia termination
+    parent: measure:arrhythmia_termination
+    dimension: time
+    definition: Time from the start of an intervention applied during a sustained arrhythmia until the arrhythmia stops.
+    scope: >-
+      How long the intervention took to end the episode; the share of episodes ended is arrhythmia termination efficacy,
+      and an episode's own length without intervention is duration of arrhythmia episodes.
+- add_term:
+    field: measure
+    id: measure:graft_thickness
+    label: graft thickness
+    parent: measure:tissue_thickness
+    dimension: length
+    definition: Thickness of implanted cells or tissue on or in a host organ, measured on histological sections.
+    scope: >-
+      Thickness of the graft in a host; the thickness of a construct in culture stays on tissue thickness, and a count of
+      cell layers is tissue thickness in cell layers.
+- add_term:
+    field: measure
+    id: measure:lv_end_systolic_dimension
+    label: left ventricular end-systolic dimension
+    parent: null
+    dimension: length
+    definition: Internal diameter of the left ventricle at end systole, measured by imaging in vivo.
+    scope: >-
+      A cavity diameter at end systole; the end-diastolic diameter is left ventricular end-diastolic dimension, and areas,
+      volumes and fractions have their own terms.
+    synonyms:
+    - text: left ventricular end-systolic diameter
+      anchor: left ventricular end-systolic diameter (LVESD) (p < 0.05) (Figures 6E and 6F)
+- add_synonym:
+    id: measure:lv_end_diastolic_dimension
+    text: left ventricular end-diastolic diameter
+    anchor: The left ventricular end-diastolic diameter (LVEDD) demonstrated a significant increase
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:scaffold_thickness
+    value: {must_match: [platform@1, substrate], may_vary: []}
+    direction: {must_match: [contrast], may_vary: [substrate]}
+- standing_key:
+    measure: measure:water_contact_angle
+    value: {must_match: [platform@1, substrate, replating_coating, measure.direction], may_vary: []}
+    direction: {must_match: [contrast, measure.direction], may_vary: []}
+- standing_key:
+    measure: measure:activation_delay
+    value: {must_match: [platform@1, preparation, pacing, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:culture_detachment_time
+    value: {must_match: [platform@1, substrate, replating_coating, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line]}
+- standing_key:
+    measure: measure:coupling_time
+    value: {must_match: [platform@1, species, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line]}
+- standing_key:
+    measure: measure:time_to_arrhythmia_termination
+    value: {must_match: [platform@1, preparation, pacing, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line]}
+- standing_key:
+    measure: measure:graft_thickness
+    value: {must_match: [species, disease_model, treatment, genotype, time_point], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, time_point]}
+- standing_key:
+    measure: measure:lv_end_systolic_dimension
+    value: {must_match: [species, disease_model, treatment, genotype, time_point], may_vary: [cell_line]}
+    direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: aligned nanofibers
+  terms: [platform:electrospun_fibrous_scaffold]
+  qualifiers: {orientation: aligned}
+  note: PLGA nanofibers made by electrospinning (Supplemental Experimental Procedures); orientation as a qualifier, so no synonym.
+- field: platform
+  stated: random nanofibers
+  terms: [platform:electrospun_fibrous_scaffold]
+  qualifiers: {orientation: random}
+- field: platform
+  stated: acellular nanofiber sheet
+  terms: [platform:electrospun_fibrous_scaffold]
+  note: >-
+    the cell-free sheet of the same electrospun nanofibers; 'acellular' is already carried by cell_types (none), so no
+    split; fibre orientation not stated in this value.
+- field: platform
+  stated: acellular nanofiber scaffold
+  terms: [platform:electrospun_fibrous_scaffold]
+  note: as 'acellular nanofiber sheet'; the control groups' cell_types already say none.
+- field: dissociation_reagent
+  stated: collagenase type I + trypsin + DNase I
+  terms: [dissociation_reagent:collagenase, dissociation_reagent:trypsin, dissociation_reagent:dnase]
+  qualifiers: {type: I}
+  note: type I is the collagenase's type (qualifier declared on collagenase).
+- field: disease_model
+  stated: re-entrant tachyarrhythmia
+  terms: [MONDO:0007263]
+  no_ontology_term: re-entrant (reentrant) tachyarrhythmia; MONDO has no reentry class, searched 'tachyarrhythmia', 'reentr', 'tachycardia', 'arrhythmia'
+  note: an in vitro model (scarred host CM sheet with an induced spiral wave), mapped to the broader cardiac rhythm disease.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: nanofiber diameter
+  terms: [measure:fiber_diameter]
+- field: measure
+  stated: nanofiber sheet thickness
+  terms: [measure:scaffold_thickness]
+- field: measure
+  stated: water contact angle, perpendicular to ANFs
+  terms: [measure:water_contact_angle]
+  qualifiers: {direction: perpendicular to ANFs}
+- field: measure
+  stated: water contact angle, parallel to ANFs
+  terms: [measure:water_contact_angle]
+  qualifiers: {direction: parallel to ANFs}
+- field: measure
+  stated: CTLC thickness
+  terms: [measure:tissue_thickness]
+  note: thickness of the cardiac tissue-like construct; also used for one in vivo statement (F5_ctlc_thickness, 400 µm).
+- field: measure
+  stated: viable cell percentage
+  terms: [measure:cell_viability]
+- field: measure
+  stated: β-MHC expression (immunostaining)
+  terms: [measure:protein_staining]
+  qualifiers: {protein: β-MHC}
+  note: immunostaining with no quantification shown (record note), so staining rather than fluorescence intensity.
+- field: measure
+  stated: orientation of nuclei, nanofibers and cTnT-positive filaments
+  flag:
+    kind: several measures
+    note: >-
+      one value names the orientation of three structures (nuclei, nanofibers, cTnT-positive filaments), each its own
+      orientation distribution; write one item per structure.
+- field: measure
+  stated: α-actinin and cTnT organisation (immunostaining)
+  terms: [measure:sarcomere_organisation]
+  note: organisation of the sarcomeric proteins judged by eye from immunostaining; the two stains show one organisation.
+- field: measure
+  stated: ACTN2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACTN2, expressed_as: fold, normalised_to: day 0}
+- field: measure
+  stated: TNNT2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT2, expressed_as: fold, normalised_to: day 0}
+- field: measure
+  stated: TNNI3 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3, expressed_as: fold, normalised_to: day 0}
+- field: measure
+  stated: MYH7 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold, normalised_to: day 0}
+- field: measure
+  stated: MYL2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, expressed_as: fold, normalised_to: day 0}
+- field: measure
+  stated: HAND2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HAND2, expressed_as: fold, normalised_to: day 0}
+- field: measure
+  stated: PLN expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PLN, expressed_as: fold, normalised_to: day 0}
+- field: measure
+  stated: RYR2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2, expressed_as: fold, normalised_to: day 0}
+- field: measure
+  stated: gene expression profile (Z score heatmap)
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: genes of the Fig. 2C qPCR panel, expressed_as: normalised, normalised_to: Z score of each gene across groups}
+- field: measure
+  stated: cTnT-positive cell percentage
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: hTnT-positive cell percentage
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: human TnT, population: graft}
+- field: measure
+  stated: channels with T wave
+  terms: [measure:recording_electrode_count]
+  qualifiers: {criterion: T wave recorded, expressed_as: normalised, normalised_to: all channels}
+  note: printed as the percentage of MEA channels that recorded a T wave.
+- field: measure
+  stated: channels with signal
+  terms: [measure:recording_electrode_count]
+  qualifiers: {criterion: field potential recorded, expressed_as: normalised, normalised_to: all channels}
+  note: printed as the percentage of MEA channels recording a field potential.
+- field: measure
+  stated: activation delay from point A to B
+  terms: [measure:activation_delay]
+- field: measure
+  stated: day the CM sheet peeled off the substrate
+  terms: [measure:culture_detachment_time]
+- field: measure
+  stated: duration of culture on the MEA
+  terms: [measure:longest_culture_duration]
+- field: measure
+  stated: corrected QT interval
+  terms: [measure:field_potential_duration]
+  qualifiers: {correction: Fridericia}
+  note: >-
+    the 'QT interval' of an MEA field potential (cQT = QT/√RR); field potential duration, not the in vivo ECG QT interval.
+    expressed_as left to the values (F3G and F3J are % of baseline; S5C not checked).
+- field: measure
+  stated: arrhythmia rate
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: arrhythmia, counted: samples}
+  note: ratio of samples with arrhythmia after E4031.
+- field: measure
+  stated: time to terminate the spiral wave
+  terms: [measure:time_to_arrhythmia_termination]
+- field: measure
+  stated: spiral wave inducibility
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: spiral wave induced}
+- field: measure
+  stated: graft cluster thickness
+  terms: [measure:graft_thickness]
+- field: measure
+  stated: graft visibility on the heart surface
+  terms: [measure:engraftment]
+- field: measure
+  stated: density of CD31-positive capillaries
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: CD31, region: peri-ischemic zone}
+- field: measure
+  stated: CD68-positive cell density
+  terms: [measure:cells_per_tissue_area]
+  qualifiers: {cell_type: CD68-positive cells}

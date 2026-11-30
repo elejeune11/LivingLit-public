@@ -1,0 +1,47 @@
+## Record reader
+
+- **Legend n for Fig. 4A against Table S1A.** The legend prints n≥97 (control) and n≥98 (PAIVS). Table S1A's per-line counts give smaller totals on most days (for example, PAIVS day 7 is 42, 47 and 7). I recorded the legend n as printed and added a `suspected_error` to each F4A item. The schema has no place to tie per-line table n to pooled groups, so Table S1 is its own pair of units (ST1A, ST1B), with one group per line.
+- **Fig. 4 asterisks were read from the image.** I read them from a 300-dpi crop rendered in /tmp and then deleted. Six F4C pairs have no mark: time to peak on day 7 at 1.5 Hz and 2 Hz, and relaxation on day 7 at all three frequencies. I wrote these as pairs with `p: not stated` and a note. The schema has no "no mark shown" state, so I could not write n.s. without a printed threshold.
+- **Test.** No figure names its test. I used the Methods' paper-wide "2-tailed t test" for every functional pair. Measurements are pooled across 3 lines per group, so the unit of replication is unclear (hCTS rather than lines). I judged replication *cannot judge* on the functional claims.
+- **Pooled lines as groups.** Control and PAIVS groups pool 3 lines (functional units) or 2 lines (scRNA-seq units). `cell_line` lists the set. Code will see cell_line together with disease_model, which is a true non-isogenic confound.
+- **number_of_lines** is a quantity, but the scRNA-seq units state the count only as "2 healthy control and 2 PAIVS cell lines". I used that wording rather than computing "4".
+- **PAIVS genotype** is not stated (sporadic disease), so I wrote `not stated`. Control lines are the declared state `healthy control line`. Control donor_age is `adult` ("3 healthy adult subjects"). PAIVS donor age is not stated.
+- **F1–F3 pseudotime and clustering** are analyses, not simulations, so I kept them as items. F1 groups pool control and PAIVS lines, so genotype, disease_model and donor_age are `not applicable` there. The trajectory-gene items are written as main effects of platform (hCAS or hCTS against hiPSC-CM) with stated directions. The paper describes expression *along pseudotime*, not a test between groups.
+- **DEG items** have one item per gene, with test "MAST" and P written as the Methods' filter "adjusted P<0.05 (Methods)". That is a selection criterion, not a per-gene P. TCAP appears only in Fig. 5C, so its direction comes from the legend. The text lists the hCTS and hiPSC-CM genes together ("Figure 5A and 5C"); I split them by the panel each gene appears in.
+- **qPCR panels** (Fig. 5A, 5C, 7A) are heatmaps with no values, n or test. Each is one measurement item with `preparation: Total RNA`.
+- **preparation** for the hCTS and hCAS functional units is `not stated`. No sentence says "intact", and I did not word a value without a quote.
+- **measurement_medium for hCAS optical mapping** is `not stated`. Blebbistatin in Tyrode's was removed before imaging, and the bath during imaging is not given. The pre-incubation is recorded under other_conditions.
+- **cell_types for hCTS** is "hiPSC-CMs" because no single sentence names both cell types. The fibroblasts are in `stromal_cell`.
+- **hiPSC-CM supplements.** "maintained in StemPro-34 with GlutaMAX-I and Activin A replaced twice per week" is ambiguous: Activin A may be replaced or added. I wrote GlutaMAX-I only.
+- **wnt_activation_days** is `not applicable` because the protocol uses BMP4 and Activin A, not a Wnt activator. The IWR-1 duration is not stated, so I did not compute it. Hypoxic 5% O2 applies only during differentiation, so incubator_atmosphere is `not stated` for the cultured constructs.
+- **Fig. 4D dose-response points and Fig. 7B GO gene counts** are inside the image and not recorded. The EC50 ± is a 95% CI ("mean±95% CI"), recorded as spread CI95.
+- **Fig. S2 (pluripotency staining) and Fig. S1 (overview)** carry no items. Table S2 (primer list) holds no values.
+- Hypoxic O2 during differentiation, and hCTS insert removal after 2 days, are not recorded as other_conditions because no item's comparison rests on them.
+
+## Vocabulary agent
+
+- **Flags (several measures, 4).** "number of hCTS samples (number of cell batches)" holds two counts (units hCTS and cell batches); the three gene-set measures of Fig. 2 and Fig. 3 ("cardiac maturation gene expression (HOPX, …)", "immature cardiac structural isoform expression (MYH6, TNNI1)", "cardiac maturation and calcium handling gene expression (NPPB, …)") each name several genes. One item per count or gene would map by code to `measure:gene_expression` / `measure:construct_count`.
+- **Split request.** substrate "nanopatterned polystyrene": "nanopatterned" belongs to platform (already "human cardiac anisotropic sheet", consistent); substrate mapped to polystyrene.
+- **ULA plates → embryoid body.** "ultra-low-attachment 6-well plates" was mapped to `platform:embryoid_body` from the Methods (single hiPSCs into ULA plates with Matrigel, BMP4, Y-27632, defined as day 0); the paper never prints "embryoid body". No synonym, since ULA plates also hold cardiomyocyte spheroids.
+- **hCAS is micro-, not nano-patterned.** The paper calls the substrate nanopatterned, but prints grooves 10×5×5 μm (ridge×depth×width). I followed the paper's word (`platform:nanopatterned_surface`, with "human cardiac anisotropic sheet" as a synonym) and put the μm dimensions in qualifiers; `platform:grooved_surface` is the other possible reading.
+- **hCTS term.** `platform:hcts` was added under tissue between two pillars, with synonym "human cardiac tissue strip". The wording could be used elsewhere for strips of native myocardium; the scope note excludes those.
+- **No synonym for generic wordings.** "time to peak", "upstroke time" (could be calcium), "anisotropic ratio" (close to the label of the elastic anisotropy ratio) and "spontaneous contractions" (a pacing synonym exists) were mapped without synonyms.
+- **Cell lines.** The six lines are printed only as Control 1–3 and PAIVS 1–3. Cellosaurus "Control 1" matches unrelated lines (GM20123 iPSC, ID 11599 iPSC), so six `adopt_own` terms were added without synonyms, and each combination is mapped as a set.
+- **Disease.** MONDO:0009931 "pulmonary atresia-intact ventricular septum syndrome". The title's hypoplastic right heart syndrome (MONDO:0020291) is the broader phenotype and was not used.
+- **Neonatal calf serum** is absent from ChEBI; it was added with `adopt_own` and kept apart from fetal bovine serum.
+- **Measurement media.** Both baths go to phenol red-free DMEM with a new `formulation` qualifier (high-glucose; calcium-free). The bath calcium in the second is in measurement_calcium_mM.
+- **qPCR heatmap** ("relative gene expression (qPCR)") is mapped to gene expression (fold, normalised to TNNT2, log scale) with no gene. It covers several DEGs, so the reader may want to split it by gene if values are ever read.
+- **Ion channel transcripts** are mapped to `measure:category_de_gene_fraction` (category: cardiac ion channel transcripts) because the paper states this as a class, with no genes named.
+- **Reader check.** The `pacing` field of the F4A groups is "external pacing", while the frequency (1, 1.5, 2 Hz) sits in qualifiers. That is fine. The hCAS optical mapping used a unipolar point electrode, and the hCTS used bipolar probes. I mapped "external pacing" to electrical pacing generally.
+
+## Formula agent
+
+- **Force (F4A, 9 items)** comes from a "beam-bending equation derived from elasticity theory" cited to ref 18 (Serrao 2012). The paper does not say which beam formula it used, and it prints no pole geometry, modulus, stiffness or deflections. I wrote `no_formula` with the stiffness `by_reference` c18. These items go on the completeness list. Library candidates like `cantilever_tip_force` were not assigned, because the paper names no model.
+- **Kinetics (F4C time to peak and relaxation time)** are said to be "calculated" with the same script. They are times read from force traces, not values built from other items by a formula, so I wrote no derivation. The spec leaves it open whether a trace-derived time counts as "derived".
+- **APD50/APD90 and upstroke time (F6)** are treated the same way: they are measured from traces, so they get no derivation.
+- **Conduction velocities (F6)** are computed by the BV Ana software, and the method is not stated. Each gets `no_formula`. `conduction_velocity_def` was not assigned because the paper states no distance or time.
+- **Anisotropic ratio** is a named operation, mapped to `ratio_def` as CVL/CVT. The paper does not say which velocity is the numerator, so the inverse is given as an alternative. No AR or CV values are printed (Fig. 6B is plotted only, and there are no readings), so it cannot be checked.
+- **EC50 (F4DE)** comes from a dose-response fit whose model is not stated. I wrote `no_formula` per group, with the printed means as output. The fit itself (for example a Hill equation) would need a model entry. I did not propose one, because no inputs are available to test it.
+- **qPCR (3 heatmaps)** maps to `ddct_relative_expression`. The efficiency assumptions are not stated. Only heatmap colours are shown (log fold change), so nothing can be rebuilt.
+- **Bound.** `fraction_bounds` is applied to cTnT+ ">60%". Code judged it consistent, since the bound checks a one-sided printed value.
+- Without data.yaml or readings.yaml, every chain is "cannot check".

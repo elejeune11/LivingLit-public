@@ -1,0 +1,194 @@
+record: 2021_Feaster
+vocabulary_version: 167
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# --- context: synonyms for existing terms
+- add_synonym:
+    id: cell_line:icell2_cardiomyocytes
+    text: iCell Cardiomyocytes2
+    anchor: Cryopreserved hiPSC-CMs (iCell Cardiomyocytes2, 01434,
+- add_synonym:
+    id: dissociation_reagent:tryple
+    text: TrypLE™ Express
+    anchor: then 1 ml of TrypLE™ Express was
+- add_synonym:
+    id: CHEBI:201577
+    text: Pen-Strep
+    anchor: 1% Pen-Strep (Invitrogen, cat#17504)
+# --- context: new own terms
+- add_term:
+    field: substrate
+    id: substrate:matrigel_mattress
+    label: Matrigel mattress
+    parent: substrate:matrigel
+    definition: A thick, soft layer of undiluted Matrigel on which dissociated cardiomyocytes are plated, so that they
+      spread on a flexible gel rather than a stiff coating.
+    scope: The Matrigel mattress format (a thick gel bed under the cells); growth-factor-reduced Matrigel named as such is
+      growth-factor-reduced Matrigel, and Matrigel used as a thin coating or a gel component without the mattress format
+      stays on Matrigel.
+    synonyms:
+    - text: Matrigel mattress
+      anchor: an ROI was selected near the center of the Matrigel mattress monolayer
+- add_term:
+    field: pacing
+    id: pacing:cardiac_contractility_modulation
+    label: cardiac contractility modulation stimulation
+    definition: Non-excitatory electrical pulses delivered during the refractory period of each beat, after the stimulus
+      that drives the beat, to modulate contraction (CCM).
+    scope: The non-excitatory CCM pulse train, mapped alongside the stimulus that drives the beats; not electrical pacing or
+      its narrower terms (which drive beats), not optical or mechanical pacing, not a pacing whose stimulus is not stated,
+      and not spontaneous beating.
+    qualifiers:
+      protocol:
+        dimension: text
+    synonyms:
+    - text: CCM stimulation
+      anchor: during CCM stimulation compared with before CCM control
+# --- measures: synonyms for existing terms
+- add_synonym:
+    id: measure:contractile_velocity
+    text: contraction slope
+    anchor: including contraction amplitude, contraction slope, relaxation slope
+- add_synonym:
+    id: measure:relaxation_velocity
+    text: relaxation slope
+    anchor: including contraction amplitude, contraction slope, relaxation slope
+- add_synonym:
+    id: measure:calcium_transient_rise_rate
+    text: calcium transient slope (up)
+    anchor: calcium-transient slope (Up)
+- add_synonym:
+    id: measure:calcium_transient_decay_rate
+    text: calcium transient slope (down)
+    anchor: calcium-transient slope (down)
+# --- measures: new term
+- add_term:
+    field: measure
+    id: measure:action_potential_triangulation
+    label: action potential triangulation
+    parent: measure:action_potential
+    dimension: not stated
+    definition: How triangular the repolarisation of the action potential is, named as triangulation by a source that does
+      not state its formula (a repolarisation interval such as APD30 to APD90, or a ratio of durations).
+    scope: Triangulation named as such without a printed formula; a stated interval between two repolarisation levels is
+      action potential repolarisation time, a stated ratio of durations is ratio of action potential durations, and a
+      described shape without a number is action potential morphology; not a duration, amplitude, peak potential, rise
+      time or velocity.
+    synonyms:
+    - text: action potential triangulation
+      anchor: we observed negligible effect on action potential triangulation
+- standing_key:
+    measure: measure:action_potential_triangulation
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: supplements
+  stated: B27 with insulin + Pen-Strep
+  terms: [supplements:b27, CHEBI:201577]
+  qualifiers:
+    insulin: with insulin
+  note: B27 with insulin is the B27 mixture with its insulin form as a qualifier; Pen-Strep is the penicillin-streptomycin
+    solution (synonym added).
+- field: treatment
+  stated: vehicle
+  terms: [treatment:vehicle_not_stated]
+  qualifiers:
+    control: vehicle
+  note: Methods say only "with vehicle or drug"; metoprolol was prepared in sterile water, but the vehicle itself is not
+    named, so the solvent is not inferred.
+- field: time_point
+  stated: during CCM
+  flag:
+    kind: not a context
+    note: time_point is a quantity (a time, or the state baseline); "during CCM" names the stimulation phase, which the
+      group's pacing already carries. Please give a printed time within the experiment, or not stated.
+- field: time_point
+  stated: after CCM
+  flag:
+    kind: not a context
+    note: time_point is a quantity (a time, or the state baseline); "after CCM" names a phase, not a time. Please give a
+      printed time after CCM ended (none seems printed beyond the minimum 4-second recordings), or not stated.
+- field: measure
+  stated: action potential duration 75%
+  terms: [measure:action_potential_duration]
+  qualifiers:
+    level: APD75
+- field: measure
+  stated: action potential duration 90%
+  terms: [measure:action_potential_duration]
+  qualifiers:
+    level: APD90
+- field: measure
+  stated: action potential duration 50%
+  terms: [measure:action_potential_duration]
+  qualifiers:
+    level: APD50
+- field: measure
+  stated: time to peak 90%
+  terms: [measure:time_to_partial_contraction]
+  qualifiers:
+    level: 90%
+  note: Table S4's footnote "# = Time to 100%" sets "Time to Peak 90%" apart from time to the peak itself, so it is the
+    time to 90 % of the peak.
+- field: measure
+  stated: time to peak 50%
+  terms: [measure:time_to_partial_contraction]
+  qualifiers:
+    level: 50%
+- field: measure
+  stated: time to baseline 90%
+  terms: [measure:contraction_duration_at_level]
+  qualifiers:
+    level: 90%
+  note: Not measured from the peak (Table S4, paced at 1 Hz, TTP90 245.4 ms + TTB90 807.5 ms would exceed the 1000 ms
+    cycle); read as the time from the start of contraction to 90 % return to baseline.
+- field: measure
+  stated: time to baseline 50%
+  terms: [measure:contraction_duration_at_level]
+  qualifiers:
+    level: 50%
+- field: measure
+  stated: contraction duration 10%
+  terms: [measure:twitch_duration]
+  qualifiers:
+    level: 10%
+  note: The paper does not define its contraction durations; in Table S4 each equals time to baseline minus time to peak
+    at the same level (500.0 = 666.2 - 166.4; 561.8 = 807.5 - 245.4), so neither child (duration from start, width at one
+    level) fits for certain. Mapped to the broader twitch duration with its level.
+- field: measure
+  stated: contraction duration 50%
+  terms: [measure:twitch_duration]
+  qualifiers:
+    level: 50%
+- field: measure
+  stated: contraction duration 90%
+  terms: [measure:twitch_duration]
+  qualifiers:
+    level: 90%
+- field: measure
+  stated: calcium transient duration 50%
+  terms: [measure:calcium_transient_duration]
+  qualifiers:
+    level: 50%
+- field: measure
+  stated: calcium transient duration 90%
+  terms: [measure:calcium_transient_duration]
+  qualifiers:
+    level: 90%
+- field: measure
+  stated: beat interval
+  terms: [measure:inter_beat_interval]
+  note: The table prints "Interval, Spontaneous (ms)" and "Interval, Paced 1 Hz (ms)"; "beat interval" is not printed, and
+    "Interval" alone is too broad for a synonym, so no synonym is added.
+- field: measure
+  stated: CCM inotropic response
+  terms: [measure:contraction_amplitude]
+  note: The paper ties CCM's positive inotropic effect to contraction amplitude (Fig. 1, 4, 5). The CCM response is a
+    change from before CCM, but data are not shown, so expressed_as and normalised_to are left out. No synonym, since the
+    wording names a contrast (CCM against before) as well as the measure.

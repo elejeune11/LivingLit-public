@@ -1,0 +1,343 @@
+record: 2017_Pointon
+vocabulary_version: 199
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# --- treatment: ChEBI compounds of the Supplementary Table S2/S3 panels ---
+- adopt:
+    field: treatment
+    id: CHEBI:2666
+    label: amitriptyline
+    lookup: "ChEBI 'amitriptyline': exact label match CHEBI:2666 (the hydrochloride salt CHEBI:2667 not chosen; the table names the base)"
+- adopt:
+    field: treatment
+    id: CHEBI:3638
+    label: chloroquine
+    lookup: "ChEBI 'chloroquine': exact label match CHEBI:3638 (racemate; (R)- and (S)- forms not chosen)"
+- adopt:
+    field: treatment
+    id: CHEBI:135083
+    label: cibenzoline
+    lookup: "ChEBI 'cibenzoline': exact label match CHEBI:135083 (succinate salt CHEBI:31396 not chosen)"
+- adopt:
+    field: treatment
+    id: CHEBI:4657
+    label: disopyramide
+    lookup: "ChEBI 'disopyramide': exact label match CHEBI:4657 (phosphate salt CHEBI:4658 not chosen)"
+- adopt:
+    field: treatment
+    id: CHEBI:5613
+    label: haloperidol
+    lookup: "ChEBI 'haloperidol': exact label match CHEBI:5613"
+- adopt:
+    field: treatment
+    id: CHEBI:2676
+    label: amoxicillin
+    lookup: "ChEBI 'amoxicillin': exact label match CHEBI:2676; the table prints the misspelling 'Amoxacillin'"
+- adopt:
+    field: treatment
+    id: CHEBI:3699
+    label: cimetidine
+    lookup: "ChEBI 'cimetidine': exact label match CHEBI:3699"
+- adopt:
+    field: treatment
+    id: CHEBI:4784
+    label: enalapril
+    lookup: "ChEBI 'enalapril': exact label match CHEBI:4784"
+- adopt:
+    field: treatment
+    id: CHEBI:47426
+    label: furosemide
+    lookup: "ChEBI 'furosemide': exact label match CHEBI:47426"
+- adopt:
+    field: treatment
+    id: CHEBI:49603
+    label: lapatinib
+    lookup: "ChEBI 'lapatinib': exact label match CHEBI:49603 (ditosylate salt not chosen)"
+- adopt:
+    field: treatment
+    id: CHEBI:43755
+    label: lisinopril
+    lookup: "ChEBI 'lisinopril': exact label match CHEBI:43755 (dihydrate CHEBI:6503 not chosen)"
+- adopt:
+    field: treatment
+    id: CHEBI:8774
+    label: ramipril
+    lookup: "ChEBI 'ramipril': exact label match CHEBI:8774 (the metabolite ramiprilat not chosen)"
+- adopt_own:
+    field: treatment
+    id: treatment:undisclosed_internal_compound
+    label: internal drug candidate, structure not disclosed
+    definition: A company's internal compound named only by a code, with no structure or common name given in the source.
+    scope: An exposure to a coded compound whose identity is not disclosed (the code as qualifier code); a named compound maps to its ChEBI id, and a whole screened library is the chemical compound library.
+    lookup: "ChEBI cannot be searched for undisclosed structures; the paper names them only as AZ1 to AZ9 ('AZ internal drug candidates')"
+    qualifiers:
+      code:
+        dimension: text
+# --- species ---
+- add_term:
+    field: species
+    id: species:dog
+    label: dog
+    parent: null
+    definition: Canis lupus familiaris.
+    scope: Dog (canine) cells, tissue or hearts; not human, rat, mouse, rabbit, pig or guinea pig.
+    xref:
+    - NCBITaxon:9615
+    synonyms:
+    - text: canine
+      anchor: canine cardiomyocytes measuring sacromere shortening
+# --- preparation ---
+- add_synonym:
+    id: preparation:intact_tissue
+    text: microtissues
+    anchor: This system measures movement of microtissues in real time
+# --- measures ---
+- add_synonym:
+    id: measure:tissue_projected_area
+    text: microtissue area
+    anchor: Microtissue area was quantified
+- add_synonym:
+    id: measure:atp_content
+    text: cellular ATP content
+    anchor: Measurement of cellular ATP content
+- add_synonym:
+    id: measure:contraction_frequency
+    text: basal beat rate
+    anchor: This basal beat rate was not statistically different from data generated using the IonOptix
+- add_term:
+    field: measure
+    id: measure:assay_sensitivity
+    label: assay sensitivity for compound effects
+    parent: measure:assay_predictivity
+    dimension: dimensionless
+    definition: The share of test compounds with a known effect in a reference (true positives) that an assay classifies as having that effect.
+    scope: True positives over all reference-positive compounds; not specificity (true negatives over reference-negative compounds, assay specificity for compound effects) and not overall agreement (the parent, assay predictivity).
+- add_term:
+    field: measure
+    id: measure:assay_specificity
+    label: assay specificity for compound effects
+    parent: measure:assay_predictivity
+    dimension: dimensionless
+    definition: The share of test compounds without a known effect in a reference (true negatives) that an assay classifies as having no effect.
+    scope: True negatives over all reference-negative compounds; not sensitivity (true positives over reference-positive compounds, assay sensitivity for compound effects), not overall agreement (the parent), and not a biomarker's specificity against clinical data.
+- standing_key:
+    measure: measure:assay_sensitivity
+    value:
+      must_match: [platform@1, species, method, measure.drug_class]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.drug_class]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:assay_specificity
+    value:
+      must_match: [platform@1, species, method, measure.drug_class]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.drug_class]
+      may_vary: [cell_line]
+mappings:
+# --- context ---
+- field: cm_medium
+  stated: microtissue maintenance media
+  terms: [cm_medium:mixed_cell_type_medium]
+  qualifiers:
+    components: 50% iCell CM maintenance media and 50% endothelial basal medium
+  note: the paper's own name for a 1:1 blend of the cardiomyocyte and endothelial media (Microtissue formation); no synonym added, since the coined name says nothing of its components
+- field: measurement_medium
+  stated: microtissue maintenance media
+  terms: [measurement_medium:culture_medium]
+  qualifiers:
+    medium: microtissue maintenance media (50% iCell CM maintenance media, 50% endothelial basal medium)
+  note: the IonOptix perfusate and imaging bath are the culture medium itself
+- field: platform
+  stated: cardiac microtissue
+  terms: [platform:cell_aggregate]
+  qualifiers:
+    mold: 384-well round-bottom ultra-low adhesion plates
+  note: a scaffold-free spheroid ("A scaffold-free, human cardiac microtissue"; formed in ultra-low adhesion round-bottom wells); no synonym added because "cardiac microtissue" also names tissues between micropillars in other sources
+- field: cell_types
+  stated: hiPS-CMs + hCMECs + hCFs
+  terms: [CL:0000746, CL:0010008, CL:0002548]
+  no_ontology_term: cardiac microvascular endothelial cell (CL has microvascular endothelial cells of lung, brain, dermis, adipose and others, but not of the heart)
+  note: hCMECs mapped to the broader cardiac endothelial cell; hCFs (human cardiac fibroblasts from PromoCell) mapped to fibroblast of cardiac tissue as in stromal_cell, not to the existing synonym's cardiac ventricle fibroblast, since the paper does not say ventricular
+- field: endothelial_cell
+  stated: human cardiac microvascular endothelial cells
+  terms: [CL:0010008]
+  no_ontology_term: cardiac microvascular endothelial cell (searched 'cardiac microvascular endothelial', 'microvascular endothelial')
+- field: preparation
+  stated: lysed in RLT buffer
+  terms: [preparation:rna_extract]
+  note: RLT is the lysis buffer of the RNeasy kit; the next sentence says "Total RNA was extracted using an RNeasy Mini Kit", so the measured sample is purified total RNA, as for the adult left ventricle group
+- field: platform
+  stated: adult left ventricle
+  terms: [platform:adult_heart_tissue]
+  qualifiers:
+    region: left ventricle
+- field: preparation
+  stated: canine ventricular myocytes
+  flag:
+    kind: two fields in one
+    note: the value names the species (canine, also stated in species) and the cell type (ventricular myocytes), and the canine group's cell_types and platform are inherited from the default context (hiPS-CMs + hCMECs + hCFs, cardiac microtissue), which contradicts it; the preparation itself (isolated myocytes, from Harmer et al. 2012) is not stated in this paper
+- field: treatment
+  stated: 0.1% DMSO
+  terms: [CHEBI:28262]
+  qualifiers:
+    concentration: 0.1% (v/v)
+  note: the vehicle control
+- field: treatment
+  stated: 42 compounds
+  flag:
+    kind: several conditions
+    note: names the whole panel of 42 compounds (29 inotropes and 13 non-inotropes), each a separate treatment group in Supplementary Tables S2 and S3
+- field: treatment
+  stated: 29 inotropic compounds
+  flag:
+    kind: several conditions
+    note: names the panel of 29 inotropic compounds, each a separate treatment group in Supplementary Table S2
+- field: treatment
+  stated: az1
+  terms: [treatment:undisclosed_internal_compound]
+  qualifiers: {code: AZ1}
+- field: treatment
+  stated: az2
+  terms: [treatment:undisclosed_internal_compound]
+  qualifiers: {code: AZ2}
+- field: treatment
+  stated: az3
+  terms: [treatment:undisclosed_internal_compound]
+  qualifiers: {code: AZ3}
+- field: treatment
+  stated: az4
+  terms: [treatment:undisclosed_internal_compound]
+  qualifiers: {code: AZ4}
+- field: treatment
+  stated: az5
+  terms: [treatment:undisclosed_internal_compound]
+  qualifiers: {code: AZ5}
+- field: treatment
+  stated: az6
+  terms: [treatment:undisclosed_internal_compound]
+  qualifiers: {code: AZ6}
+- field: treatment
+  stated: az7
+  terms: [treatment:undisclosed_internal_compound]
+  qualifiers: {code: AZ7}
+- field: treatment
+  stated: az8
+  terms: [treatment:undisclosed_internal_compound]
+  qualifiers: {code: AZ8}
+- field: treatment
+  stated: az9
+  terms: [treatment:undisclosed_internal_compound]
+  qualifiers: {code: AZ9}
+- field: treatment
+  stated: levosimenden
+  terms: [CHEBI:50567]
+  note: the table's misspelling of levosimendan; no synonym, since the word is only in the supplementary .xlsx, which the gate does not read
+- field: treatment
+  stated: amoxacillin
+  terms: [CHEBI:2676]
+  note: the table's misspelling of amoxicillin; no synonym, for the same reason
+# --- measures ---
+- field: measure
+  stated: GAPDH mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: GAPDH
+    expressed_as: fold
+    normalised_to: adult left ventricle (GAPDH endogenous control)
+  note: the legend plots GAPDH, the endogenous control, as one of the four genes
+- field: measure
+  stated: TnnI3 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: TnnI3
+    expressed_as: fold
+    normalised_to: adult left ventricle (GAPDH endogenous control)
+- field: measure
+  stated: PECAM mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: PECAM
+    expressed_as: fold
+    normalised_to: adult left ventricle (GAPDH endogenous control)
+- field: measure
+  stated: DDR mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: DDR
+    expressed_as: fold
+    normalised_to: adult left ventricle (GAPDH endogenous control)
+- field: measure
+  stated: amplitude of the contraction transients
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers:
+    metric: transient peak height by video edge detection (IonOptix)
+- field: measure
+  stated: peak amplitude EC50
+  terms: [measure:ec50]
+  qualifiers:
+    response: peak amplitude
+- field: measure
+  stated: peak amplitude IC50
+  terms: [measure:ic50]
+  qualifiers:
+    response: peak amplitude
+- field: measure
+  stated: number of contraction transients
+  terms: [measure:contraction_frequency]
+  note: the paper's peak count, "the number of contractions over a period of time" in a fixed recording of 400 frames at about 35 fps, so a beat rate over a fixed window; no synonym, since a count elsewhere may not be over a fixed window
+- field: measure
+  stated: transient amplitude
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers:
+    metric: optical flow magnitude (time-lapse imaging)
+- field: measure
+  stated: peak amplitude
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers:
+    metric: optical flow magnitude (time-lapse imaging)
+- field: measure
+  stated: peak count IC50
+  terms: [measure:ic50]
+  qualifiers:
+    response: peak count
+- field: measure
+  stated: peak count EC50
+  terms: [measure:ec50]
+  qualifiers:
+    response: peak count
+- field: measure
+  stated: sensitivity
+  terms: [measure:assay_sensitivity]
+  qualifiers:
+    drug_class: inotropic compounds
+  note: no synonym; "sensitivity" alone is too broad a word
+- field: measure
+  stated: specificity
+  terms: [measure:assay_specificity]
+  qualifiers:
+    drug_class: inotropic compounds
+  note: no synonym; "specificity" alone is too broad a word
+- field: measure
+  stated: correlation of pIC50 (r2)
+  terms: [measure:between_measure_r_squared]
+  note: the wording covers two correlations (microtissue peak count potency against canine sarcomere shortening, Fig. 8A, and against monolayer hiPS-CM calcium flux, Fig. 8B), so the qualifier measures is left out of the mapping
+- field: measure
+  stated: inotropes detected within a therapeutic index of 30-fold
+  terms: [measure:screen_hit_count]
+  qualifiers:
+    criterion: peak count IC50/EC50 over total Cmax within 30-fold
+- field: measure
+  stated: peak count IC50/EC50
+  flag:
+    kind: several measures
+    note: one wording for two measures, an IC50 for compounds that lower peak count and an EC50 for those that raise it; the tables give one or the other per compound
+- field: measure
+  stated: ATP IC50
+  terms: [measure:ic50]
+  qualifiers:
+    response: ATP content

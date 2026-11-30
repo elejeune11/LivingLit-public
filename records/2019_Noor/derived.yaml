@@ -1,0 +1,77 @@
+record: 2019_Noor
+formula_library_version: 111
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F4cd_viab.viability:
+    item: F4cd_viab
+    measure: cell viability
+    formula: V = L/(L + D)
+    anchor:
+      quote: The number of live and dead cells was determined by manual counting using NIS Elements software (Nikon)
+      where: Experimental Section, Viability Assay
+    library:
+      formula: part_of_whole
+      vars: {f: V, a: L, b: D}
+    inputs:
+      L: {not_stated: true, kind: per sample, note: live (FDA-positive) cells counted per microscopic field; no counts printed}
+      D: {not_stated: true, kind: per sample, note: dead (PI-positive) cells counted per microscopic field; no counts printed}
+    aggregation: not stated
+    note: >-
+      Viability from live and dead counts is the named operation; the bars are '% Viability' (fraction x100). No value is
+      printed and the panel has no points (bars only), so there is no output to rebuild. Same formula for printing and
+      culture, so one derivation.
+  F5d_viab.normalized_viability:
+    item: F5d_viab
+    measure: cell viability
+    formula: not stated
+    anchor: not stated
+    no_formula: >-
+      The axis reads 'Viability (normalized)' (figure only, not in the text); what viability was normalised to (culture,
+      or another reference) is not stated, so no ratio can be written without inferring its denominator.
+    inputs:
+      V: {not_stated: true, kind: per sample, note: "live/(live + dead) per field, as in the Viability Assay"}
+      V0: {not_stated: true, kind: not stated, note: normalisation reference not stated}
+    alternatives:
+    - label: normalised to the culture group mean (ratio_def, V0 = culture mean)
+      formula: Vn = V/V0
+    - label: viability not rescaled ('normalized' meaning live/(live + dead), part_of_whole)
+      formula: Vn = L/(L + D)
+    aggregation: not stated
+    note: No values printed; bars only, no points.
+  F4ik_cv.velocity:
+    item: F4ik_cv
+    measure: calcium signal propagation velocity
+    formula: not stated
+    anchor: not stated
+    no_formula: >-
+      How propagation velocity was computed (distance, activation times or their threshold, software) is not stated; the
+      Methods give only the camera and its 100 frames s−1. The value is printed as a lower bound ('exceeded 10 cm s−1').
+    inputs:
+      d: {not_stated: true, kind: not stated, note: propagation distance not stated}
+      dt: {not_stated: true, kind: not stated, note: activation delay not stated; frame interval 10 ms limits it}
+    alternatives:
+    - label: distance over activation-time difference (conduction_velocity_def)
+      formula: v = d/(t2 - t1)
+    note: >-
+      No output: '10' is a lower bound, not a value the formula produces, and no distance or time is printed.
+  S10_mod.modulus:
+    item: S10_mod
+    measure: compression elastic modulus
+    formula: not stated
+    anchor: not stated
+    no_formula: >-
+      The Methods give the compression geometry (20 mm parallel plate) and rate (5 µm s−1) but not how the elastic
+      modulus was taken from the curve (slope of stress against strain, its strain range, sample height and area).
+    inputs:
+      F: {not_stated: true, kind: per sample, note: compressive force curve not shown}
+      A: {not_stated: true, kind: per sample, note: loaded area not stated (plate 20 mm; heart diameter 14 mm)}
+      h: {not_stated: true, kind: per sample, note: initial sample height not stated}
+    alternatives:
+    - label: slope of nominal stress against strain in a linear range (linear_elastic_stress_strain, stress_def)
+      formula: E = (F/A)/(d/h)
+    note: No values printed; two bars, no points.
+assumptions: {}
+bounds: []
+proposals: []

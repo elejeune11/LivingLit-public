@@ -1,0 +1,40 @@
+# Written by code from changes.yaml (version 115); never edited.
+formula: stern_volmer_oxygen_quenching
+kind: model
+statement: For a luminophore collisionally quenched by oxygen, the ratio of the unquenched to the quenched intensity is linear
+  in the oxygen partial pressure, F0/F = 1 + K*q, with K the Stern–Volmer constant.
+equations:
+- F0/F = 1 + K*q
+variables:
+  F0: fluorescence
+  F: fluorescence
+  K: 1/pressure
+  q: pressure
+assumes:
+- linear Stern–Volmer quenching (a single population of fluorophores equally accessible to oxygen)
+- dissolved oxygen proportional to its partial pressure (Henry's law)
+- I0 and I measured under the same optical conditions and dye concentration
+does_not_apply: a heterogeneous dye environment (two-site quenching, downward-curving Stern–Volmer plot) or combined static
+  and dynamic quenching (upward-curving plot)
+tests:
+- given:
+    F0: 100.0
+    K: 0.05
+    q: 20.0
+  expect:
+    F: 50.0
+- given:
+    F0: 100.0
+    F: 100.0
+    K: 0.05
+  expect:
+    q: 0.0
+- given:
+    F0: 100.0
+    K: 0.05
+    q: 20.0
+  does_not_apply: 'two-site model with half the dye unquenched: F = 50/2 + 50 = 75, not 50'
+cites:
+  text: Lakowicz, Principles of Fluorescence Spectroscopy, 3rd ed., Springer (2006), ch. 8, Quenching of Fluorescence
+  quote: F0/F = 1 + kq τ0 [Q] = 1 + KD [Q]. This equation is called the Stern-Volmer equation
+  url: https://doi.org/10.1007/978-0-387-46312-4_8

@@ -1,0 +1,79 @@
+## Record reader
+
+- **The supplementary file is a legacy `.doc`.** `cddis2016484x6.doc` (supplementary figure legends S1–S3, movie legends S1–S5, Table S1 primer list) is a Word 97 binary; the repository's extractors read only `.pdf`, `.docx`, `.txt` and `.md`, so no anchor can point at it and `find_quote` cannot check one. I read it (by decoding its text streams) and listed it in `source.files` with a `version_note`; every statement it supports is anchored to the equivalent sentence in the main text, which states the same S2/S3 results. Table S1 holds primer sequences only, no group values.
+- **Movies as evidence.** Supplementary Movies S1–S5 are named by the paper and absent from the folder; items F2b_cTNT, F2c_beating_aggregates, F4c_maturation and F4c_death refer to behaviour the movies show, but each is anchored to a printed sentence, so I listed the movies in `source.missing` rather than resting an item on them.
+- **Passage clusters as groups (Fig. 1f).** Fig. 1f tests "time-dependent changes" of heteroplasmy within one line; the x-axis is an unlabelled arrow "Passage number" with two clusters of colonies. A level of a number inside one experiment is a group, so I wrote two groups per line ("lower passage number", "higher passage number") in `time_point`. The paper gives no passage values, so the wording is descriptive and its anchor is a `kind: unit` anchor to the axis.
+- **`time_point` vs `day_of_measurement` for the passage clusters.** Passage number is neither a culture day nor a time within an experiment in the usual sense; I put it in `time_point` because `day_of_measurement` would need a day the paper does not print.
+- **Two P for one test (Fig. 1e).** The complex I panel prints exact P as figure labels — `(P=0.0449)` with an asterisk for P2-3243[>90] vs Control, and `N.S. (P=0.0506)` for P1-3243[90] vs P1-3243[40] — while the legend prints only `*P<0.05, NS`. Both are image-only text (raster labels), so I wrote the legend's state in `stats.p` and the exact figure P in `p_values` with a `kind: unit` anchor, picking neither.
+- **`number_of_lines`.** The paper never states "four lines"; it states "two isogenic iPSC lines" and "two additional iPSC lines". Computing 4 would be an inference, so units whose groups are the two isogenic lines carry "two" and all others carry *not stated*.
+- **`preparation` worded from its quote.** The field's examples (intact tissue, dissociated cells, fixed, lysate) are not the paper's words. Because the context anchor must hold every word of the value, I used the paper's own wording instead: "standard immunocytochemical protocol", "cell extracts", "total cDNA", "extracted DNA", "pieces of iPSC colonies", "beating cardiomyocyte-aggregate", "neurosphere", "differentiating neurons", "undifferentiated", "differentiated". The vocabulary agent will have to map several wordings onto the same term.
+- **`mechanical_load` and `substrate`.** Everything is 2D culture on Geltrex-coated plastic; the paper never calls the culture static or names a stiffness, so `mechanical_load` is *not stated* rather than "static", and `substrate` is "Geltrex" (the stated coating the cells sit on), which repeats the coating fields. `livinglit review` flags "Geltrex in hipsc_coating and replating_coating" and "26 or 27 days of cardiac differentiation in cm_day_at_formation and day_of_measurement"; both are two distinct stated facts that happen to share wording, not one field's words copied into another.
+- **The P2-3243[>90] cardiac group.** Fig. 2 includes P2-3243[>90] although no cardiomyocytes were obtained from it (ND); its context still says `cell_types: cardiomyocytes`, because the group is that line taken through the cardiac protocol. The absence is the result (F2b_cTNT, F2c_beating_aggregates), not a context value.
+- **Non-isogenic reference groups.** Several printed comparisons pair P2-3243[>90] with Control — different donors, so `cell_line`, `genotype` and `disease_model` all differ. I wrote them as the paper prints them and left the confound to code; the claims that read them as heteroplasmy effects (C10, C21) are judged *overstated* on comparison.
+- **Survival curves without a test (Fig. 3d).** Fig. 3d prints n per line in its key but no statistics, and the text pairs P1-3243[90] with P1-3243[40] and P2-3243[>90] with Control. I wrote one measurement item per line plus two pair items carrying only `stated_direction`; the pairing follows the text, not the figure.
+- **"A significant decrease" with no test.** The Results call one of five cardiomyocyte samples a "significant decrease" in heteroplasmy against the parental distribution with no test named; recorded with `suspected_error`, not corrected.
+- **± without a stated spread.** Fig. 3e's `86 ± 12%` and `73 ± 17%` are never identified as SD or SEM anywhere in the paper, so `spread: not stated`.
+- **Neuroblastoma lines as groups.** SH-SY5Y WT and its mtDNA-depleted ρ0 derivative are a cell line, not native tissue and not another study's data, so both are `kind: engineered` and inherit the unit's context; ethidium bromide depletion sits in the ρ0 group's `other_conditions` because no field holds it (it is neither a treatment a comparison varies in the drug sense the field describes, nor a genotype — the genotype value is "mtDNA-depleted").
+- **Claims with no data shown.** C16 (time course of cardiac induction) and C28 (repetitive neuronal differentiation assays) assert results for which the paper shows no data; judged *cannot judge* and *does not follow* on presence respectively, with a text-only unit (TXT1) for the second.
+- **Replication is unjudged throughout.** Every claim's `replication` dimension is *cannot judge*: the paper counts biological replicates, neurospheres and pooled inductions, but never says what the unit of replication is for a line-level claim.
+
+## Figures and data reader
+
+- **Fig. 1f (unit F1f): not readable, recorded as `no_points`.** The panel is a raster image (embedded JPEG) on p. 3. It has no released data, and no table gives per-colony heteroplasmy. The supplementary `.doc` holds legends and a primer table only. Each line has two passage clusters of square markers. At 300 dpi one marker covers about 225 px, and colour blobs of 400 to 1745 px merge several markers in all three panels (P1-3243[40], P1-3243[90], P2-3243[>90]), so the markers do not stand alone and cannot be counted (02-audit, *Limits of reading*). The figure draws no means, bars or per-cluster summaries, so it gives no group values. No script was written.
+- **Range lines.** Each panel draws two thin horizontal lines that bound the pooled colonies of both clusters. For P1-3243[90] they sit at about 77 and 92, matching the printed range "77–92%" (item F1f_P1_90_range). They are not values per group (per passage cluster), so they were not read.
+- **n.** The legend prints no colony n. The record's n ("at least 5–10 passages") counts passages, not colonies.
+
+### Fig. 2 (unit F2)
+
+- **Fig. 2f read (`F2f`, raster, p. 4).** Two scatter plots: basal respiration OCR and ATP production OCR (fmole / min / cell) against m.3243A>G heteroplasmy (%). The x value is carried on each point. Axes are calibrated from the raster major ticks matched to the printed labels: y 0–30 and 0–20 in steps of 5, x 0–100 in steps of 20. Intervals are 0.6 px at 300 dpi plus the calibration misfit. Every marker stands alone (blob 230–265 px). Counted points are 4 P1-3243[40] and 4 P1-3243[90] in each plot, matching the printed n = 4 and n = 4. Fig. 2f has no colour legend. Blue was taken as P1-3243[40] and red as P1-3243[90], as in Fig. 2c–e. The heteroplasmy x values agree with that (blue 24–50%, red 71–86%).
+- **Fig. 2d not readable.** Beating frequency is plotted as raster dots. Two blue markers at about 10 overlap (one blob of 375 px against 250 px for one marker), and so do two red markers at about 7 (475 px). The markers do not stand alone, and no mean or error bar is drawn, so nothing was read. The legend prints no n.
+- **Fig. 2c not read.** Total beating aggregates are drawn as bars only. Each bar is one pooled count with no points or error bars, and P2-3243[>90] is marked N.D.
+- **Unit-level skip.** `figures-needed` will keep listing F2c and F2d groups: `no_points` is keyed by unit, and F2 does have points (Fig. 2f).
+- No released data: the supplementary `.doc` holds legends and a primer table only.
+- **Fig. 3f read (`F3f`, raster, p. 5, unit F3).** Two scatter plots: basal respiration OCR (y 0–8, step 2) and ATP production OCR (y 0–4, step 1), both in fmole / min / cell, against m.3243A>G heteroplasmy (x 0–100, step 20; the x value is carried on each point). Calibration and intervals are as for Fig. 2f. Fig. 3f has no colour legend. Blue was taken as P1-3243[40] and red as P1-3243[90], as in Fig. 3d–e. The x values agree with that (blue 14–40%, red 80–88%).
+- **Only basal P1-3243[40] is countable.** It has 4 separate markers (blobs 249–254 px), matching the printed n = 4. ATP P1-3243[40] has two touching markers at 36–37% (one 462 px blob against about 250 px for one marker). Three are single, so the visible total is 4, but by rule the group is not countable. Both P1-3243[90] groups (printed n = 13) merge markers into blobs of 318–1412 px, so they are not countable either. No means or error bars are drawn, so these three groups give nothing. The F3f items therefore have one group's points only, and no P or direction check is possible from the figure.
+- **Fig. 3d not read in this job.** It shows survival curves; the F3 job listed only the F3f groups.
+
+### Fig. 3e (unit F3e)
+
+- **Fig. 3e left plot read (`F3e`, raster, p. 5).** This is the P1-3243[40] plot, and `figures-needed` listed only its two groups. The y axis is m.3243A>G heteroplasmy (%), calibrated from six raster major ticks matched to the printed 0–100 labels (step 20). Intervals are 0.6 px at 300 dpi plus the calibration misfit.
+- **Dead: 2 points (36.52 and 25.51%).** These are two separate blue crosses (blobs of 272 and 285 px). The count matches the legend's "2 out of 34 neurospheres derived from P1-3243[40] iPSC line were detached".
+- **Survival: not countable.** The filled blue circles merge into one blob of 2707 px (about 27–43%), so the group gives no points. No n is printed for it. No means or error bars are drawn, so the NS comparison (F3e_P1_40) cannot be checked from the figure.
+- **Lines not read.** The two thin horizontal lines across the plot (about 21 and 51%) are not group values, so they were not read. They may be the parental line's range, as in Fig. 1f, but the legend does not say.
+- **Not read here.** The P1-3243[90] and P2-3243[>90] plots were not listed for this job.
+
+## Vocabulary agent
+
+- **Record values I think need a re-read (not fixed).**
+  - `cell_line: P1` covers two different isogenic lines (P1-3243[40] and P1-3243[90]). I mapped it to one own term for patient P1's lines; the two lines differ only by the genotype qualifier.
+  - `preparation` holds methods or stages: *standard immunocytochemical protocol*, *undifferentiated* and *differentiated*. All three are flagged *not a context*.
+  - `time_point` holds *lower/higher passage number*: relative clusters with no number, and passage is not a time within an experiment. Both are flagged.
+  - `incubator_atmosphere: non-CO2 incubator` is a 1 h pre-assay step with no gas level, so it is flagged. It belongs in `other_conditions`.
+  - The measure *time course of cardiac induction* names a period, not what was measured, so it is flagged.
+- **`WT` (SH-SY5Y).** The reader wrote `WT` rather than the declared state *healthy control line*. I mapped it to `genotype:wild_type` and added the synonym "WT".
+- **mtDNA depletion (ρ0).** It is made with ethidium bromide but kept as a genotype: I added `genotype:mtdna_depleted` at the root. Treating it as a treatment would also have been defensible.
+- **m.3243A>G** maps to the new `genotype:mt_tl1_variant` (the paper names MT-TL1). I added no synonym because the PDF prints "m.3243A4G", so no synonym anchor matches. The heteroplasmy proportion stays a group qualifier.
+- **Synonyms withheld.**
+  - "episomal vectors": broader than reprogramming vectors.
+  - "Control", "P1" and "P2": these would match other papers' lines.
+- **Own terms where ChEBI has no entry:** DKK-1, EGF and BDNF as `differentiation_factors` (the existing EGF and BDNF own terms are supplements-only).
+- **dbcAMP and GDNF.** I adopted the existing CHEBI:50095 (bucladesine) and CHEBI:760486 into `differentiation_factors`.
+- **B27 variants.** "B27 minus insulin" and "B27 minus vitamin A" map to `supplements:b27` with `insulin` and `formulation` qualifiers, which follows that term's scope note.
+- **ATP production OCR.** Code matches it to two terms, {`measure:atp_production`, `measure:oxygen_consumption_rate`}. `measure:atp_linked_respiration` fits better, but the paper never prints "ATP production OCR", so no synonym could be anchored. This is left for the re-map checkpoint.
+- **Seahorse preparations.** *pieces of iPSC colonies*, *beating cardiomyocyte-aggregate*, *neurosphere* and *differentiating neurons* map to `preparation:live_cells`. They describe what was seeded days before a live measurement, not a separate preparation.
+- **New measures, each with a standing key:**
+  - `mtdna_heteroplasmy` (qualifiers `variant` and `sampling`)
+  - `str_profile`
+  - `beating_aggregate_count` (under `beating_presence`)
+  - `aggregate_survival_fraction` (under `cell_viability`)
+
+## Formula agent
+
+- **Seahorse "according to the manufacturer's instructions".** Basal respiration and ATP production are named, and their calculation is deferred to the kit. I treated the names as stated operations and mapped them to `mito_basal_respiration` and `mito_stress_test_partition`, rather than to "by reference, no formula". Each OCR item gets a two-step chain: the well-level quantity, then the per-cell normalisation (`ratio_def`). No traces, phase rates or cell counts are printed, so every input is *not stated*. The Fig. 2f/3f readings are this chain's outputs, not its inputs, so nothing can be rebuilt.
+- **No printed outputs for the OCR, qPCR, survival and aggregate chains.** `output` is a printed value only, and readings cannot be named as outputs. So the read Fig. 2f per-cell points do not judge the OCR chain, and the derivations give only a library check. The spec does not say whether a reading may stand as a derivation's output.
+- **mtDNA copy number "per cell" by ΔΔCT.** The paper names ΔΔCT but says "copy number per cell", which usually means 2·2^-ΔCt against a nuclear gene. I mapped it to `fold_change_from_ct` and gave the absolute-copy form as a labelled alternative. The calibrator and reference gene are not named in the main text.
+- **Complex I/IV activity.** The axis unit (pmole/min/µg protein) implies a rate divided by the protein loaded (150 and 50 µg printed). The conversion from absorbance is by reference only (ref20, kit), so I recorded it as `no_formula` with a by-reference input.
+- **Heteroplasmy as `part_of_whole`.** "Proportions of mutant mtDNA" read as mutant/(mutant + wild type), computed by the PyroMark software. Bounds (`fraction_bounds`) are applied to the five printed proportions. "approximately 60" is bounded as printed.
+- **Fig. 2c "data were gathered".** This could mean summed or averaged over three inductions. I used a sum (`sum_of_three_parts`, as the legend says "Total number") with the mean as an alternative.
+- **Fig. 2d beating frequency** is a count of beats in 20 s, plotted as counted, so I wrote no derivation.
+- **Observations for code (not verdicts).** For F3d P1-3243[40], 2 dead of 34 gives a rebuilt survival of 94%. The curve's last step is not read, so this is unchecked. The "± " in F3e (86 ± 12, 73 ± 17) is unidentified, so a bound on mean + spread cannot be judged.

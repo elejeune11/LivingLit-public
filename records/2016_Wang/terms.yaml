@@ -1,0 +1,229 @@
+record: 2016_Wang
+vocabulary_version: 272
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms
+- add_synonym:
+    id: measure:lv_end_diastolic_dimension
+    text: left ventricular internal diastolic dimension
+    anchor: left ventricular internal diastolic dimension (LVIDd)
+- add_synonym:
+    id: measure:lv_end_systolic_dimension
+    text: left ventricular internal systolic dimension
+    anchor: left ventricular internal systolic dimension (LVIDs)
+- add_synonym:
+    id: platform:cell_aggregate
+    text: cell aggregates
+    anchor: compared with those of cell aggregates formed by hiPSC-derived
+- add_synonym:
+    id: treatment:ect_implantation
+    text: engineered human cardiac patch
+    anchor: Patching the engineered human cardiac patch on infarct heart
+# ---------------------------------------------------------------- own term in an adopted field
+- adopt_own:
+    field: cell_line
+    id: cell_line:wang2016_skin_fibroblast_ipsc
+    label: skin fibroblast-derived hiPSC lines of the Wang 2016 study (two donors, unnamed)
+    definition: hiPSC lines reprogrammed with Sendai virus (KOSM) in the Sun lab from skin fibroblasts of an 18-year-old and a 30-year-old healthy male donor, not named in the paper.
+    scope: The unnamed skin-fibroblast hiPSC lines of the Wang 2016 study; not a named line with a Cellosaurus accession and not another study's unnamed line.
+    lookup: searched Cellosaurus for "skin fibroblast iPSC Fudan" and the paper for a line name; the paper names no line and gives no Cellosaurus accession.
+# ---------------------------------------------------------------- new measure terms
+- add_term:
+    field: measure
+    id: measure:ecm_protein_panel_staining
+    label: extracellular matrix protein panel staining
+    parent: measure:protein_staining
+    definition: Presence of immunostaining for a stated panel of extracellular matrix proteins (qualifier markers) in a tissue or decellularized matrix, judged together.
+    scope: One judgement over a panel of matrix proteins; cardiac, pluripotency, three germ layer, neural, mesenchymal stem cell and lineage marker panels are their own terms, overlap of two proteins is co-localisation of two immunostained proteins, the shape of a matrix component is extracellular matrix morphology, and staining of one named protein stays on protein staining.
+    dimension: categorical
+    qualifiers:
+      markers: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:graft_host_integration
+    label: integration of a graft with host myocardium
+    parent: measure:engraftment
+    definition: Whether and how an implanted graft attaches to and merges with the host myocardium at their boundary, a stated feature (qualifier feature), judged from histological sections.
+    scope: The graft-host boundary judged by eye; survival, amount or cell counts of the graft stay on engraftment and its other children (engraftment rate, donor cells per host heart section, presence of donor cells of a stated type), a measured interface zone thickness is graft-host interface zone thickness, and electrical coupling is its own term.
+    dimension: categorical
+    qualifiers:
+      feature: {dimension: text}
+# ---------------------------------------------------------------- standing keys for measures this paper adds
+- standing_key:
+    measure: measure:ecm_protein_panel_staining
+    value:
+      must_match: [platform@1, preparation, measure.markers, treatment, genotype, disease_model]
+      may_vary: [cell_line, species]
+    direction:
+      must_match: [contrast, measure.markers]
+      may_vary: [cell_line, species]
+- standing_key:
+    measure: measure:graft_host_integration
+    value:
+      must_match: [species, disease_model, treatment, genotype, time_point, measure.feature]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.feature]
+      may_vary: [cell_line, time_point]
+mappings:
+# ---------------------------------------------------------------- context
+- field: substrate
+  stated: decellularized natural rat heart ECM
+  terms: [substrate:decellularized_myocardium]
+  qualifiers: {species: rat}
+  note: whole rat hearts decellularized by perfusion and cut into pieces (Methods 2.7); the species stays a qualifier, so no synonym is added.
+- field: cell_line
+  stated: human skin fibroblast derived-hiPSCs
+  terms: [cell_line:wang2016_skin_fibroblast_ipsc]
+- field: platform
+  stated: Matrigel-coated plates
+  terms: [platform:culture_2d]
+  split:
+  - words: Matrigel
+    field: substrate
+  note: monolayer differentiation on coated plates; the coating belongs to substrate, which the unit gives as not applicable.
+- field: cm_medium
+  stated: DMEM high glucose
+  terms: [cm_medium:dmem]
+  qualifiers: {glucose: high}
+- field: platform
+  stated: engineered human cardiac patch
+  terms: [platform:recellularized_matrix]
+  note: hiPSC-CMs and CD90+ cells seeded on pieces of decellularized rat heart ECM; pieces are not stated to be thin slices, so the parent term, and no synonym (other papers' hydrogel patches share the name).
+- field: stromal_cell
+  stated: hiPSC-derived CD90+ cells
+  terms: [CL:0000499]
+  no_ontology_term: CD90+ (Thy-1+) non-myocyte from hiPSC differentiation; CL has no CD90-defined stromal class
+  note: lookup cl "CD90" and "Thy-1" found nothing; "stromal cell" exact.
+- field: preparation
+  stated: in vivo
+  terms: [preparation:living_animal_heart]
+  note: echocardiography of the host rat heart; "in vivo" is broader than this term, so no synonym.
+- field: treatment
+  stated: natural heart ECM
+  terms: [treatment:cell_free_patch_implantation]
+  note: decellularized heart ECM patched on the infarct without cells, the control for the cellular patch.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: nuclear staining (H&E and DAPI)
+  terms: [measure:nuclear_stain_presence]
+  qualifiers: {stain: H&E and DAPI}
+- field: measure
+  stated: ECM protein immunostaining (laminin, fibronectin, collagen III)
+  terms: [measure:ecm_protein_panel_staining]
+  qualifiers: {markers: 'laminin, fibronectin, collagen III'}
+- field: measure
+  stated: ECM ultrastructure (SEM)
+  terms: [measure:ecm_morphology]
+  qualifiers: {component: decellularized heart ECM, feature: texture and orientation}
+  note: SEM is the method, not part of the measure.
+- field: measure
+  stated: pluripotency markers and alkaline phosphatase
+  flag:
+    kind: several measures
+    note: pluripotency marker immunostaining (Nanog, Oct4, Sox2, SSEA4) and alkaline phosphatase activity are two measures; write them as two items.
+- field: measure
+  stated: cTnT-positive cardiomyocytes
+  terms: [measure:differentiation_efficiency]
+  qualifiers: {lineage: cardiomyocyte, marker: cTnT}
+- field: measure
+  stated: CD90-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD90}
+- field: measure
+  stated: cardiomyocyte marker immunostaining (α-actinin, cTnT, MLC2v, CX43)
+  terms: [measure:cardiac_marker_panel_staining]
+  qualifiers: {markers: 'α-actinin, cTnT, MLC2v, CX43'}
+- field: measure
+  stated: onset of beating
+  terms: [measure:beating_onset_time]
+  note: the reference differs by item (induction of differentiation in TXT1, cell-matrix co-culture in TXT2); the values' units carry it, so it is left out of the mapping.
+- field: measure
+  stated: Cx43, α-SMA and CD31 protein (western blot)
+  flag:
+    kind: several measures
+    note: three proteins on one blot (Cx43, α-SMA, CD31), markers of different cell types; write one item per protein (protein band presence).
+- field: measure
+  stated: H&E histology
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: cell distribution and attachment on the matrix}
+- field: measure
+  stated: cTnT and laminin co-immunostaining
+  terms: [measure:staining_colocalisation]
+  qualifiers: {protein: 'cTnT, laminin'}
+- field: measure
+  stated: α-actinin/CX43, SMA/cTnT and CD31/cTnT immunostaining
+  flag:
+    kind: several measures
+    note: three separate double stainings (α-actinin/CX43, SMA/cTnT, CD31/cTnT) showing different cell types; write one item per staining pair.
+- field: measure
+  stated: patch size and shape
+  terms: [measure:tissue_morphology]
+  qualifiers: {feature: size and shape}
+- field: measure
+  stated: NKX2.5 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NKX2.5, normalised_to: GAPDH}
+- field: measure
+  stated: cTnT mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: cTnT, normalised_to: GAPDH}
+- field: measure
+  stated: MYH6 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, normalised_to: GAPDH}
+- field: measure
+  stated: MYH7 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, normalised_to: GAPDH}
+- field: measure
+  stated: MYH7/MYH6 ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: MYH7/MYH6, normalised_to: GAPDH}
+- field: measure
+  stated: ANF mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ANF, normalised_to: GAPDH}
+- field: measure
+  stated: BNP mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: BNP, normalised_to: GAPDH}
+- field: measure
+  stated: MYL7 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL7, normalised_to: GAPDH}
+- field: measure
+  stated: MYL2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, normalised_to: GAPDH}
+- field: measure
+  stated: MYL2/MYL7 ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: MYL2/MYL7, normalised_to: GAPDH}
+- field: measure
+  stated: myofibrillar Z-line width
+  terms: [measure:z_disk_width]
+  note: measured on TEM images, not α-actinin stains; the method is not part of the measure.
+- field: measure
+  stated: transmural infarct (histology)
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: transmural infarct}
+- field: measure
+  stated: vascular density
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: vWF, region: peri-infarct border zone}
+  note: count of vWF-positive vascular structures (Fig. 8 legend); not a synonym because other papers' "vascular density" may be an area fraction.
+- field: measure
+  stated: human nuclear antigen (HNA) staining
+  terms: [measure:graft_donor_cell_presence]
+  qualifiers: {cell_type: hiPSC-derived cells, marker: HNA}
+- field: measure
+  stated: patch attachment and integration (histology)
+  terms: [measure:graft_host_integration]
+  qualifiers: {feature: attachment and integration}
+- field: measure
+  stated: patch–host interface (histology)
+  terms: [measure:graft_host_integration]
+  qualifiers: {feature: interface zone}

@@ -1,0 +1,3294 @@
+record: 2015_Hwang
+formula_library_version: 63
+derived:
+  ST1_ktotal_stan_rabbit.ktotal_stan:
+    item: ST1_ktotal_stan_rabbit
+    group: stan
+    measure: total Ca removal rate constant (KTOTAL)
+    formula: Ktotal = 1/tautwitch
+    anchor: &id001
+      quote: total Ca removal from the cytosol was estimated by the rate constant of field-stimulated twitch Ca transients
+        (τtwitch)
+      where: Methods 2.9
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F2_decay_lines
+        kind: per sample
+        note: tau twitch of group stan; Fig. 2C bars only, no printed value or reading
+    output: ST1_ktotal_stan_rabbit.values.ktotal_stan
+    aggregation: not stated
+  ST1_kserca_stan_rabbit.kserca_stan:
+    item: ST1_kserca_stan_rabbit
+    group: stan
+    measure: SERCA Ca transport rate constant (KSERCA)
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: &id002
+      quote: KSERCA, KNCX and Knon-NCX represent the rates of Ca uptake into the SR, NCX-mediated removal and non-NCX non
+        SR-mediated removal
+      where: Methods 2.9
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_stan
+        part: mean
+        kind: per sample
+      Kncx:
+        value: ST1_kncx_stan_rabbit.values.kncx_stan
+        part: mean
+        kind: per sample
+      Knonncx:
+        value: ST1_knonncx_stan_rabbit.values.knonncx_stan
+        part: mean
+        kind: per sample
+    output: ST1_kserca_stan_rabbit.values.kserca_stan
+    aggregation: not stated
+    note: 'Eq. 1 (1/τtwitch = KSERCA + KNCX + Knon-NCX) with 1/τtwitch written as KTOTAL, the table''s first column (Methods
+      2.9: total removal estimated by the twitch rate constant; Fig. 6: ''total flux rate (Ktwitch)'')'
+  ST1_knonncx_stan_rabbit.knonncx_stan:
+    item: ST1_knonncx_stan_rabbit
+    group: stan
+    measure: non-NCX Ca removal rate constant (Knon-NCX)
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: &id003
+      quote: in Na and Ca-free solutions (τCaff0Na), which blocks the NCX, measures non-NCX non SR-mediated Ca removal
+      where: Methods 2.9
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        not_stated: true
+        kind: per sample
+        note: 'τCaff0Na of the stan line: per-line tau is shown only as bars in Fig. 5 / not printed; no readings exist (figures.yaml
+          has none)'
+    output: ST1_knonncx_stan_rabbit.values.knonncx_stan
+    aggregation: not stated
+    note: Eq. 3; F5 τ values are means of per-cell τ ('calculated for each cell and averaged'); whether K was taken per cell
+      or from the mean τ is not stated
+  ST1_kncx_stan_rabbit.kncx_stan:
+    item: ST1_kncx_stan_rabbit
+    group: stan
+    measure: NCX Ca transport rate constant (KNCX)
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: &id004
+      quote: The rate constant of caffeine-induced Ca transient (τCaff) represents non-SR Ca removal pathways
+      where: Methods 2.9
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        not_stated: true
+        kind: per sample
+        note: 'τCaff of the stan line: per-line tau is shown only as bars in Fig. 5 / not printed; no readings exist (figures.yaml
+          has none)'
+      Knonncx:
+        value: ST1_knonncx_stan_rabbit.values.knonncx_stan
+        part: mean
+        kind: per sample
+    output: ST1_kncx_stan_rabbit.values.kncx_stan
+    aggregation: not stated
+    note: Eq. 2 (1/τCaff = KNCX + Knon-NCX) solved for KNCX
+  ST1_ktotal_vand_rabbit.ktotal_vand:
+    item: ST1_ktotal_vand_rabbit
+    group: vand
+    measure: total Ca removal rate constant (KTOTAL)
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F2_decay_lines
+        kind: per sample
+        note: tau twitch of group vand; Fig. 2C bars only, no printed value or reading
+    output: ST1_ktotal_vand_rabbit.values.ktotal_vand
+    aggregation: not stated
+  ST1_kserca_vand_rabbit.kserca_vand:
+    item: ST1_kserca_vand_rabbit
+    group: vand
+    measure: SERCA Ca transport rate constant (KSERCA)
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        value: ST1_ktotal_vand_rabbit.values.ktotal_vand
+        part: mean
+        kind: per sample
+      Kncx:
+        value: ST1_kncx_vand_rabbit.values.kncx_vand
+        part: mean
+        kind: per sample
+      Knonncx:
+        value: ST1_knonncx_vand_rabbit.values.knonncx_vand
+        part: mean
+        kind: per sample
+    output: ST1_kserca_vand_rabbit.values.kserca_vand
+    aggregation: not stated
+    note: 'Eq. 1 (1/τtwitch = KSERCA + KNCX + Knon-NCX) with 1/τtwitch written as KTOTAL, the table''s first column (Methods
+      2.9: total removal estimated by the twitch rate constant; Fig. 6: ''total flux rate (Ktwitch)'')'
+  ST1_knonncx_vand_rabbit.knonncx_vand:
+    item: ST1_knonncx_vand_rabbit
+    group: vand
+    measure: non-NCX Ca removal rate constant (Knon-NCX)
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        not_stated: true
+        kind: per sample
+        note: 'τCaff0Na of the vand line: per-line tau is shown only as bars in Fig. 5 / not printed; no readings exist (figures.yaml
+          has none)'
+    output: ST1_knonncx_vand_rabbit.values.knonncx_vand
+    aggregation: not stated
+    note: Eq. 3; F5 τ values are means of per-cell τ ('calculated for each cell and averaged'); whether K was taken per cell
+      or from the mean τ is not stated
+  ST1_kncx_vand_rabbit.kncx_vand:
+    item: ST1_kncx_vand_rabbit
+    group: vand
+    measure: NCX Ca transport rate constant (KNCX)
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        not_stated: true
+        kind: per sample
+        note: 'τCaff of the vand line: per-line tau is shown only as bars in Fig. 5 / not printed; no readings exist (figures.yaml
+          has none)'
+      Knonncx:
+        value: ST1_knonncx_vand_rabbit.values.knonncx_vand
+        part: mean
+        kind: per sample
+    output: ST1_kncx_vand_rabbit.values.kncx_vand
+    aggregation: not stated
+    note: Eq. 2 (1/τCaff = KNCX + Knon-NCX) solved for KNCX
+  ST1_ktotal_wisc_rabbit.ktotal_wisc:
+    item: ST1_ktotal_wisc_rabbit
+    group: wisc
+    measure: total Ca removal rate constant (KTOTAL)
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F2_decay_lines
+        kind: per sample
+        note: tau twitch of group wisc; Fig. 2C bars only, no printed value or reading
+    output: ST1_ktotal_wisc_rabbit.values.ktotal_wisc
+    aggregation: not stated
+  ST1_kserca_wisc_rabbit.kserca_wisc:
+    item: ST1_kserca_wisc_rabbit
+    group: wisc
+    measure: SERCA Ca transport rate constant (KSERCA)
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        value: ST1_ktotal_wisc_rabbit.values.ktotal_wisc
+        part: mean
+        kind: per sample
+      Kncx:
+        value: ST1_kncx_wisc_rabbit.values.kncx_wisc
+        part: mean
+        kind: per sample
+      Knonncx:
+        value: ST1_knonncx_wisc_rabbit.values.knonncx_wisc
+        part: mean
+        kind: per sample
+    output: ST1_kserca_wisc_rabbit.values.kserca_wisc
+    aggregation: not stated
+    note: 'Eq. 1 (1/τtwitch = KSERCA + KNCX + Knon-NCX) with 1/τtwitch written as KTOTAL, the table''s first column (Methods
+      2.9: total removal estimated by the twitch rate constant; Fig. 6: ''total flux rate (Ktwitch)'')'
+  ST1_knonncx_wisc_rabbit.knonncx_wisc:
+    item: ST1_knonncx_wisc_rabbit
+    group: wisc
+    measure: non-NCX Ca removal rate constant (Knon-NCX)
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        not_stated: true
+        kind: per sample
+        note: 'τCaff0Na of the wisc line: per-line tau is shown only as bars in Fig. 5 / not printed; no readings exist (figures.yaml
+          has none)'
+    output: ST1_knonncx_wisc_rabbit.values.knonncx_wisc
+    aggregation: not stated
+    note: Eq. 3; F5 τ values are means of per-cell τ ('calculated for each cell and averaged'); whether K was taken per cell
+      or from the mean τ is not stated
+  ST1_kncx_wisc_rabbit.kncx_wisc:
+    item: ST1_kncx_wisc_rabbit
+    group: wisc
+    measure: NCX Ca transport rate constant (KNCX)
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        not_stated: true
+        kind: per sample
+        note: 'τCaff of the wisc line: per-line tau is shown only as bars in Fig. 5 / not printed; no readings exist (figures.yaml
+          has none)'
+      Knonncx:
+        value: ST1_knonncx_wisc_rabbit.values.knonncx_wisc
+        part: mean
+        kind: per sample
+    output: ST1_kncx_wisc_rabbit.values.kncx_wisc
+    aggregation: not stated
+    note: Eq. 2 (1/τCaff = KNCX + Knon-NCX) solved for KNCX
+  ST1_ktotal_stan_rabbit.ktotal_rabbit:
+    item: ST1_ktotal_stan_rabbit
+    group: rabbit
+    measure: total Ca removal rate constant (KTOTAL)
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F2_decay_rabbit
+        kind: per sample
+        note: tau twitch of group rabbit; Fig. 2C bars only, no printed value or reading
+    output: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+    aggregation: not stated
+  ST1_kserca_stan_rabbit.kserca_rabbit:
+    item: ST1_kserca_stan_rabbit
+    group: rabbit
+    measure: SERCA Ca transport rate constant (KSERCA)
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+      Kncx:
+        value: ST1_kncx_stan_rabbit.values.kncx_rabbit
+        part: mean
+        kind: per sample
+      Knonncx:
+        value: ST1_knonncx_stan_rabbit.values.knonncx_rabbit
+        part: mean
+        kind: per sample
+    output: ST1_kserca_stan_rabbit.values.kserca_rabbit
+    aggregation: not stated
+    note: 'Eq. 1 (1/τtwitch = KSERCA + KNCX + Knon-NCX) with 1/τtwitch written as KTOTAL, the table''s first column (Methods
+      2.9: total removal estimated by the twitch rate constant; Fig. 6: ''total flux rate (Ktwitch)'')'
+  ST1_knonncx_stan_rabbit.knonncx_rabbit:
+    item: ST1_knonncx_stan_rabbit
+    group: rabbit
+    measure: non-NCX Ca removal rate constant (Knon-NCX)
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        value: F5_caff0na_rabbit.values.tau_rabbit
+        part: mean
+        kind: per sample
+    output: ST1_knonncx_stan_rabbit.values.knonncx_rabbit
+    aggregation: not stated
+    note: Eq. 3; F5 τ values are means of per-cell τ ('calculated for each cell and averaged'); whether K was taken per cell
+      or from the mean τ is not stated; F5 n (10-17 per group) differs from ST1 n
+  ST1_kncx_stan_rabbit.kncx_rabbit:
+    item: ST1_kncx_stan_rabbit
+    group: rabbit
+    measure: NCX Ca transport rate constant (KNCX)
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        value: F5_caff_rabbit.values.tau_rabbit
+        part: mean
+        kind: per sample
+      Knonncx:
+        value: ST1_knonncx_stan_rabbit.values.knonncx_rabbit
+        part: mean
+        kind: per sample
+    output: ST1_kncx_stan_rabbit.values.kncx_rabbit
+    aggregation: not stated
+    note: Eq. 2 (1/τCaff = KNCX + Knon-NCX) solved for KNCX
+  ST1_ktotal_mouse_rabbit.ktotal_mouse:
+    item: ST1_ktotal_mouse_rabbit
+    group: mouse
+    measure: total Ca removal rate constant (KTOTAL)
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F2_decay_mouse
+        kind: per sample
+        note: tau twitch of group mouse; Fig. 2C bars only, no printed value or reading
+    output: ST1_ktotal_mouse_rabbit.values.ktotal_mouse
+    aggregation: not stated
+  ST1_kserca_mouse_rabbit.kserca_mouse:
+    item: ST1_kserca_mouse_rabbit
+    group: mouse
+    measure: SERCA Ca transport rate constant (KSERCA)
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        value: ST1_ktotal_mouse_rabbit.values.ktotal_mouse
+        part: mean
+        kind: per sample
+      Kncx:
+        value: ST1_kncx_mouse_rabbit.values.kncx_mouse
+        part: mean
+        kind: per sample
+      Knonncx:
+        value: ST1_knonncx_mouse_rabbit.values.knonncx_mouse
+        part: mean
+        kind: per sample
+    output: ST1_kserca_mouse_rabbit.values.kserca_mouse
+    aggregation: not stated
+    note: 'Eq. 1 (1/τtwitch = KSERCA + KNCX + Knon-NCX) with 1/τtwitch written as KTOTAL, the table''s first column (Methods
+      2.9: total removal estimated by the twitch rate constant; Fig. 6: ''total flux rate (Ktwitch)'')'
+  ST1_knonncx_mouse_rabbit.knonncx_mouse:
+    item: ST1_knonncx_mouse_rabbit
+    group: mouse
+    measure: non-NCX Ca removal rate constant (Knon-NCX)
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        value: F5_caff0na_mouse.values.tau_mouse
+        part: mean
+        kind: per sample
+    output: ST1_knonncx_mouse_rabbit.values.knonncx_mouse
+    aggregation: not stated
+    note: Eq. 3; F5 τ values are means of per-cell τ ('calculated for each cell and averaged'); whether K was taken per cell
+      or from the mean τ is not stated; F5 n (10-17 per group) differs from ST1 n
+  ST1_kncx_mouse_rabbit.kncx_mouse:
+    item: ST1_kncx_mouse_rabbit
+    group: mouse
+    measure: NCX Ca transport rate constant (KNCX)
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        value: F5_caff_mouse.values.tau_mouse
+        part: mean
+        kind: per sample
+      Knonncx:
+        value: ST1_knonncx_mouse_rabbit.values.knonncx_mouse
+        part: mean
+        kind: per sample
+    output: ST1_kncx_mouse_rabbit.values.kncx_mouse
+    aggregation: not stated
+    note: Eq. 2 (1/τCaff = KNCX + Knon-NCX) solved for KNCX
+  F6_serca.serca_stan_figure:
+    item: F6_serca
+    group: stan
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: &id005
+      quote: The individual rate constants were normalized by total flux rate (Ktwitch), yielding the relative contribution
+        of Ca flux pathways
+      where: Fig. 6 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_stan_rabbit.values.kserca_stan
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_stan
+        part: mean
+        kind: per sample
+    output: F6_serca.values.serca_stan_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca.serca_vand_figure:
+    item: F6_serca
+    group: vand
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_vand_rabbit.values.kserca_vand
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_vand_rabbit.values.ktotal_vand
+        part: mean
+        kind: per sample
+    output: F6_serca.values.serca_vand_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca.serca_wisc_figure:
+    item: F6_serca
+    group: wisc
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_wisc_rabbit.values.kserca_wisc
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_wisc_rabbit.values.ktotal_wisc
+        part: mean
+        kind: per sample
+    output: F6_serca.values.serca_wisc_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca.serca_rabbit_figure:
+    item: F6_serca
+    group: rabbit
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_stan_rabbit.values.kserca_rabbit
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+    output: F6_serca.values.serca_rabbit_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca.serca_mouse_figure:
+    item: F6_serca
+    group: mouse
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_mouse_rabbit.values.kserca_mouse
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_mouse_rabbit.values.ktotal_mouse
+        part: mean
+        kind: per sample
+    output: F6_serca.values.serca_mouse_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca_lines.serca_stan:
+    item: F6_serca_lines
+    group: stan
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_stan_rabbit.values.kserca_stan
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_stan
+        part: mean
+        kind: per sample
+    output: F6_serca_lines.values.serca_stan
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca_lines.serca_vand:
+    item: F6_serca_lines
+    group: vand
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_vand_rabbit.values.kserca_vand
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_vand_rabbit.values.ktotal_vand
+        part: mean
+        kind: per sample
+    output: F6_serca_lines.values.serca_vand
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca_lines.serca_wisc:
+    item: F6_serca_lines
+    group: wisc
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_wisc_rabbit.values.kserca_wisc
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_wisc_rabbit.values.ktotal_wisc
+        part: mean
+        kind: per sample
+    output: F6_serca_lines.values.serca_wisc
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx.ncx_stan_figure:
+    item: F6_ncx
+    group: stan
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_stan_rabbit.values.kncx_stan
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_stan
+        part: mean
+        kind: per sample
+    output: F6_ncx.values.ncx_stan_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx.ncx_vand_figure:
+    item: F6_ncx
+    group: vand
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_vand_rabbit.values.kncx_vand
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_vand_rabbit.values.ktotal_vand
+        part: mean
+        kind: per sample
+    output: F6_ncx.values.ncx_vand_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx.ncx_wisc_figure:
+    item: F6_ncx
+    group: wisc
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_wisc_rabbit.values.kncx_wisc
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_wisc_rabbit.values.ktotal_wisc
+        part: mean
+        kind: per sample
+    output: F6_ncx.values.ncx_wisc_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx.ncx_rabbit_figure:
+    item: F6_ncx
+    group: rabbit
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_stan_rabbit.values.kncx_rabbit
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+    output: F6_ncx.values.ncx_rabbit_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx.ncx_mouse_figure:
+    item: F6_ncx
+    group: mouse
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_mouse_rabbit.values.kncx_mouse
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_mouse_rabbit.values.ktotal_mouse
+        part: mean
+        kind: per sample
+    output: F6_ncx.values.ncx_mouse_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx_lines.ncx_stan:
+    item: F6_ncx_lines
+    group: stan
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_stan_rabbit.values.kncx_stan
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_stan
+        part: mean
+        kind: per sample
+    output: F6_ncx_lines.values.ncx_stan
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx_lines.ncx_vand:
+    item: F6_ncx_lines
+    group: vand
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_vand_rabbit.values.kncx_vand
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_vand_rabbit.values.ktotal_vand
+        part: mean
+        kind: per sample
+    output: F6_ncx_lines.values.ncx_vand
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx_lines.ncx_wisc:
+    item: F6_ncx_lines
+    group: wisc
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_wisc_rabbit.values.kncx_wisc
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_wisc_rabbit.values.ktotal_wisc
+        part: mean
+        kind: per sample
+    output: F6_ncx_lines.values.ncx_wisc
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx.nonncx_stan_figure:
+    item: F6_nonncx
+    group: stan
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_stan_rabbit.values.knonncx_stan
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_stan
+        part: mean
+        kind: per sample
+    output: F6_nonncx.values.nonncx_stan_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx.nonncx_vand_figure:
+    item: F6_nonncx
+    group: vand
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_vand_rabbit.values.knonncx_vand
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_vand_rabbit.values.ktotal_vand
+        part: mean
+        kind: per sample
+    output: F6_nonncx.values.nonncx_vand_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx.nonncx_wisc_figure:
+    item: F6_nonncx
+    group: wisc
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_wisc_rabbit.values.knonncx_wisc
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_wisc_rabbit.values.ktotal_wisc
+        part: mean
+        kind: per sample
+    output: F6_nonncx.values.nonncx_wisc_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx.nonncx_rabbit_figure:
+    item: F6_nonncx
+    group: rabbit
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_stan_rabbit.values.knonncx_rabbit
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+    output: F6_nonncx.values.nonncx_rabbit_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx.nonncx_mouse_figure:
+    item: F6_nonncx
+    group: mouse
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_mouse_rabbit.values.knonncx_mouse
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_mouse_rabbit.values.ktotal_mouse
+        part: mean
+        kind: per sample
+    output: F6_nonncx.values.nonncx_mouse_figure
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx_lines.nonncx_stan:
+    item: F6_nonncx_lines
+    group: stan
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_stan_rabbit.values.knonncx_stan
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_stan
+        part: mean
+        kind: per sample
+    output: F6_nonncx_lines.values.nonncx_stan
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx_lines.nonncx_vand:
+    item: F6_nonncx_lines
+    group: vand
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_vand_rabbit.values.knonncx_vand
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_vand_rabbit.values.ktotal_vand
+        part: mean
+        kind: per sample
+    output: F6_nonncx_lines.values.nonncx_vand
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx_lines.nonncx_wisc:
+    item: F6_nonncx_lines
+    group: wisc
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id005
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_wisc_rabbit.values.knonncx_wisc
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_wisc_rabbit.values.ktotal_wisc
+        part: mean
+        kind: per sample
+    output: F6_nonncx_lines.values.nonncx_wisc
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca.serca_rabbit_text:
+    item: F6_serca
+    group: rabbit
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: &id006
+      quote: we calculated the relative contribution of the Ca removal pathways from the individual decay rate constants listed
+        in Supplemental Table 1
+      where: Results 3.3
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_stan_rabbit.values.kserca_rabbit
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+    output: F6_serca.values.serca_rabbit_text
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca.serca_mouse_text:
+    item: F6_serca
+    group: mouse
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_mouse_rabbit.values.kserca_mouse
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_mouse_rabbit.values.ktotal_mouse
+        part: mean
+        kind: per sample
+    output: F6_serca.values.serca_mouse_text
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx.ncx_rabbit_text:
+    item: F6_ncx
+    group: rabbit
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_stan_rabbit.values.kncx_rabbit
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+    output: F6_ncx.values.ncx_rabbit_text
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx.nonncx_rabbit_text:
+    item: F6_nonncx
+    group: rabbit
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_stan_rabbit.values.knonncx_rabbit
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+    output: F6_nonncx.values.nonncx_rabbit_text
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx.nonncx_mouse_text:
+    item: F6_nonncx
+    group: mouse
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_mouse_rabbit.values.knonncx_mouse
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_mouse_rabbit.values.ktotal_mouse
+        part: mean
+        kind: per sample
+    output: F6_nonncx.values.nonncx_mouse_text
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca_hipsc_rabbit.serca_rabbit_text:
+    item: F6_serca_hipsc_rabbit
+    group: rabbit
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kserca_stan_rabbit.values.kserca_rabbit
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+    output: F6_serca_hipsc_rabbit.values.serca_rabbit_text
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_ncx_hipsc_rabbit.ncx_rabbit_text:
+    item: F6_ncx_hipsc_rabbit
+    group: rabbit
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_kncx_stan_rabbit.values.kncx_rabbit
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+    output: F6_ncx_hipsc_rabbit.values.ncx_rabbit_text
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx_lines_rabbit.nonncx_rabbit_text:
+    item: F6_nonncx_lines_rabbit
+    group: rabbit
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_stan_rabbit.values.knonncx_rabbit
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_stan_rabbit.values.ktotal_rabbit
+        part: mean
+        kind: per sample
+    output: F6_nonncx_lines_rabbit.values.nonncx_rabbit_text
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_nonncx_lines_mouse.nonncx_mouse_text:
+    item: F6_nonncx_lines_mouse
+    group: mouse
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        value: ST1_knonncx_mouse_rabbit.values.knonncx_mouse
+        part: mean
+        kind: per sample
+      Ktotal:
+        value: ST1_ktotal_mouse_rabbit.values.ktotal_mouse
+        part: mean
+        kind: per sample
+    output: F6_nonncx_lines_mouse.values.nonncx_mouse_text
+    aggregation: of means
+    note: 'Results 3.3: computed ''from the individual decay rate constants listed in Supplemental Table 1'''
+  F6_serca_hipsc_rabbit.serca_hipsc_text:
+    item: F6_serca_hipsc_rabbit
+    group: hipsc
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    no_formula: 'pooled hiPSC-CM share: how the three lines were pooled (mean of the line shares, of pooled rate constants,
+      or n-weighted) is not stated; no pooled hiPSC-CM rate constants are printed'
+    inputs:
+      K:
+        not_stated: true
+        kind: per sample
+      Ktotal:
+        not_stated: true
+        kind: per sample
+    output: F6_serca_hipsc_rabbit.values.serca_hipsc_text
+  F6_serca_hipsc_rabbit.serca_hipsc_discussion:
+    item: F6_serca_hipsc_rabbit
+    group: hipsc
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    no_formula: 'pooled hiPSC-CM share: how the three lines were pooled (mean of the line shares, of pooled rate constants,
+      or n-weighted) is not stated; no pooled hiPSC-CM rate constants are printed'
+    inputs:
+      K:
+        not_stated: true
+        kind: per sample
+      Ktotal:
+        not_stated: true
+        kind: per sample
+    output: F6_serca_hipsc_rabbit.values.serca_hipsc_discussion
+  F6_ncx_hipsc_rabbit.ncx_hipsc_text:
+    item: F6_ncx_hipsc_rabbit
+    group: hipsc
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id006
+    no_formula: 'pooled hiPSC-CM share: how the three lines were pooled (mean of the line shares, of pooled rate constants,
+      or n-weighted) is not stated; no pooled hiPSC-CM rate constants are printed'
+    inputs:
+      K:
+        not_stated: true
+        kind: per sample
+      Ktotal:
+        not_stated: true
+        kind: per sample
+    output: F6_ncx_hipsc_rabbit.values.ncx_hipsc_text
+  F7_tautwitch_d21_d15.Ktotal_d15:
+    item: F7_tautwitch_d21_d15
+    group: d15
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F7_tautwitch_d21_d15
+        kind: per sample
+        note: 'τtwitch at d15: Fig. 7B bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F7_taucaff0na_days.Knonncx_d15:
+    item: F7_taucaff0na_days
+    group: d15
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        value: F7_taucaff0na_days.values.tau0_d15
+        part: mean
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F7_taucaff_d21_d15.Kncx_d15:
+    item: F7_taucaff_d21_d15
+    group: d15
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        value: F7_taucaff_d21_d15.values.taucaff_d15
+        part: mean
+        kind: per sample
+      Knonncx:
+        derived: F7_taucaff0na_days.Knonncx_d15
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F7_serca_d21_d15.Kserca_d15:
+    item: F7_serca_d21_d15
+    group: d15
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        derived: F7_tautwitch_d21_d15.Ktotal_d15
+        kind: per sample
+      Kncx:
+        derived: F7_taucaff_d21_d15.Kncx_d15
+        kind: per sample
+      Knonncx:
+        derived: F7_taucaff0na_days.Knonncx_d15
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed (Eq. 1)'
+  F7_serca_d21_d15.serca_d15:
+    item: F7_serca_d21_d15
+    group: d15
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: &id007
+      quote: relative contribution of Ca fluxes calculated as in Fig. 5
+      where: Fig. 7 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F7_serca_d21_d15.Kserca_d15
+        kind: per sample
+      Ktotal:
+        derived: F7_tautwitch_d21_d15.Ktotal_d15
+        kind: per sample
+    output: F7_serca_d21_d15.values.serca_d15
+    aggregation: not stated
+  F7_ncx_d21_d15.ncx_d15:
+    item: F7_ncx_d21_d15
+    group: d15
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F7_taucaff_d21_d15.Kncx_d15
+        kind: per sample
+      Ktotal:
+        derived: F7_tautwitch_d21_d15.Ktotal_d15
+        kind: per sample
+    output: F7_ncx_d21_d15.values.ncx_d15
+    aggregation: not stated
+  F7_nonncx_d21_d15.nonncx_d15:
+    item: F7_nonncx_d21_d15
+    group: d15
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F7_taucaff0na_days.Knonncx_d15
+        kind: per sample
+      Ktotal:
+        derived: F7_tautwitch_d21_d15.Ktotal_d15
+        kind: per sample
+    output: F7_nonncx_d21_d15.values.nonncx_d15
+    aggregation: not stated
+  F7_tautwitch_d21_d15.Ktotal_d21:
+    item: F7_tautwitch_d21_d15
+    group: d21
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F7_tautwitch_d21_d15
+        kind: per sample
+        note: 'τtwitch at d21: Fig. 7B bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F7_taucaff0na_days.Knonncx_d21:
+    item: F7_taucaff0na_days
+    group: d21
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        value: F7_taucaff0na_days.values.tau0_d21
+        part: mean
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F7_taucaff_d21_d15.Kncx_d21:
+    item: F7_taucaff_d21_d15
+    group: d21
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        value: F7_taucaff_d21_d15.values.taucaff_d21
+        part: mean
+        kind: per sample
+      Knonncx:
+        derived: F7_taucaff0na_days.Knonncx_d21
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F7_serca_d21_d15.Kserca_d21:
+    item: F7_serca_d21_d15
+    group: d21
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        derived: F7_tautwitch_d21_d15.Ktotal_d21
+        kind: per sample
+      Kncx:
+        derived: F7_taucaff_d21_d15.Kncx_d21
+        kind: per sample
+      Knonncx:
+        derived: F7_taucaff0na_days.Knonncx_d21
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed (Eq. 1)'
+  F7_serca_d21_d15.serca_d21:
+    item: F7_serca_d21_d15
+    group: d21
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F7_serca_d21_d15.Kserca_d21
+        kind: per sample
+      Ktotal:
+        derived: F7_tautwitch_d21_d15.Ktotal_d21
+        kind: per sample
+    output: F7_serca_d21_d15.values.serca_d21
+    aggregation: not stated
+  F7_ncx_d21_d15.ncx_d21:
+    item: F7_ncx_d21_d15
+    group: d21
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F7_taucaff_d21_d15.Kncx_d21
+        kind: per sample
+      Ktotal:
+        derived: F7_tautwitch_d21_d15.Ktotal_d21
+        kind: per sample
+    output: F7_ncx_d21_d15.values.ncx_d21
+    aggregation: not stated
+  F7_nonncx_d21_d15.nonncx_d21:
+    item: F7_nonncx_d21_d15
+    group: d21
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F7_taucaff0na_days.Knonncx_d21
+        kind: per sample
+      Ktotal:
+        derived: F7_tautwitch_d21_d15.Ktotal_d21
+        kind: per sample
+    output: F7_nonncx_d21_d15.values.nonncx_d21
+    aggregation: not stated
+  F7_tautwitch_d30_d15.Ktotal_d30:
+    item: F7_tautwitch_d30_d15
+    group: d30
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F7_tautwitch_d30_d15
+        kind: per sample
+        note: 'τtwitch at d30: Fig. 7B bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F7_taucaff0na_days.Knonncx_d30:
+    item: F7_taucaff0na_days
+    group: d30
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        value: F7_taucaff0na_days.values.tau0_d30
+        part: mean
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F7_taucaff_d30_d15.Kncx_d30:
+    item: F7_taucaff_d30_d15
+    group: d30
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        value: F7_taucaff_d30_d15.values.taucaff_d30
+        part: mean
+        kind: per sample
+      Knonncx:
+        derived: F7_taucaff0na_days.Knonncx_d30
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F7_serca_d30.Kserca_d30:
+    item: F7_serca_d30
+    group: d30
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        derived: F7_tautwitch_d30_d15.Ktotal_d30
+        kind: per sample
+      Kncx:
+        derived: F7_taucaff_d30_d15.Kncx_d30
+        kind: per sample
+      Knonncx:
+        derived: F7_taucaff0na_days.Knonncx_d30
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed (Eq. 1)'
+  F7_serca_d30.serca_d30:
+    item: F7_serca_d30
+    group: d30
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F7_serca_d30.Kserca_d30
+        kind: per sample
+      Ktotal:
+        derived: F7_tautwitch_d30_d15.Ktotal_d30
+        kind: per sample
+    output: F7_serca_d30.values.serca_d30
+    aggregation: not stated
+  F7_ncx_d30.ncx_d30:
+    item: F7_ncx_d30
+    group: d30
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F7_taucaff_d30_d15.Kncx_d30
+        kind: per sample
+      Ktotal:
+        derived: F7_tautwitch_d30_d15.Ktotal_d30
+        kind: per sample
+    output: F7_ncx_d30.values.ncx_d30
+    aggregation: not stated
+  F7_nonncx_d30.nonncx_d30:
+    item: F7_nonncx_d30
+    group: d30
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F7_taucaff0na_days.Knonncx_d30
+        kind: per sample
+      Ktotal:
+        derived: F7_tautwitch_d30_d15.Ktotal_d30
+        kind: per sample
+    output: F7_nonncx_d30.values.nonncx_d30
+    aggregation: not stated
+  F8_tautwitch_stan.Ktotal_stan_b1:
+    item: F8_tautwitch_stan
+    group: stan_b1
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F8_tautwitch_stan
+        kind: per sample
+        note: 'stan_b1: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff0na.Knonncx_stan_b1:
+    item: F8_taucaff0na
+    group: stan_b1
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        item: F8_taucaff0na
+        kind: per sample
+        note: 'stan_b1: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff_stan.Kncx_stan_b1:
+    item: F8_taucaff_stan
+    group: stan_b1
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        item: F8_taucaff_stan
+        kind: per sample
+        note: 'stan_b1: Fig. 8A bar only, not printed, no reading'
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_stan_b1
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_serca.Kserca_stan_b1:
+    item: F8_serca
+    group: stan_b1
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        derived: F8_tautwitch_stan.Ktotal_stan_b1
+        kind: per sample
+      Kncx:
+        derived: F8_taucaff_stan.Kncx_stan_b1
+        kind: per sample
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_stan_b1
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed (Eq. 1)'
+  F8_serca.serca_stan_b1:
+    item: F8_serca
+    group: stan_b1
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: &id008
+      quote: relative contribution of Ca fluxes calculated as in Fig. 5
+      where: Fig. 8 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_serca.Kserca_stan_b1
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_stan.Ktotal_stan_b1
+        kind: per sample
+    output: F8_serca.values.serca_stan_b1
+    aggregation: not stated
+  F8_ncx.ncx_stan_b1:
+    item: F8_ncx
+    group: stan_b1
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id008
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff_stan.Kncx_stan_b1
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_stan.Ktotal_stan_b1
+        kind: per sample
+    output: F8_ncx.values.ncx_stan_b1
+    aggregation: not stated
+  F8_nonncx.nonncx_stan_b1:
+    item: F8_nonncx
+    group: stan_b1
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id008
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff0na.Knonncx_stan_b1
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_stan.Ktotal_stan_b1
+        kind: per sample
+    output: F8_nonncx.values.nonncx_stan_b1
+    aggregation: not stated
+  F8_tautwitch_stan.Ktotal_stan_b2:
+    item: F8_tautwitch_stan
+    group: stan_b2
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F8_tautwitch_stan
+        kind: per sample
+        note: 'stan_b2: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff0na.Knonncx_stan_b2:
+    item: F8_taucaff0na
+    group: stan_b2
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        item: F8_taucaff0na
+        kind: per sample
+        note: 'stan_b2: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff_stan.Kncx_stan_b2:
+    item: F8_taucaff_stan
+    group: stan_b2
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        item: F8_taucaff_stan
+        kind: per sample
+        note: 'stan_b2: Fig. 8A bar only, not printed, no reading'
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_stan_b2
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_serca.Kserca_stan_b2:
+    item: F8_serca
+    group: stan_b2
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        derived: F8_tautwitch_stan.Ktotal_stan_b2
+        kind: per sample
+      Kncx:
+        derived: F8_taucaff_stan.Kncx_stan_b2
+        kind: per sample
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_stan_b2
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed (Eq. 1)'
+  F8_serca.serca_stan_b2:
+    item: F8_serca
+    group: stan_b2
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: &id009
+      quote: relative contribution of Ca fluxes calculated as in Fig. 5
+      where: Fig. 8 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_serca.Kserca_stan_b2
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_stan.Ktotal_stan_b2
+        kind: per sample
+    output: F8_serca.values.serca_stan_b2
+    aggregation: not stated
+  F8_ncx.ncx_stan_b2:
+    item: F8_ncx
+    group: stan_b2
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff_stan.Kncx_stan_b2
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_stan.Ktotal_stan_b2
+        kind: per sample
+    output: F8_ncx.values.ncx_stan_b2
+    aggregation: not stated
+  F8_nonncx.nonncx_stan_b2:
+    item: F8_nonncx
+    group: stan_b2
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff0na.Knonncx_stan_b2
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_stan.Ktotal_stan_b2
+        kind: per sample
+    output: F8_nonncx.values.nonncx_stan_b2
+    aggregation: not stated
+  F8_tautwitch_vand.Ktotal_vand_b1:
+    item: F8_tautwitch_vand
+    group: vand_b1
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F8_tautwitch_vand
+        kind: per sample
+        note: 'vand_b1: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff0na.Knonncx_vand_b1:
+    item: F8_taucaff0na
+    group: vand_b1
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        item: F8_taucaff0na
+        kind: per sample
+        note: 'vand_b1: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff_vand.Kncx_vand_b1:
+    item: F8_taucaff_vand
+    group: vand_b1
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        item: F8_taucaff_vand
+        kind: per sample
+        note: 'vand_b1: Fig. 8A bar only, not printed, no reading'
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_vand_b1
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_serca.Kserca_vand_b1:
+    item: F8_serca
+    group: vand_b1
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        derived: F8_tautwitch_vand.Ktotal_vand_b1
+        kind: per sample
+      Kncx:
+        derived: F8_taucaff_vand.Kncx_vand_b1
+        kind: per sample
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_vand_b1
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed (Eq. 1)'
+  F8_serca.serca_vand_b1:
+    item: F8_serca
+    group: vand_b1
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: &id010
+      quote: relative contribution of Ca fluxes calculated as in Fig. 5
+      where: Fig. 8 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_serca.Kserca_vand_b1
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_vand.Ktotal_vand_b1
+        kind: per sample
+    output: F8_serca.values.serca_vand_b1
+    aggregation: not stated
+  F8_ncx.ncx_vand_b1:
+    item: F8_ncx
+    group: vand_b1
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff_vand.Kncx_vand_b1
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_vand.Ktotal_vand_b1
+        kind: per sample
+    output: F8_ncx.values.ncx_vand_b1
+    aggregation: not stated
+  F8_nonncx.nonncx_vand_b1:
+    item: F8_nonncx
+    group: vand_b1
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff0na.Knonncx_vand_b1
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_vand.Ktotal_vand_b1
+        kind: per sample
+    output: F8_nonncx.values.nonncx_vand_b1
+    aggregation: not stated
+  F8_tautwitch_vand.Ktotal_vand_b2:
+    item: F8_tautwitch_vand
+    group: vand_b2
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F8_tautwitch_vand
+        kind: per sample
+        note: 'vand_b2: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff0na.Knonncx_vand_b2:
+    item: F8_taucaff0na
+    group: vand_b2
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        item: F8_taucaff0na
+        kind: per sample
+        note: 'vand_b2: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff_vand.Kncx_vand_b2:
+    item: F8_taucaff_vand
+    group: vand_b2
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        item: F8_taucaff_vand
+        kind: per sample
+        note: 'vand_b2: Fig. 8A bar only, not printed, no reading'
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_vand_b2
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_serca.Kserca_vand_b2:
+    item: F8_serca
+    group: vand_b2
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        derived: F8_tautwitch_vand.Ktotal_vand_b2
+        kind: per sample
+      Kncx:
+        derived: F8_taucaff_vand.Kncx_vand_b2
+        kind: per sample
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_vand_b2
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed (Eq. 1)'
+  F8_serca.serca_vand_b2:
+    item: F8_serca
+    group: vand_b2
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: &id011
+      quote: relative contribution of Ca fluxes calculated as in Fig. 5
+      where: Fig. 8 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_serca.Kserca_vand_b2
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_vand.Ktotal_vand_b2
+        kind: per sample
+    output: F8_serca.values.serca_vand_b2
+    aggregation: not stated
+  F8_ncx.ncx_vand_b2:
+    item: F8_ncx
+    group: vand_b2
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id011
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff_vand.Kncx_vand_b2
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_vand.Ktotal_vand_b2
+        kind: per sample
+    output: F8_ncx.values.ncx_vand_b2
+    aggregation: not stated
+  F8_nonncx.nonncx_vand_b2:
+    item: F8_nonncx
+    group: vand_b2
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id011
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff0na.Knonncx_vand_b2
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_vand.Ktotal_vand_b2
+        kind: per sample
+    output: F8_nonncx.values.nonncx_vand_b2
+    aggregation: not stated
+  F8_tautwitch_wisc.Ktotal_wisc_b1:
+    item: F8_tautwitch_wisc
+    group: wisc_b1
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F8_tautwitch_wisc
+        kind: per sample
+        note: 'wisc_b1: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff0na.Knonncx_wisc_b1:
+    item: F8_taucaff0na
+    group: wisc_b1
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        item: F8_taucaff0na
+        kind: per sample
+        note: 'wisc_b1: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff_wisc.Kncx_wisc_b1:
+    item: F8_taucaff_wisc
+    group: wisc_b1
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        item: F8_taucaff_wisc
+        kind: per sample
+        note: 'wisc_b1: Fig. 8A bar only, not printed, no reading'
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_wisc_b1
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_serca.Kserca_wisc_b1:
+    item: F8_serca
+    group: wisc_b1
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        derived: F8_tautwitch_wisc.Ktotal_wisc_b1
+        kind: per sample
+      Kncx:
+        derived: F8_taucaff_wisc.Kncx_wisc_b1
+        kind: per sample
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_wisc_b1
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed (Eq. 1)'
+  F8_serca.serca_wisc_b1:
+    item: F8_serca
+    group: wisc_b1
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: &id012
+      quote: relative contribution of Ca fluxes calculated as in Fig. 5
+      where: Fig. 8 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_serca.Kserca_wisc_b1
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_wisc.Ktotal_wisc_b1
+        kind: per sample
+    output: F8_serca.values.serca_wisc_b1
+    aggregation: not stated
+  F8_ncx.ncx_wisc_b1:
+    item: F8_ncx
+    group: wisc_b1
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id012
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff_wisc.Kncx_wisc_b1
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_wisc.Ktotal_wisc_b1
+        kind: per sample
+    output: F8_ncx.values.ncx_wisc_b1
+    aggregation: not stated
+  F8_nonncx.nonncx_wisc_b1:
+    item: F8_nonncx
+    group: wisc_b1
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id012
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff0na.Knonncx_wisc_b1
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_wisc.Ktotal_wisc_b1
+        kind: per sample
+    output: F8_nonncx.values.nonncx_wisc_b1
+    aggregation: not stated
+  F8_tautwitch_wisc.Ktotal_wisc_b2:
+    item: F8_tautwitch_wisc
+    group: wisc_b2
+    formula: Ktotal = 1/tautwitch
+    anchor: *id001
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        Ttw: tautwitch
+    inputs:
+      tautwitch:
+        item: F8_tautwitch_wisc
+        kind: per sample
+        note: 'wisc_b2: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff0na.Knonncx_wisc_b2:
+    item: F8_taucaff0na
+    group: wisc_b2
+    formula: Knonncx = 1/tauCaff0Na
+    anchor: *id003
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        ko: Knonncx
+        Tz: tauCaff0Na
+    inputs:
+      tauCaff0Na:
+        item: F8_taucaff0na
+        kind: per sample
+        note: 'wisc_b2: Fig. 8A bar only, not printed, no reading'
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_taucaff_wisc.Kncx_wisc_b2:
+    item: F8_taucaff_wisc
+    group: wisc_b2
+    formula: Kncx = 1/tauCaff - Knonncx
+    anchor: *id004
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kn: Kncx
+        Tc: tauCaff
+        ko: Knonncx
+    inputs:
+      tauCaff:
+        item: F8_taucaff_wisc
+        kind: per sample
+        note: 'wisc_b2: Fig. 8A bar only, not printed, no reading'
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_wisc_b2
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed'
+  F8_serca.Kserca_wisc_b2:
+    item: F8_serca
+    group: wisc_b2
+    formula: Kserca = Ktotal - Kncx - Knonncx
+    anchor: *id002
+    library:
+      formula: ca_removal_rate_partition
+      vars:
+        kt: Ktotal
+        ks: Kserca
+        kn: Kncx
+        ko: Knonncx
+    inputs:
+      Ktotal:
+        derived: F8_tautwitch_wisc.Ktotal_wisc_b2
+        kind: per sample
+      Kncx:
+        derived: F8_taucaff_wisc.Kncx_wisc_b2
+        kind: per sample
+      Knonncx:
+        derived: F8_taucaff0na.Knonncx_wisc_b2
+        kind: per sample
+    aggregation: not stated
+    note: 'intermediate: rate constant not printed (Eq. 1)'
+  F8_serca.serca_wisc_b2:
+    item: F8_serca
+    group: wisc_b2
+    measure: relative contribution of SERCA to Ca removal
+    formula: f = K/Ktotal
+    anchor: &id013
+      quote: relative contribution of Ca fluxes calculated as in Fig. 5
+      where: Fig. 8 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_serca.Kserca_wisc_b2
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_wisc.Ktotal_wisc_b2
+        kind: per sample
+    output: F8_serca.values.serca_wisc_b2
+    aggregation: not stated
+  F8_ncx.ncx_wisc_b2:
+    item: F8_ncx
+    group: wisc_b2
+    measure: relative contribution of NCX to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id013
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff_wisc.Kncx_wisc_b2
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_wisc.Ktotal_wisc_b2
+        kind: per sample
+    output: F8_ncx.values.ncx_wisc_b2
+    aggregation: not stated
+  F8_nonncx.nonncx_wisc_b2:
+    item: F8_nonncx
+    group: wisc_b2
+    measure: relative contribution of non-NCX pathways to Ca removal
+    formula: f = K/Ktotal
+    anchor: *id013
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: K
+        b: Ktotal
+    inputs:
+      K:
+        derived: F8_taucaff0na.Knonncx_wisc_b2
+        kind: per sample
+      Ktotal:
+        derived: F8_tautwitch_wisc.Ktotal_wisc_b2
+        kind: per sample
+    output: F8_nonncx.values.nonncx_wisc_b2
+    aggregation: not stated
+  TXT1_cap_volume_ratio.ratio_hipsc_methods:
+    item: TXT1_cap_volume_ratio
+    group: hipsc
+    measure: cell capacitance to cell volume ratio
+    formula: c = Cm/V
+    anchor:
+      quote: The conversion factor of 4.57 pF/pL for hiPSC-CM was calculated from the average hiPSC-CM volume
+      where: Methods 2.7
+    library:
+      formula: ratio_def
+      vars:
+        r: c
+        a: Cm
+        b: V
+    inputs:
+      Cm:
+        value: TXT1_capacitance.values.cap_hipsc_methods
+        part: mean
+        kind: per sample
+      V:
+        value: F1_volume_hipsc_mouse.values.vol_hipsc_methods
+        part: mean
+        kind: per sample
+    output: TXT1_cap_volume_ratio.values.ratio_hipsc_methods
+    aggregation: of means
+    note: ratio of the average capacitance (18.1 pF) to the average volume (3.96 pL), as Methods 2.7 states; the capacitance
+      and volume cells are different sets (patch clamp vs confocal)
+  TXT1_cap_volume_ratio.ratio_hipsc_text:
+    item: TXT1_cap_volume_ratio
+    group: hipsc
+    measure: cell capacitance to cell volume ratio
+    formula: c = Cm/V
+    anchor:
+      quote: the average cell capacitance to cell volume ratio of hiPSC-CM was 4.46 pF/pL
+      where: Results 3.2
+    library:
+      formula: ratio_def
+      vars:
+        r: c
+        a: Cm
+        b: V
+    inputs:
+      Cm:
+        value: TXT1_capacitance.values.cap_hipsc_text
+        part: mean
+        kind: per sample
+      V:
+        value: F1_volume_hipsc_mouse.values.vol_hipsc_text
+        part: mean
+        kind: per sample
+    output: TXT1_cap_volume_ratio.values.ratio_hipsc_text
+    aggregation: not stated
+    note: '''average ... ratio'' could be a mean of per-cell ratios, but capacitance and volume were measured on different
+      cells, so only the ratio of means can be formed from printed values'
+  F1_sv_circ_mouse.sv_circ:
+    item: F1_sv_circ_mouse
+    group: circ
+    measure: surface area to volume ratio
+    formula: sv = S/V
+    anchor:
+      quote: cell surface area to volume ratio was significantly larger in hiPSC compared to mouse CM
+      where: Results 3.1
+    library:
+      formula: ratio_def
+      vars:
+        r: sv
+        a: S
+        b: V
+    inputs:
+      S:
+        item: F1_area_circ_mouse
+        kind: per sample
+        note: surface area of group circ; Fig. 1B bar only
+      V:
+        item: F1_vol_circ_mouse
+        kind: per sample
+        note: volume of group circ; Fig. 1B bar only
+    aggregation: not stated
+    note: 'no printed output: Fig. 1B bars only and no readings; recorded so a later reading can be checked'
+  F1_sv_elong_mouse.sv_elong:
+    item: F1_sv_elong_mouse
+    group: elong
+    measure: surface area to volume ratio
+    formula: sv = S/V
+    anchor:
+      quote: cell surface area to volume ratio was significantly larger in hiPSC compared to mouse CM
+      where: Results 3.1
+    library:
+      formula: ratio_def
+      vars:
+        r: sv
+        a: S
+        b: V
+    inputs:
+      S:
+        item: F1_area_elong_mouse
+        kind: per sample
+        note: surface area of group elong; Fig. 1B bar only
+      V:
+        item: F1_vol_elong_mouse
+        kind: per sample
+        note: volume of group elong; Fig. 1B bar only
+    aggregation: not stated
+    note: 'no printed output: Fig. 1B bars only and no readings; recorded so a later reading can be checked'
+  F1_sv_tri_mouse.sv_tri:
+    item: F1_sv_tri_mouse
+    group: tri
+    measure: surface area to volume ratio
+    formula: sv = S/V
+    anchor:
+      quote: cell surface area to volume ratio was significantly larger in hiPSC compared to mouse CM
+      where: Results 3.1
+    library:
+      formula: ratio_def
+      vars:
+        r: sv
+        a: S
+        b: V
+    inputs:
+      S:
+        item: F1_area_tri_mouse
+        kind: per sample
+        note: surface area of group tri; Fig. 1B bar only
+      V:
+        item: F1_vol_tri_mouse
+        kind: per sample
+        note: volume of group tri; Fig. 1B bar only
+    aggregation: not stated
+    note: 'no printed output: Fig. 1B bars only and no readings; recorded so a later reading can be checked'
+  F1_sv_circ_mouse.sv_mouse:
+    item: F1_sv_circ_mouse
+    group: mouse
+    measure: surface area to volume ratio
+    formula: sv = S/V
+    anchor:
+      quote: cell surface area to volume ratio was significantly larger in hiPSC compared to mouse CM
+      where: Results 3.1
+    library:
+      formula: ratio_def
+      vars:
+        r: sv
+        a: S
+        b: V
+    inputs:
+      S:
+        item: F1_area_circ_mouse
+        kind: per sample
+        note: surface area of group mouse; Fig. 1B bar only
+      V:
+        item: F1_vol_circ_mouse
+        kind: per sample
+        note: volume of group mouse; Fig. 1B bar only
+    aggregation: not stated
+    note: 'no printed output: Fig. 1B bars only and no readings; recorded so a later reading can be checked'
+  F2_cv_amplitude.cv_all:
+    item: F2_cv_amplitude
+    measure: cell to cell coefficient of variation of twitch transient amplitude
+    formula: cv = sd/m
+    anchor:
+      quote: approximately a 30% coefficient of variation, see Fig. 2
+      where: Discussion 4.5
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: cell-to-cell SD of twitch amplitude; Fig. 2C shows mean ± SEM bars only (n 22-27), no reading
+      m:
+        item: F2_height_lines
+        kind: per sample
+        note: mean twitch amplitude; one CV given 'approximately' over all five groups
+    output: F2_cv_amplitude.values.cv_all
+    aggregation: not stated
+    note: which groups the ~30% summarises (each, or all pooled) is not stated
+  F7_srca_d15_d21.srca_d15_vs_d21:
+    item: F7_srca_d15_d21
+    measure: SR Ca content (caffeine-induced Ca transient amplitude)
+    formula: s = (x0 - x)/x0
+    anchor:
+      quote: ~40% lower SR Ca content compared to day 21 hiPSC-CMs
+      where: Results 3.4
+    library:
+      formula: relative_decrease
+      vars:
+        s: s
+        x: x
+        x0: x0
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+        note: day 15 SR Ca content; not printed (Fig. 7A shows traces only)
+      x0:
+        not_stated: true
+        kind: per sample
+        note: day 21 SR Ca content; not printed
+    output: F7_srca_d15_d21.values.srca_d15_vs_d21
+    aggregation: not stated
+  F3_bmax_hipsc_rabbit.fit:
+    item: F3_bmax_hipsc_rabbit
+    measure: maximal cytosolic Ca buffering capacity (Bmax)
+    formula: not stated
+    anchor:
+      quote: To measure cytosolic Ca buffering, we used the “Trafford” method [27], as described in detail in [28]
+      where: Methods 2.7
+    no_formula: 'method stated only by citation [27,28]: Bmax and Kd from a fit of Δ[Ca]total (NCX current integral over cell
+      volume from capacitance / 4.57 or 4.58 pF/pL) against Δ[Ca]free; the binding equation is not printed'
+    inputs:
+      conversion:
+        value: TXT1_cap_volume_ratio.values.ratio_hipsc_methods
+        kind: constant
+        note: 'capacitance-to-volume factor for hiPSC-CMs (rabbit: 4.58 pF/pL, published)'
+  F3_bmax_lines.fit:
+    item: F3_bmax_lines
+    measure: maximal cytosolic Ca buffering capacity (Bmax)
+    formula: not stated
+    anchor:
+      quote: To measure cytosolic Ca buffering, we used the “Trafford” method [27], as described in detail in [28]
+      where: Methods 2.7
+    no_formula: 'method stated only by citation [27,28]: Bmax and Kd from a fit of Δ[Ca]total (NCX current integral over cell
+      volume from capacitance / 4.57 or 4.58 pF/pL) against Δ[Ca]free; the binding equation is not printed'
+    inputs:
+      conversion:
+        value: TXT1_cap_volume_ratio.values.ratio_hipsc_methods
+        kind: constant
+        note: 'capacitance-to-volume factor for hiPSC-CMs (rabbit: 4.58 pF/pL, published)'
+  F3_kd_hipsc_rabbit.fit:
+    item: F3_kd_hipsc_rabbit
+    measure: apparent dissociation constant of cytosolic Ca buffers (Kd)
+    formula: not stated
+    anchor:
+      quote: To measure cytosolic Ca buffering, we used the “Trafford” method [27], as described in detail in [28]
+      where: Methods 2.7
+    no_formula: 'method stated only by citation [27,28]: Bmax and Kd from a fit of Δ[Ca]total (NCX current integral over cell
+      volume from capacitance / 4.57 or 4.58 pF/pL) against Δ[Ca]free; the binding equation is not printed'
+    inputs:
+      conversion:
+        value: TXT1_cap_volume_ratio.values.ratio_hipsc_methods
+        kind: constant
+        note: 'capacitance-to-volume factor for hiPSC-CMs (rabbit: 4.58 pF/pL, published)'
+  F3_kd_lines.fit:
+    item: F3_kd_lines
+    measure: apparent dissociation constant of cytosolic Ca buffers (Kd)
+    formula: not stated
+    anchor:
+      quote: To measure cytosolic Ca buffering, we used the “Trafford” method [27], as described in detail in [28]
+      where: Methods 2.7
+    no_formula: 'method stated only by citation [27,28]: Bmax and Kd from a fit of Δ[Ca]total (NCX current integral over cell
+      volume from capacitance / 4.57 or 4.58 pF/pL) against Δ[Ca]free; the binding equation is not printed'
+    inputs:
+      conversion:
+        value: TXT1_cap_volume_ratio.values.ratio_hipsc_methods
+        kind: constant
+        note: 'capacitance-to-volume factor for hiPSC-CMs (rabbit: 4.58 pF/pL, published)'
+assumptions:
+  ST1_ktotal_stan_rabbit.ktotal_stan:
+    model: ca_removal_rate_partition
+    assumptions: &id014
+      first-order removal (monoexponential decline):
+        reported: not stated
+      parallel removal pathways with additive rate constants:
+        reported: not stated
+      caffeine abolishes SR Ca uptake:
+        reported:
+          statement: caffeine opens SR Ca release channels and prevents SR Ca uptake
+      Na- and Ca-free solution abolishes Na/Ca exchange:
+        reported:
+          statement: in Na and Ca-free solutions (τCaff0Na), which blocks the NCX
+      the other pathways unchanged between twitch, caffeine and Na-free conditions:
+        reported: not stated
+  ST1_kserca_stan_rabbit.kserca_stan:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_knonncx_stan_rabbit.knonncx_stan:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_kncx_stan_rabbit.kncx_stan:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_ktotal_vand_rabbit.ktotal_vand:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_kserca_vand_rabbit.kserca_vand:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_knonncx_vand_rabbit.knonncx_vand:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_kncx_vand_rabbit.kncx_vand:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_ktotal_wisc_rabbit.ktotal_wisc:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_kserca_wisc_rabbit.kserca_wisc:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_knonncx_wisc_rabbit.knonncx_wisc:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_kncx_wisc_rabbit.kncx_wisc:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_ktotal_stan_rabbit.ktotal_rabbit:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_kserca_stan_rabbit.kserca_rabbit:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_knonncx_stan_rabbit.knonncx_rabbit:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_kncx_stan_rabbit.kncx_rabbit:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_ktotal_mouse_rabbit.ktotal_mouse:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_kserca_mouse_rabbit.kserca_mouse:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_knonncx_mouse_rabbit.knonncx_mouse:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  ST1_kncx_mouse_rabbit.kncx_mouse:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_tautwitch_d21_d15.Ktotal_d15:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_taucaff0na_days.Knonncx_d15:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_taucaff_d21_d15.Kncx_d15:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_serca_d21_d15.Kserca_d15:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_tautwitch_d21_d15.Ktotal_d21:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_taucaff0na_days.Knonncx_d21:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_taucaff_d21_d15.Kncx_d21:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_serca_d21_d15.Kserca_d21:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_tautwitch_d30_d15.Ktotal_d30:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_taucaff0na_days.Knonncx_d30:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_taucaff_d30_d15.Kncx_d30:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F7_serca_d30.Kserca_d30:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_tautwitch_stan.Ktotal_stan_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff0na.Knonncx_stan_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff_stan.Kncx_stan_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_serca.Kserca_stan_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_tautwitch_stan.Ktotal_stan_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff0na.Knonncx_stan_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff_stan.Kncx_stan_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_serca.Kserca_stan_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_tautwitch_vand.Ktotal_vand_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff0na.Knonncx_vand_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff_vand.Kncx_vand_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_serca.Kserca_vand_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_tautwitch_vand.Ktotal_vand_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff0na.Knonncx_vand_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff_vand.Kncx_vand_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_serca.Kserca_vand_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_tautwitch_wisc.Ktotal_wisc_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff0na.Knonncx_wisc_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff_wisc.Kncx_wisc_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_serca.Kserca_wisc_b1:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_tautwitch_wisc.Ktotal_wisc_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff0na.Knonncx_wisc_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_taucaff_wisc.Kncx_wisc_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+  F8_serca.Kserca_wisc_b2:
+    model: ca_removal_rate_partition
+    assumptions: *id014
+bounds:
+- item: F6_serca
+  value: F6_serca.values.serca_stan_figure
+  formula: fraction_bounds
+- item: F6_serca
+  value: F6_serca.values.serca_vand_figure
+  formula: fraction_bounds
+- item: F6_serca
+  value: F6_serca.values.serca_wisc_figure
+  formula: fraction_bounds
+- item: F6_serca
+  value: F6_serca.values.serca_rabbit_figure
+  formula: fraction_bounds
+- item: F6_serca
+  value: F6_serca.values.serca_mouse_figure
+  formula: fraction_bounds
+- item: F6_serca_lines
+  value: F6_serca_lines.values.serca_stan
+  formula: fraction_bounds
+- item: F6_serca_lines
+  value: F6_serca_lines.values.serca_vand
+  formula: fraction_bounds
+- item: F6_serca_lines
+  value: F6_serca_lines.values.serca_wisc
+  formula: fraction_bounds
+- item: F6_ncx
+  value: F6_ncx.values.ncx_stan_figure
+  formula: fraction_bounds
+- item: F6_ncx
+  value: F6_ncx.values.ncx_vand_figure
+  formula: fraction_bounds
+- item: F6_ncx
+  value: F6_ncx.values.ncx_wisc_figure
+  formula: fraction_bounds
+- item: F6_ncx
+  value: F6_ncx.values.ncx_rabbit_figure
+  formula: fraction_bounds
+- item: F6_ncx
+  value: F6_ncx.values.ncx_mouse_figure
+  formula: fraction_bounds
+- item: F6_ncx_lines
+  value: F6_ncx_lines.values.ncx_stan
+  formula: fraction_bounds
+- item: F6_ncx_lines
+  value: F6_ncx_lines.values.ncx_vand
+  formula: fraction_bounds
+- item: F6_ncx_lines
+  value: F6_ncx_lines.values.ncx_wisc
+  formula: fraction_bounds
+- item: F6_nonncx
+  value: F6_nonncx.values.nonncx_stan_figure
+  formula: fraction_bounds
+- item: F6_nonncx
+  value: F6_nonncx.values.nonncx_vand_figure
+  formula: fraction_bounds
+- item: F6_nonncx
+  value: F6_nonncx.values.nonncx_wisc_figure
+  formula: fraction_bounds
+- item: F6_nonncx
+  value: F6_nonncx.values.nonncx_rabbit_figure
+  formula: fraction_bounds
+- item: F6_nonncx
+  value: F6_nonncx.values.nonncx_mouse_figure
+  formula: fraction_bounds
+- item: F6_nonncx_lines
+  value: F6_nonncx_lines.values.nonncx_stan
+  formula: fraction_bounds
+- item: F6_nonncx_lines
+  value: F6_nonncx_lines.values.nonncx_vand
+  formula: fraction_bounds
+- item: F6_nonncx_lines
+  value: F6_nonncx_lines.values.nonncx_wisc
+  formula: fraction_bounds
+- item: F6_serca
+  value: F6_serca.values.serca_rabbit_text
+  formula: fraction_bounds
+- item: F6_serca
+  value: F6_serca.values.serca_mouse_text
+  formula: fraction_bounds
+- item: F6_ncx
+  value: F6_ncx.values.ncx_rabbit_text
+  formula: fraction_bounds
+- item: F6_nonncx
+  value: F6_nonncx.values.nonncx_rabbit_text
+  formula: fraction_bounds
+- item: F6_nonncx
+  value: F6_nonncx.values.nonncx_mouse_text
+  formula: fraction_bounds
+- item: F6_serca_hipsc_rabbit
+  value: F6_serca_hipsc_rabbit.values.serca_rabbit_text
+  formula: fraction_bounds
+- item: F6_ncx_hipsc_rabbit
+  value: F6_ncx_hipsc_rabbit.values.ncx_rabbit_text
+  formula: fraction_bounds
+- item: F6_nonncx_lines_rabbit
+  value: F6_nonncx_lines_rabbit.values.nonncx_rabbit_text
+  formula: fraction_bounds
+- item: F6_nonncx_lines_mouse
+  value: F6_nonncx_lines_mouse.values.nonncx_mouse_text
+  formula: fraction_bounds
+- item: F6_serca_hipsc_rabbit
+  value: F6_serca_hipsc_rabbit.values.serca_hipsc_text
+  formula: fraction_bounds
+- item: F6_serca_hipsc_rabbit
+  value: F6_serca_hipsc_rabbit.values.serca_hipsc_discussion
+  formula: fraction_bounds
+- item: F6_ncx_hipsc_rabbit
+  value: F6_ncx_hipsc_rabbit.values.ncx_hipsc_text
+  formula: fraction_bounds
+- item: F7_serca_d21_d15
+  value: F7_serca_d21_d15.values.serca_d15
+  formula: fraction_bounds
+- item: F7_ncx_d21_d15
+  value: F7_ncx_d21_d15.values.ncx_d15
+  formula: fraction_bounds
+- item: F7_nonncx_d21_d15
+  value: F7_nonncx_d21_d15.values.nonncx_d15
+  formula: fraction_bounds
+- item: F7_serca_d21_d15
+  value: F7_serca_d21_d15.values.serca_d21
+  formula: fraction_bounds
+- item: F7_ncx_d21_d15
+  value: F7_ncx_d21_d15.values.ncx_d21
+  formula: fraction_bounds
+- item: F7_nonncx_d21_d15
+  value: F7_nonncx_d21_d15.values.nonncx_d21
+  formula: fraction_bounds
+- item: F7_serca_d30
+  value: F7_serca_d30.values.serca_d30
+  formula: fraction_bounds
+- item: F7_ncx_d30
+  value: F7_ncx_d30.values.ncx_d30
+  formula: fraction_bounds
+- item: F7_nonncx_d30
+  value: F7_nonncx_d30.values.nonncx_d30
+  formula: fraction_bounds
+- item: F8_serca
+  value: F8_serca.values.serca_stan_b1
+  formula: fraction_bounds
+- item: F8_ncx
+  value: F8_ncx.values.ncx_stan_b1
+  formula: fraction_bounds
+- item: F8_nonncx
+  value: F8_nonncx.values.nonncx_stan_b1
+  formula: fraction_bounds
+- item: F8_serca
+  value: F8_serca.values.serca_stan_b2
+  formula: fraction_bounds
+- item: F8_ncx
+  value: F8_ncx.values.ncx_stan_b2
+  formula: fraction_bounds
+- item: F8_nonncx
+  value: F8_nonncx.values.nonncx_stan_b2
+  formula: fraction_bounds
+- item: F8_serca
+  value: F8_serca.values.serca_vand_b1
+  formula: fraction_bounds
+- item: F8_ncx
+  value: F8_ncx.values.ncx_vand_b1
+  formula: fraction_bounds
+- item: F8_nonncx
+  value: F8_nonncx.values.nonncx_vand_b1
+  formula: fraction_bounds
+- item: F8_serca
+  value: F8_serca.values.serca_vand_b2
+  formula: fraction_bounds
+- item: F8_ncx
+  value: F8_ncx.values.ncx_vand_b2
+  formula: fraction_bounds
+- item: F8_nonncx
+  value: F8_nonncx.values.nonncx_vand_b2
+  formula: fraction_bounds
+- item: F8_serca
+  value: F8_serca.values.serca_wisc_b1
+  formula: fraction_bounds
+- item: F8_ncx
+  value: F8_ncx.values.ncx_wisc_b1
+  formula: fraction_bounds
+- item: F8_nonncx
+  value: F8_nonncx.values.nonncx_wisc_b1
+  formula: fraction_bounds
+- item: F8_serca
+  value: F8_serca.values.serca_wisc_b2
+  formula: fraction_bounds
+- item: F8_ncx
+  value: F8_ncx.values.ncx_wisc_b2
+  formula: fraction_bounds
+- item: F8_nonncx
+  value: F8_nonncx.values.nonncx_wisc_b2
+  formula: fraction_bounds
+proposals:
+- formula: ca_removal_rate_partition
+  kind: model
+  statement: 'Flux balance of cytosolic Ca removal in a cardiomyocyte: the rate constant of the twitch Ca decline (1/tau)
+    is the sum of the rate constants of SR Ca uptake, Na/Ca exchange and slow non-NCX pathways; with caffeine (no SR uptake)
+    the decline rate is the NCX plus non-NCX rate, and with caffeine in Na- and Ca-free solution (no NCX) it is the non-NCX
+    rate alone.'
+  equations:
+  - kt = 1/Ttw
+  - kt = ks + kn + ko
+  - 1/Tc = kn + ko
+  - 1/Tz = ko
+  variables:
+    kt: frequency
+    ks: frequency
+    kn: frequency
+    ko: frequency
+    Ttw: time
+    Tc: time
+    Tz: time
+  assumes:
+  - first-order removal (monoexponential decline)
+  - parallel removal pathways with additive rate constants
+  - caffeine abolishes SR Ca uptake
+  - Na- and Ca-free solution abolishes Na/Ca exchange
+  - the other pathways unchanged between twitch, caffeine and Na-free conditions
+  does_not_apply: incomplete block of SR uptake by caffeine or of NCX by Na-free solution; a decline that is not monoexponential;
+    half-times or times to 50 % decay used in place of time constants
+  tests:
+  - given:
+      Ttw: 0.5
+      Tc: 1.25
+      Tz: 10.0
+    expect:
+      kt: 2.0
+      ks: 1.2
+      kn: 0.7
+      ko: 0.1
+  - given:
+      Ttw: 0.5
+      Tc: 1.25
+      Tz: 10.0
+    does_not_apply: half-times read as time constants (k = ln2/t50) give kt 1.39, not 2.0
+  cites:
+    text: Bers DM (2000). Calcium fluxes involved in control of cardiac myocyte contraction. Circ Res 87:275-281 (relative
+      contributions of Ca removal from the decline of twitch, caffeine and Na-free caffeine Ca transients)
+    url: https://doi.org/10.1161/01.RES.87.4.275

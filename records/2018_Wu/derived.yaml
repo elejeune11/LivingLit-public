@@ -1,0 +1,110 @@
+record: 2018_Wu
+formula_library_version: 80
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # Fig. 5d: percentage of marker-positive cells among all counted cells, five fields (n = 5), mean ± SEM.
+  F5_actin_ctnt.percent_positive:
+    item: F5_actin_ctnt
+    group: dif
+    formula: "f = npos/ntot"
+    anchor: {quote: "At differentiation day 30, 82.4% ± 5.6% of the cells were positive for sarcomeric α-actin and cTnT staining", where: "Results, Immunocytological staining"}
+    library: {formula: ratio_def, vars: {r: f, a: npos, b: ntot}}
+    inputs:
+      npos: {not_stated: true, kind: per sample, note: "positive cells counted per field; counts not printed"}
+      ntot: {not_stated: true, kind: per sample, note: "total cells per field; counts not printed"}
+    output: F5_actin_ctnt.values.actin_ctnt_mean_text
+    aggregation: not stated
+    note: "whether a cell counts when positive for both markers or for either is not stated; Fig. 5d plots one bar per marker"
+  F5_mlc2a.percent_positive:
+    item: F5_mlc2a
+    group: dif
+    formula: "f = npos/ntot"
+    anchor: {quote: "83.6% ± 6.3% of the cells were positive for MLC-2a staining", where: "Results, Immunocytological staining"}
+    library: {formula: ratio_def, vars: {r: f, a: npos, b: ntot}}
+    inputs:
+      npos: {not_stated: true, kind: per sample, note: "MLC-2a-positive cells per field; counts not printed"}
+      ntot: {not_stated: true, kind: per sample, note: "total cells per field; counts not printed"}
+    output: F5_mlc2a.values.mlc2a_mean_text
+    aggregation: not stated
+  F5_mlc2v.percent_positive:
+    item: F5_mlc2v
+    group: dif
+    formula: "f = npos/ntot"
+    anchor: {quote: "23.2% ± 2.4% of the cells were positive for MLC-2v staining among the total population", where: "Results, Immunocytological staining"}
+    library: {formula: ratio_def, vars: {r: f, a: npos, b: ntot}}
+    inputs:
+      npos: {not_stated: true, kind: per sample, note: "MLC-2v-positive cells per field; counts not printed"}
+      ntot: {not_stated: true, kind: per sample, note: "total cells per field; counts not printed"}
+    output: F5_mlc2v.values.mlc2v_mean_text
+    aggregation: not stated
+
+  # Fig. 7: the indo-1 signal is a background-subtracted 405/485 nm ratio; the transient parameters are computed from it in IonWizard.
+  F7_spont.indo1_ratio:
+    item: F7_spont
+    formula: "R = (F405 - B405)/(F485 - B485)"
+    anchor: {quote: "After the subtraction of background fluorescence, the ratio of fluorescence (R) emitted at 405 and 485 nm was recorded", where: "Methods, Measurement of Ca2+ transients"}
+    library: {formula: ratio_of_differences, vars: {r: R, x1: F405, x2: B405, y1: F485, y2: B485}}
+    inputs:
+      F405: {not_stated: true, kind: per sample, note: "emission at 405 nm"}
+      B405: {not_stated: true, kind: not stated, note: "background at 405 nm"}
+      F485: {not_stated: true, kind: per sample, note: "emission at 485 nm"}
+      B485: {not_stated: true, kind: not stated, note: "background at 485 nm"}
+    note: "the signal itself; no value of R is printed"
+  F7_amp_iso.amplitude:
+    item: F7_amp_iso
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "how amplitude is taken from the ratio trace (peak minus diastolic R, or relative to it) is not stated; computed in IonWizard 6.0"
+  F7_amp_cch.amplitude:
+    item: F7_amp_cch
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "how amplitude is taken from the ratio trace is not stated; computed in IonWizard 6.0"
+  F7_vmax_iso.upstroke_vmax:
+    item: F7_vmax_iso
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "upstroke Vmax (presumably the maximal rate of rise of R) is not defined; computed in IonWizard 6.0"
+  F7_vmax_cch.upstroke_vmax:
+    item: F7_vmax_cch
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "upstroke Vmax is not defined; computed in IonWizard 6.0"
+  F7_decay_iso.decay_rate:
+    item: F7_decay_iso
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "decay rate is not defined (a slope, 1/tau or a half-time are all possible); computed in IonWizard 6.0"
+  F7_decay_cch.decay_rate:
+    item: F7_decay_cch
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "decay rate is not defined; computed in IonWizard 6.0"
+  F7_freq_iso.frequency:
+    item: F7_freq_iso
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "how transient frequency was obtained (count per time, or 1/interval) is not stated"
+  F7_freq_cch.frequency:
+    item: F7_freq_cch
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "how transient frequency was obtained is not stated"
+
+  # Fig. 6: AP recording and analysis stated only by citation.
+  F6b_iso.ap_frequency:
+    item: F6b_iso
+    formula: "not stated"
+    anchor: {quote: "Action potentials (APs) were recorded as described (Zhang et al. 2009).", where: "Methods, Patch clamp"}
+    no_formula: "method stated only by citation (Zhang et al. 2009); how AP frequency was computed is not stated"
+  F6c_cch.ap_frequency:
+    item: F6c_cch
+    formula: "not stated"
+    anchor: {quote: "Action potentials (APs) were recorded as described (Zhang et al. 2009).", where: "Methods, Patch clamp"}
+    no_formula: "method stated only by citation (Zhang et al. 2009); how AP frequency was computed is not stated"
+
+bounds:
+  - {item: F5_actin_ctnt, value: F5_actin_ctnt.values.actin_ctnt_mean_text, formula: fraction_bounds}
+  - {item: F5_mlc2a, value: F5_mlc2a.values.mlc2a_mean_text, formula: fraction_bounds}
+  - {item: F5_mlc2v, value: F5_mlc2v.values.mlc2v_mean_text, formula: fraction_bounds}

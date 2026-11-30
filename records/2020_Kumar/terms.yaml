@@ -1,0 +1,275 @@
+record: 2020_Kumar
+vocabulary_version: 291
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: platform:culture_2d
+    text: tissue culture plates
+    anchor: hiPSC-CMs cultured in tissue culture plates (2D) and CoA patches (3D)
+- add_synonym:
+    id: platform:microelectrode_array
+    text: 24-well MEA plates
+    anchor: hiPSC-CMs were either cultured directly on 24-well MEA plates
+- add_synonym:
+    id: cm_medium:icell_maintenance_medium
+    text: CDI hiPSC-CMs maintenance medium
+    anchor: cells were cultured in CDI hiPSC-CMs maintenance medium
+- add_synonym:
+    id: measure:elongation_at_break
+    text: percent elongation at failure
+    anchor: a percent elongation at failure similar to PCL alone
+- add_synonym:
+    id: measure:field_potential_amplitude
+    text: spike amplitude
+    anchor: a significant decrease in the spike amplitude was observed
+- add_synonym:
+    id: measure:calcium_transient_synchrony
+    text: synchronous calcium transients
+    anchor: The hiPSC-CMs cultured in 2D and 3D showed synchronous calcium transients
+- adopt_own:
+    field: cell_line
+    id: cell_line:fcdi_cardiomyocytes_product_not_named
+    label: FCDI hiPSC-derived cardiomyocytes, product not named
+    definition: Commercial hiPSC-derived cardiomyocytes bought from Fujifilm Cellular Dynamics International where the paper
+      names neither the product (iCell, iCell2, MyCell) nor the donor line, only the supplier and perhaps a catalogue number.
+    scope: Use only when the supplier is FCDI and no product or donor is named; a named product takes its own term (iCell
+      cardiomyocytes (CDI), iCell2 cardiomyocytes, iCell Cardiomyocytes R1106, MyCell Cardiomyocytes) and a named donor line
+      its Cellosaurus accession or FCDI donor term.
+    lookup: Cellosaurus searched for "Cellular Dynamics", "R1007" and "iCell Cardiomyocytes"; no entry for the product or a
+      catalogue R1007; the paper names only the supplier (CDI) and Cat# R 1007.
+    synonyms:
+    - text: CDI hiPSC-CMs
+      anchor: cells were cultured in CDI hiPSC-CMs maintenance medium
+- add_term:
+    field: measure
+    id: measure:ftir_spectrum
+    label: FTIR absorption spectrum
+    parent: null
+    definition: Qualitative presence or pattern of infrared absorption bands (qualifier band) in a material's Fourier transform
+      infrared spectrum.
+    scope: Which infrared bands a material shows, judged from its FTIR spectrum; not Raman bands (Raman band position), not NMR
+      chemical shifts, and not a material's fibre or pore structure in micrographs (material microstructure).
+    qualifiers:
+      band:
+        dimension: text
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:ftir_band_position
+    label: FTIR band position
+    parent: measure:ftir_spectrum
+    definition: Wavenumber at which a stated infrared absorption band (qualifier band) of a material peaks in its FTIR spectrum.
+    scope: The position of one FTIR band as a wavenumber; whether bands are present at all, without positions, stays on FTIR
+      absorption spectrum.
+    qualifiers:
+      band:
+        dimension: text
+    dimension: wavenumber
+- add_term:
+    field: measure
+    id: measure:cell_infiltration_depth
+    label: depth of cell infiltration into a scaffold
+    parent: null
+    definition: Distance below a scaffold's surface to which seeded cells have migrated, measured from confocal cross-sections
+      or z-stacks.
+    scope: How deep cells reach into a scaffold, a length; not where a population lies in a construct judged by eye (spatial
+      distribution of a cell population), not the thickness of the scaffold or tissue, and not cell migration speed.
+    dimension: length
+- standing_key:
+    measure: measure:ftir_spectrum
+    value:
+      must_match: [substrate, preparation, measure.band]
+      may_vary: []
+    direction:
+      must_match: [contrast, measure.band]
+      may_vary: [preparation]
+- standing_key:
+    measure: measure:ftir_band_position
+    value:
+      must_match: [substrate, preparation, measure.band]
+      may_vary: []
+    direction:
+      must_match: [contrast, measure.band]
+      may_vary: [preparation]
+- standing_key:
+    measure: measure:cell_infiltration_depth
+    value:
+      must_match: [platform@1, substrate, day_of_measurement, seeding_density, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---- context
+- field: platform
+  stated: acellular nanofibrous patches
+  terms: [platform:cell_free_material_sample]
+  qualifiers:
+    form: nanofibrous patch
+  note: Acellular electrospun patches characterised on their own (SEM, FTIR, tensile tests, degradation).
+- field: platform
+  stated: aligned coaxial cardiac patches
+  terms: [platform:electrospun_fibrous_scaffold]
+  qualifiers:
+    orientation: aligned
+  note: Aligned coaxial electrospun nanofibrous patches seeded with hiPSC-CMs.
+- field: substrate
+  stated: aligned PCL-gelatin coaxial
+  terms: [substrate:polycaprolactone, substrate:electrospun_gelatin]
+  qualifiers:
+    fiber_orientation: aligned
+    form: coaxial electrospun nanofibers, PCL core and gelatin shell
+  note: Core-shell fibres of two existing materials, mapped to the set.
+- field: substrate
+  stated: aligned PCL
+  terms: [substrate:polycaprolactone]
+  qualifiers:
+    fiber_orientation: aligned
+    form: electrospun nanofibers
+- field: substrate
+  stated: aligned gelatin
+  terms: [substrate:electrospun_gelatin]
+  qualifiers:
+    fiber_orientation: aligned
+- field: preparation
+  stated: hydration in PBS
+  terms: [preparation:hydrated_scaffold_specimen]
+  note: Dog-bone specimens of the electrospun patches tested after EDC crosslinking and hydration in PBS.
+- field: preparation
+  stated: following hydration
+  terms: [preparation:hydrated_scaffold_specimen]
+  note: Hydrated electrospun patch imaged by confocal microscopy for fibre diameter; nearest existing term, whose parent is
+    about mechanical test specimens.
+- field: preparation
+  stated: air-dried
+  terms: [preparation:dried_material_sample]
+  qualifiers:
+    method: air-dried
+- field: day_of_measurement
+  stated: beginning of the experiment
+  flag:
+    kind: placeholder
+    note: Words standing for a day in a quantity field; the reader should write the day the paper gives for the start of the
+      degradation study (e.g. day 0) if it states one, or put the start as time_point baseline.
+- field: dissociation_reagent
+  stated: 0.25% trypsin-EDTA
+  terms: [dissociation_reagent:trypsin_edta]
+  qualifiers:
+    concentration: 0.25%
+# ---- measures
+- field: measure
+  stated: nanofiber diameter
+  terms: [measure:fiber_diameter]
+- field: measure
+  stated: core-shell fiber structure
+  terms: [measure:scaffold_fiber_morphology]
+  qualifiers:
+    feature: core-shell structure
+- field: measure
+  stated: patch thickness
+  terms: [measure:scaffold_thickness]
+- field: measure
+  stated: nanofiber morphology
+  terms: [measure:scaffold_fiber_morphology]
+- field: measure
+  stated: FTIR peak wavenumber
+  terms: [measure:ftir_band_position]
+  note: The band differs by item (C=O ester of PCL; amide groups of gelatin), so band is left to the values.
+- field: measure
+  stated: FTIR peaks
+  terms: [measure:ftir_spectrum]
+  qualifiers:
+    band: C=O ester of PCL and amide groups of gelatin
+- field: measure
+  stated: percent elongation at failure
+  terms: [measure:elongation_at_break]
+  qualifiers:
+    specimen: dog-bone sample
+    axis: along the axis of alignment
+- field: measure
+  stated: '% scaffold weight'
+  terms: [measure:remaining_mass_fraction]
+  qualifiers:
+    expressed_as: '% of baseline'
+    normalised_to: weight at the beginning of the experiment
+- field: measure
+  stated: cell distribution and attachment
+  flag:
+    kind: several measures
+    note: Two observations in one value (spatial distribution of cells; cell attachment); the reader should write them as two
+      items.
+- field: measure
+  stated: cell alignment
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers:
+    structure: hiPSC-CMs
+    reference_axis: nanofibers
+- field: measure
+  stated: cell viability (live/dead staining)
+  terms: [measure:cell_viability]
+- field: measure
+  stated: LDH release
+  terms: [measure:released_protein_level]
+  qualifiers:
+    protein: lactate dehydrogenase (LDH)
+    expressed_as: fold
+    normalised_to: control
+- field: measure
+  stated: GATA4 and Nkx2.5 expression
+  flag:
+    kind: several measures
+    note: Staining of two proteins (GATA4, Nkx2.5) in one value; the reader should write one item per protein.
+- field: measure
+  stated: sarcomere organization (α-SA, TnT)
+  terms: [measure:sarcomere_organisation]
+  qualifiers:
+    marker: α-SA, TnT
+- field: measure
+  stated: connexin-43 expression
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: connexin-43
+- field: measure
+  stated: depth of cell migration below the scaffold surface
+  terms: [measure:cell_infiltration_depth]
+- field: measure
+  stated: single-cell morphology
+  terms: [measure:cell_morphology]
+- field: measure
+  stated: calcium transient synchrony
+  terms: [measure:calcium_transient_synchrony]
+- field: measure
+  stated: beat amplitude (displacement)
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers:
+    metric: spatially averaged PIV displacement
+  note: Units of the displacement are not printed, so the parent, not contraction displacement (length units).
+- field: measure
+  stated: contractility map (convergence)
+  terms: [measure:contraction_motion_map]
+  qualifiers:
+    metric: convergence (negative divergence of the displacement field)
+- field: measure
+  stated: corrected field potential duration (FPDc), fold change
+  terms: [measure:field_potential_duration]
+  qualifiers:
+    correction: Fridericia
+    expressed_as: fold
+- field: measure
+  stated: beat period, fold change
+  terms: [measure:inter_beat_interval]
+  qualifiers:
+    expressed_as: fold
+- field: measure
+  stated: spike amplitude, fold change
+  terms: [measure:field_potential_amplitude]
+  qualifiers:
+    expressed_as: fold
+- field: measure
+  stated: beat period irregularity (arrhythmia rate)
+  terms: [measure:arrhythmia_incidence]
+  qualifiers:
+    outcome: beat period irregularity
+    counted: MEA samples

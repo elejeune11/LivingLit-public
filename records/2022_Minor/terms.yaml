@@ -1,0 +1,174 @@
+record: 2022_Minor
+vocabulary_version: 88
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: CVCL_E6IL
+    text: WTC GCaMP6
+    anchor: hiPSCs (WTC GCaMP6 from The Gladstone Institutes
+- add_synonym:
+    id: platform:engineered_3d
+    text: engineered cardiac tissue
+    anchor: Schematic of cardiac differentiation and methods to characterize engineered cardiac tissue
+- add_synonym:
+    id: pacing:electrical_pacing
+    text: electrical stimulus
+    anchor: maintained in test conditions for 2 weeks under continuous 1 Hz electrical stimulus
+- add_synonym:
+    id: purification:metabolic_selection
+    text: lactate conditioning
+    anchor: Cardiac differentiation was performed on 2D monolayers with certain groups undergoing lactate conditioning
+- add_synonym:
+    id: measure:hill_coefficient
+    text: Hill slope
+    anchor: (D) Hill slope (nH) determined from dose-response curves
+- add_term:
+    field: measure
+    id: measure:log_ec50
+    label: logEC50
+    parent: measure:ec50
+    definition: The logarithm of the concentration giving half the maximal response of a stated readout, as reported from a dose-response fit.
+    scope: An EC50 reported on a log scale; a concentration reported directly is the parent EC50, and the two are not compared as values.
+    dimension: dimensionless
+    synonyms:
+    - text: logEC50
+      anchor: The mean logEC50 for lactate conditioned tissues (0.86 ± 0.09 mM)
+- add_term:
+    field: measure
+    id: measure:construct_count
+    label: number of constructs
+    definition: Number of engineered tissues or other constructs in a stated category of a study (qualifier criterion), such as tested or excluded.
+    scope: A count of constructs in a study by category (tested, excluded, torn); not constructs per substrate meeting a quality criterion (usable constructs per substrate), not cells per construct (cell number per construct).
+    dimension: dimensionless
+    qualifiers:
+      criterion: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:beating_loss_fraction
+    label: fraction of constructs that stopped beating
+    parent: measure:beating_presence
+    dimension: dimensionless
+    definition: Share of tissues or other constructs that lose their ability to beat, spontaneously or in a stated mode (qualifier mode), over a stated period.
+    scope: A share of constructs that stopped beating, the complement of a share still beating; a share of constructs that beat is fraction of constructs beating, a graded extent of beating is beating uniformity, a share of differentiations that beat is fraction of differentiations beating.
+- standing_key:
+    measure: measure:log_ec50
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.response, measure.agonist, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.response, measure.agonist]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:construct_count
+    value:
+      must_match: [platform, measure.criterion]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.criterion]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:beating_loss_fraction
+    value:
+      must_match: [platform@1, preparation, pacing, measure.mode, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.mode]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: cm_medium
+  stated: RPMI+B27
+  terms: [cm_medium:rpmi_1640]
+  split:
+  - {words: B27, field: supplements}
+  note: RPMI matches RPMI 1640; B27 is an addition to the base medium, which the cm_medium scope sends to supplements.
+- field: maturation_strategy
+  stated: electrically paced
+  terms: [maturation_strategy:constant_stimulation]
+  note: '"electrically paced under continuous 1 Hz stimulus for 2 weeks": one fixed frequency throughout culture. No synonym, because "electrically paced" alone does not say the frequency is fixed.'
+- field: preparation
+  stated: cut in half
+  terms: [preparation:intact_tissue]
+  qualifiers: {mounting: hooks}
+  note: '"Tissues were carefully removed from PDMS molds, cut in half, and mounted via hooks": each half is tested as a living whole tissue strip.'
+- field: measurement_calcium_mM
+  stated: high [Ca2+]
+  flag:
+    kind: placeholder
+    note: A qualitative level from cited studies (Discussion), not a concentration or a declared state; the cited studies' bath calcium is not printed here.
+- field: measurement_calcium_mM
+  stated: high external Ca2+
+  flag:
+    kind: placeholder
+    note: A qualitative level from cited studies (Discussion), not a concentration or a declared state; the cited studies' bath calcium is not printed here.
+- field: measure
+  stated: relative twitch stress
+  terms: [measure:twitch_stress]
+  qualifiers: {expressed_as: normalised, normalised_to: 'maximum stress at 4 mM [Ca2+]'}
+- field: measure
+  stated: RyR2 localization
+  terms: [measure:protein_staining]
+  qualifiers: {protein: RyR2}
+  note: Qualitative immunostaining pattern ("punctate with no apparent localization"), not a quantified peripheral fraction.
+- field: measure
+  stated: SERCA2 localization
+  terms: [measure:protein_staining]
+  qualifiers: {protein: SERCA2}
+  note: Qualitative immunostaining pattern ("present throughout the cytosol").
+- field: measure
+  stated: contractile strength
+  terms: [measure:twitch_stress]
+  note: Infant heart tissue ~1 mN/mm2 and a ratio "about one-fifth" of it; force per area. The ratio value is a different expression; values carry their own units.
+- field: measure
+  stated: myocardial stiffness
+  terms: [measure:elastic_modulus]
+  qualifiers: {specimen: myocardium}
+  note: Native rat myocardium 4-11 and 12-46 kPa; a modulus in kPa. No synonym, because "stiffness" alone can be a spring constant.
+- field: measure
+  stated: Cav1.2 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Cav1.2, expressed_as: fold, normalised_to: 18S rRNA}
+- field: measure
+  stated: PLN relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PLN, expressed_as: fold, normalised_to: 18S rRNA}
+- field: measure
+  stated: SERCA2 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SERCA2, expressed_as: fold, normalised_to: 18S rRNA}
+- field: measure
+  stated: RyR2 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RyR2, expressed_as: fold, normalised_to: 18S rRNA}
+- field: measure
+  stated: CASQ2 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2, expressed_as: fold, normalised_to: 18S rRNA}
+- field: measure
+  stated: number of tissues tested
+  terms: [measure:construct_count]
+  qualifiers: {criterion: tested}
+- field: measure
+  stated: number of tissues excluded
+  terms: [measure:construct_count]
+  qualifiers: {criterion: excluded}
+  note: The item also holds counts remaining after exclusion (13, 12 total); values carry their own detail.
+- field: measure
+  stated: logEC50 against cardiac purity
+  terms: [measure:between_measure_relation]
+  qualifiers: {measures: logEC50; cardiac purity (cTnT+)}
+  note: Linear fits are plotted but no slope or coefficient is printed.
+- field: measure
+  stated: cardiac purity (cTnT+)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: loss of spontaneous beating
+  terms: [measure:beating_loss_fraction]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: relationship between upstroke velocity and peak twitch stress
+  terms: [measure:between_measure_relation]
+  qualifiers: {measures: upstroke velocity; peak twitch stress}
+  note: A linear relation stated as unchanged, data not shown; no statistic printed.

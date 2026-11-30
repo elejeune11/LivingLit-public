@@ -1,0 +1,200 @@
+record: 2016_Tang
+formula_library_version: 73
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  S3_speed_vertical.speed:
+    item: S3_speed_vertical
+    group: patch
+    measure: vertical signal propagation speed
+    formula: v = d/t
+    anchor:
+      quote: which could correspond to a propagation speed of 16.46
+      where: Section 3.4
+    library:
+      formula: conduction_velocity_from_delay
+      vars: {v: v, d: d, dt: t}
+    inputs:
+      d:
+        not_stated: true
+        kind: not stated
+        note: The distance from the uppermost to the nethermost electrodes is not printed; the MEA pitch is (200 µm), the
+          electrode layout and the number of pitches spanned are not.
+      t:
+        value: S3_delay_vertical.values.delay_v_text
+        part: mean
+        kind: per sample
+    output: S3_speed_vertical.values.speed_v_text
+    output_unit: mm/s
+    aggregation: not stated
+    alternatives:
+    - label: distance of 7 pitches (8 x 8 grid, uppermost to nethermost row)
+      formula: v = 7*200/t
+      note: layout not stated in the paper; 1 µm/ms equals 1 mm/s
+    note: output_unit mm/s is numerically equal to the printed µm ms−1.
+  S3_speed_horizontal.speed:
+    item: S3_speed_horizontal
+    group: patch
+    measure: horizontal signal propagation speed
+    formula: v = d/t
+    anchor:
+      quote: ms time delay and a propagation speed of 43.19
+      where: Section 3.4
+    library:
+      formula: conduction_velocity_from_delay
+      vars: {v: v, d: d, dt: t}
+    inputs:
+      d:
+        not_stated: true
+        kind: not stated
+        note: The horizontal distance between the electrodes compared is not printed.
+      t:
+        value: S3_delay_horizontal.values.delay_h_text
+        part: mean
+        kind: per sample
+    output: S3_speed_horizontal.values.speed_h_text
+    output_unit: mm/s
+    aggregation: not stated
+    alternatives:
+    - label: distance of 7 pitches (8 x 8 grid, leftmost to rightmost column)
+      formula: v = 7*200/t
+      note: layout not stated in the paper
+  F8cd_qt_e50.increase:
+    item: F8cd_qt_e50
+    measure: QT interval
+    formula: dq = q - q0
+    anchor:
+      quote: 50 nM E-4031 led to 194 ± 40.5 ms increase
+      where: Section 3.4
+    library:
+      formula: difference_from_reference
+      vars: {d: dq, x: q, x0: q0}
+    inputs:
+      q:
+        value: F8cd_qt_labels.values.qt_e50_figure
+        kind: per sample
+        note: Label on the representative waveform in Fig. 8C; the printed increase is from all 60 electrodes (Fig. 8D,
+          means not printed or read).
+      q0:
+        value: F8cd_qt_labels.values.qt_ctrl_figure
+        kind: per sample
+        note: Label on the representative control waveform in Fig. 8C.
+    output: F8cd_qt_e50.values.inc_e50_text
+  F8cd_qt_e100.increase:
+    item: F8cd_qt_e100
+    measure: QT interval
+    formula: dq = q - q0
+    anchor:
+      quote: 100 nM led to 279 ± 70.1 ms increase of the QT interval
+      where: Section 3.4
+    library:
+      formula: difference_from_reference
+      vars: {d: dq, x: q, x0: q0}
+    inputs:
+      q:
+        value: F8cd_qt_labels.values.qt_e100_figure
+        kind: per sample
+        note: Label on the representative waveform in Fig. 8C; the printed increase is from all 60 electrodes (Fig. 8D).
+      q0:
+        value: F8cd_qt_labels.values.qt_ctrl_figure
+        kind: per sample
+        note: Label on the representative control waveform in Fig. 8C.
+    output: F8cd_qt_e100.values.inc_e100_text
+  TXT1_cells.volume:
+    item: TXT1_cells
+    group: hemi
+    measure: hiPSC colony volume
+    formula: V = pi*d**3/12
+    anchor:
+      quote: deduced from the volume of the hemisphere
+      where: Section 4
+    library:
+      formula: hemisphere_volume_diameter
+      vars: {V: V, d: d}
+    inputs:
+      d:
+        not_stated: true
+        kind: not stated
+        note: The colony dimension the volume was computed from is not printed for this colony.
+    output: TXT1_cells.values.volume_text
+    alternatives:
+    - label: diameter ∼250 µm (TXT1_diameter, printed beside ∼1300 cells in the Discussion)
+      formula: V = pi*250**3/12
+    - label: diameter about 225 µm (F2_diameter, 1–2 h Y-27632 colonies)
+      formula: V = pi*225**3/12
+    note: '"the volume of the hemisphere" names the formula; the hemisphere is taken with base diameter d and height d/2.'
+  TXT1_cells.count:
+    item: TXT1_cells
+    group: hemi
+    measure: cells per hemisphere colony
+    formula: N = V/v
+    anchor:
+      quote: we obtained a colony of ∼1300 cells after 24 h culture, deduced from the volume of the hemisphere
+      where: Section 4
+    library:
+      formula: ratio_def
+      vars: {r: N, a: V, b: v}
+    inputs:
+      V:
+        value: TXT1_cells.values.volume_text
+        kind: per sample
+      v:
+        not_stated: true
+        kind: not stated
+        note: The volume per cell used to deduce the count is not printed.
+    output: TXT1_cells.values.cells_text
+assumptions:
+  TXT1_cells.volume:
+    model: hemisphere_volume_diameter
+    assumptions:
+      spherical shape:
+        reported:
+          shape: hemisphere colonies with a diameter of about 225
+bounds:
+- {item: S2ab_porosity, value: S2ab_porosity.values.por_es7, formula: fraction_bounds}
+- {item: S2ab_porosity, value: S2ab_porosity.values.por_es15, formula: fraction_bounds}
+- {item: F7_ctnt, value: F7_ctnt.values.ctnt_patch_text, formula: fraction_bounds}
+- {item: F7_ctnt, value: F7_ctnt.values.ctnt_glass_text, formula: fraction_bounds}
+- {item: F7_ctnt, value: F7_ctnt.values.ctnt_patch_figure, formula: fraction_bounds}
+- {item: F7_ctnt, value: F7_ctnt.values.ctnt_glass_figure, formula: fraction_bounds}
+- {item: S3_synchrony, value: S3_synchrony.values.sync_text, formula: fraction_bounds}
+proposals:
+- formula: conduction_velocity_from_delay
+  kind: derived
+  statement: A conduction velocity from a printed activation delay dt between two sites a distance d apart is v = d/dt,
+    the conduction velocity definition with dt = t2 - t1.
+  equations: [v = d/dt]
+  variables: {v: velocity, d: length, dt: time, t1: time, t2: time}
+  assumes: [dt = t2 - t1]
+  uses:
+  - formula: conduction_velocity_def
+    subs: {v: v, d: d, t1: t1, t2: t2}
+  does_not_apply: a distance other than the separation of the two sites along the propagation direction, or a mean of per-site
+    speeds compared with the distance over the mean delay
+  tests:
+  - given: {d: 1.0, dt: 0.5}
+    expect: {v: 2.0}
+  - given: {d: 1400.0, dt: 85.0}
+    expect: {v: 16.4705882}
+  - given: {d: 1.0, dt: 0.5}
+    does_not_apply: 'distance taken as twice the separation: 4.0, not 2.0'
+- formula: hemisphere_volume_diameter
+  kind: derived
+  statement: The volume of a body treated as half a sphere of base diameter d (height d/2) is half the sphere's volume,
+    pi d^3 / 12.
+  equations: [V = pi*d**3/12]
+  variables: {V: volume, d: length, Vs: volume}
+  assumes: [V = Vs/2]
+  uses:
+  - formula: sphere_volume_diameter
+    subs: {V: Vs, d: d}
+  does_not_apply: a spherical cap whose height differs from its base radius (contact angle other than 90 degrees), or a flattened
+    or irregular colony
+  tests:
+  - given: {d: 2.0}
+    expect: {V: 2.0943951}
+  - given: {d: 10.0}
+    expect: {V: 261.799388}
+  - given: {d: 2.0}
+    does_not_apply: 'full sphere of diameter 2: 4.19, not 2.09'

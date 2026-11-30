@@ -1,0 +1,36 @@
+# Written by code from changes.yaml (version 105); never edited.
+formula: rank_concordance_indices
+kind: definition
+statement: Over all pairs of observations with different outcomes, Somers' D is the fraction of concordant pairs minus the
+  fraction of discordant pairs, and the c index (area under the ROC curve) is the fraction of concordant pairs plus half the
+  fraction of tied pairs.
+equations:
+- D = pc - pd
+- c = pc + (1 - pc - pd)/2
+variables:
+  D: dimensionless
+  c: dimensionless
+  pc: dimensionless
+  pd: dimensionless
+does_not_apply: Goodman-Kruskal gamma, (pc - pd)/(pc + pd), and Kendall's tau-a, which count pairs differently when ties exist
+tests:
+- given:
+    pc: 0.8
+    pd: 0.1
+  expect:
+    D: 0.7
+    c: 0.85
+- given:
+    pc: 0.6
+    pd: 0.4
+  expect:
+    D: 0.2
+    c: 0.6
+- given:
+    pc: 0.8
+    pd: 0.1
+  does_not_apply: gamma is 0.7/0.9 = 0.778, not Somers' D 0.7
+cites:
+  text: 'SAS/STAT User''s Guide, The LOGISTIC Procedure: Rank Correlation of Observed Responses'
+  quote: c = (nc + 0.5(t - nc - nd))/t; Somers' D = (nc - nd)/t
+  url: https://documentation.sas.com/doc/en/statug/latest/statug_logistic_details32.htm

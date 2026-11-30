@@ -1,0 +1,337 @@
+record: 2020_Smith
+vocabulary_version: 164
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---------------------------------------------------------------- context: own fields
+- add_synonym: {id: platform:culture_2d, text: coverslip, anchor: "Patterned and unpatterned coverslips were loaded onto the stage"}
+- add_synonym: {id: preparation:dissociated_cells, text: single hPSC-CMs, anchor: "whole cell patch clamp analysis was used to measure membrane potential in single hPSC-CMs"}
+- add_term:
+    field: substrate
+    id: substrate:nafion
+    label: Nafion
+    parent: null
+    definition: A perfluorinated sulfonated ionomer (Nafion resin), conductive and ion-permeable, cast as a thin film that cells sit on.
+    scope: Use for Nafion films or coatings, flat or moulded into topography (qualifier topography, feature_size); not polyurethane or PUA, not PDMS (used here only as the mould), and not the PEDOT electrode coating (PEDOT).
+    qualifiers:
+      topography: {dimension: text}
+      feature_size: {dimension: length}
+    synonyms:
+    - {text: Nafion resin, anchor: "pressed into a 2 µL drop of Nafion resin deposited onto the desired MEA substrate"}
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:saline_solution
+    label: saline solution, composition not stated
+    parent: null
+    definition: A salt solution named only as saline, with no composition stated, used as the bath during a measurement.
+    scope: Use when the paper says only "saline"; a named buffer goes to its own term (phosphate-buffered saline, Tyrode's solution, HBSS, Krebs solution, extracellular solution), and culture medium as bath to that term.
+    synonyms:
+    - {text: saline solution, anchor: "Representative noise recordings from MEAs made in saline solution."}
+# ---------------------------------------------------------------- context: adopted fields
+- adopt:
+    field: treatment
+    id: CHEBI:90702
+    label: carboxy-PTIO
+    lookup: "chebi 'c-PTIO' (no hit), 'carboxy-PTIO' (exact); c-PTIO is the paper's name for the NO scavenger carboxy-PTIO"
+    synonyms:
+    - {text: c-PTIO, anchor: "following treatment with a NO scavenger (c-PTIO; top)"}
+- adopt:
+    field: treatment
+    id: CHEBI:16467
+    label: L-arginine
+    lookup: "chebi 'L-arginine' (exact)"
+- adopt:
+    field: treatment
+    id: CHEBI:28939
+    label: N-acetyl-L-cysteine
+    lookup: "chebi 'N-acetyl-L-cysteine' (exact)"
+- adopt:
+    field: treatment
+    id: CHEBI:8653
+    label: pyocyanine
+    lookup: "chebi 'pyocyanin' (nearest: pyocyanine, the same compound; pyocyanine(1+) is the cation)"
+    synonyms:
+    - {text: Pyocyanin, anchor: "an ROS inducer (Pyocyanin; bottom)"}
+- adopt:
+    field: cell_types
+    id: CL:0000679
+    label: glutamatergic neuron
+    lookup: "cl 'glutamatergic neuron' (exact)"
+# ---------------------------------------------------------------- measures: synonyms and qualifiers
+- add_synonym: {id: measure:field_potential_amplitude, text: depolarizing spike amplitude, anchor: "(h) depolarizing spike amplitude"}
+- add_qualifier: {id: measure:beat_interval_change, name: statistic, dimension: text}
+- add_qualifier: {id: measure:curve_fit_residual, name: statistic, dimension: text}
+- add_qualifier: {id: measure:qualitative_cell_alignment, name: structure, dimension: text}
+# ---------------------------------------------------------------- measures: new terms
+- add_term:
+    field: measure
+    id: measure:active_electrode_fraction
+    label: share of electrodes recording a signal
+    parent: measure:recording_electrode_count
+    dimension: dimensionless
+    definition: Share of the electrodes of a multielectrode array on which a signal meeting a stated criterion (qualifier criterion) is detected, as a percentage of all electrodes.
+    scope: A share of all electrodes; the count of electrodes stays on the parent (number of electrodes recording a signal), and a success rate of recording attempts is recording success fraction.
+- add_term:
+    field: measure
+    id: measure:electrode_noise_amplitude
+    label: electrode noise amplitude
+    parent: measure:recording_noise
+    dimension: voltage
+    definition: Voltage amplitude of the background noise recorded on an electrode, with or without cells.
+    scope: A noise voltage on an electrode; noise described in words stays on the parent, and the signal amplitude or signal-to-noise ratio are their own terms.
+    synonyms:
+    - {text: electrode noise, anchor: "analyzed impedance measurements and electrode noise on uncoated MEAs"}
+- add_term:
+    field: measure
+    id: measure:electrode_impedance
+    label: electrode impedance magnitude
+    parent: null
+    dimension: resistance
+    definition: Magnitude of the electrical impedance of a recording electrode, measured at a stated frequency (qualifier frequency).
+    scope: Impedance of an electrode or its coating; not the resistance of a sensor element (sensor resistance), not tissue resistivity or reactivity, and not the impedance-based contraction amplitude.
+    qualifiers:
+      frequency: {dimension: frequency}
+    synonyms:
+    - {text: impedance magnitude, anchor: "Similarly, impedance magnitude"}
+- add_term:
+    field: measure
+    id: measure:field_potential_spike_slope
+    label: field potential depolarising spike slope
+    parent: null
+    dimension: voltage_rate
+    definition: Slope (rate of voltage change) of the depolarising spike of the extracellular field potential recorded on an electrode.
+    scope: The steepness of the field potential spike; not its height (field potential amplitude), not its duration (field potential duration), and not the upstroke velocity of an intracellular action potential.
+    synonyms:
+    - {text: depolarizing spike slope, anchor: "(i) depolarizing spike slope"}
+- add_term:
+    field: measure
+    id: measure:curve_fit_r_squared
+    label: R squared of a fitted curve
+    parent: null
+    dimension: dimensionless
+    definition: Coefficient of determination of a curve (such as a dose response curve) fitted to a stated measure (qualifier of_measure).
+    scope: Goodness of fit of a fitted curve; not the R squared of a regression of one measure on another (R squared between two measures), and not the residuals of a fit (curve fit residual).
+    qualifiers:
+      of_measure: {dimension: text}
+      fit: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:nitric_oxide_level
+    label: nitric oxide level
+    parent: null
+    dimension: dimensionless
+    definition: Level of nitric oxide in cells, read as the staining intensity of a nitric oxide detection reagent (qualifier probe).
+    scope: Nitric oxide from an NO-sensitive dye; not reactive oxygen species (reactive oxygen species level) and not mitochondrial membrane potential.
+    qualifiers:
+      probe: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:superoxide_level
+    label: superoxide level
+    parent: measure:reactive_oxygen_species_level
+    dimension: dimensionless
+    definition: Level of superoxide in cells, read as the staining intensity of a superoxide-specific detection reagent.
+    scope: Superoxide from a superoxide-specific probe; a general oxidative stress or ROS probe stays on the parent.
+- add_term:
+    field: measure
+    id: measure:network_burst_activity
+    label: network burst activity
+    parent: null
+    dimension: categorical
+    definition: Bursts of spikes recorded synchronously across many electrodes of a multielectrode array from a neuronal culture, described or summarised.
+    scope: Network bursting of neurons on electrodes; a single counted or timed feature of bursts goes to its child, the firing rate of spikes is spike firing rate, and cardiomyocyte field potentials are their own terms.
+    synonyms:
+    - {text: burst fire behavior, anchor: "no significant differences in overall firing rates or burst fire behavior"}
+- add_term:
+    field: measure
+    id: measure:spikes_per_network_burst
+    label: spikes per network burst
+    parent: measure:network_burst_activity
+    dimension: dimensionless
+    definition: Number of spikes recorded in one network burst, per burst or per electrode per burst (qualifier per).
+    scope: A count of spikes in a burst; not how long the burst lasts (network burst duration) and not the number of electrodes taking part (number of electrodes recording a signal).
+    qualifiers:
+      per: {dimension: text}
+    synonyms:
+    - {text: spikes per network burst, anchor: "in spikes per network burst"}
+- add_term:
+    field: measure
+    id: measure:network_burst_duration
+    label: network burst duration
+    parent: measure:network_burst_activity
+    dimension: time
+    definition: Duration of one network burst of spikes on a multielectrode array.
+    scope: The length in time of a burst; not the number of spikes in it (spikes per network burst).
+- add_term:
+    field: measure
+    id: measure:spike_firing_rate
+    label: spike firing rate
+    parent: null
+    dimension: frequency
+    definition: Rate at which spikes are recorded from a neuronal culture on electrodes, over a whole recording.
+    scope: Spike rate of neurons; not the beat rate of cardiomyocytes (contraction frequency), not the rate of action potentials of a cardiac cell (action potential frequency), and not features of network bursts (network burst activity).
+    synonyms:
+    - {text: overall firing rates, anchor: "no significant differences in overall firing rates or burst fire behavior"}
+- add_term:
+    field: measure
+    id: measure:cell_migration_speed
+    label: cell migration speed
+    parent: null
+    dimension: velocity
+    definition: Speed at which cells of a stated type (qualifier cell_type) move across a surface, from distances tracked in time-lapse images.
+    scope: Movement of whole cells over time; not motion of structures within a beating cell (structure motion), not transwell migration counts, and not neurite outgrowth (neurite outgrowth speed).
+    qualifiers:
+      cell_type: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:neurite_outgrowth_speed
+    label: neurite outgrowth speed
+    parent: null
+    dimension: velocity
+    definition: Speed at which neurites of neurons extend, from lengths tracked in time-lapse images.
+    scope: Extension of neurites over time; not the movement of whole cells (cell migration speed) and not the orientation of neurites.
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:active_electrode_fraction
+    value: {must_match: [platform@1, substrate, preparation, measure.criterion, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.criterion], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:electrode_noise_amplitude
+    value: {must_match: [platform@1, substrate, measurement_medium, method]}
+    direction: {must_match: [contrast]}
+- standing_key:
+    measure: measure:electrode_impedance
+    value: {must_match: [platform@1, substrate, measure.frequency]}
+    direction: {must_match: [contrast, measure.frequency]}
+- standing_key:
+    measure: measure:field_potential_spike_slope
+    value: {must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:curve_fit_r_squared
+    value: {must_match: [measure.of_measure, measure.fit, treatment]}
+    direction: {must_match: [contrast, measure.of_measure]}
+- standing_key:
+    measure: measure:nitric_oxide_level
+    value: {must_match: [platform@1, preparation, measure.probe, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:superoxide_level
+    value: {must_match: [platform@1, preparation, measure.probe, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:network_burst_activity
+    value: {must_match: [cell_types, platform@1, method, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, cell_types], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:spikes_per_network_burst
+    value: {must_match: [cell_types, platform@1, method, measure.per, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, cell_types, measure.per], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:network_burst_duration
+    value: {must_match: [cell_types, platform@1, method, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, cell_types], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:spike_firing_rate
+    value: {must_match: [cell_types, platform@1, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, cell_types, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:cell_migration_speed
+    value: {must_match: [measure.cell_type, platform@1, substrate, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.cell_type], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:neurite_outgrowth_speed
+    value: {must_match: [cell_types, platform@1, substrate, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, cell_types], may_vary: [cell_line, day_of_measurement]}
+# revised keys for existing measures: a qualifier this paper uses separates values the old key would compare
+- standing_key:
+    measure: measure:conduction_velocity
+    value: {must_match: [platform@1, preparation, pacing, temperature, measure.direction, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.direction], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:beat_interval_change
+    value: {must_match: [platform@1, preparation, pacing, temperature, measure.statistic, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing, measure.statistic], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:ic50
+    value: {must_match: [measure.target, measure.response, treatment, genotype, disease_model], may_vary: []}
+    direction: {must_match: [contrast, measure.target, measure.response], may_vary: []}
+- standing_key:
+    measure: measure:curve_fit_residual
+    value: {must_match: [platform@1, preparation, measure.of_measure, measure.fitted_point, measure.statistic, method, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.of_measure, measure.statistic], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:qualitative_cell_alignment
+    value: {must_match: [platform@1, cell_types, measure.structure, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.structure], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- {field: platform, stated: 48-well MEA plate, terms: [platform:microelectrode_array], qualifiers: {format: 48-well}}
+- field: preparation
+  stated: monolayer
+  terms: [preparation:live_cells]
+  split: [{words: monolayer, field: platform}]
+  note: Field potentials recorded from the live monolayer in culture; "monolayer" is also a platform format (the unit's platform is the MEA plate, which does not contradict it).
+- {field: cell_types, stated: glutamatergic neurons, terms: ["CL:0000679"]}
+# ---------------------------------------------------------------- measures
+- {field: measure, stated: percentage of active electrodes, terms: [measure:active_electrode_fraction], qualifiers: {criterion: hPSC-CM signal distinguishable above background noise}}
+- {field: measure, stated: impedance magnitude, terms: [measure:electrode_impedance], qualifiers: {frequency: 1 kHz}}
+- field: measure
+  stated: field potential duration corrected for beat period
+  terms: [measure:field_potential_duration]
+  qualifiers: {correction: FPDc}
+  note: The paper's FPDc; the record writes it "corrected for beat period" (Fig. 1j) and "corrected for beat rate" (S5, F2eg); both mapped to the same correction so they meet.
+- {field: measure, stated: field potential duration corrected for beat rate, terms: [measure:field_potential_duration], qualifiers: {correction: FPDc}}
+- field: measure
+  stated: field potential duration corrected for beat rate, dose response
+  terms: [measure:field_potential_duration]
+  qualifiers: {correction: FPDc, expressed_as: normalised}
+  note: Fitted dose response curves of FPDc normalised to baseline and corrected by DMSO-only wells, compared as whole curves; normalised_to left to the values.
+- {field: measure, stated: median difference in beat interval, terms: [measure:beat_interval_change], qualifiers: {statistic: median}}
+- {field: measure, stated: mean difference in beat interval, terms: [measure:beat_interval_change], qualifiers: {statistic: mean}}
+- {field: measure, stated: standard deviation of the difference in beat interval, terms: [measure:beat_interval_change], qualifiers: {statistic: standard deviation}}
+- field: measure
+  stated: cell alignment, polarity and organization
+  flag: {kind: several measures, note: "Three judgements (alignment, polarity, organization) in one qualitative item; write one item per measure, or one if the paper makes one judgement."}
+- {field: measure, stated: longitudinal conduction velocity, terms: [measure:conduction_velocity], qualifiers: {direction: longitudinal}}
+- {field: measure, stated: transverse conduction velocity, terms: [measure:conduction_velocity], qualifiers: {direction: transverse}}
+- {field: measure, stated: global conduction velocity, terms: [measure:conduction_velocity], qualifiers: {direction: global}}
+- field: measure
+  stated: longitudinal against transverse conduction velocity
+  flag: {kind: several measures, note: "A test between two measures (LCV and TCV) in the same wells; the values are already in F2c_LCV and F2c_TCV. No single measure (the paper prints no ratio)."}
+- field: measure
+  stated: Cx43 intensity, transverse against longitudinal
+  flag: {kind: several measures, note: "A test between Cx43 intensity at two cell regions (transverse, longitudinal) in the same images; two measures in one value, no ratio printed."}
+- {field: measure, stated: R2 of dose response curve fit, terms: [measure:curve_fit_r_squared], qualifiers: {of_measure: FPDc normalised to baseline, fit: dose response (log(agonist) versus normalized response)}}
+- {field: measure, stated: arrhythmogenic waveforms (early or delayed afterdepolarizations), terms: [measure:field_potential_morphology], qualifiers: {feature: arrhythmogenic waveforms (early or delayed afterdepolarizations)}}
+- {field: measure, stated: carbenoxolone IC50 of transverse conduction velocity, terms: [measure:ic50], qualifiers: {response: transverse conduction velocity}}
+- {field: measure, stated: carbenoxolone IC50 of longitudinal conduction velocity, terms: [measure:ic50], qualifiers: {response: longitudinal conduction velocity}}
+- field: measure
+  stated: carbenoxolone dose response of transverse against longitudinal conduction velocity
+  flag: {kind: several measures, note: "Compares the TCV and LCV dose response curves in the same wells: two measures in one value."}
+- {field: measure, stated: standard deviation of the residuals of the LCV dose response fit, terms: [measure:curve_fit_residual], qualifiers: {of_measure: longitudinal conduction velocity carbenoxolone dose response, statistic: standard deviation, expressed_as: "% change"}}
+- {field: measure, stated: standard deviation of the residuals of the TCV dose response fit, terms: [measure:curve_fit_residual], qualifiers: {of_measure: transverse conduction velocity carbenoxolone dose response, statistic: standard deviation, expressed_as: "% change"}}
+- {field: measure, stated: R2 of TCV dose response curve fit, terms: [measure:curve_fit_r_squared], qualifiers: {of_measure: transverse conduction velocity, fit: dose response}}
+- {field: measure, stated: R2 of LCV dose response curve fit, terms: [measure:curve_fit_r_squared], qualifiers: {of_measure: longitudinal conduction velocity, fit: dose response}}
+- {field: measure, stated: time to peak calcium release, terms: [measure:calcium_transient_rise_time]}
+- {field: measure, stated: time to 90% recovery of calcium transient, terms: [measure:calcium_transient_decay_time], qualifiers: {level: 90% recovery}}
+- {field: measure, stated: F-actin fiber angle distribution, terms: [measure:orientation_distribution], qualifiers: {structure: F-actin fibers}}
+- {field: measure, stated: Cx43 protein expression, terms: [measure:protein_level], qualifiers: {protein: Cx43, normalised_to: GAPDH}}
+- {field: measure, stated: β-MYH protein expression, terms: [measure:protein_level], qualifiers: {protein: β-MYH, normalised_to: GAPDH}}
+- {field: measure, stated: cTnI protein expression, terms: [measure:protein_level], qualifiers: {protein: cTnI, normalised_to: GAPDH}}
+- {field: measure, stated: ssTnI protein expression, terms: [measure:protein_level], qualifiers: {protein: ssTnI, normalised_to: GAPDH}}
+- {field: measure, stated: PGC1-α protein expression, terms: [measure:protein_level], qualifiers: {protein: PGC1-α, normalised_to: GAPDH}}
+- {field: measure, stated: Kv11.1 protein expression, terms: [measure:protein_level], qualifiers: {protein: Kv11.1, normalised_to: GAPDH}}
+- {field: measure, stated: Kir2.1 protein expression, terms: [measure:protein_level], qualifiers: {protein: Kir2.1, normalised_to: GAPDH}}
+- {field: measure, stated: nitric oxide staining intensity, terms: [measure:nitric_oxide_level], qualifiers: {probe: nitric oxide detection reagent}}
+- {field: measure, stated: ROS staining intensity, terms: [measure:reactive_oxygen_species_level], qualifiers: {probe: oxidative stress detection reagent}}
+- {field: measure, stated: superoxide staining intensity, terms: [measure:superoxide_level], qualifiers: {probe: superoxide detection reagent}}
+- {field: measure, stated: neurite orientation, terms: [measure:qualitative_cell_alignment], qualifiers: {structure: neurites}}
+- {field: measure, stated: spikes per network burst, terms: [measure:spikes_per_network_burst], qualifiers: {per: network burst}}
+- {field: measure, stated: spikes per network burst per channel, terms: [measure:spikes_per_network_burst], qualifiers: {per: electrode per network burst}}
+- {field: measure, stated: electrodes participating in network bursts, terms: [measure:recording_electrode_count], qualifiers: {criterion: participating in network bursts, per: network burst}}
+- {field: measure, stated: overall firing rate, terms: [measure:spike_firing_rate]}
+- {field: measure, stated: neuron migration speed, terms: [measure:cell_migration_speed], qualifiers: {cell_type: neurons}}
+- field: measure
+  stated: axon and dendrite orientation
+  flag: {kind: several measures, note: "Two structures with opposite findings (axons follow the topography, dendrites do not); write one item each."}
+- {field: measure, stated: Pearson correlation coefficient of synaptotagmin and PSD-95, terms: [measure:intensity_correlation], qualifiers: {signals: "synaptotagmin, PSD-95"}}

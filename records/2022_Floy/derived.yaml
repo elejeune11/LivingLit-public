@@ -1,0 +1,211 @@
+record: 2022_Floy
+formula_library_version: 49
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---- Fig. 2A: CMs per CPC seeded (per-group definition; the counts are not shown)
+  F2A_LAEC_LC.fold:
+    item: F2A_LAEC_LC
+    formula: f = Nc/Ns
+    anchor: {quote: "measured by total number of cTnT+ cells at end of coculture divided by the number of CPCs seeded", where: Fig. 2 legend (A)}
+    library: {formula: ratio_def, vars: {r: f, a: Nc, b: Ns}}
+    inputs:
+      Nc: {not_stated: true, kind: per sample, note: "total cTnT+ cells per well = cell count × fraction cTnT+ by flow; neither the counts nor the per-well cTnT+ fractions of Fig. 2A are given"}
+      Ns: {not_stated: true, kind: not stated, note: "CPCs seeded per well; 571k cells/cm2 total, half of them CPCs in the 1:1 cocultures; the well area is not stated"}
+    note: the plotted per-group fold changes are readings (F2AB), not printed values, so this step has no output
+  F2A_LAEC_LEC.fold:
+    item: F2A_LAEC_LEC
+    formula: f = Nc/Ns
+    anchor: {quote: "measured by total number of cTnT+ cells at end of coculture divided by the number of CPCs seeded", where: Fig. 2 legend (A)}
+    library: {formula: ratio_def, vars: {r: f, a: Nc, b: Ns}}
+    inputs:
+      Nc: {not_stated: true, kind: per sample}
+      Ns: {not_stated: true, kind: not stated}
+  F2A_LAEC_LAC.fold:
+    item: F2A_LAEC_LAC
+    formula: f = Nc/Ns
+    anchor: {quote: "measured by total number of cTnT+ cells at end of coculture divided by the number of CPCs seeded", where: Fig. 2 legend (A)}
+    library: {formula: ratio_def, vars: {r: f, a: Nc, b: Ns}}
+    inputs:
+      Nc: {not_stated: true, kind: per sample}
+      Ns: {not_stated: true, kind: not stated}
+  # ---- "approximately two-fold more CMs per CPC seeded": ratio of the group fold changes
+  F2A_LAEC_LC.two_fold:
+    item: F2A_LAEC_LC
+    formula: r = fa/fb
+    anchor: {quote: "there were approximately two-fold more CMs per CPC seeded in the LAEC coculture than in the LEC coculture or monoculture conditions", where: Results 2.3}
+    library: {formula: ratio_def, vars: {r: r, a: fa, b: fb}}
+    inputs:
+      fa: {reading: F2AB/F2A_LAEC_LC/LAEC, kind: per sample}
+      fb: {reading: F2AB/F2A_LAEC_LC/LC, kind: per sample}
+    output: F2A_LAEC_LC.values.fold_LAEC_LC_text
+    aggregation: of means
+    note: the text compares group means (bars); the wells are not paired across conditions
+  F2A_LAEC_LEC.two_fold:
+    item: F2A_LAEC_LEC
+    formula: r = fa/fb
+    anchor: {quote: "there were approximately two-fold more CMs per CPC seeded in the LAEC coculture than in the LEC coculture or monoculture conditions", where: Results 2.3}
+    library: {formula: ratio_def, vars: {r: r, a: fa, b: fb}}
+    inputs:
+      fa: {reading: F2AB/F2A_LAEC_LEC/LAEC, kind: per sample}
+      fb: {reading: F2AB/F2A_LAEC_LEC/LEC, kind: per sample}
+    output: F2A_LAEC_LEC.values.fold_LAEC_LEC_text
+    aggregation: of means
+  F2A_LAEC_LAC.two_fold:
+    item: F2A_LAEC_LAC
+    formula: r = fa/fb
+    anchor: {quote: "there were approximately two-fold more CMs per CPC seeded in the LAEC coculture than in the LEC coculture or monoculture conditions", where: Results 2.3}
+    library: {formula: ratio_def, vars: {r: r, a: fa, b: fb}}
+    inputs:
+      fa: {reading: F2AB/F2A_LAEC_LC/LAEC, kind: per sample}
+      fb: {not_stated: true, kind: per sample, note: "the LAC bar of Fig. 2A has no reading in readings.yaml"}
+    output: F2A_LAEC_LAC.values.fold_LAEC_LAC_text
+    aggregation: of means
+  S6D.fold:
+    item: S6D
+    formula: f = Nc/Ns
+    anchor: {quote: "Fold change difference in number of cardiomyocytes compared to seeding measured by number of cTnT", where: Fig. S6 legend (D), file: NIHMS1744606-supplement-1.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: Nc, b: Ns}}
+    inputs:
+      Nc: {not_stated: true, kind: per sample, note: number of cTnT+ cells per well}
+      Ns: {not_stated: true, kind: not stated, note: number of CPCs seeded per well}
+  # ---- normalised flow cytometry values (named operation; reference only partly stated)
+  F1D_LAEC_LAC.norm:
+    item: F1D_LAEC_LAC
+    formula: y = x/x0
+    anchor: {quote: "normalized to EpiC samples to control for variability between flow cytometry experiments", where: Fig. 1 legend (D)}
+    library: {formula: ratio_def, vars: {r: y, a: x, b: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: cTnT fluorescence intensity of cTnT+ cells in one well}
+      x0: {not_stated: true, kind: not stated, note: "EpiC samples' intensity per flow experiment (legend); the axis reads normalized to LC control and the LC points sit at 1.0"}
+    alternatives:
+      - {label: "reference LC control (axis label; LC points at 1.0)", formula: y = x/x0}
+  F1D_LAC_LC.norm:
+    item: F1D_LAC_LC
+    formula: y = x/x0
+    anchor: {quote: "normalized to EpiC samples to control for variability between flow cytometry experiments", where: Fig. 1 legend (D)}
+    library: {formula: ratio_def, vars: {r: y, a: x, b: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      x0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: "reference LC control (axis label; LC points at 1.0)", formula: y = x/x0}
+  F1D_LEC_LC.norm:
+    item: F1D_LEC_LC
+    formula: y = x/x0
+    anchor: {quote: "normalized to EpiC samples to control for variability between flow cytometry experiments", where: Fig. 1 legend (D)}
+    library: {formula: ratio_def, vars: {r: y, a: x, b: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      x0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: "reference LC control (axis label; LC points at 1.0)", formula: y = x/x0}
+  F1F_LAEC_LEC.norm:
+    item: F1F_LAEC_LEC
+    formula: y = x/x0
+    anchor: {quote: "Normalized median FSC-A of cTnT+ population", where: Fig. 1 legend (F)}
+    library: {formula: ratio_def, vars: {r: y, a: x, b: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: median FSC-A of cTnT+ cells in one well}
+      x0: {not_stated: true, kind: not stated, note: "reference not stated; the LC points read 1.0 (readings F1/F1F_LEC_LC/LC)"}
+  F1F_LEC_LC.norm:
+    item: F1F_LEC_LC
+    formula: y = x/x0
+    anchor: {quote: "Normalized median FSC-A of cTnT+ population", where: Fig. 1 legend (F)}
+    library: {formula: ratio_def, vars: {r: y, a: x, b: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      x0: {not_stated: true, kind: not stated}
+  S6B.norm:
+    item: S6B
+    formula: y = x/x0
+    anchor: {quote: "Normalized median forward scatter of cTnT+ population", where: Fig. S6 legend (B), file: NIHMS1744606-supplement-1.pdf}
+    library: {formula: ratio_def, vars: {r: y, a: x, b: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      x0: {not_stated: true, kind: not stated, note: reference not stated}
+  S7B.norm:
+    item: S7B
+    formula: y = x/x0
+    anchor: {quote: "Normalized median forward scatter of cTnT + population", where: Fig. S7 legend (B), file: NIHMS1744606-supplement-1.pdf}
+    library: {formula: ratio_def, vars: {r: y, a: x, b: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      x0: {not_stated: true, kind: not stated, note: reference not stated}
+  # ---- Fig. S12
+  S12A_ratio.ddct:
+    item: S12A_ratio
+    formula: r = 2^(-ddct)
+    anchor: {quote: "GAPDH was used as housekeepers and analysis was performed using the 2^-ΔΔCt method", where: Methods 5.11}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample, note: "Ct values not given; how MYH7 is set against MYH6 (calibrator) is not stated"}
+    alternatives:
+      - {label: "legend: 2^-Ct method", note: "the S12 legend names the 2^-Ct method"}
+      - {label: "legend orientation MYH6/MYH7", note: "the legend says the Y-axis is MYH6/MYH7; the axis reads MYH7/MYH6"}
+  S12B_ratio.fold:
+    item: S12B_ratio
+    formula: fc = (Ib/Ia)/(Ib0/Ia0)
+    anchor: {quote: "Graph indicates fold change in MHCβ/α ratio", where: Fig. S12 legend (B), file: NIHMS1744606-supplement-1.pdf}
+    library: {formula: ratio_of_products, vars: {r: fc, a1: Ib, a2: Ia0, b1: Ia, b2: Ib0}}
+    inputs:
+      Ib: {not_stated: true, kind: per sample, note: MHCβ band intensity of one well}
+      Ia: {not_stated: true, kind: per sample, note: MHCα band intensity of one well}
+      Ib0: {not_stated: true, kind: not stated, note: "reference for the fold change not stated (LAC, per differentiation or overall)"}
+      Ia0: {not_stated: true, kind: not stated}
+  # ---- Methods 5.9: reads per cell
+  F4_reads_methods.reads_per_cell_mono:
+    item: F4_reads_methods
+    formula: rpc = R/N
+    anchor: {quote: "Each fraction generated approximately 390 million raw reads which corresponded to approximately 71,000 reads per cell.", where: Methods 5.9}
+    library: {formula: ratio_def, vars: {r: rpc, a: R, b: N}}
+    inputs:
+      R: {value: F4_reads_methods.values.raw_reads_text, kind: constant}
+      N: {value: F4_cells.values.cells_mono_text, kind: constant, note: "cells identified after filtering in the monoculture fraction (CPC and EpiC monocultures pooled in one library)"}
+    note: "output F4_reads_methods.values.reads_per_cell_text ('approximately 71,000') left unset (identified cells, not CellRanger estimates, assumed): the record's printed 'approximately 390 million' parses as 390 (the multiplier is outside the unit), which would raise a false 1e-6 scale flag; flagged back to the record reader in ambiguity_log"
+  F4_reads_methods.reads_per_cell_co:
+    item: F4_reads_methods
+    group: co
+    formula: rpc = R/N
+    anchor: {quote: "Each fraction generated approximately 390 million raw reads which corresponded to approximately 71,000 reads per cell.", where: Methods 5.9}
+    library: {formula: ratio_def, vars: {r: rpc, a: R, b: N}}
+    inputs:
+      R: {value: F4_reads_methods.values.raw_reads_text, kind: constant}
+      N: {value: F4_cells.values.cells_co_text, kind: constant, note: cells identified in the coculture fraction}
+    note: "output F4_reads_methods.values.reads_per_cell_text ('approximately 71,000') left unset: the record's printed 'approximately 390 million' parses as 390 (the multiplier is outside the unit), which would raise a false 1e-6 scale flag; flagged back to the record reader in ambiguity_log"
+assumptions:
+  S12A_ratio.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+bounds:
+  - {item: F1B_ctnt, value: F1B_ctnt.values.ctnt_mono_text, formula: fraction_bounds}
+  - {item: F1B_wt1, value: F1B_wt1.values.wt1_LAEC_text, formula: fraction_bounds}
+  - {item: F1B_wt1, value: F1B_wt1.values.wt1_LAC_text, formula: fraction_bounds}
+  - {item: F1B_wt1, value: F1B_wt1.values.wt1_LEC_text, formula: fraction_bounds}
+  - {item: F1B_wt1, value: F1B_wt1.values.wt1_LC_text, formula: fraction_bounds}
+  - {item: F1B_calponin, value: F1B_calponin.values.cnn_LEC_text, formula: fraction_bounds}
+  - {item: F1B_calponin, value: F1B_calponin.values.cnn_LC_text, formula: fraction_bounds}
+  - {item: F2_binuclear, value: F2_binuclear.values.binuc_text, formula: fraction_bounds}
+  - {item: F2D_double, value: F2D_double.values.double_text, formula: fraction_bounds}
+  - {item: F4_droplets, value: F4_droplets.values.droplets_text, formula: fraction_bounds}
+  - {item: TXT1_wt1, value: TXT1_wt1.values.wt1_text, formula: fraction_bounds}
+  - {item: F5_MYH6, value: F5_MYH6.values.pct_mono_data, formula: fraction_bounds}
+  - {item: F5_MYH6, value: F5_MYH6.values.pct_co_data, formula: fraction_bounds}
+  - {item: F5_MYH7, value: F5_MYH7.values.pct_mono_data, formula: fraction_bounds}
+  - {item: F5_MYH7, value: F5_MYH7.values.pct_co_data, formula: fraction_bounds}
+  - {item: F5_NEAT1, value: F5_NEAT1.values.pct_mono_data, formula: fraction_bounds}
+  - {item: F5_NEAT1, value: F5_NEAT1.values.pct_co_data, formula: fraction_bounds}
+  - {item: F5_COL2A1, value: F5_COL2A1.values.pct_mono_data, formula: fraction_bounds}
+  - {item: F5_COL2A1, value: F5_COL2A1.values.pct_co_data, formula: fraction_bounds}
+  - {item: F5_VCAN, value: F5_VCAN.values.pct_mono_data, formula: fraction_bounds}
+  - {item: F5_VCAN, value: F5_VCAN.values.pct_co_data, formula: fraction_bounds}
+  - {item: F5_MASP1, value: F5_MASP1.values.pct_mono_data, formula: fraction_bounds}
+  - {item: F5_MASP1, value: F5_MASP1.values.pct_co_data, formula: fraction_bounds}
+  - {item: F5_DOK4, value: F5_DOK4.values.pct_mono_data, formula: fraction_bounds}
+  - {item: F5_DOK4, value: F5_DOK4.values.pct_co_data, formula: fraction_bounds}
+  - {item: F5_MYL6, value: F5_MYL6.values.pct_mono_data, formula: fraction_bounds}
+  - {item: F5_MYL6, value: F5_MYL6.values.pct_co_data, formula: fraction_bounds}
+proposals: []

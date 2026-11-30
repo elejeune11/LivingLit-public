@@ -1,0 +1,1425 @@
+record: 2019_Ma
+formula_library_version: 45
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F4B_force_iso.cantilever_force:
+    item: F4B_force_iso
+    formula: F = 6*E*I*w/(2*a**3)
+    anchor: &id001
+      quote: the force (F) produced by the tissue to bend the pillar by a displacement (w) was calculated using Eq. (3)
+      where: Methods 2.13
+    library: &id002
+      formula: cantilever_tip_force
+      vars:
+        F: F
+        E: E
+        I: I
+        d: w
+        L: a
+    inputs:
+      E:
+        item: F4C_mod
+        kind: constant
+        note: thin pillar modulus with cells on day 7 (group day7); F4C prints no value
+      I:
+        not_stated: true
+        kind: constant
+        note: not printed; F1F prints the thin pillar as 60 × 135 µm, but the bending direction and Eq. (3)'s I are not stated
+      w:
+        item: F4A_disp_iso
+        kind: per sample
+        note: same groups (before / after the drug); F4A prints no value
+      a:
+        not_stated: true
+        kind: constant
+        note: tissue height from the fixed end is not printed
+    alternatives: &id003
+    - label: I from F1F, bending across the 60 µm side
+      formula: I = 135*60**3/12
+      note: rect_second_moment with t = 60 µm (2.43e6 µm^4); orientation not stated
+    - label: I from F1F, bending across the 135 µm side
+      formula: I = 60*135**3/12
+      note: rect_second_moment with t = 135 µm (1.23e7 µm^4); orientation not stated
+    aggregation: not stated
+    note: F4A, F4B and F4C bars were not read (no readings.yaml), so nothing can be rebuilt
+  F4B_force_levo.cantilever_force:
+    item: F4B_force_levo
+    formula: F = 6*E*I*w/(2*a**3)
+    anchor: *id001
+    library: *id002
+    inputs:
+      E:
+        item: F4C_mod
+        kind: constant
+        note: thin pillar modulus with cells on day 7 (group day7); F4C prints no value
+      I:
+        not_stated: true
+        kind: constant
+        note: not printed; F1F prints the thin pillar as 60 × 135 µm, but the bending direction and Eq. (3)'s I are not stated
+      w:
+        item: F4A_disp_levo
+        kind: per sample
+        note: same groups (before / after the drug); F4A prints no value
+      a:
+        not_stated: true
+        kind: constant
+        note: tissue height from the fixed end is not printed
+    alternatives: *id003
+    aggregation: not stated
+    note: F4A, F4B and F4C bars were not read (no readings.yaml), so nothing can be rebuilt
+  F4B_force_om.cantilever_force:
+    item: F4B_force_om
+    formula: F = 6*E*I*w/(2*a**3)
+    anchor: *id001
+    library: *id002
+    inputs:
+      E:
+        item: F4C_mod
+        kind: constant
+        note: thin pillar modulus with cells on day 7 (group day7); F4C prints no value
+      I:
+        not_stated: true
+        kind: constant
+        note: not printed; F1F prints the thin pillar as 60 × 135 µm, but the bending direction and Eq. (3)'s I are not stated
+      w:
+        item: F4A_disp_om
+        kind: per sample
+        note: same groups (before / after the drug); F4A prints no value
+      a:
+        not_stated: true
+        kind: constant
+        note: tissue height from the fixed end is not printed
+    alternatives: *id003
+    aggregation: not stated
+    note: F4A, F4B and F4C bars were not read (no readings.yaml), so nothing can be rebuilt
+  TXT1_force.cantilever_force:
+    item: TXT1_force
+    group: tissue
+    formula: F = 6*E*I*w/(2*a**3)
+    anchor: *id001
+    library: *id002
+    inputs:
+      E:
+        item: F4C_mod
+        kind: constant
+        note: '''calculated from the thin pillar modulus on day 7'' (F4C day7); no value printed'
+      I:
+        not_stated: true
+        kind: constant
+        note: not printed; F1F prints the thin pillar as 60 × 135 µm, but the bending direction and Eq. (3)'s I are not stated
+      w:
+        not_stated: true
+        kind: per sample
+        note: '''based on the average displacement'': which samples (the F4A untreated controls?) is not stated'
+      a:
+        not_stated: true
+        kind: constant
+        note: tissue height from the fixed end is not printed
+    output: TXT1_force.values.force_text
+    alternatives: *id003
+    aggregation: not stated
+  TXT1_unitforce.stress_rect:
+    item: TXT1_unitforce
+    group: tissue
+    formula: s = F/(b*h)
+    anchor:
+      quote: Force per unit tissue area was calculated based on tissue dimension shown in Supplementary Fig. 4, assuming a
+        rectangular tissue cross-sectional area
+      where: Methods 2.13
+    library:
+      formula: stress_rect_section
+      vars:
+        sigma: s
+        F: F
+        w: b
+        t: h
+    inputs:
+      F:
+        value: TXT1_force.values.force_text
+        kind: per sample
+        note: printed 'around 8.4' µN
+      b:
+        item: S4_width
+        kind: constant
+        note: Supplementary Fig. 4 bar; no value printed or read
+      h:
+        item: S4_thickness
+        kind: constant
+        note: Supplementary Fig. 4 bar; no value printed or read
+    output: TXT1_unitforce.values.uf_text
+    aggregation: not stated
+    note: 8.4 µN / 1.7 mN/mm2 implies a cross-section of about 0.0049 mm2; S4 was not read, so code cannot check it
+  F4D_pct.pct_increase_iso:
+    item: F4D_pct
+    formula: p = (Ft - Fc)/Fc
+    anchor:
+      quote: the cardiac tissue showed an average of 52.0% increase in force after ISO treatment
+      where: Results 3.4
+    library:
+      formula: relative_change
+      vars:
+        d: p
+        x: Ft
+        x0: Fc
+    inputs:
+      Ft:
+        item: F4B_force_iso
+        kind: per sample
+        note: group iso_trt (after the drug); no value printed
+      Fc:
+        item: F4B_force_iso
+        kind: per sample
+        note: group iso_ctrl (paired untreated control, same sample); no value printed
+    output: F4D_pct.values.pct_iso_text
+    aggregation: not stated
+    alternatives:
+    - label: from displacement
+      formula: p = (wt - wc)/wc
+      note: with E, I, a one constant, force is proportional to displacement, so the % change of F4A equals that of F4B
+    note: '''an average of ... increase'' may be the mean of per-sample changes or the change of mean forces; F4D bars were
+      not read'
+  F4D_pct.pct_increase_levo:
+    item: F4D_pct
+    formula: p = (Ft - Fc)/Fc
+    anchor:
+      quote: 36.7% increase after LEVO treatment
+      where: Results 3.4
+    library:
+      formula: relative_change
+      vars:
+        d: p
+        x: Ft
+        x0: Fc
+    inputs:
+      Ft:
+        item: F4B_force_levo
+        kind: per sample
+        note: group levo_trt (after the drug); no value printed
+      Fc:
+        item: F4B_force_levo
+        kind: per sample
+        note: group levo_ctrl (paired untreated control, same sample); no value printed
+    output: F4D_pct.values.pct_levo_text
+    aggregation: not stated
+    alternatives:
+    - label: from displacement
+      formula: p = (wt - wc)/wc
+      note: with E, I, a one constant, force is proportional to displacement, so the % change of F4A equals that of F4B
+    note: '''an average of ... increase'' may be the mean of per-sample changes or the change of mean forces; F4D bars were
+      not read'
+  F4D_pct.pct_increase_om:
+    item: F4D_pct
+    formula: p = (Ft - Fc)/Fc
+    anchor:
+      quote: over 63.0% increase after OM treatment
+      where: Results 3.4
+    library:
+      formula: relative_change
+      vars:
+        d: p
+        x: Ft
+        x0: Fc
+    inputs:
+      Ft:
+        item: F4B_force_om
+        kind: per sample
+        note: group om_trt (after the drug); no value printed
+      Fc:
+        item: F4B_force_om
+        kind: per sample
+        note: group om_ctrl (paired untreated control, same sample); no value printed
+    output: F4D_pct.values.pct_om_text
+    aggregation: not stated
+    alternatives:
+    - label: from displacement
+      formula: p = (wt - wc)/wc
+      note: with E, I, a one constant, force is proportional to displacement, so the % change of F4A equals that of F4B
+    note: '''an average of ... increase'' may be the mean of per-sample changes or the change of mean forces; F4D bars were
+      not read'
+  F3_TNNT_a2v1.fold_change:
+    item: F3_TNNT_a2v1
+    formula: r = a/b
+    anchor: &id004
+      quote: the gene expression fold change of iPSC-CM cultured using various approaches
+      where: Fig. 3 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_TNNT_a3v1.fold_change:
+    item: F3_TNNT_a3v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_TNNT_a4v1.fold_change:
+    item: F3_TNNT_a4v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MYH7_a3v1.fold_change:
+    item: F3_MYH7_a3v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MYH7_a4v1.fold_change:
+    item: F3_MYH7_a4v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MYH6_a2v1.fold_change:
+    item: F3_MYH6_a2v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MYH6_a3v1.fold_change:
+    item: F3_MYH6_a3v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MYH6_a4v1.fold_change:
+    item: F3_MYH6_a4v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MLC2C_a3v1.fold_change:
+    item: F3_MLC2C_a3v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MLC2C_a4v1.fold_change:
+    item: F3_MLC2C_a4v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_DES_a3v1.fold_change:
+    item: F3_DES_a3v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_DES_a4v1.fold_change:
+    item: F3_DES_a4v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_CNX43_a3v1.fold_change:
+    item: F3_CNX43_a3v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_CNX43_a4v1.fold_change:
+    item: F3_CNX43_a4v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_RYR2_a3v1.fold_change:
+    item: F3_RYR2_a3v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_CACNA1C_a3v1.fold_change:
+    item: F3_CACNA1C_a3v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_CACNA1C_a4v1.fold_change:
+    item: F3_CACNA1C_a4v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MYH7_a2v1.fold_change:
+    item: F3_MYH7_a2v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MLC2C_a2v1.fold_change:
+    item: F3_MLC2C_a2v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_DES_a2v1.fold_change:
+    item: F3_DES_a2v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_CNX43_a2v1.fold_change:
+    item: F3_CNX43_a2v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_RYR2_a2v1.fold_change:
+    item: F3_RYR2_a2v1
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_CNX43_a3v2.fold_change:
+    item: F3_CNX43_a3v2
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_RYR2_a3v2.fold_change:
+    item: F3_RYR2_a3v2
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_CACNA1C_a3v2.fold_change:
+    item: F3_CACNA1C_a3v2
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_TNNT_a4v3.fold_change:
+    item: F3_TNNT_a4v3
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MYH7_a4v3.fold_change:
+    item: F3_MYH7_a4v3
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MYH6_a4v3.fold_change:
+    item: F3_MYH6_a4v3
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_MLC2C_a4v3.fold_change:
+    item: F3_MLC2C_a4v3
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_DES_a4v3.fold_change:
+    item: F3_DES_a4v3
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_CNX43_a4v3.fold_change:
+    item: F3_CNX43_a4v3
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_RYR2_a4v3.fold_change:
+    item: F3_RYR2_a4v3
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F3_CACNA1C_a4v3.fold_change:
+    item: F3_CACNA1C_a4v3
+    formula: r = a/b
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: GAPDH-normalised expression of the approach (from Ct); not printed
+      b:
+        not_stated: true
+        kind: constant
+        note: reference iPSC-CM d10 (Fig. 3 axis); not printed
+    alternatives:
+    - label: 2^-ddCt (fold_change_from_ct)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: '''relative quantification ... based on the threshold cycle (Ct) ... normalized against GAPDH'' does not name
+        2^-ddCt or efficiencies'
+    note: no fold-change values are printed; the item is a comparison
+  F2_sarclen.mean_band_spacing:
+    item: F2_sarclen
+    group: t225
+    formula: m = S/n
+    anchor:
+      quote: an average sarcomere length was calculated from the distance of adjacent bands
+      where: Methods 2.15
+    library:
+      formula: mean_def
+      vars:
+        m: m
+        S: S
+        n: n
+    inputs:
+      S:
+        not_stated: true
+        kind: per sample
+        note: sum of adjacent band distances along a 4–6 band profile
+      n:
+        not_stated: true
+        kind: per sample
+        note: number of band distances (4–6 bands)
+    output: F2_sarclen.values.sl_text
+    aggregation: not stated
+  F2C_angle.percent_bin0:
+    item: F2C_angle
+    group: t225
+    formula: f = c/N
+    anchor:
+      quote: the percentage distribution of sarcomere angles
+      where: Fig. 2 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: c
+        b: N
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: amount in the ±15° bin (ImageJ directionality profile)
+      N:
+        not_stated: true
+        kind: per sample
+        note: total over all bins
+    output: F2C_angle.values.angle_0_text
+    aggregation: not stated
+    note: text percentages pool the + and − bins
+  F2C_angle.percent_bin1:
+    item: F2C_angle
+    group: t225
+    formula: f = c/N
+    anchor:
+      quote: the percentage distribution of sarcomere angles
+      where: Fig. 2 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: c
+        b: N
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: amount in the ±30° bin (ImageJ directionality profile)
+      N:
+        not_stated: true
+        kind: per sample
+        note: total over all bins
+    output: F2C_angle.values.angle_1_text
+    aggregation: not stated
+    note: text percentages pool the + and − bins
+  F2C_angle.percent_bin2:
+    item: F2C_angle
+    group: t225
+    formula: f = c/N
+    anchor:
+      quote: the percentage distribution of sarcomere angles
+      where: Fig. 2 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: c
+        b: N
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: amount in the ±45° bin (ImageJ directionality profile)
+      N:
+        not_stated: true
+        kind: per sample
+        note: total over all bins
+    output: F2C_angle.values.angle_2_text
+    aggregation: not stated
+    note: text percentages pool the + and − bins
+  F2C_angle.percent_bin3:
+    item: F2C_angle
+    group: t225
+    formula: f = c/N
+    anchor:
+      quote: the percentage distribution of sarcomere angles
+      where: Fig. 2 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: c
+        b: N
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: amount in the ±60° bin (ImageJ directionality profile)
+      N:
+        not_stated: true
+        kind: per sample
+        note: total over all bins
+    output: F2C_angle.values.angle_3_text
+    aggregation: not stated
+    note: text percentages pool the + and − bins
+  F2C_angle.percent_bin4:
+    item: F2C_angle
+    group: t225
+    formula: f = c/N
+    anchor:
+      quote: the percentage distribution of sarcomere angles
+      where: Fig. 2 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: c
+        b: N
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: amount in the ±75° bin (ImageJ directionality profile)
+      N:
+        not_stated: true
+        kind: per sample
+        note: total over all bins
+    output: F2C_angle.values.angle_4_text
+    aggregation: not stated
+    note: text percentages pool the + and − bins
+  F2C_angle.percent_bin5:
+    item: F2C_angle
+    group: t225
+    formula: f = c/N
+    anchor:
+      quote: the percentage distribution of sarcomere angles
+      where: Fig. 2 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: c
+        b: N
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: amount in the right angle bin (ImageJ directionality profile)
+      N:
+        not_stated: true
+        kind: per sample
+        note: total over all bins
+    output: F2C_angle.values.angle_5_text
+    aggregation: not stated
+    note: text percentages pool the + and − bins
+  TXT1_os_wire_force.ratio_to_tissue:
+    item: TXT1_os_wire_force
+    formula: r = Fw/Ft
+    anchor:
+      quote: 10 times the total force
+      where: Discussion
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: Fw
+        b: Ft
+    inputs:
+      Fw:
+        value: TXT1_os_wire_force.values.f_lo_text
+        kind: constant
+        note: '''around 100'' µN (lower end of 100–150 µN)'
+      Ft:
+        value: TXT1_force.values.force_text
+        kind: constant
+        note: '''around 8.4'' µN, this study''s tissue'
+    output: TXT1_os_wire_force.values.ratio_text
+    alternatives:
+    - label: upper end of the range
+      formula: r = 150/8.4
+      note: 'f_hi_text over force_text: 17.9'
+    - label: mid range
+      formula: r = 125/8.4
+      note: '14.9'
+    note: which end of 100–150 µN the '10 times' uses is not stated; 100/8.4 = 11.9
+  TXT1_os_micro_size.length_ratio:
+    item: TXT1_os_micro_size
+    formula: r = Lo/Lt
+    anchor:
+      quote: around 3 times longer and twice the width of our tissue
+      where: Discussion
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: Lo
+        b: Lt
+    inputs:
+      Lo:
+        not_stated: true
+        kind: constant
+        note: other study's [34] tissue length, not printed
+      Lt:
+        not_stated: true
+        kind: constant
+        note: this tissue's length is not printed (inter-pillar distance 225 µm is not the tissue length)
+    output: TXT1_os_micro_size.values.len_ratio_text
+  TXT1_os_micro_size.width_ratio:
+    item: TXT1_os_micro_size
+    formula: r = Wo/Wt
+    anchor:
+      quote: around 3 times longer and twice the width of our tissue
+      where: Discussion
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: Wo
+        b: Wt
+    inputs:
+      Wo:
+        not_stated: true
+        kind: constant
+        note: other study's [34] tissue width, not printed
+      Wt:
+        item: S4_width
+        kind: constant
+        note: Supplementary Fig. 4 bar; no value printed or read
+    output: TXT1_os_micro_size.values.width_ratio_text
+  F1G_mod.modulus:
+    item: F1G_mod
+    formula: not stated
+    anchor:
+      quote: The elastic modulus was calculated from the force and displacement data collected by MicroSquisher
+      where: Methods 2.4
+    no_formula: 'method stated without its formula: modulus from a bending test''s force and displacement by customized MATLAB
+      scripts (beam model, load height and I not given)'
+    output: F1G_mod.values.mod_all_text
+  F4C_mod.modulus:
+    item: F4C_mod
+    formula: not stated
+    anchor:
+      quote: The elastic modulus was calculated from the force and displacement data collected by MicroSquisher
+      where: Methods 2.4
+    no_formula: 'method stated without its formula: modulus from a bending test''s force and displacement by customized MATLAB
+      scripts (beam model, load height and I not given)'
+assumptions:
+  F4B_force_iso.cantilever_force:
+    model: cantilever_tip_force
+    assumptions: &id005
+      linear spring:
+        reported: not stated
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported: not stated
+      slender beam:
+        reported:
+          beam theory: derived from Euler–Bernoulli beam theory
+      point load at the free end:
+        reported:
+          load point: tissue height (a) from the fixed end
+  F4B_force_levo.cantilever_force:
+    model: cantilever_tip_force
+    assumptions: *id005
+  F4B_force_om.cantilever_force:
+    model: cantilever_tip_force
+    assumptions: *id005
+  TXT1_force.cantilever_force:
+    model: cantilever_tip_force
+    assumptions: *id005
+bounds:
+- item: F2C_angle
+  value: F2C_angle.values.angle_0_text
+  formula: fraction_bounds
+- item: F2C_angle
+  value: F2C_angle.values.angle_1_text
+  formula: fraction_bounds
+- item: F2C_angle
+  value: F2C_angle.values.angle_2_text
+  formula: fraction_bounds
+- item: F2C_angle
+  value: F2C_angle.values.angle_3_text
+  formula: fraction_bounds
+- item: F2C_angle
+  value: F2C_angle.values.angle_4_text
+  formula: fraction_bounds
+- item: F2C_angle
+  value: F2C_angle.values.angle_5_text
+  formula: fraction_bounds
+proposals:
+- formula: cantilever_tip_force
+  kind: derived
+  statement: The force of a point load on a slender linear elastic cantilever, from the deflection d at the load point a distance
+    L from the fixed end, is F = 3*E*I*d/L^3.
+  equations:
+  - F = 3*E*I*d/L**3
+  variables:
+    F: force
+    E: modulus
+    I: second_moment
+    d: length
+    L: length
+    k: stiffness
+  uses:
+  - formula: hooke_spring
+    subs:
+      F: F
+      k: k
+      x: d
+  - formula: cantilever_tip_stiffness
+    subs:
+      k: k
+      E: E
+      I: I
+      L: L
+  does_not_apply: deflection read at a height other than the load point (e.g. the post top above the tissue), a distributed
+    load, large deflections, or a short thick post
+  tests:
+  - given:
+      E: 1.0
+      I: 1.0
+      d: 1.0
+      L: 1.0
+    expect:
+      F: 3.0
+  - given:
+      E: 2.0
+      I: 3.0
+      d: 4.0
+      L: 2.0
+    expect:
+      F: 9.0
+  - given:
+      E: 1.0
+      I: 1.0
+      d: 1.0
+      L: 1.0
+    does_not_apply: 'load at mid-length (0.5) with the tip deflection 1 read at L = 1: F = 48/5 = 9.6, not 3'

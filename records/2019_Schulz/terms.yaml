@@ -1,0 +1,233 @@
+record: 2019_Schulz
+vocabulary_version: 229
+agent: {model: llm, instructions: terms_v4}
+edits:
+- add_term:
+    field: platform
+    id: platform:microcarrier_culture
+    label: microcarrier culture
+    definition: Cells grown attached to the outer surface of small spherical carriers (microcarriers).
+    scope: Cells on the surface of spherical carriers; cells encapsulated in a gel sphere are hydrogel microsphere, scaffold-free
+      clusters are cell aggregate, flat layers are 2D culture, and carriers characterised without cells are cell-free material
+      sample.
+    synonyms:
+    - {text: microcarriers, anchor: Only ALGTYR microcarriers showed MSC adhesion}
+- add_qualifier: {id: 'platform:cell_free_material_sample', name: form, dimension: text}
+- add_synonym: {id: 'platform:culture_2d', text: planar, anchor: hiPSC-CMs were seeded onto planar and structured modified scaffolds}
+- add_term:
+    field: substrate
+    id: substrate:tyramine_alginate_hydrogel
+    label: tyramine-conjugated alginate hydrogel
+    parent: substrate:alginate_hydrogel
+    definition: An alginate hydrogel with tyramine covalently conjugated to it.
+    scope: Alginate with bound tyramine (the amount used is qualifier tyramine); unmodified alginate, or alginate exposed to
+      tyramine that did not bind, stays on alginate hydrogel, and the activated NHS ester without tyramine is NHS-modified alginate
+      hydrogel.
+    synonyms:
+    - {text: tyramine-alginate, anchor: present within the tyramine-alginate (ALGTYR) spectra}
+    qualifiers:
+      tyramine: {dimension: text}
+- add_term:
+    field: substrate
+    id: substrate:nhs_alginate_hydrogel
+    label: NHS-modified alginate hydrogel
+    parent: substrate:alginate_hydrogel
+    definition: An alginate hydrogel whose carboxyl groups carry N-hydroxysuccinimide esters from carbodiimide activation.
+    scope: The activated intermediate without a coupled molecule; alginate whose esters were replaced by tyramine is tyramine-conjugated
+      alginate hydrogel, and unmodified alginate stays on alginate hydrogel.
+    synonyms:
+    - {text: N-hydroxysuccinimide-modified ALG, anchor: 'NHS: N-hydroxysuccinimide-modified ALG'}
+- add_qualifier: {id: 'substrate:alginate_hydrogel', name: exposure, dimension: text}
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:deuterium_oxide
+    label: deuterium oxide
+    definition: Deuterium oxide (heavy water) as the solvent of the sample during a measurement such as NMR.
+    scope: Heavy water as the solvent; not a salt solution, buffer or culture medium.
+    synonyms:
+    - {text: D2O, anchor: samples were dissolved in D2O}
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:sodium_chloride_solution
+    label: isotonic sodium chloride solution
+    definition: An isotonic solution of sodium chloride in water used as the bath during a measurement.
+    scope: A bath stated to be sodium chloride solution; one named only as saline is saline solution, composition not stated,
+      and buffered or multi-salt solutions (PBS, Tyrode's, Ringer's, HBSS, Krebs) take their own terms.
+    synonyms:
+    - {text: NaCl, anchor: which is surrounded with NaCl}
+- add_synonym: {id: 'treatment:fetal_bovine_serum', field: treatment, text: fetal calf serum, anchor: supplemented with 10% (v/v%) fetal calf serum}
+- adopt_own:
+    field: treatment
+    id: treatment:laminin
+    label: laminin
+    definition: Laminin protein applied to a material or cells as an exposure that groups are compared on.
+    scope: Laminin as an exposure some groups receive; laminin coated for replating cells goes to replating_coating, and laminin
+      as a routine medium addition to supplements.
+    lookup: "livinglit lookup chebi 'laminin' (only an elastin-laminin receptor agonist) and 'laminin 111' (no hit): no entry for the protein"
+- add_synonym: {id: 'CL:0000134', field: cell_types, text: MSCs, anchor: Human mesenchymal stem cells (MSCs)}
+- add_term:
+    field: measure
+    id: measure:nmr_chemical_shift
+    label: NMR chemical shift
+    definition: Chemical shift at which a stated chemical group (qualifier group) gives signal in an NMR spectrum.
+    scope: Position of a signal in the spectrum; how much of a polymer carries the group is degree of polymer functionalization,
+      and the proportions of block types in a polymer are polymer block fraction.
+    qualifiers:
+      group: {dimension: text}
+    dimension: dimensionless
+- standing_key:
+    measure: measure:nmr_chemical_shift
+    value: {must_match: [substrate, measurement_medium, measure.group], may_vary: []}
+    direction: {must_match: [contrast, measure.group], may_vary: []}
+- add_term:
+    field: measure
+    id: measure:polymer_block_fraction
+    label: polymer block fraction
+    definition: Share of a polymer made up of a stated type of monomer block (qualifier block), such as the mannuronate and guluronate
+      blocks of alginate.
+    scope: Native monomer composition of a polymer; an added chemical group is degree of polymer functionalization and a signal
+      position in a spectrum is NMR chemical shift.
+    qualifiers:
+      block: {dimension: text}
+    dimension: dimensionless
+- standing_key:
+    measure: measure:polymer_block_fraction
+    value: {must_match: [substrate, measure.block, measure.expressed_as], may_vary: []}
+    direction: {must_match: [contrast, measure.block], may_vary: []}
+- add_term:
+    field: measure
+    id: measure:zeta_potential
+    label: zeta potential
+    definition: Electrokinetic potential of a material's surface in a liquid, a measure of its surface charge.
+    scope: Surface charge of a material or particle; not a membrane potential of a cell and not wettability (water contact angle).
+    dimension: voltage
+- standing_key:
+    measure: measure:zeta_potential
+    value: {must_match: [substrate, measurement_medium, temperature, treatment], may_vary: []}
+    direction: {must_match: [contrast], may_vary: []}
+- add_term:
+    field: measure
+    id: measure:adsorbed_protein_amount
+    label: adsorbed protein amount
+    definition: Amount of protein (qualifier protein, when one is named) adsorbed without covalent coupling to a material's surface,
+      including its persistence over time.
+    scope: Non-covalently adsorbed protein; protein covalently coupled to a substrate is conjugated protein amount, how completely
+      a molecule covers a surface is surface coverage, and how far a coating penetrates is protein coating depth.
+    synonyms:
+    - {text: protein adsorption, anchor: protein adsorption increased with tyramine conjugation to ALG}
+    qualifiers:
+      protein: {dimension: text}
+    dimension: amount
+- standing_key:
+    measure: measure:adsorbed_protein_amount
+    value: {must_match: [substrate, treatment, time_point, method, measure.protein, measure.expressed_as], may_vary: []}
+    direction: {must_match: [contrast, measure.protein], may_vary: []}
+- add_term:
+    field: measure
+    id: measure:qualitative_cell_adhesion
+    label: qualitative cell adhesion
+    definition: Whether cells attach to a culture surface or carrier, judged from images without a count.
+    scope: Adhesion seen or absent; a percentage of seeded cells is attachment efficiency, a count per area is adherent cells
+      per substrate area, whether a monolayer stays on its coating is monolayer attachment, and a transferred sheet is cell
+      sheet attachment.
+    dimension: categorical
+- standing_key:
+    measure: measure:qualitative_cell_adhesion
+    value: {must_match: [cell_types, platform@1, substrate, replating_coating, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, cell_types], may_vary: [cell_line]}
+- add_term:
+    field: measure
+    id: measure:contraction_uniformity
+    label: uniformity of contraction
+    parent: measure:contractility_not_stated
+    definition: How uniformly the cells of a culture contract, compared between conditions without a stated quantity.
+    scope: Uniformity of contraction across cells of one culture; consistency between batches is consistency of contractility,
+      a graded extent of beating within a construct is beating uniformity, and the axis of contraction is direction of contraction.
+    dimension: categorical
+- standing_key:
+    measure: measure:contraction_uniformity
+    value: {must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+mappings:
+- field: preparation
+  stated: freeze-dried
+  terms: ['preparation:dried_material_sample']
+  qualifiers: {method: freeze-dried}
+  note: cell-free alginate, dissolved in the NMR solvent after drying; lyophilized_sample is for tissue or matrix
+- field: substrate
+  stated: ALG + TYR (−EDC/NHS)
+  terms: ['substrate:alginate_hydrogel']
+  qualifiers: {exposure: TYR (−EDC/NHS)}
+  note: tyramine did not bind without EDC/NHS, so not the conjugate
+- field: platform
+  stated: flat samples
+  terms: ['platform:cell_free_material_sample']
+  qualifiers: {form: flat}
+- field: platform
+  stated: spherical ALG
+  terms: ['platform:cell_free_material_sample']
+  qualifiers: {form: spherical}
+  split:
+  - {words: ALG, field: substrate}
+- field: platform
+  stated: native tissues
+  flag:
+    kind: several conditions
+    note: the same words stand for the human liver and the human heart groups; write each group's own tissue
+- field: platform
+  stated: structured
+  terms: ['platform:grooved_surface']
+  note: alginate layer embossed with parallel lines by a PDMS stamp while gelling; no adhesive protein is printed
+- field: platform
+  stated: spherical alginate microcarriers
+  terms: ['platform:microcarrier_culture']
+  split:
+  - {words: alginate, field: substrate}
+- field: platform
+  stated: spherical matrices
+  terms: ['platform:microcarrier_culture']
+  note: the paper's words for hiPSC-CMs on spherical ALGTYR microcarriers; too broad for a synonym
+- field: measure
+  stated: aromatic protons of the tyramine phenolic group
+  terms: ['measure:nmr_chemical_shift']
+  qualifiers: {group: aromatic protons of the tyramine phenolic group}
+- field: measure
+  stated: tyramine binding
+  terms: ['measure:functionalization_degree']
+  qualifiers: {group: tyramine}
+- field: measure
+  stated: homo- and heteropolymeric block fractions
+  terms: ['measure:polymer_block_fraction']
+  qualifiers: {block: homo- and heteropolymeric}
+- field: measure
+  stated: mechanical stability
+  terms: ['measure:elastic_modulus']
+  note: Fig. 2 legend, elastic moduli describing the mechanical stabilities; too broad for a synonym
+- field: measure
+  stated: laminin adsorption
+  terms: ['measure:adsorbed_protein_amount']
+  qualifiers: {protein: laminin}
+- field: measure
+  stated: adherent cells
+  terms: ['measure:attachment_efficiency']
+  note: printed as a percentage on the figure axis; the denominator is not stated
+- field: measure
+  stated: cell adhesion and spreading
+  flag: {kind: several measures, note: adhesion and spreading are two measures}
+- field: measure
+  stated: cell adhesion
+  terms: ['measure:qualitative_cell_adhesion']
+- field: measure
+  stated: cell orientation
+  terms: ['measure:qualitative_cell_alignment']
+- field: measure
+  stated: cell adhesion and contraction
+  flag: {kind: several measures, note: adhesion and contraction are two measures}
+- field: measure
+  stated: contraction (intensity trace)
+  terms: ['measure:contraction_motion_trace']
+  qualifiers: {metric: intensity}
+- field: measure
+  stated: contraction
+  terms: ['measure:beating_presence']
+  note: contraction shown in movies, no quantity

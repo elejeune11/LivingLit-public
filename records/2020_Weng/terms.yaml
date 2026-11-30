@@ -1,0 +1,150 @@
+record: 2020_Weng
+vocabulary_version: 277
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---- synonyms on existing terms
+  - add_synonym:
+      id: CL:0000115
+      text: iPS-derived endothelial cells
+      anchor: iPS-derived cardiomyocytes (iPS-CMs) and iPS-derived endothelial cells (iPS-EC)
+  - add_synonym:
+      id: cm_medium:egm_2
+      text: EGM2 medium
+      anchor: the device with EGM2 medium (CC-3162; Lonza)
+
+  # ---- adopted ids
+  - adopt:
+      field: cell_types
+      id: CL:0001063
+      label: neoplastic cell
+      lookup: "livinglit lookup cl 'tumor cell' and 'neoplastic cell': CL:0001063 neoplastic cell (exact synonym 'tumor cell'); CL:0001064 malignant cell is narrower and the record's value says tumor cells"
+      synonyms:
+        - text: tumor cells
+          anchor: we first delivered the tumor cells and iPS-CM within a fibrin gel
+  - adopt:
+      field: disease_model
+      id: MONDO:0021063
+      label: malignant colon neoplasm
+      lookup: "livinglit lookup mondo 'colon cancer': MONDO:0021063 malignant colon neoplasm lists 'colon cancer' as a synonym; 'colon adenocarcinoma' (MONDO:0002271) is narrower than the value printed"
+      synonyms:
+        - text: colon cancer
+          anchor: this cancer cell line is commonly used to model colon cancer
+  - adopt:
+      field: treatment
+      id: CHEBI:31941
+      label: oxaliplatin
+      lookup: "livinglit lookup chebi oxaliplatin: CHEBI:31941 oxaliplatin (exact)"
+
+  # ---- own terms
+  - add_term:
+      field: transgene
+      id: transgene:cdh5_mcherry_reporter
+      label: CDH5-mCherry reporter
+      parent: transgene:fluorescent_reporter
+      definition: mCherry expressed from or tagged to CDH5 (VE-cadherin) in a stable clone, marking endothelial cells red.
+      scope: An mCherry reporter tied to CDH5; not the CDH5-promoter tdTomato reporter (another fluorophore), not GFP or RFP expressed on their own, and not a reporter at a cardiac locus.
+      synonyms:
+        - text: CDH5-mCherry
+          anchor: CDH5-mCherry-iPS-EC (center, red)
+  - add_term:
+      field: measure
+      id: measure:tissue_flow_rate
+      label: flow rate through a tissue
+      dimension: volume_rate
+      definition: Volume of medium passing through an engineered tissue and out of its chamber per unit time, driven by a pressure difference across the tissue.
+      scope: Flow through a tissue's own interstitium, the basis of its hydraulic conductivity; not flow through coronary vessels (coronary flow rate), not flow driven by an engineered pumping chamber (pumped flow rate) and not the velocity of medium in a channel (medium flow velocity).
+  - add_term:
+      field: measure
+      id: measure:spheroid_count
+      label: number of spheroids
+      dimension: dimensionless
+      qualifiers:
+        cell_type: {dimension: text}
+        per: {dimension: text}
+      definition: Number of spheroids of a stated cell type (qualifier cell_type) counted in a stated compartment (qualifier per).
+      scope: A count of spheroids; not a count of constructs (number of constructs), of beating aggregates (number of beating aggregates) or of cells.
+
+  # ---- standing keys
+  - standing_key:
+      measure: measure:tissue_flow_rate
+      value:
+        must_match: [platform@1, substrate, cell_types, endothelial_cell, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line]
+  - standing_key:
+      measure: measure:spheroid_count
+      value:
+        must_match: [platform@1, measure.cell_type, measure.per, time_point, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.cell_type]
+        may_vary: [cell_line]
+  # existing keys revised: this paper reports these measures normalised (03-vocabulary, Relative measures)
+  - standing_key:
+      measure: measure:barrier_permeability
+      value:
+        must_match: [platform@1, measure.tracer, measure.level, measure.expressed_as, substrate, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.tracer, measure.level]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:cell_population_area
+      value:
+        must_match: [platform@1, measure.population, measure.level, measure.expressed_as, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.population, measure.level]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  - field: platform
+    stated: three-chamber microfluidic tissue chip
+    terms: [platform:barrier_separated_tissue_chip]
+    qualifiers: {configuration: "tumor and cardiac chambers fed from an endothelial-lined central chamber"}
+    note: cardiac and tumor tissues in fibrin gels in side chambers, fed by gravity-driven flow across an iPS-EC lining of the central chamber (Fig. 1a). No synonym added - "three-chamber microfluidic tissue chip" may name chips without an endothelial barrier.
+  - field: cell_types
+    stated: iPS-derived cardiomyocytes + iPS-derived endothelial cells + tumor cell spheroids
+    terms: [CL:0000746, CL:0000115, CL:0001063]
+    note: '"spheroids" is the form the SW620 tumor cells take inside the chip, not another cell type; no split (the platform is the chip).'
+  - field: measurement_medium
+    stated: EGM2 culture medium
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: EGM2}
+  - field: treatment
+    stated: vehicle control
+    terms: [treatment:vehicle_not_stated]
+    qualifiers: {control: vehicle control}
+    note: Supp. Fig. S9 pools "all cardiac tissues treated with vehicle control"; the paper's vehicles are water (Doxorubicin) and DMSO (Oxaliplatin), and S9 does not say which.
+  - field: measure
+    stated: relative permeability
+    terms: [measure:barrier_permeability]
+    qualifiers: {tracer: TRITC-conjugated 70-kD dextran, expressed_as: normalised}
+    note: Pr is the ratio of the rate of intensity change with the iPS-EC lining to that without it; normalised_to is carried by the values.
+  - field: measure
+    stated: flow rate
+    terms: [measure:tissue_flow_rate]
+  - field: measure
+    stated: IC50 for tumor growth area
+    terms: [measure:ic50]
+    qualifiers: {response: tumor growth area}
+  - field: measure
+    stated: IC50 for spontaneous beating rate
+    terms: [measure:ic50]
+    qualifiers: {response: spontaneous beating rate}
+  - field: measure
+    stated: IC50 for maximum capture rate
+    terms: [measure:ic50]
+    qualifiers: {response: maximum capture rate}
+  - field: measure
+    stated: number of tumor spheroids per tumor chamber
+    terms: [measure:spheroid_count]
+    qualifiers: {cell_type: tumor, per: tumor chamber}
+  - field: measure
+    stated: relative growth area
+    terms: [measure:cell_population_area]
+    qualifiers: {population: tumor spheroids, expressed_as: fold, normalised_to: area at 0 h}
+    note: total tumor spheroid area followed over time and normalised to the area at 0 h (Supp. Fig. S8).

@@ -1,0 +1,43 @@
+# Written by code from changes.yaml (version 47); never edited.
+formula: ejection_fraction_cube
+kind: derived
+statement: With ventricular volumes taken as the cube of the end-diastolic and end-systolic minor-axis dimensions, the ejection
+  fraction (EDV - ESV)/EDV is (dd^3 - ds^3)/dd^3.
+equations:
+- EF = (dd**3 - ds**3)/dd**3
+variables:
+  EF: dimensionless
+  dd: length
+  ds: length
+  Vd: volume
+  Vs: volume
+uses:
+- formula: relative_decrease
+  subs:
+    s: EF
+    x0: Vd
+    x: Vs
+- formula: cube_lv_volume
+  subs:
+    V: Vd
+    d: dd
+- formula: cube_lv_volume
+  subs:
+    V: Vs
+    d: ds
+does_not_apply: the fractional shortening (dd - ds)/dd, or the Teichholz volumes
+tests:
+- given:
+    dd: 2.0
+    ds: 1.0
+  expect:
+    EF: 0.875
+- given:
+    dd: 0.8
+    ds: 0.6
+  expect:
+    EF: 0.578125
+- given:
+    dd: 2.0
+    ds: 1.0
+  does_not_apply: fractional shortening (2 - 1)/2 = 0.5, not 0.875

@@ -1,0 +1,174 @@
+record: 2020_Abulaiti
+vocabulary_version: 173
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---- context fields
+  - add_synonym:
+      id: hipsc_coating:imatrix_511
+      text: iMatrix-511 silk
+      anchor: AK02N containing iMatrix-511 silk
+  - add_synonym:
+      id: maturation_strategy:dynamic_culture
+      text: dynamic rocking culture
+      anchor: we used dynamic rocking culture
+  - add_synonym:
+      id: substrate:culture_plate
+      text: culture plates
+      anchor: reattached onto fibronectin-coated culture plates
+  - adopt:
+      field: cell_types
+      id: CL:0002139
+      label: endothelial cell of vascular tree
+      lookup: "livinglit lookup cl 'vascular endothelial cell' (exact synonym of CL:0002139)"
+      synonyms:
+        - {text: vascular endothelial cells, anchor: CD31-positive vascular endothelial cells formed}
+  - add_synonym:
+      id: CL:0008034
+      field: cell_types
+      text: vascular mural cells
+      anchor: vascular mural cells (MCs)
+  - adopt:
+      field: cell_line
+      id: CVCL_C1DY
+      label: Ff-I01s04
+      lookup: "livinglit lookup cellosaurus FFI01s04 / FFI01 (exact match Ff-I01s04, synonym 'Ff-I01 s04')"
+      synonyms:
+        - {text: FFI01s04, anchor: for the FFI01s04 line}
+  - add_term:
+      field: transgene
+      id: transgene:gcamp3
+      label: GCaMP3
+      parent: transgene:calcium_indicator
+      definition: The genetically encoded calcium indicator GCaMP3, a circularly permuted GFP-calmodulin-M13 fusion whose fluorescence rises with intracellular calcium.
+      scope: The GCaMP3 variant; GCaMP5G, GCaMP6f, GCaMP6 of unstated variant, R-GECO1 and other indicators take their own terms.
+      synonyms:
+        - {text: GCaMP3, anchor: "line expressing GCaMP3, a genetically"}
+  - add_term:
+      field: genotype
+      id: genotype:hla_homozygous
+      label: HLA homozygous
+      definition: A line homozygous at the human leukocyte antigen (HLA) loci, as selected for HLA-matched iPSC banks.
+      scope: Describes the HLA haplotype of the line only, with no disease or engineered variant implied; not wild type (no variant in the gene a comparison varies), not a gene variant and not a genotype-negative patient (no pathogenic sarcomere variant).
+      synonyms:
+        - {text: human leukocyte antigen homozygous, anchor: which is a human leukocyte antigen homozygous iPSC}
+  - add_term:
+      field: platform
+      id: platform:cell_sheet_on_diaphragm_chip
+      label: detached cell sheet tissue on a microfluidic diaphragm chip
+      parent: platform:detached_cell_sheet
+      definition: A detached multilayer cell sheet laid onto a PDMS microfluidic chip so that its beating presses a push bar on a thin diaphragm and drives medium, with tracer particles, along a microchannel.
+      scope: The sheet mounted on a chip that reads its contraction as displaced fluid; a sheet measured free, or reattached to a dish or plate, stays on detached multilayer cell sheet.
+  # ---- measures
+  - add_term:
+      field: measure
+      id: measure:marker_positive_layer_thickness
+      label: thickness of a marker-positive tissue layer
+      parent: measure:tissue_thickness
+      dimension: length
+      qualifiers:
+        marker: {dimension: text}
+      definition: Thickness of the layer of a tissue that stains for a stated marker (qualifier marker), measured on sections.
+      scope: The thickness of one stained layer within a construct in culture; the whole construct stays on tissue thickness, a count of cell layers is tissue thickness in cell layers, and a graft in a host is graft thickness.
+  - add_term:
+      field: measure
+      id: measure:channel_medium_displacement
+      label: contraction-driven medium displacement in a device channel
+      dimension: length
+      qualifiers:
+        phase: {dimension: text}
+        location: {dimension: text}
+      definition: Distance that medium, tracked by tracer particles, moves along a channel of a device when a tissue's contraction pumps it, over a stated phase of the beat (qualifier phase).
+      scope: Movement of medium driven by the tissue, read from tracked particles; not the tissue's own contraction displacement, not deflection of a device membrane or post, not medium flow velocity (a speed) and not structure motion over minutes to hours.
+  - add_qualifier:
+      id: measure:medium_flow_velocity
+      name: phase
+      dimension: text
+  - standing_key:
+      measure: measure:marker_positive_layer_thickness
+      value: {must_match: [platform@1, preparation, measure.marker, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.marker], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:channel_medium_displacement
+      value: {must_match: [platform, pacing, temperature, measure.phase, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, pacing, measure.phase], may_vary: [cell_line, day_of_measurement]}
+
+mappings:
+  - field: platform
+    stated: 3D cardiac microtissues
+    terms: [platform:detached_cell_sheet]
+    note: sheets released from UpCell temperature-responsive plates, reattached and thickened by rocking culture (Methods); no synonym added because '3D cardiac microtissues' is generic and would mis-match other formats
+  - field: platform
+    stated: 3D cardiac microtissues + heart-on-a-chip microdevice
+    terms: [platform:cell_sheet_on_diaphragm_chip]
+    note: the new term is a child of detached multilayer cell sheet, so the pair reduces to it; no synonym for the generic 'heart-on-a-chip microdevice'
+  - field: cell_line
+    stated: GCaMP3-253G1
+    terms: [CVCL_B518]
+    no_ontology_term: GCaMP3-expressing derivative of 253G1 (searched 'GCaMP3-253G1' and 'GCaMP3' in Cellosaurus; no entry); mapped to the parental line, the reporter is in transgene
+  - field: measurement_medium
+    stated: AM
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: attachment medium (AM)}
+    note: AM = alpha MEM + 10% FBS + 2-mercaptoethanol, the culture medium (Methods); no synonym for the bare abbreviation
+  - field: measure
+    stated: cTnT-positive cardiomyocyte fraction
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: cTnT}
+  - field: measure
+    stated: VE-cadherin-positive endothelial cell fraction
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: VE-cadherin}
+  - field: measure
+    stated: PDGFRβ-positive mural cell fraction
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: PDGFRβ}
+  - field: measure
+    stated: number of cell layers
+    terms: [measure:tissue_thickness_cell_layers]
+  - field: measure
+    stated: cTnT-positive CM layer thickness
+    terms: [measure:marker_positive_layer_thickness]
+    qualifiers: {marker: cTnT}
+  - field: measure
+    stated: particle displacement distance (whole beating cycle)
+    terms: [measure:channel_medium_displacement]
+    qualifiers: {phase: whole beating cycle, location: microchannel}
+  - field: measure
+    stated: particle displacement distance (systolic phase)
+    terms: [measure:channel_medium_displacement]
+    qualifiers: {phase: systolic phase, location: microchannel}
+  - field: measure
+    stated: particle displacement distance (diastolic phase)
+    terms: [measure:channel_medium_displacement]
+    qualifiers: {phase: diastolic phase, location: microchannel}
+  - field: measure
+    stated: particle displacement speed (whole beating cycle)
+    terms: [measure:medium_flow_velocity]
+    qualifiers: {phase: whole beating cycle, location: microchannel}
+    note: speed of tracer particles carried by medium the tissue pumps along the chip's microchannel
+  - field: measure
+    stated: particle displacement speed (systolic phase)
+    terms: [measure:medium_flow_velocity]
+    qualifiers: {phase: systolic phase, location: microchannel}
+  - field: measure
+    stated: particle displacement speed (diastolic phase)
+    terms: [measure:medium_flow_velocity]
+    qualifiers: {phase: diastolic phase, location: microchannel}
+  - field: measure
+    stated: applied force on the diaphragm (calculated)
+    terms: [measure:twitch_force]
+    note: active force of the tissue on the diaphragm, calculated from systolic particle displacement with Eqs. (1)-(4); a derivation, not a different measure
+  - field: measure
+    stated: detection limit (calculated force and pressure)
+    flag: {kind: several measures, note: "one item holds a force detection limit (0.0077 mN), a pressure detection limit (1.1 Pa) and the matching particle displacement (1.6 µm); force resolution and pressure detection limit are separate measures, so the reader should split the item"}
+  - field: measure
+    stated: motion amplitude (whole beating cycle)
+    terms: [measure:contraction_motion_amplitude]
+    qualifiers: {metric: motion amplitude}
+    note: MUSCLEMOTION's motion amplitude; the software is the record's software field, not part of the measure
+  - field: measure
+    stated: GCaMP3 signal intensity oscillation (whole beating cycle)
+    terms: [measure:calcium_transient_amplitude]
+    qualifiers: {expressed_as: absolute}
+    note: oscillation of raw GCaMP3 intensity over the beat (Fig. 5c axis 'oscillation of the signal intensity'), read as transient amplitude in raw intensity units

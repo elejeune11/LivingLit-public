@@ -1,0 +1,365 @@
+record: 2020_Huethorst
+vocabulary_version: 330
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context
+- add_synonym:
+    id: species:mouse
+    text: murine
+    anchor: After isolation, murine chondrocytes were cultured
+- add_synonym:
+    id: cm_medium:supplier_maintenance_medium
+    text: proprietary media
+    anchor: hiPSC-CM (NCardia) were cultured following the manufacturer's protocol and proprietary media
+- adopt:
+    field: cell_types
+    id: CL:0000138
+    label: chondrocyte
+    lookup: "livinglit lookup cl chondrocyte: exact label match; costal chondrocytes isolated from mice"
+    synonyms:
+    - text: chondrocytes
+      anchor: After isolation, murine chondrocytes were cultured
+- adopt:
+    field: cell_types
+    id: CL:0007010
+    label: preosteoblast
+    lookup: "livinglit lookup cl preosteoblast and pre-osteoblast: exact label match preosteoblast (osteoprogenitor cell)"
+    synonyms:
+    - text: pre-osteoblasts
+      anchor: MC3T3 pre-osteoblasts (ATCC) were cultured
+- adopt_own:
+    field: cell_line
+    id: cell_line:mc3t3
+    label: MC3T3
+    definition: The mouse calvarial pre-osteoblast cell line MC3T3 (ATCC), subclone not stated.
+    scope: A non-cardiac mouse pre-osteoblast line used as a non-myocyte comparison cell; not an hiPSC or hESC line and not a commercial hiPSC-cardiomyocyte product.
+    lookup: "livinglit lookup cellosaurus MC3T3, MC3T3-E1, MC3T3 E1: no hits; check-id CVCL_0409 and CVCL_5437: not in the pinned release (mouse lines appear absent from it)"
+    synonyms:
+    - text: MC3T3
+      anchor: MC3T3 pre-osteoblasts (ATCC) were cultured
+- adopt:
+    field: supplements
+    id: CHEBI:18237
+    label: glutamic acid
+    lookup: "livinglit lookup chebi glutamate (only charged forms glutamate(1-)/(2-)), glutamic acid: exact; the paper's 'glutamate' as a medium additive, stereochemistry and salt not stated"
+    synonyms:
+    - text: glutamate
+      anchor: supplemented with ascorbic acid, glutamate, sodium pyruvate, 10% fetal bovine serum (FBS) and 1% penicillin/streptomycin
+- add_term:
+    field: substrate
+    id: substrate:polystyrene
+    label: polystyrene
+    definition: Polystyrene as a moulded or patterned substrate material that cells grow on.
+    scope: The polymer as a fabricated substrate (injection-moulded slides, patterned arrays); a commercial tissue culture plate or dish, including tissue culture polystyrene, is culture plate, and polycarbonate is its own term.
+- add_term:
+    field: substrate
+    id: substrate:polycarbonate
+    label: polycarbonate
+    definition: Polycarbonate as a moulded or patterned substrate material that cells grow on.
+    scope: The polymer as a fabricated substrate, flat or patterned; not polystyrene and not a commercial culture plate.
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:actin_texture
+    label: actin texture
+    definition: Image texture of phalloidin-stained actin within single cells, an image-based profiling feature that rises as actin is arranged into fibres.
+    scope: A texture feature of actin images; not F-actin bundling scored from images, not F-actin density, not an orientational order parameter and not the uniformity of actin arrangement.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:actin_arrangement_uniformity
+    label: uniformity of actin cytoskeleton arrangement
+    definition: How evenly the actin cytoskeleton is arranged within single cells, an image-based profiling feature of actin staining.
+    scope: Evenness of actin arrangement within a cell; not actin texture, not F-actin density or bundling, and not an orientational order parameter of filament angles.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:actin_radial_uniformity
+    label: uniformity of actin radial distribution
+    parent: measure:actin_arrangement_uniformity
+    definition: How evenly actin staining is distributed from the centre to the edge of single cells, an image-based radial-distribution feature.
+    scope: Radial evenness of actin within a cell; the parent covers uniformity of arrangement whose geometry is not stated.
+    dimension: dimensionless
+- standing_key:
+    measure: measure:actin_texture
+    value:
+      must_match: [platform@1, preparation, cell_types, method, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, cell_types]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:actin_arrangement_uniformity
+    value:
+      must_match: [platform@1, preparation, cell_types, method, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, cell_types]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:actin_radial_uniformity
+    value:
+      must_match: [platform@1, preparation, cell_types, method, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, cell_types]
+      may_vary: [cell_line, day_of_measurement]
+# ---------------------------------------------------------------- re-map after the re-read (vocabulary 330)
+- add_synonym:
+    id: measure:action_potential_rise_time
+    text: Depolarization time
+    anchor: Graph explaining electrophysiology parameters Depolarization time and Action Potential Duration
+- add_synonym:
+    id: measure:actin_radial_uniformity
+    text: actin radial distribution
+    anchor: actin radial distribution (measured from the 0th Zernike moment of actin)
+- add_term:
+    field: measure
+    id: measure:substrate_pillar_spring_constant
+    label: substrate pillar spring constant
+    parent: measure:post_spring_constant
+    definition: Force per unit lateral deflection of one pillar of a micro- or nanopillar substrate that single cells sit on.
+    scope: A pillar of a topographic substrate under adherent cells (pN/nm range); the parent covers posts or poles that load an engineered tissue.
+    dimension: stiffness
+- add_term:
+    field: measure
+    id: measure:pillar_array_pitch
+    label: pillar array pitch
+    definition: Centre-to-centre spacing between neighbouring pillars of a fabricated pillar array.
+    scope: Spacing of pillars in an array; the size of one pillar (diameter, height) is pillar or post dimension, and spacing of scaffold fibres is spacing between scaffold fibres.
+    dimension: length
+- add_term:
+    field: measure
+    id: measure:pillar_array_fill_factor
+    label: pillar array fill factor
+    definition: Fraction of a pillar array's surface area occupied by pillar tops.
+    scope: Areal coverage of a pillar array, a dimensionless fraction; not pillar pitch or pillar dimensions, and not porosity of a scaffold.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:poissons_ratio
+    label: Poisson's ratio
+    definition: Negative ratio of transverse to axial strain of a material under uniaxial load.
+    scope: A dimensionless material constant; not an elastic, shear or storage modulus.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:shear_modulus
+    label: shear modulus
+    definition: Ratio of shear stress to shear strain of a material or structured substrate in its elastic range.
+    scope: Static shear stiffness; the in-phase part of an oscillatory shear modulus is storage modulus, a stress-strain slope in tension or compression is elastic modulus.
+    dimension: stress
+- add_term:
+    field: measure
+    id: measure:effective_shear_modulus
+    label: effective shear modulus
+    parent: measure:shear_modulus
+    definition: Shear modulus that a micro- or nanopillar array presents to cells, calculated from pillar geometry, fill factor and pillar spring constant as if it were a continuous substrate.
+    scope: An array-equivalent modulus computed from pillar mechanics; the parent covers a shear modulus of a bulk material.
+    dimension: stress
+- standing_key:
+    measure: measure:substrate_pillar_spring_constant
+    value: {must_match: [substrate], may_vary: [platform]}
+    direction: {must_match: [contrast, substrate], may_vary: [platform]}
+- standing_key:
+    measure: measure:pillar_array_pitch
+    value: {must_match: [platform], may_vary: [substrate]}
+    direction: {must_match: [contrast], may_vary: [platform, substrate]}
+- standing_key:
+    measure: measure:pillar_array_fill_factor
+    value: {must_match: [platform], may_vary: [substrate]}
+    direction: {must_match: [contrast], may_vary: [platform, substrate]}
+- standing_key:
+    measure: measure:poissons_ratio
+    value: {must_match: [substrate], may_vary: [platform]}
+    direction: {must_match: [contrast, substrate], may_vary: [platform]}
+- standing_key:
+    measure: measure:shear_modulus
+    value: {must_match: [substrate, preparation], may_vary: [platform]}
+    direction: {must_match: [contrast, substrate], may_vary: [platform]}
+- standing_key:
+    measure: measure:effective_shear_modulus
+    value: {must_match: [substrate], may_vary: [platform]}
+    direction: {must_match: [contrast, substrate], may_vary: [platform]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: multiwell array
+  terms: [platform:culture_2d]
+  qualifiers: {format: multiwell array}
+  note: a 3x8 array of wells on an injection-moulded slide carrying flat or patterned (grooves, nanopillars, high aspect ratio pillars) surfaces; the topography is recorded as substrate qualifiers
+- field: replating_coating
+  stated: human fibronectin
+  terms: [replating_coating:fibronectin]
+  qualifiers: {source: human}
+- field: cell_types
+  stated: MC3T3 pre-osteoblasts
+  terms: [CL:0007010]
+  split:
+  - {words: MC3T3, field: cell_line}
+- field: supplements
+  stated: ascorbic acid, glutamate, sodium pyruvate, 10% fetal bovine serum, 1% penicillin/streptomycin
+  terms: [CHEBI:22652, CHEBI:18237, CHEBI:50144, supplements:fetal_bovine_serum, CHEBI:17334, CHEBI:17076]
+  qualifiers: {concentration: 10% fetal bovine serum}
+  note: penicillin/streptomycin at 1% together; base medium alpha-MEM is in other_conditions
+- field: supplements
+  stated: 10% FBS, 1% penicillin/streptomycin, without ascorbic acid
+  terms: [supplements:fetal_bovine_serum, CHEBI:17334, CHEBI:17076]
+  qualifiers: {concentration: 10% FBS}
+  note: '"without ascorbic acid" states an absence; ascorbic acid is not mapped'
+- field: preparation
+  stated: total RNA harvested
+  terms: [preparation:rna_extract]
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: hiPSC-CM morphology
+  terms: [measure:cell_morphology]
+- field: measure
+  stated: electrophysiology
+  flag:
+    kind: several measures
+    note: supporting table 1 holds several action potential parameters (depolarization time, APD50 and others, Fig. 2D); write one item per parameter, or name the parameters the non-significance statement covers
+- field: measure
+  stated: contractile behavior
+  flag:
+    kind: several measures
+    note: supporting table 2 holds several contraction parameters (interval, TContraction, TRelaxation, CD50, Fig. 2F); write one item per parameter
+- field: measure
+  stated: chondrocyte behavior
+  flag:
+    kind: several measures
+    note: the Fig. 3B heatmap combines proliferation (PrestoBlue), Alcian blue matrix deposition and gene expression; write one item per readout, or one per heatmap row
+- field: measure
+  stated: coefficient of variation of interval
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: inter-beat interval, statistic: coefficient of variation}
+  note: the paper motivates CoV by well-to-well variation; whether the spread is across wells, fields or cells is not stated
+- field: measure
+  stated: coefficient of variation of contraction time
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: contraction time, statistic: coefficient of variation}
+  note: TContraction from MuscleMotion; spread across wells, fields or cells not stated
+- field: measure
+  stated: coefficient of variation of relaxation time
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: relaxation time, statistic: coefficient of variation}
+  note: TRelaxation from MuscleMotion; spread across wells, fields or cells not stated
+- field: measure
+  stated: coefficient of variation of CD50
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: contraction duration at 50% of amplitude, statistic: coefficient of variation}
+  note: CD50 from MuscleMotion; spread across wells, fields or cells not stated
+- field: measure
+  stated: sum of coefficient of variation across contractility measurements
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: "interval, contraction time, relaxation time and CD50", statistic: sum of coefficients of variation}
+  note: a sum of four CoVs; the statistic qualifier keeps it apart from a single CoV
+- field: measure
+  stated: proliferation
+  terms: [measure:metabolic_activity]
+  qualifiers: {expressed_as: normalised, normalised_to: cultured chondrocytes on Flat at day 7}
+  note: '"Metabolic rate was used as a surrogate marker for chondrocyte proliferation" (PrestoBlue, a resazurin reagent); mapped to what was measured'
+- field: measure
+  stated: glycosaminoglycan deposition
+  terms: [measure:colorimetric_intensity]
+  qualifiers: {reagent: Alcian blue, expressed_as: normalised, normalised_to: Flat at day 7}
+  note: Alcian blue intensity from flatbed-scanner images by colour deconvolution
+- field: measure
+  stated: SOX9 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SOX9}
+- field: measure
+  stated: ACAN expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACAN}
+- field: measure
+  stated: COL10A1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: COL10A1}
+- field: measure
+  stated: COL2A1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: COL2A1}
+- field: measure
+  stated: COL1A1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: COL1A1}
+- field: measure
+  stated: RUNX2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RUNX2}
+- field: measure
+  stated: OPN expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: OPN}
+- field: measure
+  stated: OCN expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: OCN}
+- field: measure
+  stated: COL2A1/COL1A1 ratio expression
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: COL2A1/COL1A1}
+- field: measure
+  stated: COL2A/COL1A ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: COL2A1/COL1A1}
+  note: Fig. 3D axis wording of the same COL2A1/COL1A1 ratio; the gene qualifier uses the text's gene names so the two wordings compare
+- field: measure
+  stated: chondrogenic gene expression
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: chondrogenic genes}
+- field: measure
+  stated: cell size
+  terms: [measure:cell_area]
+  note: re-map after the re-read; the supplement is now present and the Figure S1 legend names the size feature it quantifies ("quantify chondrocyte area"), with the same per-group n as the S1 size items
+- field: measure
+  stated: interval
+  terms: [measure:inter_beat_interval]
+  note: the 'Interval' column of both Supporting Table 1 (action potentials, FluoVolt) and Supporting Table 2 (contraction, MuscleMotion); one wording for the paper, so detected_peak is left out; the tables print no units (ms by context); no synonym, 'interval' alone is too broad
+- field: measure
+  stated: APD50
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: TContraction
+  terms: [measure:contraction_time_to_peak]
+  note: '"contraction time (TContraction)" from MuscleMotion video motion analysis (Fig. 2F), not force; level not stated'
+- field: measure
+  stated: TRelaxation
+  terms: [measure:relaxation_time]
+  note: '"relaxation time (TRelaxation)" from MuscleMotion (Fig. 2F); level not stated'
+- field: measure
+  stated: CD50
+  terms: [measure:contraction_duration_at_level]
+  qualifiers: {level: 50% of the amplitude}
+  note: '"contraction duration at 50% of the amplitude (CD50)", Fig. 2 legend and abbreviation list'
+- field: measure
+  stated: pillar tip diameter
+  terms: [measure:device_pillar_dimension]
+  qualifiers: {feature: tip diameter}
+- field: measure
+  stated: pillar height
+  terms: [measure:device_pillar_dimension]
+  qualifiers: {feature: height}
+- field: measure
+  stated: pillar pitch
+  terms: [measure:pillar_array_pitch]
+- field: measure
+  stated: fill factor
+  terms: [measure:pillar_array_fill_factor]
+- field: measure
+  stated: individual pillar spring constant
+  terms: [measure:substrate_pillar_spring_constant]
+  note: from finite element modelling of the pillars (Methods), not a measurement
+- field: measure
+  stated: Poisson ratio
+  terms: [measure:poissons_ratio]
+  note: 0.37 in every row of Supporting Table 3, a material constant used in equation (3), not measured on these pillars
+- field: measure
+  stated: COL1A expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: COL1A1}
+  note: Figure S2 panel label 'COL1A'; the primer table (Supporting Table 4) lists COL1A1, so the gene qualifier uses COL1A1 to compare with the main-text 'COL1A1 expression'

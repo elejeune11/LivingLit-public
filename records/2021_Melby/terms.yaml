@@ -1,0 +1,265 @@
+record: 2021_Melby
+vocabulary_version: 220
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context
+- add_synonym:
+    id: platform:tissuetrain
+    text: FlexCell TissueTrain
+    anchor: loaded onto a 20 × 3 mm cylindrical mold of FlexCell TissueTrain silicone membrane culture plate
+- add_term:
+    field: cm_medium
+    id: cm_medium:fibrin_ect_medium
+    label: fibrin ECT medium
+    parent: cm_medium:dmem
+    definition: The medium a source calls fibrin ECT media, used to cast and maintain fibrin engineered cardiac tissues; high-glucose DMEM with F12 nutrient supplement, sera and fibrinolysis inhibitors.
+    scope: The named fibrin ECT medium; plain DMEM stays on the parent, and DMEM/F12, Advanced DMEM/F12 and KnockOut DMEM are their own terms; a medium named EHT medium is EHT medium.
+    synonyms:
+    - text: fibrin ECT media
+      anchor: hiPSC-CMs were subsequently resuspended at 1-2 × 106 CM/mL in fibrin ECT media
+- adopt:
+    field: supplements
+    id: CHEBI:32139
+    label: sodium hydrogencarbonate
+    lookup: searched 'sodium hydrogencarbonate' (exact) and 'NaHCO3' (no hit) in the pinned ChEBI
+    synonyms:
+    - text: NaHCO3
+      anchor: 3 mM sodium pyruvate; 0.004% (wt/vol) NaHCO3; 1 μg/mL insulin
+- add_term:
+    field: preparation
+    id: preparation:myofilament_protein_extract
+    label: myofilament protein extract
+    parent: preparation:lysate
+    definition: Sarcomeric (myofilament) proteins extracted from a sample with an acidic buffer after the soluble proteins have been washed out.
+    scope: A myofilament-enriched protein extract after soluble proteins were removed; not a whole-cell lysate (the parent), not the cytoplasmic, nuclear or mitochondrial fractions and not a nuclear protein extract.
+    synonyms:
+    - text: TFA extract
+      anchor: the resulting supernatant was collected and labeled as TFA extract
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:proteoform_monoisotopic_mass
+    label: monoisotopic mass of a proteoform
+    parent: null
+    definition: Monoisotopic mass of a stated proteoform (qualifiers protein, proteoform) determined by top-down mass spectrometry.
+    scope: The intact mass of one proteoform from mass spectrometry; not the apparent mass of a gel band, and not the amount of a protein (protein level).
+    dimension: mass
+    qualifiers:
+      protein: {dimension: text}
+      proteoform: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:predominant_proteoform
+    label: predominant proteoform of a protein
+    parent: measure:protein_level
+    definition: Which proteoform of a stated protein (qualifier protein) is the most abundant in a sample.
+    scope: The most abundant proteoform, named; not the phosphate per molecule (total protein phosphorylation) or the phosphorylated to total ratio, not a ratio of two proteins' levels, not detection by proteomic analysis, spectral counts, co-immunoprecipitation or band presence, and not a level against a loading reference (the parent).
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:base_peak_chromatogram
+    label: base peak chromatogram
+    parent: null
+    definition: Intensity of the most abundant ion against retention time in a liquid chromatography–mass spectrometry run, shown as a trace.
+    scope: The whole-run chromatographic trace; not the identification of a protein (protein detected by proteomic analysis) and not the amount of one protein (protein level).
+    dimension: dimensionless
+- standing_key:
+    measure: measure:proteoform_monoisotopic_mass
+    value:
+      must_match: [species, measure.protein, measure.proteoform]
+      may_vary: [cell_line, platform, preparation]
+    direction:
+      must_match: [contrast, measure.protein, measure.proteoform]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:predominant_proteoform
+    value:
+      must_match: [platform@1, preparation, species, measure.protein, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:base_peak_chromatogram
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: preparation
+  stated: HEPES1 + HEPES2 + TFA extracts
+  flag:
+    kind: several conditions
+    note: three different extracts (two HEPES extracts of soluble proteins and the TFA myofilament extract) run in separate lanes of the SDS-PAGE in Supplementary Figure S2; each is its own preparation
+- field: preparation
+  stated: intact hiPSC-ECT construct
+  terms: [preparation:intact_tissue]
+  note: no synonym; the reader's words are not printed together in the paper ('each hiPSC-ECT construct was transferred ... intact fiber test apparatus')
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: twitch force magnitude
+  terms: [measure:twitch_stress]
+  note: printed in mN/mm2 (Fig. 2 legend and axis), so stress; no synonym, since the same words mean absolute force elsewhere
+- field: measure
+  stated: CT100
+  terms: [measure:contraction_time_to_peak]
+  qualifiers: {level: from pacing stimulus to 100% of peak}
+  note: time from pacing stimulus to twitch force peak
+- field: measure
+  stated: RT50
+  terms: [measure:relaxation_time]
+  qualifiers: {level: RT50}
+  note: time from twitch force peak to 50% twitch force decay
+- field: measure
+  stated: RT50-90
+  terms: [measure:relaxation_time]
+  qualifiers: {level: RT50-90}
+  note: time from 50% to 90% twitch force decay, not from the peak
+- field: measure
+  stated: averaged twitch force trace
+  terms: [measure:stress_trace]
+  note: the trace axis is TF (mN/mm2), Fig. 2
+- field: measure
+  stated: sarcomeric protein abundance (EIC area under curve)
+  terms: [measure:protein_level]
+  qualifiers: {protein: major sarcomeric proteins}
+- field: measure
+  stated: monoisotopic mass of phosphorylated α-Tpm
+  terms: [measure:proteoform_monoisotopic_mass]
+  qualifiers: {protein: α-Tpm, proteoform: phosphorylated}
+- field: measure
+  stated: monoisotopic mass of phosphorylated cTnT6
+  terms: [measure:proteoform_monoisotopic_mass]
+  qualifiers: {protein: cTnT6, proteoform: phosphorylated}
+- field: measure
+  stated: monoisotopic mass of phosphorylated cTnI
+  terms: [measure:proteoform_monoisotopic_mass]
+  qualifiers: {protein: cTnI, proteoform: phosphorylated}
+- field: measure
+  stated: relative phosphorylation of α-Tpm (Ptotal)
+  terms: [measure:protein_phosphorylation_level]
+  qualifiers: {protein: α-Tpm}
+- field: measure
+  stated: relative phosphorylation of cTnT6 (Ptotal)
+  terms: [measure:protein_phosphorylation_level]
+  qualifiers: {protein: cTnT6}
+- field: measure
+  stated: relative phosphorylation of cTnI (Ptotal)
+  terms: [measure:protein_phosphorylation_level]
+  qualifiers: {protein: cTnI}
+- field: measure
+  stated: predominant cTnT6 proteoform
+  terms: [measure:predominant_proteoform]
+  qualifiers: {protein: cTnT6}
+- field: measure
+  stated: association of α-Tpm relative phosphorylation with CT100
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: α-Tpm relative phosphorylation; CT100}
+- field: measure
+  stated: association of α-Tpm relative phosphorylation with twitch force magnitude
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: α-Tpm relative phosphorylation; twitch force magnitude}
+- field: measure
+  stated: association of α-Tpm relative phosphorylation with RT50
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: α-Tpm relative phosphorylation; RT50}
+- field: measure
+  stated: association of cTnT6 relative phosphorylation with CT100
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: cTnT6 relative phosphorylation; CT100}
+- field: measure
+  stated: association of cTnT6 relative phosphorylation with twitch force magnitude
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: cTnT6 relative phosphorylation; twitch force magnitude}
+- field: measure
+  stated: association of cTnT6 relative phosphorylation with RT50
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: cTnT6 relative phosphorylation; RT50}
+- field: measure
+  stated: association of cTnI relative phosphorylation with CT100
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: cTnI relative phosphorylation; CT100}
+- field: measure
+  stated: association of cTnI relative phosphorylation with twitch force magnitude
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: cTnI relative phosphorylation; twitch force magnitude}
+- field: measure
+  stated: association of cTnI relative phosphorylation with RT50
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: cTnI relative phosphorylation; RT50}
+- field: measure
+  stated: association of time-normalised α-Tpm relative phosphorylation with time-normalised CT100
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: time-normalised α-Tpm relative phosphorylation; time-normalised CT100}
+  note: both measures normalised for time in culture by a multivariate linear model before the regression; kept in the measures text so they never match the unnormalised associations
+- field: measure
+  stated: association of time-normalised α-Tpm relative phosphorylation with time-normalised twitch force magnitude
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: time-normalised α-Tpm relative phosphorylation; time-normalised twitch force magnitude}
+- field: measure
+  stated: association of time-normalised α-Tpm relative phosphorylation with time-normalised RT50
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: time-normalised α-Tpm relative phosphorylation; time-normalised RT50}
+- field: measure
+  stated: association of time-normalised cTnT6 relative phosphorylation with time-normalised CT100
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: time-normalised cTnT6 relative phosphorylation; time-normalised CT100}
+- field: measure
+  stated: association of time-normalised cTnT6 relative phosphorylation with time-normalised twitch force magnitude
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: time-normalised cTnT6 relative phosphorylation; time-normalised twitch force magnitude}
+- field: measure
+  stated: association of time-normalised cTnT6 relative phosphorylation with time-normalised RT50
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: time-normalised cTnT6 relative phosphorylation; time-normalised RT50}
+- field: measure
+  stated: association of time-normalised cTnI relative phosphorylation with time-normalised CT100
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: time-normalised cTnI relative phosphorylation; time-normalised CT100}
+- field: measure
+  stated: association of time-normalised cTnI relative phosphorylation with time-normalised twitch force magnitude
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: time-normalised cTnI relative phosphorylation; time-normalised twitch force magnitude}
+- field: measure
+  stated: association of time-normalised cTnI relative phosphorylation with time-normalised RT50
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: time-normalised cTnI relative phosphorylation; time-normalised RT50}
+- field: measure
+  stated: MLC-1v to MLC-1a ratio (EIC AUC)
+  terms: [measure:protein_level_ratio]
+  qualifiers: {protein: MLC-1v / MLC-1a}
+- field: measure
+  stated: cTnI to ssTnI ratio (EIC AUC)
+  terms: [measure:protein_level_ratio]
+  qualifiers: {protein: cTnI / ssTnI}
+- field: measure
+  stated: SDS-PAGE protein profile
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: all proteins (Coomassie stain)}
+  note: the band pattern of each extract on a Coomassie-stained gel
+- field: measure
+  stated: base peak chromatogram of technical replicates
+  terms: [measure:base_peak_chromatogram]
+- field: measure
+  stated: major sarcomeric proteins in the base peak chromatogram
+  terms: [measure:protein_detected_proteomics]
+  qualifiers: {protein: 'ssTnI, cTnT6, cTnI, α-Tpm, MLC-1v, MLC-1a, MLC-2v, MLC-2a, α-actin, TnC'}
+  note: the proteins labelled on the base peak chromatogram (Supplementary Figure S5)
+- field: measure
+  stated: MLC-1v and MLC-1a identification by CAD fragmentation
+  terms: [measure:protein_detected_proteomics]
+  qualifiers: {protein: 'MLC-1v, MLC-1a'}
+- field: measure
+  stated: deconvoluted spectra of TnC, MLC-2v, ssTnI and α-actin
+  terms: [measure:protein_detected_proteomics]
+  qualifiers: {protein: 'TnC, MLC-2v, ssTnI, α-actin'}
+  note: representative deconvoluted spectra showing the proteins were found (Supplementary Figure S8)
+- field: measure
+  stated: cTnI proteoform detection
+  terms: [measure:protein_detected_proteomics]
+  qualifiers: {protein: cTnI}

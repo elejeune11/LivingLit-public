@@ -1,0 +1,39 @@
+# Written by code from changes.yaml (version 105); never edited.
+formula: wald_ci_odds_ratio
+kind: model
+statement: The 95 % Wald confidence limits of an odds ratio are the exponentials of the coefficient minus and plus 1.96 standard
+  errors.
+equations:
+- lo = exp(b - 1.959964*se)
+- hi = exp(b + 1.959964*se)
+variables:
+  lo: dimensionless
+  hi: dimensionless
+  b: dimensionless
+  se: dimensionless
+assumes:
+- maximum likelihood estimate approximately normal (large sample)
+- odds ratio for a one-unit change (or a 0/1 indicator)
+does_not_apply: profile-likelihood or exact limits; effect-coded factors (limits exp(2(b -/+ 1.96 se))); other confidence
+  levels
+tests:
+- given:
+    b: 0.0
+    se: 0.5
+  expect:
+    lo: 0.37531785451197963
+    hi: 2.6644082821487016
+- given:
+    b: 0.5
+    se: 0.1
+  expect:
+    lo: 1.3552739350670557
+    hi: 2.005706564647059
+- given:
+    b: 0.5
+    se: 0.1
+  does_not_apply: 'a 90 % interval uses 1.645: lower limit 1.3986, not 1.3553'
+cites:
+  text: Hosmer DW, Lemeshow S, Sturdivant RX (2013). Applied Logistic Regression, 3rd ed. Wiley. Section 3.3 (dichotomous
+    independent variable) and Section 1.4 (confidence interval estimation)
+  quote: the endpoints of a 100(1 - alpha)% confidence interval for the odds ratio are exp[beta_1 +/- z_{1-alpha/2} x SE(beta_1)]

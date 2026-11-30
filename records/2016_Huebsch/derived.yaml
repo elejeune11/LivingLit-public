@@ -1,0 +1,218 @@
+record: 2016_Huebsch
+formula_library_version: 44
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+
+  # ---- percentages counted from parts (stated as "percent" / "percentage": a named operation)
+  TXT3_capture.capture_fraction:
+    item: TXT3_capture
+    group: uhm
+    measure: measure:beating_construct_fraction
+    formula: "p = a/b"
+    anchor: {quote: "about 80% of μHM (24 of 31 μHM tested) beat spontaneously and responded to field pacing", where: "Results, Organ Bath Physiology Testing of μHM"}
+    library: {formula: ratio_def, vars: {r: p, a: a, b: b}}
+    inputs:
+      a: {printed: "24", unit: "μHM", kind: constant, anchor: {quote: "about 80% of μHM (24 of 31 μHM tested) beat spontaneously and responded to field pacing", where: "Results, Organ Bath Physiology Testing of μHM"}}
+      b: {printed: "31", unit: "μHM", kind: constant, anchor: {quote: "about 80% of μHM (24 of 31 μHM tested) beat spontaneously and responded to field pacing", where: "Results, Organ Bath Physiology Testing of μHM"}}
+    output: TXT3_capture.values.capture_percent
+    note: "The percentage is printed as 'about 80%'; 24/31 is 77.4 %."
+
+  TXT2_yield.yield_fraction:
+    item: TXT2_yield
+    group: uhm
+    measure: measure:tissue_formation_fraction
+    formula: "p = a/b"
+    anchor: {quote: "approximately 60% of individual tissue-forming molds led to the formation of robust μHM", where: "Results, Physiology of μHM Analyzed In situ within Tissue Forming Stencils"}
+    library: {formula: ratio_def, vars: {r: p, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "number of molds per array that formed a robust μHM; not printed"}
+      b: {value: TXT2_yield.values.molds_per_array, kind: constant}
+    output: TXT2_yield.values.yield_percent
+    note: "The paper then states 'at least six technical replicates per array of 12' (0.6 x 12 = 7.2); 'six' is printed as an n, not a value, so it is not an input or output here. Whether 60 % is pooled over arrays or a mean of per-array fractions is not stated."
+    aggregation: not stated
+
+  F1C_long.longitudinal_fraction:
+    item: F1C_long
+    measure: measure:contraction_axis_fraction
+    formula: "p = a/b"
+    anchor: {quote: "increased the percentage of longitudinal motion vectors (within 0–25° of the longitudinal axis of the hole)", where: "Results, Generating Aligned, Uniaxially Contracting Cardiac Micro-muscles"}
+    library: {formula: ratio_def, vars: {r: p, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "motion vectors within 0–25° of the long axis"}
+      b: {not_stated: true, kind: per sample, note: "all motion vectors of the tissue"}
+    note: "No printed values (plotted means only, not read); the step is recorded for completeness."
+
+  F1C_trans.transverse_fraction:
+    item: F1C_trans
+    measure: measure:contraction_transverse_fraction
+    formula: "p = a/b"
+    anchor: {quote: "substantially diminishing the percentage of transverse motion vectors", where: "Results, Generating Aligned, Uniaxially Contracting Cardiac Micro-muscles"}
+    library: {formula: ratio_def, vars: {r: p, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "motion vectors between 65–90° of the long axis"}
+      b: {not_stated: true, kind: per sample, note: "all motion vectors of the tissue"}
+
+  F1F_long.longitudinal_fraction:
+    item: F1F_long
+    measure: measure:contraction_axis_fraction
+    formula: "p = a/b"
+    anchor: {quote: "Quantification of the percent of motion that is longitudinal versus transverse in the shaft and knob regions of μHM", where: "Fig. 1 legend"}
+    library: {formula: ratio_def, vars: {r: p, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "longitudinal motion vectors in the region"}
+      b: {not_stated: true, kind: per sample, note: "all motion vectors in the region"}
+
+  F1F_trans.transverse_fraction:
+    item: F1F_trans
+    measure: measure:contraction_transverse_fraction
+    formula: "p = a/b"
+    anchor: {quote: "Quantification of the percent of motion that is longitudinal versus transverse in the shaft and knob regions of μHM", where: "Fig. 1 legend"}
+    library: {formula: ratio_def, vars: {r: p, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "transverse motion vectors in the region"}
+      b: {not_stated: true, kind: per sample, note: "all motion vectors in the region"}
+
+  F1F_long.longitudinal_vs_transverse:
+    item: F1F_long
+    measure: measure:contraction_axis_fraction
+    formula: "d = x - x0"
+    anchor: "not stated"
+    library: {formula: difference_from_reference, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {item: F1F_long, kind: per sample}
+      x0: {item: F1F_trans, kind: per sample}
+    note: "The asterisks of Fig. 1f compare longitudinal with transverse motion of the same tissues (a paired comparison of two measures); the paper does not say whether the test was paired or what statistic it used (only 'student's t-test with Holm-Bonferoni correction')."
+    alternatives:
+      - {label: "ratio of the two measures", formula: "r = x/x0"}
+
+  F1E_area.area_fraction:
+    item: F1E_area
+    measure: measure:pattern_area_coverage
+    formula: "p = a/b"
+    anchor: {quote: "as measured by the relative area occupied by tissue within the cell-adhesive region of dogbone stencil patterns", where: "Fig. 1 legend"}
+    library: {formula: ratio_def, vars: {r: p, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "area within the knob occupied by tissue"}
+      b: {not_stated: true, kind: constant, note: "cell-adhesive area of the knob pattern (set by the stencil geometry)"}
+
+  F2J_aspect.aspect_ratio:
+    item: F2J_aspect
+    measure: measure:cell_aspect_ratio
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "The paper names 'aspect ratio' but not which lengths it divides (long axis over short axis, length over width, or an ellipse fit); the readings are of the ratio itself, not of its inputs."
+    alternatives:
+      - {label: "long axis over short axis (ratio_def)", formula: "r = a/b"}
+
+  # ---- the IC50 chain (Fig. 3g)
+  F3G_ic50.normalized_velocity:
+    item: F3G_ic50
+    measure: measure:contractile_velocity
+    formula: "r = v/v0"
+    anchor: {quote: "maximum contraction velocity, normalized to maximum contraction velocity in the same tissue before drug treatment", where: "Fig. 3 legend"}
+    library: {formula: ratio_def, vars: {r: r, a: v, b: v0}}
+    inputs:
+      v: {not_stated: true, kind: per sample, note: "maximum contraction velocity 30 minutes after each Verapamil dose"}
+      v0: {not_stated: true, kind: per sample, note: "maximum contraction velocity of the same tissue before drug treatment"}
+    note: "Plotted only (Fig. 3g not read); the input to the IC50 fit."
+
+  F3G_ic50.ic50_fit:
+    item: F3G_ic50
+    measure: measure:ic50
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "The IC50 is fitted to the normalised dose-response curve; the model (Hill or four-parameter logistic), its constraints and the software are not stated. A curve fit is beyond closed-form algebra."
+    inputs:
+      r: {derived: F3G_ic50.normalized_velocity, kind: per sample}
+
+  F3G_ic50.ic50_ratio:
+    item: F3G_ic50
+    measure: measure:ic50
+    formula: "r = a/b"
+    anchor: {quote: "μHM exhibited a substantially higher IC50 value for Verapamil (higher by more than a factor of 10) as compared", where: "Results, Physiology of μHM Analyzed In situ within Tissue Forming Stencils"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {value: F3G_ic50.values.ic50_uhm_text, part: mean, kind: constant}
+      b: {value: F3G_ic50.values.ic50_mono_text, kind: constant}
+    output: F3G_ic50.values.ic50_ratio
+    note: "The paper prints a relation ('more than a factor of 10'), recorded as a ratio of 10: a lower bound, not a point value. 543/50 = 10.9 satisfies it."
+    alternatives:
+      - {label: "monolayer IC50 from Table 1 (~60 nM): 543/60 = 9.1, below the stated factor of 10", formula: "r = a/b"}
+
+  # ---- organ bath (Fig. 4)
+  TXT3_area.cross_section:
+    item: TXT3_area
+    group: uhm
+    measure: measure:tissue_cross_sectional_area
+    formula: "A = pi*d**2/4"
+    anchor: {quote: "based on measurement of the tissue diameter and assuming tissues are cylindrically symmetrical", where: "Results, Organ Bath Physiology Testing of μHM"}
+    library: {formula: circular_cross_section_area, vars: {A: A, d: d}}
+    inputs:
+      d: {not_stated: true, kind: per sample, note: "measured tissue diameter; how and where it was measured is not stated"}
+    note: "Only the 7500 μm2 threshold is printed, and it is a selection criterion, not a computed area, so no output is named. A threshold of 7500 μm2 corresponds to a diameter of about 98 μm."
+
+  F4F_dose.twitch_stress:
+    item: F4F_dose
+    measure: measure:twitch_stress
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "The panel's axis is recorded as twitch stress, but the legend calls it 'Twitch force' and no text states a division by area; the force and area used are not stated."
+    inputs:
+      A: {derived: TXT3_area.cross_section, kind: per sample}
+    alternatives:
+      - {label: "stress_def: twitch force over the cross-sectional area from the tissue diameter (circular_cross_section_area)", formula: "s = F/A"}
+
+  F4CD_starling.relative_force:
+    item: F4CD_starling
+    group: uhm
+    measure: measure:relative_twitch_force
+    formula: "r = F/Fmax"
+    anchor: {quote: "wherein the force and length for each μHM are normalized to one", where: "Results, Organ Bath Physiology Testing of μHM"}
+    library: {formula: ratio_def, vars: {r: r, a: F, b: Fmax}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: "twitch force at each length"}
+      Fmax: {not_stated: true, kind: per sample, note: "maximum twitch force of the same μHM"}
+    aggregation: mean of per-sample
+    note: "Plotted only; the normalisation is per tissue ('for each μHM'). Tissue length is normalised the same way (L/Lmax)."
+
+  F4E_calcium.relative_force:
+    item: F4E_calcium
+    group: uhm
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "The force is plotted as relative twitch force, but the reference it is normalised to (maximum force, force at the highest Ca2+, or another) is not stated."
+
+  F4E_calcium.ec50_fit:
+    item: F4E_calcium
+    group: uhm
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "The EC50 (printed 1 mM, 'near 1 mM') is read from a calcium dose-response curve; the fit model and software are not stated. A curve fit is beyond closed-form algebra."
+    inputs:
+      r: {derived: F4E_calcium.relative_force, kind: per sample}
+    output: F4E_calcium.values.ec50_legend
+
+assumptions:
+  TXT3_area.cross_section:
+    model: circular_cross_section_area
+    assumptions:
+      circular cross-section:
+        reported: {quote: "assuming tissues are cylindrically symmetrical"}
+      uniform diameter along the length:
+        reported: not stated
+
+bounds:
+  - {item: TXT3_capture, value: TXT3_capture.values.capture_percent, formula: fraction_bounds}
+  - {item: TXT2_yield, value: TXT2_yield.values.yield_percent, formula: fraction_bounds}
+  - {item: S1_purity, value: S1_purity.values.tnnt2_d15, formula: fraction_bounds}
+  - {item: S1_purity, value: S1_purity.values.tnnt2_d27, formula: fraction_bounds}
+  - {item: S1_cd90, value: S1_cd90.values.cd90_figure, formula: fraction_bounds}
+  - {item: S1_cd34, value: S1_cd34.values.cd34_figure, formula: fraction_bounds}
+  - {item: S1_cd105, value: S1_cd105.values.cd105_figure, formula: fraction_bounds}
+  - {item: S1_cd31, value: S1_cd31.values.cd31_figure, formula: fraction_bounds}
+  - {item: S1_calponin, value: S1_calponin.values.calponin_text, formula: fraction_bounds}
+  - {item: S3_facs, value: S3_facs.values.quadrant_nodrug, formula: fraction_bounds}
+  - {item: S3_facs, value: S3_facs.values.quadrant_dox, formula: fraction_bounds}
+
+proposals: []

@@ -1,0 +1,40 @@
+# Written by code from changes.yaml (version 50); never edited.
+formula: difference_over_quantity
+kind: derived
+statement: A difference of two values divided by a third quantity, r = (x1 - x2)/y (e.g. a current amplitude taken as peak
+  minus end current, normalised to cell capacitance).
+equations:
+- r = (x1 - x2)/y
+variables:
+  r: D/D2
+  x1: D
+  x2: D
+  y: D2
+  p: D
+assumes:
+- p = x1 - x2
+uses:
+- formula: ratio_def
+  subs:
+    r: r
+    a: p
+    b: y
+does_not_apply: x1 - x2/y without the difference bracketed, or a difference of two ratios
+tests:
+- given:
+    x1: 5.0
+    x2: 3.0
+    y: 4.0
+  expect:
+    r: 0.5
+- given:
+    x1: -400.0
+    x2: -10.0
+    y: 25.0
+  expect:
+    r: -15.6
+- given:
+    x1: 5.0
+    x2: 3.0
+    y: 4.0
+  does_not_apply: 'peak alone divided by y: 1.25, not 0.5'

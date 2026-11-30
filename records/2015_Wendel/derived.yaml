@@ -1,0 +1,252 @@
+# Formula agent, instructions formulas_v3, 2026-11-25
+record: 2015_Wendel
+formula_library_version: 95
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F2ef_force_per_cm.force_lo:
+    item: F2ef_force_per_cm
+    measure: twitch force per input cardiomyocyte
+    formula: "fpc = F/N"
+    anchor:
+      quote: force generated normalized to the number of cardiomyocytes seeded into gels
+      where: Fig. 2 legend
+    library: {formula: ratio_def, vars: {r: fpc, a: F, b: N}}
+    inputs:
+      F: {value: F2ef_force.values.force_lo, kind: per sample}
+      N:
+        printed: 2.2 × 10^6
+        unit: input CMs
+        anchor:
+          quote: Aligned patches containing both cardiomyocytes and pericytes (CM+PC) were constructed by mixing
+          where: Methods, Construction and Culture of Patches
+        kind: constant
+        note: 2.2 × 10^6 purified CMs per patch, as printed in the same sentence.
+    output: F2ef_force_per_cm.values.force_lo
+    output_unit: nN
+    aggregation: not stated
+    note: The low end of the printed range (0.35 mN) over 0.5–1.5 Hz; N is one constant, so mean of per-sample and of means agree.
+  F2ef_force_per_cm.force_hi:
+    item: F2ef_force_per_cm
+    measure: twitch force per input cardiomyocyte
+    formula: "fpc = F/N"
+    anchor:
+      quote: force generated normalized to the number of cardiomyocytes seeded into gels
+      where: Fig. 2 legend
+    library: {formula: ratio_def, vars: {r: fpc, a: F, b: N}}
+    inputs:
+      F: {value: F2ef_force.values.force_hi, kind: per sample}
+      N:
+        printed: 2.2 × 10^6
+        unit: input CMs
+        anchor:
+          quote: Aligned patches containing both cardiomyocytes and pericytes (CM+PC) were constructed by mixing
+          where: Methods, Construction and Culture of Patches
+        kind: constant
+    output: F2ef_force_per_cm.values.force_hi
+    output_unit: nN
+    aggregation: not stated
+    note: The high end of the printed range (0.46 mN).
+  F2ad_cm_density.density:
+    item: F2ad_cm_density
+    group: cmpc
+    measure: cardiomyocyte cross-sectional density
+    formula: "cm = tot*f"
+    anchor:
+      quote: The CM cross-sectional density was thus
+      where: Results, In Vitro Characterization of Patches
+    library: {formula: ratio_def, vars: {r: f, a: cm, b: tot}}
+    inputs:
+      tot: {value: F2ad_cell_density.values.density, kind: per sample}
+      f: {value: F2ad_cm_fraction.values.fraction_text, kind: per sample}
+    output: F2ad_cm_density.values.density
+    aggregation: not stated
+    note: '"thus" after the CM fraction and the total density; whether each section''s product was averaged or the means multiplied is not stated.'
+  F2ad_pc_density.density_cmpc:
+    item: F2ad_pc_density
+    group: cmpc
+    measure: pericyte cross-sectional density
+    formula: not stated
+    anchor: not stated
+    no_formula: The paper gives the PC density in CM+PC patches without saying how it was built; by analogy with the CM density it may be the PC fraction times the total density (alternative).
+    inputs:
+      tot: {value: F2ad_cell_density.values.density, kind: per sample}
+      f: {value: F2ad_pc_fraction.values.fraction_text, kind: per sample}
+    output: F2ad_pc_density.values.density_cmpc
+    alternatives:
+    - label: PC fraction times total cell density (as for the CM density)
+      formula: "pc = tot*f"
+  F2ad_nonCM_fraction.fraction_text:
+    item: F2ad_nonCM_fraction
+    group: cmpc
+    measure: noncardiomyocyte fraction
+    formula: "n = 1 - c - p"
+    anchor:
+      quote: the remaining 12.0%
+      where: Results, In Vitro Characterization of Patches
+    library: {formula: remainder_of_three_fractions, vars: {r: n, a: c, b: p}}
+    inputs:
+      c: {value: F2ad_cm_fraction.values.fraction_text, kind: per sample}
+      p: {value: F2ad_pc_fraction.values.fraction_text, kind: per sample}
+    output: F2ad_nonCM_fraction.values.fraction_text
+    aggregation: not stated
+    note: Linear in its inputs, so the mean of per-sample remainders equals the remainder of the means.
+  F2ad_nonCM_fraction.fraction_discussion:
+    item: F2ad_nonCM_fraction
+    group: cmpc
+    measure: noncardiomyocyte fraction
+    formula: "n = 1 - c - p"
+    anchor:
+      quote: the remaining 12.0%
+      where: Results, In Vitro Characterization of Patches
+    library: {formula: remainder_of_three_fractions, vars: {r: n, a: c, b: p}}
+    inputs:
+      c: {value: F2ad_cm_fraction.values.fraction_text, kind: per sample}
+      p: {value: F2ad_pc_fraction.values.fraction_text, kind: per sample}
+    output: F2ad_nonCM_fraction.values.fraction_discussion
+    aggregation: not stated
+    note: The Discussion's 12% for the same remainder.
+  F2ad_cm_fraction.fraction_text:
+    item: F2ad_cm_fraction
+    group: cmpc
+    measure: cardiomyocyte fraction
+    formula: "f = k/n"
+    anchor:
+      quote: CMs (cTnT+ cells) constituted 79.2%
+      where: Results, In Vitro Characterization of Patches
+    library: {formula: ratio_def, vars: {r: f, a: k, b: n}}
+    inputs:
+      k: {not_stated: true, kind: per sample, note: cTnT+ cell count}
+      n: {not_stated: true, kind: per sample, note: total cell number}
+    output: F2ad_cm_fraction.values.fraction_text
+    aggregation: not stated
+    note: '"of the total cell number"; counts are in supplemental online Table 2, not in the folder.'
+  F2ad_pc_fraction.fraction_text:
+    item: F2ad_pc_fraction
+    group: cmpc
+    measure: pericyte fraction
+    formula: "f = k/n"
+    anchor:
+      quote: of the cells being PCs (GFP+)
+      where: Results, In Vitro Characterization of Patches
+    library: {formula: ratio_def, vars: {r: f, a: k, b: n}}
+    inputs:
+      k: {not_stated: true, kind: per sample, note: GFP+ cell count}
+      n: {not_stated: true, kind: per sample, note: total cell number}
+    output: F2ad_pc_fraction.values.fraction_text
+    aggregation: not stated
+  F6_ki67.ki67:
+    item: F6_ki67
+    group: cmpc_4
+    measure: Ki-67+ fraction of donor cardiomyocytes
+    formula: "f = k/n"
+    anchor:
+      quote: of imaged donor CMs stained positive for Ki-67 (Fig. 6F)
+      where: Results, Patch Engraftment
+    library: {formula: ratio_def, vars: {r: f, a: k, b: n}}
+    inputs:
+      k: {not_stated: true, kind: per sample, note: Ki-67+ donor CMs}
+      n: {not_stated: true, kind: per sample, note: imaged donor CMs}
+    output: F6_ki67.values.ki67
+    aggregation: not stated
+  F6_ctnt_nuclei.increase_text:
+    item: F6_ctnt_nuclei
+    measure: number of cTnT+ nuclei in the patch
+    formula: "d = (N4 - N0)/N0"
+    anchor:
+      quote: the number of cTnT+ nuclei in the engrafted patches had increased twofold (102.9% increase)
+      where: Results, Patch Engraftment
+    library: {formula: relative_change, vars: {d: d, x: N4, x0: N0}}
+    inputs:
+      N4: {not_stated: true, kind: not stated, note: cTnT+ nuclei after 4 weeks; how counted is not stated beyond 'assuming no lateral contraction of the patches'}
+      N0: {not_stated: true, kind: not stated, note: cTnT+ nuclei at implantation}
+    output: F6_ctnt_nuclei.values.increase_text
+    aggregation: not stated
+  F6_ctnt_nuclei.fold_text:
+    item: F6_ctnt_nuclei
+    measure: number of cTnT+ nuclei in the patch
+    formula: "r = d + 1"
+    anchor:
+      quote: the number of cTnT+ nuclei in the engrafted patches had increased twofold (102.9% increase)
+      where: Results, Patch Engraftment
+    library: {formula: relative_change_from_ratio, vars: {d: d, r: r}}
+    inputs:
+      d: {value: F6_ctnt_nuclei.values.increase_text, kind: constant}
+    output: F6_ctnt_nuclei.values.fold_text
+    note: '"twofold" printed as a word; 102.9% increase is a ratio of 2.029.'
+  F5_infarct_cmpc_vs_mi.infarct_cmpc_text:
+    item: F5_infarct_cmpc_vs_mi
+    group: cmpc
+    measure: infarct size
+    formula: "I = s/w"
+    anchor:
+      quote: as the percentage of the surface area of the left ventricular anterior wall occupied by scar
+      where: Methods, Histology and Immunohistochemistry
+    library: {formula: ratio_def, vars: {r: I, a: s, b: w}}
+    inputs:
+      s: {not_stated: true, kind: per sample, note: scar area}
+      w: {not_stated: true, kind: per sample, note: LV anterior wall area}
+    output: F5_infarct_cmpc_vs_mi.values.infarct_cmpc_text
+    aggregation: mean of per-sample
+    note: Each heart's value is the average of three sections, then averaged over rats ("For each heart, the infarct size was averaged from three areas of the heart").
+  F5_infarct_cmpc_vs_mi.infarct_mi_text:
+    item: F5_infarct_cmpc_vs_mi
+    group: mi
+    measure: infarct size
+    formula: "I = s/w"
+    anchor:
+      quote: as the percentage of the surface area of the left ventricular anterior wall occupied by scar
+      where: Methods, Histology and Immunohistochemistry
+    library: {formula: ratio_def, vars: {r: I, a: s, b: w}}
+    inputs:
+      s: {not_stated: true, kind: per sample, note: scar area}
+      w: {not_stated: true, kind: per sample, note: LV anterior wall area}
+    output: F5_infarct_cmpc_vs_mi.values.infarct_mi_text
+    aggregation: mean of per-sample
+  F5_infarct_pc_vs_mi.infarct_pc_text:
+    item: F5_infarct_pc_vs_mi
+    group: pc
+    measure: infarct size
+    formula: "I = s/w"
+    anchor:
+      quote: as the percentage of the surface area of the left ventricular anterior wall occupied by scar
+      where: Methods, Histology and Immunohistochemistry
+    library: {formula: ratio_def, vars: {r: I, a: s, b: w}}
+    inputs:
+      s: {not_stated: true, kind: per sample, note: scar area}
+      w: {not_stated: true, kind: per sample, note: LV anterior wall area}
+    output: F5_infarct_pc_vs_mi.values.infarct_pc_text
+    aggregation: mean of per-sample
+assumptions: {}
+bounds:
+- {item: F2ad_cm_fraction, value: F2ad_cm_fraction.values.fraction_text, formula: fraction_bounds}
+- {item: F2ad_pc_fraction, value: F2ad_pc_fraction.values.fraction_text, formula: fraction_bounds}
+- {item: F2ad_nonCM_fraction, value: F2ad_nonCM_fraction.values.fraction_text, formula: fraction_bounds}
+- {item: F2ad_nonCM_fraction, value: F2ad_nonCM_fraction.values.fraction_discussion, formula: fraction_bounds}
+- {item: F6_ki67, value: F6_ki67.values.ki67, formula: fraction_bounds}
+- {item: F5_infarct_cmpc_vs_mi, value: F5_infarct_cmpc_vs_mi.values.infarct_cmpc_text, formula: fraction_bounds}
+- {item: F5_infarct_cmpc_vs_mi, value: F5_infarct_cmpc_vs_mi.values.infarct_cmpc_min, formula: fraction_bounds}
+- {item: F5_infarct_cmpc_vs_mi, value: F5_infarct_cmpc_vs_mi.values.infarct_cmpc_max, formula: fraction_bounds}
+- {item: F5_infarct_cmpc_vs_mi, value: F5_infarct_cmpc_vs_mi.values.infarct_cmpc_median, formula: fraction_bounds}
+- {item: F5_infarct_cmpc_vs_mi, value: F5_infarct_cmpc_vs_mi.values.infarct_mi_text, formula: fraction_bounds}
+- {item: F5_infarct_cmpc_vs_mi, value: F5_infarct_cmpc_vs_mi.values.infarct_mi_min, formula: fraction_bounds}
+- {item: F5_infarct_cmpc_vs_mi, value: F5_infarct_cmpc_vs_mi.values.infarct_mi_max, formula: fraction_bounds}
+- {item: F5_infarct_cmpc_vs_mi, value: F5_infarct_cmpc_vs_mi.values.infarct_mi_median, formula: fraction_bounds}
+- {item: F5_infarct_pc_vs_mi, value: F5_infarct_pc_vs_mi.values.infarct_pc_text, formula: fraction_bounds}
+- {item: F5_infarct_pc_vs_mi, value: F5_infarct_pc_vs_mi.values.infarct_pc_min, formula: fraction_bounds}
+- {item: F5_infarct_pc_vs_mi, value: F5_infarct_pc_vs_mi.values.infarct_pc_max, formula: fraction_bounds}
+- {item: F5_infarct_pc_vs_mi, value: F5_infarct_pc_vs_mi.values.infarct_pc_median, formula: fraction_bounds}
+proposals:
+- formula: remainder_of_three_fractions
+  kind: derived
+  statement: When a whole is split into three exclusive parts, the fraction in the third part is one minus the fractions in the other two.
+  equations: [r = 1 - a - b]
+  variables: {r: dimensionless, a: dimensionless, b: dimensionless, t: dimensionless}
+  assumes: [t = 1]
+  uses:
+  - {formula: sum_of_three_parts, subs: {t: t, a: a, b: b, c: r}}
+  does_not_apply: categories that overlap (a cell counted in two), more than three categories, or fractions of different wholes
+  tests:
+  - {given: {a: 0.792, b: 0.088, t: 1.0}, expect: {r: 0.12}}
+  - {given: {a: 0.5, b: 0.3, t: 1.0}, does_not_apply: 'four categories (0.5, 0.3, 0.15, 0.05): the third is 0.15, not 0.2'}

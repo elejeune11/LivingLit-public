@@ -1,0 +1,429 @@
+record: 2018_Oleaga
+formula_library_version: 86
+agent:
+  model: llm
+  instructions: formulas_v3
+
+# No data.yaml or readings.yaml exist for this paper: every group value behind a printed percentage sits in a figure
+# that was not read, so most inputs are not_stated and code can check formulas, dimensions and bounds, not numbers.
+
+derived:
+  # ------------------------------------------------------------------ F2 (static co-culture)
+  F2C_beat_frequency.bf_increase:
+    item: F2C_beat_frequency
+    measure: spontaneous beat frequency
+    formula: "d = (f_cc - f_mc)/f_mc"
+    anchor: {quote: "in the mono-culture condition, and increased (18%) in the presence of the hepatocytes", where: "Results 3.1"}
+    library: {formula: relative_change, vars: {d: d, x: f_cc, x0: f_mc}}
+    inputs:
+      f_cc: {not_stated: true, kind: per sample, note: "co-culture beat frequency, plotted over 14 days in Fig. 2C (not read)"}
+      f_mc: {not_stated: true, kind: not stated, note: "mono-culture beat frequency, Fig. 2C (not read)"}
+    output: F2C_beat_frequency.values.bf_increase
+    aggregation: not stated
+    alternatives:
+      - label: "over the 14 days"
+        note: "the day (or days) the 18% refers to is not stated; it may be an average over the 14 days of Fig. 2C"
+    note: "each group's beat frequency is itself built from timed intervals ('timing the period required to complete ten contractions and dividing by the number of intervals'); no absolute frequency is printed"
+
+  # ------------------------------------------------------------------ F3 (heart-liver system, no drug)
+  F3C_cv_hepatocytes.cv_decrease:
+    item: F3C_cv_hepatocytes
+    measure: conduction velocity
+    formula: "dv = v_h - v_hl"
+    anchor: {quote: "Only the cardiac conduction velocity showed a maximum of 0.05 m/s decrease at day 6 in the presence of hepatocytes", where: "Results 3.2"}
+    library: {formula: difference_from_reference, vars: {d: dv, x: v_h, x0: v_hl}}
+    inputs:
+      v_h: {not_stated: true, kind: not stated, note: "conduction velocity without hepatocytes at day 6, Fig. 3C (not read)"}
+      v_hl: {not_stated: true, kind: not stated, note: "conduction velocity with hepatocytes at day 6, Fig. 3C (not read)"}
+    output: F3C_cv_hepatocytes.values.cv_decrease
+    aggregation: of means
+    note: "a decrease, so written as the value without hepatocytes minus the value with them; 'maximum' means the largest daily difference over days 4 to 7"
+  F3C_cv_hepatocytes.cv_reduction_text:
+    item: F3C_cv_hepatocytes
+    measure: conduction velocity
+    formula: "s = (v_h - v_hl)/v_h"
+    anchor: {quote: "Only the cardiac conduction velocity showed a maximum of 0.05 m/s decrease at day 6 in the presence of hepatocytes (24.57 ± 4.75% reduction)", where: "Results 3.2"}
+    library: {formula: relative_decrease, vars: {s: s, x: v_hl, x0: v_h}}
+    inputs:
+      v_hl: {not_stated: true, kind: per sample, note: "conduction velocity with hepatocytes at day 6, Fig. 3C (not read)"}
+      v_h: {not_stated: true, kind: not stated, note: "conduction velocity without hepatocytes at day 6, Fig. 3C (not read)"}
+    output: F3C_cv_hepatocytes.values.cv_reduction_text
+    aggregation: not stated
+    alternatives:
+      - label: "relative to day 4"
+        note: "Methods present MEA changes over time relative to day 4; the reduction may be of day-4-normalised values"
+  F3C_cv_hepatocytes.cv_reduction_discussion:
+    item: F3C_cv_hepatocytes
+    measure: conduction velocity
+    formula: "s = (v_h - v_hl)/v_h"
+    anchor: {quote: "except for conduction velocity (24.6 ± 6.3% average reduction, p = 0.0006)", where: Discussion}
+    library: {formula: relative_decrease, vars: {s: s, x: v_hl, x0: v_h}}
+    inputs:
+      v_hl: {not_stated: true, kind: per sample, note: "conduction velocity with hepatocytes, days 4 to 7, Fig. 3C (not read)"}
+      v_h: {not_stated: true, kind: not stated, note: "conduction velocity without hepatocytes, days 4 to 7, Fig. 3C (not read)"}
+    output: F3C_cv_hepatocytes.values.cv_reduction_discussion
+    aggregation: not stated
+    alternatives:
+      - label: "average over days"
+        note: "'average reduction': the mean over the days of the daily reductions, or the reduction of the mean over days; not stated"
+  F3C_force_hepatocytes.force_from_detector_voltage:
+    item: F3C_force_hepatocytes
+    measure: contractile force
+    formula: "not stated"
+    anchor: {quote: "are directly related to force via Stoney's equation as described previously [64]", where: "Methods, 2.9 Force measurements"}
+    no_formula: "force from detector voltage via Stoney's equation is stated only by citation [64]; the paper prints force as detector voltage (μV), so no printed value is produced by it"
+    inputs:
+      V: {not_stated: true, kind: per sample, note: "amplitude of the laser detection system's voltage output"}
+      stoney: {by_reference: {citation: ref64, anchor: {quote: "are directly related to force via Stoney's equation as described previously [64]", where: "Methods, 2.9 Force measurements"}}, kind: constant}
+  F3D_cyp1a1.activity_hl:
+    item: F3D_cyp1a1
+    measure: cytochrome p450 1A1 activity
+    formula: "a = L/(t*N)"
+    anchor: {quote: "CYP activities are presented as pmol D-Luciferin produced per hour by 1 × 106 hepatocytes", where: "Methods, 2.6"}
+    library: {formula: ratio_to_product, vars: {q: a, m: L, t: t, x: N}}
+    inputs:
+      L: {not_stated: true, kind: per sample, note: "D-luciferin produced (pmol)"}
+      t: {not_stated: true, kind: constant, note: "incubation time with the luciferin substrate; the kit protocol is by citation [25]"}
+      N: {not_stated: true, kind: per sample, note: "hepatocyte count, in units of 10^6 cells"}
+    output: F3D_cyp1a1.values.cyp1a1_hl
+    aggregation: not stated
+  F3D_cyp3a4.activity_hl:
+    item: F3D_cyp3a4
+    measure: cytochrome p450 3A4 activity
+    formula: "a = L/(t*N)"
+    anchor: {quote: "CYP activities are presented as pmol D-Luciferin produced per hour by 1 × 106 hepatocytes", where: "Methods, 2.6"}
+    library: {formula: ratio_to_product, vars: {q: a, m: L, t: t, x: N}}
+    inputs:
+      L: {not_stated: true, kind: per sample, note: "D-luciferin produced (pmol)"}
+      t: {not_stated: true, kind: constant, note: "incubation time with the luciferin substrate; the kit protocol is by citation [25]"}
+      N: {not_stated: true, kind: per sample, note: "hepatocyte count, in units of 10^6 cells"}
+    output: F3D_cyp3a4.values.cyp3a4_hl
+    aggregation: not stated
+
+  # ------------------------------------------------------------------ F5A (static dose-response, terfenadine / fexofenadine)
+  F5A_bf_ter1.bf_decrease_text:
+    item: F5A_bf_ter1
+    measure: spontaneous beat frequency
+    formula: "s = (f0 - f)/f0"
+    anchor: {quote: "with a strong effect in contractile activity observed at 1 μM (80.0 ± 8.4% decrease in beat frequency)", where: "Results 3.3"}
+    library: {formula: relative_decrease, vars: {s: s, x: f, x0: f0}}
+    inputs:
+      f: {not_stated: true, kind: per sample, note: "beat frequency at 1 μM terfenadine, Fig. 5A (not read)"}
+      f0: {not_stated: true, kind: not stated, note: "beat frequency of the control (ctrl_d), Fig. 5A (not read)"}
+    output: F5A_bf_ter1.values.bf_decrease_text
+    aggregation: not stated
+  F5A_bf_ter1.bf_decrease_discussion:
+    item: F5A_bf_ter1
+    measure: spontaneous beat frequency
+    formula: "s = (f0 - f)/f0"
+    anchor: {quote: "(80% of beat frequency reduction at 1 μM)", where: Discussion}
+    library: {formula: relative_decrease, vars: {s: s, x: f, x0: f0}}
+    inputs:
+      f: {not_stated: true, kind: per sample, note: "beat frequency at 1 μM terfenadine, Fig. 5A (not read)"}
+      f0: {not_stated: true, kind: not stated, note: "beat frequency of the control (ctrl_d)"}
+    output: F5A_bf_ter1.values.bf_decrease_discussion
+    aggregation: not stated
+  F5A_viability_ter5.viab_decrease:
+    item: F5A_viability_ter5
+    measure: cell viability
+    formula: "s = (y0 - y)/y0"
+    anchor: {quote: "while cell viability was not affected until higher concentrations (20.6 ± 12.6% at 5 μM and 44.7 ± 11.9% at 10 μM)", where: "Results 3.3"}
+    library: {formula: relative_decrease, vars: {s: s, x: y, x0: y0}}
+    inputs:
+      y: {not_stated: true, kind: per sample, note: "MTT signal at 5 μM terfenadine, Fig. 5A (not read)"}
+      y0: {not_stated: true, kind: not stated, note: "MTT signal of the control (untreated or vehicle)"}
+    output: F5A_viability_ter5.values.viab_decrease
+    aggregation: not stated
+    alternatives:
+      - label: "percentage points"
+        formula: "s = 1 - y/y0"
+        note: "same value; listed because viability is 'presented relative to the control', so the drop may be read off a % of control axis"
+  F5A_viability_ter10.viab_decrease_text:
+    item: F5A_viability_ter10
+    measure: cell viability
+    formula: "s = (y0 - y)/y0"
+    anchor: {quote: "while cell viability was not affected until higher concentrations (20.6 ± 12.6% at 5 μM and 44.7 ± 11.9% at 10 μM)", where: "Results 3.3"}
+    library: {formula: relative_decrease, vars: {s: s, x: y, x0: y0}}
+    inputs:
+      y: {not_stated: true, kind: per sample, note: "MTT signal at 10 μM terfenadine, Fig. 5A (not read)"}
+      y0: {not_stated: true, kind: not stated, note: "MTT signal of the control (untreated or vehicle)"}
+    output: F5A_viability_ter10.values.viab_decrease_text
+    aggregation: not stated
+  F5A_viability_ter10.viab_decrease_discussion:
+    item: F5A_viability_ter10
+    measure: cell viability
+    formula: "s = (y0 - y)/y0"
+    anchor: {quote: "and viability (50% of cell death at 10 μM)", where: Discussion}
+    library: {formula: relative_decrease, vars: {s: s, x: y, x0: y0}}
+    inputs:
+      y: {not_stated: true, kind: per sample, note: "MTT signal at 10 μM terfenadine"}
+      y0: {not_stated: true, kind: not stated, note: "MTT signal of the control"}
+    output: F5A_viability_ter10.values.viab_decrease_discussion
+    aggregation: not stated
+    note: "'cell death' is read as the viability loss relative to the control, the same quantity as the results' 44.7 ± 11.9%"
+  F5A_function_fex.within_control:
+    item: F5A_function_fex
+    measure: spontaneous beat frequency
+    formula: "not stated"
+    anchor: {quote: "with functional parameters remaining within 18% of the control", where: "Results 3.3"}
+    no_formula: "the printed 18% is an upper bound on the absolute relative change from control ('within'), not the value of a formula; no library entry states a bound on |x - x0|/x0"
+    inputs:
+      f: {not_stated: true, kind: per sample, note: "functional parameters at 1–10 μM fexofenadine, Fig. 5A right (not read)"}
+      f0: {not_stated: true, kind: not stated, note: "control"}
+  F5A_viability_fex.viab_decrease_bound:
+    item: F5A_viability_fex
+    measure: cell viability
+    formula: "not stated"
+    anchor: {quote: "and cell viability decreasing by less than 19% (Fig. 5, A, right)", where: "Results 3.3"}
+    no_formula: "the printed 19% is an upper bound on the relative decrease ('less than'), not the value of a formula"
+    inputs:
+      y: {not_stated: true, kind: per sample, note: "MTT signal at 1–10 μM fexofenadine, Fig. 5A right (not read)"}
+      y0: {not_stated: true, kind: not stated, note: "MTT signal of the control"}
+
+  # ------------------------------------------------------------------ F6 (heart-liver system, cyclophosphamide 9 mM)
+  F6A_cv_hl.cv_reduction:
+    item: F6A_cv_hl
+    measure: conduction velocity
+    formula: "s = (c - x)/c"
+    anchor: {quote: "and contractile force were strongly reduced by 62.2 ± 21.7%, 93.2 ± 6.6% and 80.8 ± 10.1%, respectively within the first 24 h", where: "Results 3.4"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "conduction velocity of hl_cp at 24 h, relative to its day-4 value ('Changes over time are presented as values relative to measurements taken on day 4'), Fig. 6A (not read)"}
+      c: {not_stated: true, kind: not stated, note: "conduction velocity of hl_ctrl at 24 h, relative to its day-4 value, Fig. 6A (not read)"}
+    output: F6A_cv_hl.values.cv_reduction
+    aggregation: not stated
+    alternatives: &norm_alts
+      - label: "own baseline"
+        formula: "s = 1 - x"
+        note: "drop of the drug group's day-4-normalised value from 1, without the control"
+      - label: "percentage points"
+        formula: "s = c - x"
+        note: "difference of the two day-4-normalised values, in percentage points of the day-4 value"
+  F6B_bf_hl.bf_reduction:
+    item: F6B_bf_hl
+    measure: spontaneous beat frequency
+    formula: "s = (c - x)/c"
+    anchor: {quote: "and contractile force were strongly reduced by 62.2 ± 21.7%, 93.2 ± 6.6% and 80.8 ± 10.1%, respectively within the first 24 h", where: "Results 3.4"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "beat frequency of hl_cp at 24 h relative to its day-4 value, Fig. 6B (not read)"}
+      c: {not_stated: true, kind: not stated, note: "beat frequency of hl_ctrl at 24 h relative to its day-4 value, Fig. 6B (not read)"}
+    output: F6B_bf_hl.values.bf_reduction
+    aggregation: not stated
+    alternatives: *norm_alts
+  F6D_force_hl_24h.force_reduction:
+    item: F6D_force_hl_24h
+    measure: contractile force
+    formula: "s = (c - x)/c"
+    anchor: {quote: "and contractile force were strongly reduced by 62.2 ± 21.7%, 93.2 ± 6.6% and 80.8 ± 10.1%, respectively within the first 24 h", where: "Results 3.4"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "force of hl_cp at 24 h 'normalized to the contractile force on day 4', Fig. 6D (not read)"}
+      c: {not_stated: true, kind: not stated, note: "force of hl_ctrl at 24 h normalised to day 4, Fig. 6D (not read)"}
+    output: F6D_force_hl_24h.values.force_reduction
+    aggregation: not stated
+    alternatives: *norm_alts
+  F6D_force_h_24h.force_reduction:
+    item: F6D_force_h_24h
+    measure: contractile force
+    formula: "s = (c - x)/c"
+    anchor: {quote: "9 mM with a 61.2 ± 18.4% decrease (Fig. 6, D)", where: "Results 3.4"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "force of h_cp at 24 h normalised to day 4, Fig. 6D (not read)"}
+      c: {not_stated: true, kind: not stated, note: "force of h_ctrl at 24 h normalised to day 4, Fig. 6D (not read)"}
+    output: F6D_force_h_24h.values.force_reduction
+    aggregation: not stated
+    alternatives: *norm_alts
+  F6D_force_hl_72h.force_reduction_72h:
+    item: F6D_force_hl_72h
+    measure: contractile force
+    formula: "s = (c - x)/c"
+    anchor: {quote: "the contractile force remained compromised with 50.4 ± 9.3% de-", where: "Results 3.4"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "force of hl_cp at 72 h normalised to day 4, Fig. 6D (not read)"}
+      c: {not_stated: true, kind: not stated, note: "force of hl_ctrl at 72 h normalised to day 4, Fig. 6D (not read)"}
+    output: F6D_force_hl_72h.values.force_reduction_72h
+    aggregation: not stated
+    alternatives: *norm_alts
+  F6C_misi_hl.misi_increase_text:
+    item: F6C_misi_hl
+    measure: mISI
+    formula: "d = (x - c)/c"
+    anchor: {quote: "An increase in the mISI of 71.3 ± 39.3% was also observed (Fig. 6, C), indicating a QT-interval prolongation.", where: "Results 3.4"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "mISI of hl_cp at 24 h relative to its day-4 value, Fig. 6C (not read)"}
+      c: {not_stated: true, kind: not stated, note: "mISI of hl_ctrl at 24 h relative to its day-4 value, Fig. 6C (not read)"}
+    output: F6C_misi_hl.values.misi_increase_text
+    aggregation: not stated
+    alternatives: &norm_alts_up
+      - label: "own baseline"
+        formula: "d = x - 1"
+        note: "rise of the drug group's day-4-normalised value above 1, without the control"
+      - label: "percentage points"
+        formula: "d = x - c"
+        note: "difference of the two day-4-normalised values, in percentage points of the day-4 value"
+  F6C_misi_hl.misi_increase_discussion:
+    item: F6C_misi_hl
+    measure: mISI
+    formula: "d = (x - c)/c"
+    anchor: {quote: "together with a prolongation of the QT-interval of 71%", where: Discussion}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "mISI of hl_cp at 24 h relative to its day-4 value"}
+      c: {not_stated: true, kind: not stated, note: "mISI of hl_ctrl at 24 h relative to its day-4 value"}
+    output: F6C_misi_hl.values.misi_increase_discussion
+    aggregation: not stated
+    alternatives: *norm_alts_up
+  F6E_viability_hl.viability_increase:
+    item: F6E_viability_hl
+    measure: cell viability
+    formula: "d = (y - y0)/y0"
+    anchor: {quote: "induced an increase in cardiomyocytes viability of 37.7 ± 12.8% with hepatocytes and 22.6 ± 6.2% without hepatocytes", where: "Results 3.4"}
+    library: {formula: relative_change, vars: {d: d, x: y, x0: y0}}
+    inputs:
+      y: {not_stated: true, kind: per sample, note: "alamarBlue signal of hl_cp on day 7, Fig. 6E (not read)"}
+      y0: {not_stated: true, kind: not stated, note: "alamarBlue signal of hl_ctrl ('The viability results are presented relative to the control')"}
+    output: F6E_viability_hl.values.viability_increase
+    aggregation: not stated
+  F6E_viability_h.viability_increase:
+    item: F6E_viability_h
+    measure: cell viability
+    formula: "d = (y - y0)/y0"
+    anchor: {quote: "induced an increase in cardiomyocytes viability of 37.7 ± 12.8% with hepatocytes and 22.6 ± 6.2% without hepatocytes", where: "Results 3.4"}
+    library: {formula: relative_change, vars: {d: d, x: y, x0: y0}}
+    inputs:
+      y: {not_stated: true, kind: per sample, note: "alamarBlue signal of h_cp on day 7, Fig. 6E (not read)"}
+      y0: {not_stated: true, kind: not stated, note: "alamarBlue signal of h_ctrl"}
+    output: F6E_viability_h.values.viability_increase
+    aggregation: not stated
+
+  # ------------------------------------------------------------------ F7 (heart-liver system, terfenadine 10 μM)
+  F7A_cv_h.cv_decrease:
+    item: F7A_cv_h
+    measure: conduction velocity
+    formula: "s = (c - x)/c"
+    anchor: {quote: "Indeed, 25.0 ± 10.5%, 42.7 ± 10.6% and 65.0 ± 12.0% decrease in cardiac conduction velocity (Fig. 7, A)", where: "Results 3.4"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "conduction velocity of h_ter at 24 h relative to its day-4 value, Fig. 7A (not read)"}
+      c: {not_stated: true, kind: not stated, note: "conduction velocity of h_ctrl at 24 h relative to its day-4 value"}
+    output: F7A_cv_h.values.cv_decrease
+    aggregation: not stated
+    alternatives: *norm_alts
+  F7B_bf_h.bf_decrease:
+    item: F7B_bf_h
+    measure: spontaneous beat frequency
+    formula: "s = (c - x)/c"
+    anchor: {quote: "Indeed, 25.0 ± 10.5%, 42.7 ± 10.6% and 65.0 ± 12.0% decrease in cardiac conduction velocity (Fig. 7, A)", where: "Results 3.4"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "beat frequency of h_ter at 24 h relative to its day-4 value, Fig. 7B (not read)"}
+      c: {not_stated: true, kind: not stated, note: "beat frequency of h_ctrl at 24 h relative to its day-4 value"}
+    output: F7B_bf_h.values.bf_decrease
+    aggregation: not stated
+    alternatives: *norm_alts
+  F7D_force_h.force_decrease:
+    item: F7D_force_h
+    measure: contractile force
+    formula: "s = (c - x)/c"
+    anchor: {quote: "Indeed, 25.0 ± 10.5%, 42.7 ± 10.6% and 65.0 ± 12.0% decrease in cardiac conduction velocity (Fig. 7, A)", where: "Results 3.4"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "force of h_ter at 24 h normalised to day 4, Fig. 7D (not read)"}
+      c: {not_stated: true, kind: not stated, note: "force of h_ctrl at 24 h normalised to day 4"}
+    output: F7D_force_h.values.force_decrease
+    aggregation: not stated
+    alternatives: *norm_alts
+  F7C_misi_h.misi_increase:
+    item: F7C_misi_h
+    measure: mISI
+    formula: "d = (x - c)/c"
+    anchor: {quote: "The mISI interval increased (117 ± 39%) indicating QT-interval prolongation (Fig. 7, C).", where: "Results 3.4"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "mISI of h_ter at 24 h relative to its day-4 value, Fig. 7C (not read)"}
+      c: {not_stated: true, kind: not stated, note: "mISI of h_ctrl at 24 h relative to its day-4 value"}
+    output: F7C_misi_h.values.misi_increase
+    aggregation: not stated
+    alternatives: *norm_alts_up
+  F7D_force_hl.force_decrease:
+    item: F7D_force_hl
+    measure: contractile force
+    formula: "s = (c - x)/c"
+    anchor: {quote: "which were still affected by a 43.2 ± 15.0% decrease upon terfenadine treatment", where: "Results 3.4"}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: c}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "force of hl_ter at 24 h normalised to day 4, Fig. 7D (not read)"}
+      c: {not_stated: true, kind: not stated, note: "force of hl_ctrl at 24 h normalised to day 4"}
+    output: F7D_force_hl.values.force_decrease
+    aggregation: not stated
+    alternatives: *norm_alts
+
+  # ------------------------------------------------------------------ F9 (pharmacokinetics)
+  F9_terfenadine_adsorption.lost:
+    item: F9_terfenadine_adsorption
+    measure: terfenadine lost from the system
+    formula: "s = (C0 - C)/C0"
+    anchor: {quote: "98% of the drug (10 μM) was lost after 24 h in the system due to adsorption", where: "Results 3.5"}
+    library: {formula: relative_decrease, vars: {s: s, x: C, x0: C0}}
+    inputs:
+      C0: {printed: "10", unit: μM, anchor: {quote: "98% of the drug (10 μM) was lost after 24 h in the system due to adsorption", where: "Results 3.5"}, kind: constant}
+      C: {not_stated: true, kind: per sample, note: "terfenadine concentration measured by HPLC-MS at 24 h in systems without tissues, not printed"}
+    output: F9_terfenadine_adsorption.values.lost
+    aggregation: not stated
+    note: "C0 is the nominal dose; whether the loss is relative to the nominal 10 μM or to a measured initial concentration is not stated"
+  F9_model_difference.difference:
+    item: F9_model_difference
+    measure: mean difference between the predicted and the measured concentration
+    formula: "d = (Cp - Cm)/Cm"
+    anchor: {quote: "prediction versus experimental measurements at 24, 48, and 72 h was 23.7 ± 33.1%", where: "Results 3.5"}
+    library: {formula: relative_change, vars: {d: d, x: Cp, x0: Cm}}
+    inputs:
+      Cp: {not_stated: true, kind: per sample, note: "model-predicted concentration at 24, 48 and 72 h, Fig. 9B (not read)"}
+      Cm: {not_stated: true, kind: per sample, note: "HPLC-MS measured concentration at 24, 48 and 72 h, Fig. 9B (not read)"}
+    output: F9_model_difference.values.difference
+    aggregation: mean of per-sample
+    alternatives:
+      - label: "absolute difference"
+        formula: "d = Abs(Cp - Cm)/Cm"
+        note: "an unsigned difference; the spread larger than the mean (± 33.1 on 23.7) suggests signed differences, but the sign convention is not stated"
+      - label: "relative to the prediction"
+        formula: "d = (Cp - Cm)/Cp"
+    note: "which compound (terfenadine, fexofenadine or both) and which reference the percentage is taken against are not stated; the mean is over time points (and perhaps compounds)"
+
+  # ------------------------------------------------------------------ S3 (28 days)
+  S3B_urea.urea_drop:
+    item: S3B_urea
+    measure: urea production
+    formula: "not stated"
+    anchor: {quote: "Although hepatic urea decreased significantly (B; p = 0.004), the drop was less than 13 % overall after 28 days.", where: "Supplementary Figure 3 legend", file: NIHMS1504264-supplement-1.pdf}
+    no_formula: "the printed 13% is an upper bound on the relative drop over 28 days ('less than'), not the value of a formula"
+    inputs:
+      u: {not_stated: true, kind: per sample, note: "urea production at day 28, Supplementary Fig. 3B (not read)"}
+      u0: {not_stated: true, kind: not stated, note: "urea production on the initial day ('normalized to the production on the initial day')"}
+
+assumptions: {}
+
+bounds:
+  - {item: F3C_cv_hepatocytes, value: F3C_cv_hepatocytes.values.cv_reduction_text, formula: fraction_bounds}
+  - {item: F3C_cv_hepatocytes, value: F3C_cv_hepatocytes.values.cv_reduction_discussion, formula: fraction_bounds}
+  - {item: F5A_bf_ter1, value: F5A_bf_ter1.values.bf_decrease_text, formula: fraction_bounds}
+  - {item: F5A_bf_ter1, value: F5A_bf_ter1.values.bf_decrease_discussion, formula: fraction_bounds}
+  - {item: F5A_viability_ter5, value: F5A_viability_ter5.values.viab_decrease, formula: fraction_bounds}
+  - {item: F5A_viability_ter10, value: F5A_viability_ter10.values.viab_decrease_text, formula: fraction_bounds}
+  - {item: F5A_viability_ter10, value: F5A_viability_ter10.values.viab_decrease_discussion, formula: fraction_bounds}
+  - {item: F6A_cv_hl, value: F6A_cv_hl.values.cv_reduction, formula: fraction_bounds}
+  - {item: F6B_bf_hl, value: F6B_bf_hl.values.bf_reduction, formula: fraction_bounds}
+  - {item: F6D_force_hl_24h, value: F6D_force_hl_24h.values.force_reduction, formula: fraction_bounds}
+  - {item: F6D_force_h_24h, value: F6D_force_h_24h.values.force_reduction, formula: fraction_bounds}
+  - {item: F6D_force_hl_72h, value: F6D_force_hl_72h.values.force_reduction_72h, formula: fraction_bounds}
+  - {item: F7A_cv_h, value: F7A_cv_h.values.cv_decrease, formula: fraction_bounds}
+  - {item: F7B_bf_h, value: F7B_bf_h.values.bf_decrease, formula: fraction_bounds}
+  - {item: F7D_force_h, value: F7D_force_h.values.force_decrease, formula: fraction_bounds}
+  - {item: F7D_force_hl, value: F7D_force_hl.values.force_decrease, formula: fraction_bounds}
+  - {item: F9_terfenadine_adsorption, value: F9_terfenadine_adsorption.values.lost, formula: fraction_bounds}
+
+proposals: []

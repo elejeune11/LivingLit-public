@@ -1,0 +1,271 @@
+record: 2019_Alvarez-Paino
+vocabulary_version: 296
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---- substrate: poly(lactic acid) and its surface-modified forms
+- add_term:
+    field: substrate
+    id: substrate:pla
+    label: poly(lactic acid)
+    parent: null
+    definition: A synthetic biodegradable polyester of lactic acid, here made into microparticles by oil-in-water emulsion.
+    scope: PLA as the material cells sit on, unmodified or with a surface modification not named; poly(lactic-co-glycolic acid) is PLGA, and the surface-modified forms named by a source take their own child terms.
+    synonyms:
+    - {text: PLA, anchor: "four different surface chemistries, i.e., PLA, aminolyzed-PLA, pPEGMA-PLA, and pAPMA-PLA"}
+    qualifiers:
+      topography: {dimension: text}
+      form: {dimension: text}
+      aminolysis_solvent: {dimension: text}
+      aminolysis_time: {dimension: time}
+- add_term:
+    field: substrate
+    id: substrate:aminolyzed_pla
+    label: aminolysed poly(lactic acid)
+    parent: substrate:pla
+    definition: PLA whose surface was aminolysed with a diamine (ethylenediamine) so that it carries free primary amines.
+    scope: Amine-bearing PLA surface after aminolysis only; amines further coupled to an ATRP initiator are α-bromoisobutyramide-functionalized PLA, and polymer brushes grown from it are pPEGMA- or pAPMA-grafted PLA.
+    synonyms:
+    - {text: aminolyzed-PLA, anchor: "four different surface chemistries, i.e., PLA, aminolyzed-PLA, pPEGMA-PLA, and pAPMA-PLA"}
+- add_term:
+    field: substrate
+    id: substrate:bibb_functionalized_pla
+    label: α-bromoisobutyramide-functionalized poly(lactic acid)
+    parent: substrate:pla
+    definition: Aminolysed PLA whose surface amines were coupled with α-bromoisobutyryl bromide (BiBB), giving surface initiators for atom transfer radical polymerization.
+    scope: Initiator-bearing PLA surface before any polymer is grafted; plain amines are aminolysed PLA, and grafted brushes are pPEGMA- or pAPMA-grafted PLA.
+    synonyms:
+    - {text: α-bromoisobutyramide-functionalized, anchor: "the α-bromoisobutyramide-functionalized microparticles"}
+- add_term:
+    field: substrate
+    id: substrate:ppegma_grafted_pla
+    label: poly(PEGMA)-grafted poly(lactic acid)
+    parent: substrate:pla
+    definition: PLA carrying surface-grafted brushes of poly(poly(ethylene glycol) methacrylate) grown by surface-initiated polymerization.
+    scope: PLA with a pPEGMA brush; a pAPMA brush is pAPMA-grafted PLA, and a PEG hydrogel the cells sit in is poly(ethylene glycol) hydrogel.
+    synonyms:
+    - {text: pPEGMA-PLA, anchor: "four different surface chemistries, i.e., PLA, aminolyzed-PLA, pPEGMA-PLA, and pAPMA-PLA"}
+- add_term:
+    field: substrate
+    id: substrate:papma_grafted_pla
+    label: poly(APMA)-grafted poly(lactic acid)
+    parent: substrate:pla
+    definition: PLA carrying surface-grafted brushes of poly(N-(3-aminopropyl)methacrylamide) grown by surface-initiated polymerization.
+    scope: PLA with a cationic pAPMA brush; a pPEGMA brush is pPEGMA-grafted PLA, and amines from aminolysis alone are aminolysed PLA.
+    synonyms:
+    - {text: pAPMA-PLA, anchor: "four different surface chemistries, i.e., PLA, aminolyzed-PLA, pPEGMA-PLA, and pAPMA-PLA"}
+# ---- platform, cell types, supplements: synonyms
+- add_synonym: {id: platform:microcarrier_culture, text: microparticles, anchor: "Selected microparticles from the above set were chosen"}
+- add_synonym: {id: CL:0000134, text: hiMSCs, anchor: "human immortalized mesenchymal stem cells (hiMSCs)"}
+- add_synonym: {id: CHEBI:201577, text: penicillin−streptomycin, anchor: "1% penicillin−streptomycin"}
+# ---- measures
+- add_term:
+    field: measure
+    id: measure:particle_size_span
+    label: particle size distribution span
+    parent: null
+    definition: Width of a particle size distribution relative to its median, (D90 − D10)/D50, from a laser diffraction size distribution.
+    scope: Spread of particle sizes, dimensionless; the size itself is particle size, and the breadth of a polymer's molar-mass distribution is polydispersity index.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:secondary_ion_intensity
+    label: secondary ion intensity
+    parent: null
+    definition: Intensity of a stated secondary ion or ion family (qualifier ion) in a surface mass spectrum from time-of-flight secondary ion mass spectrometry, usually divided by the total ion intensity.
+    scope: Surface ions detected by ToF-SIMS; elemental shares from XPS are material component content, and bands in an infrared spectrum are FTIR absorption spectrum.
+    dimension: dimensionless
+    qualifiers:
+      ion: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:aggregate_area
+    label: projected area of cell aggregates
+    parent: null
+    definition: Mean projected area of cell aggregates (qualifier aggregate_kind, e.g. cell-microparticle aggregates) of a stated cell type, measured in images per field of view or per well (qualifier per).
+    scope: Area of aggregates in images; a measured aggregate diameter is cell aggregate diameter, a radius is cell aggregate radius, and their number is number of spheroids.
+    dimension: area
+    qualifiers:
+      per: {dimension: text}
+      cell_type: {dimension: text}
+      aggregate_kind: {dimension: text}
+      statistic: {dimension: text}
+- add_qualifier: {id: measure:spheroid_count, name: aggregate_kind, dimension: text}
+# ---- standing keys for the measures this paper adds
+- standing_key:
+    measure: measure:particle_size_span
+    value: {must_match: [preparation, substrate, method], may_vary: []}
+    direction: {must_match: [contrast], may_vary: [substrate]}
+- standing_key:
+    measure: measure:secondary_ion_intensity
+    value: {must_match: [substrate, method, measure.ion, measure.level, measure.expressed_as, measure.normalised_to], may_vary: []}
+    direction: {must_match: [contrast, measure.ion, measure.level], may_vary: [substrate]}
+- standing_key:
+    measure: measure:aggregate_area
+    value: {must_match: [platform@1, substrate, measure.cell_type, measure.per, measure.aggregate_kind, time_point, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.cell_type, measure.aggregate_kind], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---- context
+- field: substrate
+  stated: BiBB-functionalized MPs
+  terms: [substrate:bibb_functionalized_pla]
+  qualifiers: {form: microparticles}
+  note: BiBB = α-bromoisobutyryl bromide; MPs = microparticles, the material's form (qualifier), not a culture platform.
+- field: measurement_medium
+  stated: PrestoBlue and culture medium
+  terms: [measurement_medium:culture_medium]
+  note: PrestoBlue is the resazurin assay reagent mixed 1:9 into the culture medium; it is the method, not a second medium.
+# ---- measures
+- field: measure
+  stated: mean particle size
+  terms: [measure:particle_size]
+  qualifiers: {statistic: mean}
+  note: laser diffraction, volume-based distribution.
+- field: measure
+  stated: dimple size
+  terms: [measure:topography_feature_width]
+  qualifiers: {feature: dimple}
+  note: diameter of surface dimples on microparticles, measured on SEM images.
+- field: measure
+  stated: particle size span
+  terms: [measure:particle_size_span]
+- field: measure
+  stated: microparticle morphology
+  terms: [measure:topography_morphology]
+  qualifiers: {feature: microparticle shape and surface}
+- field: measure
+  stated: amine content
+  terms: [measure:functionalization_degree]
+  qualifiers: {group: primary amine}
+  note: TNBS colorimetric assay of surface amines on aminolysed microparticles.
+- field: measure
+  stated: C surface atomic composition
+  terms: [measure:material_component_content]
+  qualifiers: {component: C}
+  note: XPS atom %.
+- field: measure
+  stated: O surface atomic composition
+  terms: [measure:material_component_content]
+  qualifiers: {component: O}
+  note: XPS atom %.
+- field: measure
+  stated: N surface atomic composition
+  terms: [measure:material_component_content]
+  qualifiers: {component: N}
+  note: XPS atom %.
+- field: measure
+  stated: Br surface atomic composition
+  terms: [measure:material_component_content]
+  qualifiers: {component: Br}
+  note: XPS atom %.
+- field: measure
+  stated: ratio of amide to free amine N 1s components
+  terms: [measure:material_component_content]
+  qualifiers: {component: amide N 1s component, expressed_as: normalised, normalised_to: free amine N 1s component}
+- field: measure
+  stated: physisorbed bromine component of Br 3d
+  terms: [measure:material_component_content]
+  qualifiers: {component: physisorbed Br 3d component, expressed_as: normalised, normalised_to: Br 3d}
+- field: measure
+  stated: O 1s amide component
+  terms: [measure:material_component_content]
+  qualifiers: {component: O 1s amide component, expressed_as: normalised, normalised_to: total intensity}
+- field: measure
+  stated: N and Br surface signal
+  flag: {kind: several measures, note: "Two elements in one item (N and Br), each with its own row in Table 1; write one item per element."}
+- field: measure
+  stated: C 1s amide and amine components
+  flag: {kind: several measures, note: "Two C 1s components (amide 3 %, amine 10 %) in one item; write one item per component."}
+- field: measure
+  stated: surface spectra
+  flag: {kind: several measures, note: "XPS and ToF-SIMS spectra in one item; write one item per technique (e.g. XPS atomic composition, ToF-SIMS ion intensity)."}
+- field: measure
+  stated: PLA and α-bromoisobutyramide-related ion intensity
+  terms: [measure:secondary_ion_intensity]
+  qualifiers: {ion: PLA- and α-bromoisobutyramide-related ions, expressed_as: normalised, normalised_to: total ion intensity}
+  note: the paper treats the ions as one family in one sentence; no values.
+- field: measure
+  stated: PEGMA ion intensity
+  terms: [measure:secondary_ion_intensity]
+  qualifiers: {ion: PEGMA ions, expressed_as: normalised, normalised_to: total ion intensity}
+- field: measure
+  stated: PLA ion intensity
+  terms: [measure:secondary_ion_intensity]
+  qualifiers: {ion: PLA ions, expressed_as: normalised, normalised_to: total ion intensity}
+- field: measure
+  stated: APMA-associated ion intensity
+  terms: [measure:secondary_ion_intensity]
+  qualifiers: {ion: APMA-associated ions, expressed_as: normalised, normalised_to: total ion intensity}
+- field: measure
+  stated: Br− ion intensity
+  terms: [measure:secondary_ion_intensity]
+  qualifiers: {ion: Br−, expressed_as: normalised, normalised_to: total ion intensity}
+- field: measure
+  stated: CN− ion intensity
+  terms: [measure:secondary_ion_intensity]
+  qualifiers: {ion: CN−, expressed_as: normalised, normalised_to: total ion intensity}
+- field: measure
+  stated: characteristic ion intensity
+  terms: [measure:secondary_ion_intensity]
+  qualifiers: {ion: characteristic ions, expressed_as: normalised, normalised_to: total ion intensity}
+- field: measure
+  stated: cell number
+  terms: [measure:cells_per_well]
+  qualifiers: {proxy: PrestoBlue fluorescence}
+  note: PrestoBlue (resazurin reduction) plate-reader signal per well, used for attachment (24 h) and proliferation (days 1, 6, 10).
+- field: measure
+  stated: aggregate type
+  terms: [measure:cell_aggregation]
+  qualifiers: {feature: aggregate type (cell-only vs cell−microparticle aggregates)}
+- field: measure
+  stated: mean area of cell-containing aggregates (per field)
+  terms: [measure:aggregate_area]
+  qualifiers: {per: field of view, cell_type: hiMSC, aggregate_kind: cell-containing aggregates, statistic: mean}
+- field: measure
+  stated: mean area of cell-containing aggregates (per well)
+  terms: [measure:aggregate_area]
+  qualifiers: {per: well, cell_type: hiMSC, aggregate_kind: cell-containing aggregates, statistic: mean}
+- field: measure
+  stated: number of cell-containing aggregates (per field)
+  terms: [measure:spheroid_count]
+  qualifiers: {per: field of view, cell_type: hiMSC, aggregate_kind: cell-containing aggregates}
+- field: measure
+  stated: average number of cell-containing aggregates (per well)
+  terms: [measure:spheroid_count]
+  qualifiers: {per: well, cell_type: hiMSC, aggregate_kind: cell-containing aggregates}
+  note: average over five fields per well.
+- field: measure
+  stated: mean area of cell−microparticle aggregates (per field)
+  terms: [measure:aggregate_area]
+  qualifiers: {per: field of view, cell_type: hiPSC-CM, aggregate_kind: cell−microparticle aggregates, statistic: mean}
+- field: measure
+  stated: mean area of cell−microparticle aggregates (per well)
+  terms: [measure:aggregate_area]
+  qualifiers: {per: well, cell_type: hiPSC-CM, aggregate_kind: cell−microparticle aggregates, statistic: mean}
+- field: measure
+  stated: number of cell−microparticle aggregates (per field)
+  terms: [measure:spheroid_count]
+  qualifiers: {per: field of view, cell_type: hiPSC-CM, aggregate_kind: cell−microparticle aggregates}
+- field: measure
+  stated: average number of cell−microparticle aggregates (per well)
+  terms: [measure:spheroid_count]
+  qualifiers: {per: well, cell_type: hiPSC-CM, aggregate_kind: cell−microparticle aggregates}
+  note: average over nine fields per well.
+- field: measure
+  stated: contraction amplitude
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers: {metric: MUSCLEMOTION contraction amplitude (0 baseline to 100), expressed_as: normalised, normalised_to: untreated condition}
+  note: overrides the code match to 'contraction amplitude, readout not fixed'; the readout is stated (video motion, MUSCLEMOTION), which that term's scope sends to image-based contraction amplitude.
+- field: measure
+  stated: relaxation rate
+  terms: [measure:relaxation_velocity]
+  qualifiers: {expressed_as: normalised, normalised_to: untreated condition}
+  note: defined by the paper as contraction amplitude/relaxation time (MUSCLEMOTION), i.e. a relaxation slope; not a rate constant. No synonym added because 'relaxation rate' means -dF/dt or kREL elsewhere.
+- field: measure
+  stated: contraction rate
+  terms: [measure:contractile_velocity]
+  qualifiers: {expressed_as: normalised, normalised_to: untreated condition}
+  note: overrides the code match to contraction frequency; the paper defines contraction rate as contraction amplitude/contraction time (a contraction slope), not a beat rate.
+- field: measure
+  stated: spontaneous contraction
+  terms: [measure:beating_presence]
+  qualifiers: {mode: spontaneous}

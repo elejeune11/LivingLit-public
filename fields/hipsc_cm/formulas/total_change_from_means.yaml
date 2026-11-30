@@ -1,0 +1,47 @@
+# Written by code from changes.yaml (version 106); never edited.
+formula: total_change_from_means
+kind: derived
+statement: For the same n samples measured before and after, the total change summed over the samples is n times the drop
+  in the mean, L = n*(m0 - m1).
+equations:
+- L = n*(m0 - m1)
+variables:
+  L: D
+  n: count
+  m0: D
+  m1: D
+  S0: D
+  S1: D
+assumes:
+- L = S0 - S1
+uses:
+- formula: mean_def
+  subs:
+    m: m0
+    S: S0
+    n: n
+- formula: mean_def
+  subs:
+    m: m1
+    S: S1
+    n: n
+does_not_apply: before and after means over different samples or different n; a drop in medians; a change reported per sample
+  rather than summed
+tests:
+- given:
+    n: 24.0
+    m0: 0.5
+    m1: 0.47
+  expect:
+    L: 0.72
+- given:
+    n: 4.0
+    m0: 3.0
+    m1: 1.0
+  expect:
+    L: 8.0
+- given:
+    n: 4.0
+    m0: 3.0
+    m1: 1.0
+  does_not_apply: 'the drop in the mean alone (per sample): 2.0, not 8.0'

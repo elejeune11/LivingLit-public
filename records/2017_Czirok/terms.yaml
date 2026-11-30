@@ -1,0 +1,112 @@
+record: 2017_Czirok
+vocabulary_version: 308
+agent: {model: llm, instructions: terms_v4}
+edits:
+  # differentiation_factors: the paper's generic class names for the GSK-3 and Wnt inhibitors
+  - add_synonym:
+      id: CHEBI:91092
+      text: GSK inhibitor
+      anchor: "in the presence of a GSK inhibitor"
+  - add_synonym:
+      id: CHEBI:78031
+      text: Wnt inhibitor
+      anchor: "but was replaced by a Wnt inhibitor for the subsequent five days"
+  # measures
+  - add_synonym:
+      id: measure:beating_synchrony
+      text: Synchronization of contractile centers
+      anchor: "Synchronization of contractile centers"
+  - add_term:
+      field: measure
+      id: measure:contraction_motion_radial_profile
+      label: radial profile of contractile motion around a contractile centre
+      parent: measure:contraction_motion_map
+      definition: An image-derived contractile motion metric (qualifier metric) averaged over rings at increasing distance from a contractile centre, shown as a curve against radius.
+      scope: A one-dimensional profile against distance from one centre; the two-dimensional map over the field stays on the parent, and the time course of motion is image-based contraction trace.
+      dimension: dimensionless
+      qualifiers:
+        metric: {dimension: text}
+  - add_term:
+      field: measure
+      id: measure:convergence_derived_contractility
+      label: convergence-derived contractility
+      parent: measure:contraction_motion_amplitude
+      definition: Relative active contractility of a region estimated as the convergence (negative divergence) of the image-derived displacement field, set to zero where the convergence is negative.
+      scope: A convergence (a strain-like divergence of displacement) that separates actively contracting cells from passively moved ones; not a displacement in length units (contraction displacement, relaxation deformation distance) and not motion of non-contracting endothelial cells (contraction-driven endothelial displacement).
+      dimension: dimensionless
+      qualifiers:
+        region: {dimension: text}
+  - standing_key:
+      measure: measure:contraction_motion_radial_profile
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, method, measure.metric, treatment, genotype, disease_model]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast, measure.metric]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:convergence_derived_contractility
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, method, measure.region, treatment, genotype, disease_model]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+mappings:
+  - field: preparation
+    stated: live
+    terms: [preparation:live_cells]
+    note: "Live monolayer cultures imaged before fixation. No synonym added: 'live' alone is broader than live cultured cells (it would also catch live intact tissue)."
+  - field: measure
+    stated: mean velocity
+    terms: [measure:contraction_motion_trace]
+    qualifiers: {metric: "mean velocity (spatial average of optical-flow speed magnitudes between consecutive frames)"}
+    note: "Fig. 1b is a velocity graph over time (contraction and relaxation peaks), not a single contraction velocity value."
+  - field: measure
+    stated: mean displacement (beat pattern)
+    terms: [measure:contraction_motion_trace]
+    qualifiers: {metric: "mean displacement magnitude against a resting reference frame (beat pattern)"}
+  - field: measure
+    stated: Ca++-dependent total fluorescence
+    terms: [measure:calcium_transient_trace]
+    note: "Calcium green total fluorescence over time (Fig. 2d). No synonym: the paper prints 'Ca++ -dependent' with a space, so the reader's wording is not in the text."
+  - field: measure
+    stated: radial convergence profile
+    terms: [measure:contraction_motion_radial_profile]
+    qualifiers: {metric: "convergence (negative divergence of the displacement field)"}
+  - field: measure
+    stated: radial displacement profile
+    terms: [measure:contraction_motion_radial_profile]
+    qualifiers: {metric: "displacement magnitude"}
+  - field: measure
+    stated: displacement field
+    terms: [measure:contraction_motion_map]
+    qualifiers: {metric: "optical flow-derived displacement magnitude"}
+    note: "No synonym: 'displacement field' is generic (substrate displacement fields in traction work are another thing)."
+  - field: measure
+    stated: convergence-estimated contractility
+    terms: [measure:contraction_motion_map]
+    qualifiers: {metric: "convergence-estimated contractility s* (thresholded, noise-filtered convergence)"}
+    note: "Fig. 6b is the contractility field (a map); the per-tile totals of Fig. 7d are convergence-derived contractility."
+  - field: measure
+    stated: myosin IIa immunofluorescence intensity
+    terms: [measure:protein_fluorescence_intensity]
+    qualifiers: {protein: "myosin IIa", region: "image tile"}
+  - field: measure
+    stated: beat pattern of contractile centers (local integral of convergence)
+    terms: [measure:contraction_motion_trace]
+    qualifiers: {metric: "local integral of the convergence field at one contractile centre"}
+  - field: measure
+    stated: contractile wave propagation
+    terms: [measure:contraction_wave_pattern]
+    qualifiers: {feature: "wave passing through adjacent contractile centres"}
+    note: "No synonym: elsewhere 'contractile wave propagation' may name a propagation speed."
+  - field: measure
+    stated: onset of beating
+    terms: [measure:beating_onset_time]
+    note: "'from day six onwards'; the day's reference event (start of differentiation?) is not stated, so qualifier reference is left unknown. The wording is the reader's, not the paper's, so no synonym."
+  - field: measure
+    stated: cardiotroponin T and Nkx2.5 positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cardiotroponin T and Nkx2.5"}
+    note: "One printed fraction for cells positive for both markers; one measure with a combined marker, not several measures."

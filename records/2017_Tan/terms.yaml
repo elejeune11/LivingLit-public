@@ -1,0 +1,169 @@
+record: 2017_Tan
+vocabulary_version: 326
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: platform:monolayer
+    text: 2D monolayer culture
+    anchor: hiPSC-CMs in 2D monolayer culture
+- add_synonym:
+    id: preparation:intact_tissue
+    text: spheroids
+    anchor: spheroids of each group were placed in the OCR chamber
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:high_glucose_dmem
+    label: high glucose DMEM
+    parent: measurement_medium:dmem
+    definition: Dulbecco's modified Eagle's medium stated as the high-glucose formulation, used as the bath during the measurement.
+    scope: DMEM printed as high glucose, with serum stated as a qualifier; plain DMEM stays on the parent and DMEM/F12 is its own term.
+    synonyms:
+    - text: high glucose DMEM
+      anchor: conducted in high glucose DMEM medium
+- adopt_own:
+    field: treatment
+    id: treatment:phosphorus_doped_silicon_nanowires
+    label: phosphorus doped silicon nanowires
+    definition: Electrically conductive silicon nanowires doped with phosphorus, added to cells as they assemble into a construct.
+    scope: Doped (conductive) silicon nanowires; undoped silicon nanowires are their own term, and conductivity is a qualifier.
+    lookup: 'searched ChEBI for "silicon nanowire", "silicon" and "nanowire": only the generic class CHEBI:52593 nanowire and silicon
+      atoms or compounds; no silicon nanowire or doped variant'
+    xref:
+    - CHEBI:52593
+    synonyms:
+    - text: doped SiNWs
+      anchor: WCD – with doped SiNWs
+- adopt_own:
+    field: treatment
+    id: treatment:undoped_silicon_nanowires
+    label: undoped silicon nanowires
+    definition: Silicon nanowires without dopant and of low electrical conductivity, added to cells as they assemble into a construct.
+    scope: Undoped (non-conductive) silicon nanowires; phosphorus doped silicon nanowires are their own term, and conductivity
+      is a qualifier.
+    lookup: 'searched ChEBI for "silicon nanowire", "silicon" and "nanowire": only the generic class CHEBI:52593 nanowire and silicon
+      atoms or compounds; no silicon nanowire or undoped variant'
+    xref:
+    - CHEBI:52593
+    synonyms:
+    - text: undoped SiNWs
+      anchor: WCN – with undoped SiNWs
+- add_term:
+    field: measure
+    id: measure:aggregate_radius
+    label: cell aggregate radius
+    dimension: length
+    definition: Radius of a scaffold-free aggregate or spheroid of many cells.
+    scope: The radius of a multicellular aggregate or spheroid as printed; its diameter is cell aggregate diameter, and single
+      cells or small clusters have their own size measures.
+    qualifiers:
+      statistic:
+        dimension: text
+    synonyms:
+    - text: radius of spheroid
+      anchor: Averaged radius of spheroid based on statistics
+- add_term:
+    field: measure
+    id: measure:desmosome_area_density
+    label: desmosomes per area
+    dimension: number_per_area
+    definition: Number of desmosomes counted in electron micrographs divided by the imaged area.
+    scope: A count of desmosomes per unit area; a count per microscope field is desmosome number per field, and the electron
+      density of desmosome plaques is desmosome protein density.
+    synonyms:
+    - text: desmosomes per area
+      anchor: more desmosomes per area in
+- add_term:
+    field: measure
+    id: measure:calcium_release_duration
+    label: calcium release duration
+    dimension: time
+    definition: Duration of the calcium release phase of the calcium transient, as named by the source without defining its start
+      and end points.
+    scope: Use only when a paper names a calcium release duration without defining it; a defined rise time or time to peak is
+      calcium transient rise time, and the whole transient to a level of decay is calcium transient duration.
+    synonyms:
+    - text: calcium release duration
+      anchor: Comparison of calcium release duration for each group
+- standing_key:
+    measure: measure:aggregate_radius
+    value:
+      must_match: [platform@1, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:desmosome_area_density
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:calcium_release_duration
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: cm_medium
+  stated: maintenance medium
+  terms: [cm_medium:icell_maintenance_medium]
+  note: printed as "maintenance medium (Cellular Dynamics International)" for CDI's iCell cardiomyocytes; no synonym added because
+    "maintenance medium" alone is broader than this product.
+- field: substrate
+  stated: gelatin-coated glass cover slips
+  terms: [substrate:gelatin_coating, substrate:glass]
+  note: glass cover slips coated with 0.1 % gelatin; a set of the coating and the glass.
+- field: measure
+  stated: spheroid radius
+  terms: [measure:aggregate_radius]
+- field: measure
+  stated: α-SA positive area per nuclei
+  terms: [measure:stained_area_per_nucleus]
+  qualifiers: {protein: α-SA}
+- field: measure
+  stated: Cx-43 positive area per nuclei
+  terms: [measure:stained_area_per_nucleus]
+  qualifiers: {protein: Cx-43}
+- field: measure
+  stated: COX IV positive area per nuclei
+  terms: [measure:stained_area_per_nucleus]
+  qualifiers: {protein: COX IV}
+- field: measure
+  stated: calcium transient
+  terms: [measure:calcium_transient_trace]
+  qualifiers: {expressed_as: fold, normalised_to: background fluorescence intensity}
+  note: Fig. 6B traces of F/F0, F normalised to background fluorescence intensity (legend).
+- field: measure
+  stated: peak F/F0
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {expressed_as: fold, normalised_to: background fluorescence intensity}
+  note: peak value of F/F0, F normalised to background fluorescence intensity (Fig. 6 legend).
+- field: measure
+  stated: I bands per Z disc
+  terms: [measure:sarcomeric_feature_ratio]
+  qualifiers: {features: I bands / Z discs}
+- field: measure
+  stated: H zones per sarcomere
+  terms: [measure:sarcomere_band_count]
+  qualifiers: {band: H zone}
+- field: measure
+  stated: desmosomes per 10^3 μm2
+  terms: [measure:desmosome_area_density]
+- field: preparation
+  stated: spheroid sections
+  terms: [preparation:cryosection]
+  note: Fig. S3 confocal immunofluorescence of WCD-3k sections; Methods 2.4 says spheroids for immunohistochemistry were "cryosectioned
+    into 7 μm thick layers". No synonym added, because the paper also calls its 70 nm resin TEM sections "spheroid sections".
+- field: measure
+  stated: localization of α-SA and Cx-43 relative to e-SiNWs
+  terms: [measure:material_spatial_distribution]
+  qualifiers: {material: e-SiNWs, aspect: proximity to α-SA and Cx-43 structures}
+  note: Fig. S3 legend, images only ("not localized to regions close to e-SiNWs"); one judgement of where the nanowires lie against
+    the stained structures, so not flagged as several measures.

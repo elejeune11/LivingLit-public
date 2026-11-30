@@ -1,0 +1,234 @@
+record: 2019_Hoang
+formula_library_version: 108
+derived:
+  # --- capacity dimension from the variogram slope (Methods, Eq. 2) -------------------------------
+  T1_capacity_dimension.variogram_clusterA:
+    item: T1_capacity_dimension
+    group: clusterA
+    measure: mean capacity dimension
+    formula: "D = 2 - P/2"
+    anchor: {quote: "regression method is used to calculate the slope P of the line. Finally, the capacity dimension is given by", where: "Methods, Calculation of the capacity dimension (Eq. 2)"}
+    library: {formula: variogram_fractal_dimension, vars: {D: D, P: P}}
+    inputs:
+      P: {not_stated: true, kind: per sample, note: "slope of log(variogram) against log(time lag); never printed"}
+    output: T1_capacity_dimension.values.clusterA_table
+    aggregation: not stated
+    note: "The printed value is a 'mean capacity dimension'; how the per-lag or per-waveform values were averaged is not stated."
+  T1_capacity_dimension.variogram_clusterB:
+    item: T1_capacity_dimension
+    group: clusterB
+    measure: mean capacity dimension
+    formula: "D = 2 - P/2"
+    anchor: {quote: "regression method is used to calculate the slope P of the line. Finally, the capacity dimension is given by", where: "Methods, Calculation of the capacity dimension (Eq. 2)"}
+    library: {formula: variogram_fractal_dimension, vars: {D: D, P: P}}
+    inputs:
+      P: {not_stated: true, kind: per sample, note: "slope of log(variogram) against log(time lag); never printed"}
+    output: T1_capacity_dimension.values.clusterB_table
+    aggregation: not stated
+  # --- correlation dimension (Grassberger-Procaccia): not closed-form algebra --------------------
+  T1_correlation_dimension.grassberger_procaccia_clusterA:
+    item: T1_correlation_dimension
+    group: clusterA
+    measure: steady correlation dimension
+    formula: "not stated"
+    anchor: {quote: "In our work, the correlation dimension is determined using the Grassberger-Procaccia method", where: "Methods, Calculation of the correlation dimension"}
+    no_formula: "Eq. 5 is a limit (r -> 0) taken as a regression slope of log Cm(r) on log r over a scaling region, then a plateau over embedding dimension chosen by curvature; not closed-form algebra, out of scope for the library."
+    inputs:
+      Cm: {not_stated: true, kind: per sample, note: "correlation integrals; not printed"}
+    output: T1_correlation_dimension.values.clusterA_table
+  T1_correlation_dimension.grassberger_procaccia_clusterB:
+    item: T1_correlation_dimension
+    group: clusterB
+    measure: steady correlation dimension
+    formula: "not stated"
+    anchor: {quote: "In our work, the correlation dimension is determined using the Grassberger-Procaccia method", where: "Methods, Calculation of the correlation dimension"}
+    no_formula: "Eq. 5 is a limit (r -> 0) taken as a regression slope of log Cm(r) on log r over a scaling region, then a plateau over embedding dimension chosen by curvature; not closed-form algebra, out of scope for the library."
+    inputs:
+      Cm: {not_stated: true, kind: per sample, note: "correlation integrals; not printed"}
+    output: T1_correlation_dimension.values.clusterB_table
+  S1_correlation_dimension.grassberger_procaccia:
+    item: S1_correlation_dimension
+    group: representative
+    measure: correlation dimension
+    formula: "not stated"
+    anchor: {quote: "In our work, the correlation dimension is determined using the Grassberger-Procaccia method", where: "Methods, Calculation of the correlation dimension"}
+    no_formula: "Grassberger-Procaccia slope and plateau over embedding dimension; not closed-form algebra, out of scope for the library."
+    inputs:
+      Cm: {not_stated: true, kind: per sample, note: "correlation integrals; not printed"}
+    output: S1_correlation_dimension.values.plateau_figure
+  # --- paced beat rate (Fig. 4b) ------------------------------------------------------------------
+  F4b_beat_rate.half_pacing_tp2:
+    item: F4b_beat_rate
+    group: tp2
+    measure: beat rate
+    formula: "R = f/2"
+    anchor: {quote: "At Timepoint 2, the hiPSC-CMs gained half the supplied pacing (60 BPM)", where: "Results, Electrical stimulation"}
+    library: {formula: half_of_quantity, vars: {h: R, x: f}}
+    inputs:
+      f: {printed: "2", unit: Hz, anchor: {quote: "We subjected hiPSC-CMs to 2 Hz stimulation", where: "Results, Electrical stimulation"}, kind: constant}
+    output: F4b_beat_rate.values.tp2_text
+  F4b_beat_rate.full_pacing_tp3:
+    item: F4b_beat_rate
+    group: tp3
+    measure: beat rate
+    formula: "R = f"
+    anchor: {quote: "attained full pacing at time-point 3 (120 BPM)", where: "Results, Electrical stimulation"}
+    no_formula: "The printed rate is the supplied pacing frequency in other units (1:1 capture): a unit conversion, no library formula."
+    inputs:
+      f: {printed: "2", unit: Hz, anchor: {quote: "We subjected hiPSC-CMs to 2 Hz stimulation", where: "Results, Electrical stimulation"}, kind: constant}
+    output: F4b_beat_rate.values.tp3_text
+  # --- normalised beat rate (Fig. 3a-c) and contraction velocity (Supp. Fig. 5d-f) ----------------
+  F3a_beat_rate_1nM.normalised:
+    item: F3a_beat_rate_1nM
+    measure: normalized beat rate
+    formula: "nbr = br/br0"
+    anchor: "not stated"
+    library: {formula: ratio_def, vars: {r: nbr, a: br, b: br0}}
+    inputs:
+      br: {not_stated: true, kind: per sample, note: "beat rate after the dose; not printed"}
+      br0: {not_stated: true, kind: not stated, note: "the baseline (each sample's own or the baseline mean) is not stated"}
+    alternatives:
+      - {label: "own sample's pre-dose beat rate", formula: "nbr = br/br0", note: "baseline points would all be 1 (SD 0)"}
+      - {label: "mean baseline beat rate of the drug's samples", formula: "nbr = br/br0", note: "baseline mean 1, baseline points spread"}
+    aggregation: not stated
+    note: "Named only on the raster figure's axis ('Normalized Beat Rate'), so no text anchor. Doses were cumulative on the same samples."
+  F3a_beat_rate_100nM.normalised:
+    item: F3a_beat_rate_100nM
+    measure: normalized beat rate
+    formula: "nbr = br/br0"
+    anchor: "not stated"
+    library: {formula: ratio_def, vars: {r: nbr, a: br, b: br0}}
+    inputs:
+      br: {not_stated: true, kind: per sample}
+      br0: {not_stated: true, kind: not stated, note: "the baseline (each sample's own or the baseline mean) is not stated"}
+    alternatives:
+      - {label: "own sample's pre-dose beat rate", formula: "nbr = br/br0"}
+      - {label: "mean baseline beat rate of the drug's samples", formula: "nbr = br/br0"}
+    aggregation: not stated
+    note: "Named only on the raster figure's axis ('Normalized Beat Rate')."
+  F3b_beat_rate_300nM.normalised:
+    item: F3b_beat_rate_300nM
+    measure: normalized beat rate
+    formula: "nbr = br/br0"
+    anchor: "not stated"
+    library: {formula: ratio_def, vars: {r: nbr, a: br, b: br0}}
+    inputs:
+      br: {not_stated: true, kind: per sample}
+      br0: {not_stated: true, kind: not stated, note: "the baseline (each sample's own or the baseline mean) is not stated"}
+    alternatives:
+      - {label: "own sample's pre-dose beat rate", formula: "nbr = br/br0", note: "baseline points would all be 1 (SD 0)"}
+      - {label: "mean baseline beat rate of the drug's samples", formula: "nbr = br/br0", note: "baseline mean 1, baseline points spread"}
+    aggregation: not stated
+    note: "Named only on the raster figure's axis ('Normalized Beat Rate')."
+  F3b_beat_rate_100nM.normalised:
+    item: F3b_beat_rate_100nM
+    measure: normalized beat rate
+    formula: "nbr = br/br0"
+    anchor: "not stated"
+    library: {formula: ratio_def, vars: {r: nbr, a: br, b: br0}}
+    inputs:
+      br: {not_stated: true, kind: per sample}
+      br0: {not_stated: true, kind: not stated, note: "the baseline (each sample's own or the baseline mean) is not stated"}
+    alternatives:
+      - {label: "own sample's pre-dose beat rate", formula: "nbr = br/br0"}
+      - {label: "mean baseline beat rate of the drug's samples", formula: "nbr = br/br0"}
+    aggregation: not stated
+    note: "Named only on the raster figure's axis ('Normalized Beat Rate')."
+  F3c_beat_rate_10nM.normalised:
+    item: F3c_beat_rate_10nM
+    measure: normalized beat rate
+    formula: "nbr = br/br0"
+    anchor: "not stated"
+    library: {formula: ratio_def, vars: {r: nbr, a: br, b: br0}}
+    inputs:
+      br: {not_stated: true, kind: per sample}
+      br0: {not_stated: true, kind: not stated, note: "the baseline (each sample's own or the baseline mean) is not stated"}
+    alternatives:
+      - {label: "own sample's pre-dose beat rate", formula: "nbr = br/br0", note: "baseline points would all be 1 (SD 0)"}
+      - {label: "mean baseline beat rate of the drug's samples", formula: "nbr = br/br0", note: "baseline mean 1, baseline points spread"}
+    aggregation: not stated
+    note: "Named only on the raster figure's axis ('Normalized Beat Rate')."
+  F3c_beat_rate_300nM.normalised:
+    item: F3c_beat_rate_300nM
+    measure: normalized beat rate
+    formula: "nbr = br/br0"
+    anchor: "not stated"
+    library: {formula: ratio_def, vars: {r: nbr, a: br, b: br0}}
+    inputs:
+      br: {not_stated: true, kind: per sample}
+      br0: {not_stated: true, kind: not stated, note: "the baseline (each sample's own or the baseline mean) is not stated"}
+    alternatives:
+      - {label: "own sample's pre-dose beat rate", formula: "nbr = br/br0", note: "baseline points would all be 1 (SD 0)"}
+      - {label: "mean baseline beat rate of the drug's samples", formula: "nbr = br/br0", note: "baseline mean 1, baseline points spread"}
+    aggregation: not stated
+    note: "Named only on the raster figure's axis ('Normalized Beat Rate')."
+  S5d_contraction_velocity.normalised:
+    item: S5d_contraction_velocity
+    measure: normalized contraction velocity
+    formula: "ncv = cv/cv0"
+    anchor: "not stated"
+    library: {formula: ratio_def, vars: {r: ncv, a: cv, b: cv0}}
+    inputs:
+      cv: {not_stated: true, kind: per sample}
+      cv0: {not_stated: true, kind: not stated, note: "the reference is not stated"}
+    alternatives:
+      - {label: "own sample's pre-dose contraction velocity", formula: "ncv = cv/cv0"}
+      - {label: "mean baseline contraction velocity of the drug's samples", formula: "ncv = cv/cv0"}
+    aggregation: not stated
+    note: "Named only on the raster figure's axis; the text says 'average contraction velocities'."
+  S5e_contraction_velocity.normalised:
+    item: S5e_contraction_velocity
+    measure: normalized contraction velocity
+    formula: "ncv = cv/cv0"
+    anchor: "not stated"
+    library: {formula: ratio_def, vars: {r: ncv, a: cv, b: cv0}}
+    inputs:
+      cv: {not_stated: true, kind: per sample}
+      cv0: {not_stated: true, kind: not stated, note: "the reference is not stated"}
+    alternatives:
+      - {label: "own sample's pre-dose contraction velocity", formula: "ncv = cv/cv0"}
+      - {label: "mean baseline contraction velocity of the drug's samples", formula: "ncv = cv/cv0"}
+    aggregation: not stated
+    note: "Named only on the raster figure's axis."
+  S5f_contraction_velocity.normalised:
+    item: S5f_contraction_velocity
+    measure: normalized contraction velocity
+    formula: "ncv = cv/cv0"
+    anchor: "not stated"
+    library: {formula: ratio_def, vars: {r: ncv, a: cv, b: cv0}}
+    inputs:
+      cv: {not_stated: true, kind: per sample}
+      cv0: {not_stated: true, kind: not stated, note: "the reference is not stated"}
+    alternatives:
+      - {label: "own sample's pre-dose contraction velocity", formula: "ncv = cv/cv0"}
+      - {label: "mean baseline contraction velocity of the drug's samples", formula: "ncv = cv/cv0"}
+    aggregation: not stated
+    note: "Named only on the raster figure's axis."
+assumptions: {}
+bounds: []
+proposals:
+  - formula: variogram_fractal_dimension
+    kind: definition
+    statement: The variogram (power-variation, p = 2) estimator of the fractal dimension of a time series is two minus half the slope of the log-log regression of the variogram on the lag.
+    equations: ["D = 2 - P/2"]
+    variables: {D: dimensionless, P: dimensionless}
+    does_not_apply: "the madogram (p = 1) estimator, where D = 2 - P; a spatial (d = 2) field, where D = 3 - P/2"
+    tests:
+      - {given: {P: 1.0}, expect: {D: 1.5}}
+      - {given: {P: 2.0}, expect: {D: 1.0}}
+      - {given: {P: 1.0}, does_not_apply: "madogram slope: D = 2 - P = 1.0, not 1.5"}
+    cites:
+      text: "Gneiting T, Sevcikova H, Percival DB (2012) Estimators of fractal dimension: assessing the roughness of time series and spatial data. Statistical Science 27(2):247-277 (variogram estimator, D = d + 1 - slope/2 for power variation of order 2)"
+      url: https://doi.org/10.1214/11-STS370
+  - formula: half_of_quantity
+    kind: derived
+    statement: A quantity that is half of another is that quantity divided by two (a ratio with denominator 2), e.g. a beat rate at 2:1 capture of the pacing frequency.
+    equations: ["h = x/2"]
+    variables: {h: D, x: D, b: dimensionless}
+    uses:
+      - {formula: ratio_def, subs: {r: h, a: x, b: b}}
+    assumes: ["b = 2"]
+    does_not_apply: "any other fraction (1:3 capture gives x/3); a difference of half rather than a ratio"
+    tests:
+      - {given: {x: 120.0}, expect: {h: 60.0}}
+      - {given: {x: 120.0}, does_not_apply: "1:1 capture: 120, not 60"}

@@ -1,0 +1,141 @@
+record: 2018_Sasaki
+formula_library_version: 36
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  TXT1_force_csa.stress:
+    item: TXT1_force_csa
+    group: sheet
+    measure: measure:twitch_stress
+    formula: "s = F/(w*t)"
+    anchor:
+      quote: Because the width of cardiac cell sheets was 12 mm, the contractile force per cross-sectional area was calculated to be 3.3
+      where: Results, Contractile force measurement
+    library:
+      formula: stress_rect_section
+      vars: {sigma: s, F: F, w: w, t: t}
+    inputs:
+      F:
+        value: TXT1_force.values.force_text
+        kind: per sample
+        note: force of each of the 4 sheets at 1 hour from the start of measurement; only mean ± SD printed
+      w:
+        printed: "12"
+        unit: mm
+        anchor:
+          quote: Because the width of cardiac cell sheets was 12 mm
+          where: Results, Contractile force measurement
+        kind: constant
+      t:
+        value: TXT1_thickness.values.thickness_text
+        kind: per sample
+        note: OCM thickness of the same sheets after fixation in 4% paraformaldehyde
+    output: TXT1_force_csa.values.csa_results
+    aggregation: not stated
+    note: the paper prints mean ± SD over 4 sheets for force, thickness and force per area; whether it averaged per-sheet quotients or divided the means is not stated, so code runs both
+  F10B_t3.fold:
+    item: F10B_t3
+    measure: measure:twitch_force
+    formula: "r = F3/F0"
+    anchor:
+      quote: increased 1.20 ± 0.03 times that before the addition (mean ± SD for 4 cardiac cell sheets)
+      where: Results, Response to adrenaline administration
+    library:
+      formula: ratio_def
+      vars: {r: r, a: F3, b: F0}
+    inputs:
+      F3:
+        not_stated: true
+        kind: per sample
+        note: force at 3 min after adrenaline addition (mean of the minute before); plotted in Fig 10B as mean ± SD only, no readings
+      F0:
+        not_stated: true
+        kind: per sample
+        note: force at the time point of adrenaline addition (mean of the minute before); plotted in Fig 10B, no readings
+    output: F10B_t3.values.fold_text
+    aggregation: not stated
+    alternatives:
+    - label: baseline as the mean of the pre-addition points (-3 to 0 min)
+      formula: "r = F3/((Fm3 + Fm2 + Fm1 + F0)/4)"
+      note: '"that before the addition" may mean the pre-addition plateau rather than the 0 min point used as reference in the Fig 10 tests'
+  F10C_t2.fold:
+    item: F10C_t2
+    measure: measure:contraction_frequency
+    formula: "r = R2/R0"
+    anchor:
+      quote: The beating rate increased 1.44 ± 0.04 times that before the addition in two minutes
+      where: Results, Response to adrenaline administration
+    library:
+      formula: ratio_def
+      vars: {r: r, a: R2, b: R0}
+    inputs:
+      R2:
+        not_stated: true
+        kind: per sample
+        note: beats counted in the minute before 2 min after adrenaline addition; plotted in Fig 10C as mean ± SD only, no readings
+      R0:
+        not_stated: true
+        kind: per sample
+        note: beats counted in the minute before adrenaline addition; plotted in Fig 10C, no readings
+    output: F10C_t2.values.fold_text
+    aggregation: not stated
+    alternatives:
+    - label: baseline as the mean of the pre-addition points (-3 to 0 min)
+      formula: "r = R2/((Rm3 + Rm2 + Rm1 + R0)/4)"
+  F9B_p150.decrease:
+    item: F9B_p150
+    measure: measure:twitch_force
+    formula: "s = (F67 - F150)/F67"
+    anchor:
+      quote: at 150 bpm the contractile force decreased significantly by 20%
+      where: Results, Force-frequency relationship
+    library:
+      formula: relative_decrease
+      vars: {s: s, x0: F67, x: F150}
+    inputs:
+      F67:
+        not_stated: true
+        kind: per sample
+        note: force paced at 67 ppm (the reference of the Fig 9B tests); plotted in Fig 9B as mean ± SD only, no readings
+      F150:
+        not_stated: true
+        kind: per sample
+        note: force paced at 150 ppm; plotted in Fig 9B, no readings
+    output: F9B_p150.values.decrease_text
+    aggregation: not stated
+    alternatives:
+    - label: decrease relative to the force at 120 bpm (the last rate before the drop)
+      formula: "s = (F120 - F150)/F120"
+      note: the sentence contrasts 150 bpm with "up to 120 bpm"; the reference is not named
+assumptions: {}
+bounds:
+- {item: F4A_purity, value: F4A_purity.values.purity_text, formula: fraction_bounds}
+- {item: F4A_purity_histogram, value: F4A_purity_histogram.values.purity_figure, formula: fraction_bounds}
+- {item: S2_mlc2v, value: S2_mlc2v.values.mlc2v_text, formula: fraction_bounds}
+- {item: S2_mlc2v, value: S2_mlc2v.values.mlc2v_figure, formula: fraction_bounds}
+- {item: S2_ctnt, value: S2_ctnt.values.ctnt_iso_figure, formula: fraction_bounds}
+- {item: S2_ctnt, value: S2_ctnt.values.ctnt_mlc2v_figure, formula: fraction_bounds}
+proposals:
+- formula: stress_rect_section
+  kind: derived
+  statement: The normal stress on a rectangular cross-section of width w and thickness t carrying a normal force F is sigma = F/(w*t).
+  equations:
+  - sigma = F/(w*t)
+  variables:
+    sigma: stress
+    F: force
+    A: area
+    w: length
+    t: length
+  assumes:
+  - A = w*t
+  uses:
+  - formula: stress_def
+    subs: {sigma: sigma, F: F, A: A}
+  does_not_apply: a non-rectangular section (elliptical, circular or irregular), a thickness that varies across the width, or a width or thickness other than those of the force-bearing tissue
+  tests:
+  - given: {F: 6.0, w: 2.0, t: 3.0}
+    expect: {sigma: 1.0}
+  - given: {F: 6.0, w: 2.0, t: 3.0}
+    does_not_apply: "an elliptical section with full axes 2 and 3 has area 4.712, so sigma is 1.273, not 1.0"

@@ -1,0 +1,173 @@
+record: 2017_Martella
+formula_library_version: 94
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ------------------------------------------------------------ order parameter from the dichroic ratio (SI, Order parameter)
+  TXT2_S.order_parameter_MM10:
+    item: TXT2_S
+    group: MM10
+    measure: order parameter
+    formula: "S = (Apar - Aperp)/(Apar + 2*Aperp)"
+    anchor:
+      quote: the average order parameter can be calculated experimentally from the dichroic ratio (DR) of the dye by the Equation
+      where: SI p. S4
+      file: smll201702677-sup-0001-S1.pdf
+    library: {formula: dichroic_order_parameter, vars: {S: S, Apar: Apar, Aperp: Aperp}}
+    inputs:
+      Apar:
+        not_stated: true
+        kind: not stated
+        note: absorbance parallel to the LC alignment at the peak maximum; the spectra are plotted in Fig. S5 but not printed or read
+      Aperp:
+        not_stated: true
+        kind: not stated
+        note: absorbance perpendicular to the LC alignment at the peak maximum; plotted in Fig. S5, not printed or read
+    output: TXT2_S.values.S_MM10_si
+    note: The SI prints the same equation also as S = (DR - 1)/(DR + 2) with DR = A∥/A⊥, which is the same formula.
+  TXT2_S.order_parameter_MM20:
+    item: TXT2_S
+    group: MM20
+    measure: order parameter
+    formula: "S = (Apar - Aperp)/(Apar + 2*Aperp)"
+    anchor:
+      quote: the average order parameter can be calculated experimentally from the dichroic ratio (DR) of the dye by the Equation
+      where: SI p. S4
+      file: smll201702677-sup-0001-S1.pdf
+    library: {formula: dichroic_order_parameter, vars: {S: S, Apar: Apar, Aperp: Aperp}}
+    inputs:
+      Apar:
+        not_stated: true
+        kind: not stated
+        note: absorbance parallel to the LC alignment at the peak maximum; plotted in Fig. S5, not printed or read
+      Aperp:
+        not_stated: true
+        kind: not stated
+        note: absorbance perpendicular to the LC alignment at the peak maximum; plotted in Fig. S5, not printed or read
+    output: TXT2_S.values.S_MM20_si
+  # ------------------------------------------------------------ passive tension: force over strip cross-section (SI, Mechanical measurements)
+  S6_material.passive_tension:
+    item: S6_material
+    measure: passive tension
+    formula: "T = F/A"
+    anchor:
+      quote: Force value for each strip was normalized for the cross section area of the strip (mN/mm2).
+      where: SI p. S5
+      file: smll201702677-sup-0001-S1.pdf
+    library: {formula: stress_def, vars: {sigma: T, F: F, A: A}}
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+        note: transducer force of each strip at each stretch step; plotted only as tension in Fig. S6
+      A:
+        not_stated: true
+        kind: per sample
+        note: strip width printed (400 μm), film thickness not stated, so the cross-section area is not stated
+    note: No tension value is printed (Fig. S6 only, not read), so there is no output to rebuild.
+  S6_temperature.passive_tension:
+    item: S6_temperature
+    measure: passive tension
+    formula: "T = F/A"
+    anchor:
+      quote: Force value for each strip was normalized for the cross section area of the strip (mN/mm2).
+      where: SI p. S5
+      file: smll201702677-sup-0001-S1.pdf
+    library: {formula: stress_def, vars: {sigma: T, F: F, A: A}}
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+        note: transducer force of each strip at each stretch step; plotted only as tension in Fig. S6
+      A:
+        not_stated: true
+        kind: per sample
+        note: strip width printed (400 μm), film thickness not stated, so the cross-section area is not stated
+    note: No tension value is printed (Fig. S6 only, not read), so there is no output to rebuild.
+  # ------------------------------------------------------------ circularity index (Fiji shape descriptor, Fig. 5B)
+  F5B_circularity_30d_vs_5d.circularity:
+    item: F5B_circularity_30d_vs_5d
+    measure: circularity index
+    formula: "c = 4*pi*A/P**2"
+    anchor:
+      quote: 'From left to right: cell area, cell length, cell diameter, and circularity index.'
+      where: Fig. 5 legend
+    library: {formula: circularity_def, vars: {c: c, A: A, P: P}}
+    inputs:
+      A: {item: F5B_area_30d_vs_5d, kind: per sample}
+      P:
+        not_stated: true
+        kind: per sample
+        note: perimeter is named in the text (p. 5) but not plotted or printed
+    aggregation: not stated
+    note: '"Circularity index" taken as the named Fiji (ImageJ) shape descriptor 4π·area/perimeter²; the paper names only the Fiji plugin. No values printed (bars only, not read).'
+  F5B_circularity_LCN_vs_flat.circularity:
+    item: F5B_circularity_LCN_vs_flat
+    measure: circularity index
+    formula: "c = 4*pi*A/P**2"
+    anchor:
+      quote: 'From left to right: cell area, cell length, cell diameter, and circularity index.'
+      where: Fig. 5 legend
+    library: {formula: circularity_def, vars: {c: c, A: A, P: P}}
+    inputs:
+      A: {item: F5B_area_LCN_vs_flat, kind: per sample}
+      P:
+        not_stated: true
+        kind: per sample
+        note: perimeter is named in the text (p. 5) but not plotted or printed
+    aggregation: not stated
+    note: '"Circularity index" taken as the named Fiji (ImageJ) shape descriptor 4π·area/perimeter²; no values printed.'
+  # ------------------------------------------------------------ AP amplitude (Clampfit)
+  F5C_amplitude.amplitude:
+    item: F5C_amplitude
+    group: d30_1Hz
+    measure: action potential amplitude
+    formula: not stated
+    anchor: not stated
+    no_formula: Amplitude was analysed in Clampfit 10.7; whether it is peak minus MDP or peak minus another baseline is not stated, and the AP peak (overshoot) is not printed.
+    inputs:
+      MDP: {value: F5C_MDP.values.MDP, part: mean, kind: per sample}
+      Vpeak: {not_stated: true, kind: per sample}
+    output: F5C_amplitude.values.amplitude
+    alternatives:
+    - label: peak minus MDP
+      formula: "amp = Vpeak - MDP"
+      note: the usual definition (difference_from_reference); cannot check without the peak potential
+assumptions:
+  TXT2_S.order_parameter_MM10: &dichroic
+    model: dichroic_order_parameter
+    assumptions:
+      transition dipole moment of the dye along its long molecular axis:
+        reported: {statement: Assuming that the transition dipole moment of the dye is located along the long molecular axes}
+      dye aligned with the nematic director of the host (guest-host order):
+        reported: {statement: Host-guest interactions induced the alignment of DO3 along the nematic director}
+      absorbances free of background and scattering:
+        reported: not stated
+  TXT2_S.order_parameter_MM20: *dichroic
+bounds: []
+proposals:
+- formula: dichroic_order_parameter
+  kind: model
+  statement: For a uniaxially aligned guest-host film probed with linearly polarised light, the order parameter of a dichroic
+    dye whose transition moment lies along its long axis is S = (A∥ − A⊥)/(A∥ + 2A⊥), equivalently (DR − 1)/(DR + 2) with
+    DR = A∥/A⊥.
+  equations: ["S = (Apar - Aperp)/(Apar + 2*Aperp)"]
+  variables: {S: dimensionless, Apar: dimensionless, Aperp: dimensionless}
+  assumes:
+  - transition dipole moment of the dye along its long molecular axis
+  - dye aligned with the nematic director of the host (guest-host order)
+  - absorbances free of background and scattering
+  does_not_apply: a dye whose transition moment is tilted from its long axis (S is then divided by P2(cos β)); absorbances
+    with scattering or background not removed; a sample that is not uniaxial in the plane of the film
+  tests:
+  - {given: {Apar: 2.5, Aperp: 1.0}, expect: {S: 0.3333333333333333}}
+  - {given: {Apar: 1.0, Aperp: 1.0}, expect: {S: 0.0}}
+  - {given: {Apar: 2.5, Aperp: 1.0}, does_not_apply: "transition moment tilted 20 degrees from the long axis: S = 0.333/P2(cos 20°) = 0.404, not 0.333"}
+  cites:
+    text: 'Collings and Hird, Introduction to Liquid Crystals: Chemistry and Physics (Taylor & Francis, 1997), guest-host
+      dichroism: order parameter of a dichroic dye from the absorbances parallel and perpendicular to the director, S = (A∥ − A⊥)/(A∥ + 2A⊥)'
+    anchor:
+      quote: the average order parameter can be calculated experimentally from the dichroic ratio (DR) of the dye by the Equation
+      where: SI p. S4
+      file: smll201702677-sup-0001-S1.pdf

@@ -1,0 +1,322 @@
+record: 2019_Parveen
+vocabulary_version: 183
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context
+- adopt_own:
+    field: cell_line
+    id: cell_line:parveen2019_inhouse_ipsc
+    label: in-house episomal hiPSC line of the Parveen 2019 study (unnamed)
+    definition: The unnamed hiPSC line generated in-house by episomal plasmid reprogramming and used for all cardiomyocytes in the Parveen 2019 study.
+    scope: The unnamed in-house line of this study only; other studies' unnamed in-house lines are their own terms.
+    lookup: searched the pinned Cellosaurus for "Parveen", "Manipal" and "in-house"; the paper names no line, so no accession can be chosen
+- add_synonym:
+    id: hipsc_coating:mouse_embryonic_fibroblasts
+    text: mouse embryonic fibroblast feeders
+    anchor: inactivated mouse embryonic fibroblast feeders
+- add_qualifier:
+    id: hipsc_medium:knockout_dmem_based
+    name: serum_replacement
+    dimension: text
+- add_term:
+    field: cm_medium
+    id: cm_medium:serum_free_not_named
+    label: serum-free medium, base not named
+    parent: null
+    definition: A serum-free cardiomyocyte medium whose base medium the source does not name.
+    scope: Use only when the source says serum-free medium without naming the base; a named base (RPMI 1640, DMEM, IMDM) is that term, and a laboratory's own undescribed medium is the in-house medium term.
+    qualifiers:
+      called:
+        dimension: text
+    synonyms:
+    - text: serum-free medium
+      anchor: maintained in serum-free medium with 1X B27
+- add_synonym:
+    id: platform:culture_2d
+    text: coated culture dishes
+    anchor: coated culture dishes or on 1-cm2 hAM sheets
+- add_term:
+    field: platform
+    id: platform:floating_membrane_sheet
+    label: free-floating membrane sheet culture
+    parent: platform:culture_2d
+    definition: Cells seeded on a small sheet of biological membrane that floats free in the culture medium rather than lying fixed in a dish.
+    scope: A membrane sheet floating in medium; a membrane or mesh held in a well is porous mesh insert, a sheet lifted from a temperature-responsive dish is cell sheet, and cells on a dish floor are 2D culture or monolayer.
+    qualifiers:
+      area:
+        dimension: area
+    synonyms:
+    - text: hAM sheets
+      anchor: coated culture dishes or on 1-cm2 hAM sheets
+- add_term:
+    field: substrate
+    id: substrate:amniotic_membrane
+    label: amniotic membrane
+    parent: null
+    definition: The amnion layer of the placental membranes, peeled from the placenta and used as a culture substrate.
+    scope: Amniotic membrane tissue, fresh or processed (qualifier preparation); decellularized heart, pericardium, bone or umbilical artery are their own terms, and a membrane cast from purified collagen is planar collagen membrane.
+    qualifiers:
+      preparation:
+        dimension: text
+      species:
+        dimension: text
+    synonyms:
+    - text: human amniotic membrane
+      anchor: on the human amniotic membrane (hAM)
+    - text: hAM
+      anchor: on the human amniotic membrane (hAM)
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:hepes_buffered_saline
+    label: HEPES-buffered saline
+    parent: measurement_medium:hepes_buffered_medium
+    definition: A salt solution buffered with HEPES, used as the bath during imaging.
+    scope: A HEPES-buffered salt solution named as such; a HEPES-buffered medium whose base is not stated stays on the parent.
+    synonyms:
+    - text: HEPES-Buffered Saline
+      anchor: in HEPES-Buffered Saline (HBS) with
+    - text: HBS
+      anchor: in HEPES-Buffered Saline (HBS) with
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:beating_presence
+    text: beating
+    anchor: Beating cardiomyocytes were seen by day 14
+- add_synonym:
+    id: measure:mononucleated_cell_fraction
+    text: mono-nucleation
+    anchor: mono-nucleation were observed in most cells on
+- add_synonym:
+    id: measure:mitochondrial_distribution
+    text: arrangement of mitochondria
+    anchor: A crystal-like lattice arrangement of mitochondria was observed in CMs/hAM
+- add_term:
+    field: measure
+    id: measure:rna_integrity
+    label: RNA integrity of an extract
+    parent: null
+    dimension: categorical
+    definition: Whether RNA extracted from cells or tissue is intact, judged from its bands on a gel or an integrity number.
+    scope: Intactness of extracted RNA, a sample-quality readout; RNA amount per volume is RNA concentration of an extract, and the level of one gene is gene expression.
+    synonyms:
+    - text: intact RNA
+      anchor: No intact RNA could be extracted from cryopreserved membranes
+- standing_key:
+    measure: measure:rna_integrity
+    value:
+      must_match: [preparation, platform@1]
+      may_vary: [species, cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [species, cell_line]
+mappings:
+# ---------------------------------------------------------------- context
+- field: cell_line
+  stated: in-house generated hiPSC line
+  terms: [cell_line:parveen2019_inhouse_ipsc]
+- field: hipsc_medium
+  stated: KnockOut DMEM
+  terms: [hipsc_medium:knockout_dmem_based]
+  note: the supplement prints KnockOut(TM) DMEM, so no synonym could be anchored
+- field: cell_types
+  stated: three embryonic germ layers
+  terms: [CL:0000221, CL:0000222, CL:0000223]
+  note: derivatives of all three germ layers (NESTIN, DESMIN, SOX17 staining) in one culture
+- field: cm_medium
+  stated: serum-free medium
+  terms: [cm_medium:serum_free_not_named]
+  qualifiers:
+    called: serum-free medium
+- field: time_point
+  stated: next day
+  flag:
+    kind: not a context
+    note: a relative phrase, not a parsable quantity or declared state; the Methods give re-attachment "for 1 day" before staining, which the reader could record as the quantity
+# ---------------------------------------------------------------- measures: staining
+- field: measure
+  stated: germ layer marker staining
+  terms: [measure:germ_layer_marker_staining]
+  qualifiers:
+    markers: NESTIN, DESMIN, SOX17
+- field: measure
+  stated: smooth muscle actin staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: smooth muscle actin
+- field: measure
+  stated: cardiac troponin T staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: cardiac troponin T
+- field: measure
+  stated: myosin ventricular heavy chain α/β staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: myosin ventricular heavy chain α/β
+- field: measure
+  stated: α-actinin staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: α-actinin
+- field: measure
+  stated: connexin 43 staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: connexin 43
+- field: measure
+  stated: collagen type 2 staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: collagen type 2
+    region: cryopreserved amniotic membrane
+- field: measure
+  stated: smooth muscle actin and myosin ventricular heavy chain α/β staining
+  flag:
+    kind: several measures
+    note: staining of two proteins in one item; one item per protein (as in Fig. 1 F1a_sma and F1a_mhc) would map each to protein staining
+# ---------------------------------------------------------------- measures: semi-quantitative PCR (Fig. 1, gel bands)
+- field: measure
+  stated: OCT4 transcript
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: OCT4}
+  note: semi-quantitative PCR read from agarose-gel bands; no fold change or normalisation
+- field: measure
+  stated: E CADHERIN transcript
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: E CADHERIN}
+- field: measure
+  stated: VIMENTIN transcript
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: VIMENTIN}
+- field: measure
+  stated: GATA4 transcript
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: GATA4}
+- field: measure
+  stated: NKX2-5 transcript
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: NKX2-5}
+- field: measure
+  stated: MYH6 transcript
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: MYH6}
+- field: measure
+  stated: MYH7 transcript
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: MYH7}
+- field: measure
+  stated: MYL7 transcript
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: MYL7}
+# ---------------------------------------------------------------- measures: qPCR (Figs. 3, 4E)
+- field: measure
+  stated: OCT4 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: OCT4, expressed_as: fold, normalised_to: beta actin; calibrator placental mesenchymal cells}
+- field: measure
+  stated: NANOG transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NANOG, expressed_as: fold, normalised_to: beta actin; calibrator placental mesenchymal cells}
+- field: measure
+  stated: NKX2-5 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NKX2-5, expressed_as: fold, normalised_to: beta actin; calibrator undifferentiated hiPSCs}
+- field: measure
+  stated: NPPA transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NPPA, expressed_as: fold, normalised_to: beta actin; calibrator undifferentiated hiPSCs}
+- field: measure
+  stated: MYH6 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold, normalised_to: beta actin; calibrator undifferentiated hiPSCs}
+- field: measure
+  stated: MYH7 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold, normalised_to: beta actin; calibrator undifferentiated hiPSCs}
+- field: measure
+  stated: MYL2 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, expressed_as: fold, normalised_to: beta actin; calibrator undifferentiated hiPSCs}
+- field: measure
+  stated: MYL7 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL7, expressed_as: fold, normalised_to: beta actin; calibrator undifferentiated hiPSCs}
+- field: measure
+  stated: TNNT2 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT2, expressed_as: fold, normalised_to: beta actin; calibrator undifferentiated hiPSCs}
+- field: measure
+  stated: CASQ2 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2, expressed_as: fold, normalised_to: beta actin; calibrator undifferentiated hiPSCs}
+- field: measure
+  stated: ATP2A2 transcript expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ATP2A2, expressed_as: fold, normalised_to: beta actin; calibrator undifferentiated hiPSCs}
+# ---------------------------------------------------------------- measures: function
+- field: measure
+  stated: spontaneous calcium transients
+  terms: [measure:calcium_transient_presence]
+- field: measure
+  stated: spontaneous contraction
+  terms: [measure:beating_presence]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: intracellular Ca2+ stores
+  terms: [measure:calcium_store_presence]
+- field: measure
+  stated: calcium oscillation frequency
+  terms: [measure:calcium_transient_frequency]
+- field: measure
+  stated: calcium transient peak (ΔF/F)
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {expressed_as: '% change'}
+  note: spontaneous transients (no pacing), ΔF/F after background subtraction
+# ---------------------------------------------------------------- measures: membrane, morphology, mitochondria
+- field: measure
+  stated: propidium iodide staining
+  terms: [measure:cell_death]
+  qualifiers: {region: amniotic membrane epithelial cells}
+  note: propidium iodide marks dead epithelial cells of the membrane (fresh vs cryopreserved)
+- field: measure
+  stated: stratified epithelial cell layers
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: stratified epithelial cell layers}
+- field: measure
+  stated: basement membrane architecture
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: basement membrane architecture}
+- field: measure
+  stated: sheet floating
+  flag:
+    kind: not a context
+    note: describes how the membrane sheets were cultured (free-floating in medium), not a measured property; it belongs to the platform (now free-floating membrane sheet culture) or other_conditions, not to an evidence item's measure
+- field: measure
+  stated: cell spreading over membrane
+  terms: [measure:cell_surface_coverage]
+- field: measure
+  stated: cell elongation
+  terms: [measure:cell_morphology]
+  qualifiers: {feature: elongation}
+- field: measure
+  stated: cell alignment
+  terms: [measure:qualitative_cell_alignment]
+  note: alignment judged from images; no index computed
+- field: measure
+  stated: sphere detachment
+  terms: [measure:culture_detachment]
+- field: measure
+  stated: mitochondrial arrangement
+  terms: [measure:mitochondrial_distribution]
+- field: measure
+  stated: mitochondrial density
+  terms: [measure:mitochondrial_area_fraction]
+  qualifiers: {reference_area: cytoplasm}
+  note: judged from Sobel-filtered MitoTracker images ("occupied a larger cytoplasmic volume"); no number printed
+- field: measure
+  stated: percentage cells (MitoTracker Red CMXRos versus side scatter)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MitoTracker Red CMXRos versus side scatter}
+  note: percentage of cells in a MitoTracker-vs-side-scatter flow gate the paper does not define

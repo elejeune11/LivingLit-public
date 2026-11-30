@@ -1,0 +1,319 @@
+record: 2017_Chen
+formula_library_version: 74
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---------------------------------------------------------------- volumetric packing density from areal density and layer thickness
+  F2M_density_band.volumetric_density:
+    item: F2M_density_band
+    group: band
+    measure: measure:cells_per_tissue_volume
+    formula: "rv = ra/t"
+    anchor: {quote: "8,000 cells/mm2 can be converted to volumetric density of ~0.4 × 109 cells/ml, taking into account thickness of each iPSC-CM layer (~20 μm)", where: Discussion}
+    library: {formula: ratio_def, vars: {r: rv, a: ra, b: t}}
+    inputs:
+      ra: {value: F2M_density_band.values.density_band_discussion, part: mean, kind: per sample}
+      t:
+        printed: "~20"
+        unit: "µm"
+        anchor: {quote: "taking into account thickness of each iPSC-CM layer (~20 μm)", where: Discussion}
+        kind: constant
+        note: "One layer of cells (SI Fig. 9: 'Quantifications were made for one sheet of packed cells'); the band holds 6–7 such layers."
+    output: F2M_density_band.values.vol_density_band_discussion
+    output_unit: "cells/ml"
+    aggregation: not stated
+    note: "cells/mm2 divided by a length in m is cells per (mm2·m) = cells/ml, so the rebuild needs no further factor."
+  F3J_total_band.volumetric_density:
+    item: F3J_total_band
+    group: band
+    measure: measure:cells_per_tissue_volume
+    formula: "rv = ra/t"
+    anchor: {quote: "8,000 cells/mm2 can be converted to volumetric density of ~0.4 × 109 cells/ml, taking into account thickness of each iPSC-CM layer (~20 μm)", where: Discussion}
+    library: {formula: ratio_def, vars: {r: rv, a: ra, b: t}}
+    inputs:
+      ra: {value: F3J_total_band.values.density_band_discussion, part: mean, kind: per sample}
+      t:
+        printed: "~20"
+        unit: "µm"
+        anchor: {quote: "taking into account thickness of each iPSC-CM layer (~20 μm)", where: Discussion}
+        kind: constant
+        note: "The conversion is stated for day 0; the day-5 value (6,000 cells/mm2 or ~0.3 × 10^9 cells/ml) is printed in the next sentence, so the same thickness is assumed to apply."
+    output: F3J_total_band.values.vol_density_band_discussion
+    output_unit: "cells/ml"
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- areal packing density from counts
+  F2M_density_band.areal_density:
+    item: F2M_density_band
+    group: band
+    measure: measure:cells_per_tissue_area
+    formula: "rho = N/A"
+    anchor: {quote: "Cell density measurements using optical images were conducted by counting the number of cells in each focal plane (in focus).", where: "Methods, Optical and immunohistochemical analysis"}
+    library: {formula: ratio_def, vars: {r: rho, a: N, b: A}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: "cell counts per image not printed"}
+      A: {not_stated: true, kind: not stated, note: "image (field) area not printed"}
+    output: F2M_density_band.values.density_band_results
+    aggregation: not stated
+    note: "A density in cells/mm2 is a count over an area; the counting area is not stated."
+  F3J_total_band.areal_density:
+    item: F3J_total_band
+    group: band
+    measure: measure:cells_per_tissue_area
+    formula: "rho = N/A"
+    anchor: {quote: "A second cell density quantification was performed by counting (DAPI-stained) cell nuclei for total cell number", where: "Methods, Optical and immunohistochemical analysis"}
+    library: {formula: ratio_def, vars: {r: rho, a: N, b: A}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: "nuclei counts per image not printed"}
+      A: {not_stated: true, kind: not stated, note: "image area not printed"}
+    output: F3J_total_band.values.density_band_discussion
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- CM purity: CM count over total count, as %
+  F3_purity_values.purity_band:
+    item: F3_purity_values
+    group: band
+    formula: "f = c/n"
+    anchor: {quote: "α-actinin+ CMs constituted ~98% of cells within the cell band region", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: c, b: n}}
+    inputs:
+      c: {not_stated: true, kind: per sample, note: "CM bar of Fig. 3J not printed or read (no per-sample markers; figures.yaml is empty)"}
+      n: {value: F3J_total_band.values.density_band_discussion, part: mean, kind: per sample, note: "6,000 cells/mm2 attached to total cells by the record reader; the text does not say which Fig. 3J bar it is"}
+    output: F3_purity_values.values.purity_band_discussion
+    aggregation: not stated
+  F3_purity_values.purity_random:
+    item: F3_purity_values
+    group: random
+    formula: "f = c/n"
+    anchor: {quote: "we noted that CM purity was significantly lower in random (46%) and gap (66%) regions", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: c, b: n}}
+    inputs:
+      c: {not_stated: true, kind: per sample, note: "Fig. 3J CM bar not printed or read"}
+      n: {not_stated: true, kind: per sample, note: "Fig. 3J total bar not printed or read"}
+    output: F3_purity_values.values.purity_random_discussion
+    aggregation: not stated
+  F3_purity_values.purity_gap:
+    item: F3_purity_values
+    group: gap
+    formula: "f = c/n"
+    anchor: {quote: "we noted that CM purity was significantly lower in random (46%) and gap (66%) regions", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: c, b: n}}
+    inputs:
+      c: {not_stated: true, kind: per sample, note: "Fig. 3J CM bar not printed or read"}
+      n: {not_stated: true, kind: per sample, note: "Fig. 3J total bar not printed or read"}
+    output: F3_purity_values.values.purity_gap_discussion
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- fold changes (named operation)
+  F5D_band_vs_random.fold:
+    item: F5D_band_vs_random
+    formula: "r = a/b"
+    anchor: {quote: "ranged from ~90–95 Pa in the random and gap regions and further increased (~2.5 folds) to 244 ± 31 Pa in the cell bands", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {value: F5D_stress_values.values.stress_band_discussion, part: mean, kind: per sample}
+      b: {value: F5D_stress_values.values.stress_lo_discussion, kind: per sample, note: "random and gap are printed together as ~90–95 Pa; the lower end is used here"}
+    output: F5D_band_vs_random.values.fold_discussion
+    alternatives:
+      - {label: "denominator the upper end of the printed range (~95 Pa)", formula: "r = a/95", note: "244/95 = 2.57"}
+    aggregation: not stated
+  F5D_band_vs_gap.fold:
+    item: F5D_band_vs_gap
+    formula: "r = a/b"
+    anchor: {quote: "ranged from ~90–95 Pa in the random and gap regions and further increased (~2.5 folds) to 244 ± 31 Pa in the cell bands", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {value: F5D_stress_values.values.stress_band_discussion, part: mean, kind: per sample}
+      b: {value: F5D_stress_values.values.stress_hi_discussion, kind: per sample, note: "random and gap are printed together as ~90–95 Pa; the upper end is used here"}
+    output: F5D_band_vs_gap.values.fold_discussion
+    alternatives:
+      - {label: "denominator the lower end of the printed range (~90 Pa)", formula: "r = a/90", note: "244/90 = 2.71"}
+    aggregation: not stated
+  F5E_band_vs_random.fold:
+    item: F5E_band_vs_random
+    formula: "r = a/b"
+    anchor: {quote: "within the bands CMs exhibited ~3X higher contraction/relaxation rates and ~2X greater beating rate than those of gap/random cells", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "Fig. 5E band bar not printed or read"}
+      b: {not_stated: true, kind: per sample, note: "Fig. 5E random bar not printed or read"}
+    output: F5E_band_vs_random.values.fold_discussion
+    aggregation: not stated
+  F5E_band_vs_gap.fold:
+    item: F5E_band_vs_gap
+    formula: "r = a/b"
+    anchor: {quote: "within the bands CMs exhibited ~3X higher contraction/relaxation rates and ~2X greater beating rate than those of gap/random cells", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "Fig. 5E band bar not printed or read"}
+      b: {not_stated: true, kind: per sample, note: "Fig. 5E gap bar not printed or read"}
+    output: F5E_band_vs_gap.values.fold_discussion
+    aggregation: not stated
+  F5F_band_vs_random.fold:
+    item: F5F_band_vs_random
+    formula: "r = a/b"
+    anchor: {quote: "within the bands CMs exhibited ~3X higher contraction/relaxation rates and ~2X greater beating rate than those of gap/random cells", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "Fig. 5F band bar not printed or read (plotted negative)"}
+      b: {not_stated: true, kind: per sample, note: "Fig. 5F random bar not printed or read (plotted negative)"}
+    output: F5F_band_vs_random.values.fold_discussion
+    aggregation: not stated
+  F5F_band_vs_gap.fold:
+    item: F5F_band_vs_gap
+    formula: "r = a/b"
+    anchor: {quote: "within the bands CMs exhibited ~3X higher contraction/relaxation rates and ~2X greater beating rate than those of gap/random cells", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "Fig. 5F band bar not printed or read (plotted negative)"}
+      b: {not_stated: true, kind: per sample, note: "Fig. 5F gap bar not printed or read (plotted negative)"}
+    output: F5F_band_vs_gap.values.fold_discussion
+    aggregation: not stated
+  F5G_band_vs_random.fold:
+    item: F5G_band_vs_random
+    formula: "r = a/b"
+    anchor: {quote: "within the bands CMs exhibited ~3X higher contraction/relaxation rates and ~2X greater beating rate than those of gap/random cells", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "Fig. 5G band bar not printed or read"}
+      b: {not_stated: true, kind: per sample, note: "Fig. 5G random bar not printed or read"}
+    output: F5G_band_vs_random.values.fold_discussion
+    aggregation: not stated
+  F5G_band_vs_gap.fold:
+    item: F5G_band_vs_gap
+    formula: "r = a/b"
+    anchor: {quote: "within the bands CMs exhibited ~3X higher contraction/relaxation rates and ~2X greater beating rate than those of gap/random cells", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "Fig. 5G band bar not printed or read"}
+      b: {not_stated: true, kind: per sample, note: "Fig. 5G gap bar not printed or read"}
+    output: F5G_band_vs_gap.values.fold_discussion
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- signals normalised by a cell count (named operation)
+  F3K_band_vs_random.per_cm:
+    item: F3K_band_vs_random
+    formula: "s = a/n"
+    anchor: {quote: "Quantification of α-actinin signal in different groups, normalized by CM number", where: "Fig. 3 legend, K"}
+    library: {formula: ratio_def, vars: {r: s, a: a, b: n}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "α-actinin signal (% area per the record's method) not printed"}
+      n: {not_stated: true, kind: per sample, note: "CM number per image not printed"}
+    note: "Same formula for F3K_band_vs_gap; no value is printed, so nothing can be rebuilt."
+  F3L_band_vs_random.per_cm:
+    item: F3L_band_vs_random
+    formula: "s = a/n"
+    anchor: {quote: "Quantification of CX43 signal of CMs, normalized by CM number", where: "Fig. 3 legend, L"}
+    library: {formula: ratio_def, vars: {r: s, a: a, b: n}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "CX43 signal not printed"}
+      n: {not_stated: true, kind: per sample, note: "CM number per image not printed"}
+    note: "Same formula for F3L_band_vs_gap."
+  F4J_band_vs_random.per_cell:
+    item: F4J_band_vs_random
+    formula: "s = a/n"
+    anchor: {quote: "signal quantifications were normalized by dividing by the cell number (Figure 4J,Q)", where: "Results 2.3"}
+    library: {formula: ratio_def, vars: {r: s, a: a, b: n}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "vimentin+ α-actinin− signal not printed"}
+      n: {not_stated: true, kind: per sample, note: "cell number per image not printed"}
+    note: "Same formula for F4J_gap_vs_random and F4J_band_vs_gap."
+  F4Q_band_vs_random.per_cell:
+    item: F4Q_band_vs_random
+    formula: "s = a/n"
+    anchor: {quote: "Quantification of SM-MHC signal normalized by total cell number", where: "Fig. 4 legend, Q"}
+    library: {formula: ratio_def, vars: {r: s, a: a, b: n}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "SM-MHC signal not printed"}
+      n: {not_stated: true, kind: per sample, note: "total cell number per image not printed"}
+    note: "Same formula for F4Q_band_vs_gap."
+  F3M_band_vs_random.xy_ratio:
+    item: F3M_band_vs_random
+    formula: "r = x/y"
+    anchor: {quote: "Quantification of α-actinin signal elongation (X:Y ratio) among different groups", where: "Fig. 3 legend, M"}
+    library: {formula: ratio_def, vars: {r: r, a: x, b: y}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "X extent of the α-actinin signal; how X and Y were measured is not stated"}
+      y: {not_stated: true, kind: per sample, note: "Y extent of the α-actinin signal"}
+    note: "Same formula for F3M_band_vs_gap."
+
+  # ---------------------------------------------------------------- methods stated only by citation or by manufacturer's instructions
+  F5D_stress_values.contractile_stress:
+    item: F5D_stress_values
+    measure: measure:traction_stress
+    formula: "not stated"
+    anchor: {quote: "Contractile stress values were calculated from these video recordings, based on the stiffness and depth of material, and the cell displacement", where: "Methods, Motion analysis"}
+    no_formula: "Method stated by citation only ([46], image velocimetry script): the inputs are named (stiffness, depth, displacement) but the formula is not printed."
+    inputs:
+      E: {value: TXT1_modulus.values.modulus_results, part: mean, kind: constant, note: "the hydrogel compressive modulus the paper measured 'first' for this purpose (Results 2.4); that it is the stiffness used is not said outright"}
+      h: {not_stated: true, kind: not stated, note: "depth of material not printed"}
+      u: {not_stated: true, kind: per sample, note: "cell displacement from velocimetry not printed"}
+      method: {by_reference: {citation: c46, anchor: {quote: "analyzed using an image velocimetry script in MATLAB (MathWorks) as previously described [46]", where: "Methods, Motion analysis"}}, kind: not stated}
+    output: F5D_stress_values.values.stress_band_discussion
+    alternatives:
+      - {label: "linear elastic, displacement over depth as strain (not stated)", formula: "sigma = E*u/h"}
+  F5E_band_vs_random.contraction_rate:
+    item: F5E_band_vs_random
+    formula: "not stated"
+    anchor: {quote: "analyzed using an image velocimetry script in MATLAB (MathWorks) as previously described [46]", where: "Methods, Motion analysis"}
+    no_formula: "Maximum contraction rate (Pa/s) is the peak rate of rise of the stress trace; the method is stated by citation [46] only."
+    inputs:
+      method: {by_reference: {citation: c46, anchor: {quote: "analyzed using an image velocimetry script in MATLAB (MathWorks) as previously described [46]", where: "Methods, Motion analysis"}}, kind: not stated}
+    note: "Covers F5E_band_vs_gap too."
+  F5F_band_vs_random.relaxation_rate:
+    item: F5F_band_vs_random
+    formula: "not stated"
+    anchor: {quote: "analyzed using an image velocimetry script in MATLAB (MathWorks) as previously described [46]", where: "Methods, Motion analysis"}
+    no_formula: "Maximum relaxation rate (Pa/s, plotted negative) is the peak rate of decay of the stress trace; the method is stated by citation [46] only."
+    inputs:
+      method: {by_reference: {citation: c46, anchor: {quote: "analyzed using an image velocimetry script in MATLAB (MathWorks) as previously described [46]", where: "Methods, Motion analysis"}}, kind: not stated}
+    note: "Covers F5F_band_vs_gap too."
+  F5G_band_vs_random.beating_rate:
+    item: F5G_band_vs_random
+    formula: "not stated"
+    anchor: {quote: "analyzed using an image velocimetry script in MATLAB (MathWorks) as previously described [46]", where: "Methods, Motion analysis"}
+    no_formula: "How the beating rate was obtained from the stress traces (count per time, or 1/period) is not stated; the method is stated by citation [46] only."
+    inputs:
+      method: {by_reference: {citation: c46, anchor: {quote: "analyzed using an image velocimetry script in MATLAB (MathWorks) as previously described [46]", where: "Methods, Motion analysis"}}, kind: not stated}
+    note: "Covers F5G_band_vs_gap too."
+  F2N_ordered_vs_random_d5.alamar_reduction:
+    item: F2N_ordered_vs_random_d5
+    formula: "not stated"
+    anchor: {quote: "the percentage of reduced AlamarBlue was calculated according to the manufacturer’s instructions", where: "Methods, hiPSC-CM metabolic activity assay"}
+    no_formula: "Percentage reduction from absorbances at 550 and 600 nm, by the manufacturer's instructions (not a citation in the record); the formula and its extinction coefficients are not printed."
+    inputs:
+      a550: {not_stated: true, kind: per sample}
+      a600: {not_stated: true, kind: per sample}
+      background: {not_stated: true, kind: per sample, note: "acellular fibrin gels used for background subtraction"}
+    note: "Same calculation for F2N_random_d5_vs_d0, F2N_ordered_d5_vs_d0 and F2N_acellular."
+
+  # ---------------------------------------------------------------- compressive modulus from a linear fit
+  TXT1_modulus.modulus_fit:
+    item: TXT1_modulus
+    group: hydrogel
+    measure: measure:compressive_modulus
+    formula: "sigma = E*eps"
+    anchor: {quote: "The compressive modulus was determined for strain range of 10%–20% from linear curve fits of the stress vs. strain curve.", where: "Methods, Mechanical testing of fibrin hydrogels"}
+    library: {formula: linear_elastic_stress_strain, vars: {sigma: sigma, E: E, eps: eps}}
+    inputs:
+      sigma: {not_stated: true, kind: per sample, note: "stress–strain curves not shown"}
+      eps: {not_stated: true, kind: per sample}
+    output: TXT1_modulus.values.modulus_results
+    aggregation: not stated
+    note: "E is the slope of a linear fit over 10–20 % strain; stress from load over the specimen area (diameter by calipers)."
+
+assumptions:
+  TXT1_modulus.modulus_fit:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {fit: "from linear curve fits of the stress vs. strain curve"}
+      small strain:
+        reported: {strain_range: "The compressive modulus was determined for strain range of 10%–20%"}
+
+bounds:
+  - {item: F3_purity_values, value: F3_purity_values.values.purity_band_discussion, formula: fraction_bounds}
+  - {item: F3_purity_values, value: F3_purity_values.values.purity_random_discussion, formula: fraction_bounds}
+  - {item: F3_purity_values, value: F3_purity_values.values.purity_gap_discussion, formula: fraction_bounds}
+
+proposals: []

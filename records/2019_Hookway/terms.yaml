@@ -1,0 +1,345 @@
+record: 2019_Hookway
+vocabulary_version: 172
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- adopted fields: synonyms on existing CL terms (serve cell_types and stromal_cell)
+- add_synonym:
+    id: CL:0002548
+    text: adult cardiac fibroblasts
+    anchor: human adult cardiac fibroblasts (aCFs) were purchased from Cell Applications
+- add_synonym:
+    id: CL:0002548
+    text: fetal cardiac fibroblasts
+    anchor: Human fetal cardiac fibroblasts (fCFs) were purchased from Cell Applications
+- add_synonym:
+    id: CL:0002551
+    text: dermal fibroblasts
+    anchor: cardiac fibroblasts and dermal fibroblasts (DFs) forming the most robust tissues
+- add_synonym:
+    id: CL:0000134
+    text: mesenchymal stromal cells
+    anchor: compared with mesenchymal stromal cells and induced pluripotent stem cell-derived fibroblasts
+- add_synonym:
+    id: CL:0000499
+    text: iPS cell-derived embryoid body outgrowth stromal cells
+    anchor: iPS cell-derived embryoid body outgrowth stromal cells (iPS-FEB)
+# ---- own fields: synonyms
+- add_synonym:
+    id: platform:culture_2d
+    text: two-dimensional
+    anchor: two-dimensional stromal cell populations
+- add_synonym:
+    id: preparation:intact_tissue
+    text: individual aggregates
+    anchor: Calcium transients of individual aggregates were optically monitored
+- add_synonym:
+    id: measure:tissue_formation
+    text: microtissue formation
+    anchor: Stromal cells differentially impact cardiac microtissue formation
+# ---- new measure terms
+- add_term:
+    field: measure
+    id: measure:nuclear_area
+    label: nuclear area
+    parent: null
+    definition: Area of cell nuclei in two-dimensional images, for a stated population (qualifier cell_type).
+    scope: Projected area of nuclei; not nuclear volume, nuclear aspect ratio or elongation, and not cell area.
+    dimension: area
+    qualifiers:
+      cell_type: {dimension: text}
+    synonyms:
+    - text: nuclear area
+      anchor: cell length, cell width, cell area, fiber area, cell perimeter, nuclear area, fiber alignment 1
+- add_term:
+    field: measure
+    id: measure:cell_fiber_area
+    label: fibre area within a cell
+    parent: null
+    definition: Area covered by a stated fibrous structure (qualifier structure), such as F-actin fibres, within single cells in images.
+    scope: Area of stained fibres inside single cells; not the cell's own area (cell area), not stained area per nucleus or stained area coverage of an image, and not scaffold fibre diameter or spacing.
+    dimension: area
+    qualifiers:
+      structure: {dimension: text}
+    synonyms:
+    - text: fiber area
+      anchor: cell length, cell width, cell area, fiber area, cell perimeter, nuclear area, fiber alignment 1
+- add_term:
+    field: measure
+    id: measure:principal_moment_ratio
+    label: ratio of principal second moments
+    parent: null
+    definition: Anisotropy of a stated structure (qualifier structure) in single cells, as the ratio of its second moments along the principal axes.
+    scope: A second-moment anisotropy index; not cell aspect ratio (length over width), not angle dispersion, orientation index or order parameter, and not an alignment coefficient whose formula is not given.
+    dimension: dimensionless
+    qualifiers:
+      structure: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:cell_morphological_similarity
+    label: morphological similarity of cell populations
+    parent: measure:cell_morphology
+    definition: How close populations of cells are to one another in a space of image-derived shape features (qualifier features), judged from clustering, principal components or multidimensional scaling.
+    scope: Closeness of populations over many shape features at once; the qualitative shape of the cells themselves stays on the parent (cell morphology).
+    dimension: categorical
+    qualifiers:
+      features: {dimension: text}
+# ---- standing keys for the measures this paper adds
+- standing_key:
+    measure: measure:nuclear_area
+    value:
+      must_match: [platform@1, preparation, measure.cell_type, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.cell_type]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cell_fiber_area
+    value:
+      must_match: [platform@1, preparation, measure.structure, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.structure]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:principal_moment_ratio
+    value:
+      must_match: [platform@1, preparation, measure.structure, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.structure]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cell_morphological_similarity
+    value:
+      must_match: [platform@1, preparation, measure.features, treatment, genotype, disease_model]
+      may_vary: []
+    direction:
+      must_match: [contrast, measure.features]
+      may_vary: []
+mappings:
+# ---- context
+- field: cell_types
+  stated: iPS cell-derived teratoma outgrowth stromal cells
+  terms: [CL:0000499]
+  no_ontology_term: stromal (fibroblast-like) cell from the outgrowth of an iPS cell-derived teratoma
+  note: CL has no term for PSC- or teratoma-derived stromal cells; the paper also calls them iPS cell-derived fibroblasts
+- field: stromal_cell
+  stated: iPS cell-derived teratoma outgrowth stromal cells
+  terms: [CL:0000499]
+  no_ontology_term: stromal (fibroblast-like) cell from the outgrowth of an iPS cell-derived teratoma
+- field: transgene
+  stated: GCaMP
+  terms: [transgene:calcium_indicator]
+  note: GCaMP with no version printed ('GCaMP WTC11 hiPSCs'); mapped to the broader calcium indicator rather than guess GCaMP6f
+- field: purity_method
+  stated: cTnT+
+  terms: [purity_method:marker_staining_readout_not_stated]
+  qualifiers: {marker: cTnT}
+  note: '>85% cTnT+ is printed without saying whether purity was read by flow cytometry or imaging'
+- field: cm_medium
+  stated: RPMI/B27+
+  terms: [cm_medium:rpmi_1640]
+  split:
+  - {words: B27+, field: supplements}
+  note: RPMI/B27+ is RPMI 1640 with B27 supplement plus insulin; B27 belongs in supplements
+- field: platform
+  stated: cardiac microtissue
+  terms: [platform:cell_aggregate]
+  qualifiers: {mold: 400 µm pyramidal agarose microwell}
+  note: scaffold-free self-assembled aggregates; no synonym, since 'cardiac microtissue' names pillar tissues in other papers
+# ---- measures
+- field: measure
+  stated: calcium transient amplitude
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {expressed_as: fold}
+  note: printed as amplitude (F/F0)
+- field: measure
+  stated: maximum upstroke velocity
+  terms: [measure:calcium_transient_rise_rate]
+  qualifiers: {statistic: maximum}
+  note: Vmax up of the GCaMP6f calcium transient; code would match the action-potential upstroke velocity synonym, which is wrong here
+- field: measure
+  stated: time to 50% of upstroke amplitude
+  terms: [measure:calcium_transient_rise_time]
+  qualifiers: {level: 50% of upstroke amplitude}
+- field: measure
+  stated: calcium handling variability
+  flag: {kind: several measures, note: 'standard deviations of amplitude, Vmax up and T50 up together ("for each measurement"); one item per measure, or the spreads on the existing items'}
+- field: measure
+  stated: microtissue diameter
+  terms: [measure:tissue_width]
+- field: measure
+  stated: number of cardiac microtissues
+  terms: [measure:construct_count]
+  qualifiers: {criterion: cardiac microtissues observed}
+- field: measure
+  stated: TNNT2 distribution
+  terms: [measure:cell_spatial_distribution]
+  qualifiers: {population: TNNT2+ cardiomyocytes}
+- field: measure
+  stated: stromal cell distribution
+  terms: [measure:cell_spatial_distribution]
+  qualifiers: {population: WGA+ stromal cells}
+- field: measure
+  stated: TNNI3 staining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: TNNI3}
+- field: measure
+  stated: TNNI1 and TNNI3 staining
+  flag: {kind: several measures, note: staining of two proteins (TNNI1 and TNNI3) in one item; one item per protein}
+- field: measure
+  stated: cell size and shape variability
+  flag: {kind: several measures, note: variability of size and of shape in one item; one item per measure}
+- field: measure
+  stated: cardiac gene expression
+  flag: {kind: several measures, note: 'expression of an unnamed panel of cardiac-related genes in one item; one item per gene, or name the genes'}
+- field: measure
+  stated: fiber alignment 1
+  terms: [measure:angle_dispersion]
+  qualifiers: {structure: F-actin fibres}
+  note: defined as the standard deviation of each fiber measurement with the axis of the image
+- field: measure
+  stated: fiber alignment 2
+  terms: [measure:principal_moment_ratio]
+  qualifiers: {structure: F-actin fibres}
+  note: defined as the anisotropy of a cell from the ratio of second moments of the principal axes
+- field: measure
+  stated: fiber alignment
+  terms: [measure:alignment_coefficient]
+  qualifiers: {structure: actin fibres}
+  note: a text statement that does not say which of fiber alignment 1 or 2 it means
+- field: measure
+  stated: cell shape
+  terms: [measure:cell_morphology]
+  qualifiers: {feature: 'shape (spindle, long, wide)'}
+- field: measure
+  stated: cell morphology (principal component analysis)
+  terms: [measure:cell_morphological_similarity]
+  qualifiers: {features: principal components of eight morphometric features}
+- field: measure
+  stated: cell morphology (PhenoRipper image features)
+  terms: [measure:cell_morphological_similarity]
+  qualifiers: {features: PhenoRipper image features}
+- field: measure
+  stated: transcriptome
+  terms: [measure:transcriptional_similarity]
+  qualifiers: {reference: the other stromal populations}
+  note: RNA-seq reclustering of stromal populations without cardiomyocytes
+- field: measure
+  stated: cardiac gene expression profile
+  terms: [measure:transcriptional_similarity]
+  qualifiers: {reference: the other microtissue groups}
+  note: hierarchical clustering of microtissue groups by their qPCR profiles
+- field: measure
+  stated: HOPACH gene cluster expression
+  terms: [measure:expression_clusters]
+- field: measure
+  stated: CD166+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD166}
+- field: measure
+  stated: CD90+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD90}
+- field: measure
+  stated: CD73+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD73}
+- field: measure
+  stated: CD45+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD45}
+- field: measure
+  stated: CD34+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD34}
+- field: measure
+  stated: SLN expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SLN, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: KCNH2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNH2, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: TBX5 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TBX5, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: MESP1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MESP1, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: MEF2C expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MEF2C, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: GATA4 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GATA4, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: ISL1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ISL1, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: LEF1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: LEF1, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: MYH6 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: MYH7 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: MYL7 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL7, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: TNNT2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT2, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: TNNI1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI1, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: TNNI3 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: PGC1B expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PGC1B, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: PPARA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PPARA, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: FABP2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: FABP2, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: PGC1A expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PGC1A, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: SCN5A expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN5A, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: SLC8A1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SLC8A1, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: ACTN2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACTN2, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}
+- field: measure
+  stated: MYBPC3 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYBPC3, expressed_as: fold, normalised_to: 18s rRNA and 3D microtissues of CMs alone}

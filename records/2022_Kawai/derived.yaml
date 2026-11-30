@@ -1,0 +1,108 @@
+record: 2022_Kawai
+formula_library_version: 97
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  F1B_purity.proportion_cm:
+    item: F1B_purity
+    group: cm
+    measure: measure:marker_positive_cells
+    formula: "p = Npos/N"
+    anchor: {quote: "The proportion of cardiac troponin T-positive cells is >99%.", where: "Fig. 1B legend"}
+    library: {formula: ratio_def, vars: {r: p, a: Npos, b: N}}
+    inputs:
+      Npos: {not_stated: true, kind: not stated, note: "cTnT-positive events in the flow cytometry gate; not printed"}
+      N: {not_stated: true, kind: not stated, note: "events counted; gating not stated"}
+    output: F1B_purity.values.pos_cm_figure
+    note: "'Proportion' names the formula; only the result (99.7%, printed in the Fig. 1B image) is given."
+  F1B_purity.proportion_iso:
+    item: F1B_purity
+    group: iso
+    measure: measure:marker_positive_cells
+    formula: "p = Npos/N"
+    anchor: {quote: "The proportion of cardiac troponin T-positive cells is >99%.", where: "Fig. 1B legend"}
+    library: {formula: ratio_def, vars: {r: p, a: Npos, b: N}}
+    inputs:
+      Npos: {not_stated: true, kind: not stated, note: "events above the gate with the isotype control antibody"}
+      N: {not_stated: true, kind: not stated}
+    output: F1B_purity.values.pos_iso_figure
+    note: "The isotype control is a separate staining; 99.7% + 0.3% = 100% is not a relation between the two (different samples)."
+  F1D_contr.fold:
+    item: F1D_contr
+    measure: measure:fractional_area_change
+    formula: "c = A/Amin"
+    anchor: {quote: "contraction analysis based on a fold change compared to the minimum area", where: "Fig. 1D legend"}
+    library: {formula: ratio_def, vars: {r: c, a: A, b: Amin}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: "which area is divided (maximum, relaxed area or the area at each frame) is not stated"}
+      Amin: {not_stated: true, kind: per sample, note: "minimum (contracted) area of each CO's recording"}
+    aggregation: not stated
+    alternatives:
+      - {label: "maximum (relaxed) area over minimum area", formula: "c = Amax/Amin"}
+      - {label: "area at each frame over minimum area, peak taken", formula: "c = A/Amin"}
+    note: "Bar chart (axis 'Fold') with no printed values, no readings and no n; nothing to rebuild. The same legend phrase is attached to the beating rate (suspected error on F1D_rate)."
+  F1E_contr.fold:
+    item: F1E_contr
+    measure: measure:fractional_area_change
+    formula: "c = A/Amin"
+    anchor: {quote: "Contraction of hiPSC-COs based on a fold change compared to the minimum area", where: "Fig. 1E legend"}
+    library: {formula: ratio_def, vars: {r: c, a: A, b: Amin}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: "area of the CO in each frame of the trace"}
+      Amin: {not_stated: true, kind: per sample, note: "minimum area of the same recording"}
+    note: "Traces over time, no printed values or readings."
+  F5F_s1.rate:
+    item: F5F_s1
+    group: s1
+    measure: measure:contraction_frequency
+    formula: "not stated"
+    anchor: {quote: "analyzed using a laboratory-developed software program that could recognize the cardiac construct and track the extent of movement (1)", where: "Methods, Beating Analysis and Electrical Stimulation"}
+    no_formula: "beating rate computed from tracked movement by a laboratory-developed program; the method is stated only by citation (1)"
+    inputs:
+      movement: &bymove
+        by_reference:
+          citation: c1
+          anchor: {quote: "analyzed using a laboratory-developed software program that could recognize the cardiac construct and track the extent of movement (1)", where: "Methods, Beating Analysis and Electrical Stimulation"}
+        kind: not stated
+    output: F5F_s1.values.rate_s1
+    alternatives: &ratealts
+      - {label: "inverse of the mean beat period", formula: "f = 1/T"}
+      - {label: "beats counted over the recording time", formula: "f = N/t"}
+  F5F_s2.rate:
+    item: F5F_s2
+    group: s2
+    measure: measure:contraction_frequency
+    formula: "not stated"
+    anchor: {quote: "analyzed using a laboratory-developed software program that could recognize the cardiac construct and track the extent of movement (1)", where: "Methods, Beating Analysis and Electrical Stimulation"}
+    no_formula: "beating rate computed from tracked movement by a laboratory-developed program; the method is stated only by citation (1)"
+    inputs: {movement: *bymove}
+    output: F5F_s2.values.rate_s2
+    alternatives: *ratealts
+  F5F_post1.rate:
+    item: F5F_post1
+    group: post1
+    measure: measure:contraction_frequency
+    formula: "not stated"
+    anchor: {quote: "analyzed using a laboratory-developed software program that could recognize the cardiac construct and track the extent of movement (1)", where: "Methods, Beating Analysis and Electrical Stimulation"}
+    no_formula: "beating rate computed from tracked movement by a laboratory-developed program; the method is stated only by citation (1)"
+    inputs: {movement: *bymove}
+    output: F5F_post1.values.rate_post1
+    alternatives: *ratealts
+  F5F_post2.rate:
+    item: F5F_post2
+    group: post2
+    measure: measure:contraction_frequency
+    formula: "not stated"
+    anchor: {quote: "analyzed using a laboratory-developed software program that could recognize the cardiac construct and track the extent of movement (1)", where: "Methods, Beating Analysis and Electrical Stimulation"}
+    no_formula: "beating rate computed from tracked movement by a laboratory-developed program; the method is stated only by citation (1)"
+    inputs: {movement: *bymove}
+    output: F5F_post2.values.rate_post2
+    alternatives: *ratealts
+
+assumptions: {}
+
+bounds:
+  - {item: F1B_purity, value: F1B_purity.values.pos_cm_figure, formula: fraction_bounds}
+  - {item: F1B_purity, value: F1B_purity.values.pos_iso_figure, formula: fraction_bounds}
+
+proposals: []

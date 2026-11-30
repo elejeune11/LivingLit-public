@@ -1,0 +1,33 @@
+# Written by code from changes.yaml (version 75); never edited.
+formula: negative_log10_p
+kind: derived
+statement: The negative decimal logarithm of a P value, q = -log10(p), is the log10 fold change of 1 over p.
+equations:
+- q = -log(p)/log(10)
+variables:
+  q: dimensionless
+  p: dimensionless
+  a: dimensionless
+  r: dimensionless
+assumes:
+- a = 1
+uses:
+- formula: log10_fold_change
+  subs:
+    l: q
+    r: r
+    a: a
+    b: p
+does_not_apply: a natural-log or log2 scale, or a mean of per-sample -log10 p compared with -log10 of a pooled P
+tests:
+- given:
+    p: 0.001
+  expect:
+    q: 3.0
+- given:
+    p: 0.05
+  expect:
+    q: 1.30103
+- given:
+    p: 0.001
+  does_not_apply: 'natural logarithm: -ln(0.001) = 6.91, not 3'

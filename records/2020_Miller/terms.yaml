@@ -1,0 +1,257 @@
+record: 2020_Miller
+vocabulary_version: 120
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---------------------------------------------------------------- treatment (ChEBI)
+  - adopt:
+      field: treatment
+      id: CHEBI:114785
+      label: erlotinib
+      lookup: "livinglit lookup chebi erlotinib: exact label CHEBI:114785 (erlotinib hydrochloride CHEBI:53509 is the salt; the paper names the drug only)"
+  - adopt:
+      field: treatment
+      id: CHEBI:38940
+      label: sunitinib
+      lookup: "livinglit lookup chebi sunitinib: exact label CHEBI:38940 (sunitinib malate CHEBI:232546 is the salt; the paper names the drug only)"
+  - adopt:
+      field: treatment
+      id: CHEBI:231601
+      label: trastuzumab
+      lookup: "livinglit lookup chebi trastuzumab: exact label CHEBI:231601; the conjugates (emtansine, vedotin and others) are other entries"
+  - add_qualifier: {id: CHEBI:114785, name: concentration, dimension: concentration}
+  - add_qualifier: {id: CHEBI:38940, name: concentration, dimension: concentration}
+
+  # ---------------------------------------------------------------- supplements
+  - adopt_own:
+      field: supplements
+      id: supplements:insulin_transferrin_selenium
+      label: insulin-transferrin-selenium supplement
+      definition: A ready-made culture supplement of insulin, transferrin and selenium sold as one product (ITS).
+      lookup: "livinglit lookup chebi 'insulin-transferrin-selenium' gave nothing and 'ITS' only unrelated natural products; 'selenium' gives single selenium species; ChEBI has no entry for the mixture"
+      synonyms:
+        - text: ITS supplement
+          anchor: "Medium 199, 1× ITS supplement, 10% FBS, 5 ng/mL VEGF"
+  - set_scope:
+      id: supplements:insulin_transferrin_selenium
+      scope: >-
+        The insulin-transferrin-selenium mix named as one product; insulin or transferrin added on their own go to their own
+        terms, and sera (fetal bovine serum), serum replacements, B27 and antibiotic-antimycotic to theirs.
+  - add_synonym:
+      id: CHEBI:760509
+      text: FGF-basic
+      anchor: "5 ng/mL VEGF, 10 ng/mL FGF-basic, and 2× Antibiotic-Antimycotic"
+
+  # ---------------------------------------------------------------- preparation, measurement_medium
+  - add_qualifier: {id: preparation:tissue_slice, name: thickness, dimension: length}
+  - add_term:
+      field: measurement_medium
+      id: measurement_medium:bdm_recovery_solution
+      label: slice recovery solution with BDM
+      definition: >-
+        A HEPES-buffered salt solution holding the contraction uncoupler BDM, which the source calls recovery solution, used
+        as the bath for heart slices during measurement.
+      scope: >-
+        A bath the source calls recovery solution and that holds BDM; not Tyrode's solution, a bath named extracellular
+        solution, Krebs solution, an assay medium or the culture medium used as bath.
+
+  # ---------------------------------------------------------------- measures
+  - add_term:
+      field: measure
+      id: measure:caspase_activation
+      label: caspase activation
+      dimension: dimensionless
+      qualifiers:
+        caspase: {dimension: text}
+      definition: >-
+        Activity of stated caspases (qualifier caspase) in cells, read from the signal of a caspase-activated fluorescent
+        reporter as a marker of apoptosis.
+      scope: >-
+        Apoptosis read from caspase activity; not the share of dead cells (cell death), not the share of living cells
+        (cell viability) and not a count of cells positive for a marker (marker-positive cells).
+  - add_term:
+      field: measure
+      id: measure:metabolic_viability
+      label: metabolic viability
+      parent: measure:cell_viability
+      dimension: dimensionless
+      qualifiers:
+        assay: {dimension: text}
+      definition: >-
+        Viability read as the reduction of a metabolic dye (qualifier assay, such as MTT) by a cell or tissue sample,
+        reported as optical density or a signal relative to a control.
+      scope: >-
+        A metabolic dye-reduction signal of a sample; not the number of cells found in a construct against the number
+        seeded (surviving fraction of seeded cells).
+  - add_term:
+      field: measure
+      id: measure:calcium_handling_not_stated
+      label: calcium handling, quantity not stated
+      dimension: not stated
+      definition: >-
+        A calcium-handling readout the source names only as calcium homeostasis or handling, without saying which quantity
+        of the transients was measured.
+      scope: >-
+        Use only when the source names no quantity; not calcium transient amplitude, timing, presence or irregularity,
+        each of which states what was measured.
+  - add_term:
+      field: measure
+      id: measure:impedance_contraction_amplitude
+      label: impedance contraction amplitude
+      dimension: resistance
+      definition: >-
+        Amplitude of the cyclic change in electrical impedance of cells or tissue on electrodes as they contract, used as a
+        readout of contraction.
+      scope: >-
+        The impedance signal of contraction; not force (twitch force), not an image-based contraction amplitude and not a
+        contractility readout whose quantity is not stated.
+
+  # ---------------------------------------------------------------- standing keys
+  - standing_key:
+      measure: measure:caspase_activation
+      value:
+        must_match: [platform@1, preparation, method, measure.caspase, measure.expressed_as, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.caspase]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:metabolic_viability
+      value:
+        must_match: [platform@1, preparation, method, measure.assay, measure.expressed_as, measure.normalised_to,
+                     day_of_measurement, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:calcium_handling_not_stated
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, method, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:impedance_contraction_amplitude
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, method, measure.expressed_as, treatment, genotype,
+                     disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: purification
+    stated: "a-MHC-Blastocidin selection cassette"
+    terms: [purification:genetic_selection]
+    qualifiers: {agent: "a-MHC-Blastocidin selection cassette"}
+  - field: cm_medium
+    stated: "maintenance medium"
+    terms: [cm_medium:supplier_maintenance_medium]
+    note: "the paper cultures iCell cardiomyocytes 'following vendor recommendations' in 'maintenance medium' without naming the product"
+  - field: platform
+    stated: "heart slice biomimetic culture system"
+    terms: [platform:native_tissue]
+    qualifiers: {format: "heart slice biomimetic culture system"}
+    note: "pig and human heart slices kept in culture; donor age differs by unit, so the age child terms are not used"
+  - field: preparation
+    stated: "300 μm thick heart tissue slices"
+    terms: [preparation:tissue_slice]
+    qualifiers: {thickness: "300 μm"}
+  - field: preparation
+    stated: "human cardiac organotypic slices"
+    terms: [preparation:tissue_slice]
+    split: [{words: "human", field: species}]
+    note: "the species agrees with the group's species (human), so this is a split request, not a contradiction"
+  - field: measurement_medium
+    stated: "recovery solution"
+    terms: [measurement_medium:bdm_recovery_solution]
+    note: "recipe in Methods 2.9: 140 mM NaCl, 4.5 mM KCl, 1 mM MgCl2, 1.8 mM CaCl2, 10 mM glucose, 10 mM HEPES, 10 mM BDM"
+  - field: supplements
+    stated: "1× ITS supplement + 10% FBS + 5 ng/mL VEGF + 10 ng/mL FGF-basic + 2× Antibiotic-Antimycotic"
+    terms: [supplements:insulin_transferrin_selenium, supplements:fetal_bovine_serum, supplements:vegf, CHEBI:760509,
+            supplements:antibiotic_antimycotic]
+    note: "per-component amounts (1×, 10 %, 5 ng/mL, 10 ng/mL, 2×) cannot be held in one flat qualifier map; they stay in the stated text"
+
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: "caspase-3/7 activation"
+    terms: [measure:caspase_activation]
+    qualifiers: {caspase: "caspase-3/7"}
+  - field: measure
+    stated: "heart slice viability"
+    terms: [measure:metabolic_viability]
+    qualifiers: {assay: "MTT"}
+    note: "MTT absorbance normalised to tissue weight (OD/mg tissue); expressed_as left to the values because the axis label and the plotted control disagree (suspected error in the record)"
+  - field: measure
+    stated: "connexin-43 expression"
+    terms: [measure:protein_fluorescence_intensity]
+    qualifiers: {protein: "connexin-43"}
+  - field: measure
+    stated: "troponin T expression"
+    terms: [measure:protein_fluorescence_intensity]
+    qualifiers: {protein: "troponin T"}
+  - field: measure
+    stated: "connexin-43 localization at the gap junction"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "connexin-43", region: "gap junction"}
+    note: "judged by eye from representative images (the legend says localisation could not be quantified reliably)"
+  - field: measure
+    stated: "cardiomyocyte structure"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "connexin 43 and troponin T"}
+    note: "the paper's 'structure of slices' is judged from connexin 43 and troponin T immunostaining (the item's method)"
+  - field: measure
+    stated: "calcium transient amplitude"
+    terms: [measure:calcium_transient_amplitude]
+    qualifiers: {expressed_as: "fold", normalised_to: "basal fluorescence"}
+    note: "the item defines amplitude as normalised to the basal fluorescence of each cell and represented as F/F0"
+  - field: measure
+    stated: "calcium homeostasis"
+    terms: [measure:calcium_handling_not_stated]
+  - field: measure
+    stated: "calcium transients"
+    terms: [measure:calcium_transient_presence]
+    note: "'completely abolished calcium transients': transients present or absent in cells of the slice"
+  - field: measure
+    stated: "contractile force amplitude"
+    terms: [measure:impedance_contraction_amplitude]
+    note: "the paper calls it contractile force amplitude, but it is the amplitude of an impedance recording (CardioExcyte 96), not a force"
+  - field: measure
+    stated: "downregulated gene ontology terms"
+    terms: [measure:enrichment_p_value]
+    qualifiers: {annotation: "GO", gene_set: "downregulated genes"}
+  - field: measure
+    stated: "upregulated gene ontology terms"
+    terms: [measure:enrichment_p_value]
+    qualifiers: {annotation: "GO", gene_set: "upregulated genes"}
+  - field: measure
+    stated: "downregulated genes"
+    terms: [measure:enrichment_p_value]
+    qualifiers: {annotation: "GO", gene_set: "downregulated genes"}
+    note: "Fig. 5b is a bar graph of GO terms for the significantly downregulated genes"
+  - field: measure
+    stated: "downregulated angiogenesis-related genes"
+    terms: [measure:enrichment_p_value]
+    qualifiers: {annotation: "GO", gene_set: "downregulated genes"}
+    note: "Fig. 6b is a bar graph of GO terms for the significantly downregulated genes; angiogenesis-related terms are the finding"
+  - field: measure
+    stated: "transverse conduction velocity"
+    terms: [measure:conduction_velocity]
+    qualifiers: {direction: "transverse"}
+  - field: measure
+    stated: "number of differentially expressed genes at the promoter level"
+    terms: [measure:differentially_expressed_gene_count]
+    qualifiers: {gene_set: "promoter level (CAGE)"}
+  - field: measure
+    stated: "gene ontology enrichment of differentially expressed genes"
+    terms: [measure:enrichment_p_value]
+    qualifiers: {annotation: "GO", gene_set: "differentially expressed genes"}
+  - field: measure
+    stated: "hierarchical clustering of differentially expressed genes"
+    terms: [measure:sample_clustering]
+    qualifiers: {features: "differentially expressed genes"}
+    note: "the finding is that control and doxorubicin-treated slices clustered apart, a clustering of samples"

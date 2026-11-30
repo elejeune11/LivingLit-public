@@ -1,0 +1,60 @@
+## Record reader
+
+- **Star brackets read at low resolution.** I could not render pages at high resolution (only the Read tool's page images), so the bracket ends in Fig. 1h/1t, Fig. 2b (day 3), Fig. 3f (which bars carry * and **), Supp. Fig. 4 and Supp. Fig. 7d come from small images. Where a legend names the pairs (Fig. 3c/3g, 4, 5b/e/g/j), I used the legend. Items with uncertain bracket ends say so in `note`. The figures reader should check them.
+- **Differentiation factors and supplements need more than one sentence.** No quote of 30 words or fewer holds every member (BMP-4, Activin A, bFGF, hDKK and/or XAV939; L-glutamine … penicillin/streptomycin + VEGF + bFGF). I wrote each as one set with an inline `anchor` on part of the wording and a `note`. A context anchor that allows two quotes would fix this. "hDKK and/or XAV939" is an alternative and should be flagged at mapping.
+- **wnt_activation_days: `not applicable`.** Mesoderm is induced with BMP-4, Activin A and bFGF. No Wnt activator such as CHIR is used.
+- **day_of_measurement: `not stated` in every functional unit.** Fig. 1a and Supp. Fig. 1a draw days 20/23/30/44, but no sentence states the measurement day. Working it out (day 30) would mean computing a value. I used `time_point` for "after 7 days of stimulation", "day 1/3/7" (days of stimulation) and "N days after stimulation". The day 1/3/7 anchor is the Methods sentence for the E-4031 culture experiment. I reused it for the Fig. 2b and Supp. Fig. 3c axes, which only print the tick labels.
+- **Supp. Fig. 3d time points are plotted positions, not printed labels.** So the unit has four groups and one omnibus item, not one group per day.
+- **Test conflicts.** For Fig. 2b, the legend says one-way ANOVA with Tukey, while Methods say two-way ANOVA (n ≥ 30). I recorded the legend's test and noted the conflict. For Fig. 3g, the legend says n = 8 and Methods say n = 3. I recorded this as a suspected error on the Fig. 3g items.
+- **Rapid depolarizer group (Fig. 4c–i).** The legends place it in the 2 Hz group. But Fig. 4b shows rapid cells in the 0.5, 1 and 2 Hz groups, and the n's (Fig. 3: 5/9/15; Fig. 4: 4/7/9 plus 9 rapid) fit a pool of all stimulated groups. I wrote the group as printed (2 Hz), with a suspected error. The rapid group differs from the 2 Hz group only in cell phenotype, which no field holds, so I used `other_conditions` ("Rapid depolarizers" / "ventricular-like").
+- **Ratios against an average of several groups** ("threefold higher than the average … in all other cell groups", "approximately three times") fit neither `between` nor `over`. They are in the finding and a note, not in `values`. The "twofold prolongation" with E-4031 (Fig. 3e) is written with `over` all eight groups on a main-effect item, which is a loose fit.
+- **Chimeric EBs (Fig. 5d,e).** No field holds "percent stimulated cells". (`composition` is fractions of cell types, and stimulated and unstimulated cells are the same type.) So it sits in group `other_conditions`, and code will see no contrast across percentages. A mixing-fraction field would be needed.
+- **3 Hz, 24 h tachycardic stress** went into `pacing` ("electrical pacing", frequency and duration as qualifiers), even though it is applied before the measurement. It is not a maturation strategy and not a treatment.
+- **Microarray directions** (KCNH2, GJA5, IGF1R, CAMK2B up; VWF, CDH6, CNN2, MYLK down) are written as main-effect items (stimulated vs control) with `stated_direction`. The analysis was a per-group permutation test against control. The text names CDH6 while Supp. Fig. 8b shows CDH5: suspected error.
+- **preparation wordings** ("EBs", "RNA", "cryosectioned", "fixed", "small cell clusters") are taken from the Methods because "intact tissue" or "lysate" never appear. "EBs" overlaps with the platform's "embryoid bodies".
+- **hipsc_medium and hipsc_coating** are by reference to refs 26, 27. Only one citation can be named, so I chose c27 (Kattman 2011, the stage-specific protocol). c26 is also listed.
+- **purification `none`** comes from "without additional purification" (said for the gene profiling) and from the 50–60% cTnT cultures "used for this study".
+- **Supp. Fig. 11a.** The panel marks GJC1 control vs 2 Hz with *, but the text says GJC1/GJD3 changes were "without statistical significance". Both P are recorded (`p_values`), with a cross-reference.
+- **Supp. Fig. 4.** The text says all the cardiac markers were "upregulated with stimulation". The panel marks pairs only against 0.5 Hz, and none for IGF1R and KCNJ2. I judged the claim *does not follow* on comparison.
+- **Fig. 5c timing.** The text says 2 weeks after stimulation was removed; the legend says an additional 7 days. Recorded as a suspected error and a cross-reference. The unit uses the legend's wording.
+- **Left out (no items):** representative images and traces (Fig. 2a,e,f; Fig. 3a,d; Supp. Figs 5, 6, 9, 11b), the primer table (Supp. Table 1, primer sequences only), and the "~1 Hz natural rate" of control (it gives no group value). The ± on the cluster diameter (86.7 ± 3.4 µm) is unlabelled; I wrote kind `sd` with spread `not stated`.
+- **Lab:** the corresponding author is G. Vunjak-Novakovic, Columbia (Biomedical Engineering).
+
+## Figures and data reader (F2g_S7bc)
+
+- **Fig. 2g; Supp. Fig. 7b,c: no points.** All three panels (FWHM, time to peak, tau) are bars with s.e.m. error bars (n = 23) and significance brackets; no per-sample markers, so nothing was read (`no_points` in `figures.yaml`). No released data file covers them (the paper releases only the two PDFs). No table prints these values.
+
+## Figures and data reader (F4ci)
+
+- **Fig. 4c–i: no points.** All seven panels (APD30, APD50, APD90, dV/dtmax, MDP, threshold, peak voltage) are bars with s.e.m. error bars and stars. The thin white lines inside the bars are seams between the vector gradient-fill strips (the same seams run through the 100% bars of panel b), not per-cell markers. Nothing was read (`no_points` in `figures.yaml`). No table or released data file gives these values; the only printed group values are the text's 88 and 24 mV/ms (F4f_dVdt_text).
+
+## Figures and data reader (F5de)
+
+- **Fig. 5d,e: no points.** 5d is a schematic; 5e is bars (mean ± s.e.m., n = 20 per legend) with significance brackets and no individual points. The thin white line inside each bar is a gradient-fill seam, not a marker. Nothing was read (`no_points` in `figures.yaml`). No supplementary table or released data file gives these 16 groups' values.
+
+## Vocabulary agent
+
+- **differentiation_factors flagged *alternatives*.** "hDKK and/or XAV939" names either or both Wnt inhibitors; the set is not one context. The reader should write what was used, or state that either was.
+- **time_point "following washout" flagged *not a context*.** time_point takes a number or a declared state; no flag kind fits exactly. Methods give 20 min of equilibration after three washes, so "20 min after washout" may be what was meant.
+- **"percent EB area by fluorescence" flagged *several measures*.** One item holds the red and green CellTracker areas for each mixing ratio; it should be one item per label.
+- **"relative fluorescent area (troponin and hERG)"** is mapped to stained area ratio with protein "troponin and hERG", because the legend does not say which stain the bars show. It will not match a single-protein value. It could have been flagged instead.
+- **"sarcomere thickness"** goes to Z-disk width, because Methods define it as the width of one Z-line. I added no synonym, since elsewhere the phrase may mean myofibril width. **"sarcomere width"** (Fig. 5c, representative TEM images only) is mapped to the same term on the assumption that it is the same TEM measure. That is a guess.
+- **"percent rapid depolarizing cells"** is mapped to the cardiomyocyte subtype proportion with subtype "rapid depolarizer". The term's definition names ventricular, atrial and nodal classes; this is the paper's own class, defined by a dV/dtmax outlier cut-off.
+- **"normalized cumulative strain"** got a new term (cumulative contraction strain), because it sums strain over contractions and so depends on beat rate. The paper does not say what it is normalised to. "strain per beat" stays on the image-based contraction amplitude, with metric "strain per beat".
+- **"Peak voltage"** is added as a synonym of the action potential peak potential (the axis is in mV). Methods call it "Peak amplitude", which could mean amplitude from rest to peak instead.
+- **Transferrin:** ChEBI has only apo- and holo-transferrin, and the paper names neither, so I added it as the own term `supplements:transferrin`.
+- **Liberase TM** is mapped to collagenase with the type "Liberase TM", although it also contains thermolysin. **"CM Media"** as the measurement bath is the generic culture medium term, with this paper's recipe as a qualifier and no synonym.
+- **qPCR genes:** each has expressed_as fold and normalised_to "control group (ΔΔCt, calsequestrin reference)". Microarray genes carry only the gene, because their items give stated directions and no values. "CACNA1" is recorded as printed; the subunit is not named.
+- **Possible reader issue:** `cell_types` "cardiomyocytes" is a default context value, while purity is 50–60%, so the embryoid bodies also contain non-myocytes. This is left as recorded.
+
+## Formula agent
+
+- **No inputs to rebuild with.** Every figure is bars with s.e.m. and has no readings or data (figures.yaml `no_points`), so the inputs of every derivation except one are `not_stated` and code reports *cannot check*. Bar means can be read even where there are no per-sample points. Reading Fig. 3g (rates with and without E-4031), Fig. 3e (APD90) and Fig. 5j (TUNEL) would make the printed 57/16/3 %, the "twofold" and the 30 % checkable.
+- **F4b denominators (a guess, recorded as an alternative).** The paper gives no rapid-cell counts per group. I used the Fig. 3 patch n as the denominator: 13, 5, 9 and 15 cells. An observation for code: 1/5, 2/9 and 6/15 give 20, 22 and 40 %. These counts sum to the 9 rapid cells in the Fig. 4 legend, and 5−1, 9−2 and 15−6 give that legend's group n (4, 7, 9). So the Fig. 4 group n seem to exclude the rapid cells. These counts are inferred, not printed, so I did not enter them as inputs.
+- **The 30 % increase in apoptosis** is either relative (primary, `relative_change`) or 30 percentage points of TUNEL+/DAPI (%) (alternative). The paper does not say which.
+- **"Decreased by 57 %"** says "the average beating rate", which suggests a ratio of group means. Aggregation is recorded as *not stated*.
+- **"Twofold" (F3e) and "threefold" (F4f: 88 against 24 mV/ms, which is 3.67).** "Twofold" is printed over all eight groups and has no pair, and "threefold" is not a recorded value (the reader saw no `between` pair). So the threefold ratio has no derivation, and "twofold" cannot be checked even with readings unless the aggregation is chosen. A reader could record "threefold" as a value of F4f_dVdt_text so that code can judge 88/24 against it.
+- **No formula:** "Normalized cumulative strain" (what it is normalised by is not stated, and the cumulative strain is an open sum of strain rates) and F3b "Relative fluorescent area" (neither the stain nor the reference is stated). For "Relative troponin/DAPI", normalising to the control is an alternative.
+- **ΔΔCt (37 qPCR items):** amplification efficiencies are not stated. The paper reports only primer specificity (single product, melting curve), and that is not an efficiency.
+- **Not written:** the microarray "at least 2-fold" is a selection threshold, not a derived value. The S1b quadrants sum to 99.93 %, but the paper does not derive them, so they get bounds only. The 86.7 ± 3.4 µm diameter is measured.
+- **Spec question:** `fraction_bounds` is applied to printed percentages. The F3g percent decreases are also bounded (≤ 100 %), but the bound entry says it does not apply to "% of baseline"-type ratios, so I did not add them.

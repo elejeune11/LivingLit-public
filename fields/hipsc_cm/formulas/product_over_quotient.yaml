@@ -1,0 +1,40 @@
+# Written by code from changes.yaml (version 38); never edited.
+formula: product_over_quotient
+kind: derived
+statement: A quantity defined as the product of two quantities divided by a third, q = a*b/c (e.g. cardiac index as stroke
+  volume times heart rate per body weight), is the ratio of the product a*b to c.
+equations:
+- q = a*b/c
+variables:
+  q: D*D2/D3
+  a: D
+  b: D2
+  c: D3
+  p: D*D2
+assumes:
+- p = a*b
+uses:
+- formula: ratio_def
+  subs:
+    r: q
+    a: p
+    b: c
+does_not_apply: a product of group means compared with a mean of per-sample products, or a sum a + b divided by c
+tests:
+- given:
+    a: 0.2
+    b: 300.0
+    c: 0.3
+  expect:
+    q: 200.0
+- given:
+    a: 2.0
+    b: 3.0
+    c: 4.0
+  expect:
+    q: 1.5
+- given:
+    a: 2.0
+    b: 3.0
+    c: 4.0
+  does_not_apply: 'a sum divided by c: (2 + 3)/4 = 1.25, not 1.5'

@@ -1,0 +1,151 @@
+record: 2021_Depalma
+formula_library_version: 60
+agent: {model: llm, instructions: formulas_v3}
+
+# The paper prints no value for any derived measure (bars only, no data, no readings), so no derivation names an
+# output: each records how the measure is built, for the completeness list and for later papers. One derivation per
+# measure, written on the measure's first item; the paper uses the same definition for every item of that measure
+# (named in each note).
+
+derived:
+  F2_irreg_crgd_collagen.irregularity:
+    item: F2_irreg_crgd_collagen
+    measure: peak-to-peak irregularity
+    formula: "irr = sqrt((Q - n*m^2)/(n - 1))"
+    anchor: {quote: "Peak-to-peak irregularity was calculated by finding the standard deviation in the times between subsequent peaks throughout a single time lapse", where: "Fig. S1 legend", file: NIHMS1667564-supplement-supplementary_figures_and_legends.pdf}
+    library: {formula: sd_def, vars: {sd: irr, Q: Q, m: m, n: n}}
+    inputs:
+      Q: {not_stated: true, kind: per sample, note: sum of squared inter-peak intervals within one time lapse}
+      m: {not_stated: true, kind: per sample, note: mean inter-peak interval within one time lapse}
+      n: {not_stated: true, kind: per sample, note: number of inter-peak intervals in one time lapse (recording length not stated)}
+    alternatives:
+      - {label: population SD, formula: "irr = sqrt((Q - n*m^2)/n)", note: the divisor (n − 1 or n) is not stated}
+    note: >-
+      "Standard deviation" is a named operation. Same definition for F2_irreg_fn_collagen, F3_irreg, F4_irreg,
+      F5_irreg_*, F6_irreg_*, F7 irregularity items. No interval data or values printed: cannot check.
+
+  F2_beat.beat_rate:
+    item: F2_beat
+    measure: beat rate
+    formula: "bpm = N/t"
+    anchor: {quote: "parameters such as beats per minute", where: "Experimental, Image analysis"}
+    library: {formula: ratio_def, vars: {r: bpm, a: N, b: t}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: number of calcium peaks in the time lapse}
+      t: {not_stated: true, kind: per sample, note: duration of the time lapse (not stated)}
+    alternatives:
+      - {label: inverse of mean interval, formula: "bpm = 60/T", note: "60 / mean peak-to-peak interval (frequency_def); differs from N/t when beating is irregular"}
+    note: '"Beats per minute" names the operation (beats over time). Same for F3_beat. No values printed: cannot check.'
+
+  F2_corr_crgd_gfoger.correlation:
+    item: F2_corr_crgd_gfoger
+    measure: contraction correlation coefficient
+    formula: "ccc = S/n"
+    anchor: {quote: "calculating the average Pearson’s correlation coefficient between the flux profiles of each of these regions", where: "Experimental, Image analysis"}
+    library: {formula: mean_def, vars: {m: ccc, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: sum of the Pearson coefficients over the region pairs}
+      n: {not_stated: true, kind: not stated, note: number of region pairs; 16 regions are stated but not which pairs}
+    alternatives:
+      - {label: all pairs, note: all 120 pairs among the 16 regions (n = 120)}
+      - {label: against one reference, note: each region against one reference profile (n = 15 or 16)}
+    note: >-
+      The Pearson coefficient per pair is by citation (ref35, Kumar et al. 2019). Fig. S1 says "multiple regions" where
+      Methods say 16. Same for every contraction correlation coefficient item (F2–F7). No values printed: cannot check.
+
+  F3_sad_d200_d50.alignment_deviation:
+    item: F3_sad_d200_d50
+    measure: sarcomere alignment deviation
+    formula: not stated
+    anchor: {quote: "The standard deviation of this distribution was defined as the sarcomere alignment deviation", where: "Fig. S2 legend", file: NIHMS1667564-supplement-supplementary_figures_and_legends.pdf}
+    no_formula: >-
+      the SD parameter of a Gaussian fitted to the myofibril orientation distribution (circular statistics): a fit, not a
+      closed-form formula; the fitting procedure is a custom MATLAB script. Same for every sarcomere alignment deviation item.
+
+  F1e_mod_l5_l001.modulus:
+    item: F1e_mod_l5_l001
+    measure: elastic modulus
+    formula: not stated
+    anchor: {quote: "Young’s modulus was approximated assuming the material behaves as an elastic membrane as previously described", where: "Experimental, DVS matrix mechanical testing"}
+    no_formula: >-
+      method stated only by citation (refs 32, 33: elastic-membrane indentation model); no equation, filament stiffness,
+      indenter size or network geometry printed. Same for all F1e items.
+    inputs:
+      model:
+        by_reference:
+          citation: ref32
+          anchor: {quote: "Young’s modulus was approximated assuming the material behaves as an elastic membrane as previously described", where: "Experimental, DVS matrix mechanical testing"}
+        kind: not stated
+
+  S6_ki67.ki67_percentage:
+    item: S6_ki67
+    measure: percentage of Ki67-positive cells
+    formula: "f = a/b"
+    anchor: {quote: "percentage of total cells expressing nuclear Ki67", where: "Fig. S6 legend (b)", file: NIHMS1667564-supplement-supplementary_figures_and_legends.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: Ki67-positive nuclei in the field of view}
+      b: {not_stated: true, kind: per sample, note: total nuclei (DAPI) in the field of view; also the S6_nuclei measure}
+    aggregation: not stated
+    note: '"Percentage of total cells" names the operation; the plotted percentage is f × 100. No values printed: cannot check.'
+
+  S7_size_alsoft_nastiff.fa_size:
+    item: S7_size_alsoft_nastiff
+    measure: average focal adhesion size per cell
+    formula: "s = S/n"
+    anchor: {quote: "average segmented focal adhesion size per cell", where: "Fig. S7 legend (c)", file: NIHMS1667564-supplement-supplementary_figures_and_legends.pdf}
+    library: {formula: mean_def, vars: {m: s, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: summed area of the segmented focal adhesions of one cell}
+      n: {not_stated: true, kind: per sample, note: number of segmented focal adhesions in that cell}
+    aggregation: not stated
+    note: "Same for the other S7_size items. No values printed: cannot check."
+
+  S7_ar_alsoft_alstiff.fa_aspect_ratio:
+    item: S7_ar_alsoft_alstiff
+    measure: focal adhesion aspect ratio per cell
+    formula: "ar = S/n"
+    anchor: {quote: "and average focal adhesion aspect ratio per cell", where: "Fig. S7 legend (d)", file: NIHMS1667564-supplement-supplementary_figures_and_legends.pdf}
+    library: {formula: mean_def, vars: {m: ar, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: sum of the aspect ratios of one cell's focal adhesions (aspect ratio itself not defined)}
+      n: {not_stated: true, kind: per sample, note: number of focal adhesions in that cell}
+    aggregation: not stated
+    note: "Same for the other S7_ar items. No values printed: cannot check."
+
+  S7_area_alsoft_nastiff.fa_area:
+    item: S7_area_alsoft_nastiff
+    measure: total vinculin positive area per cell
+    formula: not stated
+    anchor: {quote: "total vinculin positive area per cell", where: "Fig. S7 legend (b)", file: NIHMS1667564-supplement-supplementary_figures_and_legends.pdf}
+    no_formula: >-
+      "per cell" does not say whether the area is summed within each segmented cell or the field's vinculin area divided by
+      its cell count; custom image analysis, no formula. Same for the other S7_area items.
+    alternatives:
+      - {label: per segmented cell, note: "sum of the FA areas inside each cell, averaged over cells"}
+      - {label: per field, formula: "A_cell = A_field/N_cells", note: field vinculin area over the field's cell count}
+
+  F2_density_crgd_gfoger.density:
+    item: F2_density_crgd_gfoger
+    measure: cell density
+    formula: not stated
+    anchor: {quote: "Density of resultant iPSC-CM tissues", where: "Fig. 2 legend (b)"}
+    no_formula: cells counted per area of field of view is implied by "density" but neither the count nor the area is stated. Same for all F2_density items.
+
+  S8_auc_dvs_glass.auc:
+    item: S8_auc_dvs_glass
+    measure: area under the vinculin area–height curve
+    formula: not stated
+    anchor: {quote: "area under the curves plotted in (b)", where: "Fig. S8 legend (c)", file: NIHMS1667564-supplement-supplementary_figures_and_legends.pdf}
+    no_formula: an integral of the area–height curve; the integration rule (trapezoid, sum of slices) and slice spacing are not stated, and no closed-form entry covers it. Same for S8_auc_dvs_ucp.
+
+  F1c_align.alignment:
+    item: F1c_align
+    measure: coefficient of alignment
+    formula: not stated
+    anchor: not stated
+    no_formula: the coefficient of alignment of fibers is never defined in the paper or supplement.
+
+assumptions: {}
+bounds: []
+proposals: []

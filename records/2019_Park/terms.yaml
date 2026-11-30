@@ -1,0 +1,561 @@
+record: 2019_Park
+vocabulary_version: 126
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+
+# ---------------------------------------------------------------- own terms
+- add_term:
+    field: genotype
+    id: genotype:ryr2_variant
+    label: RYR2 variant
+    parent: genotype:gene_variant
+    definition: A sequence variant in RYR2, the gene for the cardiac ryanodine receptor.
+    scope: Variants in RYR2; variants in other genes take their own gene's term.
+
+- add_term:
+    field: measure
+    id: measure:calcium_spark_frequency
+    label: calcium spark frequency
+    definition: Rate of localised sub-cellular calcium release events (Ca2+ sparks) in a cell, per unit time
+      and per unit scan length.
+    scope: Sparks, the localised release events seen in line scans; not whole-cell spontaneous calcium release
+      events between transients (spontaneous calcium release event frequency), not counted abnormal transient
+      events (frequency of abnormal calcium events) and not the calcium transient frequency.
+    dimension: frequency_per_length
+    synonyms:
+    - text: incidence of Ca2+ sparks
+      anchor: C. Incidence of Ca2+ sparks in quiescent iPSC-CMs.
+    - text: Ca2+ spark frequency
+      anchor: Response of control and CPVT iPSC-CMs to dantrolene. Ca2+ spark frequency was measured by confocal
+        line scan imaging of Fluo-4-loaded iPSC-CMs
+
+- add_term:
+    field: measure
+    id: measure:spontaneous_calcium_release_frequency
+    label: spontaneous calcium release event frequency
+    definition: Rate of spontaneous whole-cell calcium release events occurring between calcium transients.
+    scope: Spontaneous release events interspersed between transients; not localised sparks (calcium spark
+      frequency), not the rate of the transients themselves (calcium transient frequency) and not counted
+      abnormal events classed by a criterion (frequency of abnormal calcium events).
+    dimension: frequency
+    synonyms:
+    - text: frequency of spontaneous Ca2+ release events
+      anchor: Quantitative analysis showed greater frequency of spontaneous Ca2+ release events in
+    - text: incidence of spontaneous Ca2+ release events
+      anchor: D. Incidence of spontaneous Ca2+ release events in spontaneously beating iPSC-CMs.
+
+- add_term:
+    field: measure
+    id: measure:spatial_variability
+    label: spatial variability across sites
+    definition: Spread of a stated measure (qualifier of_measure) across the sites of one sample, as a stated
+      statistic (qualifier statistic).
+    scope: Spread across positions within one sample; not the spread across the beats of a recording
+      (beat-to-beat variability of a measure), not across cells (cell-to-cell variability), not across replicate
+      samples (variability across samples) and not the spread of structure angles (angle dispersion).
+    dimension: dimensionless
+    qualifiers:
+      of_measure: {dimension: text}
+      statistic: {dimension: text}
+
+- add_term:
+    field: measure
+    id: measure:conduction_block
+    label: conduction block
+    parent: measure:activation_pattern
+    definition: Failure of excitation to propagate through part of a tissue, reported as present or absent
+      (here, regions whose local propagation speed falls below a stated threshold).
+    scope: A local failure of propagation; not the pattern of spread as a whole (the parent), not how reentry
+      started (reentry initiation mechanism) and not the propagation speed itself (conduction velocity).
+    dimension: categorical
+    synonyms:
+    - text: functional conduction block
+      anchor: Regions where local Ca2+ propagation speed was less than 0.2 cm/s were defined as having
+        functional conduction block.
+
+- add_term:
+    field: measure
+    id: measure:reentry_initiation_mechanism
+    label: reentry initiation mechanism
+    parent: measure:activation_pattern
+    definition: The classified mechanism by which a reentrant rhythm started in a recording.
+    scope: How a reentrant arrhythmia began; not whether reentry occurred at all (arrhythmia incidence), not a
+      local failure of propagation (conduction block) and not the pattern of spread as a whole (the parent).
+    dimension: categorical
+
+# ---------------------------------------------------------------- synonyms for existing terms
+- add_synonym:
+    id: purification:metabolic_selection
+    text: lactate-containing media
+    anchor: iPSC-CMs were enriched by culture in lactate-containing media.
+
+- add_synonym:
+    id: platform:muscular_thin_film
+    text: opto-MTF
+    anchor: Opto-MTFs were imaged using a modified tandem-lens macroscope
+
+- add_synonym:
+    id: platform:culture_2d
+    text: glass bottom dishes
+    anchor: iPSC-CMs were seeded on Matrigel-coated glass bottom dishes with Chip Culture Medium
+
+- add_synonym:
+    id: preparation:intact_tissue
+    text: engineered tissue
+    anchor: The engineered tissue sample in Tyrode's solution was maintained at 37°C during the experiments
+
+- add_synonym:
+    id: preparation:lysate
+    text: cell extracts
+    anchor: stimulated for 60 minutes with 1 µM ISO prior to analyzing cell extracts by immunoblotting
+
+- add_synonym:
+    id: purification:preplating
+    text: pre-plated
+    anchor: The solution was pre-plated twice for 45 minutes each at 37°C to remove fibroblasts and endothelial
+      cells.
+
+# ---------------------------------------------------------------- adopted ontology ids
+- adopt:
+    field: disease_model
+    id: MONDO:0017990
+    label: catecholaminergic polymorphic ventricular tachycardia
+    lookup: lookup mondo 'catecholaminergic polymorphic ventricular tachycardia' and 'CPVT' in MONDO; exact
+      match MONDO:0017990. The paper's CPVT1 and CPVT2 lines both carry RYR2 variants (R4651I, D358N), so the
+      gene-specific children (CPVT1 MONDO:0011484, CPVT2 MONDO:0012762 = CASQ2) do not apply.
+    synonyms:
+    - text: CPVT
+      anchor: Catecholaminergic polymorphic ventricular tachycardia (CPVT) is an inherited arrhythmia
+
+- adopt:
+    field: treatment
+    id: CHEBI:4317
+    label: dantrolene
+    lookup: lookup chebi 'dantrolene'; exact match CHEBI:4317 (the salt CHEBI:748253 and the anion
+      CHEBI:59697 were not chosen, the paper names dantrolene only).
+
+- adopt:
+    field: supplements
+    id: CHEBI:17939
+    label: puromycin
+    lookup: lookup chebi 'puromycin'; exact match CHEBI:17939.
+
+# ---------------------------------------------------------------- own terms in adopted fields
+- adopt_own:
+    field: cell_line
+    id: cell_line:park_cpvt1p_ipsc
+    label: CPVT1p patient hiPSC line of the Park 2019 study (unnamed)
+    definition: The patient-derived hiPSC line reprogrammed from the skin fibroblasts of a CPVT patient
+      carrying heterozygous RYR2 R4651I, called CPVT1p in this source.
+    scope: The patient-derived CPVT line of this source; not its genome-edited counterpart CPVT1e, the
+      D358N line CPVT2e, their S2814A or S2808A derivatives, or the parental PGP1 line.
+    lookup: lookup cellosaurus 'CPVT' and 'PGP1-RYR2'; no entry for this line; the source gives no accession
+      and no line name beyond the abbreviation CPVT1p.
+    synonyms:
+    - text: CPVT1p
+      anchor: reprogrammed into iPSCs (line CPVT1p, where p indicates patient-derived
+
+- adopt_own:
+    field: cell_line
+    id: cell_line:park_cpvt1e_ipsc
+    label: PGP1-RYR2R4651I (CPVT1e) hiPSC line of the Park 2019 study
+    definition: The hiPSC line made by Cas9 editing of the RYR2 R4651I patient mutation into the wild-type
+      PGP1 line, called CPVT1e in this source.
+    scope: The genome-edited R4651I line isogenic to PGP1; not the patient-derived CPVT1p line, not the D358N
+      line CPVT2e and not its own S2814A or S2808A derivatives.
+    lookup: lookup cellosaurus 'CPVT' and 'PGP1-RYR2'; no entry for this edited line; its parent PGP1 is
+      CVCL_F182.
+    synonyms:
+    - text: CPVT1e
+      anchor: the incidence of Ca2+ sparks in CPVT1e-S2814A was less than CPVT1e and comparable to
+
+- adopt_own:
+    field: cell_line
+    id: cell_line:park_cpvt2e_ipsc
+    label: PGP1-RYR2D358N (CPVT2e) hiPSC line of the Park 2019 study
+    definition: The hiPSC line made by Cas9 editing of the RYR2 D358N CPVT-causing mutation into the wild-type
+      PGP1 line, called CPVT2e in this source.
+    scope: The genome-edited D358N line isogenic to PGP1; not the R4651I lines CPVT1p and CPVT1e and not their
+      S2814A or S2808A derivatives.
+    lookup: lookup cellosaurus 'CPVT' and 'PGP1-RYR2'; no entry for this edited line; its parent PGP1 is
+      CVCL_F182.
+    synonyms:
+    - text: CPVT2e
+      anchor: PGP1, yielding a second engineered CPVT line (PGP1-RYR2D358N, abbreviated CPVT2e;
+
+- adopt_own:
+    field: cell_line
+    id: cell_line:park_cpvt1e_s2814a_ipsc
+    label: CPVT1e-S2814A hiPSC line of the Park 2019 study
+    definition: The CPVT1e line further edited so that both RYR2 alleles carry S2814A, blocking CaMKII
+      phosphorylation of that site.
+    scope: The S2814A derivative of CPVT1e; not the S2808A derivative, not the unedited CPVT1e line and not
+      the wild-type WT-S2814A line.
+    lookup: lookup cellosaurus 'CPVT' and 'PGP1-RYR2'; no entry for this edited line.
+    synonyms:
+    - text: CPVT1e-S2814A
+      anchor: the incidence of Ca2+ sparks in CPVT1e-S2814A was less than CPVT1e and comparable to
+
+- adopt_own:
+    field: cell_line
+    id: cell_line:park_cpvt1e_s2808a_ipsc
+    label: CPVT1e-S2808A hiPSC line of the Park 2019 study
+    definition: The CPVT1e line further edited so that both RYR2 alleles carry S2808A, blocking PKA
+      phosphorylation of that site.
+    scope: The S2808A derivative of CPVT1e; not the S2814A derivative, not the unedited CPVT1e line and not
+      the wild-type WT-S2808A line.
+    lookup: lookup cellosaurus 'CPVT' and 'PGP1-RYR2'; no entry for this edited line.
+    synonyms:
+    - text: CPVT1e-S2808A
+      anchor: mutant lines, named WT-S2808A and CPVT1e-S2808A (Supplemental Figure 4 & 19).
+
+- adopt_own:
+    field: cell_line
+    id: cell_line:neonatal_rat_ventricular_myocytes
+    label: neonatal rat ventricular myocytes
+    definition: Primary ventricular cardiomyocytes isolated from neonatal rat hearts, used as a comparison
+      cell source rather than a cell line.
+    scope: Primary neonatal rat ventricular cells; not a hiPSC or hESC line and not the commercial human
+      Cor.4U cardiomyocytes.
+    lookup: lookup cellosaurus 'neonatal rat ventricular myocytes' and 'NRVM'; Cellosaurus holds cell lines,
+      not primary isolates, and has no entry for these cells.
+    synonyms:
+    - text: NRVM
+      anchor: incubated with hiPSC-CM, Cor4U, or NRVM seeding media
+
+- adopt_own:
+    field: treatment
+    id: treatment:aip
+    label: autocamtide-2-related inhibitory peptide (AIP)
+    definition: The myristoylated, cell-permeable peptide inhibitor of CaMKII, autocamtide-2-related
+      inhibitory peptide.
+    scope: The CaMKII inhibitory peptide; not the PKA inhibitory peptide 14-22 amide and not a small-molecule
+      kinase inhibitor.
+    lookup: lookup chebi 'autocamtide', 'AIP' and 'protein kinase inhibitor'; ChEBI has no entry for this
+      peptide, only role classes such as CHEBI:131794 (Ca2+/calmodulin-dependent protein kinase inhibitor).
+    synonyms:
+    - text: AIP
+      anchor: treated with ISO and selective CaMKII (AIP) or PKA (PKI) inhibitors.
+
+- adopt_own:
+    field: treatment
+    id: treatment:pki_14_22_amide
+    label: PKA inhibitor 14-22 amide (PKI)
+    definition: The myristoylated, cell-permeable peptide inhibitor of protein kinase A, PKA inhibitor
+      fragment 14-22 amide.
+    scope: The PKA inhibitory peptide; not the CaMKII inhibitory peptide AIP and not a small-molecule kinase
+      inhibitor.
+    lookup: lookup chebi 'PKI 14-22' and 'protein kinase inhibitor'; ChEBI has no entry for this peptide,
+      only role classes such as CHEBI:85094 (cAMP-dependent protein kinase inhibitor).
+    synonyms:
+    - text: PKI
+      anchor: treated with ISO and selective CaMKII (AIP) or PKA (PKI) inhibitors.
+
+# ---------------------------------------------------------------- standing keys for the measures added here
+- standing_key:
+    measure: measure:calcium_spark_frequency
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, treatment, genotype,
+        disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+
+- standing_key:
+    measure: measure:spontaneous_calcium_release_frequency
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, treatment, genotype,
+        disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+
+- standing_key:
+    measure: measure:spatial_variability
+    value:
+      must_match: [platform@1, preparation, pacing, measure.of_measure, measure.statistic, treatment, genotype,
+        disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.of_measure]
+      may_vary: [cell_line, day_of_measurement]
+
+- standing_key:
+    measure: measure:conduction_block
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+
+- standing_key:
+    measure: measure:reentry_initiation_mechanism
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+
+mappings:
+
+# ---------------------------------------------------------------- culture and platform
+- field: cm_medium
+  stated: Chip Culture Medium
+  terms: [cm_medium:rpmi_1640, cm_medium:dmem]
+  note: the source's Chip Culture Medium is a 1:1 mix of its Culture Medium (RPMI and glucose-free DMEM 1:1,
+    with B27 without insulin and 0.2 mM lactate) and its Selection Medium (glucose-free DMEM, 0.4 mM lactate),
+    so the base media are RPMI 1640 and DMEM; the additions are in supplements.
+
+- field: cm_medium
+  stated: complete culture media
+  terms: [cm_medium:cor4u_medium]
+  note: the Cor.4U group's medium; the source calls it complete culture media and elsewhere Cor4U media, both
+    from Axiogenesis. The generic wording is not added as a synonym.
+
+- field: supplements
+  stated: B27 without insulin + Lactate
+  terms: [supplements:b27, CHEBI:24996]
+  qualifiers:
+    insulin: without insulin
+  note: mapped rather than matched because code reads the word insulin as the supplement insulin; the B27 here
+    is explicitly the insulin-free formulation.
+
+- field: supplements
+  stated: 10% heat-inactivated FBS
+  terms: [supplements:fetal_bovine_serum]
+  qualifiers:
+    concentration: 10%
+  note: heat-inactivated, as printed.
+
+- field: purification
+  stated: puromycin
+  terms: [purification:genetic_selection]
+  qualifiers:
+    agent: puromycin
+  note: the commercial Cor.4U cardiomyocytes are kept under puromycin, the selection agent of their resistance
+    cassette; the source states only the puromycin step.
+
+- field: platform
+  stated: Matrigel-coated glass bottom dish
+  terms: [platform:culture_2d]
+  qualifiers:
+    format: glass bottom dish
+  note: the coating is in substrate and replating_coating; no narrower 2D term fits, as the cells form clusters
+    rather than a monolayer.
+
+- field: maturation_strategy
+  stated: alignment on micro-molded gelatin
+  terms: [maturation_strategy:topographic_cues]
+  note: the micro-molded gelatin itself is in substrate.
+
+- field: dissociation_reagent
+  stated: collagenase 1 + 0.25% Trypsin
+  terms: [dissociation_reagent:collagenase, dissociation_reagent:trypsin]
+  qualifiers:
+    type: '1'
+  note: collagenase 1 for 1 hour, then 0.25% trypsin; the trypsin concentration cannot be carried as a
+    qualifier because both terms of the set declare concentration.
+
+- field: dissociation_reagent
+  stated: 0.1% trypsin + 0.1% type II collagenase
+  terms: [dissociation_reagent:trypsin, dissociation_reagent:collagenase]
+  qualifiers:
+    type: II
+  note: the NRVM isolation; both reagents at 0.1%, which cannot be carried as a qualifier of a two-term set.
+
+- field: dissociation_reagent
+  stated: 0.25% trypsin-EDTA
+  terms: [dissociation_reagent:trypsin_edta]
+  qualifiers:
+    concentration: 0.25%
+
+# ---------------------------------------------------------------- preparation and measurement
+- field: preparation
+  stated: cell clusters
+  terms: [preparation:small_cell_clusters]
+  qualifiers:
+    cells_per_cluster: 3-10 cells
+  note: the source scans single cells inside clusters of 3-10 cells; the bare wording cell clusters is not
+    added as a synonym because it would also match large aggregates.
+
+- field: preparation
+  stated: isolated, single iPSC-CMs
+  terms: [preparation:dissociated_cells]
+  note: single iPSC-CMs already matches; isolated is left unmatched rather than made a synonym of its own.
+
+- field: measurement_medium
+  stated: Chip Culture Medium
+  terms: [measurement_medium:culture_medium]
+  qualifiers:
+    medium: Chip Culture Medium
+
+# ---------------------------------------------------------------- lines and genotypes
+- field: cell_line
+  stated: CPVT1
+  terms: [cell_line:park_cpvt1p_ipsc, cell_line:park_cpvt1e_ipsc]
+  note: the source pools CPVT1e and CPVT1p into one group it calls CPVT1, so the group's cells come from both
+    lines; this is one stated context, not two arms.
+
+- field: genotype
+  stated: RYR2 R4651I heterozygous
+  terms: [genotype:ryr2_variant]
+  qualifiers:
+    gene: RYR2
+    variant: R4651I
+    zygosity: heterozygous
+
+- field: genotype
+  stated: RYR2 D358N
+  terms: [genotype:ryr2_variant]
+  qualifiers:
+    gene: RYR2
+    variant: D358N
+  note: zygosity is not stated for this line.
+
+- field: genotype
+  stated: RYR2 R4651I/+ and S2814A
+  terms: [genotype:ryr2_variant]
+  qualifiers:
+    gene: RYR2
+    variant: R4651I/+ and S2814A
+    zygosity: R4651I heterozygous; S2814A in both alleles
+
+- field: genotype
+  stated: RYR2-S2808A homozygous
+  terms: [genotype:ryr2_variant]
+  qualifiers:
+    gene: RYR2
+    variant: S2808A
+    zygosity: homozygous
+
+- field: genotype
+  stated: CPVT
+  flag:
+    kind: several conditions
+    note: a disease name in the genotype field. The group it belongs to (Supplemental Figure 12) pools CPVT
+      lines whose genotypes differ (RYR2 R4651I in CPVT1p and CPVT1e, RYR2 D358N in CPVT2e), so one genotype
+      cannot be assigned; the field is read again per line.
+
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: Ca2+ wave speed and activation time
+  flag:
+    kind: several measures
+    note: two measures in one value, propagation speed and activation time, shown as two spatial maps in
+      Figure 2E.
+
+- field: measure
+  stated: after-depolarizations and intracellular Ca2+ release events
+  flag:
+    kind: several measures
+    note: two measures in one value, membrane after-depolarizations and intracellular calcium release events,
+      recorded simultaneously in Supplemental Figure 18B and 18C.
+
+- field: measure
+  stated: spatial dispersion of Ca2+ wave propagation speed (CaS)
+  terms: [measure:spatial_variability]
+  qualifiers:
+    of_measure: Ca2+ wave propagation speed (CaS)
+    statistic: coefficient of variance
+
+- field: measure
+  stated: spatial dispersion of Ca2+ wave propagation speed
+  terms: [measure:spatial_variability]
+  qualifiers:
+    of_measure: Ca2+ wave propagation speed (CaS)
+    statistic: coefficient of variance
+
+- field: measure
+  stated: temporal dispersion of CaS
+  terms: [measure:beat_to_beat_variability]
+  qualifiers:
+    of_measure: Ca2+ wave propagation speed (CaS)
+    statistic: coefficient of variance
+  note: the coefficient of variance of spatially averaged speed across consecutive pulses, i.e. across beats.
+
+- field: measure
+  stated: temporal dispersion of Ca2+ wave propagation speed
+  terms: [measure:beat_to_beat_variability]
+  qualifiers:
+    of_measure: Ca2+ wave propagation speed (CaS)
+    statistic: coefficient of variance
+
+- field: measure
+  stated: spatial dispersion of Ca2+ transient duration at 80% recovery (CaTD80)
+  terms: [measure:spatial_variability]
+  qualifiers:
+    of_measure: Ca2+ transient duration at 80% recovery (CaTD80)
+    statistic: coefficient of variance
+
+- field: measure
+  stated: temporal dispersion of CaTD80
+  terms: [measure:beat_to_beat_variability]
+  qualifiers:
+    of_measure: Ca2+ transient duration at 80% recovery (CaTD80)
+    statistic: coefficient of variance
+
+- field: measure
+  stated: occurrence of re-entry
+  terms: [measure:arrhythmia_incidence]
+  qualifiers:
+    outcome: re-entry
+    counted: opto-MTFs
+
+- field: measure
+  stated: relative diastolic Ca2+ level change from basal condition
+  terms: [measure:resting_calcium_signal]
+  qualifiers:
+    indicator: X-Rhod-1
+    expressed_as: '% change'
+  note: (F-F0)/F0 of the background-subtracted diastolic level. normalised_to is left out because the source
+    states two different baselines for its relative quantities (the base rate 0.7 Hz without ISO for diastolic
+    level, 1.5 Hz without ISO for global variables), so the values carry their own.
+
+- field: measure
+  stated: tissue-level Ca2+ transient abnormalities
+  terms: [measure:calcium_transient_irregularity]
+  qualifiers:
+    feature: tissue-level Ca2+ transient abnormalities
+
+- field: measure
+  stated: contractile stress of MTF cantilevers
+  terms: [measure:stress_trace]
+  note: Supplemental Figure 8 shows the stress waveforms of the cantilever pairs over time at four pacing
+    frequencies, not a single twitch value.
+
+- field: measure
+  stated: synchrony of cantilever stress waveforms
+  terms: [measure:beating_synchrony]
+  note: synchrony judged from the contractile motion of the cantilevers of one opto-MTF.
+
+- field: measure
+  stated: ratio of CaMKII-T286p signal to total CaMKII signal
+  terms: [measure:phosphorylated_protein_fraction]
+  qualifiers:
+    protein: CaMKII (T286)
+
+- field: measure
+  stated: RYR2-pS2814 to total RYR2 ratio
+  terms: [measure:phosphorylated_protein_fraction]
+  qualifiers:
+    protein: RYR2 (S2814)
+
+- field: measure
+  stated: RYR2-S2814 phosphorylation
+  terms: [measure:protein_band_presence]
+  qualifiers:
+    protein: RYR2 phospho-S2814
+  note: reported as not detectable in the S2814A lines, i.e. the presence or absence of the phospho band.
+
+- field: measure
+  stated: differentiation efficiency
+  terms: [measure:marker_positive_cells]
+  note: measured by FACS of the lactate-selected iPSC-CMs; the marker is not stated, so no marker qualifier is
+    given.

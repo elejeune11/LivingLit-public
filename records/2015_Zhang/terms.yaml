@@ -1,0 +1,264 @@
+record: 2015_Zhang
+vocabulary_version: 150
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: cm_medium:rpmi_1640
+    text: RPMI basal medium
+    anchor: the cells were cultured in RPMI basal medium with normal B27
+- add_synonym:
+    id: genotype:wild_type
+    text: genetically normal
+    anchor: the hciPSCs used in this report were genetically normal
+- add_synonym:
+    id: measure:calcium_transient_decay_rate
+    text: rate of Ca2+ decline
+    anchor: the rate of Ca2+ decline (C), peak Ca2+ levels (D)
+- add_synonym:
+    id: measure:peak_calcium_signal
+    text: peak Ca2+
+    anchor: had higher peak Ca2+ and resting Ca2+ compared with hUCBiPSC
+- add_synonym:
+    id: measure:resting_calcium_signal
+    text: resting Ca2+
+    anchor: had higher peak Ca2+ and resting Ca2+ compared with hUCBiPSC
+- adopt:
+    field: cell_line
+    id: CVCL_0H60
+    label: UMNi001-B
+    lookup: "searched cellosaurus for 'PCBC16iPS' (exact synonym of CVCL_0H60, UMN PCBC16iPS) and 'PCBC 16'; the paper prints PCBC16iPS and PCBC 16iPSC, and the supplement says hdiPSCs are the PCBC16 iPSC line"
+    synonyms:
+    - text: PCBC 16iPSC
+      anchor: in a commercially available line of iPSCs (PCBC 16iPSC) and in untransduced cardiac fibroblast
+- adopt_own:
+    field: cell_line
+    id: cell_line:zhang2015_hucbipsc
+    label: hUCBiPSC (umbilical cord blood hiPSC line of the Zhang 2015 study, unnamed)
+    definition: An established hiPSC line reprogrammed from human umbilical cord blood mononuclear cells, which the source calls hUCBiPSC without naming it.
+    scope: The cord-blood line the Zhang 2015 study calls hUCBiPSC; not any other unnamed or in-house line, and not a named Cellosaurus cord-blood line.
+    lookup: "searched cellosaurus for 'hUCBiPSC' (no hit) and 'UCBiPS7' (CVCL_0H61 exists, but the paper never names the line, so it is not assumed)"
+- adopt:
+    field: treatment
+    id: CHEBI:5054
+    label: Fibrin
+    lookup: "searched chebi for 'fibrin': CHEBI:5054 Fibrin (exact); the MI group was treated with fibrin gel alone, as the delivery vehicle of the cell sheet"
+- adopt_own:
+    field: treatment
+    id: treatment:cm_sheet_transplantation
+    label: cardiomyocyte sheet transplantation
+    parent: treatment:ect_implantation
+    definition: Surgical transplantation of an intact sheet of cultured cardiomyocytes, lifted from its culture dish, onto the heart of a recipient animal.
+    scope: A scaffold-free cell sheet lifted from a dish and placed on the heart; constructs cast in a matrix or on a frame stay on engineered cardiac tissue implantation, and cell-free patches are cell-free patch implantation.
+    lookup: "searched chebi for 'cell sheet' and 'transplantation' (no chemical entity; a surgical exposure); own term under engineered cardiac tissue implantation"
+- add_term:
+    field: transgene
+    id: transgene:sendai_reprogramming_vector
+    label: Sendai virus reprogramming vectors
+    parent: transgene:reprogramming_vector
+    definition: Non-integrating Sendai virus vectors that deliver reprogramming factors (such as KLF4, OCT3/4, SOX2 and c-MYC) to make iPSCs.
+    scope: Reprogramming by non-integrating Sendai viruses; the integrating lentiviral STEMCCA cassette is its sibling, and episomal plasmids or mRNA are siblings to add.
+- add_term:
+    field: preparation
+    id: preparation:tissue_section_embedding_not_stated
+    label: tissue section, embedding not stated
+    definition: A thin section cut from a tissue or heart for staining, where the source does not say whether this sample was cryosectioned or paraffin-embedded.
+    scope: Use only when the embedding of a section is not stated for the item; a section stated as frozen is cryosection, one stated as paraffin-embedded is paraffin section, a resin section is resin-embedded ultrathin section, and a living slice is tissue slice.
+mappings:
+- field: hipsc_medium
+  stated: mTeSR or DMEM-F12 with 15% KO-SR
+  flag:
+    kind: alternatives
+    note: "two media joined by 'or' (mTeSR on Matrigel, or DMEM-F12 with KO-SR on feeders); the paper does not say which cells were kept in which, so the value is not one context"
+- field: transgene
+  stated: Sendai virus Klf4, Oct3/4, Sox2 and c-Myc
+  terms: [transgene:sendai_reprogramming_vector]
+  note: factors Klf4, Oct3/4, Sox2 and c-Myc (KOSM)
+- field: platform
+  stated: Matrigel-coated dish
+  terms: [platform:culture_2d]
+  qualifiers: {format: dish}
+  split:
+  - words: Matrigel-coated
+    field: substrate
+- field: platform
+  stated: contiguous sheet
+  terms: [platform:culture_2d]
+  qualifiers: {format: contiguous sheet}
+  note: "CMs differentiated in a culture dish grew as a contiguous sheet, later lifted by hand for transplantation (not a temperature-responsive surface); single or multiple layers not stated, so not monolayer"
+- field: platform
+  stated: Matrigel-coated coverslip
+  terms: [platform:culture_2d]
+  qualifiers: {format: coverslip}
+  split:
+  - words: Matrigel-coated
+    field: replating_coating
+- field: cell_types
+  stated: untransduced cardiac fibroblasts
+  flag:
+    kind: two fields in one
+    note: "'untransduced' is transgene content; in unit F1 the CF group inherits the unit's transgene 'Sendai virus Klf4, Oct3/4, Sox2 and c-Myc' (and cell_line hciPSC), which contradicts it; the cell type alone would be CL:0002548 fibroblast of cardiac tissue"
+- field: preparation
+  stated: extracted RNA
+  terms: [preparation:rna_extract]
+- field: preparation
+  stated: clusters
+  terms: [preparation:live_cells]
+  note: "living CM clusters imaged on coverslips (Fig. 3) or scored for beating in the dish (Table S1); not partially dissociated clusters"
+- field: cell_line
+  stated: hdiPSC
+  terms: [CVCL_0H60]
+  note: "the supplement says the hdiPSCs are the PCBC16 iPSC line ('one generated from human dermal fibroblasts (hdiPSCs; i.e., the PCBC16 iPSC line)'); no synonym added, as 'hdiPSC' is generic"
+- field: cell_line
+  stated: hUCBiPSC
+  terms: [cell_line:zhang2015_hucbipsc]
+- field: purity_method
+  stated: cTnT flow cytometry
+  terms: [purity_method:flow_cytometry]
+  qualifiers: {marker: cTnT}
+- field: day_of_measurement
+  stated: before differentiation
+  flag:
+    kind: not a context
+    note: "a quantity field with no number; the day (e.g. day 0) is not printed, so the reader should re-read whether this belongs in time_point instead"
+- field: number_of_lines
+  stated: the same hciPSC clone
+  flag:
+    kind: not a context
+    note: "a quantity field with no number; the paper means one clone ('sheets derived from the same hciPSC clone'), which the reader may write as a number"
+- field: treatment
+  stated: fibrin gel
+  terms: [CHEBI:5054]
+  note: the MI control group received fibrin gel alone (the vehicle of the cell sheet)
+- field: treatment
+  stated: hciPSC-CM sheet + fibrin gel
+  terms: [treatment:cm_sheet_transplantation, CHEBI:5054]
+- field: measure
+  stated: vimentin expression
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: vimentin}
+- field: measure
+  stated: Tra1-60 expression
+  terms: [measure:pluripotency_marker_staining]
+  qualifiers: {markers: Tra1-60}
+- field: measure
+  stated: SSEA4 expression
+  terms: [measure:pluripotency_marker_staining]
+  qualifiers: {markers: SSEA4}
+- field: measure
+  stated: Oct4 expression
+  terms: [measure:pluripotency_marker_staining]
+  qualifiers: {markers: Oct4}
+- field: measure
+  stated: Oct3/4 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Oct3/4, normalised_to: GAPDH}
+- field: measure
+  stated: Sox2 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Sox2, normalised_to: GAPDH}
+- field: measure
+  stated: Nanog mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Nanog, normalised_to: GAPDH}
+- field: measure
+  stated: Brachyury mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Brachyury, normalised_to: GAPDH}
+- field: measure
+  stated: Mesp1 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Mesp1, normalised_to: GAPDH}
+- field: measure
+  stated: Nkx2.5 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Nkx2.5, normalised_to: GAPDH}
+- field: measure
+  stated: Gata4 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Gata4, normalised_to: GAPDH}
+- field: measure
+  stated: Mef2C mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Mef2C, normalised_to: GAPDH}
+- field: measure
+  stated: Tbx5 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Tbx5, normalised_to: GAPDH}
+- field: measure
+  stated: cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: cardiac alpha sarcomeric actinin expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: cardiac alpha sarcomeric actinin}
+- field: measure
+  stated: connexin 43 expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: connexin 43}
+- field: measure
+  stated: day of onset of beating
+  terms: [measure:beating_onset_time]
+  qualifiers: {reference: induction of differentiation}
+- field: measure
+  stated: duration of beating
+  terms: [measure:beating_cessation_time]
+  note: "'The cells continued beating for at least 60 days': a lower bound on when beating stops; the reference event is not stated"
+- field: measure
+  stated: calcium transient
+  terms: [measure:calcium_transient_trace]
+- field: measure
+  stated: rate of Ca2+ rise
+  terms: [measure:calcium_transient_rise_rate]
+  note: the paper prints 'rate of Ca2+ increase' and 'rates of Ca2+ rise'; the reader's wording is not verbatim, so no synonym
+- field: measure
+  stated: peak Ca2+
+  terms: [measure:peak_calcium_signal]
+  qualifiers: {indicator: fura-2 ratio 340/380 nm}
+- field: measure
+  stated: resting Ca2+
+  terms: [measure:resting_calcium_signal]
+  qualifiers: {indicator: fura-2 ratio 340/380 nm}
+- field: measure
+  stated: cTnT+/cASA+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT+ cASA+ (double positive)}
+- field: measure
+  stated: cTnT+/cASA− cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT+ cASA−}
+- field: measure
+  stated: cTnT−/cASA+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT− cASA+}
+- field: measure
+  stated: beating clusters
+  terms: [measure:beating_cell_fraction]
+  note: "Table S1 'Beating Clusters (%)'; the results text calls the same quantity 'the proportion of beating CM sheets'"
+- field: measure
+  stated: hcTnT expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: human-specific cTnT, region: graft}
+- field: measure
+  stated: myocyte alignment
+  terms: [measure:qualitative_cell_alignment]
+- field: measure
+  stated: TUNEL+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TUNEL, population: cTnT+ cells}
+- field: measure
+  stated: apoptotic nuclei
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TUNEL, region: transplanted cell sheet}
+  note: reported qualitatively ('few apoptotic nuclei')
+- field: measure
+  stated: vascularization
+  terms: [measure:protein_staining]
+  qualifiers: {protein: CD31, region: transplanted cell sheet}
+- field: measure
+  stated: vascular density
+  terms: [measure:marker_positive_cells_per_field]
+  qualifiers: {marker: CD31}
+  note: "'CD31+ cells were counted ... 2 fields were evaluated in each section'; the region (border zone, remote zone, normal) differs by item and is left to the values"

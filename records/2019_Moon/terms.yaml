@@ -1,0 +1,107 @@
+record: 2019_Moon
+vocabulary_version: 314
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: pacing:spontaneous
+    text: autonomous
+    anchor: digital holography provides the physical contraction-relaxation signal caused by autonomous cardiac action potential
+- add_synonym:
+    id: measure:contraction_frequency
+    text: contraction beating rate
+    anchor: Contraction beating rate
+- add_qualifier:
+    id: measure:contraction_frequency
+    name: detected_peak
+    dimension: text
+- add_qualifier:
+    id: measure:inter_beat_interval
+    name: detected_peak
+    dimension: text
+- add_qualifier:
+    id: measure:beat_to_beat_variability
+    name: detected_peak
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:intercellular_beating_time_lag
+    label: time lag between the beating signals of two cells
+    parent: measure:beating_synchrony
+    definition: The time shift at which the cross-correlation of two cells' beating signals is maximal, a measure of how far apart in time two cells beat.
+    scope: A time lag between the beating signals of one pair of cells or sites, from cross-correlation; not the spread of contraction times across many sites (dispersion of contraction timing across sites), and the parent is a qualitative judgement of synchrony.
+    synonyms:
+    - text: time delay between two heart beat signals
+      anchor: it is a useful tool for determining the time delay between two heart beat signals
+    dimension: time
+- standing_key:
+    measure: measure:intercellular_beating_time_lag
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: measure
+  stated: OPD variance beating profile
+  terms: [measure:contraction_motion_trace]
+  qualifiers:
+    metric: standard deviation of successive optical path difference frame differences
+  note: the beating curve of one cell from digital holographic phase images (Eq. 8)
+- field: measure
+  stated: beating synchronization (rhythm strip comparison)
+  terms: [measure:beating_synchrony]
+  note: synchrony judged visually from rhythm strips of single cells in one field of view; "rhythm strip comparison" is the method
+- field: measure
+  stated: relaxation beating rate
+  terms: [measure:contraction_frequency]
+  qualifiers:
+    detected_peak: relaxation peaks
+  note: relaxation peaks counted per minute; the paper's contraction beating rate counts contraction peaks (matched by synonym)
+- field: measure
+  stated: contraction beating period AVG
+  terms: [measure:inter_beat_interval]
+  qualifiers:
+    statistic: AVG
+    detected_peak: contraction peaks
+- field: measure
+  stated: relaxation beating period AVG
+  terms: [measure:inter_beat_interval]
+  qualifiers:
+    statistic: AVG
+    detected_peak: relaxation peaks
+- field: measure
+  stated: contraction beating period STD
+  terms: [measure:beat_to_beat_variability]
+  qualifiers:
+    of_measure: inter-beat interval
+    statistic: STD
+    detected_peak: contraction peaks
+  note: spread of the period across the beats of one cell's recording, not across cells
+- field: measure
+  stated: contraction beating period CV
+  terms: [measure:beat_to_beat_variability]
+  qualifiers:
+    of_measure: inter-beat interval
+    statistic: CV
+    detected_peak: contraction peaks
+- field: measure
+  stated: relaxation beating period STD
+  terms: [measure:beat_to_beat_variability]
+  qualifiers:
+    of_measure: inter-beat interval
+    statistic: STD
+    detected_peak: relaxation peaks
+- field: measure
+  stated: relaxation beating period CV
+  terms: [measure:beat_to_beat_variability]
+  qualifiers:
+    of_measure: inter-beat interval
+    statistic: CV
+    detected_peak: relaxation peaks
+- field: measure
+  stated: time lag at maximum cross-correlation
+  terms: [measure:intercellular_beating_time_lag]
+  note: Tdelay = arg max of the cross-correlation of two cells' beating signals (Eq. 10)

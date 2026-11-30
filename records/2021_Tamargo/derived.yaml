@@ -1,0 +1,266 @@
+record: 2021_Tamargo
+formula_library_version: 40
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ------------------------------------------------------------ force from pillar deflection (Methods)
+  F6_force1hz.force:
+    item: F6_force1hz
+    measure: force
+    formula: F = k*x
+    anchor:
+      quote: a coefficient that can be used to calculate active forces and passive tensions based on the position of the pillar head
+      where: Methods, Pillar Force−Displacement Analysis
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs:
+      k:
+        value: F2E_pillar_linearity.values.slope_figure
+        kind: not stated
+        note: the pooled calibration slope (Fig. 2E); whether tissues used it, a per-batch (Fig. S3C) or a per-pillar coefficient is not stated
+      x: {not_stated: true, kind: per sample, note: pillar head displacement tracked in brightfield video; no values printed}
+    note: intermediate step; no printed force in mN, so no output
+  F6_force1hz.stress_post:
+    item: F6_force1hz
+    group: post
+    measure: force per cross-sectional area
+    formula: sigma = F/A
+    anchor:
+      quote: assessment of contractile force normalized to the cross-section of the tissue area (mN/mm2)
+      where: Discussion
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {derived: F6_force1hz.force, kind: per sample}
+      A: {not_stated: true, kind: per sample, note: how the tissue cross-section was measured is not stated}
+    output: F6_force1hz.values.force1hz_post_text
+    aggregation: not stated
+  F6_force1hz.stress_pre:
+    item: F6_force1hz
+    group: pre
+    measure: force per cross-sectional area
+    formula: sigma = F/A
+    anchor:
+      quote: assessment of contractile force normalized to the cross-section of the tissue area (mN/mm2)
+      where: Discussion
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {derived: F6_force1hz.force, kind: per sample}
+      A: {not_stated: true, kind: per sample, note: how the tissue cross-section was measured is not stated}
+    output: F6_force1hz.values.force1hz_pre_text
+    aggregation: not stated
+  F6_prp.force:
+    item: F6_prp
+    measure: force
+    formula: F = k*x
+    anchor:
+      quote: a coefficient that can be used to calculate active forces and passive tensions based on the position of the pillar head
+      where: Methods, Pillar Force−Displacement Analysis
+    library: {formula: hooke_spring, vars: {F: F, k: k, x: x}}
+    inputs:
+      k:
+        value: F2E_pillar_linearity.values.slope_figure
+        kind: not stated
+        note: the pooled calibration slope (Fig. 2E); which coefficient tissues used is not stated
+      x: {not_stated: true, kind: per sample, note: pillar head displacement of the first beat after rest; no values printed}
+    note: intermediate step; no printed force in mN, so no output
+  F6_prp.stress_post:
+    item: F6_prp
+    group: post
+    measure: force per cross-sectional area
+    formula: sigma = F/A
+    anchor:
+      quote: assessment of contractile force normalized to the cross-section of the tissue area (mN/mm2)
+      where: Discussion
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {derived: F6_prp.force, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: F6_prp.values.prp_post_text
+    aggregation: not stated
+  F6_prp.stress_pre:
+    item: F6_prp
+    group: pre
+    measure: force per cross-sectional area
+    formula: sigma = F/A
+    anchor:
+      quote: assessment of contractile force normalized to the cross-section of the tissue area (mN/mm2)
+      where: Discussion
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {derived: F6_prp.force, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: F6_prp.values.prp_pre_text
+    aggregation: not stated
+  ST1_force_millipillar.stress:
+    item: ST1_force_millipillar
+    group: millipillar
+    measure: force per cross-sectional area
+    formula: sigma = F/A
+    anchor:
+      quote: assessment of contractile force normalized to the cross-section of the tissue area (mN/mm2)
+      where: Discussion
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {derived: F6_force1hz.force, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: ST1_force_millipillar.values.force_table
+    aggregation: not stated
+    note: the table repeats the post-stimulation 1 Hz force of F6_force1hz
+
+  # ------------------------------------------------------------ Table S1: other studies' forces normalised by this paper
+  ST1_force_mannhardt.area:
+    item: ST1_force_mannhardt
+    group: mannhardt
+    measure: cross-sectional area
+    formula: A = pi*r**2
+    anchor:
+      quote: Cross sectional area was calculated by assuming a cylindrical tissue shape (Area= πr2).
+      where: Table S1 legend
+      file: ab1c01006_si_001.pdf
+    library: {formula: circular_area_radius, vars: {A: A, r: r}}
+    inputs:
+      r: {not_stated: true, kind: constant, note: radius taken from the cited study's IHC images; value not printed}
+    note: intermediate step; no printed area
+  ST1_force_mannhardt.stress:
+    item: ST1_force_mannhardt
+    group: mannhardt
+    measure: force per cross-sectional area
+    formula: sigma = F/A
+    anchor:
+      quote: force generation approximated using available information from published data and a cross sectional area calculated by the radius from IHC images
+      where: Table S1 legend
+      file: ab1c01006_si_001.pdf
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {value: ST1_force_mannhardt.values.force_mN, kind: constant, note: printed as approximate (~0.12 mN)}
+      A: {derived: ST1_force_mannhardt.area, kind: constant}
+    output: ST1_force_mannhardt.values.force_area
+  ST1_force_dostanic.area:
+    item: ST1_force_dostanic
+    group: dostanic
+    measure: cross-sectional area
+    formula: A = pi*r**2
+    anchor:
+      quote: Cross sectional area was calculated by assuming a cylindrical tissue shape (Area= πr2).
+      where: Table S1 legend
+      file: ab1c01006_si_001.pdf
+    library: {formula: circular_area_radius, vars: {A: A, r: r}}
+    inputs:
+      r: {not_stated: true, kind: constant, note: radius taken from the cited study's IHC images; value not printed}
+    note: intermediate step; no printed area
+  ST1_force_dostanic.stress:
+    item: ST1_force_dostanic
+    group: dostanic
+    measure: force per cross-sectional area
+    formula: sigma = F/A
+    anchor:
+      quote: force generation approximated using available information from published data and a cross sectional area calculated by the radius from IHC images
+      where: Table S1 legend
+      file: ab1c01006_si_001.pdf
+    library: {formula: stress_def, vars: {sigma: sigma, F: F, A: A}}
+    inputs:
+      F: {value: ST1_force_dostanic.values.force_mN, kind: constant, note: printed as approximate (~0.081 mN)}
+      A: {derived: ST1_force_dostanic.area, kind: constant}
+    output: ST1_force_dostanic.values.force_area
+
+  # ------------------------------------------------------------ charge per electrolyte volume
+  F3E_charge_per_well.per_volume:
+    item: F3E_charge_per_well
+    group: wells
+    measure: injected charge per volume
+    formula: c = q/V
+    anchor:
+      quote: 7.19 ± 0.29 nC per well per pulse (corresponding to 17.9 ± 0.7 nC/mL)
+      where: Results, Injected Charge Control
+    library: {formula: ratio_def, vars: {r: c, a: q, b: V}}
+    inputs:
+      q: {value: F3E_charge_per_well.values.slope_text, part: mean, kind: constant}
+      V:
+        printed: '400'
+        unit: μL
+        anchor: {quote: designed to accommodate small amounts of culture media (400 μL), where: Results}
+        kind: constant
+        note: the volume per well is not named as the divisor; 'corresponding to' and the units imply it
+    output: F3E_charge_per_well.values.per_volume_text
+    output_unit: nC/mL
+
+  # ------------------------------------------------------------ normalised active force (FFR)
+  F6C_ffr_pre.normalized:
+    item: F6C_ffr_pre
+    measure: normalized active force
+    formula: Fn = F/F0
+    anchor:
+      quote: Quantification of the normalized active force as a function of stimulation frequency
+      where: Fig. 6 legend
+    library: {formula: ratio_def, vars: {r: Fn, a: F, b: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: active force at each frequency; no values printed}
+      F0: {not_stated: true, kind: not stated, note: normalisation reference not stated}
+    alternatives:
+      - {label: each tissue's own force at 0.5 Hz, note: curves start at 1.0 at 0.5 Hz}
+      - {label: group mean force at 0.5 Hz}
+    aggregation: not stated
+  F6C_ffr_post.normalized:
+    item: F6C_ffr_post
+    measure: normalized active force
+    formula: Fn = F/F0
+    anchor:
+      quote: Quantification of the normalized active force as a function of stimulation frequency
+      where: Fig. 6 legend
+    library: {formula: ratio_def, vars: {r: Fn, a: F, b: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: active force at each frequency; no values printed}
+      F0: {not_stated: true, kind: not stated, note: normalisation reference not stated}
+    alternatives:
+      - {label: each tissue's own force at 0.5 Hz, note: curves start at 1.0 at 0.5 Hz}
+      - {label: group mean force at 0.5 Hz}
+    aggregation: not stated
+
+assumptions:
+  F6_force1hz.force:
+    model: hooke_spring
+    assumptions:
+      linear spring:
+        reported: {r2: F2E_pillar_linearity.values.r2_text}
+      small deflection:
+        reported: {calibrated_range_high: F2E_pillar_linearity.values.range_high_text}
+  F6_prp.force:
+    model: hooke_spring
+    assumptions:
+      linear spring:
+        reported: {r2: F2E_pillar_linearity.values.r2_text}
+      small deflection:
+        reported: {calibrated_range_high: F2E_pillar_linearity.values.range_high_text}
+  ST1_force_mannhardt.area:
+    model: circular_cross_section_area
+    assumptions:
+      circular cross-section:
+        reported: Cross sectional area was calculated by assuming a cylindrical tissue shape
+      uniform diameter along the length:
+        reported: not stated
+  ST1_force_dostanic.area:
+    model: circular_cross_section_area
+    assumptions:
+      circular cross-section:
+        reported: Cross sectional area was calculated by assuming a cylindrical tissue shape
+      uniform diameter along the length:
+        reported: not stated
+
+bounds:
+  - {item: F2E_pillar_linearity, value: F2E_pillar_linearity.values.r2_text, formula: fraction_bounds}
+  - {item: F2E_pillar_linearity, value: F2E_pillar_linearity.values.r2_figure, formula: fraction_bounds}
+  - {item: F3E_charge_per_well, value: F3E_charge_per_well.values.r2_text, formula: fraction_bounds}
+  - {item: F3E_charge_per_well, value: F3E_charge_per_well.values.r2_figure, formula: fraction_bounds}
+
+proposals:
+  - formula: circular_area_radius
+    kind: derived
+    statement: The cross-sectional area of a cylindrical specimen from its radius, A = pi*r^2, treating the section as a circle.
+    equations: [A = pi*r**2]
+    variables: {A: area, r: length, d: length}
+    assumes: [d = 2*r]
+    uses:
+      - {formula: circular_cross_section_area, subs: {A: A, d: d}}
+    does_not_apply: flattened, elliptical or rectangular sections, or a radius that varies along the specimen
+    tests:
+      - {given: {r: 1.0}, expect: {A: 3.14159265}}
+      - {given: {r: 1.0}, does_not_apply: "a diameter of 1 used as the radius gives pi/4 = 0.785, not pi"}

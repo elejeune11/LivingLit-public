@@ -1,0 +1,272 @@
+record: 2021_Guan
+vocabulary_version: 211
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---- substrate: the spleen-derived materials of this paper ----
+  - add_term:
+      field: substrate
+      id: substrate:native_spleen_tissue
+      label: native spleen tissue
+      parent: null
+      definition: Spleen tissue that has not been decellularized, studied as the starting material of a spleen-derived matrix.
+      scope: Intact spleen tissue before cell removal (species goes to the species field); decellularized spleen and gels made from it have their own terms, and native heart tissue is a platform, not a substrate.
+      synonyms:
+        - {text: spleen tissue, anchor: "porcine spleen tissue was decellularized and solubilized under sterile conditions"}
+  - add_term:
+      field: substrate
+      id: substrate:decellularized_spleen
+      label: decellularized spleen
+      parent: null
+      definition: Spleen tissue from which the cells have been removed, leaving its extracellular matrix.
+      scope: Decellularized spleen matrix before it is digested into a gel; not native spleen tissue, not a spleen ECM hydrogel, and not decellularized myocardium, pericardium, placenta, bone or umbilical artery.
+      synonyms:
+        - {text: decellularized splenic matrix, anchor: "The final concentration of decellularized splenic matrix in the titrated solution"}
+  - add_term:
+      field: substrate
+      id: substrate:spleen_ecm_hydrogel
+      label: decellularized spleen ECM hydrogel
+      parent: substrate:hydrogel
+      definition: A hydrogel made by solubilizing the extracellular matrix of decellularized spleen tissue, in which or on which cells are cultured.
+      scope: A gel from solubilized decellularized spleen matrix (its concentration and source are qualifiers); a gel from heart matrix is decellularized cardiac ECM hydrogel, one from liver matrix is decellularized liver ECM hydrogel, and fibrin, Matrigel, Geltrex, collagen, GelMA and synthetic gels go to their own terms.
+      qualifiers:
+        concentration: {dimension: text}
+        source: {dimension: text}
+      synonyms:
+        - {text: SpGel, anchor: "we developed an injectable splenic matrix-derived hydrogel (SpGel)"}
+        - {text: splenic matrix-derived hydrogel, anchor: "we developed an injectable splenic matrix-derived hydrogel (SpGel)"}
+  - add_synonym: {id: substrate:myocardial_matrix_hydrogel, text: Myo-Gel, anchor: "pepsin-digested SpECM (Sp-Gel) and myocardial ECM (Myo-Gel)"}
+  - add_term:
+      field: substrate
+      id: substrate:saline_vehicle
+      label: saline vehicle, no matrix
+      parent: null
+      definition: Cells, or nothing, delivered or held in a buffered saline such as PBS, with no matrix or scaffold material.
+      scope: A saline carrier in place of a matrix (for example the cells-only arm of an injection study); not matrix-free suspension aggregates (matrix-free) and not any gel, coating or surface.
+      synonyms:
+        - {text: PBS, anchor: "intramyocardially injected with 20 μl of PBS"}
+
+  # ---- platform, coatings, media, purification ----
+  - add_synonym: {id: platform:culture_2d, text: 96-well plates, anchor: "endothelial cells were seeded and cultured on 96-well plates for 24 hours"}
+  - add_term:
+      field: hipsc_coating
+      id: hipsc_coating:spleen_ecm_hydrogel
+      label: decellularized spleen ECM hydrogel coating
+      parent: null
+      definition: A coating of solubilized decellularized spleen extracellular matrix gel on which undifferentiated hiPSCs are grown.
+      scope: Spleen-matrix gel as the hiPSC coating; not Matrigel, Geltrex, vitronectin, iMatrix-511, Synthemax or feeder layers, which have their own terms.
+      synonyms:
+        - {text: SpGel-coated plates, anchor: "The undifferentiated cells were cultured on SpGel-coated plates"}
+  - add_synonym: {id: hipsc_medium:mtesr1, text: mTeSR™1 medium, anchor: "which were maintained in mTeSR™1 medium"}
+  - add_term:
+      field: purification
+      id: purification:pluripotent_cell_elimination
+      label: elimination of undifferentiated pluripotent cells
+      parent: null
+      definition: Removal of residual undifferentiated pluripotent stem cells from a differentiated culture by a compound selectively toxic to them (qualifier agent).
+      scope: Killing of leftover pluripotent cells by a selective compound; not lactate or glucose-free metabolic selection, not antimitotic treatment of proliferating non-myocytes, and not sorting by a marker (FACS, immunomagnetic) or genetic selection.
+      qualifiers:
+        agent: {dimension: text}
+        duration: {dimension: time}
+
+  # ---- adopted fields ----
+  - adopt:
+      field: cell_line
+      id: CVCL_C253
+      label: ATCC-DYR0100
+      lookup: "livinglit lookup cellosaurus 'DYR0100': exact synonym of CVCL_C253 ATCC-DYR0100 (iPSDYR0100, CNNDi001-A)"
+      synonyms:
+        - {text: DYR0100, anchor: "National Collection of Authenticated Cell Cultures (DYR0100, NCACC)"}
+  - adopt_own:
+      field: cell_line
+      id: cell_line:huvec_source_not_stated
+      label: human umbilical vein endothelial cells, source not stated
+      definition: Primary human umbilical vein endothelial cells whose supplier, donor or line name the source does not give.
+      scope: HUVECs used as a reference endothelial population with no named source; a named HUVEC line takes its Cellosaurus id, and hiPSC lines (including the HUVEC-derived Huv-iPS4F1) have their own terms.
+      lookup: "livinglit lookup cellosaurus 'HUVEC' gives CVCL_2959 HUVEC-C (the ATCC line HUV-EC-C) and named HUVEC-derived lines; the paper names no line or supplier, so none was taken"
+      synonyms:
+        - {text: HUVEC, anchor: "than in the HUVEC group"}
+  - adopt:
+      field: treatment
+      id: CHEBI:4031
+      label: cyclosporin A
+      lookup: "livinglit lookup chebi 'cyclosporin A': exact label CHEBI:4031. The vocabulary already holds CHEBI:748220 'cyclosporine' for treatment; the paper prints cyclosporin A, so ChEBI's exact entry for that name was taken"
+
+  # ---- measures ----
+  - add_synonym: {id: measure:field_potential_amplitude, text: field potential (FP) amplitude, anchor: "a higher field potential (FP) amplitude was observed"}
+  - add_synonym: {id: measure:lv_end_systolic_dimension, text: left ventricular systolic diameter, anchor: "left ventricular systolic diameter (LVSD) and left ventricular diastolic diameter (LVDD)"}
+  - add_synonym: {id: measure:lv_end_systolic_dimension, text: LVSD, anchor: "left ventricular systolic diameter (LVSD) and left ventricular diastolic diameter (LVDD)"}
+  - add_synonym: {id: measure:lv_end_systolic_dimension, text: LVDS, anchor: "Statistical analysis of ejection fraction, fractional shortening, LVDS and LVDD was performed"}
+  - add_synonym: {id: measure:lv_end_diastolic_dimension, text: left ventricular diastolic diameter, anchor: "left ventricular systolic diameter (LVSD) and left ventricular diastolic diameter (LVDD)"}
+  - add_synonym: {id: measure:lv_end_diastolic_dimension, text: LVDD, anchor: "left ventricular systolic diameter (LVSD) and left ventricular diastolic diameter (LVDD)"}
+  - add_term:
+      field: measure
+      id: measure:lv_fractional_shortening
+      label: left ventricular fractional shortening
+      parent: null
+      dimension: dimensionless
+      definition: Fractional reduction of the left ventricular internal diameter from end diastole to end systole, measured by imaging in vivo.
+      scope: A fraction of the ventricular cavity diameter in vivo; not ejection fraction (a fraction of volume), not the end-systolic or end-diastolic dimension itself, and not the shortening of an engineered tissue or cell (contractile shortening).
+      synonyms:
+        - {text: LVFS, anchor: "fractional shortening (LVFS), left ventricular systolic diameter (LVSD)"}
+  - add_term:
+      field: measure
+      id: measure:gelation_time
+      label: gelation time
+      parent: null
+      dimension: time
+      definition: Time a material solution takes to reach a stated degree of gelation (qualifier level) under stated conditions, from rheology or turbidity.
+      scope: A time to gel; whether a solution gels at all is hydrogel gelation outcome, and the moduli of the formed gel are storage modulus, loss modulus or elastic modulus.
+  - add_term:
+      field: measure
+      id: measure:storage_loss_modulus_ratio
+      label: storage-to-loss modulus ratio
+      parent: null
+      dimension: dimensionless
+      definition: Ratio of the storage modulus to the loss modulus (G′/G″) of a material in oscillatory rheology.
+      scope: The ratio G′/G″; its inverse G″/G′ is loss tangent, and the storage and loss moduli themselves are their own terms.
+  - add_term:
+      field: measure
+      id: measure:material_viscosity
+      label: viscosity of a gel or material solution
+      parent: null
+      dimension: viscosity
+      definition: Viscosity of a hydrogel, a gel precursor solution or another non-ink material, from rheometry (shear rate as a qualifier).
+      scope: Flow resistance of a material that is not a printing ink; a printable ink's viscosity is ink viscosity, and the moduli of a formed gel are storage modulus or loss modulus.
+      qualifiers:
+        shear_rate: {dimension: text}
+  - add_term:
+      field: measure
+      id: measure:dna_extract_concentration
+      label: DNA concentration of a material extract
+      parent: measure:tissue_dna_content
+      dimension: mass_per_volume
+      definition: Concentration of DNA in an extract of a material or decellularized tissue, measured to judge how completely cells were removed.
+      scope: DNA per volume of extract, not per tissue mass (the parent), so values in ng/ml and ng/mg are not compared.
+  - add_term:
+      field: measure
+      id: measure:tube_branch_count
+      label: number of tube branches
+      parent: measure:tube_formation
+      dimension: dimensionless
+      definition: Number of branches of the tube network that endothelial cells form on a gel in an in vitro angiogenesis assay.
+      scope: Branches of the tube network; the total length of tubes is tube length, and the count of tubes per field stays on the parent.
+  - add_term:
+      field: measure
+      id: measure:tube_length
+      label: tube length
+      parent: measure:tube_formation
+      dimension: length
+      definition: Length of the tubes that endothelial cells form on a gel in an in vitro angiogenesis assay.
+      scope: A length of formed tubes; the number of network branches is number of tube branches, and the count of tubes per field stays on the parent.
+      synonyms:
+        - {text: tube length, anchor: "Tube length was slightly higher in the iEC group than in the HUVEC group"}
+
+  # ---- standing keys for the measures this paper adds ----
+  - standing_key:
+      measure: measure:lv_fractional_shortening
+      value: {must_match: [species, disease_model, treatment, genotype, time_point], may_vary: [cell_line]}
+      direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+  - standing_key:
+      measure: measure:gelation_time
+      value: {must_match: [substrate, temperature, measure.level], may_vary: []}
+      direction: {must_match: [contrast, measure.level], may_vary: [temperature]}
+  - standing_key:
+      measure: measure:storage_loss_modulus_ratio
+      value: {must_match: [substrate, temperature], may_vary: []}
+      direction: {must_match: [contrast], may_vary: [temperature]}
+  - standing_key:
+      measure: measure:material_viscosity
+      value: {must_match: [substrate, temperature, measure.shear_rate], may_vary: []}
+      direction: {must_match: [contrast], may_vary: [temperature]}
+  - standing_key:
+      measure: measure:dna_extract_concentration
+      value: {must_match: [substrate], may_vary: [species]}
+      direction: {must_match: [contrast], may_vary: [species]}
+  - standing_key:
+      measure: measure:tube_branch_count
+      value: {must_match: [platform@1, cell_types, day_of_measurement, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:tube_length
+      value: {must_match: [platform@1, cell_types, day_of_measurement, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+
+mappings:
+  # ---- context ----
+  - {field: platform, stated: SpGel-coated plates, terms: [platform:culture_2d],
+     split: [{words: SpGel-coated, field: substrate}],
+     note: "a plate coated with SpGel; the coating is the unit's substrate (SpGel), which agrees"}
+  - {field: platform, stated: SpGel-covered dishes, terms: [platform:culture_2d],
+     split: [{words: SpGel-covered, field: substrate}],
+     note: "the group's substrate is SpGel, which agrees"}
+  - {field: platform, stated: Matrigel-covered dishes, terms: [platform:culture_2d],
+     split: [{words: Matrigel-covered, field: substrate}],
+     note: "the group's substrate is Matrigel, which agrees"}
+  - {field: platform, stated: SpGel-encapsulated, terms: [platform:engineered_3d],
+     split: [{words: SpGel, field: substrate}],
+     note: "cells encapsulated in a SpGel gel in vitro (a cell-laden hydrogel); the gel is the group's substrate, which agrees"}
+  - {field: platform, stated: nonencapsulated, flag: {kind: not a context, note: "says only that the cells were not in a gel; the culture format of the control arm (plate, dish, suspension) is not named"}}
+  - {field: platform, stated: intramyocardially injected, terms: [platform:living_animal_heart],
+     note: "cells or gel injected into the hearts of living mice; injection is the delivery, the platform is the host heart"}
+  - {field: purification, stated: PluriSln-1, terms: [purification:pluripotent_cell_elimination],
+     qualifiers: {agent: PluriSln-1}}
+  - {field: purification, stated: sodium DL-lactate, terms: [purification:metabolic_selection],
+     qualifiers: {substrate: sodium DL-lactate}}
+  - {field: purification, stated: PluriSln-1 + sodium DL-lactate,
+     terms: [purification:pluripotent_cell_elimination, purification:metabolic_selection],
+     qualifiers: {agent: PluriSln-1, substrate: sodium DL-lactate},
+     note: "PluriSln-1 for the iECs, lactate for the iCMs of the mixture"}
+  - {field: cm_medium, stated: EGM-2 plus 10% HI-FCS, terms: [cm_medium:egm_2],
+     split: [{words: 10% HI-FCS, field: supplements}]}
+  - {field: cm_medium, stated: EGM-2 plus 10% HI-FCS + RPMI-1640 medium, terms: [cm_medium:egm_2, cm_medium:rpmi_1640],
+     split: [{words: 10% HI-FCS, field: supplements}],
+     note: "EGM-2 for the iECs, RPMI-1640 for the iCMs of the mixture"}
+  - {field: supplements, stated: B-27 minus insulin, terms: [supplements:b27], qualifiers: {insulin: minus}}
+  - {field: supplements, stated: B-27 minus insulin + L-ascorbic acid 2-phosphate + recombinant human albumin,
+     terms: [supplements:b27, CHEBI:167162, CHEBI:749447], qualifiers: {insulin: minus}}
+  - {field: measurement_medium, stated: EGM-2 media, terms: [measurement_medium:culture_medium], qualifiers: {medium: EGM-2}}
+  - {field: measurement_medium, stated: EGM-2 medium, terms: [measurement_medium:culture_medium], qualifiers: {medium: EGM-2}}
+
+  # ---- measures ----
+  - {field: measure, stated: cell density, terms: [measure:cells_per_tissue_area],
+     note: "cell density of native, decellularized and gel samples from H&E and Masson sections; all cells, no type named"}
+  - {field: measure, stated: collagen content, terms: [measure:ecm_component_content], qualifiers: {component: collagen}}
+  - {field: measure, stated: glycosaminoglycan (GAG) content, terms: [measure:ecm_component_content], qualifiers: {component: glycosaminoglycan (GAG)}}
+  - {field: measure, stated: average fiber diameter, terms: [measure:fiber_diameter], qualifiers: {statistic: average}}
+  - {field: measure, stated: size of the porous structure, terms: [measure:pore_size], qualifiers: {statistic: mean}}
+  - {field: measure, stated: gelation time (time to 50% gelation), terms: [measure:gelation_time], qualifiers: {level: time to 50% gelation}}
+  - {field: measure, stated: percent of SpGel remaining, terms: [measure:remaining_mass_fraction],
+     note: "subcutaneous implants excised and weighed; mass remaining as a per cent"}
+  - {field: measure, stated: number of protein species identified, terms: [measure:identified_protein_count]}
+  - {field: measure, stated: number of shared protein species, terms: [measure:protein_subset_count],
+     qualifiers: {criterion: shared by Sp-Gel and Myo-Gel},
+     note: "the item also carries a percent value (80% of the Myo-Gel proteins), which is a proteome overlap, not a count"}
+  - {field: measure, stated: number of tissue-specific protein species, terms: [measure:protein_subset_count],
+     qualifiers: {criterion: tissue-specific}}
+  - {field: measure, stated: proportion of CD31+/CD144+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD31+/CD144+}}
+  - {field: measure, stated: number of branches, terms: [measure:tube_branch_count]}
+  - {field: measure, stated: "sarcomere, Z-line and gap junction structure", terms: [measure:ultrastructure],
+     qualifiers: {feature: "sarcomeres, Z-lines and gap junctions"},
+     note: "one qualitative TEM assessment of several features, as printed"}
+  - {field: measure, stated: "% of cell population (live)", terms: [measure:cell_viability]}
+  - {field: measure, stated: total radiant efficiency, terms: [measure:whole_tissue_fluorescence], qualifiers: {label: DiR}}
+  - {field: measure, stated: engrafted cell density, terms: [measure:cells_per_tissue_area],
+     qualifiers: {cell_type: PKH26-labelled grafted iECs/iCMs},
+     note: "density of labelled donor cells in sections of the host heart; only fold ratios are printed"}
+  - {field: measure, stated: survival and integration of grafted cells (MLC2V+), terms: [measure:engraftment],
+     note: "MLC2V+ grafted cells seen in sections at day 28; not quantified"}
+  - {field: measure, stated: arteriole density (α-SMA+), terms: [measure:vessel_count_density], qualifiers: {marker: α-SMA}}
+  - {field: measure, stated: capillary density (CD31+), terms: [measure:vessel_count_density], qualifiers: {marker: CD31}}
+  - {field: measure, stated: ratio of storage modulus to loss modulus after gelation, terms: [measure:storage_loss_modulus_ratio]}
+  - {field: measure, stated: viscosity, terms: [measure:material_viscosity], qualifiers: {shear_rate: 0.001 to 100/s},
+     note: "the trend of viscosity over the shear-rate sweep is the finding"}
+  - {field: measure, stated: DNA concentration, terms: [measure:dna_extract_concentration]}
+  - {field: measure, stated: relative mRNA expression of OCT4, terms: [measure:gene_expression], qualifiers: {gene: OCT4, expressed_as: fold, normalised_to: GAPDH}}
+  - {field: measure, stated: relative mRNA expression of CD144, terms: [measure:gene_expression], qualifiers: {gene: CD144, expressed_as: fold, normalised_to: GAPDH}}
+  - {field: measure, stated: relative mRNA expression of CD31, terms: [measure:gene_expression], qualifiers: {gene: CD31, expressed_as: fold, normalised_to: GAPDH}}
+  - {field: measure, stated: relative mRNA expression of vWF, terms: [measure:gene_expression], qualifiers: {gene: vWF, expressed_as: fold, normalised_to: GAPDH}}
+  - {field: measure, stated: relative mRNA expression of CDH5, terms: [measure:gene_expression], qualifiers: {gene: CDH5, expressed_as: fold, normalised_to: GAPDH}}
+  - {field: measure, stated: relative mRNA expression of MYL3, terms: [measure:gene_expression], qualifiers: {gene: MYL3, expressed_as: fold, normalised_to: GAPDH}}
+  - {field: measure, stated: relative mRNA expression of SLC8A1, terms: [measure:gene_expression], qualifiers: {gene: SLC8A1, expressed_as: fold, normalised_to: GAPDH}}
+  - {field: measure, stated: relative mRNA expression of TNNT2, terms: [measure:gene_expression], qualifiers: {gene: TNNT2, expressed_as: fold, normalised_to: GAPDH}}

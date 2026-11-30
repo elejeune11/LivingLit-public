@@ -1,0 +1,271 @@
+record: 2022_King
+vocabulary_version: 84
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms
+- add_synonym:
+    id: platform:engineered_3d
+    text: 3D hydrogel
+    anchor: As such, 3D hydrogel co-culture mimics the native physical association between myocardium and microvascular endothelium
+- add_synonym:
+    id: CL:2000066
+    text: hLVFB
+    anchor: For this study, we have encapsulated hiPSC-CMs, hCMVECs, and human left ventricular FBs (hLVFBs)
+- add_synonym:
+    id: CL:2000066
+    text: hLVFBs
+    anchor: For this study, we have encapsulated hiPSC-CMs, hCMVECs, and human left ventricular FBs (hLVFBs)
+- add_synonym:
+    id: measure:takeoff_potential
+    text: threshold potential
+    anchor: significantly raised minimum diastolic potential (Figure 1E), threshold potential (Figure 1F), and diastolic depolarization of iPSC-CMs
+- add_synonym:
+    id: measure:upstroke_velocity
+    text: maximum rate of action potential upstroke
+    anchor: (J) Maximum rate of action potential upstroke.
+- add_synonym:
+    id: measure:action_potential_downstroke_velocity
+    text: maximum rate of action potential repolarization
+    anchor: (K) Maximum rate of action potential repolarization.
+- add_synonym:
+    id: treatment:vegf_isoform_not_stated
+    text: vascular endothelial growth factor
+    anchor: Co-culture was supplemented with 50 ng/mL vascular endothelial growth factor (Peprotech, 100-20)
+# ---------------------------------------------------------------- adopted ids
+- adopt:
+    field: supplements
+    id: CHEBI:5931
+    label: insulin (human)
+    lookup: lookup chebi 'human insulin' and 'insulin human' give CHEBI:5931 'insulin (human)' (exact) and CHEBI:749524 'insulin human'; took the first, the paper names human insulin solution (Sigma I9278)
+    synonyms:
+    - text: human insulin
+      anchor: human insulin solution (Sigma-Aldrich, I9278) and 0.1% aprotinin from bovine lung
+- adopt_own:
+    field: treatment
+    id: treatment:angiopoietin_1
+    label: angiopoietin 1
+    definition: The recombinant growth factor angiopoietin 1 added to the culture medium.
+    scope: Angiopoietin 1 given as a pro-vasculogenic growth factor; not VEGF (either term), TGF-beta, NRG1, EGF or other growth factors, and not a medium or vehicle control.
+    lookup: lookup chebi 'angiopoietin' gives no hit; no ChEBI entry for angiopoietin 1 or Ang-1
+    synonyms:
+    - text: Angiopoietin 1
+      anchor: and 100ng/mL Angiopoietin 1 (Peprotech, 130-06) on day 3-5
+    - text: Ang-1
+      anchor: VEGF, vascular endothelial growth factor; Ang-1, angiopoietin 1.
+# ---------------------------------------------------------------- own terms
+- add_term:
+    field: platform
+    id: platform:perfused_hydrogel_chip
+    label: perfused hydrogel microfluidic chip
+    parent: platform:engineered_3d
+    definition: A microfluidic chip whose culture chamber is filled with a cell-laden hydrogel and perfused with medium through the gel from an inlet manifold.
+    scope: A cell-laden gel filling a perfused chip chamber (often vascularised); not a microtissue self-assembled in a post-held microchamber fed by side channels (microfluidic cardiac microphysiological system), not several tissues linked by medium (multi-tissue chip), and not a tissue cast between pillars, wires or anchors.
+    qualifiers:
+      perfusion:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:diastolic_depolarisation_amplitude
+    label: diastolic depolarisation amplitude
+    parent: measure:action_potential
+    dimension: voltage
+    definition: The rise in membrane potential during diastole, from the maximum (minimum) diastolic potential to the threshold or take-off potential.
+    scope: A voltage difference across phase 4; not its slope (diastolic depolarisation rate), not the take-off potential or maximum diastolic potential themselves, and not the action potential amplitude.
+- add_term:
+    field: measure
+    id: measure:post_pacing_beat_latency
+    label: latency to first spontaneous beat after pacing
+    parent: measure:beating_onset_time
+    dimension: time
+    definition: Time from the end of an electrical pacing protocol to the first spontaneous beat.
+    scope: Recovery of spontaneous beating after pacing stops, in seconds; the parent covers onset of beating counted from culture events such as differentiation or casting.
+    synonyms:
+    - text: latency after high-frequency pacing
+      anchor: (S) iPSC-CM latency after high-frequency pacing protocol.
+- add_term:
+    field: measure
+    id: measure:in_vitro_vessel_perfusion
+    label: perfusion of engineered vessels by supplied flow
+    dimension: categorical
+    definition: Presence of tracer particles or cells (qualifier tracer) carried through the lumens of vessels formed in vitro by a supplied flow.
+    scope: Vessels in a chip or construct shown to carry a flow supplied in vitro; not vessels in an implant perfused by the host circulation (perfusion of vessels by the host circulation), and not lumens seen without flow (lumen formation).
+    qualifiers:
+      tracer:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:intravascular_flow_velocity
+    label: intravascular flow velocity
+    dimension: velocity
+    definition: Speed of tracer particles or cells (qualifier tracer) moving through the lumen of a vessel, tracked from image series.
+    scope: Flow speed inside vessels; not conduction velocity, not contraction or relaxation velocity, and not barrier permeability.
+    qualifiers:
+      tracer:
+        dimension: text
+    synonyms:
+    - text: RBC velocity
+      anchor: RBC velocity was quantified using 100 FPS brightfield image series
+    - text: erythrocyte velocity
+      anchor: reveals surge in erythrocyte velocity as iPSC-CMs contract
+- add_term:
+    field: measure
+    id: measure:endothelial_displacement
+    label: contraction-driven endothelial displacement
+    parent: measure:contraction_motion_amplitude
+    dimension: dimensionless
+    definition: Motion of endothelial cells imposed by neighbouring cardiomyocyte contraction, computed from image sequences by a stated motion metric (qualifier metric).
+    scope: Motion read from the endothelial cells, which do not contract themselves; contraction displacement reads the contracting tissue's own motion in length units.
+    qualifiers:
+      metric:
+        dimension: text
+    synonyms:
+    - text: endothelial displacement
+      anchor: with endothelial displacement mirroring CM beating frequency at rates ranging from 0.75 to 2 Hz
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:diastolic_depolarisation_amplitude
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:post_pacing_beat_latency
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:in_vitro_vessel_perfusion
+    value:
+      must_match: [platform@1, measure.tracer, treatment, genotype, disease_model]
+      may_vary: [cell_line, endothelial_cell]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:intravascular_flow_velocity
+    value:
+      must_match: [platform@1, pacing, measure.tracer, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:endothelial_displacement
+    value:
+      must_match: [platform@1, pacing, method, measure.metric, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.metric]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: cell_line
+  stated: GCaMP6f iPSC
+  terms: [CVCL_E6IL]
+  note: the Conklin-lab WTC-11 GCaMP6 line (Huebsch et al., 2015); the paper prints the parental catalogue number GM25256 (CVCL_Y803) as a qualifier. Cellosaurus has no entry naming GCaMP6f for this line.
+- field: cm_medium
+  stated: microvascular endothelial growth media + high glucose DMEM
+  terms: [cm_medium:mixed_cell_type_medium]
+  qualifiers:
+    components: microvascular endothelial growth media (Promocell C-22022) + iPSC-CM maintenance media (high glucose DMEM)
+  note: a 1:1 mixture of the endothelial medium and the CM maintenance medium; the ratio is the record's qualifier
+- field: dissociation_reagent
+  stated: collagenase type II
+  terms: [dissociation_reagent:collagenase]
+  qualifiers:
+    type: type II
+- field: platform
+  stated: microfluidic heart on a chip
+  terms: [platform:perfused_hydrogel_chip]
+  qualifiers:
+    perfusion: syringe pump, 0.5 µL/min (perfused groups); static groups unperfused
+  note: no synonym added; 'heart on a chip' names several chip formats in other papers
+- field: preparation
+  stated: 3D co-culture
+  terms: [preparation:intact_tissue]
+  note: the hydrogel co-cultures were impaled or imaged whole; no synonym, as '3D co-culture' names a culture format rather than a preparation
+- field: endothelial_cell
+  stated: hCMVEC
+  terms: [CL:0010008]
+  qualifiers:
+    origin: cardiac microvascular (Promocell C-12285)
+  no_ontology_term: cardiac microvascular endothelial cell (CL has microvascular endothelial cells of several organs but not of the heart)
+- field: endothelial_cell
+  stated: RFP-HUVEC
+  terms: [CL:0002618]
+  split:
+  - words: RFP
+    field: transgene
+- field: pacing
+  stated: stepped electrical pacing protocol
+  terms: [pacing:electrical_pacing]
+  qualifiers:
+    protocol: stepped, 1 min at each of 0.5, 1, 1.5, 2, 3, 4, 5 Hz, then stimulation stopped
+- field: measurement_medium
+  stated: media
+  terms: [measurement_medium:culture_medium]
+  qualifiers:
+    medium: co-culture media (perfusing solution carrying the RBCs)
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: diastolic depolarisation
+  terms: [measure:diastolic_depolarisation_amplitude]
+  note: defined in the legend as the depolarisation between minimum and threshold potentials (a voltage), not a slope; no synonym added because the paper's spelling 'diastolic depolarization' is already a synonym of the rate term
+- field: measure
+  stated: action potential duration at 50%
+  terms: [measure:action_potential_duration]
+  qualifiers:
+    level: APD50
+- field: measure
+  stated: action potential duration at 90%
+  terms: [measure:action_potential_duration]
+  qualifiers:
+    level: APD90
+- field: measure
+  stated: calcium transient time to 80% decay
+  terms: [measure:calcium_transient_decay_time]
+  qualifiers:
+    level: 80% decay
+- field: measure
+  stated: calcium transient time to 50% relaxation
+  terms: [measure:calcium_transient_decay_time]
+  qualifiers:
+    level: 50% relaxation
+- field: measure
+  stated: incidence of arrhythmia
+  terms: [measure:arrhythmia_incidence]
+  qualifiers:
+    outcome: failure to follow 1 Hz field stimulation 1:1 (any deviation from a 1:1 beat:stimulus ratio)
+    counted: recorded samples
+- field: measure
+  stated: open vessel lumen
+  terms: [measure:lumen_formation]
+  qualifiers:
+    marker: CD31
+- field: measure
+  stated: erythrocyte perfusion of vessel lumen
+  terms: [measure:in_vitro_vessel_perfusion]
+  qualifiers:
+    tracer: rat erythrocytes
+- field: measure
+  stated: red blood cell velocity
+  terms: [measure:intravascular_flow_velocity]
+  qualifiers:
+    tracer: rat erythrocytes
+- field: measure
+  stated: iPSC-CM contractility
+  terms: [measure:contraction_motion_trace]
+  qualifiers:
+    metric: MUSCLEMOTION pixel-intensity change
+- field: measure
+  stated: endothelial displacement
+  terms: [measure:endothelial_displacement]
+  qualifiers:
+    metric: MUSCLEMOTION

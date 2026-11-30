@@ -1,0 +1,338 @@
+record: 2021_Takada
+vocabulary_version: 69
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context: adopted
+- adopt:
+    field: cell_line
+    id: CVCL_A324
+    label: 201B7
+    lookup: "livinglit lookup cellosaurus 201B7: exact label match CVCL_A324 (201B7); the paper's line carries alpha-MHC and rex-1 promoter-driven drug-resistance transgenes, which no Cellosaurus 201B7 derivative listed by the lookup names"
+- adopt_own:
+    field: supplements
+    id: supplements:matrigel
+    label: Matrigel
+    definition: Basement-membrane extract from Engelbreth-Holm-Swarm mouse sarcoma, added to the culture medium.
+    scope: A basement-membrane protein mixture added to the medium; not serum, a serum replacement, a defined supplement such as B27, or a growth factor.
+    lookup: "livinglit lookup chebi Matrigel: no ChEBI entity (a protein mixture); the hipsc_coating and substrate fields have their own Matrigel terms, but those fields hold coatings and scaffolds, not medium additives"
+    synonyms:
+    - text: Matrigel
+      anchor: aminocaproic acid with extracellular matrix (Matrigel
+# ---------------------------------------------------------------- context: own terms
+- add_term:
+    field: hipsc_coating
+    id: hipsc_coating:mouse_embryonic_fibroblasts
+    label: mouse embryonic fibroblast feeder layer
+    definition: A layer of mitotically inactivated mouse embryonic fibroblasts on which undifferentiated hiPSCs are grown.
+    scope: A feeder-cell layer; not a cell-free matrix coating such as Matrigel, Geltrex, vitronectin or Synthemax.
+    synonyms:
+    - text: inactivated mouse embryonic fibroblasts
+      anchor: cultured on inactivated mouse embryonic fibroblasts
+- add_term:
+    field: transgene
+    id: transgene:drug_resistance_gene
+    label: drug-resistance selection gene
+    definition: A gene conferring resistance to a selection drug, driven by a cell-type or stage-specific promoter (qualifier promoter) so that drug treatment selects the cells expressing it.
+    scope: A selectable drug-resistance marker; not a fluorescent or luminescent reporter, an indicator, an overexpressed gene of interest, a recombinase, an shRNA or a reprogramming vector.
+    qualifiers:
+      promoter:
+        dimension: text
+      drug:
+        dimension: text
+    synonyms:
+    - text: drug-resistance genes
+      anchor: promoter-driven drug-resistance genes
+- add_term:
+    field: platform
+    id: platform:cell_sheet_tissue_on_gel
+    label: cell sheet tissue on a gel sheet
+    parent: platform:engineered_3d
+    definition: A cardiac tissue formed by seeding cardiomyocytes as a dense layer onto a hydrogel sheet, which is held at its two ends to record the force of the whole tissue.
+    scope: Cells seeded on top of a gel sheet that carries them; not cells cast inside a hydrogel around posts, wires, strips or in a frame, not a ring, and not stacked cell sheets without a gel.
+# ---------------------------------------------------------------- context: synonyms and qualifiers
+- add_synonym:
+    id: platform:native_tissue
+    text: native myocardium
+    anchor: The native myocardium is composed of several layers of aligned
+- add_synonym:
+    id: substrate:fibrin_hydrogel
+    text: fibrin gel
+    anchor: The fibrin gel was picked up from the mold
+- add_qualifier:
+    id: substrate:fibrin_hydrogel
+    name: surface
+    dimension: text
+- add_qualifier:
+    id: substrate:fibrin_hydrogel
+    name: ridge_height
+    dimension: length
+- add_qualifier:
+    id: substrate:fibrin_hydrogel
+    name: ridge_interval
+    dimension: length
+- add_synonym:
+    id: preparation:intact_tissue
+    text: whole cardiac tissue
+    anchor: measure the contractile force of the whole cardiac tissue
+- add_synonym:
+    id: preparation:collected_medium
+    text: medium supernatant
+    anchor: Metabolic change of the medium supernatant
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:twitch_stress
+    text: contractile force per cross-sectional area
+    anchor: the contractile force per cross-sectional area was also
+- add_synonym:
+    id: measure:contraction_time_to_peak
+    text: time to peak contraction (TTP)
+    anchor: The time to peak contraction (TTP) and time from
+- add_term:
+    field: measure
+    id: measure:orientation_index
+    label: orientation index
+    definition: A single index of how strongly the angles of a stated structure (qualifier structure) in an image cluster around one direction, computed from its directionality histogram.
+    scope: One summary index of alignment from an orientation histogram; not the histogram itself (orientation distribution), not an orientational order parameter, angle dispersion, von Mises concentration or sarcomere alignment index, and not a qualitative judgement of anisotropy.
+    dimension: dimensionless
+    qualifiers:
+      structure:
+        dimension: text
+    synonyms:
+    - text: orientation index
+      anchor: the orientation index of hiPSC-CMs was evaluated
+- add_qualifier:
+    id: measure:contraction_displacement
+    name: component
+    dimension: text
+- add_qualifier:
+    id: measure:contraction_displacement
+    name: statistic
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:contraction_axis_displacement_ratio
+    label: ratio of contraction displacement along two axes
+    definition: Contractile displacement of a tissue along one image axis divided by its displacement along the perpendicular axis, from motion tracking.
+    scope: A ratio of displacements along two axes; not the share of contractile motion along the tissue axis (a fraction), not a displacement itself, and not structural anisotropy.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:contraction_timing_dispersion
+    label: dispersion of contraction timing across sites
+    parent: measure:beating_synchrony
+    definition: Spread (as a stated statistic) of the time to a contraction peak across several sites of one tissue, from motion tracking; smaller means more synchronous contraction.
+    scope: A quantitative spread of contraction times across sites in a time unit; the parent is a qualitative judgement of synchrony.
+    dimension: time
+- add_term:
+    field: measure
+    id: measure:impulse_per_glucose_consumption
+    label: contractile impulse per glucose consumed
+    definition: The time integral of contractile force over a stated interval divided by the glucose consumed from the medium over the same interval, an index of energy efficiency.
+    scope: Mechanical output per glucose consumed; not glucose consumption, lactate production or oxygen consumption alone, and not contractile work.
+    dimension: impulse_per_amount
+- add_term:
+    field: measure
+    id: measure:cell_diameter
+    label: cell diameter
+    definition: Diameter of single cells of a stated type (qualifier cell_type).
+    scope: A single diameter of a cell; not its long-axis length, short-axis width, area, volume or perimeter.
+    dimension: length
+    qualifiers:
+      cell_type:
+        dimension: text
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:orientation_index
+    value:
+      must_match: [platform@1, preparation, measure.structure, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, measure.structure]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:contraction_displacement
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.component, measure.statistic, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.component]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:contraction_axis_displacement_ratio
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:contraction_timing_dispersion
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:impulse_per_glucose_consumption
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cell_diameter
+    value:
+      must_match: [platform@1, preparation, measure.cell_type, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, measure.cell_type]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: purification
+  stated: puromycin
+  terms: [purification:genetic_selection]
+  qualifiers: {agent: puromycin}
+  note: puromycin selection of cells carrying the alpha-MHC promoter-driven drug-resistance gene (default_context.transgene); "puromycin" is not added as a synonym, since it names the agent, not the method
+- field: transgene
+  stated: α-myosin heavy chain and rex-1 promoter-driven drug-resistance genes
+  terms: [transgene:drug_resistance_gene]
+  qualifiers: {promoter: α-myosin heavy chain; rex-1}
+  note: two drug-resistance cassettes of one line, kept as one term with both promoters; the drugs are not named apart from the puromycin used for selection
+- field: platform
+  stated: culture dishes
+  terms: [platform:culture_2d]
+  split: [{words: culture dishes, field: substrate}]
+- field: platform
+  stated: cell sheet tissue on fibrin gel
+  terms: [platform:cell_sheet_tissue_on_gel]
+  split: [{words: fibrin gel, field: substrate}]
+  note: the groups' substrate already holds the fibrin gel, so the split asks only that the platform value drop the material
+- field: substrate
+  stated: micro-processed fibrin gel with inverted V-shaped ridges
+  terms: [substrate:fibrin_hydrogel]
+  qualifiers: {surface: "micro-processed, inverted V-shaped ridges"}
+- field: substrate
+  stated: normal surface fibrin gel
+  terms: [substrate:fibrin_hydrogel]
+  qualifiers: {surface: normal surface}
+- field: supplements
+  stated: FBS + penicillin-streptomycin
+  terms: [supplements:fetal_bovine_serum, CHEBI:17334, CHEBI:17076]
+- field: supplements
+  stated: FBS + penicillin-streptomycin + aminocaproic acid + Matrigel
+  terms: [supplements:fetal_bovine_serum, CHEBI:17334, CHEBI:17076, CHEBI:16586, supplements:matrigel]
+- field: preparation
+  stated: cardiac tissue
+  terms: [preparation:intact_tissue]
+  note: live tissue filmed for motion capture and PIV; "cardiac tissue" is not added as a synonym, since in the preparation field it could also name a fixed or sectioned tissue
+- field: measurement_medium
+  stated: Medium 199 Hank’s
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: "Medium 199, Hank’s, with 10% FBS, 1% penicillin-streptomycin and 1% aminocaproic acid (medium C)"}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: cardiac troponin T-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cardiac troponin T}
+- field: measure
+  stated: cTnT and Cx43 localisation (confocal images)
+  flag:
+    kind: several measures
+    note: one item names the staining of two proteins (cTnT and Cx43); protein staining is keyed on one protein, so the reader should write one item per protein
+- field: measure
+  stated: maximum contractile velocity
+  terms: [measure:max_force_rise_rate]
+  note: printed in mN/s (Fig. 3E), so a rate of force rise, not a shortening velocity; no synonym, since other papers use these words for a velocity
+- field: measure
+  stated: maximum relaxation velocity
+  terms: [measure:max_force_decay_rate]
+  note: printed in mN/s (Fig. 3E), so a rate of force decline, not a re-lengthening velocity; no synonym, as above
+- field: measure
+  stated: time from peak contraction to 50% relaxation (RT50)
+  terms: [measure:relaxation_time]
+  qualifiers: {level: 50% relaxation}
+- field: measure
+  stated: cross-sectional area
+  terms: [measure:tissue_cross_sectional_area]
+- field: measure
+  stated: change in spontaneous beating rate after isoproterenol (post/pre)
+  terms: [measure:contraction_frequency]
+  qualifiers: {expressed_as: fold, normalised_to: pre-isoproterenol}
+- field: measure
+  stated: change in contractile force after isoproterenol (post/pre)
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: fold, normalised_to: pre-isoproterenol}
+- field: measure
+  stated: change in maximum contractile velocity after isoproterenol (post/pre)
+  terms: [measure:max_force_rise_rate]
+  qualifiers: {expressed_as: fold, normalised_to: pre-isoproterenol}
+- field: measure
+  stated: change in maximum relaxation velocity after isoproterenol (post/pre)
+  terms: [measure:max_force_decay_rate]
+  qualifiers: {expressed_as: fold, normalised_to: pre-isoproterenol}
+- {field: measure, stated: MYL2 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: MYL2, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: MYL7 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: MYL7, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: MYH6 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: MYH6, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: MYH7 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: MYH7, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: RYR2 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: RYR2, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: ATP2A2 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: ATP2A2, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: GJA1 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: GJA1, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: NPPB mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: NPPB, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: CACNA1C mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: CACNA1C, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: SCN5A mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: SCN5A, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: GJA5 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: GJA5, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: GJC1 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: GJC1, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: PLN mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: PLN, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: KCNH2 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: KCNH2, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: KCNJ2 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: KCNJ2, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: KCNQ1 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: KCNQ1, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: SLC8A1 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: SLC8A1, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: SLC9A1 mRNA expression relative to GAPDH, terms: [measure:gene_expression], qualifiers: {gene: SLC9A1, expressed_as: normalised, normalised_to: GAPDH}}
+- field: measure
+  stated: maximum movement distance along X axis
+  terms: [measure:contraction_displacement]
+  qualifiers: {component: X axis, statistic: maximum}
+- field: measure
+  stated: maximum movement distance along Y axis
+  terms: [measure:contraction_displacement]
+  qualifiers: {component: Y axis, statistic: maximum}
+- field: measure
+  stated: X/Y movement distance ratio
+  terms: [measure:contraction_axis_displacement_ratio]
+- field: measure
+  stated: standard deviation of time to first peak contraction across five points
+  terms: [measure:contraction_timing_dispersion]
+- field: measure
+  stated: PIV vector length from peak relaxation to peak contraction
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers: {metric: PIV vector length}
+  note: no unit is printed for the PIV vectors, so the parent (motion metric) rather than contraction displacement in length units
+- field: measure
+  stated: X-axis component of individual PIV vectors
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers: {metric: X-axis component of individual PIV vectors}
+- field: measure
+  stated: sum of X-axis components of PIV vector length
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers: {metric: sum of X-axis components of PIV vector length}
+- field: measure
+  stated: glucose consumption (fold change)
+  terms: [measure:glucose_consumption]
+  qualifiers: {expressed_as: fold, interval: 48 h}
+- field: measure
+  stated: lactate production (fold change)
+  terms: [measure:lactate_production]
+  qualifiers: {expressed_as: fold, interval: 48 h}
+- field: measure
+  stated: impulse per glucose consumption
+  terms: [measure:impulse_per_glucose_consumption]
+  qualifiers: {expressed_as: fold, normalised_to: non-aligned cardiac tissue}
+- field: measure
+  stated: hiPSC-CM diameter
+  terms: [measure:cell_diameter]
+  qualifiers: {cell_type: hiPSC-CM}

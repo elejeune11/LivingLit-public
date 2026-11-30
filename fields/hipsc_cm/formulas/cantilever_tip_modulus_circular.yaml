@@ -1,0 +1,61 @@
+# Written by code from changes.yaml (version 36); never edited.
+formula: cantilever_tip_modulus_circular
+kind: derived
+statement: A circular fibre of diameter D treated as a cantilever of length L, loaded at its tip by an AFM cantilever of spring
+  constant K deflected by c while the fibre deflects by f - c, has Young's modulus E = 64*K*c*L^3/(3*pi*D^4*(f - c)).
+equations:
+- E = 64*K*c*L**3/(3*pi*D**4*(f - c))
+variables:
+  E: modulus
+  K: stiffness
+  c: length
+  f: length
+  L: length
+  D: length
+  F: force
+  k: stiffness
+  x: length
+  I: second_moment
+  R: length
+assumes:
+- x = f - c
+uses:
+- formula: hooke_spring
+  subs:
+    F: F
+    k: K
+    x: c
+- formula: hooke_spring
+  subs:
+    F: F
+    k: k
+    x: x
+- formula: cantilever_tip_stiffness
+  subs:
+    k: k
+    E: E
+    I: I
+    L: L
+- formula: circular_second_moment_diameter
+  subs:
+    I: I
+    d: D
+    R: R
+does_not_apply: a fibre clamped at both ends and loaded at its centre (then E = K c L^3/(3*pi*D^4*(f - c)), 64 times smaller),
+  or a load away from the free end
+tests:
+- given:
+    K: 1.0
+    c: 1.0
+    f: 2.0
+    L: 1.0
+    D: 1.0
+  expect:
+    E: 6.790610905
+- given:
+    K: 1.0
+    c: 1.0
+    f: 2.0
+    L: 1.0
+    D: 1.0
+  does_not_apply: 'fibre clamped at both ends, centre load: E = 0.1061, not 6.791'

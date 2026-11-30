@@ -1,0 +1,170 @@
+record: 2016_Jia
+vocabulary_version: 307
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: platform
+    id: platform:hydrogel_microarray
+    label: hydrogel microarray
+    parent: platform:culture_2d
+    definition: An array of small hydrogel spots printed robotically on a slide, each spot a separate formulation, with cells
+      seeded on top of the spots.
+    scope: Cells on printed hydrogel spots in an array screen; not a microwell array (cells inside wells), not a micropost
+      array, not a microelectrode array and not micropatterned islands of protein on a flat surface.
+    synonyms:
+    - text: peptide-functionalized hydrogel microarray
+      anchor: 'peptide-functionalized hydrogel microarray; RGD peptides; Poly(ethylene glycol) hydrogels'
+- add_qualifier:
+    id: substrate:peg_hydrogel
+    name: peptide
+    dimension: text
+- add_qualifier:
+    id: substrate:peg_hydrogel
+    name: peptide_concentration
+    dimension: concentration
+- add_term:
+    field: measure
+    id: measure:attached_cells_per_array_spot
+    label: attached cell number per array spot
+    parent: measure:adhered_cells_per_compartment
+    definition: Number of cells attached to one printed spot of a microarray, counted from nuclei at a stated time after seeding.
+    scope: Attached cells on one small printed spot of an array screen; a count in a whole well, microchannel or chamber stays
+      on the parent (adhered cell number per culture compartment), and a plateau fitted over a concentration series is
+      saturated attached cell number per array spot.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:saturated_attached_cells_per_array_spot
+    label: saturated attached cell number per array spot
+    parent: measure:attached_cells_per_array_spot
+    definition: The plateau (maximum) of a sigmoidal curve fitted to the number of cells attached per array spot against
+      the concentration of an adhesive ligand.
+    scope: A fitted plateau over a ligand concentration series; a count of attached cells on spots of one composition stays
+      on the parent.
+    dimension: dimensionless
+    synonyms:
+    - text: saturated number of attached cells
+      anchor: RGDSP showed at least a one-fold increase in the saturated number of attached cells when compared with RGD
+- add_term:
+    field: measure
+    id: measure:synthetic_peptide_mass
+    label: synthetic peptide molecular mass
+    definition: Molecular mass of a synthesised peptide, as calculated from its formula or as the main peak observed by mass
+      spectrometry.
+    scope: The mass of a synthesised peptide checked after synthesis; the intact mass of a proteoform from cells is monoisotopic
+      mass of a proteoform, a gel band is apparent molecular mass of a protein band, and the molar mass of a polymer is number-average
+      molecular weight.
+    dimension: mass
+- standing_key:
+    measure: measure:attached_cells_per_array_spot
+    value:
+      must_match: [platform@1, cell_types, substrate, preparation, day_of_measurement, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, cell_types]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:saturated_attached_cells_per_array_spot
+    value:
+      must_match: [platform@1, cell_types, substrate, preparation, day_of_measurement, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, cell_types]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:synthetic_peptide_mass
+    value:
+      must_match: [method]
+      may_vary: []
+    direction:
+      must_match: [contrast]
+      may_vary: []
+mappings:
+- field: supplements
+  stated: 10% fetal bovine serum + 1% penicillin-streptomycin + 1% glutamine + 1% antimycin
+  terms: [supplements:fetal_bovine_serum, CHEBI:201577, CHEBI:18050, CHEBI:33281]
+  qualifiers:
+    concentration: 10%
+  note: concentration is the FBS's; pen-strep, glutamine and antimycin are each 1 %. "antimycin" is mapped to the broader
+    antimicrobial agent, not to ChEBI ANTIMYCIN (CHEBI:40784, a respiratory-chain inhibitor) nor to antibiotic-antimycotic,
+    because which one the paper means cannot be told from its text (see ambiguity log)
+- field: substrate
+  stated: PEGDA-250
+  terms: [substrate:peg_diacrylate_hydrogel]
+  qualifiers:
+    molecular_weight: '250'
+- field: substrate
+  stated: PEGDA-575
+  terms: [substrate:peg_diacrylate_hydrogel]
+  qualifiers:
+    molecular_weight: '575'
+- field: substrate
+  stated: PEGDA-700
+  terms: [substrate:peg_diacrylate_hydrogel]
+  qualifiers:
+    molecular_weight: '700'
+- field: replating_coating
+  stated: 0.1% gelatin
+  terms: [replating_coating:gelatin]
+  qualifiers:
+    concentration: 0.1%
+- field: measure
+  stated: dimension of the hydrogel spots and the distance between the hydrogel spots
+  flag:
+    kind: several measures
+    note: one item holds the spot diameter (430 µm) and two spot spacings (1.5 mm, 1.1 mm); a diameter and a spacing are
+      two measures and want two items
+- field: measure
+  stated: cell adhesion of hADSCs on hydrogel spots
+  terms: [measure:qualitative_cell_adhesion]
+- field: measure
+  stated: hiPSC-CM attachment on hydrogel spots
+  terms: [measure:qualitative_cell_adhesion]
+- field: measure
+  stated: number of attached hADSCs per spot
+  terms: [measure:attached_cells_per_array_spot]
+- field: measure
+  stated: average number of attached hiPSC-CMs on hydrogel spots
+  terms: [measure:attached_cells_per_array_spot]
+- field: measure
+  stated: average number of attached hiPSC-CMs on hydrogel spots at 15 mM
+  terms: [measure:attached_cells_per_array_spot]
+  note: the 15 mM peptide concentration is already in each group's substrate qualifier peptide_concentration
+- field: measure
+  stated: saturated number of attached hADSCs on hydrogel spots
+  terms: [measure:saturated_attached_cells_per_array_spot]
+- field: measure
+  stated: average fluorescence intensity per pixel of the hydrogel spots
+  terms: [measure:surface_label_fluorescence]
+  qualifiers:
+    label: coumarin-labelled methacrylated peptide (MethGD(coumarin)GGRGDSP)
+- field: measure
+  stated: R2 of the sigmoidal fit of attached hADSC number against peptide concentration
+  terms: [measure:curve_fit_r_squared]
+  qualifiers:
+    of_measure: number of attached hADSCs per spot against peptide concentration
+    fit: sigmoidal
+- field: measure
+  stated: cell spreading of hADSCs on hydrogel spots
+  terms: [measure:cell_morphology]
+  qualifiers:
+    feature: spreading (F-actin, phalloidin)
+- field: measure
+  stated: sarcomeric actinin expression level per cell on hydrogel spots
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers:
+    protein: sarcomeric actinin
+    region: hydrogel spot, per cell
+    expressed_as: normalised
+    normalised_to: total cell number on the spot, then blank PEG-700 hydrogel spots
+  note: the paper sums green pixels through the z-stack ("fluorescence area coverage") rather than taking a mean intensity
+- field: measure
+  stated: sarcomere structure of hiPSC-CMs
+  terms: [measure:sarcomere_organisation]
+  qualifiers:
+    marker: sarcomeric actinin and troponin-I
+- field: measure
+  stated: molecular weight of the methacrylated peptide by LC-MS
+  terms: [measure:synthetic_peptide_mass]

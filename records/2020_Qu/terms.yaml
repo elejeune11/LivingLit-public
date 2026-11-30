@@ -1,0 +1,124 @@
+record: 2020_Qu
+vocabulary_version: 218
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: CL:2000066
+    field: stromal_cell
+    text: ventricular cardiac fibroblasts
+    anchor: normal human ventricular cardiac fibroblasts obtained from Lonza
+- add_synonym:
+    id: measurement_medium:assay_medium
+    text: assay buffer
+    anchor: then diluted to the testing concentrations in the assay buffer
+- adopt:
+    field: treatment
+    id: CHEBI:147415
+    label: '[Pyr1]apelin-13(2+)'
+    lookup: searched ChEBI for "pyr-apelin-13", "[Pyr1]apelin-13", "apelin-13" and "apelin"; the paper's own reference
+      names the agent [Pyr1]apelin-13, and ChEBI holds it only as its physiological cation [Pyr1]apelin-13(2+);
+      apelin-13 (CHEBI:80131) is the unmodified peptide, a different compound
+    synonyms:
+    - text: pyr-apelin-13
+      anchor: 'tamine, milrinone, pimobendan, levosimendan, omecamtiv mecarbil, AMG1, AMG2, and pyr-apelin-13.'
+- adopt_own:
+    field: treatment
+    id: treatment:amg1
+    label: AMG1
+    definition: An undisclosed Amgen myosin activator, an analog of omecamtiv mecarbil, named AMG1 in its source.
+    scope: The compound its source calls AMG1; not omecamtiv mecarbil or EMD 57033, not AMG2 (a troponin activator),
+      and not an undisclosed compound with no name (undisclosed internal compound).
+    lookup: searched ChEBI for "AMG1" and "AMG 1"; only other Amgen codes (amg-108, amg-167) were found; the structure is
+      not disclosed
+- adopt_own:
+    field: treatment
+    id: treatment:amg2
+    label: AMG2
+    definition: An undisclosed Amgen troponin activator named AMG2 in its source.
+    scope: The compound its source calls AMG2; not levosimendan or other named troponin calcium sensitisers, not AMG1
+      (a myosin activator), and not an undisclosed compound with no name (undisclosed internal compound).
+    lookup: searched ChEBI for "AMG2" and "AMG 2"; only other Amgen codes (amg-224, AMG-208) were found; the structure is
+      not disclosed
+- add_term:
+    field: measure
+    id: measure:effective_therapeutic_plasma_concentration
+    label: effective therapeutic plasma concentration
+    parent: null
+    dimension: concentration
+    definition: The plasma concentration of a drug at which it is clinically effective in patients, total or free (qualifier
+      plasma_fraction).
+    scope: A clinical exposure of a drug taken from human studies; not a potency measured in a preparation (EC50, IC50)
+      and not a concentration measured in a culture or test solution (compound concentration remaining in solution, medium
+      component concentration).
+    synonyms:
+    - text: effective therapeutic plasma concentrations
+      anchor: calcitropes collected in the ECTs with their effective therapeutic plasma concentrations (ETPC)
+    qualifiers:
+      plasma_fraction:
+        dimension: text
+- standing_key:
+    measure: measure:effective_therapeutic_plasma_concentration
+    value:
+      must_match: [species, treatment, measure.plasma_fraction, genotype, disease_model]
+      may_vary: []
+    direction:
+      must_match: [contrast, measure.plasma_fraction]
+      may_vary: []
+mappings:
+- field: substrate
+  stated: fibrin + collagen + Matrigel
+  terms: [substrate:fibrin_hydrogel, substrate:collagen_type_not_stated, substrate:matrigel]
+  note: the collagen (Sigma-Aldrich) type is not stated; "collagen" alone is not added as a synonym because in substrate
+    it could equally be a collagen coating
+- field: preparation
+  stated: cardiac tissue
+  terms: [preparation:intact_tissue]
+  note: the whole Biowire II tissue suspended between wires; no synonym, since "cardiac tissue" does not say intact
+- field: preparation
+  stated: myocytes
+  terms: [preparation:dissociated_cells]
+  note: '"primary ventricular myocytes isolated from adult canine hearts" (cited study); no synonym, since "myocytes" alone
+    could be cultured cells'
+- field: measure
+  stated: contraction peak amplitude
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: fold, normalised_to: baseline}
+  note: '"represents the maximal active force generated"; force values "normalized to the baseline value"; no synonym,
+    since in a video-based assay the same words name a motion amplitude'
+- field: measure
+  stated: contraction duration at 50% peak (CD50)
+  terms: [measure:twitch_width_at_level]
+  qualifiers: {level: 50% peak, expressed_as: fold, normalised_to: baseline}
+  note: CD50 is "the half width of the force curve", from 50 % on the rise to 50 % on the relaxation
+- field: measure
+  stated: time to peak (Tsys)
+  terms: [measure:contraction_time_to_peak]
+  qualifiers: {level: from 10% peak height, expressed_as: fold, normalised_to: baseline}
+- field: measure
+  stated: relaxation time (Trel)
+  terms: [measure:relaxation_time]
+  qualifiers: {level: to 10% peak height, expressed_as: fold, normalised_to: baseline}
+- field: measure
+  stated: maximal contraction velocity (Vsys)
+  terms: [measure:max_force_rise_rate]
+  qualifiers: {expressed_as: fold, normalised_to: baseline}
+  note: Vsys is "the maximal contraction slope" of the force curve, so a force rate (dF/dt), not a displacement speed
+- field: measure
+  stated: maximal relaxation velocity (Vrel)
+  terms: [measure:max_force_decay_rate]
+  qualifiers: {expressed_as: fold, normalised_to: baseline}
+  note: Vrel is "the maximal relaxation slope" of the force curve
+- field: measure
+  stated: EC50 from peak amplitude
+  terms: [measure:ec50]
+  qualifiers: {response: peak amplitude}
+- field: measure
+  stated: effective therapeutic plasma concentration (total)
+  terms: [measure:effective_therapeutic_plasma_concentration]
+  qualifiers: {plasma_fraction: total}
+- field: measure
+  stated: effective therapeutic plasma concentration (free)
+  terms: [measure:effective_therapeutic_plasma_concentration]
+  qualifiers: {plasma_fraction: free}

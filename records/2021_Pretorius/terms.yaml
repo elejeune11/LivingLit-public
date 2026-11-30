@@ -1,0 +1,91 @@
+record: 2021_Pretorius
+vocabulary_version: 141
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---- context synonyms
+- add_synonym: {id: CL:0000115, text: iECs, anchor: "Human induced pluripotent stem cell-endothelial cells (iECs) were differentiated"}
+- add_synonym: {id: purification:metabolic_selection, text: glucose deprivation, anchor: "Metabolic purification of iCMs was achieved via glucose deprivation"}
+- add_synonym: {id: substrate:fibrin_hydrogel, text: fibrin matrix, anchor: "and then mixed with the fibrin matrix at a concentration of"}
+- add_synonym: {id: dissociation_reagent:stemdiff_cm_dissociation_kit, text: STEMdiff Cardiomyocyte Dissociation Medium, anchor: "iCMs were dissociated (STEMdiff Cardiomyocyte Dissociation Medium, STEMCell)"}
+- add_synonym: {id: CHEBI:16586, text: ε-aminocaproic acid, anchor: "2 mg/mL ε-aminocaproic acid"}
+- add_synonym: {id: platform:culture_2d, text: 96-well plate, anchor: "via microplate reader in a 96-well plate (10 000 cells/well)"}
+# ---- context terms
+- add_qualifier: {id: platform:frame_anchored_patch, name: fabrication, dimension: text}
+- add_term:
+    field: cm_medium
+    id: cm_medium:stemdiff_cm_support_medium
+    label: STEMdiff Cardiomyocyte Support Medium
+    parent: null
+    definition: A commercial medium (STEMCELL Technologies) for maintaining hPSC-derived cardiomyocytes after dissociation and replating.
+    scope: This named STEMdiff cardiomyocyte maintenance medium; not RPMI-B27, DMEM-based culture media or other suppliers' maintenance media.
+    synonyms:
+    - {text: STEMdiff Cardiomyocyte Support Medium, anchor: "the culture medium was added (STEMdiff Cardiomyocyte Support Medium, 2 mg/mL ε-aminocaproic acid)"}
+- adopt_own:
+    field: differentiation_factors
+    id: differentiation_factors:u46619
+    label: U46619
+    definition: A stable thromboxane A2 (prostaglandin H2) analogue that activates the thromboxane receptor, used with CHIR99021 to start endothelial differentiation.
+    scope: The thromboxane receptor agonist U46619 by name; not a Wnt activator or inhibitor (CHIR99021, IWP, IWR), not a growth factor (VEGF, TGFb1, Wnt3a) and not unnamed small molecules.
+    lookup: "chebi searched for 'U46619', 'U-46619', 'U 46619', 'methanoepoxy', '9,11-methanoepoxy', 'epoxymethano': nearest hit CHEBI:189875 '17-U-46619' is a different compound; U46619 itself is not in chebi/257"
+    synonyms: []
+# ---- measures
+- add_term:
+    field: measure
+    id: measure:dna_dye_cell_number_signal
+    label: DNA-dye cell number signal of cells in culture wells
+    parent: measure:dna_staining_intensity
+    definition: Fluorescence of a cell-permeant DNA dye read on a plate reader from cells in a well, as a proxy for cell number and proliferation (such as the CyQUANT Direct assay).
+    scope: A plate-reader DNA-dye signal from cells in wells; DNA stain over a whole engineered tissue stays on the parent.
+    dimension: dimensionless
+    qualifiers: {assay: {dimension: text}}
+- standing_key:
+    measure: measure:dna_dye_cell_number_signal
+    value: {must_match: [platform@1, measure.assay, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.assay], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---- context
+- {field: platform, stated: LbL engineered cardiac tissue, terms: [platform:frame_anchored_patch], qualifiers: {fabrication: layer-by-layer}, note: "fibrin layers cast in a mould inside a polycarbonate frame (1 x 2 cm2) attached with agarose, then lifted on PDMS platforms; LbL is the fabrication (qualifier), not a format"}
+- {field: pacing, stated: bipolar electrode pacing, terms: [pacing:point_stimulation], qualifiers: {site: sample's edge}, note: "bipolar glass-pipette electrode positioned at the sample's edge; no synonym because a bipolar electrode is not always point stimulation"}
+# ---- measures
+- {field: measure, stated: synchronous beating, terms: [measure:synchronous_beating_fraction], note: "synchronization of the iCM layer noted in all samples (a count over constructs)"}
+- {field: measure, stated: eosinophilic staining (collagen), terms: [measure:matrix_deposition_histology], qualifiers: {component: collagen}, note: H&E sections}
+- {field: measure, stated: tissue compaction, terms: [measure:compaction_extent], note: "graded degree of compaction seen in H&E sections"}
+- {field: measure, stated: necrotic cells (pMLKL positive), terms: [measure:marker_positive_cells], qualifiers: {marker: pMLKL}, note: "percentage of pMLKL-positive cells of DAPI nuclei; cell_death's scope sends marker-stained death to marker-positive cells"}
+- {field: measure, stated: "cell distribution (cTnT, CD31, TE-7 staining)", terms: [measure:cell_spatial_distribution], qualifiers: {population: "iCMs (cTnT), iECs (CD31), cFBs (TE-7)"}, note: "one qualitative judgement of how the three populations migrate and mix"}
+- {field: measure, stated: cTnT expression, terms: [measure:gene_expression], qualifiers: {gene: TNNT2, normalised_to: GAPDH, expressed_as: fold}, note: printed target cTnT}
+- {field: measure, stated: CD31 expression, terms: [measure:gene_expression], qualifiers: {gene: PECAM1, normalised_to: GAPDH, expressed_as: fold}, note: printed target CD31}
+- {field: measure, stated: α-SMA expression, terms: [measure:gene_expression], qualifiers: {gene: ACTA2, normalised_to: GAPDH, expressed_as: fold}, note: printed target Alpha SMA}
+- {field: measure, stated: periostin expression, terms: [measure:gene_expression], qualifiers: {gene: POSTN, normalised_to: GAPDH, expressed_as: fold}, note: printed target Periostin}
+- {field: measure, stated: vimentin expression, terms: [measure:gene_expression], qualifiers: {gene: VIM, normalised_to: GAPDH, expressed_as: fold}, note: printed target Vimentin}
+- {field: measure, stated: FAP expression, terms: [measure:gene_expression], qualifiers: {gene: FAP, normalised_to: GAPDH, expressed_as: fold}}
+- {field: measure, stated: α-MHC expression, terms: [measure:gene_expression], qualifiers: {gene: MYH6, normalised_to: GAPDH, expressed_as: fold}, note: printed target Alpha MHC}
+- {field: measure, stated: β-MHC expression, terms: [measure:gene_expression], qualifiers: {gene: MYH7, normalised_to: GAPDH, expressed_as: fold}, note: printed target Beta MHC}
+- {field: measure, stated: MLC2a expression, terms: [measure:gene_expression], qualifiers: {gene: MYL7, normalised_to: GAPDH, expressed_as: fold}, note: printed target MLC2a}
+- {field: measure, stated: MLC2v expression, terms: [measure:gene_expression], qualifiers: {gene: MYL2, normalised_to: GAPDH, expressed_as: fold}, note: printed target MLC2v}
+- {field: measure, stated: "β-MHC:α-MHC ratio", terms: [measure:gene_expression_ratio], qualifiers: {gene: "MYH7:MYH6"}, note: "printed beta-MHC:alpha-MHC"}
+- {field: measure, stated: "MLC2v:MLC2a ratio", terms: [measure:gene_expression_ratio], qualifiers: {gene: "MYL2:MYL7"}, note: "printed MLC2v:MLC2a"}
+- {field: measure, stated: collagen 1 expression, terms: [measure:gene_expression], qualifiers: {gene: Collagen 1, normalised_to: GAPDH, expressed_as: fold}, note: "printed name kept: collagen I has two genes (COL1A1, COL1A2) and the paper does not say which"}
+- {field: measure, stated: collagen 3 expression, terms: [measure:gene_expression], qualifiers: {gene: COL3A1, normalised_to: GAPDH, expressed_as: fold}, note: printed target Collagen 3}
+- {field: measure, stated: collagen 4 expression, terms: [measure:gene_expression], qualifiers: {gene: Collagen 4, normalised_to: GAPDH, expressed_as: fold}, note: "printed name kept: collagen IV has six genes (COL4A1-6)"}
+- {field: measure, stated: fibronectin expression, terms: [measure:gene_expression], qualifiers: {gene: FN1, normalised_to: GAPDH, expressed_as: fold}, note: printed target Fibronectin}
+- {field: measure, stated: laminin expression, terms: [measure:gene_expression], qualifiers: {gene: Laminin, normalised_to: GAPDH, expressed_as: fold}, note: "printed name kept: laminin chains are many genes and the paper does not say which"}
+- {field: measure, stated: elastin expression, terms: [measure:gene_expression], qualifiers: {gene: ELN, normalised_to: GAPDH, expressed_as: fold}, note: printed target Elastin}
+- {field: measure, stated: RyR2 expression, terms: [measure:gene_expression], qualifiers: {gene: RYR2, normalised_to: GAPDH, expressed_as: fold}}
+- {field: measure, stated: Tbx20 expression, terms: [measure:gene_expression], qualifiers: {gene: TBX20, normalised_to: GAPDH, expressed_as: fold}}
+- {field: measure, stated: SERCA expression, terms: [measure:gene_expression], qualifiers: {gene: SERCA, normalised_to: GAPDH, expressed_as: fold}, note: "printed name kept: SERCA is three genes (ATP2A1-3) and the paper does not say which"}
+- {field: measure, stated: CACNA1C expression, terms: [measure:gene_expression], qualifiers: {gene: CACNA1C, normalised_to: GAPDH, expressed_as: fold}}
+- {field: measure, stated: JP2 expression, terms: [measure:gene_expression], qualifiers: {gene: JPH2, normalised_to: GAPDH, expressed_as: fold}, note: "printed JP2 (text) and JPH2 (primer table)"}
+- {field: measure, stated: Cx43 expression, terms: [measure:gene_expression], qualifiers: {gene: GJA1, normalised_to: GAPDH, expressed_as: fold}, note: printed target Cx43}
+- {field: measure, stated: Cx43 and JP2 staining, flag: {kind: several measures, note: "staining of two proteins (Cx43 and JP2) in one value; one item per protein, or a co-localisation if that is what is reported"}}
+- {field: measure, stated: average conduction velocity, terms: [measure:conduction_velocity], qualifiers: {statistic: average}, note: "CV averaged across the whole mapping area"}
+- {field: measure, stated: maximum conduction velocity, terms: [measure:conduction_velocity], qualifiers: {statistic: maximum}, note: "largest CV at each time point over pacing cycle lengths"}
+- {field: measure, stated: APD50, terms: [measure:action_potential_duration], qualifiers: {level: APD50}}
+- {field: measure, stated: APD80, terms: [measure:action_potential_duration], qualifiers: {level: APD80}}
+- {field: measure, stated: activation pattern (isochronal maps), terms: [measure:activation_pattern]}
+- {field: measure, stated: cTnT positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: cTnT}}
+- {field: measure, stated: CD144 positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: CD144}}
+- {field: measure, stated: TE-7 positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: TE-7}}
+- {field: measure, stated: cell proliferation (fluorescence intensity), terms: [measure:dna_dye_cell_number_signal], qualifiers: {assay: CyQUANT Direct}}
+- {field: measure, stated: fibrin staining intensity, terms: [measure:protein_fluorescence_intensity], qualifiers: {protein: fibrin}, note: "anti-fibrinogen beta chain immunostaining; pixel count and intensity (A.U.)"}
+- {field: measure, stated: Ac-LDL uptake (vessel-like structures), terms: [measure:endothelial_network_formation], qualifiers: {marker: Dil-Ac-LDL uptake}, note: "vessel-like structures through the tissue shown by Ac-LDL uptake"}
+- {field: measure, stated: construct dimensions, flag: {kind: several measures, note: "length (2 cm) and width (1 cm) in one value; one item per dimension (tissue length, tissue width)"}}

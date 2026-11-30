@@ -1,0 +1,335 @@
+record: 2020_Dai
+vocabulary_version: 210
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- adopt_own:
+    field: differentiation_factors
+    id: differentiation_factors:iwr2
+    label: IWR2
+    definition: A small-molecule canonical Wnt-signalling inhibitor the source names IWR2 (Selleckchem), applied after
+      Wnt activation during cardiac differentiation.
+    scope: The compound printed as IWR2; IWR-1 (and its endo form), IWP-3 and IWP-4 are their own terms, and an
+      unnamed small molecule is small molecules, not named.
+    lookup: searched ChEBI for 'IWR2', 'IWR-2' and 'IWR'; only IWR-1-endo (CHEBI:62882) and IWR-1-exo (CHEBI:62883)
+      exist, and the source names IWR2, not IWR-1
+- add_synonym:
+    id: hipsc_coating:matrigel
+    text: matrigel-coating
+    anchor: Human iPSCs were grown to 80–90% confluence using matrigel-coating and chemically defined E8 medium
+- add_synonym:
+    id: preparation:tissue_section_embedding_not_stated
+    text: cross-sections
+    anchor: healthy control iPSC-CMs (TnT-WT) stained in cross-sections
+- add_term:
+    field: transgene
+    id: transgene:tpni_cutie
+    label: TPNI-CUTie
+    parent: transgene:camp_indicator
+    definition: A CUTie FRET cAMP sensor fused to cardiac troponin I, reporting cAMP at the troponin complex of the
+      sarcomere.
+    scope: The troponin-I-targeted CUTie sensor reporting local sarcomeric cAMP; the Epac1-based bulk cAMP sensor is
+      Epac1-camps, and other cAMP indicators stay on the parent.
+    synonyms:
+    - text: TPNI-CUTie
+      anchor: The TPNI-CUTie FRET-sensor was developed before
+- add_synonym:
+    id: measurement_medium:ringer_solution
+    text: Ringer-solution
+    anchor: supplemented Ringer-solution with NaCl (140 mM)
+- adopt_own:
+    field: treatment
+    id: treatment:a_769662
+    label: A-769662
+    definition: A small-molecule thienopyridone activator of AMP-activated protein kinase (AMPK).
+    scope: The direct AMPK activator A-769662 only; other small molecules, growth factors, vehicles and procedures are
+      their own treatment terms, and an AMPK inhibitor (dorsomorphin, BML-275) is dorsomorphin.
+    lookup: searched ChEBI for 'A-769662', 'A769662', 'A 769662', 'AMPK activator' and 'thieno[2,3-b]pyridine';
+      no entry for A-769662 (only AMPK activator PT 1, a different compound)
+    qualifiers:
+      concentration:
+        dimension: concentration
+      duration:
+        dimension: time
+- add_synonym:
+    id: CHEBI:78510
+    field: treatment
+    text: BML-275
+    anchor: Motion-traction analysis of WT iPSC-CMs treated for 24h with an AMPK inhibitor, BML-275.
+- add_synonym:
+    id: measure:twitch_force
+    text: force of contraction (FOC)
+    anchor: DCM EHMs demonstrate reduced force of contraction (FOC) under isometric conditions
+- add_synonym:
+    id: measure:contractility_not_stated
+    text: contractility
+    anchor: Contractility analysis confirmed TnT-KO iPSC-CMs to be unable to contract.
+mappings:
+# ---------------------------------------------------------------- context
+- field: preparation
+  stated: immunohistochemistry
+  flag:
+    kind: not a context
+    note: an assay (immunostaining for SAA and TnT), not the state of the sample; the reader should record the
+      sample preparation (e.g. fixed cells) if the methods state it, or not stated
+- field: preparation
+  stated: immunostaining
+  flag:
+    kind: not a context
+    note: an assay, not the state of the sample; the reader should record the sample preparation (e.g. fixed cells)
+      if the methods state it, or not stated
+- field: cm_medium
+  stated: serum-free EHM medium
+  terms: [cm_medium:serum_free_not_named]
+  qualifiers: {called: EHM medium}
+  note: the EHM medium is cited to a published protocol; its base is not named in this source
+- field: mechanical_load
+  stated: mechanical stretchers
+  terms: [mechanical_load:load_regime_not_stated]
+  note: EHMs were transferred onto (PDMS) stretchers for maturation; whether the stretch was static or cyclic is not
+    stated, so the broader term; no synonym, since other sources' stretchers may state a regime
+- field: cell_types
+  stated: HEK 293T cells
+  terms: [CL:1000497]
+  no_ontology_term: an embryonic kidney cell (HEK 293T is an embryonic kidney cell line); CL has no embryonic kidney
+    cell class, so the broader kidney cell
+  split:
+  - words: HEK 293T
+    field: cell_line
+- field: genotype
+  stated: TnT-R173W
+  terms: [genotype:tnnt2_variant]
+  qualifiers: {gene: TNNT2, variant: R173W}
+- field: genotype
+  stated: TnT knock-out
+  terms: [genotype:gene_knockout]
+  qualifiers: {gene: TNNT2}
+  note: CRISPR/Cas9 ATG knock-out of troponin T (Methods)
+- field: transgene
+  stated: TnT-WT-DYK
+  terms: [transgene:overexpressed_gene]
+  qualifiers: {gene: 'TNNT2 wild type, C-terminal DYK tag', vector: pcDNA 3.1}
+- field: transgene
+  stated: TnT-R173W-DYK
+  terms: [transgene:overexpressed_gene]
+  qualifiers: {gene: 'TNNT2 R173W, C-terminal DYK tag', vector: pcDNA 3.1}
+- field: transgene
+  stated: DYK
+  terms: [transgene:empty_vector]
+  qualifiers: {vector: 'pcDNA 3.1, DYK tag alone'}
+  note: the negative control expresses the DYK tag alone from the same plasmid backbone; the nearest term is empty
+    vector (whose definition names a viral vector)
+- field: treatment
+  stated: control vehicle (DMSO)
+  terms: [CHEBI:28262]
+  note: the vehicle is named as DMSO
+- field: treatment
+  stated: control vehicle
+  terms: [treatment:vehicle_not_stated]
+  qualifiers: {control: control vehicle}
+  note: Supplementary Fig. 8 does not name the solvent (Fig. 5 and 6 vehicles are DMSO)
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: number of disorganized cells (% total)
+  terms: [measure:disarrayed_sarcomere_cell_fraction]
+  qualifiers: {expressed_as: absolute}
+- field: measure
+  stated: cells with organized sarcomeres
+  terms: [measure:sarcomere_organisation_level_fraction]
+  qualifiers: {level: organized sarcomeres}
+- field: measure
+  stated: time to peak
+  terms: [measure:contraction_time_to_peak]
+  note: time to peak of the motion-based contraction (MuscleMotion); no synonym, since 'time to peak' alone would
+    match calcium and voltage times to peak in other sources
+- field: measure
+  stated: EHM formation
+  terms: [measure:tissue_formation]
+  qualifiers: {criterion: condense into EHM rings}
+- field: measure
+  stated: sarcomeric alpha-actinin staining of EHM cross-sections
+  terms: [measure:protein_staining]
+  qualifiers: {protein: sarcomeric alpha-actinin}
+- field: measure
+  stated: force of contraction at 1 Hz (%)
+  terms: [measure:force_frequency_relationship]
+  note: Fig. 1J shows force over 1.0-3.0 Hz stimulation ('response to electrical stimulation'), a force-frequency
+    relation; the wording's '1 Hz (%)' reads as force relative to that at 1 Hz, which the source does not spell out
+- field: measure
+  stated: bound DYK normalized
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: TnT-DYK, bait: DYK, expressed_as: normalised, normalised_to: immobilized TnT-WT-DYK or TnT-R173W-DYK}
+- field: measure
+  stated: bound tropomyosin (Tm) normalized
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: tropomyosin, bait: TnT, expressed_as: normalised, normalised_to: immobilized TnT-WT-DYK or
+      TnT-R173W-DYK}
+- field: measure
+  stated: bound TnC normalized
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: TnC, bait: TnT, expressed_as: normalised}
+  note: used for the DYK-tagged TnT pull-down (Fig. 2C) and the TnT-antibody pull-down (Supplementary Fig. 3B),
+    normalised differently, so normalised_to is left to the values
+- field: measure
+  stated: bound TnI normalized
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: TnI, bait: TnT, expressed_as: normalised}
+  note: used for Fig. 2D and Supplementary Fig. 3D, normalised differently; normalised_to left to the values
+- field: measure
+  stated: bound PKA normalized
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: PKA, bait: TnT, expressed_as: normalised, normalised_to: immobilized TnT-WT-DYK or TnT-R173W-DYK}
+- field: measure
+  stated: bound TnT normalized
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: TnT, bait: TnT, expressed_as: normalised}
+  note: Fig. 4D, 5B and Supplementary Fig. 3A; the Fig. 4 legend normalises by input and GAPDH, the others are not
+    shown to match, so normalised_to is left to the values
+- field: measure
+  stated: bound filamin-C normalized
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: filamin-C, bait: TnT, expressed_as: normalised}
+- field: measure
+  stated: bound MYH7 normalized
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: MYH7, bait: TnT, expressed_as: normalised, normalised_to: input and loading control}
+- field: measure
+  stated: bound Tm normalized
+  terms: [measure:co_immunoprecipitated_protein]
+  qualifiers: {protein: tropomyosin, bait: TnT, expressed_as: normalised}
+- field: measure
+  stated: phosphorylation of TnI at Ser 23/24 (p-TnI normalized)
+  terms: [measure:protein_level]
+  qualifiers: {protein: TnI, epitope: phospho-Ser23/24, expressed_as: normalised}
+  note: immunoblot with a phospho-specific antibody; not stated to be divided by total TnI, so not the phospho to
+    total ratio
+- field: measure
+  stated: phosphorylation of phospholamban (p-PLN normalized)
+  terms: [measure:protein_level]
+  qualifiers: {protein: phospholamban, epitope: phosphorylated, expressed_as: normalised}
+- field: measure
+  stated: phosphorylated TnI (p-TnI normalized)
+  terms: [measure:protein_level]
+  qualifiers: {protein: TnI, epitope: phosphorylated (Phos-tag), expressed_as: normalised}
+- field: measure
+  stated: AMPK activity (p-T172 normalized)
+  terms: [measure:protein_level]
+  qualifiers: {protein: AMPK alpha, epitope: phospho-Thr172, expressed_as: normalised}
+  note: the source calls it AMPK activity but measures it by immunoblot with a phospho-AMPK alpha (Thr172) antibody,
+    not by an activity assay
+- field: measure
+  stated: sarcomeric localization of the TPNI-CUTie FRET-sensor
+  terms: [measure:protein_subcellular_localisation]
+  qualifiers: {protein: TPNI-CUTie FRET-sensor, compartment: sarcomere}
+- field: measure
+  stated: basal FRET ratio TPNI-CUTie (YFP/CFP)
+  terms: [measure:camp_level]
+  qualifiers: {sensor: TPNI-CUTie}
+  note: local cAMP at the troponin complex read from the sarcomere-targeted sensor; the sensor qualifier carries the
+    localisation
+- field: measure
+  stated: PDE3A protein expression normalized
+  terms: [measure:protein_level]
+  qualifiers: {protein: PDE3A, expressed_as: normalised}
+- field: measure
+  stated: total sarcomeric PDE activity, 5'AMP [nmol]
+  terms: [measure:enzyme_activity]
+  qualifiers: {enzyme: 'phosphodiesterase (PDE), total', expressed_as: absolute}
+  split:
+  - words: sarcomeric
+    field: preparation
+- field: measure
+  stated: total cytosolic PDE activity, 5'AMP [nmol]
+  terms: [measure:enzyme_activity]
+  qualifiers: {enzyme: 'phosphodiesterase (PDE), total', expressed_as: absolute}
+  split:
+  - words: cytosolic
+    field: preparation
+- field: measure
+  stated: colocalization of TnT with filamin-C (a.u.)
+  terms: [measure:colocalisation_coefficient]
+  qualifiers: {proteins: 'TnT, filamin-C'}
+- field: measure
+  stated: colocalization of TnT with caveolin-3 (a.u.)
+  terms: [measure:colocalisation_coefficient]
+  qualifiers: {proteins: 'TnT, caveolin-3'}
+- field: measure
+  stated: colocalization of AMPK with MYH7 (a.u.)
+  terms: [measure:colocalisation_coefficient]
+  qualifiers: {proteins: 'AMPK, MYH7'}
+- field: measure
+  stated: colocalization of AMPK with vimentin (a.u.)
+  terms: [measure:colocalisation_coefficient]
+  qualifiers: {proteins: 'AMPK, vimentin'}
+- field: measure
+  stated: correlation coefficient of TnT and SAA signals (a.u.)
+  terms: [measure:intensity_correlation]
+  qualifiers: {signals: 'TnT, sarcomeric alpha-actinin'}
+  note: Pearson correlation of the two stains' line-scan signals, read by the source as sarcomere protein regularity
+- field: measure
+  stated: correlation coefficient of SAA and TnT signals (a.u.)
+  terms: [measure:intensity_correlation]
+  qualifiers: {signals: 'TnT, sarcomeric alpha-actinin'}
+  note: the same quantity as the F6I wording, signals named in the same order so the qualifier compares
+- field: measure
+  stated: relative mRNA expression of MYL
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, expressed_as: normalised}
+  note: the Supplementary Fig. 1D legend names it 'MYL2 (MYL)'
+- field: measure
+  stated: relative mRNA expression of MYH7
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: normalised}
+- field: measure
+  stated: relative mRNA expression of MYH6
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: normalised}
+- field: measure
+  stated: relative mRNA expression of TNNT2
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT2, expressed_as: normalised}
+- field: measure
+  stated: relative mRNA expression of TNNC1
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNC1, expressed_as: normalised}
+- field: measure
+  stated: relative mRNA expression of TPM1
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TPM1, expressed_as: normalised}
+- field: measure
+  stated: relative mRNA expression of TNNI3
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3, expressed_as: normalised}
+- field: measure
+  stated: TnT positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TnT}
+- field: measure
+  stated: TnT protein expression normalized
+  terms: [measure:protein_level]
+  qualifiers: {protein: TnT, expressed_as: normalised}
+- field: measure
+  stated: TnC protein expression normalized
+  terms: [measure:protein_level]
+  qualifiers: {protein: TnC, expressed_as: normalised}
+- field: measure
+  stated: Tm protein expression normalized
+  terms: [measure:protein_level]
+  qualifiers: {protein: tropomyosin, expressed_as: normalised}
+- field: measure
+  stated: TnI protein expression normalized
+  terms: [measure:protein_level]
+  qualifiers: {protein: TnI, expressed_as: normalised}
+- field: measure
+  stated: adenylyl cyclase (AC) expression normalized
+  terms: [measure:protein_level]
+  qualifiers: {protein: adenylyl cyclase, expressed_as: normalised}
+- field: measure
+  stated: filamin-C expression normalized
+  terms: [measure:protein_level]
+  qualifiers: {protein: filamin-C, expressed_as: normalised}
+- field: measure
+  stated: AMPK expression normalized
+  terms: [measure:protein_level]
+  qualifiers: {protein: AMPK, expressed_as: normalised}

@@ -1,0 +1,376 @@
+record: 2015_Pasqualini
+formula_library_version: 263
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  S4_NN_hiCM.not_mature_complement:
+    item: S4_NN_hiCM
+    group: hiCM
+    measure: hiCM images not classified as mature
+    formula: c = 1 - f
+    anchor:
+      quote: 70% of the 118 hiCM images were not classified as mature by the naive Bayes classifier, 71% by the neural network classifier
+      where: Results, p. 343
+      file: main.pdf
+    library:
+      formula: complement_fraction
+      vars: {c: c, f: f}
+    inputs:
+      f:
+        value: F2_NN_M.values.pct_M_text
+        kind: constant
+        note: the neural network's share of the same 118 hiCM images classified as mature (29%, Results p. 343)
+    output: S4_NN_hiCM.values.pct_notM_NN_text
+    note: '"Not classified as mature" names the complement of the mature class over the same 118 hiCM images and the same
+      (neural network) classifier. The 71% is described against Fig. S4D (mean over ten iterations) and the 29% against Fig.
+      2C; the complement is linear, so it holds for means as for single runs.'
+  S4_NN_hiCM.not_mature_sum:
+    item: S4_NN_hiCM
+    group: hiCM
+    measure: hiCM images not classified as mature
+    formula: t = a + b
+    anchor:
+      quote: the neural network classified 40% of hiCMs as differentiated myocytes and 31% as immature myocytes (Figure 2C)
+      where: Results, p. 343
+      file: main.pdf
+    library:
+      formula: sum_of_parts
+      vars: {t: t, a: a, b: b}
+    inputs:
+      a:
+        value: F2_NN_D.values.pct_D_text
+        kind: constant
+      b:
+        value: F2_NN_I.values.pct_I_text
+        kind: constant
+    output: S4_NN_hiCM.values.pct_notM_NN_text
+    note: The three classes (differentiated, immature, mature) are exclusive and exhaustive (Fig. 2C), so the images not
+      classified as mature are those classified D or I.
+  S4_NB_train.error_rate:
+    item: S4_NB_train
+    measure: training error rate
+    formula: r = a/b
+    anchor:
+      quote: Error rates for training (black) and classification (gray) as measured in ten randomly seeded and optimized iterations
+      where: Fig. S4D legend
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars: {r: r, a: a, b: b}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: misclassified training images per iteration}
+      b: {not_stated: true, kind: per sample, note: training images per iteration}
+    note: '"Error rate" names the share of images misclassified; counts not printed, bars only plotted (Fig. S4D).'
+  S4_NN_train.error_rate:
+    item: S4_NN_train
+    measure: training error rate
+    formula: r = a/b
+    anchor:
+      quote: Error rates for training (black) and classification (gray) as measured in ten randomly seeded and optimized iterations
+      where: Fig. S4D legend
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars: {r: r, a: a, b: b}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: misclassified training images per iteration}
+      b: {not_stated: true, kind: per sample, note: training images per iteration}
+    note: '"Error rate" names the share of images misclassified; counts not printed, bars only plotted (Fig. S4D).'
+  S4_TB_train.error_rate:
+    item: S4_TB_train
+    measure: training error rate
+    formula: r = a/b
+    anchor:
+      quote: Error rates for training (black) and classification (gray) as measured in ten randomly seeded and optimized iterations
+      where: Fig. S4D legend
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars: {r: r, a: a, b: b}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: misclassified training images per iteration}
+      b: {not_stated: true, kind: per sample, note: training images per iteration}
+    note: '"Error rate" names the share of images misclassified; counts not printed, bars only plotted (Fig. S4D).'
+  F2_wOOP_all.wOOP:
+    item: F2_wOOP_all
+    measure: weighted OOP
+    formula: wOOP = g*OOP1
+    anchor:
+      quote: 'In addition, we introduced a weighted version of the OOP: wOOP = g * OOP1'
+      where: Experimental Procedures, Orientational Order Parameter
+      file: main.pdf
+    library:
+      formula: weighted_value
+      vars: {p: wOOP, w: g, a: OOP1}
+    inputs:
+      g: {not_stated: true, kind: per sample, note: 'fraction of orientations in the Z-disk peak of the fitted von Mises mix, per image; not printed'}
+      OOP1: {not_stated: true, kind: per sample, note: 'OOP of the Z-disk peak, per image; not printed'}
+    note: Fig. 2B plots per-tissue points; no values printed or read. Table 1 defines g differently (fraction of foreground
+      elements recognised as Z-bodies); the Methods' definition is used here.
+  F2_wOOP_time.wOOP:
+    item: F2_wOOP_time
+    measure: weighted OOP
+    formula: wOOP = g*OOP1
+    anchor:
+      quote: 'In addition, we introduced a weighted version of the OOP: wOOP = g * OOP1'
+      where: Experimental Procedures, Orientational Order Parameter
+      file: main.pdf
+    library:
+      formula: weighted_value
+      vars: {p: wOOP, w: g, a: OOP1}
+    inputs:
+      g: {not_stated: true, kind: per sample}
+      OOP1: {not_stated: true, kind: per sample}
+  F2_SPD_all.spd:
+    item: F2_SPD_all
+    measure: sarcomeric packing density
+    formula: SPD = Ep/ETOT
+    anchor:
+      quote: as well as its ratio with the total area (total energy), a quantity we named sarcomeric packing density (SPD)
+      where: Experimental Procedures, Sarcomeric Packing Density
+      file: main.pdf
+    library:
+      formula: ratio_def
+      vars: {r: SPD, a: Ep, b: ETOT}
+    inputs:
+      Ep: {not_stated: true, kind: per sample, note: 'area under the periodic component of the fitted 1D power spectrum, per image'}
+      ETOT: {not_stated: true, kind: per sample, note: 'total signal energy of the power spectrum, per image'}
+  F2_SPD_time.spd:
+    item: F2_SPD_time
+    measure: sarcomeric packing density
+    formula: SPD = Ep/ETOT
+    anchor:
+      quote: as well as its ratio with the total area (total energy), a quantity we named sarcomeric packing density (SPD)
+      where: Experimental Procedures, Sarcomeric Packing Density
+      file: main.pdf
+    library:
+      formula: ratio_def
+      vars: {r: SPD, a: Ep, b: ETOT}
+    inputs:
+      Ep: {not_stated: true, kind: per sample}
+      ETOT: {not_stated: true, kind: per sample}
+  S3_SPD.spd:
+    item: S3_SPD
+    measure: sarcomeric packing density
+    formula: SPD = Ep/ETOT
+    anchor:
+      quote: as well as its ratio with the total area (total energy), a quantity we named sarcomeric packing density (SPD)
+      where: Experimental Procedures, Sarcomeric Packing Density
+      file: main.pdf
+    library:
+      formula: ratio_def
+      vars: {r: SPD, a: Ep, b: ETOT}
+    inputs:
+      Ep: {not_stated: true, kind: per sample}
+      ETOT: {not_stated: true, kind: per sample}
+  S2C_SPD.spd:
+    item: S2C_SPD
+    measure: sarcomeric packing density
+    formula: SPD = Ep/ETOT
+    anchor:
+      quote: as well as its ratio with the total area (total energy), a quantity we named sarcomeric packing density (SPD)
+      where: Experimental Procedures, Sarcomeric Packing Density
+      file: main.pdf
+    library:
+      formula: ratio_def
+      vars: {r: SPD, a: Ep, b: ETOT}
+    inputs:
+      Ep: {not_stated: true, kind: per sample}
+      ETOT: {not_stated: true, kind: per sample}
+    note: Plotted as change versus default (see S2C_SPD.change); SPD itself not printed.
+  S3_SPD_hiCM_vs_mpCM.ratio:
+    item: S3_SPD_hiCM_vs_mpCM
+    measure: sarcomeric packing density
+    formula: r = a/b
+    anchor:
+      quote: Consistently, the SPDs measured in mpCMs and miCMs were two times higher than in hiCMs (Figure S3)
+      where: Results, p. 341
+      file: main.pdf
+    library:
+      formula: ratio_def
+      vars: {r: r, a: a, b: b}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: 'mean SPD of mpCM (Fig. S3E bar; not read, no_points S3)'}
+      b: {not_stated: true, kind: not stated, note: 'mean SPD of hiCM (Fig. S3E bar; not read, no_points S3)'}
+    output: S3_SPD_hiCM_vs_mpCM.values.spd_ratio_text
+    note: '"Two times higher" read as a ratio of group means; it could also mean a difference of twice the hiCM value (ratio 3).'
+    alternatives:
+    - label: '"two times higher" read as a relative increase of 2 (mpCM = 3 x hiCM)'
+      formula: r = (a - b)/b
+  S3_SPD_hiCM_vs_miCM.ratio:
+    item: S3_SPD_hiCM_vs_miCM
+    measure: sarcomeric packing density
+    formula: r = a/b
+    anchor:
+      quote: Consistently, the SPDs measured in mpCMs and miCMs were two times higher than in hiCMs (Figure S3)
+      where: Results, p. 341
+      file: main.pdf
+    library:
+      formula: ratio_def
+      vars: {r: r, a: a, b: b}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: 'mean SPD of miCM (Fig. S3E bar; not read, no_points S3)'}
+      b: {not_stated: true, kind: not stated, note: 'mean SPD of hiCM (Fig. S3E bar; not read, no_points S3)'}
+    output: S3_SPD_hiCM_vs_miCM.values.spd_ratio_text
+  S2C_SL.sl:
+    item: S2C_SL
+    measure: sarcomere length
+    formula: SL = 1/u0
+    anchor:
+      quote: we were able to calculate (see Equation 6) the sarcomere length the area under the periodic component Ep
+      where: Experimental Procedures, Sarcomeric Packing Density
+      file: main.pdf
+    library:
+      formula: reciprocal_def
+      vars: {r: SL, b: u0}
+    inputs:
+      u0: {not_stated: true, kind: per sample, note: 'fundamental spatial frequency of the fitted Gaussian peaks, per image'}
+    note: Equation 6 prints SL = u0^-1 (pdftotext renders it 'SL = u1 0'); the formula is in the equation, not the quoted sentence.
+  S2C_SL.change:
+    item: S2C_SL
+    measure: sarcomere length
+    formula: d = (x - x0)/x0
+    anchor:
+      quote: only severe down-sampling and salt-and-pepper noise induced a greater than 20% change in the numerical score assigned to the image
+      where: Fig. S2 legend
+      file: mmc1.pdf
+    library:
+      formula: relative_change
+      vars: {d: d, x: x, x0: x0}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: score of the processed image}
+      x0: {not_stated: true, kind: constant, note: score of the default image}
+    alternatives:
+    - label: absolute change (magnitude only)
+      formula: d = Abs(x - x0)/x0
+  S2C_OOP.change:
+    item: S2C_OOP
+    measure: orientational order parameter
+    formula: d = (x - x0)/x0
+    anchor:
+      quote: only severe down-sampling and salt-and-pepper noise induced a greater than 20% change in the numerical score assigned to the image
+      where: Fig. S2 legend
+      file: mmc1.pdf
+    library:
+      formula: relative_change
+      vars: {d: d, x: x, x0: x0}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: score of the processed image}
+      x0: {not_stated: true, kind: constant, note: score of the default image}
+    alternatives:
+    - label: absolute change (magnitude only)
+      formula: d = Abs(x - x0)/x0
+  S2C_SPD.change:
+    item: S2C_SPD
+    measure: sarcomeric packing density
+    formula: d = (x - x0)/x0
+    anchor:
+      quote: only severe down-sampling and salt-and-pepper noise induced a greater than 20% change in the numerical score assigned to the image
+      where: Fig. S2 legend
+      file: mmc1.pdf
+    library:
+      formula: relative_change
+      vars: {d: d, x: x, x0: x0}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: score of the processed image}
+      x0: {not_stated: true, kind: constant, note: score of the default image}
+    alternatives:
+    - label: absolute change (magnitude only)
+      formula: d = Abs(x - x0)/x0
+  S2C_change.change:
+    item: S2C_change
+    measure: change in the numerical score versus default
+    formula: d = (x - x0)/x0
+    anchor:
+      quote: only severe down-sampling and salt-and-pepper noise induced a greater than 20% change in the numerical score assigned to the image
+      where: Fig. S2 legend
+      file: mmc1.pdf
+    library:
+      formula: relative_change
+      vars: {d: d, x: x, x0: x0}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: 'OOP, SPD or SL of the down-sampled (4x) or salt-and-pepper image'}
+      x0: {not_stated: true, kind: constant, note: the same score of the default image}
+    note: The printed 'greater than 20' is a bound over two groups and three metrics, not a value; no output named.
+    alternatives:
+    - label: absolute change (magnitude only)
+      formula: d = Abs(x - x0)/x0
+  S3_OOP.oop:
+    item: S3_OOP
+    measure: orientational order parameter
+    formula: not stated
+    anchor:
+      quote: The OOP was calculated using the mean resultant vector from circular statistics (Berens, 2009)
+      where: Experimental Procedures, Orientational Order Parameter
+      file: main.pdf
+    no_formula: Equation 1 is the length of the mean resultant vector of N per-pixel orientations (a circular statistic over
+      a distribution), not closed-form algebra over recorded values; the library has no entry for it.
+    inputs:
+      w: {not_stated: true, kind: per sample, note: orientations of foreground pixels from the structure tensor}
+  S2B_OOP.oop:
+    item: S2B_OOP
+    measure: orientational order parameter
+    formula: not stated
+    anchor:
+      quote: The OOP was calculated using the mean resultant vector from circular statistics (Berens, 2009)
+      where: Experimental Procedures, Orientational Order Parameter
+      file: main.pdf
+    no_formula: Equation 1 (mean resultant vector length over orientations) is a circular statistic over a distribution; no
+      library entry.
+    inputs:
+      w: {not_stated: true, kind: per sample}
+  S2B_SE.ep:
+    item: S2B_SE
+    measure: sarcomeric energy
+    formula: not stated
+    anchor:
+      quote: the area under the periodic component Ep (or sarcomeric energy)
+      where: Experimental Procedures, Sarcomeric Packing Density
+      file: main.pdf
+    no_formula: Ep is the integral of three fitted Gaussian peaks of the radially integrated power spectrum (Equations 5-6), a
+      curve fit and integral, not closed-form algebra over recorded values.
+    inputs:
+      G: {not_stated: true, kind: per sample, note: fitted periodic component of the 1D power spectrum}
+  S3_ecc.ecc:
+    item: S3_ecc
+    measure: nuclear eccentricity
+    formula: not stated
+    anchor:
+      quote: the nuclear eccentricity (Bray et al., 2010) (e)
+      where: Fig. S3 legend
+      file: mmc1.pdf
+    no_formula: method stated only by citation (Bray et al., 2010); no formula printed.
+    inputs:
+      e:
+        by_reference:
+          citation: Bray2010
+          anchor:
+            quote: the nuclear eccentricity (Bray et al., 2010) (e)
+            where: Fig. S3 legend
+            file: mmc1.pdf
+        kind: per sample
+assumptions: {}
+bounds:
+- {item: F2_NN_D, value: F2_NN_D.values.pct_D_text, formula: fraction_bounds}
+- {item: F2_NN_I, value: F2_NN_I.values.pct_I_text, formula: fraction_bounds}
+- {item: F2_NN_M, value: F2_NN_M.values.pct_M_text, formula: fraction_bounds}
+- {item: F2_NN_M, value: F2_NN_M.values.pct_M_legend, formula: fraction_bounds}
+- {item: S4_NB_hiCM, value: S4_NB_hiCM.values.pct_notM_NB_text, formula: fraction_bounds}
+- {item: S4_NN_hiCM, value: S4_NN_hiCM.values.pct_notM_NN_text, formula: fraction_bounds}
+- {item: S4_TB_hiCM, value: S4_TB_hiCM.values.pct_notM_TB_text, formula: fraction_bounds}
+proposals:
+- formula: weighted_value
+  kind: derived
+  statement: A value weighted by a dimensionless weight w is the product p = w*a (the value divided by the reciprocal of the weight).
+  equations: [p = w*a]
+  variables: {p: D, a: D, w: dimensionless, v: dimensionless}
+  assumes: [v = 1/w]
+  uses:
+  - {formula: ratio_def, subs: {r: p, a: a, b: v}}
+  does_not_apply: a weighted mean of two values (w*a + (1 - w)*b), or a weight that is not a pure number
+  tests:
+  - given: {a: 0.8, w: 0.5}
+    expect: {p: 0.4}
+  - given: {a: 0.8, w: 0.5}
+    does_not_apply: 'weighted mean with b = 0.2: 0.5, not 0.4'

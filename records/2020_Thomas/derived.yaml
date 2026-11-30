@@ -1,0 +1,310 @@
+record: 2020_Thomas
+formula_library_version: 106
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  T1_pore_area.area_ss:
+    item: T1_pore_area
+    group: ss
+    measure: pore area
+    formula: A = a*b
+    anchor:
+      quote: The single-strand design (Figure 1a) has a simple rectangular pore
+      where: Section 3.1
+    library:
+      formula: rectangle_area
+      vars: {A: A, w: a, l: b}
+    inputs:
+      a:
+        printed: '142'
+        unit: μm
+        anchor: {quote: single strand 142 × 142, where: Table 1, kind: table cell}
+        kind: constant
+      b:
+        printed: '142'
+        unit: μm
+        anchor: {quote: single strand 142 × 142, where: Table 1, kind: table cell}
+        kind: constant
+    output: T1_pore_area.values.area_ss
+    note: >-
+      Table 1 prints pore size as two sides and pore area beside them. The text names the pore a rectangle
+      (Section 3.1), whose area is the product of its sides; the named shape is the anchor. Both sides are printed in one table cell ('142 × 142').
+  T1_pore_area.area_ds:
+    item: T1_pore_area
+    group: ds
+    measure: pore area
+    formula: not stated
+    anchor: not stated
+    library:
+      formula: rectangle_area
+      vars: {A: A, w: a, l: b}
+    inputs:
+      a:
+        printed: '174'
+        unit: μm
+        anchor: {quote: double strand 174 × 50, where: Table 1, kind: table cell}
+        kind: constant
+      b:
+        printed: '50'
+        unit: μm
+        anchor: {quote: double strand 174 × 50, where: Table 1, kind: table cell}
+        kind: constant
+    output: T1_pore_area.values.area_ds
+    alternatives:
+    - label: oval pore taken as an ellipse with full axes a and b
+      formula: A = pi*a*b/4
+      note: >-
+        The text says the double-strand design 'has an oval pore shape' (Section 3.1); an ellipse with full axes
+        174 and 50 μm has area ~6830 μm2 (library elliptical_cross_section_area), the rectangle product 8700 μm2.
+    note: >-
+      How the area was obtained is not stated. The printed ~8700 equals the product of the two printed sides,
+      although the pore is described as oval.
+  F2_modulus.mod_diff:
+    item: F2_modulus
+    measure: elastic modulus
+    formula: s = (x0 - x)/x0
+    anchor:
+      quote: The single-strand design has an elastic modulus of 280 ± 40 kPa, which is 16% lower than the double-strand design.
+      where: Section 3.2
+    library:
+      formula: relative_decrease
+      vars: {s: s, x: x, x0: x0}
+    inputs:
+      x:
+        value: F2_modulus.values.mod_ss_text
+        part: mean
+        kind: constant
+      x0:
+        not_stated: true
+        kind: constant
+        note: The double-strand modulus is never printed; Fig. 2 has no reading.
+    output: F2_modulus.values.mod_diff
+    output_unit: '%'
+    alternatives:
+    - label: difference taken relative to the single-strand modulus
+      formula: s = (x0 - x)/x
+    note: '"16% lower than" names a relative decrease against the double-strand value (the named operation is the anchor).'
+  F2_strain.strain_diff:
+    item: F2_strain
+    measure: strain at failure
+    formula: d = (x - x0)/x0
+    anchor:
+      quote: the single-strand design can withstand 37% more strain than the double-strand design before failure
+      where: Section 3.2
+    library:
+      formula: relative_change
+      vars: {d: d, x: x, x0: x0}
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+        note: Single-strand strain at failure is not printed; Fig. 2 curves have no reading.
+      x0:
+        not_stated: true
+        kind: per sample
+        note: Double-strand strain at failure is not printed; Fig. 2 curves have no reading.
+    output: F2_strain.values.strain_diff
+    output_unit: '%'
+    aggregation: not stated
+    alternatives:
+    - label: 37 percentage points of strain (absolute difference, not relative)
+      formula: d = x - x0
+    note: '"37% more strain than" is read as a relative change against the double-strand value; it could also be a difference in percentage points of strain.'
+  F2_uts.uts_ss:
+    item: F2_uts
+    group: ss
+    measure: ultimate tensile strength
+    formula: not stated
+    anchor: not stated
+    library:
+      formula: stress_def
+      vars: {sigma: s, F: F, A: A}
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+        note: Maximum tensile force per dog-bone sample is not printed.
+      A:
+        not_stated: true
+        kind: not stated
+        note: Gauge cross-section of the ASTM D638 dog-bone is not printed; whether the nominal or the solid (porous) area was used is not stated.
+    output: F2_uts.values.uts_ss
+    aggregation: not stated
+    note: UTS is the maximum engineering stress; its calculation and the area used are not stated.
+  F2_uts.uts_ds:
+    item: F2_uts
+    group: ds
+    measure: ultimate tensile strength
+    formula: not stated
+    anchor: not stated
+    library:
+      formula: stress_def
+      vars: {sigma: s, F: F, A: A}
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      A:
+        not_stated: true
+        kind: not stated
+    output: F2_uts.values.uts_ds
+    aggregation: not stated
+  F2_modulus.mod_ss:
+    item: F2_modulus
+    group: ss
+    measure: elastic modulus
+    formula: not stated
+    anchor: not stated
+    library:
+      formula: linear_elastic_stress_strain
+      vars: {sigma: s, E: E, eps: e}
+    inputs:
+      s:
+        not_stated: true
+        kind: per sample
+        note: Stress over the fitted (linear) range is not printed; no reading of Fig. 2.
+      e:
+        not_stated: true
+        kind: per sample
+        note: Strain range used for the modulus is not stated.
+    output: F2_modulus.values.mod_ss_text
+    aggregation: not stated
+    note: The tensile modulus is taken as the stress-strain slope; the method (range, fit) is not stated.
+  F6_modulus.hertz_min:
+    item: F6_modulus
+    group: patch
+    measure: local elastic modulus
+    formula: P = 4*E/(3*(1 - upsilon**2))*sqrt(R)*delta**(3/2)
+    anchor:
+      quote: The elastic modulus of the attached CMs was obtained by fitting the loading curve using the Hertz model
+      where: Section 3.4, eq 1
+    library:
+      formula: hertz_sphere_indentation
+      vars: {F: P, E: E, R: R, d: delta, nu: upsilon}
+    inputs:
+      P:
+        not_stated: true
+        kind: per sample
+        note: Loading curve per location; Fig. 6 shows one curve and has no reading.
+      delta:
+        not_stated: true
+        kind: per sample
+        note: Indentation displacement along the loading curve; the maximum is 'up to 60 μm' (F6_depth).
+      R:
+        printed: '50'
+        unit: μm
+        anchor: {quote: A 50 μm conospherical probe was used, where: Section 2.2}
+        kind: constant
+        note: Printed as the probe size; whether 50 μm is the tip radius or diameter is not stated.
+      upsilon:
+        printed: '0.4'
+        anchor: {quote: A Poisson’s ratio of 0.4 was used for the calculations., where: Section 3.4}
+        kind: constant
+    output: F6_modulus.values.mod_min_text
+    alternatives:
+    - label: 50 μm is the probe diameter (R = 25 μm)
+      note: changes the fitted E by sqrt(2) for the same curve; cannot be checked without the curve.
+    note: Eq. 1 is transcribed with sqrt(R) as in the record; the PDF text layer drops the radical sign.
+  F6_modulus.hertz_max:
+    item: F6_modulus
+    group: patch
+    measure: local elastic modulus
+    formula: P = 4*E/(3*(1 - upsilon**2))*sqrt(R)*delta**(3/2)
+    anchor:
+      quote: The elastic modulus of the attached CMs was obtained by fitting the loading curve using the Hertz model
+      where: Section 3.4, eq 1
+    library:
+      formula: hertz_sphere_indentation
+      vars: {F: P, E: E, R: R, d: delta, nu: upsilon}
+    inputs:
+      P:
+        not_stated: true
+        kind: per sample
+      delta:
+        not_stated: true
+        kind: per sample
+      R:
+        printed: '50'
+        unit: μm
+        anchor: {quote: A 50 μm conospherical probe was used, where: Section 2.2}
+        kind: constant
+      upsilon:
+        printed: '0.4'
+        anchor: {quote: A Poisson’s ratio of 0.4 was used for the calculations., where: Section 3.4}
+        kind: constant
+    output: F6_modulus.values.mod_max_text
+    alternatives:
+    - label: 50 μm is the probe diameter (R = 25 μm)
+  F6_recovery.recovery:
+    item: F6_recovery
+    group: patch
+    measure: immediate recovery after indentation
+    formula: not stated
+    anchor: not stated
+    library:
+      formula: ratio_def
+      vars: {r: r, a: a, b: b}
+    inputs:
+      a:
+        not_stated: true
+        kind: per sample
+        note: Displacement recovered on retraction is not printed.
+      b:
+        not_stated: true
+        kind: per sample
+        note: Maximum indentation depth of the same curve; 'up to 60 μm' is a maximum over locations, not this curve's.
+    output: F6_recovery.values.recovery
+    output_unit: '%'
+    note: '"Immediate recovery" is taken as recovered displacement over maximum displacement; the paper does not define it (a work or force ratio is also possible).'
+assumptions:
+  F6_modulus.hertz_min:
+    model: hertz_sphere_indentation
+    assumptions:
+      homogeneous isotropic linear elastic material:
+        reported:
+          aggregate: expected to be an aggregate response from the CMs and the silicone strands supporting the cell network
+          plasticity: displayed elastic−plastic deformation behavior, with about ∼60% immediate recovery
+      frictionless contact:
+        reported: not stated
+      indentation depth small relative to the probe radius:
+        reported:
+          depth: F6_depth.values.depth_max
+          probe: A 50 μm conospherical probe was used
+      sample thickness much larger than the contact radius:
+        reported:
+          thickness: Each scaffold consisted of six layers of 0.35 mm each.
+          pore: the pore size in the single-strand scaffold is only ∼140 μm
+      rigid spherical indenter:
+        reported:
+          probe: A 50 μm conospherical probe was used
+  F6_modulus.hertz_max:
+    model: hertz_sphere_indentation
+    assumptions:
+      homogeneous isotropic linear elastic material:
+        reported:
+          aggregate: expected to be an aggregate response from the CMs and the silicone strands supporting the cell network
+          plasticity: displayed elastic−plastic deformation behavior, with about ∼60% immediate recovery
+      frictionless contact:
+        reported: not stated
+      indentation depth small relative to the probe radius:
+        reported:
+          depth: F6_depth.values.depth_max
+          probe: A 50 μm conospherical probe was used
+      sample thickness much larger than the contact radius:
+        reported:
+          thickness: Each scaffold consisted of six layers of 0.35 mm each.
+          pore: the pore size in the single-strand scaffold is only ∼140 μm
+      rigid spherical indenter:
+        reported:
+          probe: A 50 μm conospherical probe was used
+  F2_modulus.mod_ss:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: not stated
+      small strain:
+        reported: not stated
+bounds:
+- {item: F6_recovery, value: F6_recovery.values.recovery, formula: fraction_bounds}
+- {item: F2_modulus, value: F2_modulus.values.mod_diff, formula: fraction_bounds}

@@ -1,0 +1,515 @@
+record: 2021_Li
+vocabulary_version: 222
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: hipsc_medium:stemfit_ak02n
+    text: StemFit AK02
+    anchor: were maintained in StemFit AK02 medium (AK02N; Ajinomoto)
+- add_synonym:
+    id: dissociation_reagent:trypsin_edta
+    text: trypsin-ethylene diamine tetraacetic acid
+    anchor: dissociated into single cells using 0.25% trypsin-ethylene diamine tetraacetic acid
+- add_synonym:
+    id: purification:metabolic_selection
+    text: lactic acid
+    anchor: containing 5 mM lactic acid
+- add_synonym:
+    id: platform:culture_2d
+    text: 24-well plate
+    anchor: seeded on 0.1% gelatin flat bottom pre-coated 24-well plate
+- add_synonym:
+    id: measure:contraction_acceleration
+    text: contractile acceleration
+    anchor: (I) contractile acceleration, (J) contraction deformation distance
+- add_synonym:
+    id: measure:cell_roundness
+    text: cell roundness
+    anchor: Rod shape was evaluated via cell roundness and cell width-to-length ratio
+- add_term:
+    field: measure
+    id: measure:cell_width_to_length_ratio
+    label: cell width-to-length ratio
+    parent: measure:cell_aspect_ratio
+    dimension: dimensionless
+    definition: Ratio of a cell's width to its length, the reciprocal of the length-to-width aspect ratio (1 for a round cell,
+      smaller when elongated).
+    scope: Width over length (falls towards 0 as cells elongate); length over width is the parent, cell aspect ratio, and
+      a 0-to-1 elongation index is cell elongation ratio.
+    synonyms:
+    - text: cell width-to-length ratio
+      anchor: (D) Cell width-to-length ratio close to 1 suggested round shape
+- add_qualifier:
+    id: substrate:polycaprolactone
+    name: form
+    dimension: text
+- add_qualifier:
+    id: substrate:polycaprolactone
+    name: fiber_orientation
+    dimension: text
+- add_qualifier:
+    id: substrate:polycaprolactone
+    name: fiber_diameter
+    dimension: length
+- adopt_own:
+    field: differentiation_factors
+    id: differentiation_factors:gibco_cardiomyocyte_differentiation_kit
+    label: Gibco cardiomyocyte differentiation kit (A2921201)
+    definition: The Gibco commercial kit of media for differentiating pluripotent stem cells into cardiomyocytes, catalogue
+      number A2921201.
+    scope: The Gibco kit A2921201; not the STEMdiff Cardiomyocyte Differentiation Kit (STEMCELL Technologies) and not single
+      named factors such as CHIR99021 or BMP4.
+    lookup: 'ChEBI searched for ''cardiomyocyte differentiation kit'' and ''PSC cardiomyocyte'': no hits; a commercial medium
+      kit is not a chemical entity. Vocabulary held only the STEMdiff kit.'
+- standing_key:
+    measure: measure:cell_width_to_length_ratio
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+mappings:
+- field: differentiation_factors
+  stated: cardiomyocyte differentiation kit
+  terms:
+  - differentiation_factors:gibco_cardiomyocyte_differentiation_kit
+  note: Methods name the kit by catalogue number (A2921201; Gibco); no synonym, since the words name any such kit.
+- field: purity_method
+  stated: TnT positive
+  terms:
+  - purity_method:marker_staining_readout_not_stated
+  qualifiers:
+    marker: TnT
+  note: The value names the marker only; the read-out is not in the value.
+- field: substrate
+  stated: flat non-scaffold substrate
+  terms:
+  - substrate:culture_plate
+  note: Flat-bottom 96-well (PerkinElmer 6005550) or 24-well (Sumilon MS-80240) plate, gelatin coated; no synonym (the words
+    would fit any flat surface).
+- field: substrate
+  stated: randomized oriented fiber substrate
+  terms:
+  - substrate:polycaprolactone
+  qualifiers:
+    form: nanofiber
+    fiber_orientation: random
+  note: NanoECM nanofiber plate (Funakoshi); the material, polycaprolactone, is printed in Methods and carried as this value's
+    qualifier.
+- field: substrate
+  stated: anisotropic aligned fiber substrate
+  terms:
+  - substrate:polycaprolactone
+  qualifiers:
+    form: nanofiber
+    fiber_orientation: aligned
+  note: NanoAligned nanofiber plate (Funakoshi); polycaprolactone as for the random substrate.
+- field: measure
+  stated: proportion of TnT positive cardiomyocytes
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: TnT
+- field: measure
+  stated: proportion of rod-shaped hiPS-CMs
+  terms:
+  - measure:rod_shaped_cell_fraction
+  qualifiers:
+    threshold: cell roundness ≤ 0.45 and cell width-to-length ratio of ≤ 0.5
+- field: measure
+  stated: contraction direction
+  terms:
+  - measure:contraction_direction
+  note: The paper says bi-directional or multi-directional contraction; the phrase itself is not printed, so no synonym.
+- field: measure
+  stated: action potential rising slope
+  terms:
+  - measure:upstroke_velocity
+  note: Optical (FluoVolt) rising slope; the exact phrase is not printed, so no synonym.
+- field: measure
+  stated: action potential falling slope
+  terms:
+  - measure:action_potential_downstroke_velocity
+  note: Optical (FluoVolt) falling slope.
+- field: measure
+  stated: action potential duration at 80% repolarization (APD80)
+  terms:
+  - measure:action_potential_duration
+  qualifiers:
+    level: APD80
+- field: measure
+  stated: calcium transient falling slope
+  terms:
+  - measure:calcium_transient_decay_rate
+- field: measure
+  stated: calcium transient duration at 80% relaxation (CaTD80)
+  terms:
+  - measure:calcium_transient_duration
+  qualifiers:
+    level: CaTD80
+  note: A duration of the whole transient to 80 % relaxation, so calcium transient duration, not decay time (which holds the
+    synonym CaTD).
+- field: measure
+  stated: conduction activating time
+  terms:
+  - measure:max_activation_time
+  note: Activation time across the well after point pacing (optical mapping); the paper does not define it, so no synonym.
+- field: measure
+  stated: MYL2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL2
+    expressed_as: fold
+- field: measure
+  stated: MYH7 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH7
+    expressed_as: fold
+- field: measure
+  stated: GJA1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: GJA1
+    expressed_as: fold
+- field: measure
+  stated: ATP2A2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ATP2A2
+    expressed_as: fold
+- field: measure
+  stated: CACNA1C expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CACNA1C
+    expressed_as: fold
+- field: measure
+  stated: SCN5A expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SCN5A
+    expressed_as: fold
+- field: measure
+  stated: KCNJ2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCNJ2
+    expressed_as: fold
+- field: measure
+  stated: KCNH2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCNH2
+    expressed_as: fold
+- field: measure
+  stated: KCNQ1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCNQ1
+    expressed_as: fold
+- field: measure
+  stated: MYL7 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL7
+    expressed_as: fold
+- field: measure
+  stated: MYH6 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH6
+    expressed_as: fold
+- field: measure
+  stated: MYH7/MYH6 expression ratio
+  terms:
+  - measure:gene_expression_ratio
+  qualifiers:
+    gene: MYH7/MYH6
+- field: measure
+  stated: TNNI3 expression (RNA-seq)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNI3
+  note: RNA-seq heatmap; the method is on the item.
+- field: measure
+  stated: TNNT2 expression (RNA-seq)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNT2
+  note: RNA-seq heatmap; the method is on the item.
+- field: measure
+  stated: MYH7 expression (RNA-seq)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH7
+  note: RNA-seq heatmap; the method is on the item.
+- field: measure
+  stated: MYL7 expression (RNA-seq)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL7
+  note: RNA-seq heatmap; the method is on the item.
+- field: measure
+  stated: MLC2 expression (RNA-seq)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MLC2
+  note: RNA-seq heatmap; the method is on the item.
+- field: measure
+  stated: GJA1 expression (RNA-seq)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: GJA1
+  note: RNA-seq heatmap; the method is on the item.
+- field: measure
+  stated: CASQ2 expression (RNA-seq)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CASQ2
+  note: RNA-seq heatmap; the method is on the item.
+- field: measure
+  stated: CAMK2B expression (RNA-seq)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CAMK2B
+  note: RNA-seq heatmap; the method is on the item.
+- field: measure
+  stated: CAV3 expression (RNA-seq)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CAV3
+  note: RNA-seq heatmap; the method is on the item.
+- field: measure
+  stated: connexin-43 localisation
+  terms:
+  - measure:protein_subcellular_localisation
+  qualifiers:
+    protein: connexin-43
+- field: measure
+  stated: Cardiac septum development pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Cardiac septum development
+- field: measure
+  stated: Positive regulation of NF-kappaB transcription factor activity pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Positive regulation of NF-kappaB transcription factor activity
+- field: measure
+  stated: Heart morphogenesis pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Heart morphogenesis
+- field: measure
+  stated: Regulation of defense response pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Regulation of defense response
+- field: measure
+  stated: Positive regulation of leukocyte activation pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Positive regulation of leukocyte activation
+- field: measure
+  stated: Negative regulation of peptidase activity pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Negative regulation of peptidase activity
+- field: measure
+  stated: Immune response pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Immune response
+- field: measure
+  stated: Regulation of cellular component size pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Regulation of cellular component size
+- field: measure
+  stated: Positive regulation of lymphocyte activation pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Positive regulation of lymphocyte activation
+- field: measure
+  stated: Cellular response to molecule of bacterial origin pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Cellular response to molecule of bacterial origin
+- field: measure
+  stated: Vesicle-mediated transport pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Vesicle-mediated transport
+- field: measure
+  stated: Cellular response to lipopolysaccharide pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Cellular response to lipopolysaccharide
+- field: measure
+  stated: Positive regulation of defense response pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Positive regulation of defense response
+- field: measure
+  stated: Response to bacterium pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Response to bacterium
+- field: measure
+  stated: Cardiac chamber development pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Cardiac chamber development
+- field: measure
+  stated: Negative regulation of binding pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Negative regulation of binding
+- field: measure
+  stated: Response to light stimulus pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Response to light stimulus
+- field: measure
+  stated: Peptide secretion pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Peptide secretion
+- field: measure
+  stated: Cardiac chamber morphogenesis pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Cardiac chamber morphogenesis
+- field: measure
+  stated: Immune response-activating signal transduction pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Immune response-activating signal transduction
+- field: measure
+  stated: Cardiac ventricle development pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Cardiac ventricle development
+- field: measure
+  stated: Myeloid cell homeostasis pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Myeloid cell homeostasis
+- field: measure
+  stated: Positive regulation of immune effector process pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Positive regulation of immune effector process
+- field: measure
+  stated: Regulation of heart contraction pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Regulation of heart contraction
+- field: measure
+  stated: Protein glycosylation pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Protein glycosylation
+- field: measure
+  stated: Alpha-beta T cell activation pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Alpha-beta T cell activation
+- field: measure
+  stated: Negative regulation of neuron differentiation pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Negative regulation of neuron differentiation
+- field: measure
+  stated: Spermatogenesis pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Spermatogenesis
+- field: measure
+  stated: Covalent chromatin modification pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Covalent chromatin modification
+- field: measure
+  stated: Histone modification pathway activity (PGSEA)
+  terms:
+  - measure:pathway_score
+  qualifiers:
+    gene_set: Histone modification
+- field: measure
+  stated: differentially expressed genes (hierarchical clustering)
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: differentially expressed genes
+  note: A clustered heatmap of the DEGs across samples.
+- field: measure
+  stated: number of upregulated genes (Venn overlap)
+  terms:
+  - measure:differentially_expressed_gene_count
+  qualifiers:
+    regulation: upregulated
+    threshold: FDR<0.1 and fold-change > 2
+  note: The values hold both exclusive and shared counts of the Venn diagram, so the parent count, not the shared count.

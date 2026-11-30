@@ -1,0 +1,243 @@
+record: 2017_Pointon
+formula_library_version: 81
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # --- Fig. 1E: qRT-PCR fold change by the comparative Ct (DDCt) method, relative to adult left ventricle ---
+  F1E_gapdh.fold_change:
+    item: F1E_gapdh
+    group: mt
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor: {quote: Relative quantification of gene expression was performed using the DDCt relative quantitation method,
+      where: 'Materials and Methods, Gene expression analysis'}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: GAPDH Ct in the microtissues}
+      cr: {not_stated: true, kind: per sample, note: GAPDH (the endogenous control) Ct in the microtissues; the same gene as the target}
+      c0t: {not_stated: true, kind: per sample, note: GAPDH Ct in adult left ventricle}
+      c0r: {not_stated: true, kind: per sample, note: GAPDH Ct in adult left ventricle (endogenous control)}
+    aggregation: of means
+    note: GAPDH is both target and endogenous control, so by the stated method ct = cr and c0t = c0r and the fold change
+      is 1 by construction; Fig. 1E plots it as a measured fold change (values plotted only, no readings)
+  F1E_tnni3.fold_change:
+    item: F1E_tnni3
+    group: mt
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor: {quote: Relative quantification of gene expression was performed using the DDCt relative quantitation method,
+      where: 'Materials and Methods, Gene expression analysis'}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: TnnI3 Ct in the microtissues}
+      cr: {not_stated: true, kind: per sample, note: GAPDH Ct in the microtissues}
+      c0t: {not_stated: true, kind: per sample, note: TnnI3 Ct in adult left ventricle}
+      c0r: {not_stated: true, kind: per sample, note: GAPDH Ct in adult left ventricle}
+    aggregation: of means
+    note: values plotted only; no readings
+  F1E_pecam.fold_change:
+    item: F1E_pecam
+    group: mt
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor: {quote: Relative quantification of gene expression was performed using the DDCt relative quantitation method,
+      where: 'Materials and Methods, Gene expression analysis'}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: PECAM Ct in the microtissues}
+      cr: {not_stated: true, kind: per sample, note: GAPDH Ct in the microtissues}
+      c0t: {not_stated: true, kind: per sample, note: PECAM Ct in adult left ventricle}
+      c0r: {not_stated: true, kind: per sample, note: GAPDH Ct in adult left ventricle}
+    aggregation: of means
+    note: values plotted only; no readings
+  F1E_ddr.fold_change:
+    item: F1E_ddr
+    group: mt
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor: {quote: Relative quantification of gene expression was performed using the DDCt relative quantitation method,
+      where: 'Materials and Methods, Gene expression analysis'}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: DDR Ct in the microtissues}
+      cr: {not_stated: true, kind: per sample, note: GAPDH Ct in the microtissues}
+      c0t: {not_stated: true, kind: per sample, note: DDR Ct in adult left ventricle}
+      c0r: {not_stated: true, kind: per sample, note: GAPDH Ct in adult left ventricle}
+    aggregation: of means
+    note: values plotted only; no readings
+
+  # --- Fig. 5A: beat rate from peak count over the acquisition period ---
+  F5A_beatrate.br_pre:
+    item: F5A_beatrate
+    group: pre
+    formula: br = c/T
+    anchor: {quote: the number of contractions over a period of time (peak count), where: 'Results, Development of High-Throughput Measurements'}
+    library: {formula: ratio_def, vars: {r: br, a: c, b: T}}
+    inputs:
+      c: {not_stated: true, kind: per sample, note: peak count in the 400-image pre-measurement}
+      T: {printed: '10', unit: s, anchor: {quote: Untreated cardiac microtissues were imaged for approximately 10 s, where: 'Materials
+            and Methods, Time lapse imaging on ImageXpress'}, kind: constant}
+    output: F5A_beatrate.values.br_pre
+    aggregation: mean of per-sample
+    alternatives:
+    - {label: period from frames and frame rate, formula: br = c*f/N, note: 400 images at approximately 35 fps (about 11.4
+        s) rather than the rounded 10 s}
+    note: how beat rate is computed from the peak count is not stated beyond peaks over a period; counts per s to beats/min
+      is a factor of 60
+  F5A_beatrate.br_post:
+    item: F5A_beatrate
+    group: post
+    formula: br = c/T
+    anchor: {quote: the number of contractions over a period of time (peak count), where: 'Results, Development of High-Throughput Measurements'}
+    library: {formula: ratio_def, vars: {r: br, a: c, b: T}}
+    inputs:
+      c: {not_stated: true, kind: per sample, note: peak count in the 400-image post-measurement}
+      T: {printed: '10', unit: s, anchor: {quote: Untreated cardiac microtissues were imaged for approximately 10 s, where: 'Materials
+            and Methods, Time lapse imaging on ImageXpress'}, kind: constant, note: the post-measurement is a second set
+          of 400 images; its duration is taken as the pre-measurement's}
+    output: F5A_beatrate.values.br_post
+    aggregation: mean of per-sample
+    alternatives:
+    - {label: period from frames and frame rate, formula: br = c*f/N, note: 400 images at approximately 35 fps (about 11.4
+        s) rather than the rounded 10 s}
+
+  # --- Fig. 7: sensitivity and specificity at the 50 uM threshold ---
+  F7_sensitivity.sensitivity:
+    item: F7_sensitivity
+    formula: s = tp/(tp + fn)
+    anchor: {quote: the sensitivity (ability to detect true positive compounds) of this approach is 80%, where: 'Results,
+        Time Lapse Imaging Can Detect Changes'}
+    library: {formula: part_of_whole, vars: {f: s, a: tp, b: fn}}
+    inputs:
+      tp: {not_stated: true, kind: constant, note: inotropes with a peak count IC50/EC50 at or below 50 uM}
+      fn: {not_stated: true, kind: constant, note: inotropes above 50 uM or not detected}
+    output: F7_sensitivity.values.sens_results
+  F7_specificity.specificity:
+    item: F7_specificity
+    formula: s = tn/(tn + fp)
+    anchor: {quote: whereas the specificity (ability to detect true negative compounds) of this approach is 91%, where: 'Results,
+        Time Lapse Imaging Can Detect Changes'}
+    library: {formula: part_of_whole, vars: {f: s, a: tn, b: fp}}
+    inputs:
+      tn: {not_stated: true, kind: constant, note: non-inotropes above 50 uM or not detected}
+      fp: {not_stated: true, kind: constant, note: non-inotropes at or below 50 uM}
+    output: F7_specificity.values.spec_results
+
+  # --- Fig. 8D: therapeutic index and the count of the panel by TI category ---
+  F8D_ti30.ti:
+    item: F8D_ti30
+    formula: ti = x/c
+    anchor: {quote: Therapeutic index (TI) was calculating by dividing the obtained IC50 or EC50 by each compound Cmax concentration,
+      where: 'Materials and Methods, Data analysis'}
+    library: {formula: ratio_def, vars: {r: ti, a: x, b: c}}
+    inputs:
+      x: {item: ST2_peak_count, kind: per sample, note: peak count geometric mean IC50/EC50 of each compound}
+      c: {not_stated: true, kind: per sample, note: total Cmax of each compound; printed in the Cmax column of Supplementary
+          Table S2 but not in the record (flagged back to the record reader)}
+    note: per-compound TI values are plotted only (Fig. 8D); the record holds the category counts, which follow from
+      thresholds on TI, not from a closed-form formula
+  F8D_ti30.remaining:
+    item: F8D_ti30
+    formula: r = N - a - b
+    anchor: {quote: The remaining 4 compounds not predicted at therapeutically relevant concentrations, where: 'Results, Translation
+        of Findings'}
+    library: {formula: sum_of_three_parts, vars: {t: N, a: a, b: b, c: r}}
+    inputs:
+      N: {value: F8D_ti30.values.panel, kind: constant}
+      a: {value: F8D_ti30.values.detected_ti30, kind: constant}
+      b: {value: F8D_ti30.values.detected_ti100, kind: constant}
+    output: F8D_ti30.values.not_detected
+
+  # --- potencies from concentration-effect curve fits (not closed-form) ---
+  F2E_dobutamine.ec50:
+    item: F2E_dobutamine
+    formula: not stated
+    anchor: not stated
+    no_formula: EC50 from a concentration-effect curve fit (fitting method not stated for the IonOptix curves); a fit,
+      not closed-form algebra
+    output: F2E_dobutamine.values.ec50
+  F2F_verapamil.ic50:
+    item: F2F_verapamil
+    formula: not stated
+    anchor: not stated
+    no_formula: IC50 from a concentration-effect curve fit (fitting method not stated for the IonOptix curves); a fit,
+      not closed-form algebra
+    output: F2F_verapamil.values.ic50
+  F6_verapamil_ic50.ic50:
+    item: F6_verapamil_ic50
+    formula: not stated
+    anchor: {quote: determines an optimal fit using a 4 parameter logistics function, where: 'Materials and Methods, Data
+        analysis'}
+    no_formula: IC50 from a 4-parameter logistic fit (Screener 12, outliers excluded by its algorithm), then the geometric
+      mean of four fits; a fit is not closed-form algebra and the per-occasion IC50s are not printed
+    output: F6_verapamil_ic50.values.ic50
+  F6_quinidine_ic50.ic50:
+    item: F6_quinidine_ic50
+    formula: not stated
+    anchor: {quote: determines an optimal fit using a 4 parameter logistics function, where: 'Materials and Methods, Data
+        analysis'}
+    no_formula: IC50 from a 4-parameter logistic fit (Screener 12), then the geometric mean of four fits; a fit is not
+      closed-form algebra and the per-occasion IC50s are not printed
+    output: F6_quinidine_ic50.values.ic50
+  F6_dobutamine_ec50.ec50:
+    item: F6_dobutamine_ec50
+    formula: not stated
+    anchor: {quote: determines an optimal fit using a 4 parameter logistics function, where: 'Materials and Methods, Data
+        analysis'}
+    no_formula: EC50 from a 4-parameter logistic fit (Screener 12), then the geometric mean of four fits; a fit is not
+      closed-form algebra and the per-occasion EC50s are not printed
+    output: F6_dobutamine_ec50.values.ec50
+  F6_milrinone_ec50.ec50:
+    item: F6_milrinone_ec50
+    formula: not stated
+    anchor: {quote: determines an optimal fit using a 4 parameter logistics function, where: 'Materials and Methods, Data
+        analysis'}
+    no_formula: EC50 from a 4-parameter logistic fit (Screener 12), then the geometric mean of four fits; a fit is not
+      closed-form algebra and the per-occasion EC50s are not printed
+    output: F6_milrinone_ec50.values.ec50
+  F8C_blebbistatin.ic50:
+    item: F8C_blebbistatin
+    formula: not stated
+    anchor: {quote: determines an optimal fit using a 4 parameter logistics function, where: 'Materials and Methods, Data
+        analysis'}
+    no_formula: IC50 from a 4-parameter logistic fit (Screener 12); a fit, not closed-form algebra
+    output: F8C_blebbistatin.values.ic50
+  ST2_peak_count.ic50:
+    item: ST2_peak_count
+    formula: not stated
+    anchor: {quote: determines an optimal fit using a 4 parameter logistics function, where: 'Materials and Methods, Data
+        analysis'}
+    no_formula: per-compound IC50/EC50 from 4-parameter logistic fits (Screener 12), then the geometric mean of four
+      fits; a fit is not closed-form algebra and the per-occasion values are not printed
+  ST3_peak_count.ic50:
+    item: ST3_peak_count
+    formula: not stated
+    anchor: {quote: determines an optimal fit using a 4 parameter logistics function, where: 'Materials and Methods, Data
+        analysis'}
+    no_formula: per-compound IC50/EC50 from 4-parameter logistic fits (Screener 12), then the geometric mean of four
+      fits; a fit is not closed-form algebra and the per-occasion values are not printed
+assumptions:
+  F1E_gapdh.fold_change:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F1E_tnni3.fold_change:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F1E_pecam.fold_change:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F1E_ddr.fold_change:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+bounds:
+- {item: F7_sensitivity, value: F7_sensitivity.values.sens_results, formula: fraction_bounds}
+- {item: F7_sensitivity, value: F7_sensitivity.values.sens_abstract, formula: fraction_bounds}
+- {item: F7_sensitivity, value: F7_sensitivity.values.sens_discussion, formula: fraction_bounds}
+- {item: F7_specificity, value: F7_specificity.values.spec_results, formula: fraction_bounds}
+- {item: F7_specificity, value: F7_specificity.values.spec_abstract, formula: fraction_bounds}
+- {item: F7_specificity, value: F7_specificity.values.spec_discussion, formula: fraction_bounds}

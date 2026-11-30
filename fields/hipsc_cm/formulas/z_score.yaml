@@ -1,0 +1,44 @@
+# Written by code from changes.yaml (version 55); never edited.
+formula: z_score
+kind: derived
+statement: 'A standard (Z) score is a value''s difference from a mean divided by a standard deviation: z = (x - m)/sd.'
+equations:
+- z = (x - m)/sd
+variables:
+  z: dimensionless
+  x: D
+  m: D
+  sd: D
+  dx: D
+assumes:
+- dx = x - m
+uses:
+- formula: difference_from_reference
+  subs:
+    d: dx
+    x: x
+    x0: m
+- formula: ratio_def
+  subs:
+    r: z
+    a: dx
+    b: sd
+does_not_apply: a difference divided by the SEM or by the mean, or a min-max scaled value
+tests:
+- given:
+    x: 7.0
+    m: 5.0
+    sd: 2.0
+  expect:
+    z: 1.0
+- given:
+    x: 2.0
+    m: 5.0
+    sd: 1.5
+  expect:
+    z: -2.0
+- given:
+    x: 7.0
+    m: 5.0
+    sd: 2.0
+  does_not_apply: 'dividing by the mean: (7 - 5)/5 = 0.4, not 1'

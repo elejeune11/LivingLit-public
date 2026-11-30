@@ -1,0 +1,44 @@
+# Written by code from changes.yaml (version 111); never edited.
+formula: capacitance_from_sweep_current
+kind: derived
+statement: For a capacitor charged by a potential swept linearly at rate s (V = s*t), the charging current is constant and
+  the capacitance is the current divided by the sweep rate, C = I/s (the double-layer capacitance from a voltammogram).
+equations:
+- C = I/s
+variables:
+  C: capacitance
+  I: current
+  s: voltage/time
+  Q: charge
+  V: voltage
+  t: time
+assumes:
+- V = s*t
+uses:
+- formula: capacitance_def
+  subs:
+    C: C
+    Q: Q
+    V: V
+- formula: current_def
+  subs:
+    I: I
+    Q: Q
+    t: t
+does_not_apply: a current with a Faradaic (redox) part, a capacitance that varies with potential, or the half anodic-cathodic
+  difference (Ia - Ic)/(2*s) taken as I
+tests:
+- given:
+    I: 2.0
+    s: 4.0
+  expect:
+    C: 0.5
+- given:
+    I: 0.003
+    s: 0.005
+  expect:
+    C: 0.6
+- given:
+    I: 2.0
+    s: 4.0
+  does_not_apply: 'a Faradaic current of 1 included in I: the double-layer capacitance is 0.25, not 0.5'

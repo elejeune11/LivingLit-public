@@ -1,0 +1,119 @@
+record: 2017_Wanjare
+vocabulary_version: 193
+agent: {model: llm, instructions: terms_v4}
+edits:
+- add_synonym: {id: platform:culture_2d, text: tissue culture dishes, anchor: when cultured on tissue culture dishes}
+- add_synonym: {id: preparation:rna_extract, text: purified RNA, anchor: cDNA synthesized from purified RNA}
+- add_synonym: {id: preparation:intact_tissue, text: cell-seeded scaffolds, anchor: the cell-seeded scaffolds were positioned between a pair of carbon electrodes}
+- add_synonym: {id: purification:metabolic_selection, text: RPMI 1640 lacking D-glucose, anchor: the differentiating cells were grown in RPMI 1640 lacking D-glucose}
+- add_term:
+    field: dissociation_reagent
+    id: dissociation_reagent:hyqtase
+    label: HyQtase
+    definition: A commercial (HyClone) enzyme solution with proteolytic and collagenolytic activity used to detach and dissociate cells.
+    scope: The HyQtase product; an Accutase-like solution from another supplier, kept apart from Accutase, Accumax, trypsin, trypsin-EDTA, TrypLE and collagenase.
+    synonyms: [{text: HyQtase, anchor: 'After differentiation, iECs were dissociated with HyQtase'}]
+- adopt_own:
+    field: cell_line
+    id: cell_line:p356
+    label: P356
+    definition: A human iPSC line reprogrammed from healthy peripheral blood mononuclear cells with Sendai virus, provided by J. Knowles (Stanford).
+    scope: The P356 line of the Wanjare 2017 study (Knowles lab, Stanford); a distinct line from every other named or unnamed line in the field.
+    lookup: "Searched the pinned Cellosaurus for 'P356', 'SCVI-356' and 'Knowles': no matching accession (only SP3560, an unrelated line)."
+    synonyms: [{text: P356, anchor: The human iPSC line (P356 provided by Dr Joshua Knowles, MD, PhD)}]
+- add_synonym: {id: measure:pore_size, text: pore diameter, anchor: evidence.T1_pore.anchor}
+- add_synonym: {id: measure:sarcomere_length, text: sarcomeric length, anchor: did not appear to have a significant effect on the sarcomeric length, in comparison to scaffolds seeded with iCMs alone}
+- add_synonym: {id: measure:contraction_frequency, text: periodicity of contraction, anchor: the histograms depicted the periodicity of contraction to be 27 ± 8 beats per min and 9 ± 1 beats per min}
+- add_synonym: {id: measure:marker_positive_cells, text: purity, anchor: we next generated iCMs and iECs with >80% purity, based on immunofluorescence staining}
+- add_term:
+    field: measure
+    id: measure:ultimate_tensile_strength
+    label: ultimate tensile strength
+    parent: null
+    dimension: stress
+    definition: The highest tensile stress a specimen bears in a uniaxial tensile test before it breaks.
+    scope: The peak stress at failure of a passive specimen; not the slope of the stress-strain curve (elastic modulus), not the strain at failure (elongation at break), not the force a suture holds (suture retention strength) and not active contractile stress.
+    qualifiers: {specimen: {dimension: text}, axis: {dimension: text}}
+    synonyms: [{text: maximum tensile stress, anchor: Maximum tensile stress (MPa)}]
+- add_term:
+    field: measure
+    id: measure:elongation_at_break
+    label: elongation at break
+    parent: null
+    dimension: dimensionless
+    definition: The strain (extension over initial length) of a specimen at the moment it breaks in a uniaxial tensile test.
+    scope: Strain at failure of a passive specimen; not the peak stress (ultimate tensile strength), not the stiffness (elastic modulus), not tissue or actuator strain during contraction (myocardial strain, maximum actuator strain).
+    qualifiers: {specimen: {dimension: text}, axis: {dimension: text}}
+    synonyms: [{text: elongation at break, anchor: 'Elongation at break (%) 426.3 ± 44.0 (n = 3) 82.2 ± 6.4 (n = 3)'}]
+- standing_key:
+    measure: measure:ultimate_tensile_strength
+    value: {must_match: [substrate, platform@1, preparation, measure.specimen, measure.axis], may_vary: []}
+    direction: {must_match: [contrast], may_vary: [substrate]}
+- standing_key:
+    measure: measure:elongation_at_break
+    value: {must_match: [substrate, platform@1, preparation, measure.specimen, measure.axis], may_vary: []}
+    direction: {must_match: [contrast], may_vary: [substrate]}
+mappings:
+- field: platform
+  stated: electrospun microfibrous scaffold
+  terms: [platform:electrospun_fibrous_scaffold]
+  note: Same thing as the existing term; no synonym added because the paper never prints this exact phrase (it prints "electrospun microfibrous polycaprolactone scaffolds"), and "microfibrous scaffold" alone would be broader (bioprinted microfibrous scaffolds exist). Fibre orientation and diameter stay as the groups' qualifiers.
+- field: preparation
+  stated: acellular
+  terms: [preparation:material_specimen]
+  note: The cell-free PCL scaffolds characterised for pore size, porosity and tensile properties; hydration state not stated, so the parent, not a hydrated/dried child. No synonym, as the bare adjective "acellular" is too generic.
+- field: dissociation_reagent
+  stated: 0.05% trypsin–EDTA
+  terms: [dissociation_reagent:trypsin_edta]
+  qualifiers: {concentration: 0.05%}
+- field: measurement_medium
+  stated: RPMI 1640
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: RPMI 1640}
+  note: Scaffolds were submerged in RPMI 1640 culture medium for contractility recording.
+- field: measure
+  stated: angle of orientation of microfibers
+  terms: [measure:mean_orientation_angle]
+  qualifiers: {structure: microfibers, reference_axis: horizontal axis}
+- field: measure
+  stated: yield of CD31+ iECs
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD31}
+  note: Percentage of CD31-positive cells by flow cytometry ("yield" here is purity, not cells per input).
+- field: measure
+  stated: angle of iCM alignment
+  terms: [measure:mean_orientation_angle]
+  qualifiers: {structure: iCMs, reference_axis: microfibers}
+- field: measure
+  stated: distribution of iCM angle of alignment
+  terms: [measure:orientation_distribution]
+  qualifiers: {structure: iCMs}
+- field: measure
+  stated: punctate connexin-43 expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: connexin-43}
+- field: measure
+  stated: MYH7 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold, normalised_to: GAPDH}
+- field: measure
+  stated: TNNT2 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT2, expressed_as: fold, normalised_to: GAPDH}
+- field: measure
+  stated: MYH6 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold, normalised_to: GAPDH}
+- field: measure
+  stated: CASQ2 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2, expressed_as: fold, normalised_to: GAPDH}
+- field: measure
+  stated: spontaneous contraction
+  terms: [measure:beating_presence]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: contraction upon electrical stimulation
+  terms: [measure:beating_presence]
+  qualifiers: {mode: electrical stimulation}
+  note: Whether iCMs contracted at all under 1 Hz stimulation (they did not with iECs); not one-to-one entrainment, so not entrainment to pacing.

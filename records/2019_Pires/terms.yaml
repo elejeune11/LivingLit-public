@@ -1,0 +1,177 @@
+record: 2019_Pires
+vocabulary_version: 270
+agent: {model: llm, instructions: terms_v4}
+edits:
+  # ---------------------------------------------------------------- synonyms on existing terms
+  - add_synonym:
+      id: CHEBI:529996
+      text: CytoD
+      anchor: "cytochalasin D (CytoD) to induce filamentous actin depolymerization"
+  - add_synonym:
+      id: preparation:dissociated_cells
+      text: cells in suspension
+      anchor: "adherent cells in suspension that enables us to determine the"
+  - add_synonym:
+      id: platform:culture_2d
+      text: Willco-dishes
+      anchor: "Cells seeded onto Geltrex-coated 40 mm Willco-dishes (Wilcowells)"
+  - add_synonym:
+      id: measure:cell_area
+      text: projected cell area
+      anchor: "a mean projected cell area of 268.7 ± 12.7 µm2"
+  - add_synonym:
+      id: measure:cell_volume
+      text: intracellular volume
+      anchor: "we estimate an intracellular volume in the range of 2.0–17.0 pL"
+  - add_synonym:
+      id: measure:contraction_motion_amplitude
+      text: motion signal amplitude
+      anchor: "led to a noticeable decrease in motion signal amplitude"
+  - add_synonym:
+      id: measure:twitch_width_at_level
+      text: contraction pulse duration
+      anchor: "contraction pulse duration of beating CMs at increasing CytoD concentrations"
+  # ---------------------------------------------------------------- qualifiers
+  - add_qualifier: {id: CL:0000746, name: origin, dimension: text}
+  # ---------------------------------------------------------------- adopted ids
+  - adopt:
+      field: cell_types
+      id: CL:0000836
+      label: promyelocyte
+      lookup: "searched CL for 'promyelocyte', 'myeloid leukocyte' and 'HL-60' (a promyelocytic leukemia line, Cellosaurus CVCL_0002); CL has no leukemia-blast or cell-line class, so the nearest normal cell type is used"
+  # ---------------------------------------------------------------- new measure terms
+  - add_term:
+      field: measure
+      id: measure:cell_deformation
+      label: cell deformation in flow
+      parent: null
+      dimension: dimensionless
+      definition: "Deformation of a single cell pushed through a narrow channel by hydrodynamic stress, given as one minus the circularity of its contour (D = 1 − 2√(πA)/P)."
+      scope: "Shape change of a cell under flow stress in a deformability cytometer; the circularity of a cell at rest is cell circularity index, its roundness is cell roundness index, and its stiffness derived from deformation is cell elastic modulus."
+      synonyms:
+        - {text: cell deformation, anchor: "we observe changes in cell deformation in concentrations as low as 10 nM"}
+  - add_term:
+      field: measure
+      id: measure:differential_cell_deformation
+      label: differential cell deformation
+      parent: measure:cell_deformation
+      dimension: dimensionless
+      definition: "Cell deformation in the channel minus the sample's initial mean deformation of cells at rest in the reservoir before the measurement."
+      synonyms:
+        - {text: differential deformation, anchor: "For dose–response assays, the differential deformation was"}
+  - add_term:
+      field: measure
+      id: measure:particle_count
+      label: detected particle count
+      parent: null
+      dimension: dimensionless
+      definition: "Number of objects (cells and debris together, or those left after a gate) detected in a flow-based measurement of a sample."
+      scope: "Objects counted by a flow or deformability cytometer, before or after gating on size or a dye; cells counted as marker-positive go to marker-positive cell count, cells per image field to cells per field of view, and cells per volume of suspension to cells per volume of a cell suspension."
+  - add_term:
+      field: measure
+      id: measure:inter_method_deviation
+      label: deviation between two measurement methods
+      parent: null
+      dimension: dimensionless
+      qualifiers: {of_measure: {dimension: text}, methods: {dimension: text}}
+      definition: "Difference between the values of one stated measure (qualifier of_measure) obtained by two measurement methods (qualifier methods) on the same conditions."
+      scope: "Agreement of two experimental methods on one quantity; deviation of a computational model from a measurement is deviation of a model prediction from measurement, and agreement of expression levels with a reference is expression level agreement."
+  # ---------------------------------------------------------------- standing keys for the new measures
+  - standing_key:
+      measure: measure:cell_deformation
+      value: {must_match: [platform@1, preparation, measurement_medium, temperature, method, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:differential_cell_deformation
+      value: {must_match: [platform@1, preparation, measurement_medium, temperature, method, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:particle_count
+      value: {must_match: [platform@1, preparation, method, treatment], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:inter_method_deviation
+      value: {must_match: [preparation, measure.of_measure, measure.methods, treatment], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.of_measure, measure.methods], may_vary: [cell_line, day_of_measurement]}
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: cm_medium
+    stated: maintenance medium
+    terms: [cm_medium:icell_maintenance_medium]
+    note: "Methods: the iCell Cardiomyocytes2 vials were plated in the manufacturer's plating medium, 'exchanged by the manufacturer's maintenance medium'. No synonym: 'maintenance medium' alone is broader than the iCell product."
+  - field: measurement_medium
+    stated: maintenance medium
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: "manufacturer's (iCell) maintenance medium"}
+    note: "AFM: 'Measurements were subsequently carried out at room temperature in maintenance medium.'"
+  - field: measurement_medium
+    stated: MC-PBS buffer
+    terms: [measurement_medium:pbs]
+    qualifiers: {additive: "0.6% (w/v) methyl cellulose; PBS without Ca2+ and Mg2+"}
+    note: "Methods: 'MC-PBS buffer consisting of PBS (without Ca2+ and Mg2+) containing 0.6% (w/v) methyl cellulose'. Differs from PBS only by an additive (question 4)."
+  - field: measurement_calcium_mM
+    stated: without Ca2+
+    flag:
+      kind: not a context
+      note: "A quantity field holds a word, not a number or a declared state. The buffer is PBS 'without Ca2+ and Mg2+'; the reader should write the printed number or the state 'none'."
+  - field: preparation
+    stated: adherent
+    terms: [preparation:live_cells]
+    note: "Adherent cultured cells probed live (AFM; cited AFM reports). No synonym: 'adherent' alone could also describe fixed adherent cells."
+  - field: preparation
+    stated: monolayer
+    terms: [preparation:live_cells]
+    note: "Contractility videos of live beating monolayers. No synonym: 'monolayer' alone is also used for fixed monolayers."
+  - field: platform
+    stated: 40 mm Willco-dishes
+    terms: [platform:culture_2d]
+    qualifiers: {format: "40 mm Willco-dish (glass-bottom dish)"}
+  - field: cell_types
+    stated: primary CMs
+    terms: [CL:0000746]
+    qualifiers: {origin: primary (native) cardiomyocytes}
+    note: "Literature group (AFM of primary CMs [24,39]); species not stated. CL has no primary vs stem-cell-derived distinction, so the origin is a qualifier."
+  - field: cell_types
+    stated: HL60 cells
+    terms: [CL:0000836]
+    no_ontology_term: "HL-60 promyelocytic leukemia cells; CL has no leukemia-blast class, promyelocyte is the nearest"
+    split: [{words: HL60, field: cell_line}]
+    note: "HL-60 is a cell line (Cellosaurus CVCL_0002, 'HL-60'); the line belongs in cell_line for the literature group."
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: particle count
+    terms: [measure:particle_count]
+  - field: measure
+    stated: deformation
+    terms: [measure:cell_deformation]
+    note: "RT-DC deformation D = 1 − 2√(πA)/P. No synonym: 'deformation' alone is used for tissues and matrices."
+  - field: measure
+    stated: apparent Young's modulus
+    terms: [measure:cell_elastic_modulus]
+    note: "Young's modulus of single hiPSC-CMs, from RT-DC (analytical model) or AFM (cited); the method stays in the item's method, which the key requires. No synonym: 'apparent Young's modulus' is also used for tissues."
+  - field: measure
+    stated: standard deviation of Young's modulus
+    terms: [measure:cell_to_cell_variability]
+    qualifiers: {of_measure: "Young's modulus", statistic: standard deviation}
+  - field: measure
+    stated: EC50 of CytoD on deformation
+    terms: [measure:ec50]
+    qualifiers: {compound: cytochalasin D, response: cell deformation}
+  - field: measure
+    stated: deviation between AFM and RT-DC Young's modulus
+    terms: [measure:inter_method_deviation]
+    qualifiers: {of_measure: "Young's modulus", methods: AFM vs RT-DC}
+  - field: measure
+    stated: motion signal
+    terms: [measure:contraction_motion_trace]
+    qualifiers: {metric: frame difference (mean pixel-intensity difference of consecutive frames)}
+    note: "No synonym: 'motion signal' alone could name the amplitude as well as the trace."
+  - field: measure
+    stated: motion signal amplitude
+    terms: [measure:contraction_motion_amplitude]
+    qualifiers: {metric: frame difference (mean pixel-intensity difference of consecutive frames)}
+  - field: measure
+    stated: contraction pulse duration
+    terms: [measure:twitch_width_at_level]
+    qualifiers: {level: 5% amplitude}
+    note: "'time taken between 5% amplitude of the contraction and relaxation peaks': rising to falling crossing of a level, i.e. a width at a level."

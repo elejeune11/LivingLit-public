@@ -1,0 +1,206 @@
+record: 2016_Vaidyanathan
+formula_library_version: 77
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  # ---------------------------------------------------------------- percentages (counts of a total)
+  F2_ventricular.pct:
+    item: F2_ventricular
+    group: k_05
+    formula: "p = n/N"
+    anchor: {quote: "identified 17 of the 18 cells recorded (95%) as ventricular like", where: Results}
+    library: {formula: ratio_def, vars: {r: p, a: n, b: N}}
+    inputs:
+      n: {value: F2_ventricular.values.count, kind: constant}
+      N: {printed: "18", unit: cells, anchor: {quote: "identified 17 of the 18 cells recorded", where: Results}, kind: constant}
+    output: F2_ventricular.values.pct
+  F5_brdu.pct_b_kir:
+    item: F5_brdu
+    group: b_kir
+    formula: "p = n/N"
+    anchor: {quote: "31% (525 of 1,692 cells) of the nuclei were positive for BrdU", where: Results}
+    library: {formula: ratio_def, vars: {r: p, a: n, b: N}}
+    inputs:
+      n: {value: F5_brdu.values.count_kir, kind: constant}
+      N: {printed: "1,692", unit: cells, anchor: {quote: "31% (525 of 1,692 cells)", where: Results}, kind: constant}
+    output: F5_brdu.values.pct_kir
+  F5_brdu.pct_b_ctrl:
+    item: F5_brdu
+    group: b_ctrl
+    formula: "p = n/N"
+    anchor: {quote: "compared with 5% (93 of 1,785 cells) of the viral control-infected iPS-CMs", where: Results}
+    library: {formula: ratio_def, vars: {r: p, a: n, b: N}}
+    inputs:
+      n: {value: F5_brdu.values.count_ctrl, kind: constant}
+      N: {printed: "1,785", unit: cells, anchor: {quote: "5% (93 of 1,785 cells)", where: Results}, kind: constant}
+    output: F5_brdu.values.pct_ctrl
+  # ---------------------------------------------------------------- fold changes of capacitance
+  F4a_cap_kir_vs_cap_wt.fold:
+    item: F4a_cap_kir_vs_cap_wt
+    formula: "r = Ck/Cw"
+    anchor: {quote: "approximately three times that of iPS-CMs infected with WT-CAV3", where: Results}
+    library: {formula: ratio_def, vars: {r: r, a: Ck, b: Cw}}
+    inputs:
+      Ck: {value: F4a_cap_kir_vs_cap_wt.values.cap_kir, part: mean, kind: per sample}
+      Cw: {value: F4a_cap_kir_vs_cap_wt.values.cap_cap_wt, part: mean, kind: per sample}
+    output: F4a_cap_kir_vs_cap_wt.values.fold
+  F4a_cap_kir_vs_cap_f97c.fold:
+    item: F4a_cap_kir_vs_cap_f97c
+    formula: "r = Ck/Cf"
+    anchor: {quote: "approximately three times that of iPS-CMs infected", where: Results}
+    library: {formula: ratio_def, vars: {r: r, a: Ck, b: Cf}}
+    inputs:
+      Ck: {value: F4a_cap_kir_vs_cap_f97c.values.cap_kir, part: mean, kind: per sample}
+      Cf: {value: F4a_cap_kir_vs_cap_f97c.values.cap_cap_f97c, part: mean, kind: per sample}
+    output: F4a_cap_kir_vs_cap_f97c.values.fold
+  F4a_cap_kir_vs_cap_unin.fold:
+    item: F4a_cap_kir_vs_cap_unin
+    formula: "r = Ck/Cu"
+    anchor: {quote: "approximately three times that of iPS-CMs infected with WT-CAV3", where: Results}
+    library: {formula: ratio_def, vars: {r: r, a: Ck, b: Cu}}
+    inputs:
+      Ck: {value: F4a_cap_kir_vs_cap_unin.values.cap_kir, part: mean, kind: per sample}
+      Cu: {value: F4a_cap_kir_vs_cap_unin.values.cap_cap_unin, part: mean, kind: per sample}
+    output: F4a_cap_kir_vs_cap_unin.values.fold
+  F4a_cap_vs_previous.fold:
+    item: F4a_cap_vs_previous
+    formula: "r = Ck/Cp"
+    anchor: {quote: "showed a nearly twofold increase in cell capacitance values compared with previous reports for iPS-CMs (18)", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: Ck, b: Cp}}
+    inputs:
+      Ck: {value: F4a_capacitance.values.cap_cap_kir, part: mean, kind: per sample}
+      Cp: {by_reference: {citation: c18, anchor: {quote: "compared with previous reports for iPS-CMs (18)", where: Discussion}}, kind: not stated}
+    output: F4a_cap_vs_previous.values.fold
+  # ---------------------------------------------------------------- fold changes with an input not printed
+  F1_ik1_vs_prev.fold:
+    item: F1_ik1_vs_prev
+    formula: "r = Je/Jp"
+    anchor: {quote: "IK1-enhanced iPS-CMs density at depolarized voltages was increased approximately fivefold", where: Results}
+    library: {formula: ratio_def, vars: {r: r, a: Je, b: Jp}}
+    inputs:
+      Je: {not_stated: true, kind: per sample, note: "the voltage(s) meant by 'depolarized voltages' are not stated; the printed outward peak at −50 mV (F1_ik1_density.values.peak_outward) is one candidate"}
+      Jp: {by_reference: {citation: c18, anchor: {quote: "When compared with previous reports of endogenous IK1 in iCell cardiomyocytes (18)", where: Results}}, kind: not stated}
+    output: F1_ik1_vs_prev.values.fold
+  F3_amplitude_05.fold:
+    item: F3_amplitude_05
+    formula: "r = Ak/Ac"
+    anchor: {quote: "There was approximately a twofold increase in the peak calcium transient amplitude of IK1-enhanced iPS-CM compared with control", where: Results}
+    library: {formula: ratio_def, vars: {r: r, a: Ak, b: Ac}}
+    inputs:
+      Ak: {not_stated: true, kind: per sample, note: "group means shown only in Fig. 3B (middle); no readings"}
+      Ac: {not_stated: true, kind: per sample, note: "group means shown only in Fig. 3B (middle); no readings"}
+    output: F3_amplitude_05.values.fold
+  F3_amplitude_1.fold:
+    item: F3_amplitude_1
+    formula: "r = Ak/Ac"
+    anchor: {quote: "There was approximately a twofold increase in the peak calcium transient amplitude of IK1-enhanced iPS-CM compared with control", where: Results}
+    library: {formula: ratio_def, vars: {r: r, a: Ak, b: Ac}}
+    inputs:
+      Ak: {not_stated: true, kind: per sample, note: "group means shown only in Fig. 3B (middle); no readings"}
+      Ac: {not_stated: true, kind: per sample, note: "group means shown only in Fig. 3B (middle); no readings"}
+    output: F3_amplitude_1.values.fold
+  F6_inap_kir.fold:
+    item: F6_inap_kir
+    formula: "r = Ik/Iw"
+    anchor: {quote: "in IK1-enhanced iPS-CMs, INa-P increased twofold compared with iPS-CMs", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: Ik, b: Iw}}
+    inputs:
+      Ik: {not_stated: true, kind: per sample, note: "peak INa density shown only in Fig. 6B; no readings; the voltage compared is not stated"}
+      Iw: {not_stated: true, kind: per sample, note: "peak INa density shown only in Fig. 6B; no readings"}
+    output: F6_inap_kir.values.fold
+  # ---------------------------------------------------------------- per-cell quantities built from recordings
+  F1_ik1_density.peak_inward:
+    item: F1_ik1_density
+    group: enh
+    formula: "J = I/C"
+    anchor: {quote: "The peak inward current density at", where: Results}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: C}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "barium-sensitive current at −120 mV per cell; not printed"}
+      C: {not_stated: true, kind: per sample, note: "each cell's whole cell capacitance; not printed for these cells"}
+    output: F1_ik1_density.values.peak_inward
+    aggregation: not stated
+    note: "density in pA/pF is current divided by membrane capacitance; the paper names the measure (current density, pA/pF) but does not state the division"
+  F1_ik1_density.peak_outward:
+    item: F1_ik1_density
+    group: enh
+    formula: "J = I/C"
+    anchor: {quote: "6.9 pA/pF and peak outward current density at", where: Results}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: C}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "barium-sensitive current at −50 mV per cell; not printed"}
+      C: {not_stated: true, kind: per sample, note: "each cell's whole cell capacitance; not printed for these cells"}
+    output: F1_ik1_density.values.peak_outward
+    aggregation: not stated
+    note: "density in pA/pF is current divided by membrane capacitance; the division is not stated"
+  F6_inal_ratio.ratio:
+    item: F6_inal_ratio
+    formula: "r = IL/IP"
+    anchor: {quote: "INa-L is reported as the ratio of average current between 600 and 700 ms to the INa-P", where: Methods}
+    library: {formula: ratio_def, vars: {r: r, a: IL, b: IP}}
+    inputs:
+      IL: {not_stated: true, kind: per sample, note: "mean current between 600 and 700 ms per cell; not printed"}
+      IP: {not_stated: true, kind: per sample, note: "peak INa per cell; not printed"}
+    output_unit: "%"
+    aggregation: not stated
+    note: "group values shown only in Fig. 6D (% late/peak sodium); no printed value to rebuild"
+  F4a_capacitance.capacitance_cap_kir:
+    item: F4a_capacitance
+    group: cap_kir
+    formula: "C = Q/V"
+    anchor: {quote: "Whole cell capacitance was calculated by integrating the area under the capacitive transient and dividing this value by the step pulse (5 mV)", where: Methods}
+    library: {formula: capacitance_def, vars: {C: C, Q: Q, V: V}}
+    inputs:
+      Q: {not_stated: true, kind: per sample, note: "integral of the capacitive transient per cell; not printed"}
+      V: {printed: "5 mV", unit: mV, anchor: {quote: "dividing this value by the step pulse (5 mV)", where: Methods}, kind: constant}
+    output: F4a_capacitance.values.cap_cap_kir
+    aggregation: not stated
+  F4a_capacitance.capacitance_cap_wt:
+    item: F4a_capacitance
+    group: cap_wt
+    formula: "C = Q/V"
+    anchor: {quote: "Whole cell capacitance was calculated by integrating the area under the capacitive transient and dividing this value by the step pulse (5 mV)", where: Methods}
+    library: {formula: capacitance_def, vars: {C: C, Q: Q, V: V}}
+    inputs:
+      Q: {not_stated: true, kind: per sample, note: "integral of the capacitive transient per cell; not printed"}
+      V: {printed: "5 mV", unit: mV, anchor: {quote: "dividing this value by the step pulse (5 mV)", where: Methods}, kind: constant}
+    output: F4a_capacitance.values.cap_cap_wt
+    aggregation: not stated
+  F4a_capacitance.capacitance_cap_f97c:
+    item: F4a_capacitance
+    group: cap_f97c
+    formula: "C = Q/V"
+    anchor: {quote: "Whole cell capacitance was calculated by integrating the area under the capacitive transient and dividing this value by the step pulse (5 mV)", where: Methods}
+    library: {formula: capacitance_def, vars: {C: C, Q: Q, V: V}}
+    inputs:
+      Q: {not_stated: true, kind: per sample, note: "integral of the capacitive transient per cell; not printed"}
+      V: {printed: "5 mV", unit: mV, anchor: {quote: "dividing this value by the step pulse (5 mV)", where: Methods}, kind: constant}
+    output: F4a_capacitance.values.cap_cap_f97c
+    aggregation: not stated
+  F4a_capacitance.capacitance_cap_unin:
+    item: F4a_capacitance
+    group: cap_unin
+    formula: "C = Q/V"
+    anchor: {quote: "Whole cell capacitance was calculated by integrating the area under the capacitive transient and dividing this value by the step pulse (5 mV)", where: Methods}
+    library: {formula: capacitance_def, vars: {C: C, Q: Q, V: V}}
+    inputs:
+      Q: {not_stated: true, kind: per sample, note: "integral of the capacitive transient per cell; not printed"}
+      V: {printed: "5 mV", unit: mV, anchor: {quote: "dividing this value by the step pulse (5 mV)", where: Methods}, kind: constant}
+    output: F4a_capacitance.values.cap_cap_unin
+    aggregation: not stated
+bounds:
+  - {item: F2_ventricular, value: F2_ventricular.values.pct, formula: fraction_bounds}
+  - {item: F5_brdu, value: F5_brdu.values.pct_kir, formula: fraction_bounds}
+  - {item: F5_brdu, value: F5_brdu.values.pct_ctrl, formula: fraction_bounds}
+proposals:
+  - formula: capacitance_def
+    kind: definition
+    statement: The capacitance of a capacitor (here a cell membrane) is the charge it stores divided by the potential difference across it.
+    equations: [C = Q/V]
+    variables: {C: capacitance, Q: charge, V: voltage}
+    does_not_apply: a charge not integrated over the whole transient (e.g. peak current times step duration), or a potential other than the step applied across the membrane
+    tests:
+      - {given: {Q: 10.0, V: 5.0}, expect: {C: 2.0}}
+      - {given: {Q: 10.0, V: 5.0}, does_not_apply: "charge divided by the holding potential instead of the step: not 2.0"}
+    cites:
+      text: "OpenStax, University Physics Volume 2, section 8.1 Capacitors and Capacitance (C = Q/V)"
+      url: https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance

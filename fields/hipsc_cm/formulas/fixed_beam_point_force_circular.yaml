@@ -1,0 +1,59 @@
+# Written by code from changes.yaml (version 36); never edited.
+formula: fixed_beam_point_force_circular
+kind: derived
+statement: For a slender elastic fibre of circular diameter D and length L clamped at both ends, a point force at distance
+  a from one end (a >= L/2) that gives a maximal deflection d is F = 3*pi*E*D^4*(2a+L)^2*d/(128*a^3*(L-a)^2).
+equations:
+- F = 3*pi*E*D**4*(2*a + L)**2*d/(128*a**3*(L - a)**2)
+variables:
+  F: force
+  E: modulus
+  D: length
+  a: length
+  L: length
+  d: length
+  b: length
+  I: second_moment
+  R: length
+assumes:
+- b = L - a
+uses:
+- formula: fixed_beam_point_load_max_deflection
+  subs:
+    d: d
+    P: F
+    a: a
+    b: b
+    E: E
+    I: I
+- formula: circular_second_moment_diameter
+  subs:
+    I: I
+    d: D
+    R: R
+does_not_apply: a deflection read at the load point, ends that are not clamped, or a load nearer the end the distance a is
+  measured from (a < L/2)
+tests:
+- given:
+    E: 1.0
+    D: 2.0
+    a: 1.0
+    L: 2.0
+    d: 1.0
+  expect:
+    F: 18.84955592
+- given:
+    E: 1.0
+    D: 2.0
+    a: 1.5
+    L: 2.0
+    d: 1.0
+  expect:
+    F: 34.90658504
+- given:
+    E: 1.0
+    D: 2.0
+    a: 1.5
+    L: 2.0
+    d: 1.0
+  does_not_apply: 'deflection read at the load point: F = 3EIL^3 d/(a^3 b^3) = 44.68, not 34.91'

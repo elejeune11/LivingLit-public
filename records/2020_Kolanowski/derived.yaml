@@ -1,0 +1,223 @@
+record: 2020_Kolanowski
+formula_library_version: 51
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  F2_shear.shear_text:
+    item: F2_shear
+    group: mps
+    measure: maximum shear force
+    formula: "tau = 4*mu*vm/h"
+    anchor: {quote: "We used the following equation [21]", where: Methods 2.2}
+    library: {formula: plane_poiseuille_wall_shear, vars: {tau: tau, mu: mu, v: vm, h: h}}
+    inputs:
+      mu:
+        printed: "1"
+        unit: mPa s
+        anchor: {quote: "for water at 21 °C", where: Methods 2.2}
+        kind: constant
+        note: "Printed as '(1 mPa∗ s for water at 21 °C)'; the dynamic viscosity of water, not of the culture medium at 37 °C."
+      vm: {value: F2_velocity.values.vmax_chamber, kind: constant}
+      h:
+        printed: "0.75"
+        unit: mm
+        anchor: {quote: "0.75 mm in the cell chamber", where: Methods 2.2}
+        kind: constant
+    output: F2_shear.values.shear_text
+    note: "Equation (1) of the paper: tau = 4 mu vm / h, h the full chamber height, vm the maximum (centre-line) velocity. The chamber vm is itself calculated (F2_velocity.vmax_chamber)."
+  F2_shear.shear_discussion:
+    item: F2_shear
+    group: mps
+    measure: maximum shear force
+    formula: "tau = 4*mu*vm/h"
+    anchor: {quote: "We used the following equation [21]", where: Methods 2.2}
+    library: {formula: plane_poiseuille_wall_shear, vars: {tau: tau, mu: mu, v: vm, h: h}}
+    inputs:
+      mu:
+        printed: "1"
+        unit: mPa s
+        anchor: {quote: "for water at 21 °C", where: Methods 2.2}
+        kind: constant
+      vm: {value: F2_velocity.values.vmax_chamber, kind: constant}
+      h:
+        printed: "0.75"
+        unit: mm
+        anchor: {quote: "0.75 mm in the cell chamber", where: Methods 2.2}
+        kind: constant
+    output: F2_shear.values.shear_discussion
+    note: "Same calculation as shear_text; the Discussion prints it as 'max. 0.71 dyn cm−2'."
+  F2_velocity.vmax_chamber:
+    item: F2_velocity
+    group: mps
+    measure: maximum flow velocity
+    formula: "v2 = v1*A1/A2"
+    anchor: {quote: "correlated it with the higher cross section of the cell culture chamber", where: Methods 2.2}
+    library: {formula: product_over_quotient, vars: {q: v2, a: v1, b: A1, c: A2}}
+    inputs:
+      v1:
+        not_stated: true
+        kind: constant
+        note: "The measured maximum velocity in the inflow channel is not printed as a number (Figure S1B-D shows the profile; Fig. 2A gives 600 mm s−1 at the pump and 200 mm s−1 after the oxygenator, neither named as the inflow channel)."
+      A1:
+        not_stated: true
+        kind: constant
+        note: "Figure S1B legend gives the inflow channel as width b = 1 mm and height h = 0.25 mm; the area itself is not printed."
+      A2:
+        not_stated: true
+        kind: constant
+        note: "Chamber height 0.75 mm (Methods 2.2); the chamber width is shown only in Fig. 1F / Figure S1A (image)."
+    output: F2_velocity.values.vmax_chamber
+    note: "Continuity (constant flow rate, incompressible medium), applied to maximum rather than mean velocities: this equals the mean-velocity ratio only if the profile shapes are alike in channel and chamber. Stated in words only; mapped to the algebraic entry product_over_quotient."
+  TXT1_pressure.pressure_text:
+    item: TXT1_pressure
+    group: mps
+    measure: chamber pressure
+    formula: "not stated"
+    anchor: {quote: "For calibration, different pressure values were applied to the seeding port and the deflection was measured", where: Methods 2.2}
+    no_formula: "Pressure is read from an empirical calibration curve of membrane deflection (Figure S4A); no closed-form relation is stated and the calibration points are not in data.yaml."
+    inputs:
+      d: {item: TXT1_deflection, kind: constant}
+      calibration: {not_stated: true, kind: constant, note: "Figure S4A calibration curve (chart in mmc7.docx)."}
+    output: TXT1_pressure.values.pressure_text
+  F3E_d7.displacement:
+    item: F3E_d7
+    measure: relative displacement
+    formula: "not stated"
+    anchor: {quote: "the velocity curve was integrated over one complete beat with the total contraction time T", where: Methods 2.4}
+    no_formula: "Displacement is the time integral of the velocity curve over one beat (Eq. 2), not closed-form algebra; the reference the displacement is 'relative' to is not stated."
+    inputs:
+      v: {not_stated: true, kind: per sample, note: "velocity curve per video"}
+      T: {not_stated: true, kind: per sample}
+  F4E_d7.tnni_ratio:
+    item: F4E_d7
+    measure: TNNI3/TNNI1 ratio
+    formula: "r = (a*b0)/(b*a0)"
+    anchor: {quote: "Shown are TNNI3/TNNI1 ratio normalized to day 4 of 6-well plate control", where: Fig. 4 legend}
+    library: {formula: ratio_of_products, vars: {r: r, a1: a, a2: b0, b1: b, b2: a0}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "TNNI3 expression (normalised to GAPDH) in the group"}
+      b: {not_stated: true, kind: per sample, note: "TNNI1 expression (normalised to GAPDH) in the group"}
+      a0: {not_stated: true, kind: not stated, note: "TNNI3 expression at day 4, 6-well static control"}
+      b0: {not_stated: true, kind: not stated, note: "TNNI1 expression at day 4, 6-well static control"}
+    aggregation: not stated
+    alternatives:
+      - {label: "normalised to the day-4 static mean ratio (one constant)", formula: "r = (a/b)/(a0/b0)"}
+      - {label: "normalised per experiment to that experiment's day-4 static ratio", note: "a0/b0 per sample (paired by differentiation)"}
+    note: "No values printed and no points readable: the derivation records the normalisation for the completeness list."
+  F7C_bpm_d1.bpm_index:
+    item: F7C_bpm_d1
+    measure: BPM index
+    formula: "r = b/b0"
+    anchor: {quote: "Physiological evaluation of beating rate, motion amplitude and displacement of iPSC-CMs cultured under hypoxic conditions", where: Fig. 7 legend}
+    library: {formula: ratio_def, vars: {r: r, a: b, b: b0}}
+    inputs:
+      b: {not_stated: true, kind: per sample, note: "beats per minute at day 1"}
+      b0: {not_stated: true, kind: not stated, note: "beats per minute at day 0 (axis 'BPM Index [relative to d0]')"}
+    aggregation: not stated
+    note: "The normalisation is named only on the panel axis ('relative to d0'); whether each sample is divided by its own d0 or by the group mean is not stated."
+  F7C_bpm_d2.bpm_index:
+    item: F7C_bpm_d2
+    measure: BPM index
+    formula: "r = b/b0"
+    anchor: {quote: "Physiological evaluation of beating rate, motion amplitude and displacement of iPSC-CMs cultured under hypoxic conditions", where: Fig. 7 legend}
+    library: {formula: ratio_def, vars: {r: r, a: b, b: b0}}
+    inputs:
+      b: {not_stated: true, kind: per sample, note: "beats per minute at day 2"}
+      b0: {not_stated: true, kind: not stated, note: "beats per minute at day 0 (axis 'BPM Index [relative to d0]')"}
+    aggregation: not stated
+  S6C_gradient.index:
+    item: S6C_gradient
+    measure: gradient of contraction vectors
+    formula: "g = G/vmax"
+    anchor: {quote: "Both parameters are significantly smaller in MPS cultures compared to 6-well static controls when normalized to maximum vector magnitude", where: Results 3.2}
+    library: {formula: ratio_def, vars: {r: g, a: G, b: vmax}}
+    inputs:
+      G: {not_stated: true, kind: per sample, note: "gradient of |v| (Eq. 3)"}
+      vmax: {not_stated: true, kind: per sample, note: "maximum vector magnitude"}
+    aggregation: not stated
+    note: "Dimensions: |∇|v|| is 1/time and vmax a velocity, so the 'index' carries 1/length unless a length scale is also divided out; the paper does not say."
+  S6D_vorticity.index:
+    item: S6D_vorticity
+    measure: vorticity of contraction vectors
+    formula: "w = W/vmax"
+    anchor: {quote: "Both parameters are significantly smaller in MPS cultures compared to 6-well static controls when normalized to maximum vector magnitude", where: Results 3.2}
+    library: {formula: ratio_def, vars: {r: w, a: W, b: vmax}}
+    inputs:
+      W: {not_stated: true, kind: per sample, note: "vorticity (curl of v, Eq. 3)"}
+      vmax: {not_stated: true, kind: per sample, note: "maximum vector magnitude"}
+    aggregation: not stated
+  F4F_d4.expression:
+    item: F4F_d4
+    measure: EGR1 expression
+    formula: "not stated"
+    anchor: {quote: "All results were normalized to glyceraldehyde-3-phosphate dehydrogenase (GAPDH), which was used as an internal standard", where: Methods 2.6}
+    no_formula: "Normalisation to GAPDH is named but the quantification (2^-ΔΔCt, or efficiency-corrected after primer validation) and the calibrator group are not stated; no values printed."
+    inputs:
+      target: {not_stated: true, kind: per sample}
+      reference: {not_stated: true, kind: per sample}
+    alternatives:
+      - {label: "2^-ΔΔCt relative to the 6-well static control", formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"}
+      - {label: "efficiency-corrected (Pfaffl) ratio", note: "primers were validated 'to define reaction efficiency'"}
+bounds:
+  - {item: S2_ctnt, value: S2_ctnt.values.ctnt_pos, formula: fraction_bounds}
+  - {item: S2_negctrl, value: S2_negctrl.values.neg_pos, formula: fraction_bounds}
+  - {item: F3B_flowdir, value: F3B_flowdir.values.flowdir_text, formula: fraction_bounds}
+  - {item: F3B_flowdir, value: F3B_flowdir.values.flowdir_legend, formula: fraction_bounds}
+  - {item: F5C_content, value: F5C_content.values.content_static_discussion, formula: fraction_bounds}
+  - {item: F5C_content, value: F5C_content.values.content_mps_discussion, formula: fraction_bounds}
+  - {item: F6B_double, value: F6B_double.values.double_pos, formula: fraction_bounds}
+  - {item: F6B_mlc2v, value: F6B_mlc2v.values.mlc2v_only, formula: fraction_bounds}
+  - {item: F6B_mlc2a, value: F6B_mlc2a.values.mlc2a_only, formula: fraction_bounds}
+  - {item: F7B_oxygenator, value: F7B_oxygenator.values.o2, formula: fraction_bounds}
+  - {item: F7B_oxy_pump, value: F7B_oxy_pump.values.o2, formula: fraction_bounds}
+  - {item: F7B_reference, value: F7B_reference.values.o2, formula: fraction_bounds}
+assumptions:
+  F2_shear.shear_text:
+    model: plane_poiseuille_wall_shear
+    assumptions:
+      Newtonian fluid of the stated viscosity:
+        reported: {viscosity: "for water at 21 °C"}
+      steady flow:
+        reported: {pumping: "fluid was pumped in a cyclic pulsatile manner"}
+      fully developed laminar flow:
+        reported: not stated
+      width much larger than height (parallel plates):
+        reported: not stated
+      no slip at the walls:
+        reported: not stated
+  F2_shear.shear_discussion:
+    model: plane_poiseuille_wall_shear
+    assumptions:
+      Newtonian fluid of the stated viscosity:
+        reported: {viscosity: "for water at 21 °C"}
+      steady flow:
+        reported: {pumping: "fluid was pumped in a cyclic pulsatile manner"}
+      fully developed laminar flow:
+        reported: not stated
+      width much larger than height (parallel plates):
+        reported: not stated
+      no slip at the walls:
+        reported: not stated
+proposals:
+  - formula: plane_poiseuille_wall_shear
+    kind: model
+    statement: "For steady, fully developed laminar flow of a Newtonian fluid of viscosity mu between two parallel plates a distance h apart, the parabolic profile gives a wall shear stress tau = 4*mu*v/h, with v the maximum (centre-line) velocity."
+    equations: ["tau = 4*mu*v/h"]
+    variables: {tau: stress, mu: pressure*time, v: velocity, h: length}
+    assumes:
+      - steady flow
+      - fully developed laminar flow
+      - Newtonian fluid of the stated viscosity
+      - width much larger than height (parallel plates)
+      - no slip at the walls
+    does_not_apply: "v taken as the mean velocity (then tau = 6*mu*v/h); h taken as the half-gap; a circular pipe (tau = 4*mu*v/R with R the radius, i.e. 8*mu*v/D); channels of comparable width and height, pulsatile flow at high Womersley number, or non-Newtonian fluids"
+    tests:
+      - given: {mu: 2.0, v: 3.0, h: 4.0}
+        expect: {tau: 6.0}
+      - given: {mu: 1.0, v: 13.3, h: 0.75}
+        expect: {tau: 70.93333333333334}
+      - given: {mu: 2.0, v: 3.0, h: 4.0}
+        does_not_apply: "v taken as the mean velocity: 6*mu*v/h = 9.0, not 6.0"
+    cites:
+      text: "White FM. Viscous Fluid Flow, 3rd ed., McGraw-Hill 2006, section 3-3.2 (Couette and Poiseuille flows between parallel plates); equivalently Bruus H. Theoretical Microfluidics, Oxford University Press 2008, ch. 4 (Poiseuille flow in an infinite parallel-plate channel)"
+      quote: "plane Poiseuille flow: u = umax (1 - y^2/h^2), wall shear stress tau_w = 2 mu umax / h, with h the half-width of the channel"
+      url: https://en.wikipedia.org/wiki/Hagen%E2%80%93Poiseuille_equation#Plane_Poiseuille_flow

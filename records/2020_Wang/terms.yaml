@@ -1,0 +1,183 @@
+record: 2020_Wang
+vocabulary_version: 248
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: mechanical_load
+    id: mechanical_load:mixed_stiffness_fibre_load
+    label: contraction against fibres of mixed stiffness
+    parent: mechanical_load:auxotonic
+    definition: Culture in which a tissue contracts against one contiguous matrix of elastic fibres whose diameter, and so stiffness, differs between
+      regions, so the load is nonuniform across the tissue.
+    scope: Use when one fibre matrix joins regions of different fibre stiffness (hybrid matrices, the arrangement as a qualifier); a matrix of
+      one fibre size throughout is the parent, auxotonic, with fibre_diameter as a qualifier.
+    qualifiers:
+      fibre_arrangement:
+        dimension: text
+      side:
+        dimension: text
+      region:
+        dimension: text
+- add_qualifier:
+    id: mechanical_load:auxotonic
+    name: region
+    dimension: text
+- add_qualifier:
+    id: measure:contractile_velocity
+    name: profile
+    dimension: text
+- add_qualifier:
+    id: measure:relaxation_velocity
+    name: profile
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:velocity_spatial_decay_rate
+    label: spatial decay rate of motion velocity
+    definition: Rate constant of a decay curve fitted to motion velocity, normalised to its edge value, against normalised position from the tissue
+      edge to its centre.
+    scope: The fitted rate constant of a spatial velocity profile (contraction or relaxation, qualifier of_velocity); not its half distance, not
+      a velocity itself and not a temporal decay of force or calcium.
+    dimension: dimensionless
+    qualifiers:
+      of_velocity:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:velocity_spatial_half_distance
+    label: spatial half-decay distance of motion velocity
+    definition: Normalised distance from the tissue edge over which a decay curve fitted to motion velocity falls to half its edge value.
+    scope: The half distance (printed as half life) of a spatial velocity profile (qualifier of_velocity); not the rate constant of the same fit,
+      and not a time.
+    dimension: dimensionless
+    qualifiers:
+      of_velocity:
+        dimension: text
+- add_synonym:
+    id: measure:max_force_rise_rate
+    text: dF/dtmax
+    anchor: force upstroke velocity (dF/dtmax) as an indicator of systolic
+- add_synonym:
+    id: measure:contractile_power
+    text: contraction power output
+    anchor: we calculated contraction power output from the
+- add_synonym:
+    id: measure:contractile_work
+    text: energy of contraction
+    anchor: determined the energy of contraction from the microtissues (work done by the contractile forces)
+- add_synonym:
+    id: measure:contraction_axis_velocity_ratio
+    text: X/Y velocity ratio
+    anchor: evidence.F2g_xy_SN.anchor
+- standing_key:
+    measure: measure:velocity_spatial_decay_rate
+    value:
+      must_match: [platform@1, preparation, mechanical_load, method, measure.of_velocity, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.of_velocity]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:velocity_spatial_half_distance
+    value:
+      must_match: [platform@1, preparation, mechanical_load, method, measure.of_velocity, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.of_velocity]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: supplements
+  stated: B27 complete
+  terms: [supplements:b27]
+  qualifiers: {formulation: complete}
+  note: B27 complete is B27 with insulin; formulation kept as printed.
+- field: mechanical_load
+  stated: single thick
+  terms: [mechanical_load:auxotonic]
+  qualifiers: {fibre_diameter: 10 µm}
+  note: 'Uniform matrix of thick fibres; the paper defines thick as 10 µm in diameter ("thin fiber: 5 µm in diameter; thick fiber: 10 µm in diameter").'
+- field: mechanical_load
+  stated: single thin
+  terms: [mechanical_load:auxotonic]
+  qualifiers: {fibre_diameter: 5 µm}
+  note: Uniform matrix of thin fibres; the paper defines thin as 5 µm in diameter.
+- field: mechanical_load
+  stated: thick/thin
+  terms: [mechanical_load:mixed_stiffness_fibre_load]
+  qualifiers: {fibre_arrangement: thick/thin}
+  note: The double-hybrid (DH) matrix, half thick and half thin fibres; one design, not two conditions.
+- field: mechanical_load
+  stated: thick/thin/thick
+  terms: [mechanical_load:mixed_stiffness_fibre_load]
+  qualifiers: {fibre_arrangement: thick/thin/thick}
+  note: The triple-hybrid TH-K matrix.
+- field: mechanical_load
+  stated: thin/thick/thin
+  terms: [mechanical_load:mixed_stiffness_fibre_load]
+  qualifiers: {fibre_arrangement: thin/thick/thin}
+  note: The triple-hybrid TH-N matrix.
+- field: mechanical_load
+  stated: double-hybrid
+  terms: [mechanical_load:mixed_stiffness_fibre_load]
+  qualifiers: {fibre_arrangement: thick/thin}
+  note: 'The paper names one double-hybrid design ("double-hybrid matrix (DH: thick/thin)"); same arrangement as the stated value thick/thin.'
+- field: mechanical_load
+  stated: triple-hybrid
+  terms: [mechanical_load:mixed_stiffness_fibre_load]
+  note: Fig. S1 pools TH matrices without saying TH-K or TH-N, so no arrangement qualifier.
+- field: measure
+  stated: relative tissue size
+  terms: [measure:tissue_cross_sectional_area]
+  qualifiers: {portion: matrix edge, expressed_as: normalised, normalised_to: center tissue size}
+  note: Cross-section area of the microtissue at the matrix edges normalised to the centre tissue size (Results 2.1).
+- field: measure
+  stated: contractile velocity heatmap
+  terms: [measure:contraction_motion_map]
+  qualifiers: {metric: contraction velocity}
+- field: measure
+  stated: C–C interval
+  terms: [measure:inter_beat_interval]
+  note: Defined as the time between two consecutive contraction peaks; the paper prints "C–C time intervals", so no synonym for the stated
+    wording.
+- field: measure
+  stated: X/Y contraction velocity ratio
+  terms: [measure:contraction_axis_velocity_ratio]
+- field: measure
+  stated: normalized contraction velocity from edge to center
+  terms: [measure:contractile_velocity]
+  qualifiers: {expressed_as: normalised, normalised_to: velocity at the matrix edges, profile: edge to center}
+- field: measure
+  stated: normalized relaxation velocity from edge to center
+  terms: [measure:relaxation_velocity]
+  qualifiers: {expressed_as: normalised, normalised_to: velocity at the matrix edges, profile: edge to center}
+- field: measure
+  stated: matrix displacement heatmap
+  terms: [measure:contraction_motion_map]
+  qualifiers: {metric: matrix displacement}
+- field: measure
+  stated: maximal force upstroke velocity
+  terms: [measure:max_force_rise_rate]
+  note: The paper's dF/dtmax.
+- field: measure
+  stated: force decay time τ75
+  terms: [measure:relaxation_time]
+  qualifiers: {level: τ75}
+  note: Time from maximal force to a 75 % decrease of maximal force.
+- field: measure
+  stated: contraction velocity decay rate
+  terms: [measure:velocity_spatial_decay_rate]
+  qualifiers: {of_velocity: contraction}
+- field: measure
+  stated: contraction velocity half life
+  terms: [measure:velocity_spatial_half_distance]
+  qualifiers: {of_velocity: contraction}
+- field: measure
+  stated: relaxation velocity decay rate
+  terms: [measure:velocity_spatial_decay_rate]
+  qualifiers: {of_velocity: relaxation}
+- field: measure
+  stated: relaxation velocity half life
+  terms: [measure:velocity_spatial_half_distance]
+  qualifiers: {of_velocity: relaxation}

@@ -1,0 +1,2196 @@
+record: 2020_Sebastio
+vocabulary_version: 278
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: platform:stirred_suspension_aggregate
+    text: stirred tank bioreactors
+    anchor: were cultured as 3D aggregates in stirred tank bioreactors
+- add_synonym:
+    id: preparation:intact_tissue
+    text: aggregates
+    anchor: aggregates were incubated with fresh medium containing NucView 488 reagent
+- add_synonym:
+    id: treatment:simulated_ischemia_reperfusion
+    text: simulated I/R injury
+    anchor: The impact of simulated I/R injury in hiPSC-CMs viability
+- add_synonym:
+    id: CL:0002664
+    text: hCPCs
+    anchor: human cardiac progenitor cells (hCPCs)
+- add_term:
+    field: cm_medium
+    id: cm_medium:cm001_r
+    label: CM001-R medium
+    definition: A cardiac progenitor cell medium of DMEM/F12 and Neurobasal medium (1:1) with FBS, N2, B27, insulin-transferrin-selenium, bFGF, EGF and IGF-II.
+    scope: The named CM001-R formulation on a mixed DMEM/F12 and Neurobasal base; not DMEM/F12 alone, not Neurobasal medium alone and not a mixture of cell-type-specific media.
+    synonyms:
+    - text: CM001-R
+      anchor: humidified atmosphere (5% CO2, 3% O2) in CM001-R medium composed by DMEM:F12
+- adopt_own:
+    field: treatment
+    id: treatment:endothelial_cell_growth_medium_2
+    label: Endothelial Cell Growth Medium 2
+    definition: PromoCell's complete endothelial cell growth medium with its growth-factor supplement, given to cells as an exposure (here the positive control of a tube formation assay).
+    scope: A complete endothelial growth medium given as the exposure; not conditioned medium, not a single named growth factor and not medium without added factors (medium alone).
+    lookup: "chebi 'endothelial growth medium' and 'ECGM2': no entry; a commercial medium with a growth-factor mixture"
+    synonyms:
+    - text: ECGM2
+      anchor: Endothelial Cell Growth medium 2 (ECGM2, PromoCell)
+- add_qualifier:
+    id: measure:tube_length
+    name: network_element
+    dimension: text
+- add_qualifier:
+    id: measure:differentially_expressed_protein_count
+    name: regulation
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:dead_cells_per_aggregate
+    label: dead cells per aggregate
+    parent: measure:cell_death
+    dimension: dimensionless
+    definition: Number of dead cells, stained by a membrane-impermeant DNA dye such as propidium iodide, counted per cell aggregate in images.
+    scope: A count of dead cells per aggregate; a share of dead cells among all cells stays on cell death, dead cells per unit area is dead cells per area, a dead-to-live signal ratio is dead-to-live ratio, and apoptosis from DNA fragmentation is apoptotic cell fraction.
+- add_term:
+    field: measure
+    id: measure:tube_network_branch_point_count
+    label: number of tube network branch points
+    parent: measure:tube_formation
+    dimension: dimensionless
+    definition: Number of branch points (nodes or junctions, qualifier network_element) of the tube network that endothelial cells form on a gel in an in vitro angiogenesis assay, from image analysis.
+    scope: Points where tube segments meet; the number of branches is number of tube branches, lengths of segments or branches are tube length, and the count of tubes per field stays on the parent.
+    qualifiers:
+      network_element:
+        dimension: text
+- standing_key:
+    measure: measure:dead_cells_per_aggregate
+    value:
+      must_match: [platform@1, cm_medium, incubator_atmosphere, measure.expressed_as, measure.normalised_to, measure.level, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:tube_network_branch_point_count
+    value:
+      must_match: [platform@1, cell_types, day_of_measurement, measure.network_element, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.network_element]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:tube_length
+    value:
+      must_match: [platform@1, cell_types, day_of_measurement, measure.network_element, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.network_element]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:differentially_expressed_protein_count
+    value:
+      must_match: [platform@1, preparation, measure.regulation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.regulation]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: maturation_strategy
+  stated: triiodothyronine hormone rich medium
+  terms:
+  - maturation_strategy:pluricyte_medium
+  note: 'the paper names the product in the same sentence: ''commercial triiodothyronine hormone rich medium (Pluricyte Medium, NCardia)''; the generic wording is not added as a synonym'
+- field: treatment
+  stated: hiPSC-CM CTL conditioned media
+  terms:
+  - treatment:conditioned_medium
+  qualifiers:
+    source: hiPSC-CM aggregates, CTL bioreactor
+- field: treatment
+  stated: hiPSC-CM I/R injury conditioned media
+  terms:
+  - treatment:conditioned_medium
+  qualifiers:
+    source: hiPSC-CM aggregates, simulated I/R injury bioreactor
+- field: treatment
+  stated: DMEM
+  terms:
+  - treatment:medium_alone
+  qualifiers:
+    control: DMEM (CTL-, negative control of tube formation)
+  note: a different base medium from the conditioned media, used as the negative control
+- field: treatment
+  stated: basal CM001-R medium
+  terms:
+  - treatment:medium_alone
+  qualifiers:
+    control: fresh basal CM001-R medium (without FBS)
+- field: time_point
+  stated: before insult
+  flag:
+    kind: not a context
+    note: 'a stage name, not a time; time_point is a quantity whose only named state is ''baseline''. Reader: write ''baseline'' or a time if the paper gives one'
+- field: time_point
+  stated: post ischemia
+  flag:
+    kind: not a context
+    note: 'a stage name, not a time; the paper gives 5 hours of ischemia. Reader: write the time (e.g. after 5 h ischemia) as a quantity'
+- field: time_point
+  stated: beginning of the experiments
+  flag:
+    kind: not a context
+    note: 'a stage name, not a time; time_point is a quantity whose only named state is ''baseline''. Reader: write ''baseline'' if that is what the paper means'
+- field: time_point
+  stated: after I/R bioreactor setup experiments
+  flag:
+    kind: not a context
+    note: 'a stage name, not a time (the I/R run is 5 h ischemia + 16 h reperfusion). Reader: write the time this was measured'
+- field: measure
+  stated: dissolved oxygen (pO2)
+  terms:
+  - measure:medium_oxygen_level
+  note: bioreactor pO2 given as '% in O2'
+- field: measure
+  stated: pH
+  terms:
+  - measure:medium_ph
+  note: bioreactor medium pH; 'pH' alone is not added as a synonym (could be intracellular pH elsewhere)
+- field: measure
+  stated: active caspase 3
+  terms:
+  - measure:caspase_activation
+  qualifiers:
+    caspase: caspase 3
+  note: NucView 488 caspase-3 substrate in live aggregates
+- field: measure
+  stated: nonviable cells (PI staining)
+  terms:
+  - measure:cell_death
+- field: measure
+  stated: PI positive nuclei per aggregate
+  terms:
+  - measure:dead_cells_per_aggregate
+  qualifiers:
+    expressed_as: normalised
+    normalised_to: before insult (BI)
+- field: measure
+  stated: α-sarcomeric actinin and troponin T staining
+  terms:
+  - measure:cardiac_marker_panel_staining
+  qualifiers:
+    markers: α-sarcomeric actinin, cardiac troponin T
+- field: measure
+  stated: lacunae in aggregate core
+  terms:
+  - measure:histological_organisation
+  qualifiers:
+    feature: lacunae in aggregate core
+  note: seen in immunostained cryosections (Fig. 4A)
+- field: measure
+  stated: sarcomeres with disrupted myofilaments and Z band organization
+  terms:
+  - measure:ultrastructure
+  qualifiers:
+    feature: sarcomeres with disrupted myofilaments and Z band organization
+- field: measure
+  stated: density of mitochondria with disorganized cristae and membrane rupture
+  terms:
+  - measure:mitochondrial_morphology
+  qualifiers:
+    feature: mitochondria with disorganized cristae and membrane rupture
+  note: TEM, qualitative; no density is quantified
+- field: measure
+  stated: MCSF secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: MCSF
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: MDC secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: MDC
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: Oncostatin M secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: Oncostatin M
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: GRO secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: GRO
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: GRO-α secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: GRO-α
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: IL-1 β secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: IL-1 β
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: IL-8 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: IL-8
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: IL-15 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: IL-15
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: CCL5 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: CCL5
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: CCL17 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: CCL17
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: CXCL9 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: CXCL9
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: SDF-1 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: SDF-1
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: TNF β secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: TNF β
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: IGF-1 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: IGF-1
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: VEGF secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: VEGF
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: Thrombopoietin secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: Thrombopoietin
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: MCP1 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: MCP1
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: MCP2 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: MCP2
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: IL-3 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: IL-3
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: MCP3 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: MCP3
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: IL-5 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: IL-5
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: PDGF-BB secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: PDGF-BB
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: IL-12 p40/p70 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: IL-12 p40/p70
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: GM-CSF secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: GM-CSF
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: MIP-1 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: MIP-1
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: ENA-78 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: ENA-78
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: SCF secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: SCF
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: LEPTIN secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: LEPTIN
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: EGF secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: EGF
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: IL-4 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: IL-4
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: TNF α secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: TNF α
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: I-309 secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: I-309
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: Angiogenin secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: Angiogenin
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: GCSF secretion
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: GCSF
+    expressed_as: normalised
+    normalised_to: cytokine array spot density normalised per manufacturer, basal medium subtracted
+- field: measure
+  stated: IGF-1 concentration
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: IGF-1
+    expressed_as: absolute
+  note: ELISA, pg/mL
+- field: measure
+  stated: HGF concentration
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: HGF
+    expressed_as: absolute
+  note: ELISA, pg/mL
+- field: measure
+  stated: total master segment length
+  terms:
+  - measure:tube_length
+  qualifiers:
+    network_element: master segments
+- field: measure
+  stated: total segment length
+  terms:
+  - measure:tube_length
+  qualifiers:
+    network_element: segments
+- field: measure
+  stated: total branching length
+  terms:
+  - measure:tube_length
+  qualifiers:
+    network_element: branches
+- field: measure
+  stated: number of nodes
+  terms:
+  - measure:tube_network_branch_point_count
+  qualifiers:
+    network_element: nodes
+- field: measure
+  stated: number of junctions
+  terms:
+  - measure:tube_network_branch_point_count
+  qualifiers:
+    network_element: junctions
+- field: measure
+  stated: proteins quantified
+  terms:
+  - measure:identified_protein_count
+  note: SWATH-MS; proteins quantified in all samples
+- field: measure
+  stated: upregulated proteins
+  terms:
+  - measure:differentially_expressed_protein_count
+  qualifiers:
+    regulation: up
+- field: measure
+  stated: downregulated proteins
+  terms:
+  - measure:differentially_expressed_protein_count
+  qualifiers:
+    regulation: down
+- field: measure
+  stated: ALDOC protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ALDOC
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: COF1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: COF1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: CTNA1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: CTNA1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: DHB4 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: DHB4
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: ETFA protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ETFA
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: FKBP9 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: FKBP9
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: GOT1B protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: GOT1B
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: KI16B protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: KI16B
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: NIBL1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: NIBL1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PTGR1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PTGR1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RCN3 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RCN3
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RHG01 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RHG01
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RL9 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RL9
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RS17 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RS17
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SFXN3 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SFXN3
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SODM protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SODM
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SPRE protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SPRE
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TCPD protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TCPD
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TCPE protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TCPE
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TCTP protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TCTP
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TNPO1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TNPO1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: VDAC1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: VDAC1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: VIME protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: VIME
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: 4F2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: 4F2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: ANX11 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ANX11
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: AP2M1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: AP2M1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: ARC1B protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ARC1B
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: ARF4 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ARF4
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: ARP2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ARP2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: BGH3 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: BGH3
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: CAVN1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: CAVN1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: CLH1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: CLH1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: DERL1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: DERL1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: EF1G protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: EF1G
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: FSCN1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: FSCN1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: GNAQ protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: GNAQ
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: H4 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: H4
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: HEXA protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: HEXA
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: HNRPC protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: HNRPC
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: HS90A protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: HS90A
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: IST1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: IST1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: ITB1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ITB1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: K1H1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: K1H1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: LAMP1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: LAMP1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: LAMP2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: LAMP2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: LDHA protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: LDHA
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: MPCP protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: MPCP
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: MYH10 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: MYH10
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: MYH9 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: MYH9
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: NB5R3 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: NB5R3
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: NONO protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: NONO
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: OSTC protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: OSTC
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PARVA protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PARVA
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PHB protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PHB
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PLXB2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PLXB2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PNPH protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PNPH
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PPIB protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PPIB
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PSA1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PSA1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PSME2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PSME2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PTPA protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PTPA
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RAN protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RAN
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RB11B protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RB11B
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RHOC protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RHOC
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RINI protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RINI
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RL22 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RL22
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RL24 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RL24
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RL6 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RL6
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: ROA2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ROA2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RS12 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RS12
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RS16 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RS16
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SAP protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SAP
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SAR1A protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SAR1A
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SCRB2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SCRB2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SMD1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SMD1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SPTB2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SPTB2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SURF4 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SURF4
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: SYIC protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: SYIC
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TBB2B protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TBB2B
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TBB3 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TBB3
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TBB6 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TBB6
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TOIP1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TOIP1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TXND5 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TXND5
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: UAP1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: UAP1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: UBE2N protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: UBE2N
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: VATE1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: VATE1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: XPO1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: XPO1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: DPYL3 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: DPYL3
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: H2AJ protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: H2AJ
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: ICAM1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ICAM1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: NAMPT protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: NAMPT
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: P4HA1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: P4HA1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PDXK protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PDXK
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PGM2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PGM2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PTBP1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PTBP1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PYR1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PYR1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RL23 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RL23
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RLA1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: RLA1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: 1B35 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: 1B35
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: CP1A1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: CP1A1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: DYN2 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: DYN2
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: GTR1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: GTR1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: MOT4 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: MOT4
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: NP1L1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: NP1L1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PP1A protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PP1A
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: PSA6 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: PSA6
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: S10AG protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: S10AG
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TBA1A protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TBA1A
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: TRXR1 protein abundance
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: TRXR1
+    expressed_as: fold
+  note: SWATH-MS fold change, I/R vs CTL conditioned media
+- field: measure
+  stated: RhoGDI Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: RhoGDI Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Actin Cytoskeleton Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Actin Cytoskeleton Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Migration of cells (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Migration of cells
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell movement of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell movement of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell movement (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell movement
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Migration of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Migration of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Ephrin Receptor Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Ephrin Receptor Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Rac Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Rac Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Regulation of Actin-based Motility by Rho (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Regulation of Actin-based Motility by Rho
+    analysis: IPA canonical pathway
+- field: measure
+  stated: CXCR4 Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: CXCR4 Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Thrombin Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Thrombin Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Cdc42 Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cdc42 Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: PAK Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: PAK Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: p70S6K Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: p70S6K Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Chemokine Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Chemokine Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Neuregulin Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Neuregulin Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: VEGF signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: VEGF signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: EIF2 Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: EIF2 Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Apoptosis (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Apoptosis
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: NRF2- mediated oxidative stress (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: NRF2- mediated oxidative stress
+    analysis: IPA canonical pathway
+- field: measure
+  stated: PPARα/RXRα Activation (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: PPARα/RXRα Activation
+    analysis: IPA canonical pathway
+- field: measure
+  stated: PPAR Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: PPAR Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Aryl Hydrocarbon Receptor Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Aryl Hydrocarbon Receptor Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Sirtuin Signaling Pathway (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Sirtuin Signaling Pathway
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Protein Kinase A Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Protein Kinase A Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Gluconeogenesis I (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Gluconeogenesis I
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Glycolysis I (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Glycolysis I
+    analysis: IPA canonical pathway
+- field: measure
+  stated: RhoA Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: RhoA Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Signaling by Rho Family GTPases (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Signaling by Rho Family GTPases
+    analysis: IPA canonical pathway
+- field: measure
+  stated: IL-8 Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: IL-8 Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: NRF2-mediated Oxidative Stress Response (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: NRF2-mediated Oxidative Stress Response
+    analysis: IPA canonical pathway
+- field: measure
+  stated: PI3K/AKT Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: PI3K/AKT Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: 14-3-3-mediated Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: 14-3-3-mediated Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Agrin Interactions at Neuromuscular Junction (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Agrin Interactions at Neuromuscular Junction
+    analysis: IPA canonical pathway
+- field: measure
+  stated: GM-CSF Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: GM-CSF Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Tec Kinase Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Tec Kinase Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: ERK/MAPK Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: ERK/MAPK Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Telomerase Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Telomerase Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Integrin Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Integrin Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Phospholipase C Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Phospholipase C Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Cardiac Hypertrophy Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cardiac Hypertrophy Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Paxillin Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Paxillin Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Leukocyte Extravasation Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Leukocyte Extravasation Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Regulation of eIF4 and p70S6K Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Regulation of eIF4 and p70S6K Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: mTOR Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: mTOR Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Regulation of Cellular Mechanics by Calpain Protease (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Regulation of Cellular Mechanics by Calpain Protease
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Glioma Invasiveness Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Glioma Invasiveness Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: UVA-Induced MAPK Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: UVA-Induced MAPK Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Actin Nucleation by ARP-WASP Complex (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Actin Nucleation by ARP-WASP Complex
+    analysis: IPA canonical pathway
+- field: measure
+  stated: ILK Signaling (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: ILK Signaling
+    analysis: IPA canonical pathway
+- field: measure
+  stated: Expression of protein (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Expression of protein
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Metabolism of nucleoside triphosphate (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Metabolism of nucleoside triphosphate
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Biosynthesis of nucleoside triphosphate (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Biosynthesis of nucleoside triphosphate
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Synthesis of ATP (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Synthesis of ATP
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Translation of protein (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Translation of protein
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Interaction of DNA (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Interaction of DNA
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Consumption of oxygen (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Consumption of oxygen
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Growth of yeast (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Growth of yeast
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Binding of DNA (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Binding of DNA
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection by Marburg virus (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection by Marburg virus
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Maturation of dendritic cells (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Maturation of dendritic cells
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Urinary tract cancer (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Urinary tract cancer
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Translation (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Translation
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Inflammation of organ (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Inflammation of organ
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Maturation of blood cells (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Maturation of blood cells
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Synthesis of protein (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Synthesis of protein
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Metabolism of protein (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Metabolism of protein
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Migration of sarcoma cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Migration of sarcoma cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection of embryonic cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection of embryonic cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection of epithelial cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection of epithelial cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection of kidney cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection of kidney cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Angiogenesis (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Angiogenesis
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Transport of molecule (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Transport of molecule
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell death of kidney cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell death of kidney cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Catabolism of protein (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Catabolism of protein
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell spreading (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell spreading
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Necrosis (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Necrosis
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell movement of sarcoma cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell movement of sarcoma cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Viral Infection (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Viral Infection
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell death of kidney cells (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell death of kidney cells
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell viability (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell viability
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell death of neuroblastoma cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell death of neuroblastoma cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Apoptosis of prostate cancer cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Apoptosis of prostate cancer cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell survival (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell survival
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Killing of cells (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Killing of cells
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Hemorrhagic disease (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Hemorrhagic disease
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell proliferation of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell proliferation of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection of cells (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection of cells
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection by HIV-1 (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection by HIV-1
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection by RNA virus (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection by RNA virus
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Transmembrane potential of mitochondria (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Transmembrane potential of mitochondria
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Adhesion of bone marrow cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Adhesion of bone marrow cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: HIV infection (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: HIV infection
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection by Zaire ebolavirus (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection by Zaire ebolavirus
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Adhesion of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Adhesion of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Infection by lymphocytic choriomeningitis virus (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Infection by lymphocytic choriomeningitis virus
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Adhesion of endothelial cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Adhesion of endothelial cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell death (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell death
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Internalization by tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Internalization by tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell death of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell death of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Binding of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Binding of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell death of cervical cancer cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell death of cervical cancer cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell death of colorectal cancer cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell death of colorectal cancer cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Engulfment of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Engulfment of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Cell movement of bone cancer cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Cell movement of bone cancer cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Metabolism of reactive oxygen species (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Metabolism of reactive oxygen species
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Apoptosis of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Apoptosis of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Migration of breast cancer cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Migration of breast cancer cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Synthesis of reactive oxygen species (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Synthesis of reactive oxygen species
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Invasion of tumor cell lines (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Invasion of tumor cell lines
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: Invasion of cells (IPA z-score)
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    pathway: Invasion of cells
+    analysis: IPA diseases and bio functions
+- field: measure
+  stated: CXCL6 concentration
+  terms:
+  - measure:secreted_protein_level
+  qualifiers:
+    protein: CXCL6
+    expressed_as: absolute
+  note: hCPC conditioned media

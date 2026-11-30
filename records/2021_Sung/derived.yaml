@@ -1,0 +1,71 @@
+record: 2021_Sung
+formula_library_version: 102
+agent: {model: llm, instructions: formulas_v3}
+
+# The only quantity the paper derives from others is the survival rate (Fig. 7A; Results 3.5):
+# the share of live cells after 7-AAD staining, read by flow cytometry. The method is given only
+# by citation (refs 32, 33); no formula, gating or counts are printed, and Fig. 7 has no points
+# and no data (figures.yaml no_points). Each survival item therefore gets no formula, with the
+# usual live-fraction reading as a labelled alternative. IFN-gamma and IL-6 production and the
+# HLA expression items are measured directly (no stated derivation).
+
+derived:
+  F7P_SURV_mix_text.survival_rate: &survival
+    item: F7P_SURV_mix_text
+    measure: "survival rate"
+    formula: "not stated"
+    anchor: &surv_anchor
+      quote: "The cell survival rate of the cells was also analysed by flow cytometry after the cells were stained with 7-AAD."
+      where: "Methods 2.11"
+    no_formula: "method stated only by citation (refs 32, 33: flow cytometry after 7-AAD staining); how the survival rate was computed from the gated cells is not stated (completeness list)"
+    inputs:
+      live: {not_stated: true, kind: "per sample", note: "7-AAD-negative (live) cells in each sample"}
+      dead: {not_stated: true, kind: "per sample", note: "7-AAD-positive (dead) cells in each sample"}
+      method:
+        by_reference: {citation: c32, anchor: *surv_anchor}
+        kind: "not stated"
+        note: "the sentence cites refs 32 and 33 (c33 also)"
+    alternatives:
+      - label: "live share of gated cells (part_of_whole)"
+        formula: "s = live/(live + dead)"
+        note: "the usual reading of a 7-AAD survival rate; not stated in the paper"
+    output: F7P_SURV_mix_text.values.surv_mix_text
+    aggregation: "not stated"
+
+  F7P_SURV_conv_text.survival_rate:
+    <<: *survival
+    item: F7P_SURV_conv_text
+    output: F7P_SURV_conv_text.values.surv_conv_text
+
+  F7CM_SURV_mix_text.survival_rate:
+    <<: *survival
+    item: F7CM_SURV_mix_text
+    output: F7CM_SURV_mix_text.values.surv_cm_mix_text
+
+  F7CM_SURV_conv_text.survival_rate:
+    <<: *survival
+    item: F7CM_SURV_conv_text
+    output: F7CM_SURV_conv_text.values.surv_cm_conv_text
+
+  # Fig. 7A bar comparisons (before vs after mononuclear cells): same derivation, no printed value.
+  F7P_SURV_H9.survival_rate: {<<: *survival, item: F7P_SURV_H9, output: null, aggregation: null}
+  F7P_SURV_0077.survival_rate: {<<: *survival, item: F7P_SURV_0077, output: null, aggregation: null}
+  F7P_SURV_single.survival_rate: {<<: *survival, item: F7P_SURV_single, output: null, aggregation: null}
+  F7P_SURV_mix2.survival_rate: {<<: *survival, item: F7P_SURV_mix2, output: null, aggregation: null}
+  F7P_SURV_mix5.survival_rate: {<<: *survival, item: F7P_SURV_mix5, output: null, aggregation: null}
+  F7CM_SURV_H9.survival_rate: {<<: *survival, item: F7CM_SURV_H9, output: null, aggregation: null}
+  F7CM_SURV_0077.survival_rate: {<<: *survival, item: F7CM_SURV_0077, output: null, aggregation: null}
+  F7CM_SURV_single.survival_rate: {<<: *survival, item: F7CM_SURV_single, output: null, aggregation: null}
+  F7CM_SURV_mix2.survival_rate: {<<: *survival, item: F7CM_SURV_mix2, output: null, aggregation: null}
+  F7CM_SURV_mix5.survival_rate: {<<: *survival, item: F7CM_SURV_mix5, output: null, aggregation: null}
+
+assumptions: {}
+
+# A survival rate is a share of the cells counted: it lies in [0, 100 %].
+bounds:
+  - {item: F7P_SURV_mix_text, value: F7P_SURV_mix_text.values.surv_mix_text, formula: fraction_bounds}
+  - {item: F7P_SURV_conv_text, value: F7P_SURV_conv_text.values.surv_conv_text, formula: fraction_bounds}
+  - {item: F7CM_SURV_mix_text, value: F7CM_SURV_mix_text.values.surv_cm_mix_text, formula: fraction_bounds}
+  - {item: F7CM_SURV_conv_text, value: F7CM_SURV_conv_text.values.surv_cm_conv_text, formula: fraction_bounds}
+
+proposals: []

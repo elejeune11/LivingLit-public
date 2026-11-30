@@ -1,0 +1,60 @@
+# Written by code from changes.yaml (version 61); never edited.
+formula: pooled_sd_add_one
+kind: derived
+statement: The sample SD of a group of n1 values (mean m1, SD s1) with one more value x added is sqrt(((n1-1)*s1^2 + n1*(x-m1)^2/(n1+1))/n1).
+equations:
+- sd = sqrt(((n1 - 1)*s1^2 + n1*(x - m1)^2/(n1 + 1))/n1)
+variables:
+  sd: D
+  s1: D
+  m: D
+  m1: D
+  x: D
+  n: count
+  n1: count
+  S: D
+  S1: D
+  Q: D**2
+  Q1: D**2
+assumes:
+- S = S1 + x
+- Q = Q1 + x^2
+- n = n1 + 1
+uses:
+- formula: mean_def
+  subs:
+    m: m
+    S: S
+    n: n
+- formula: mean_def
+  subs:
+    m: m1
+    S: S1
+    n: n1
+- formula: sd_def
+  subs:
+    sd: sd
+    Q: Q
+    m: m
+    n: n
+- formula: sd_def
+  subs:
+    sd: s1
+    Q: Q1
+    m: m1
+    n: n1
+does_not_apply: a value already counted in the group, or the SD of the group without the added value
+tests:
+- given:
+    n1: 2.0
+    m1: 2.0
+    s1: 1.41421356
+    x: 5.0
+  expect:
+    sd: 2.0
+- given:
+    n1: 2.0
+    m1: 2.0
+    s1: 1.41421356
+    x: 5.0
+  does_not_apply: the SD of the first group alone is 1.414, not 2

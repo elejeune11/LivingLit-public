@@ -1,0 +1,39 @@
+# Written by code from changes.yaml (version 112); never edited.
+formula: teichholz_lv_volume
+kind: model
+statement: 'Teichholz: the left-ventricular volume from the minor-axis internal dimension d is V = a*d^3/(b + d), with a =
+  7.0 cm and b = 2.4 cm (V in mL for d in cm), correcting the cube method for the ventricle''s shape changing with size.'
+equations:
+- V = a*d**3/(b + d)
+variables:
+  V: volume
+  d: length
+  a: length
+  b: length
+assumes:
+- left ventricle an ellipsoid whose long-to-minor axis ratio falls with minor-axis size as in the Teichholz regression
+- the minor-axis dimension represents the whole ventricle (no regional wall-motion abnormality)
+does_not_apply: ventricles with regional wall-motion abnormalities (asynergy); the cube method V = d^3; volumes measured directly
+  (CMR, Simpson's discs)
+tests:
+- given:
+    d: 4.0
+    a: 7.0
+    b: 2.4
+  expect:
+    V: 70.0
+- given:
+    d: 2.0
+    a: 7.0
+    b: 2.4
+  expect:
+    V: 12.727272727272727
+- given:
+    d: 2.0
+    a: 7.0
+    b: 2.4
+  does_not_apply: cube method d^3 = 8, not 12.73
+cites:
+  text: 'Teichholz LE, Kreulen T, Herman MV, Gorlin R (1976). Problems in echocardiographic volume determinations: echocardiographic-angiographic
+    correlations in the presence or absence of asynergy. Am J Cardiol 37:7-11'
+  url: https://doi.org/10.1016/0002-9149(76)90491-4

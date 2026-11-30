@@ -1,0 +1,387 @@
+record: 2018_Iseoka
+vocabulary_version: 180
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms (context)
+- add_synonym:
+    id: CHEBI:758024
+    text: bone-morphologic protein 4
+    anchor: Bone-morphologic protein 4 (R&D Systems, Minneapolis, MN)
+- add_synonym:
+    id: CHEBI:78031
+    text: Wnt 1 inhibitors
+    anchor: and Wnt 1 inhibitors (Wako, Osaka, Japan)
+- add_synonym:
+    id: purification:immunomagnetic_selection
+    text: magnetic-activated cell-sorting
+    anchor: magnetic-activated cell-sorting (MACS) system (Miltenyi Biotec, Teterow, Germany)
+- add_synonym:
+    id: cell_types:non_cardiomyocyte
+    text: non-cardiomyocytes
+    anchor: Separated cardiomyo-cytes were mixed with non-cardiomyocytes at ratios of 25%
+- add_synonym:
+    id: platform:microelectrode_array
+    text: multi-electrode array probes
+    anchor: Cells were plated on 0.1% gelatin-coated multi-electrode array probes
+- add_synonym:
+    id: preparation:collected_medium
+    text: culture supernatant
+    anchor: ECT culture supernatant was collected
+- add_synonym:
+    id: preparation:perfused_heart
+    text: Langendorff-perfused hearts
+    anchor: Langendorff-perfused hearts from rats transplanted with GCAMP2-expressing ECTs
+- add_synonym:
+    id: pacing:electrical_pacing
+    text: external fixed-pacing
+    anchor: under external fixed-pacing rates of 100 beats/min
+# ---------------------------------------------------------------- synonyms (measures)
+- add_synonym:
+    id: measure:lv_end_systolic_dimension
+    text: LVESD
+    anchor: LVESD, left-ventricular end-systolic dimensions
+- add_synonym:
+    id: measure:lv_end_diastolic_dimension
+    text: LVEDD
+    anchor: LVEDD, left-ventricular end-diastolic dimensions
+# ---------------------------------------------------------------- new terms
+- add_term:
+    field: transgene
+    id: transgene:gcamp2
+    label: GCaMP2
+    parent: transgene:calcium_indicator
+    definition: The genetically encoded calcium indicator GCaMP2, an earlier circularly permuted GFP-calmodulin-M13 fusion whose fluorescence rises with intracellular calcium.
+    scope: The GCaMP2 variant; GCaMP3, GCaMP5G, GCaMP6f, GCaMP6 of unstated variant and R-GECO1 take their own terms.
+- add_term:
+    field: preparation
+    id: preparation:living_animal_heart
+    label: heart in a living animal
+    parent: preparation:intact_tissue
+    definition: The heart of a living animal measured in vivo, for example by echocardiography, whether or not it carries an implant.
+    scope: The host heart measured in the living animal; the engineered tissue itself measured in the animal is implanted tissue, an excised heart under perfusion is a Langendorff-perfused heart, and a cultured slice of heart is a tissue slice.
+- add_term:
+    field: measure
+    id: measure:relaxation_displacement
+    label: relaxation deformation distance
+    parent: measure:contraction_motion_amplitude
+    definition: Distance a tissue or a region of it moves back during the relaxation phase of one beat, read from images in length units.
+    scope: Motion during relaxation in length units; motion during contraction is contraction displacement, and motion of non-contracting endothelial cells is contraction-driven endothelial displacement.
+    dimension: length
+    qualifiers:
+      statistic: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:cell_population_origin
+    label: donor or host origin of a cell population
+    definition: Whether a stated cell population (qualifier population) found in or near a graft derives from the donor or from the host, judged by species-specific staining.
+    scope: Which organism a population came from; not where the population lies in a construct (spatial distribution of a cell population), not how many donor cells survive (engraftment) and not a marker-positive fraction.
+    dimension: categorical
+    qualifiers:
+      population: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:graft_host_electrical_coupling
+    label: electrical coupling of a graft with the host heart
+    definition: Whether the electrical or calcium activity of an implanted graft follows that of the host heart, judged from simultaneous recordings of both.
+    scope: Coupling between an implant and its host; synchrony between cells within one construct is synchrony of calcium transients between cells, coupling reported without a measure is electrical coupling, measure not stated, and survival of the implant is engraftment.
+    dimension: categorical
+- add_qualifier:
+    id: measure:maximum_capture_rate
+    name: signal
+    dimension: text
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:relaxation_displacement
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.statistic, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cell_population_origin
+    value:
+      must_match: [species, preparation, measure.population, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.population]
+      may_vary: [cell_line, time_point]
+- standing_key:
+    measure: measure:graft_host_electrical_coupling
+    value:
+      must_match: [species, preparation, pacing, treatment, genotype, disease_model, time_point]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, time_point]
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: scaffold-free ECTs
+  terms: [platform:detached_cell_sheet]
+  note: Cells plated on thermoresponsive dishes and collected as a sheet by lowering the temperature (Results, Structures of four types of ECT). No synonym, since "scaffold-free ECTs" is broader than this format.
+- field: preparation
+  stated: in vivo
+  terms: [preparation:living_animal_heart]
+  note: Echocardiography of the host heart in living rats, sham group included. No synonym, since "in vivo" is broader.
+- field: treatment
+  stated: sham
+  terms: [treatment:sham_operation]
+  note: Sham rats had the pericardial space opened with no ECT placed. No synonym, since a bare "sham" could be sham stimulation in another paper.
+- field: treatment
+  stated: ECT transplantation
+  terms: [treatment:cm_sheet_transplantation]
+  note: The ECT is a scaffold-free cell sheet lifted from a thermoresponsive dish and spread over the epicardium. No synonym, since "ECT transplantation" is broader than sheet transplantation.
+- field: disease_model
+  stated: chronic myocardial infarction
+  terms: [MONDO:0005068]
+  no_ontology_term: chronic (old) myocardial infarction; MONDO has acute myocardial infarction (MONDO:0004781) but no chronic stage
+  note: lookup mondo "chronic myocardial infarction" and "old myocardial infarction" found nothing; mapped to the broader myocardial infarction.
+# ---------------------------------------------------------------- measures: F1 marker fractions
+- field: measure
+  stated: cTnT-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: TE-7-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TE-7}
+- field: measure
+  stated: vimentin-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: vimentin}
+- field: measure
+  stated: alpha-smooth muscle actin-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: alpha-smooth muscle actin}
+- field: measure
+  stated: caldesmon-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: caldesmon}
+- field: measure
+  stated: calponin-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: calponin}
+- field: measure
+  stated: CD144-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD144}
+- field: measure
+  stated: CD31-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD31}
+- field: measure
+  stated: Nkx2.5-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: Nkx2.5}
+- field: measure
+  stated: alpha-actinin-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: alpha-actinin}
+- field: measure
+  stated: cardiac myosin heavy chain-positive fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cardiac myosin heavy chain}
+# ---------------------------------------------------------------- F2–F3 structure
+- field: measure
+  stated: structural stability
+  terms: [measure:cell_sheet_formation]
+  note: 90% ECTs failed to form a stable sheet and detached as aggregates or single cells (Results, Therapeutic potential).
+- field: measure
+  stated: collagen I and collagen III distribution
+  flag: {kind: several measures, note: Staining of two proteins (collagen I and collagen III) in one value; write one item per protein.}
+- field: measure
+  stated: fibronectin distribution
+  terms: [measure:protein_staining]
+  qualifiers: {protein: fibronectin}
+- field: measure
+  stated: laminin distribution
+  terms: [measure:protein_staining]
+  qualifiers: {protein: laminin}
+- field: measure
+  stated: collagen I gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: collagen I}
+- field: measure
+  stated: collagen III gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: collagen III}
+- field: measure
+  stated: collagen I/III ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: collagen I/collagen III}
+- field: measure
+  stated: fibronectin gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: fibronectin}
+- field: measure
+  stated: laminin alpha2 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: laminin alpha2}
+- field: measure
+  stated: laminin alpha4 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: laminin alpha4}
+- field: measure
+  stated: laminin alpha5 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: laminin alpha5}
+- field: measure
+  stated: non-cardiomyocyte marker distribution
+  terms: [measure:cell_spatial_distribution]
+  qualifiers: {population: non-cardiomyocytes}
+  note: Where aSMA-, caldesmon-, TE-7-, vimentin- or IB4-positive non-cardiomyocytes lie relative to cardiomyocytes (Fig. 3).
+# ---------------------------------------------------------------- F4 electrophysiology
+- field: measure
+  stated: variation of inter-beats interval
+  terms: [measure:beat_to_beat_variability]
+  qualifiers: {of_measure: inter-beat interval}
+  note: MEA (Mobius) variation of inter-beat interval; statistic not stated.
+- field: measure
+  stated: synchronized spontaneous beating
+  terms: [measure:field_potential_synchrony]
+  note: Recorded on MED64 multi-electrode arrays (data not shown), so synchrony of field potentials, not of motion from video.
+- field: measure
+  stated: Ca2+ transient peak ratio
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {expressed_as: fold}
+  note: FDSS peak fluorescence ratio of Fluo-8 (F/F0).
+- field: measure
+  stated: Ca2+ transient rising slope
+  terms: [measure:calcium_transient_rise_rate]
+- field: measure
+  stated: Ca2+ transient falling slope
+  terms: [measure:calcium_transient_decay_rate]
+- field: measure
+  stated: Ca2+ transient peak ratio and rising and falling slopes
+  flag: {kind: several measures, note: 'Three measures (peak ratio, rising slope, falling slope) in one value; write one item per measure.'}
+- field: measure
+  stated: Ca2+ transient maximally captured pacing rate
+  terms: [measure:maximum_capture_rate]
+  qualifiers: {signal: Ca2+ transient}
+- field: measure
+  stated: membrane potential peak ratio
+  terms: [measure:action_potential_amplitude]
+  qualifiers: {expressed_as: fold}
+  note: FluoVolt optical voltage signal, peak fluorescence ratio (F/F0), not millivolts.
+- field: measure
+  stated: membrane potential rising slope
+  terms: [measure:upstroke_velocity]
+  note: Slope of the FluoVolt optical signal, not V/s from a pipette.
+- field: measure
+  stated: membrane potential falling slope
+  terms: [measure:action_potential_downstroke_velocity]
+  note: Slope of the FluoVolt optical signal during repolarisation.
+- field: measure
+  stated: membrane potential maximally captured pacing rate
+  terms: [measure:maximum_capture_rate]
+  qualifiers: {signal: membrane potential}
+# ---------------------------------------------------------------- F5 motion
+- field: measure
+  stated: stacked contraction/relaxation waveform stability
+  terms: [measure:contraction_motion_trace]
+  note: Judged by eye from stacked SI8000 motion waveforms; no term for beat-to-beat reproducibility of waveform shape judged qualitatively, so mapped to the broader trace term.
+# ---------------------------------------------------------------- F6 subtype markers, genes, secretion
+- field: measure
+  stated: MLC2v and MLC2a expression in cTnT-positive cells
+  flag: {kind: several measures, note: Staining for two markers (MLC2v and MLC2a) in one value; write one item per marker or use the counted single- and double-positive items.}
+- field: measure
+  stated: MLC2v single-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v single-positive}
+- field: measure
+  stated: MLC2a single-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2a single-positive}
+- field: measure
+  stated: MLC2v and MLC2a double-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v and MLC2a double-positive}
+  note: One population (double-positive cells), so not several measures.
+- field: measure
+  stated: SERCA2A gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SERCA2A}
+- field: measure
+  stated: calsequestrin 2 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2}
+- field: measure
+  stated: RYR2 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2}
+- field: measure
+  stated: MLC2v gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2v}
+- field: measure
+  stated: MLC2a gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2a}
+- field: measure
+  stated: connexin 43 (GJA1) gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJA1}
+- field: measure
+  stated: connexin 43 localization
+  terms: [measure:protein_staining]
+  qualifiers: {protein: connexin 43}
+- field: measure
+  stated: VEGF production
+  terms: [measure:secreted_protein_level]
+  qualifiers: {protein: VEGF}
+- field: measure
+  stated: SCF production
+  terms: [measure:secreted_protein_level]
+  qualifiers: {protein: SCF}
+- field: measure
+  stated: SDF-1 production
+  terms: [measure:secreted_protein_level]
+  qualifiers: {protein: SDF-1}
+# ---------------------------------------------------------------- F7–F8 in vivo
+- field: measure
+  stated: graft cTnT- and HNA-positive cell density
+  terms: [measure:cells_per_tissue_area]
+  qualifiers: {cell_type: cTnT- and HNA-positive cells}
+  note: One population (cells positive for both human nuclear antigen and cTnT); judged by eye as denser, no count printed.
+- field: measure
+  stated: graft intercellular alignment and sarcomere structure
+  flag: {kind: several measures, note: Cell alignment and sarcomere structure in one value; write one item for each.}
+- field: measure
+  stated: graft connexin 43 expression
+  terms: [measure:protein_staining]
+  qualifiers: {protein: connexin 43, region: graft}
+- field: measure
+  stated: grafted non-cardiomyocyte marker expression
+  flag: {kind: several measures, note: 'Staining of several markers (aSMA, vimentin, TE-7, caldesmon, a-actinin) compared with each other in one value; write one item per marker.'}
+- field: measure
+  stated: IB4-positive cell origin
+  terms: [measure:cell_population_origin]
+  qualifiers: {population: IB4-positive cells}
+- field: measure
+  stated: fibrotic area
+  terms: [measure:tissue_area_fraction]
+  qualifiers: {component: fibrotic region (Sirius red)}
+  note: Fibrotic region as a percentage of myocardial area in the peri-infarct region; not scar size over the whole LV (infarct size).
+- field: measure
+  stated: capillary density
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: vWF, region: peri-infarct area}
+- field: measure
+  stated: HGF gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HGF}
+- field: measure
+  stated: SDF-1 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SDF-1}
+- field: measure
+  stated: VEGF gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: VEGF}
+- field: measure
+  stated: synchronization of graft Ca2+ transients with host membrane potential
+  terms: [measure:graft_host_electrical_coupling]
+  note: GCAMP2 Ca2+ transients of the graft against RH237 membrane potential of the host heart, by optical mapping.

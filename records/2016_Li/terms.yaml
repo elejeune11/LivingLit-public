@@ -1,0 +1,189 @@
+record: 2016_Li
+vocabulary_version: 239
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: substrate
+    id: substrate:pmgi
+    label: polydimethylglutarimide
+    parent: null
+    definition: Polydimethylglutarimide (PMGI), a synthetic polymer that cells sit on, here as electrospun fibres transferred onto a culture or electrode surface.
+    scope: The PMGI polymer as the material cells sit on (its form, e.g. electrospun fibres, is the platform; fibre orientation, solution concentration and spinning time are qualifiers); not polycaprolactone or another synthetic polyester, not electrospun gelatin, not PDMS, glass or a culture plate, and not a protein coating or hydrogel.
+    synonyms:
+    - text: PMGI
+      anchor: Aligned PMGI fibers were produced by electrospinning
+    qualifiers:
+      fiber_orientation:
+        dimension: text
+      concentration:
+        dimension: text
+      spinning_time:
+        dimension: time
+- add_term:
+    field: dissociation_reagent
+    id: dissociation_reagent:collagenase_type_1
+    label: collagenase type I
+    parent: dissociation_reagent:collagenase
+    definition: Collagenase of type I, an enzyme blend used to digest matrix and dissociate cells.
+    scope: Collagenase named as type I; collagenase of unstated type stays on the parent term.
+    synonyms:
+    - text: collagenase type I
+      anchor: 0.1% collagenase type I, 0.25% trypsin
+- add_synonym:
+    id: measure:attachment_efficiency
+    text: cell attachment rate
+    anchor: The cell attachment rate
+- add_synonym:
+    id: preparation:live_cells
+    text: cultured CMs
+    anchor: enhancing the extracellular recording of the cultured CMs
+- add_synonym:
+    id: measure:orientation_distribution
+    text: angular distributions
+    anchor: The angular distributions and fiber diameters were evaluated using ImageJ
+- add_term:
+    field: measure
+    id: measure:field_potential_t_wave_amplitude
+    label: field potential T-wave amplitude
+    parent: null
+    definition: Height of the repolarisation wave (T-wave) of the extracellular field potential recorded by an electrode.
+    scope: The repolarisation wave of a field potential; the depolarising spike's height is field potential amplitude, the T-wave of an electrocardiogram is ECG waveform morphology or QRS-type ECG terms, and the time to the T-wave is field potential duration.
+    dimension: voltage
+- standing_key:
+    measure: measure:field_potential_t_wave_amplitude
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: substrate
+  stated: aligned fibers
+  terms: [substrate:pmgi]
+  qualifiers:
+    fiber_orientation: aligned
+  split:
+  - words: aligned fibers
+    field: platform
+  note: Every group with this value carries material PMGI as a qualifier; the paper's fibres are electrospun PMGI ("The fibers were made of polydimethylglutarimide (PMGI)"). The form (electrospun fibre mesh) belongs to platform (platform:electrospun_fibrous_scaffold, orientation aligned), which the record leaves not stated or MEA.
+- field: substrate
+  stated: random fibers
+  terms: [substrate:pmgi]
+  qualifiers:
+    fiber_orientation: random
+  split:
+  - words: random fibers
+    field: platform
+  note: Random PMGI fibres (material PMGI in the group's qualifiers); form belongs to platform as for aligned fibers.
+- field: preparation
+  stated: harvested cells
+  terms: [preparation:dissociated_cells]
+  note: Attachment assay; adherent cells were harvested (detached) and counted. No synonym added, since "harvested" alone is used for tissues and lysates too.
+- field: cm_medium
+  stated: Maintenance Media
+  terms: [cm_medium:icell_maintenance_medium]
+  note: iCell cells, "culture medium (Maintenance Media, CDI)". No synonym added, since "Maintenance Media" alone is broader than the iCell product (ThermoFisher also sells a Cardiomyocyte Maintenance Medium).
+- field: measure
+  stated: fiber angular distribution
+  terms: [measure:orientation_distribution]
+  qualifiers:
+    structure: electrospun PMGI fibers
+- field: measure
+  stated: fiber sheet density
+  terms: [measure:scaffold_fiber_morphology]
+  qualifiers:
+    feature: fiber sheet density
+  note: Judged from SEM images (sparse to thick with spinning time); no area fraction is computed, so not fibre sheet coverage.
+- field: measure
+  stated: alpha-actinin orientation
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers:
+    structure: alpha-actinin-stained cardiomyocytes
+    reference_axis: fiber direction
+- field: measure
+  stated: TnT2 organisation
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers:
+    structure: TnT2-stained cardiomyocytes
+    reference_axis: fiber direction
+  note: The paper uses TnT2 staining to show the same orientation (aligned on AF, scattered on Flat), not striation.
+- field: measure
+  stated: sarcomeric bundle orientation
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers:
+    structure: sarcomeric bundles (TEM)
+    reference_axis: fiber direction
+- field: measure
+  stated: MLC2v staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: MLC2v
+- field: measure
+  stated: beta-MHC staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: beta-MHC (MYH7)
+- field: measure
+  stated: MLC2v-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: MLC2v
+  note: Stated only (no count printed); the reader labelled the claim of significance a suspected error.
+- field: measure
+  stated: beta-MHC-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: beta-MHC (MYH7)
+- field: measure
+  stated: premature beat rate
+  terms: [measure:arrhythmia_incidence]
+  qualifiers:
+    outcome: premature beats
+    counted: samples
+  note: Fig. 4(d) prints one bar per group with N = samples and no error bar, so read as the share of samples with premature beats, not the share of beats.
+- field: measure
+  stated: activation map of spontaneous propagation
+  terms: [measure:activation_pattern]
+  note: Spontaneous is the unit's pacing (none).
+- field: measure
+  stated: ratio of channels recording the T-wave
+  terms: [measure:active_electrode_fraction]
+  qualifiers:
+    criterion: T-wave recorded
+- field: measure
+  stated: corrected QT interval
+  terms: [measure:field_potential_duration]
+  qualifiers:
+    correction: Fridericia
+  note: On MEA the "QT interval" is the field potential's spike-to-T-wave interval, i.e. field potential duration; measure:qt_interval is the in vivo ECG interval.
+- field: measure
+  stated: QT interval
+  terms: [measure:field_potential_duration]
+  note: Code matches the label of measure:qt_interval, whose scope excludes electrode field potentials; this MEA QT interval is the field potential duration, uncorrected.
+- field: measure
+  stated: conduction velocity of spontaneous propagation
+  terms: [measure:conduction_velocity]
+  note: Spontaneous is the unit's pacing (none).
+- field: measure
+  stated: conduction velocity along the fiber direction
+  terms: [measure:conduction_velocity]
+  qualifiers:
+    direction: longitudinal
+- field: measure
+  stated: conduction velocity perpendicular to the fiber direction
+  terms: [measure:conduction_velocity]
+  qualifiers:
+    direction: transverse
+- field: measure
+  stated: field potential time course after stimulation
+  terms: [measure:activation_pattern]
+  note: FP traces along and across the fibres used to show uniform propagation of the stimulated wave; a pattern of spread, not a waveform shape.
+- field: measure
+  stated: activation map of stimulated propagation
+  terms: [measure:activation_pattern]
+- field: measure
+  stated: T-wave amplitude
+  terms: [measure:field_potential_t_wave_amplitude]

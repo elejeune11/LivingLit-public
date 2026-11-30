@@ -1,0 +1,213 @@
+record: 2017_Rehnelt
+vocabulary_version: 189
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---- synonyms for values existing terms already cover
+  - add_synonym:
+      id: cm_medium:cor4u_medium
+      text: "Cor.4U® medium"
+      anchor: "the wells were gently filled with 300 µL of Cor.4U® medium"
+  - add_synonym:
+      id: platform:culture_2d
+      text: "T-25 flasks"
+      anchor: "Cor.4U® cells were seeded on Geltrex-coated T-25 flasks (1 × 106 cells/flask)"
+  - add_synonym:
+      id: preparation:live_cells
+      text: "confluent monolayer"
+      anchor: "the cardiomyocytes formed a confluent monolayer"
+  - add_synonym:
+      id: measure:field_potential_spike_slope
+      text: "maximum negative downstroke velocity"
+      anchor: "analysis of maximum negative downstroke velocity (max.DV) (from week 1 to week 4: +256 ± 22%; p = 0.0005; n = 7)"
+  - add_synonym:
+      id: measure:field_potential_spike_slope
+      text: "max.DV"
+      anchor: "analysis of maximum negative downstroke velocity (max.DV) (from week 1 to week 4: +256 ± 22%; p = 0.0005; n = 7)"
+
+  # ---- new terms
+  - add_term:
+      field: measurement_medium
+      id: measurement_medium:serum_free_imdm
+      label: serum-free IMDM
+      parent: null
+      definition: Iscove's modified Dulbecco's medium used as the bath or recording medium without fetal calf serum.
+      scope: >-
+        IMDM as the measurement bath with no serum; serum-free DMEM is serum-free DMEM, a serum-free medium whose
+        base is not named is serum-free medium, base not stated, and the cells' own culture medium used as the bath
+        is culture medium as bath.
+      synonyms:
+        - text: "IMDM medium without FCS"
+          anchor: "in IMDM medium without FCS containing 1% non-essential amino acids"
+  - add_term:
+      field: substrate
+      id: substrate:gold_electrode
+      label: gold electrode
+      parent: null
+      definition: A gold-surfaced recording electrode that the cells are plated directly on.
+      scope: >-
+        The cells sit on the metal of a recording electrode; a plastic well bottom is culture plate, a glass surface
+        is glass, a coverslip of unstated material is coverslip, material not stated, and the conducting polymer
+        surface is PEDOT.
+      synonyms:
+        - text: "gold recording electrode"
+          anchor: "one gold recording electrode of 2 mm diameter in the centre of each well"
+  - add_term:
+      field: platform
+      id: platform:single_electrode_sensor_plate
+      label: single-electrode sensor plate
+      parent: platform:culture_2d
+      definition: >-
+        Cells grown as a layer in the wells of a multiwell plate that carries one recording electrode per well, which
+        records the field potential and impedance of the whole well.
+      scope: >-
+        One recording electrode per well, so the well gives one signal; a plate with an array of many electrodes per
+        well is microelectrode array culture, and a plain layer in a plate or dish with no electrodes is monolayer or
+        2D culture.
+      synonyms:
+        - text: "CardioExcyte sensor plates"
+          anchor: "cardiomyocytes were plated directly on recording electrodes of CardioExcyte sensor plates"
+  - add_term:
+      field: transgene
+      id: transgene:eyfp
+      label: enhanced yellow fluorescent protein
+      parent: transgene:fluorescent_reporter
+      definition: The yellow fluorescent protein variant EYFP, introduced as a reporter of delivery or as a tag on another protein.
+      scope: >-
+        The named EYFP protein; green fluorescent protein is GFP, a red reporter is red fluorescent protein or
+        mCherry, a yellow-green Venus reporter is Venus, a reporter knocked into a cardiac locus is that knock-in
+        term, and a fluorophore fused to a named structural protein is fluorescent fusion protein.
+      synonyms:
+        - text: "enhanced yellow fluorescent protein"
+          anchor: "mRNA for the expression of ChR2 and a C-terminal enhanced yellow fluorescent protein (EYFP)-tag"
+        - text: "EYFP"
+          anchor: "mRNA for the expression of ChR2 and a C-terminal enhanced yellow fluorescent protein (EYFP)-tag"
+
+  # ---- new measures
+  - add_term:
+      field: measure
+      id: measure:transfection_efficiency
+      label: transfection efficiency
+      parent: measure:marker_positive_cells
+      dimension: dimensionless
+      definition: >-
+        Fraction of cells that carry a transiently delivered nucleic acid (mRNA or plasmid), read by its reporter or
+        marker (qualifier marker) after transfection.
+      scope: >-
+        Delivery of a transiently transfected construct; delivery by a viral vector is transduction efficiency, an
+        endogenous stained marker is marker-positive cells, cells binned by staining strength is fraction of cells
+        in a marker intensity class, cells counted by visible sarcomeres is sarcomere containing cells, and a
+        transcript detected in single-cell data is fraction of cells expressing a gene.
+  - add_term:
+      field: measure
+      id: measure:optical_pacing_threshold_pulse_duration
+      label: optical pacing threshold pulse duration
+      parent: null
+      dimension: time
+      definition: >-
+        The shortest light pulse that still paces cells carrying an optogenetic actuator reliably, at a stated
+        frequency and light intensity.
+      scope: >-
+        How long the light stimulus must last to excite; the light intensity needed is optical pacing threshold
+        irradiance, the voltage of an electrical stimulus is excitation threshold, the highest rate still followed is
+        maximum capture rate, and whether cells follow the stimulus at one rate is entrainment to pacing.
+  - add_term:
+      field: measure
+      id: measure:optogenetic_photocurrent_density
+      label: optogenetic photocurrent density
+      parent: measure:optogenetic_photocurrent
+      dimension: current_density
+      definition: >-
+        The light-driven current of an introduced opsin (qualifier opsin) divided by the cell's membrane capacitance,
+        for a stated component of the response (qualifier component, such as peak or steady state).
+      scope: >-
+        The opsin's photocurrent per capacitance; the parent covers the photocurrent as an absolute amplitude, and a
+        native ionic current per capacitance is current density.
+      qualifiers:
+        component: {dimension: text}
+
+  # ---- standing keys for the measures this paper adds
+  - standing_key:
+      measure: measure:transfection_efficiency
+      value: {must_match: [transgene, measure.marker], may_vary: [cell_line, day_of_measurement]}
+      direction: {must_match: [contrast, transgene], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:optical_pacing_threshold_pulse_duration
+      value: {must_match: [platform@1, preparation, temperature, transgene, treatment, genotype, disease_model],
+              may_vary: [cell_line]}
+      direction: {must_match: [contrast, transgene], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:optogenetic_photocurrent_density
+      value: {must_match: [platform@1, preparation, temperature, transgene, measure.opsin, measure.component,
+                           treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.opsin, measure.component], may_vary: [cell_line, day_of_measurement]}
+
+mappings:
+  # ---- context
+  - field: measurement_medium
+    stated: PBS containing 2% fetal calf serum
+    terms: [measurement_medium:pbs]
+    qualifiers: {additive: "2% fetal calf serum"}
+  - field: preparation
+    stated: fixation with 4% paraformaldehyde
+    terms: [preparation:fixed]
+    qualifiers: {fixative: "4% paraformaldehyde"}
+  - field: transgene
+    stated: ChR2-mCherry
+    terms: [transgene:chr2, transgene:mcherry]
+  - field: transgene
+    stated: ChR2-EYFP
+    terms: [transgene:chr2, transgene:eyfp]
+  - field: seeding_density
+    stated: low densities
+    flag:
+      kind: placeholder
+      note: >-
+        "replated at low densities" names no number and no declared state, so the plating density of the patch clamp
+        cultures cannot be recorded as a quantity; the paper prints no cells per area or per dish for this step.
+
+  # ---- measures
+  - field: measure
+    stated: ChR2-positive cells
+    terms: [measure:transduction_efficiency]
+    qualifiers: {marker: ChR2}
+  - field: measure
+    stated: ChR2-mCherry expression
+    terms: [measure:reporter_fluorescence_presence]
+    qualifiers: {reporter: ChR2-mCherry}
+    note: Stated only as visible membrane-bound fluorescence in images, with no intensity.
+  - field: measure
+    stated: minimal light pulse duration for reliable pacing
+    terms: [measure:optical_pacing_threshold_pulse_duration]
+  - field: measure
+    stated: light pulse duration for reliable pacing
+    terms: [measure:optical_pacing_threshold_pulse_duration]
+  - field: measure
+    stated: afterdepolarisations
+    terms: [measure:arrhythmic_event]
+    qualifiers: {event: afterdepolarisations}
+  - field: measure
+    stated: incidence of afterdepolarisations
+    terms: [measure:arrhythmia_incidence]
+    qualifiers: {outcome: afterdepolarisations}
+    note: What was counted (wells, recordings or cells) is not stated, so measure.counted is left out.
+  - field: measure
+    stated: ChR2-EYFP positive cells
+    terms: [measure:transfection_efficiency]
+    qualifiers: {marker: ChR2-EYFP}
+  - field: measure
+    stated: EYFP positive cells
+    terms: [measure:transfection_efficiency]
+    qualifiers: {marker: EYFP}
+  - field: measure
+    stated: ChR2 peak current
+    terms: [measure:optogenetic_photocurrent_density]
+    qualifiers: {opsin: ChR2, component: peak}
+  - field: measure
+    stated: ChR2 steady state current
+    terms: [measure:optogenetic_photocurrent_density]
+    qualifiers: {opsin: ChR2, component: steady state}
+  - field: measure
+    stated: cells paced optically
+    terms: [measure:pacing_entrainment]
+    note: The share of patch-clamped cells that followed 1.5 Hz light pulses.

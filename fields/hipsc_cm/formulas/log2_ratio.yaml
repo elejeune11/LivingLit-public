@@ -1,0 +1,36 @@
+# Written by code from changes.yaml (version 117); never edited.
+formula: log2_ratio
+kind: derived
+statement: A log2 ratio (log2 fold change) is the binary logarithm of the ratio of a value to its reference.
+equations:
+- q = log(x/y)/log(2)
+variables:
+  q: dimensionless
+  r: dimensionless
+  x: D
+  y: D
+assumes:
+- 2**q = r
+uses:
+- formula: ratio_def
+  subs:
+    r: r
+    a: x
+    b: y
+does_not_apply: a log10 or natural-log ratio, a ratio printed on a linear scale, or a mean of per-sample log ratios compared
+  with the log ratio of group means
+tests:
+- given:
+    x: 8.0
+    y: 2.0
+  expect:
+    q: 2.0
+- given:
+    x: 1.0
+    y: 2.0
+  expect:
+    q: -1.0
+- given:
+    x: 100.0
+    y: 10.0
+  does_not_apply: 'log10 ratio 1 read as log2: 3.32, not 1'

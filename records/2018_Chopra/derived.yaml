@@ -1,0 +1,137 @@
+record: 2018_Chopra
+formula_library_version: 55
+agent:
+  model: llm
+  instructions: formulas_v3
+
+# No measurement value is printed in this paper (bars and one raster scatter, none read), so no derivation has an
+# output to rebuild. The stated formulas are recorded so code checks them against the library symbolically, and the
+# steps stated only in words or by citation go on the completeness list.
+
+derived:
+  # --- RMS diastolic traction stress: S_RMS = sqrt((|S1|^2 + |S2|^2 + ... + |Sn|^2)/n), as printed
+  F2B_stress_ttn.rms: &rms
+    item: F2B_stress_ttn
+    measure: RMS diastolic traction stress
+    formula: "S_RMS = sqrt(Q/n)"
+    anchor: &rms_anchor
+      quote: "Root mean squares of the magnitudes of single cell stress vectors were computed using the formula"
+      where: "STAR Methods, Traction Stress Measurements"
+    library: {formula: root_mean_square, vars: {S: S_RMS, Q: Q, n: n}}
+    inputs: &rms_inputs
+      Q:
+        by_reference:
+          citation: Tseng2012
+          anchor:
+            quote: "The traction stress vector fields were generated using an open source package of Fiji plugins"
+            where: "STAR Methods, Traction Stress Measurements"
+        kind: per sample
+        note: >-
+          the paper prints the sum |S1|^2 + |S2|^2 + ... + |Sn|^2 of one cell's stress-vector magnitudes; Q is that sum.
+          The vectors come from the TFM plugins (traction reconstruction, out of scope).
+      n:
+        not_stated: true
+        kind: per sample
+        note: number of stress vectors in one cell's field; not printed
+    aggregation: mean of per-sample
+    note: >-
+      No value is printed, so there is no output to rebuild. The legend's "Average RMS diastolic traction stress" is
+      the mean over cells of each cell's RMS.
+  F2B_stress_blebb.rms:
+    <<: *rms
+    item: F2B_stress_blebb
+  F3H_stress.rms:
+    <<: *rms
+    item: F3H_stress
+  F4F_stress.rms:
+    <<: *rms
+    item: F4F_stress
+  F4K_stress.rms:
+    <<: *rms
+    item: F4K_stress
+  F2C_stress.rms:
+    item: F2C_stress
+    measure: RMS diastolic traction stress
+    formula: "S_RMS = sqrt(Q/n)"
+    anchor: *rms_anchor
+    library: {formula: root_mean_square, vars: {S: S_RMS, Q: Q, n: n}}
+    inputs: *rms_inputs
+    note: F2C plots one RMS value per cell (no mean); the points were not readable, so there is no output.
+
+  # --- angular centripetal displacement of actinin puncta: change of polar angle about the cell centroid
+  F1F_angular.dtheta: &ang
+    item: F1F_angular
+    measure: angular centripetal displacement of actinin puncta
+    formula: "dtheta = theta - theta0"
+    anchor:
+      quote: "The centroid computed for each cardiomyocyte was set as the origin of the polar coordinate system in order to compute the angular displacement"
+      where: "STAR Methods, Image Analysis and Quantification"
+    library: {formula: difference_from_reference, vars: {d: dtheta, x: theta, x0: theta0}}
+    inputs:
+      theta:
+        not_stated: true
+        kind: per sample
+        note: polar angle of a tracked punctum about the cell centroid at the later time; which frames are compared is not stated
+      theta0:
+        not_stated: true
+        kind: per sample
+        note: polar angle of the same punctum at the earlier time
+    alternatives:
+      - label: wrapped above 180 degrees
+        formula: "dtheta = 360 - (theta - theta0)"
+        note: >-
+          The paper: "Particle angular displacement Δθ >180° was normalized by subtracting from 360°" (only where
+          theta - theta0 > 180).
+    aggregation: mean of per-sample
+    note: >-
+      "Angular displacement (Δθ)" of a point in polar coordinates is the named operation (change of its polar angle).
+      The plotted mean is over tracked particles (n counts particles). No value is printed, so no output.
+  F3G_angular.dtheta:
+    <<: *ang
+    item: F3G_angular
+
+  # --- sarcomere content (FFT): stated in words and by citation only
+  F1B_content.fft: &fft
+    item: F1B_content
+    measure: sarcomere content
+    formula: not stated
+    anchor:
+      quote: "The normalized area under the first nonzero peak of the periodic component was taken as a measure of the regularity of the sarcomere structure."
+      where: "STAR Methods, Sarcomere Content Analysis (FFT)"
+    no_formula: >-
+      Stated in words and by citation (Hinson et al., 2015): a radially summed 1D spectrum of the 2D Fourier transform is
+      "normalized" and fit to aperiodic plus periodic components, and the normalized area under the first nonzero peak is
+      the measure. Neither the normalisation nor the fit function is given, so no closed-form formula can be written;
+      spectral fitting is out of scope.
+    inputs:
+      peak_area:
+        by_reference:
+          citation: Hinson2015
+          anchor:
+            quote: "as described previously (Hinson et al., 2015)."
+            where: "STAR Methods, Sarcomere Content Analysis (FFT)"
+        kind: per sample
+  F1B_content_cmp.fft: {<<: *fft, item: F1B_content_cmp}
+  F2C_content.fft: {<<: *fft, item: F2C_content}
+  F2E_content_ttn.fft: {<<: *fft, item: F2E_content_ttn}
+  F2E_content_blebb.fft: {<<: *fft, item: F2E_content_blebb}
+  F3B_content.fft: {<<: *fft, item: F3B_content}
+  F3D_content_a.fft: {<<: *fft, item: F3D_content_a}
+  F3D_content_b.fft: {<<: *fft, item: F3D_content_b}
+  F3D_content_ab.fft: {<<: *fft, item: F3D_content_ab}
+  F4E_content.fft: {<<: *fft, item: F4E_content}
+  F4J_content.fft: {<<: *fft, item: F4J_content}
+
+  # --- average total actinin puncta displacement: "total" undefined
+  F2F_displacement.total:
+    item: F2F_displacement
+    measure: average total actinin puncta displacement
+    formula: not stated
+    anchor: not stated
+    no_formula: >-
+      "Total displacement" of a punctum is not defined: the methods give displacement vectors over time but not whether
+      the total is the net (first-to-last frame) displacement or the summed path length.
+    inputs:
+      displacement:
+        not_stated: true
+        kind: per sample

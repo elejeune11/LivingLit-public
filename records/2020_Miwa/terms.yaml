@@ -1,0 +1,137 @@
+record: 2020_Miwa
+vocabulary_version: 331
+agent: {model: llm, instructions: terms_v4}
+edits:
+  - adopt:
+      field: differentiation_factors
+      id: CHEBI:75393
+      label: Y-27632
+      lookup: "livinglit lookup chebi 'Y-27632' -> CHEBI:75393 (exact); already adopted for supplements and treatment, added here for differentiation_factors"
+  - add_synonym:
+      id: platform:cell_aggregate
+      text: spheroids
+      anchor: "A large quantity of uniformly sized spheroids were"
+  - add_synonym:
+      id: cm_medium:stempro_34
+      text: modified StemPro-34
+      anchor: "we used modified StemPro-34 medium"
+  - add_synonym:
+      id: measure:sarcomere_organisation
+      text: sarcomere structure
+      anchor: "exhibited slightly clearer cardiac-specific sarcomere structure than"
+  - add_term:
+      field: purification
+      id: purification:dissociation_reaggregation
+      label: dissociation and reaggregation
+      parent: purification:suspension_culture_enrichment
+      definition: "Enrichment of cardiomyocytes by dissociating differentiating aggregates into single cells and re-seeding them so that they form new aggregates, on a stated day of differentiation (qualifier day)."
+      scope: "Aggregates broken up into single cells and re-formed; a culture moved to suspension without dissociation stays on the parent suspension culture enrichment."
+      synonyms:
+        - {text: reaggregation, anchor: "note that reaggregation is on day 7"}
+      qualifiers:
+        day: {dimension: time}
+  - add_term:
+      field: measure
+      id: measure:isotype_control_positive_cells
+      label: isotype control positive cells
+      parent: measure:marker_positive_cells
+      dimension: dimensionless
+      definition: "Fraction of cells falling in the positive gate when stained with an isotype control antibody in place of the antibody against a stated marker (qualifier marker)."
+      scope: "Background staining of an isotype control; not cells stained for the marker itself (marker-positive cells), not sarcomere containing cells, not cells in a marker intensity class (fraction of cells in a marker intensity class), not transduction efficiency, not transfection efficiency and not the fraction of cells expressing a gene."
+  - standing_key:
+      measure: measure:isotype_control_positive_cells
+      value: {must_match: [platform@1, preparation, measure.marker], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.marker], may_vary: [cell_line, day_of_measurement]}
+  - add_synonym:
+      id: measure:tissue_morphology
+      text: spheroid morphology
+      anchor: "Changes in spheroid morphology and marker expression levels observed every two days"
+mappings:
+  - field: seeding_density
+    stated: "500 or 1000 cells/micro-well"
+    flag: {kind: several conditions, note: "S2 group re7 pools two bars seeded at 500 and at 1000 cells/micro-well (S2 caption); the reader already wrote them as groups re7_500 and re7_1000. Read as one quantity, code would take it for a 500-1000 range."}
+  - field: hipsc_coating
+    stated: "Matrigel or Laminin-521"
+    flag: {kind: alternatives, note: "Methods 2.1: hiPSCs maintained 'on Matrigel ... or Laminin-521 ...-coated dishes'; which coating was used for which experiment is not stated."}
+  - field: measure
+    stated: "initial cell number per spheroid"
+    terms: [measure:cell_number]
+    qualifiers: {stage: "initial"}
+    note: "Calculated from seeding density and micro-well number ('calculated to be 200-220 cells')."
+  - field: measure
+    stated: "PDGFR-α/KDR populations"
+    flag: {kind: several measures, note: "Names the four PDGFR-α/KDR flow-cytometry quadrants at once; each quadrant fraction is its own measure (as in 'PDGFR-α−/KDR− cells'). F1_flow_d4's finding is about the PDGFR-α−/KDR− population only."}
+  - field: measure
+    stated: "PDGFR-α+/KDRlow cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "PDGFR-α+/KDRlow"}
+  - field: measure
+    stated: "PDGFR-α−/KDR− cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "PDGFR-α−/KDR−"}
+  - field: measure
+    stated: "PDGFR-α−/KDRhigh cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "PDGFR-α−/KDRhigh"}
+  - field: measure
+    stated: "PDGFR-αlow/KDR− cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "PDGFR-αlow/KDR−"}
+  - field: measure
+    stated: "CTNT+ cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "CTNT"}
+  - field: measure
+    stated: "CTNT+ cells (isotype control)"
+    terms: [measure:isotype_control_positive_cells]
+    qualifiers: {marker: "CTNT"}
+  - field: measure
+    stated: "TNNT2 mRNA"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "TNNT2"}
+    note: "normalised_to left out: normalised to GAPDH against control spheroids in Fig. 2D and S2, relative to day 6 in Fig. 4F."
+  - field: measure
+    stated: "NKX2-5 mRNA"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "NKX2-5"}
+    note: "normalised_to left out (differs between figures)."
+  - field: measure
+    stated: "MYL2 mRNA"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "MYL2"}
+  - field: measure
+    stated: "MYL7 mRNA"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "MYL7"}
+  - field: measure
+    stated: "WNT11 mRNA"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "WNT11"}
+  - field: measure
+    stated: "WNT5A mRNA"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "WNT5A"}
+  - field: measure
+    stated: "WNT5B mRNA"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "WNT5B"}
+  - field: measure
+    stated: "CTNT and NKX 2-5 co-expression"
+    terms: [measure:staining_colocalisation]
+    qualifiers: {protein: "CTNT, NKX 2-5"}
+  - field: measure
+    stated: "beating spheroids"
+    terms: [measure:beating_construct_fraction]
+    note: "'almost all were beating' is a share of spheroids; no number printed."
+  - field: measure
+    stated: "cell count"
+    terms: [measure:cell_number_per_batch]
+    note: "Cells counted per 35 mm EZSPHERE dish of about 1000 spheroids (Fig. 4C axis), i.e. a whole differentiation culture, not one spheroid."
+  - field: measure
+    stated: "α-actinin sarcomere structure"
+    terms: [measure:sarcomere_organisation]
+    qualifiers: {marker: "α-actinin"}
+  - field: measure
+    stated: "vimentin-positive cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "vimentin"}

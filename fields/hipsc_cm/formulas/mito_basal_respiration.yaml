@@ -1,0 +1,48 @@
+# Written by code from changes.yaml (version 43); never edited.
+formula: mito_basal_respiration
+kind: derived
+statement: In a mitochondrial stress test, basal mitochondrial respiration (ATP-linked plus proton-leak respiration) is the
+  rate before oligomycin minus the rate left after rotenone and antimycin A.
+equations:
+- basal = b - n
+variables:
+  basal: D
+  b: D
+  o: D
+  n: D
+  atp: D
+  leak: D
+uses:
+- formula: mito_stress_test_partition
+  subs:
+    atp: atp
+    leak: leak
+    b: b
+    o: o
+    n: n
+- formula: sum_of_parts
+  subs:
+    t: basal
+    a: atp
+    b: leak
+does_not_apply: basal taken as the raw rate before oligomycin, without subtracting non-mitochondrial respiration
+tests:
+- given:
+    b: 100.0
+    o: 40.0
+    n: 10.0
+  expect:
+    basal: 90.0
+    atp: 60.0
+    leak: 30.0
+- given:
+    b: 80.0
+    o: 30.0
+    n: 20.0
+  expect:
+    basal: 60.0
+- given:
+    b: 100.0
+    o: 40.0
+    n: 10.0
+  does_not_apply: raw pre-oligomycin rate (100) is not basal mitochondrial respiration (90)

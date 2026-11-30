@@ -1,0 +1,41 @@
+# Written by code from changes.yaml (version 40); never edited.
+formula: bleedthrough_corrected_ratio
+kind: derived
+statement: A two-channel emission ratio corrected for bleed-through of the donor into the acceptor channel, with bleed-through
+  fraction k, is r = a/(b - k*a), the donor signal over the corrected acceptor signal.
+equations:
+- r = a/(b - k*a)
+variables:
+  r: dimensionless
+  a: D
+  b: D
+  k: dimensionless
+  bc: D
+assumes:
+- bc = b - k*a
+uses:
+- formula: ratio_def
+  subs:
+    r: r
+    a: a
+    b: bc
+does_not_apply: an uncorrected ratio a/b, a correction subtracting the acceptor's direct excitation instead, or a ratio taken
+  acceptor over donor
+tests:
+- given:
+    a: 2.0
+    b: 3.0
+    k: 0.7
+  expect:
+    r: 1.25
+- given:
+    a: 1.0
+    b: 2.0
+    k: 0.5
+  expect:
+    r: 0.6666667
+- given:
+    a: 2.0
+    b: 3.0
+    k: 0.7
+  does_not_apply: the uncorrected ratio 2/3 = 0.667 is not 1.25

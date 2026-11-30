@@ -1,0 +1,651 @@
+record: 2015_Chun
+vocabulary_version: 159
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: substrate:polycaprolactone
+    text: 100%PCL
+    anchor: The average contact angles of glass, 100%PCL, 90%PCL-10%cPCL, 4%PEG-96%PCL, and 4%PEG-86%PCL-10%cPCL were
+- add_qualifier:
+    id: substrate:polycaprolactone
+    name: copolymer_composition
+    dimension: text
+- add_synonym:
+    id: CHEBI:41218
+    text: β-mercaptoethanol
+    anchor: 0.1mM nonessential amino acids, 0.1mM β-mercaptoethanol, and 50u/mL penicillin/streptomycin
+- add_synonym:
+    id: preparation:live_cells
+    text: iPSC-CM sheets
+    anchor: the contractile behavior of spontaneously beating iPSC-CM sheets was analyzed with surface plots
+- add_synonym:
+    id: preparation:live_cells
+    text: live iPSC-CMs
+    anchor: was used to monitor mitochondrial membrane potentials on live iPSC-CMs
+- add_synonym:
+    id: measure:mitochondrial_membrane_potential
+    text: TMRM fluorescence intensity
+    anchor: Although the TMRM fluorescence intensity for iPSC-CMs was not equivalent to that of adult rabbit myocytes
+- add_term:
+    field: measure
+    id: measure:number_average_molecular_weight
+    label: number-average molecular weight
+    dimension: mass
+    definition: Number-average molar mass (Mn) of a polymer, usually by gel permeation chromatography against stated standards.
+    scope: Molar mass of a polymer material; not the loss of Mn during degradation (its own term), not the remaining mass of a degrading sample,
+      not the apparent mass of a protein band.
+    synonyms:
+    - text: number average molecular weight
+      anchor: the number average molecular weight (Mn) of all copolymers ranged from 54 kDa to 58 kDa
+- add_term:
+    field: measure
+    id: measure:molecular_weight_loss_fraction
+    label: loss of number-average molecular weight during degradation
+    dimension: dimensionless
+    definition: Decrease of a polymer's number-average molecular weight over a stated degradation period, as a percentage of its initial Mn.
+    scope: Chain-length loss of a degrading polymer; not the remaining mass fraction (mass of the sample), not Mn itself, and not the degree of
+      functionalization.
+- add_term:
+    field: measure
+    id: measure:pluritest_pluripotency_score
+    label: PluriTest pluripotency score
+    parent: measure:transcriptional_similarity
+    dimension: dimensionless
+    definition: Score from the PluriTest bioinformatics assay of how closely a line's transcriptome matches a reference set of pluripotent stem
+      cells.
+    scope: The PluriTest score of a stem-cell line; not a qualitative closeness to a tissue or construct judged from clustering (the parent),
+      and not pluripotency marker staining.
+    synonyms:
+    - text: PluriTest
+      anchor: Pluripotency was validated by PluriTest, a bioinformatics assay
+- standing_key:
+    measure: measure:number_average_molecular_weight
+    value:
+      must_match:
+      - substrate
+      - method
+      may_vary:
+      - measurement_medium
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - measurement_medium
+- standing_key:
+    measure: measure:molecular_weight_loss_fraction
+    value:
+      must_match:
+      - substrate
+      - measurement_medium
+      - temperature
+      may_vary: []
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - measurement_medium
+      - temperature
+- standing_key:
+    measure: measure:pluritest_pluripotency_score
+    value:
+      must_match:
+      - cell_types
+      - preparation
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+mappings:
+- field: cell_line
+  stated: CC2
+  terms:
+  - cell_line:vanderbilt_cc2
+  note: Healthy-control episomal hiPSC line from Nashville (Vanderbilt); no synonym added, since "CC2" alone could name another line.
+- field: substrate
+  stated: 90%PCL-10%cPCL
+  terms:
+  - substrate:polycaprolactone
+  qualifiers:
+    copolymer_composition: 90% PCL, 10% carboxylated PCL (molar)
+  note: PCL-co-cPCL copolymer; composition is a qualifier (rule 4).
+- field: substrate
+  stated: 4%PEG-96%PCL
+  terms:
+  - substrate:polycaprolactone
+  qualifiers:
+    copolymer_composition: 4% PEG, 96% PCL (molar)
+  note: PEG-b-PCL copolymer; not a PEG hydrogel.
+- field: substrate
+  stated: 4%PEG-86%PCL-10%cPCL
+  terms:
+  - substrate:polycaprolactone
+  qualifiers:
+    copolymer_composition: 4% PEG, 86% PCL, 10% carboxylated PCL (molar)
+  note: PEG-b-PCL-co-cPCL copolymer.
+- field: substrate
+  stated: copolymer fiber matrices
+  terms:
+  - substrate:polycaprolactone
+  note: All PCL-based copolymers of the library, pooled for fiber diameter; no single composition, so no qualifier (broader term).
+- field: platform
+  stated: electrospun fiber mesh
+  terms:
+  - platform:electrospun_fibrous_scaffold
+  qualifiers:
+    orientation: random
+  note: Fibers electrospun on glass coverslips; "consistent random mesh structures".
+- field: supplements
+  stated: B27 complete supplement
+  terms:
+  - supplements:b27
+  qualifiers:
+    insulin: with insulin (complete)
+- field: preparation
+  stated: spin coated polymers
+  terms:
+  - preparation:dried_material_sample
+  qualifiers:
+    form: spin-coated polymer film
+  note: Cell-free spin-coated films for sessile-drop contact angle; dryness follows from the method, not printed.
+- field: preparation
+  stated: dry electrospun polymer scaffolds
+  terms:
+  - preparation:dried_material_sample
+  qualifiers:
+    form: electrospun scaffold
+- field: measure
+  stated: degradation
+  terms:
+  - measure:molecular_weight_loss_fraction
+  note: Loss of Mn (GPC) over 45 days of incubation.
+- field: measure
+  stated: contractile movement
+  terms:
+  - measure:contraction_motion_amplitude
+  qualifiers:
+    metric: ImageJ surface plot of beating sheets
+  note: Qualitative; no values printed.
+- field: measure
+  stated: traction force
+  terms:
+  - measure:twitch_force
+  note: Force per single replated cell by FTTC, in nN; the paper does not say it is a sum of magnitudes, so the broader twitch force rather than
+    traction_force_magnitude_sum.
+- field: measure
+  stated: Mfn2 fluorescence intensity
+  terms:
+  - measure:protein_fluorescence_intensity
+  qualifiers:
+    protein: Mfn2
+- field: measure
+  stated: MLC-2v immunostaining
+  terms:
+  - measure:protein_staining
+  qualifiers:
+    protein: MLC-2v
+- field: measure
+  stated: sarcomere structure (α-actinin)
+  terms:
+  - measure:sarcomere_organisation
+  qualifiers:
+    aspect: sarcomere structure by α-actinin immunostaining
+- field: measure
+  stated: MLC-2v+ MLC-2a− cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: MLC-2v+ MLC-2a−
+- field: measure
+  stated: MLC-2v+ MLC-2a+ cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: MLC-2v+ MLC-2a+
+- field: measure
+  stated: MLC-2a+ MLC-2v− cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: MLC-2a+ MLC-2v−
+- field: measure
+  stated: MLC-2v-positive cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: MLC-2v
+- field: measure
+  stated: cardiac troponin T-positive cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: cardiac troponin T
+- field: measure
+  stated: cTnI protein level
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: cTnI
+    normalised_to: α-tubulin
+- field: measure
+  stated: ssTnI protein level
+  terms:
+  - measure:protein_level
+  qualifiers:
+    protein: ssTnI
+    normalised_to: α-tubulin
+- field: measure
+  stated: cTnI:ssTnI ratio
+  terms:
+  - measure:protein_level_ratio
+  qualifiers:
+    protein: cTnI:ssTnI
+  note: Fig. 4b plots each isoform as a share of total TnI; the printed value is the ratio "approximately 70:30".
+- field: measure
+  stated: cTnI immunofluorescence
+  terms:
+  - measure:protein_staining
+  qualifiers:
+    protein: cTnI
+  note: 'Qualitative: cTnI found in a subset of cells.'
+- field: measure
+  stated: day of first beating cells
+  terms:
+  - measure:beating_onset_time
+  qualifiers:
+    reference: start of differentiation
+    extent: individual beating cells
+- field: measure
+  stated: day of beating sheets
+  terms:
+  - measure:beating_onset_time
+  qualifiers:
+    reference: start of differentiation
+    extent: beating sheets
+- field: measure
+  stated: pluripotency marker immunostaining
+  terms:
+  - measure:pluripotency_marker_staining
+  qualifiers:
+    markers: OCT4, NANOG, SSEA4
+- field: measure
+  stated: ACTN2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ACTN2
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: ATP1A2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ATP1A2
+    expressed_as: fold
+- field: measure
+  stated: ATP2A2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ATP2A2
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: CACNA1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CACNA1
+    expressed_as: fold
+  note: Gene printed as "CACNA1" (a family prefix, not one HGNC symbol); recorded as printed.
+- field: measure
+  stated: CASQ2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CASQ2
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: CKMT2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CKMT2
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: DES expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: DES
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGA11 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGA11
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGA2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGA2
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGA3 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGA3
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGA5 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGA5
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGA6 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGA6
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGA7 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGA7
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: ITGA8 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGA8
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGA9 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGA9
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGAV expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGAV
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGB1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGB1
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGB1BP2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGB1BP2
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGB1BP3 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGB1BP3
+    expressed_as: fold
+- field: measure
+  stated: ITGB3 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGB3
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGB4 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGB4
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: ITGB5 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGB5
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: ITGB8 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ITGB8
+    expressed_as: fold
+- field: measure
+  stated: KCNE4 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCNE4
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: KCNQ1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCNQ1
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: MYH14 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH14
+    expressed_as: fold
+- field: measure
+  stated: MYH6 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH6
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: MYH7 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH7
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: MYL2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL2
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: MYL3 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL3
+    expressed_as: fold
+- field: measure
+  stated: MYL4 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL4
+    expressed_as: fold
+- field: measure
+  stated: MYOM2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYOM2
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: MYOM3 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYOM3
+    expressed_as: fold
+- field: measure
+  stated: MYOZ2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYOZ2
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: NMRK2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NMRK2
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: NRAP expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NRAP
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: P2RX1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: P2RX1
+    expressed_as: fold
+- field: measure
+  stated: PLN expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PLN
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: RRAD expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: RRAD
+    expressed_as: fold
+- field: measure
+  stated: RYR2 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: RYR2
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: SCN5A expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SCN5A
+    expressed_as: fold
+- field: measure
+  stated: SGCA expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SGCA
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: SGCG expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SGCG
+    expressed_as: fold
+    normalised_to: GAPDH
+- field: measure
+  stated: SNTA1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SNTA1
+    expressed_as: fold
+- field: measure
+  stated: TCAP expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TCAP
+    expressed_as: fold
+- field: measure
+  stated: TNNI3 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNI3
+    expressed_as: fold
+  note: One wording for qRT-PCR (normalised to GAPDH) and RNA-seq items; normalised_to left to the values.
+- field: measure
+  stated: TRDN expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TRDN
+    expressed_as: fold
+- field: measure
+  stated: TRIM63 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TRIM63
+    expressed_as: fold
+- field: measure
+  stated: XIRP1 expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: XIRP1
+    expressed_as: fold

@@ -1,0 +1,284 @@
+record: 2018_Hatani
+vocabulary_version: 300
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+  # --- context -------------------------------------------------------------
+  - add_term:
+      field: transgene
+      id: transgene:apex2_peroxidase_tag
+      label: APEX2 peroxidase tag
+      parent: null
+      definition: An engineered ascorbate peroxidase (APEX2) expressed as a tag, whose reaction product makes the
+        cells that carry it visible in light and electron microscopy.
+      scope: An enzymatic peroxidase tag used as an imaging label; not a fluorescent protein reporter or fusion,
+        not a luciferase reporter read by luminescence, not a genetically encoded indicator of calcium, voltage,
+        redox, cAMP or kinase activity, not an optogenetic actuator, and not a gene introduced to change what the
+        cells do.
+      synonyms:
+        - text: Flag-APEX2
+          anchor: "Human iPSCs triple-labelled with luciferase 2, EGFP, and Flag-APEX2 were differentiated into a series of distinctive cell lineages"
+        - text: FLAG-APEX2-H2B
+          anchor: "puromycin cassette was inserted downstream of CAG promoter driven-FLAG-APEX2-H2B"
+
+  - add_synonym:
+      id: preparation:tissue_section_embedding_not_stated
+      field: preparation
+      text: tissue sections
+      anchor: "The stained cells and tissue sections were visualized using a confocal microscope"
+
+  - add_synonym:
+      id: purification:facs
+      field: purification
+      text: fluorescence-activated cell sorter
+      anchor: "were sorted by EGFP using fluorescence-activated cell sorter. Cells were lysed with QIAzol"
+
+  - add_synonym:
+      id: platform:embryoid_body
+      field: platform
+      text: serum free EB formation
+      anchor: "Dopaminergic neuron differentiation was performed by the serum free EB formation method"
+
+  - add_synonym:
+      id: transgene:myh6_promoter_gfp
+      field: transgene
+      text: MYH6 promoter driven-EGFP
+      anchor: "We used a human iPSC line, 201B7, into which a human MYH6 promoter driven-EGFP"
+
+  - adopt:
+      field: treatment
+      id: CHEBI:17165
+      label: Photinus luciferin
+      lookup: searched ChEBI for "D-luciferin" and "firefly luciferin"; the firefly substrate injected for
+        bioluminescence imaging is Photinus luciferin (CHEBI:17165); "D-luciferin" itself returned only
+        "oxidized luciferins".
+      synonyms:
+        - text: d-luciferin
+          anchor: "were anesthetized by isoflurane, and d-luciferin (SPI, cat. no. XLF-1) was administered at a"
+
+  - adopt:
+      field: cell_types
+      id: CL:0008001
+      label: hematopoietic precursor cell
+      lookup: searched CL for "hematopoietic precursor cell"; exact match CL:0008001.
+      synonyms:
+        - text: hematopoietic precursor cells
+          anchor: "neurons, cortical neurons, and hematopoietic precursor cells (Supplementary Fig. 5-7)."
+
+  # --- measures ------------------------------------------------------------
+  - add_term:
+      field: measure
+      id: measure:graft_spatial_distribution
+      label: three-dimensional distribution of a graft in the host organ
+      parent: measure:engraftment
+      definition: Where the implanted cells lie in three dimensions within the host organ, and how the graft masses
+        and scattered cells are arranged relative to host structures, judged from volume imaging of the organ.
+      scope: The three-dimensional arrangement of the graft in the host; the share of animals with a graft is
+        engraftment incidence, amounts are engrafted area per infarct area, grafted cardiomyocyte number, graft mass,
+        graft share of left ventricular mass, graft thickness or donor cells per host heart section, presence of a
+        donor cell type by its label is presence of donor cells of a stated type in a graft, spread of donor cells
+        beyond the graft is invasion of donor cells into host tissue, and the graft-host boundary is integration of
+        a graft with host myocardium.
+      dimension: categorical
+      qualifiers:
+        method_of_imaging:
+          dimension: text
+
+  - add_term:
+      field: measure
+      id: measure:junctional_cleft_depth
+      label: dyadic junctional cleft depth
+      parent: measure:t_tubules
+      definition: The distance across the cleft between a T-tubule membrane and the apposed junctional sarcoplasmic
+        reticulum, measured from electron tomograms.
+      scope: A measured cleft distance at a dyad; the periodic spacing of the T-tubule network is T-tubule striation
+        spacing, tubule amount per volume is T-tubule density, the share of tubules by orientation is T-tubule
+        orientation fraction, and presence or organisation judged by eye is the parent.
+      dimension: length
+
+  - add_term:
+      field: measure
+      id: measure:in_vivo_bioluminescence
+      label: in vivo bioluminescence signal
+      parent: measure:reporter_activity
+      definition: Light emitted from a luciferase reporter (qualifier reporter) carried by cells inside a living
+        animal, imaged after the substrate is given.
+      scope: A luminescence signal read through the body of a living animal; a fluorescent reporter's signal imaged
+        in cells is reporter fluorescence signal, and a luminescence ratio of a pathway reporter to a control
+        reporter in a culture stays on the parent.
+      dimension: radiant_efficiency
+      qualifiers:
+        reporter:
+          dimension: text
+
+  # --- standing keys for the measures this paper adds ----------------------
+  - standing_key:
+      measure: measure:graft_spatial_distribution
+      value:
+        must_match: [platform@1, preparation, species, treatment, genotype, disease_model]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:junctional_cleft_depth
+      value:
+        must_match: [platform@1, preparation, species, treatment, genotype, disease_model]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:in_vivo_bioluminescence
+      value:
+        must_match: [platform@1, preparation, species, measure.reporter, treatment, genotype, disease_model]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast, measure.reporter]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  # --- context -------------------------------------------------------------
+  - field: transgene
+    stated: "luciferase 2, EGFP, and Flag-APEX2"
+    terms: [transgene:constitutive_luciferase_marker, transgene:myh6_promoter_gfp, transgene:apex2_peroxidase_tag]
+    note: three constructs in one line; the EGFP is the MYH6 promoter driven reporter of the parental MYH6-EIP4 line
+      and the luciferase2 is CAG driven for cell tracking.
+
+  - field: platform
+    stated: "mouse hearts"
+    terms: [platform:living_animal_heart]
+    note: the cells were transplanted into NOG mouse hearts and the hearts were examined after 6 months in the
+      animal; no synonym added because "mouse hearts" alone would also match explanted or perfused hearts.
+
+  - field: purification
+    stated: "sorted by EGFP using fluorescence-activated cell sorter"
+    terms: [purification:facs]
+
+  - field: transgene
+    stated: "MYH6 promoter driven-EGFP reporter cassette"
+    terms: [transgene:myh6_promoter_gfp]
+
+  - field: purification
+    stated: "purified with CD34+38-43+lin- using a cell sorter"
+    terms: [purification:facs]
+    note: sorted on surface markers rather than on the EGFP reporter; the sorter is the same.
+
+  # --- measures ------------------------------------------------------------
+  - field: measure
+    stated: "NANOG and TRA-1-60 immunostaining"
+    terms: [measure:pluripotency_marker_staining]
+    qualifiers: {markers: "NANOG, TRA-1-60"}
+
+  - field: measure
+    stated: "DAB peroxidase reaction product"
+    terms: [measure:histochemical_staining]
+    qualifiers: {stain: "DAB (APEX2 peroxidase reaction with H2O2)"}
+    note: read qualitatively in cultured iPSCs, iPSC-CMs and neurons as evidence of APEX2 enzymatic activity.
+
+  - field: measure
+    stated: "cTnT immunostaining"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "cardiac troponin T (cTnT)"}
+
+  - field: measure
+    stated: "Flag and cTnI immunostaining of engrafted cells"
+    terms: [measure:graft_donor_cell_presence]
+    qualifiers: {cell_type: "iPSC-derived cardiomyocytes", marker: "Flag, cardiac troponin I"}
+
+  - field: measure
+    stated: "DAB-stained graft nuclei in bright-field microscopy"
+    terms: [measure:graft_donor_cell_presence]
+    qualifiers: {cell_type: "iPSC-derived cardiomyocytes", marker: "DAB APEX2 reaction product in nuclei"}
+
+  - field: measure
+    stated: "three-dimensional distribution of engrafted cells by XRM"
+    terms: [measure:graft_spatial_distribution]
+    qualifiers: {method_of_imaging: "tomographic X-ray microscopy"}
+
+  - field: measure
+    stated: "osmium staining of graft nuclei in SEM"
+    terms: [measure:graft_donor_cell_presence]
+    qualifiers: {cell_type: "iPSC-derived cardiomyocytes", marker: "osmium bound to DAB APEX2 reaction product in nuclei"}
+
+  - field: measure
+    stated: "myofilament organization"
+    terms: [measure:ultrastructure]
+    qualifiers: {feature: "myofilament organisation"}
+    note: judged in transmission electron micrographs, so ultrastructure rather than sarcomere organisation, which
+      is for immunostained light microscopy.
+
+  - field: measure
+    stated: "myofilament bundle organization"
+    terms: [measure:ultrastructure]
+    qualifiers: {feature: "myofilament bundle organisation"}
+
+  - field: measure
+    stated: "presence of T-tubules and dyads"
+    terms: [measure:t_tubules]
+    qualifiers: {aspect: "presence of T-tubules and of dyads with junctional sarcoplasmic reticulum"}
+
+  - field: measure
+    stated: "junctional cleft depth"
+    terms: [measure:junctional_cleft_depth]
+
+  - field: measure
+    stated: "in vivo bioluminescence signal"
+    terms: [measure:in_vivo_bioluminescence]
+    qualifiers: {reporter: "CAG promoter driven luciferase2"}
+
+  - field: measure
+    stated: "EGFP fluorescence of embryoid bodies"
+    terms: [measure:reporter_fluorescence_presence]
+    qualifiers: {reporter: "MYH6 promoter driven EGFP"}
+
+  - field: measure
+    stated: "percentage of cells differentiated into CMs"
+    terms: [measure:differentiation_efficiency]
+    qualifiers: {lineage: "cardiomyocyte"}
+
+  - field: measure
+    stated: "purity of transplanted APEX2 iPSC-CMs"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "MYH6-EIP4 driven EGFP", population: "transplanted APEX2 iPSC-CMs after sorting"}
+
+  - field: measure
+    stated: "gene expression profile"
+    terms: [measure:sample_clustering]
+    qualifiers: {features: "genome-wide microarray gene expression"}
+    note: the item is the hierarchical clustering of samples by their expression profiles, not the level of any one
+      gene.
+
+  - field: measure
+    stated: "cell count"
+    terms: [measure:cell_number]
+    qualifiers: {cell_type: "cells of cardiac-differentiated embryoid bodies", proxy: "proliferation capacity"}
+
+  - field: measure
+    stated: "cardiac troponin T (cTnT) positive cell ratio"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cardiac troponin T (cTnT)"}
+
+  - field: measure
+    stated: "TUJ1 and tyrosine hydroxylase immunostaining"
+    terms: [measure:neural_marker_panel_staining]
+    qualifiers: {markers: "TUJ1, tyrosine hydroxylase"}
+
+  - field: measure
+    stated: "TUJ1, TBR1 and SATB2 immunostaining"
+    terms: [measure:neural_marker_panel_staining]
+    qualifiers: {markers: "TUJ1, TBR1, SATB2"}
+
+  - field: measure
+    stated: "percentage of cells differentiated into hematopoietic precursor cells"
+    terms: [measure:differentiation_efficiency]
+    qualifiers: {lineage: "hematopoietic precursor cell"}
+
+  - field: measure
+    stated: "Flag immunostaining"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "Flag"}

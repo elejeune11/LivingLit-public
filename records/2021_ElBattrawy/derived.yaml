@@ -1,0 +1,110 @@
+record: 2021_ElBattrawy
+formula_library_version: 103
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+
+  # Fig. 1A legend: the patient's QTc from QT and heart rate. The correction is not named for the ECG
+  # (Bazett is named only for the hiPSC-CM APDs); Bazett is written, Fridericia as an alternative.
+  # At 60 beats per min the beat interval is 1 s, so every rate correction gives QTc = QT.
+  F1A_QTc.rr:
+    item: F1A_QTc
+    group: patient
+    formula: "RR = 1/HR"
+    anchor: {quote: "QT 330 ms at heart rate 60 beats per min", where: "Fig. 1 legend, panel A"}
+    library: {formula: frequency_def, vars: {f: HR, T: RR}}
+    inputs:
+      HR:
+        printed: "60"
+        unit: "beats per minute"
+        anchor: {quote: "QT 330 ms at heart rate 60 beats per min", where: "Fig. 1 legend, panel A"}
+        kind: constant
+    output_unit: s
+    note: "the beat interval is not printed; it is the period of the printed heart rate"
+
+  F1A_QTc.qtc:
+    item: F1A_QTc
+    group: patient
+    formula: "QTc = QT/sqrt(RR)"
+    anchor: {quote: "corrected QT (QTc) abbreviation (QTc = 330 ms, QT 330 ms at heart rate 60 beats per min)", where: "Fig. 1 legend, panel A"}
+    library: {formula: bazett_rate_correction, vars: {dc: QTc, d: QT, RR: RR}}
+    inputs:
+      QT: {value: F1A_QTc.values.qt_legend, kind: constant}
+      RR: {derived: F1A_QTc.rr, kind: constant}
+    output: F1A_QTc.values.qtc_legend
+    alternatives:
+      - {label: "Fridericia's correction", formula: "QTc = QT/RR**(1/3)", note: "fridericia_rate_correction; identical at RR = 1 s"}
+    note: "the paper names the correction for the ECG nowhere; 'corrected QT (QTc)' is the named operation. The main text prints the same QTc (qtc_text, 330 ms)."
+
+  # Fig. S3E,F: APDs of spontaneously beating cells corrected for beating frequency with Bazett's correction.
+  # Neither the uncorrected APDs of these cells nor the beating frequencies are printed: nothing to rebuild.
+  S3_cAPD50.rr:
+    item: S3_cAPD50
+    formula: "RR = 1/f"
+    anchor: {quote: "After the APD parameters were corrected for beating frequency", where: "Main text, third paragraph"}
+    library: {formula: frequency_def, vars: {f: f, T: RR}}
+    inputs:
+      f: {item: S3_beat_frequency, kind: per sample}
+    output_unit: s
+    note: "the beat interval is the period of each cell's beating frequency (Fig. S3G); per cell or of the group mean is not stated"
+
+  S3_cAPD50.capd:
+    item: S3_cAPD50
+    formula: "cAPD = APD/sqrt(RR)"
+    anchor: {quote: "After the APD parameters were corrected for beating frequency", where: "Main text, third paragraph; the sentence continues '(Bazett's correction)'"}
+    library: {formula: bazett_rate_correction, vars: {dc: cAPD, d: APD, RR: RR}}
+    inputs:
+      APD: {not_stated: true, kind: per sample, note: "APD50 of the spontaneous APs is neither printed nor an evidence item (Fig. S3 shows only the corrected values)"}
+      RR: {derived: S3_cAPD50.rr, kind: per sample}
+    aggregation: not stated
+
+  S3_cAPD90.rr:
+    item: S3_cAPD90
+    formula: "RR = 1/f"
+    anchor: {quote: "After the APD parameters were corrected for beating frequency", where: "Main text, third paragraph"}
+    library: {formula: frequency_def, vars: {f: f, T: RR}}
+    inputs:
+      f: {item: S3_beat_frequency, kind: per sample}
+    output_unit: s
+
+  S3_cAPD90.capd:
+    item: S3_cAPD90
+    formula: "cAPD = APD/sqrt(RR)"
+    anchor: {quote: "After the APD parameters were corrected for beating frequency", where: "Main text, third paragraph; the sentence continues '(Bazett's correction)'"}
+    library: {formula: bazett_rate_correction, vars: {dc: cAPD, d: APD, RR: RR}}
+    inputs:
+      APD: {not_stated: true, kind: per sample, note: "APD90 of the spontaneous APs is neither printed nor an evidence item"}
+      RR: {derived: S3_cAPD90.rr, kind: per sample}
+    aggregation: not stated
+
+  # Figs. S8E, S9E: percentage of cells showing arrhythmic events with the drug, among cells that showed
+  # them before the drug, from the printed counts (cells terminated of cells with arrhythmic events).
+  # The percentages themselves are not printed: the rebuilt value has no output to be judged against.
+  S8_arrhythmic.pct_qui:
+    item: S8_arrhythmic
+    group: qui
+    formula: "p = (N - t)/N"
+    anchor: {quote: "Percentage of cells showing arrhythmic events", where: "Fig. 3 legend, panel E (the measure of Figs. S8E and S9E, whose legends are in the unreadable supplement)"}
+    library: {formula: complement_of_ratio, vars: {c: p, a: t, b: N}}
+    inputs:
+      N: {value: S8_arrhythmic.values.cells_with_arrhythmia, kind: constant}
+      t: {value: S8_arrhythmic.values.cells_terminated, kind: constant}
+    output_unit: "%"
+    note: "assumes the Ctr percentage is 100%: the supplement says the drugs were examined in cells 'showing arrhythmic episodes'"
+
+  S9_arrhythmic.pct_ami:
+    item: S9_arrhythmic
+    group: ami
+    formula: "p = (N - t)/N"
+    anchor: {quote: "Percentage of cells showing arrhythmic events", where: "Fig. 3 legend, panel E (the measure of Figs. S8E and S9E, whose legends are in the unreadable supplement)"}
+    library: {formula: complement_of_ratio, vars: {c: p, a: t, b: N}}
+    inputs:
+      N: {value: S9_arrhythmic.values.cells_with_arrhythmia, kind: constant}
+      t: {value: S9_arrhythmic.values.cells_terminated, kind: constant}
+    output_unit: "%"
+
+assumptions: {}
+
+bounds: []
+
+proposals: []

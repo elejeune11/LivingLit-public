@@ -1,0 +1,169 @@
+record: 2015_Chen
+formula_library_version: 64
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  TXT2_recovery_thaw.recovery:
+    item: TXT2_recovery_thaw
+    group: thaw
+    formula: R = Nv/N0
+    anchor:
+      quote: total viable cells were counted to determine recovery and viability, respectively
+      where: Results 3.7
+    library: {formula: ratio_def, vars: {r: R, a: Nv, b: N0}}
+    inputs:
+      Nv: {not_stated: true, kind: per sample, note: total viable cells counted per thawed vial (trypan blue); no counts printed}
+      N0:
+        not_stated: true
+        kind: not stated
+        note: >-
+          cells frozen per vial; the paper prints two vial sizes (1 × 10^7 cells/mL in 1 mL, 3 × 10^7 cells/mL in 2 mL)
+          but not which vials, or what count, entered the recovery; Methods 2.4 says 1–3 × 10^7 cells/mL
+    output: TXT2_recovery_thaw.values.thaw
+    aggregation: not stated
+    alternatives:
+      - {label: frozen count as nominal vial content (density × volume), note: 'N0 = c*V (count_from_density_volume), 1e7 or 6e7 cells per vial'}
+      - {label: frozen count as counted before freezing, note: not printed}
+    note: >-
+      "Recovery" is the named operation; the paper says only that it was determined from the total viable cell count.
+      The denominator (cells frozen per vial) is the reading of "recovery" that fits the sentence.
+  TXT2_viability_thaw.viability:
+    item: TXT2_viability_thaw
+    group: thaw
+    formula: V = Nv/(Nv + Nd)
+    anchor:
+      quote: stained with trypan blue and total viable cells were counted to determine recovery and viability, respectively
+      where: Results 3.7
+    library: {formula: part_of_whole, vars: {f: V, a: Nv, b: Nd}}
+    inputs:
+      Nv: {not_stated: true, kind: per sample, note: trypan-blue-excluding (viable) cells per vial}
+      Nd: {not_stated: true, kind: per sample, note: trypan-blue-stained (dead) cells per vial}
+    output: TXT2_viability_thaw.values.thaw
+    aggregation: not stated
+    note: '"Viability" by trypan blue is the named operation: unstained cells over all cells counted.'
+  TXT2_viability_day6.viability:
+    item: TXT2_viability_day6
+    group: day6
+    formula: not stated
+    anchor: not stated
+    no_formula: >-
+      The method for the 6-day viability is not stated (the trypan blue sentence covers the thawed vials); if it was trypan
+      blue, it maps to part_of_whole as for TXT2_viability_thaw.
+    inputs: {}
+    output: TXT2_viability_day6.values.day6
+  F6C_subtypes.vfrac_d18:
+    item: F6C_subtypes
+    group: d18
+    formula: f = nv/n
+    anchor:
+      quote: with approximately 47% on day 18 differentiation culture increased to 65% on day 28
+      where: Results 3.6
+    library: {formula: ratio_def, vars: {r: f, a: nv, b: n}}
+    inputs:
+      nv: {not_stated: true, kind: constant, note: number of patched cells classified ventricular-like by the stated criteria; not printed}
+      n:
+        printed: '30'
+        unit: count
+        anchor: {quote: 'days 18–22, n = 30', where: Fig. 6 legend (C)}
+        kind: constant
+    output: F6C_subtypes.values.d18
+    note: A percentage of the patched cells in the time window; 14/30 = 46.7 % would fit "approximately 47".
+  F6C_subtypes.vfrac_d28:
+    item: F6C_subtypes
+    group: d28
+    formula: f = nv/n
+    anchor:
+      quote: with approximately 47% on day 18 differentiation culture increased to 65% on day 28
+      where: Results 3.6
+    library: {formula: ratio_def, vars: {r: f, a: nv, b: n}}
+    inputs:
+      nv: {not_stated: true, kind: constant, note: number of patched cells classified ventricular-like; not printed}
+      n:
+        printed: '20'
+        unit: count
+        anchor: {quote: 'days 28–32, n = 20', where: Fig. 6 legend (C)}
+        kind: constant
+    output: F6C_subtypes.values.d28
+    note: 13/20 = 65 % would fit.
+  F1D_size.average_d1:
+    item: F1D_size
+    group: agg_d1
+    formula: m = S/n
+    anchor:
+      quote: sizes of individual cell aggregates and average sizes of selected aggregates were calculated using the software
+      where: Methods 2.2
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: sum of the circled aggregates' diameters in one experiment (ImagePro)}
+      n: {not_stated: true, kind: per sample, note: '"At least 200" aggregates circled per experiment; the exact count is not printed'}
+    output: F1D_size.values.size_d1_text
+    aggregation: not stated
+    note: >-
+      Two levels of averaging may be involved: aggregates within an experiment, then 3 experiments. The paper does not
+      say whether 159 is the mean of the 3 experiment averages (± SEM over experiments) or the mean of all pooled aggregates
+      (where ± could be the SD of sizes).
+  F1D_size.average_d2:
+    item: F1D_size
+    group: agg_d2
+    formula: m = S/n
+    anchor:
+      quote: sizes of individual cell aggregates and average sizes of selected aggregates were calculated using the software
+      where: Methods 2.2
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      n: {not_stated: true, kind: per sample, note: at least 200 aggregates}
+    output: F1D_size.values.size_d2_text
+    aggregation: not stated
+  F1D_size.average_d3:
+    item: F1D_size
+    group: agg_d3
+    formula: m = S/n
+    anchor:
+      quote: sizes of individual cell aggregates and average sizes of selected aggregates were calculated using the software
+      where: Methods 2.2
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      n: {not_stated: true, kind: per sample, note: at least 200 aggregates}
+    output: F1D_size.values.size_d3_text
+    aggregation: not stated
+  F1A_expansion.fold:
+    item: F1A_expansion
+    formula: not stated
+    anchor:
+      quote: H7 cell expansion in suspension culture was calculated for 10 passages
+      where: Fig. 1 legend (A)
+    no_formula: >-
+      The accumulated fold increase is "calculated" but its construction (product of per-passage fold increases from
+      cell counts) is not stated, and no value or count is printed.
+    inputs: {}
+bounds:
+  - {item: F6C_subtypes, value: F6C_subtypes.values.d18, formula: fraction_bounds}
+  - {item: F6C_subtypes, value: F6C_subtypes.values.d28, formula: fraction_bounds}
+  - {item: TXT2_viability_thaw, value: TXT2_viability_thaw.values.thaw, formula: fraction_bounds}
+  - {item: TXT2_viability_day6, value: TXT2_viability_day6.values.day6, formula: fraction_bounds}
+  - {item: F2C_ctnt, value: F2C_ctnt.values.d2_c12, formula: fraction_bounds}
+  - {item: F2C_ctnt, value: F2C_ctnt.values.d2_c18, formula: fraction_bounds}
+  - {item: F3D_ctnt_day18, value: F3D_ctnt_day18.values.d2_45, formula: fraction_bounds}
+  - {item: F4A_ror2, value: F4A_ror2.values.day2_c6, formula: fraction_bounds}
+  - {item: F4A_ror2, value: F4A_ror2.values.day2_c12, formula: fraction_bounds}
+  - {item: F4A_ror2, value: F4A_ror2.values.day2_c18, formula: fraction_bounds}
+  - {item: F4B_ctnt, value: F4B_ctnt.values.c12_d2, formula: fraction_bounds}
+  - {item: F4B_ctnt, value: F4B_ctnt.values.c18_d2, formula: fraction_bounds}
+  - {item: F4C_ctnt_day18, value: F4C_ctnt_day18.values.v1L, formula: fraction_bounds}
+  - {item: F4C_ctnt_day18, value: F4C_ctnt_day18.values.v125, formula: fraction_bounds}
+  - {item: F4C_ctnt_day18, value: F4C_ctnt_day18.values.plate, formula: fraction_bounds}
+  - {item: F4D_ctnt, value: F4D_ctnt.values.ESI_c6, formula: fraction_bounds}
+  - {item: F4D_ctnt, value: F4D_ctnt.values.hiPSC_c6, formula: fraction_bounds}
+  - {item: F4D_ctnt, value: F4D_ctnt.values.ESI_c12, formula: fraction_bounds}
+  - {item: F4D_ctnt, value: F4D_ctnt.values.hiPSC_c12, formula: fraction_bounds}
+  - {item: TXT1_purity, value: TXT1_purity.values.s125, formula: fraction_bounds}
+  - {item: TXT1_purity, value: TXT1_purity.values.s500, formula: fraction_bounds}
+  - {item: TXT1_purity, value: TXT1_purity.values.s1L_results, formula: fraction_bounds}
+  - {item: TXT2_purity_thaw_before, value: TXT2_purity_thaw_before.values.thaw, formula: fraction_bounds}
+  - {item: TXT2_purity_thaw_before, value: TXT2_purity_thaw_before.values.before, formula: fraction_bounds}
+  - {item: TXT2_purity_day6, value: TXT2_purity_day6.values.day6, formula: fraction_bounds}
+  - {item: TXT2_purity_day6, value: TXT2_purity_day6.values.thaw3, formula: fraction_bounds}
+  - {item: F5A_ror2, value: F5A_ror2.values.a_day2, formula: fraction_bounds}
+  - {item: F5A_ror2, value: F5A_ror2.values.a_day3, formula: fraction_bounds}
+  - {item: F5A_ror2, value: F5A_ror2.values.a_day5, formula: fraction_bounds}

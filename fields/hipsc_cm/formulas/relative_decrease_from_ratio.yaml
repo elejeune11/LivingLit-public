@@ -1,0 +1,42 @@
+# Written by code from changes.yaml (version 42); never edited.
+formula: relative_decrease_from_ratio
+kind: derived
+statement: The relative decrease of a value from a reference is one minus the ratio of the value to the reference (X % less
+  from a fold change).
+equations:
+- s = 1 - r
+variables:
+  s: dimensionless
+  r: dimensionless
+  x: D
+  x0: D
+  dx: D
+assumes:
+- dx = x0 - x
+uses:
+- formula: relative_decrease
+  subs:
+    s: s
+    x: x
+    x0: x0
+    dx: dx
+- formula: ratio_def
+  subs:
+    r: r
+    a: x
+    b: x0
+does_not_apply: a signed relative change (r - 1), or a decrease on a log scale
+tests:
+- given:
+    x: 1.0
+    x0: 10.0
+  expect:
+    r: 0.1
+    s: 0.9
+- given:
+    r: 0.5
+  expect:
+    s: 0.5
+- given:
+    r: 0.1
+  does_not_apply: signed relative change gives -0.9, not 0.9

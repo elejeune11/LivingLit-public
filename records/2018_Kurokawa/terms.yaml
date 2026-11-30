@@ -1,0 +1,60 @@
+record: 2018_Kurokawa
+vocabulary_version: 280
+agent: {model: llm, instructions: terms_v4}
+edits:
+- adopt_own:
+    field: treatment
+    id: treatment:hb_egf
+    label: heparin-binding EGF-like growth factor
+    definition: The growth factor heparin-binding EGF-like growth factor (HB-EGF), an ErbB ligand, added to the culture medium.
+    scope: HB-EGF as an exposure; not epidermal growth factor (EGF), neuregulin-1 or other growth factors, and not a small molecule.
+    lookup: "chebi 'heparin-binding EGF-like growth factor', 'HB-EGF', 'heparin-binding': no entry for the protein (only CHEBI:80178 Heparin binding peptide and an unrelated bacterial antigen)"
+    synonyms:
+    - {text: HB-EGF, anchor: "100 ng/ml HB-EGF"}
+- adopt:
+    field: cell_types
+    id: CL:0009090
+    label: endothelial colony forming cell
+    lookup: "cl 'endothelial colony forming': CL:0009090 (synonym ECFC), already adopted for endothelial_cell; adopted here for cell_types"
+- add_synonym:
+    id: CL:0009090
+    text: ECFC-EC
+    anchor: "Co-culture of iPS-CM and ECFC-EC"
+mappings:
+- field: number_of_lines
+  stated: single
+  flag: {kind: not a context, note: "a word, not a number: the paper says 'we utilized a single iPSC line'; the reader should write 1"}
+- field: platform
+  stated: monolayer co-culture in 96-well plates
+  terms: [platform:monolayer]
+  qualifiers: {format: 96-well plates}
+  split: [{words: co-culture, field: endothelial_cell}]
+  note: the co-cultured ECFC-ECs are already in cell_types and endothelial_cell (ECFC-EC), so no contradiction
+- field: measure
+  stated: cTnT-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: relative LDH release
+  terms: [measure:released_protein_level]
+  qualifiers: {protein: LDH}
+  note: "expressed_as and normalised_to left out: the values carry their own (F1 states % change against the untreated control; the dose-response curves do not say)"
+- field: measure
+  stated: normalized LDH release
+  terms: [measure:released_protein_level]
+  qualifiers: {protein: LDH, expressed_as: normalised, normalised_to: "doxorubicin alone, after subtracting the untreated control"}
+  note: "definition printed: (Ameasured − Acontrol)/(ADOX − Acontrol)"
+- field: measure
+  stated: half-maximal effective concentration (EC50) of doxorubicin
+  terms: [measure:ec50]
+  qualifiers: {compound: doxorubicin, response: relative LDH release}
+- field: measure
+  stated: relative NRG1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NRG1, expressed_as: fold, normalised_to: iPSCs}
+  note: comparative Ct method, 18S reference gene
+- field: measure
+  stated: NRG-1 concentration in the growth medium
+  terms: [measure:secreted_protein_level]
+  qualifiers: {protein: NRG-1, expressed_as: absolute}
+  note: ELISA of medium conditioned by ECFC-ECs for 48 h (pg/ml)

@@ -1,0 +1,162 @@
+record: 2019_Pioner
+formula_library_version: 41
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F2_amp_1Hz_d90vd60.amp_increase:
+    item: F2_amp_1Hz_d90vd60
+    measure: calcium transient amplitude
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "but it increased by 50% at d90", where: Section 2.2}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F2_amp_1Hz_d90vd60.values.amp_d90_1Hz_table, part: mean, kind: per sample}
+      x0: {value: F2_amp_1Hz_d90vd60.values.amp_d60_1Hz_table, part: mean, kind: per sample}
+    output: F2_amp_1Hz_d90vd60.values.amp_increase_text
+    note: The % increase is between two independent groups of cells (day 90 vs day 60, 1 Hz), so it can only be a
+      change of group means; the inputs are the Table S2 means.
+  F4A_prp_d90vd60.prp_d60:
+    item: F4A_prp_d90vd60
+    group: d60
+    measure: post rest potentiation of calcium transient amplitude
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "The potentiation is expressed as the % increase of CaT amplitude at the first post-rest beat from that of the last calcium transient before the pause", where: Figure 4 legend}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F4A_prp_au_table.values.prp_d60_table, part: mean, kind: per sample,
+          note: "Table S2 row 'CaT PRP (A.U.)' read as the post-rest CaT amplitude (not stated)"}
+      x0: {value: F2_amp_2Hz.values.amp_d60_2Hz_table, part: mean, kind: per sample,
+           note: "steady-state 2 Hz CaT amplitude (Table S2) taken as the last CaT before the pause (not stated)"}
+    aggregation: not stated
+    note: Fig. 4A plots the % only (no printed value, no reading), so no output; the rebuilt % is for reference.
+  F4A_prp_d90vd60.prp_d90:
+    item: F4A_prp_d90vd60
+    group: d90
+    measure: post rest potentiation of calcium transient amplitude
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "The potentiation is expressed as the % increase of CaT amplitude at the first post-rest beat from that of the last calcium transient before the pause", where: Figure 4 legend}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F4A_prp_au_table.values.prp_d90_table, part: mean, kind: per sample,
+          note: "Table S2 row 'CaT PRP (A.U.)' read as the post-rest CaT amplitude (not stated)"}
+      x0: {value: F2_amp_2Hz.values.amp_d90_2Hz_table, part: mean, kind: per sample,
+           note: "steady-state 2 Hz CaT amplitude (Table S2) taken as the last CaT before the pause (not stated)"}
+    aggregation: not stated
+    note: Fig. 4A plots the % only (no printed value, no reading), so no output; the rebuilt % is for reference.
+  F4B_caff_amp_hipsc_v_hadult.caff_ratio:
+    item: F4B_caff_amp_hipsc_v_hadult
+    group: hiPSC
+    measure: caffeine-induced calcium transient amplitude
+    formula: "r = a/b"
+    anchor: {quote: "amplitude (CaTA CAFF ) and the CaT amplitude before caffeine exposure (CaTA 2Hz )", where: Section 2.3}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: caffeine-induced CaT amplitude (CaTA CAFF); not printed}
+      b: {not_stated: true, kind: per sample, note: steady-state 2 Hz CaT amplitude of the same cells (CaTA 2Hz); not printed}
+    output: F4B_caff_amp_hipsc_v_hadult.values.caff_ratio_hiPSC_text
+    aggregation: not stated
+    note: The printed output is a word ('doubled'), so nothing can be rebuilt or judged.
+  F4B_caff_tau_hipsc_v_hadult.tau_change:
+    item: F4B_caff_tau_hipsc_v_hadult
+    measure: caffeine transient decay time constant
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "The time constant of caffeine transient decay was about 25% slower compared to that calculated in hAdult-CMs.", where: Section 2.3}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: tau of hiPSC-CMs (day 60); plotted only}
+      x0: {not_stated: true, kind: per sample, note: tau of hAdult-CMs; plotted only}
+    output: F4B_caff_tau_hipsc_v_hadult.values.tau_diff_text
+    alternatives:
+      - label: "'slower' as a smaller rate constant (tau printed in s-1)"
+        formula: "d = (x0 - x)/x0"
+        note: relative_decrease; the text gives tau in s-1 while the Fig. 4B axis is in s.
+    note: How tau was obtained (exponential fit) is not stated; it is a measured input here.
+  F4EF_pr_apd50_ms_table.pr_apd50_d75:
+    item: F4EF_pr_apd50_ms_table
+    group: d75
+    measure: post rest APD50
+    formula: "x = x0*(1 + d)"
+    anchor: {quote: "RT50 of CaT and APD50 of post rest beats were prolonged when compared with steady state beats", where: Section 2.3}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x0: {value: F2_apd50_d75_2v1.values.apd50_d75_2Hz_table, part: mean, kind: per sample,
+           note: steady-state APD50 at 2 Hz (the pause is inserted in a 2 Hz train)}
+      d: {reading: F4EF/E_d75, kind: per sample, note: Fig. 4E 'variation of post rest APD50' (%) of the steady-state beat}
+    output: F4EF_pr_apd50_ms_table.values.pr_apd50_d75_table
+    aggregation: not stated
+    note: The paper's % variation is d = (x - x0)/x0 (post rest vs steady state); it is written solved for x so the
+      Table S2 post-rest APD50 (ms) is judged from the Fig. 4E reading and the Table S2 2 Hz APD50. Day 75 AP n differ
+      (Fig. 4 legend 119, Fig. 2 legend 186).
+  F4EF_pr_apd50_ms_table.pr_apd50_d90:
+    item: F4EF_pr_apd50_ms_table
+    group: d90
+    measure: post rest APD50
+    formula: "x = x0*(1 + d)"
+    anchor: {quote: "RT50 of CaT and APD50 of post rest beats were prolonged when compared with steady state beats", where: Section 2.3}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x0: {value: F2_apd50_d90_2v1.values.apd50_d90_2Hz_table, part: mean, kind: per sample,
+           note: steady-state APD50 at 2 Hz}
+      d: {reading: F4EF/E_d90, kind: per sample, note: Fig. 4E 'variation of post rest APD50' (%)}
+    output: F4EF_pr_apd50_ms_table.values.pr_apd50_d90_table
+    aggregation: not stated
+  F4EF_pr_rt50_ms_table.pr_rt50_d75:
+    item: F4EF_pr_rt50_ms_table
+    group: d75
+    measure: post rest calcium transient RT50
+    formula: "x = x0*(1 + d)"
+    anchor: {quote: "RT50 of CaT and APD50 of post rest beats were prolonged when compared with steady state beats", where: Section 2.3}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x0: {value: F2_rt50_2Hz_omnibus.values.rt50_d75_2Hz_table, part: mean, kind: per sample,
+           note: steady-state RT50 at 2 Hz}
+      d: {reading: F4EF/F_d75, kind: per sample, note: Fig. 4F 'variation of post rest RT50' (%)}
+    output: F4EF_pr_rt50_ms_table.values.pr_rt50_d75_table
+    aggregation: not stated
+  F4EF_pr_rt50_ms_table.pr_rt50_d90:
+    item: F4EF_pr_rt50_ms_table
+    group: d90
+    measure: post rest calcium transient RT50
+    formula: "x = x0*(1 + d)"
+    anchor: {quote: "RT50 of CaT and APD50 of post rest beats were prolonged when compared with steady state beats", where: Section 2.3}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x0: {value: F2_rt50_2Hz_omnibus.values.rt50_d90_2Hz_table, part: mean, kind: per sample,
+           note: steady-state RT50 at 2 Hz}
+      d: {reading: F4EF/F_d90, kind: per sample, note: Fig. 4F 'variation of post rest RT50' (%)}
+    output: F4EF_pr_rt50_ms_table.values.pr_rt50_d90_table
+    aggregation: not stated
+  F5A_apd50_iso.apd50_reduction:
+    item: F5A_apd50_iso
+    measure: APD50
+    formula: "s = (x0 - x)/x0"
+    anchor: {quote: "APD50 reduction under ISO was 12 ± 4%, p > 0.05.", where: Figure 5 legend}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: x0}}
+    inputs:
+      x: {value: F5_apd50_iso_table.values.apd50_ISO_table, part: mean, kind: per sample,
+          note: "day 90 APD50 under ISO, 1 Hz (Table S2)"}
+      x0: {not_stated: true, kind: per sample,
+           note: basal APD50 of the same cells before ISO; not printed (Table S2 day 90 1 Hz APD50 is a larger population)}
+    output: F5A_apd50_iso.values.apd50_reduction_legend
+    aggregation: not stated
+  F5B_apd50_iso_hadult.apd50_reduction:
+    item: F5B_apd50_iso_hadult
+    measure: APD50
+    formula: "s = (x0 - x)/x0"
+    anchor: {quote: "Representative traces of ISO effect on the APD50 of human adult cardiomyocytes (15 ± 3%, p < 0.05)", where: Figure 5 legend}
+    library: {formula: relative_decrease, vars: {s: s, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: hAdult APD50 under ISO; not printed}
+      x0: {not_stated: true, kind: per sample, note: hAdult basal APD50 of the same cells; not printed}
+    output: F5B_apd50_iso_hadult.values.apd50_reduction_legend
+    aggregation: not stated
+assumptions: {}
+bounds:
+  - {item: F3_corr_apd50_amp_d90, value: F3_corr_apd50_amp_d90.values.r2_d90, formula: fraction_bounds}
+  - {item: F3_corr_apd50_rt50_d90, value: F3_corr_apd50_rt50_d90.values.r2_d90, formula: fraction_bounds}
+  - {item: F3_corr_apd50_rt50_hadult, value: F3_corr_apd50_rt50_hadult.values.r2_hAdult, formula: fraction_bounds}
+  - {item: F4CD_corr_pr_apd50_rt50, value: F4CD_corr_pr_apd50_rt50.values.r2_hiPSC, formula: fraction_bounds}
+  - {item: ST1_female, value: ST1_female.values.female_pct_table, formula: fraction_bounds}
+  - {item: ST1_ef, value: ST1_ef.values.ef_table, formula: fraction_bounds}
+proposals: []

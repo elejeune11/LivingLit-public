@@ -1,0 +1,488 @@
+record: 2020_Abulaiti
+formula_library_version: 70
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  TXT1_force.mean_t1000:
+    item: TXT1_force
+    group: t1000
+    measure: applied force on the diaphragm (calculated)
+    formula: F = pi*r**2*(C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor: &id003
+      quote: the term in the second section of Eq. (3) can be neglected, and then F and P are proportional to x from Eqs.
+        (1–4)
+      where: Results, p. 4
+    library: &id004
+      formula: membrane_load_from_channel_displacement
+      vars:
+        F: F
+        c: c
+        C1: C1
+        sig: sig
+        t: t
+        w: w
+        h: h
+        x: x
+        r: r
+    inputs:
+      x:
+        value: TXT1_sysdist.values.mean_1000
+        kind: per sample
+      c: &id005
+        printed: '0.94'
+        unit: ''
+        anchor:
+          quote: The systolic volume (ΔV) was also calculated as 0.38 nL (= 0.94 wdx)
+          where: Results, p. 4
+        kind: constant
+        note: the 0.94 factor of Eq. (1) is not explained; the paper cites ref. 31 for the symmetry assumption
+      w: &id006
+        printed: '200'
+        unit: μm
+        anchor: &id001
+          quote: w = d = 200 μm, r = 1.5 mm and t = 100 μm based on the designed parameters
+          where: Results, p. 4
+        kind: constant
+        note: design value; fabricated channels 'approximately 200 µm'
+      h: &id007
+        printed: '200'
+        unit: μm
+        anchor: *id001
+        kind: constant
+        note: channel depth, d in the paper
+      r: &id008
+        printed: '1.5'
+        unit: mm
+        anchor: *id001
+        kind: constant
+        note: chamber radius (design value)
+      t: &id009
+        printed: '100'
+        unit: μm
+        anchor: *id001
+        kind: constant
+        note: diaphragm thickness (design value)
+      C1: &id010
+        printed: '4'
+        unit: ''
+        anchor: &id002
+          quote: C1 = 4, C2 = 3.5, σ = 240 kPa
+          where: Results, p. 4
+        kind: constant
+      sig: &id011
+        printed: '240'
+        unit: kPa
+        anchor: *id002
+        kind: constant
+        note: PDMS residual stress, taken from ref. 32
+    output: TXT1_force.values.mean_1000
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P'
+  TXT1_force.sd_t1000:
+    item: TXT1_force
+    group: t1000
+    measure: applied force on the diaphragm (calculated)
+    formula: F = pi*r**2*(C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor: *id003
+    library: *id004
+    inputs:
+      x:
+        value: TXT1_sysdist.values.sd_1000
+        kind: per sample
+      c: *id005
+      w: *id006
+      h: *id007
+      r: *id008
+      t: *id009
+      C1: *id010
+      sig: *id011
+    output: TXT1_force.values.sd_1000
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P; here x is an SD of the displacement, scaled by the same constant (linear map)'
+  TXT1_force.min_t1000:
+    item: TXT1_force
+    group: t1000
+    measure: applied force on the diaphragm (calculated)
+    formula: F = pi*r**2*(C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor: *id003
+    library: *id004
+    inputs:
+      x:
+        value: TXT1_sysdist.values.min_1000
+        kind: per sample
+      c: *id005
+      w: *id006
+      h: *id007
+      r: *id008
+      t: *id009
+      C1: *id010
+      sig: *id011
+    output: TXT1_force.values.min_1000
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P; here x is the smallest systolic displacement of the range'
+  TXT1_force.max_t1000:
+    item: TXT1_force
+    group: t1000
+    measure: applied force on the diaphragm (calculated)
+    formula: F = pi*r**2*(C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor: *id003
+    library: *id004
+    inputs:
+      x:
+        value: TXT1_sysdist.values.max_1000
+        kind: per sample
+      c: *id005
+      w: *id006
+      h: *id007
+      r: *id008
+      t: *id009
+      C1: *id010
+      sig: *id011
+    output: TXT1_force.values.max_1000
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P; here x is the largest systolic displacement of the range'
+  TXT1_force.mean_t800:
+    item: TXT1_force
+    group: t800
+    measure: applied force on the diaphragm (calculated)
+    formula: F = pi*r**2*(C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor: *id003
+    library: *id004
+    inputs:
+      x:
+        value: TXT1_sysdist.values.mean_800
+        kind: per sample
+      c: *id005
+      w: *id006
+      h: *id007
+      r: *id008
+      t: *id009
+      C1: *id010
+      sig: *id011
+    output: TXT1_force.values.mean_800
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P'
+  TXT1_force.sd_t800:
+    item: TXT1_force
+    group: t800
+    measure: applied force on the diaphragm (calculated)
+    formula: F = pi*r**2*(C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor: *id003
+    library: *id004
+    inputs:
+      x:
+        value: TXT1_sysdist.values.sd_800
+        kind: per sample
+      c: *id005
+      w: *id006
+      h: *id007
+      r: *id008
+      t: *id009
+      C1: *id010
+      sig: *id011
+    output: TXT1_force.values.sd_800
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P; here x is an SD of the displacement, scaled by the same constant (linear map)'
+  TXT1_force.min_t800:
+    item: TXT1_force
+    group: t800
+    measure: applied force on the diaphragm (calculated)
+    formula: F = pi*r**2*(C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor: *id003
+    library: *id004
+    inputs:
+      x:
+        value: TXT1_sysdist.values.min_800
+        kind: per sample
+      c: *id005
+      w: *id006
+      h: *id007
+      r: *id008
+      t: *id009
+      C1: *id010
+      sig: *id011
+    output: TXT1_force.values.min_800_text
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P; here x is the smallest systolic displacement of the range'
+  TXT1_force.max_t800:
+    item: TXT1_force
+    group: t800
+    measure: applied force on the diaphragm (calculated)
+    formula: F = pi*r**2*(C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor: *id003
+    library: *id004
+    inputs:
+      x:
+        value: TXT1_sysdist.values.max_800
+        kind: per sample
+      c: *id005
+      w: *id006
+      h: *id007
+      r: *id008
+      t: *id009
+      C1: *id010
+      sig: *id011
+    output: TXT1_force.values.max_800
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P; here x is the largest systolic displacement of the range'
+  TXT1_detection_limit.force:
+    item: TXT1_detection_limit
+    measure: detection limit (calculated force and pressure)
+    formula: F = pi*r**2*(C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor: *id003
+    library: *id004
+    inputs:
+      x:
+        value: TXT1_detection_limit.values.displacement
+        kind: per sample
+      c: *id005
+      w: *id006
+      h: *id007
+      r: *id008
+      t: *id009
+      C1: *id010
+      sig: *id011
+    output: TXT1_detection_limit.values.force
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P'
+  TXT1_detection_limit.pressure:
+    item: TXT1_detection_limit
+    measure: detection limit (calculated force and pressure)
+    formula: P = (C1*sig*t/r**2)*(3*c*w*h*x/(pi*r**2))
+    anchor:
+      quote: 1.1 Pa and corresponds to the displacement of a particle by 1.6 μm in a microchannel
+      where: Discussion, p. 7
+    library:
+      formula: membrane_load_from_channel_displacement
+      vars:
+        P: P
+        c: c
+        C1: C1
+        sig: sig
+        t: t
+        w: w
+        h: h
+        x: x
+        r: r
+    inputs:
+      x:
+        value: TXT1_detection_limit.values.displacement
+        kind: per sample
+      c: *id005
+      w: *id006
+      h: *id007
+      r: *id008
+      t: *id009
+      C1: *id010
+      sig: *id011
+    output: TXT1_detection_limit.values.pressure
+    note: 'Eqs. (1)-(4) as one equation: dV = 0.94*w*d*x, dV = (1/3)*pi*r^2*z, P = (C1*sigma*t/r^2)*z (cubic term neglected),
+      F = pi*r^2*P'
+assumptions:
+  TXT1_force.mean_t1000:
+    model: membrane_load_from_channel_displacement
+    assumptions: &id012
+      conical shape:
+        reported:
+          shape: the displacement of the diaphragm was roughly calculated by the following equation
+      clamped circular membrane:
+        reported:
+          chamber: The chamber was fabricated by cutting a 3-mm diameter circle in a 100-µm-thick PDMS sheet
+      uniform pressure over the membrane:
+        reported:
+          push_bar: The push bar was assembled on a 100-µm-thick diaphragm
+      small deflection (cubic stretching term negligible):
+        reported:
+          z_limit: When z is small (smaller than 10 μm), the term in the second section of Eq. (3) can be neglected
+      residual tensile stress dominates (bending stiffness negligible):
+        reported:
+          sigma: C1 = 4, C2 = 3.5, σ = 240 kPa
+  TXT1_force.sd_t1000:
+    model: membrane_load_from_channel_displacement
+    assumptions: *id012
+  TXT1_force.min_t1000:
+    model: membrane_load_from_channel_displacement
+    assumptions: *id012
+  TXT1_force.max_t1000:
+    model: membrane_load_from_channel_displacement
+    assumptions: *id012
+  TXT1_force.mean_t800:
+    model: membrane_load_from_channel_displacement
+    assumptions: *id012
+  TXT1_force.sd_t800:
+    model: membrane_load_from_channel_displacement
+    assumptions: *id012
+  TXT1_force.min_t800:
+    model: membrane_load_from_channel_displacement
+    assumptions: *id012
+  TXT1_force.max_t800:
+    model: membrane_load_from_channel_displacement
+    assumptions: *id012
+  TXT1_detection_limit.force:
+    model: membrane_load_from_channel_displacement
+    assumptions: *id012
+  TXT1_detection_limit.pressure:
+    model: membrane_load_from_channel_displacement
+    assumptions: *id012
+bounds:
+- item: F1a_cm
+  value: F1a_cm.values.cm_mean
+  formula: fraction_bounds
+- item: F1a_ec
+  value: F1a_ec.values.ec_mean
+  formula: fraction_bounds
+- item: F1a_mc
+  value: F1a_mc.values.mc_mean
+  formula: fraction_bounds
+proposals:
+- formula: cone_volume
+  kind: model
+  statement: The volume of a body treated as a right circular cone of base radius r and height z is pi r^2 z / 3 (e.g. the
+    volume swept by a diaphragm whose deflected shape is taken as a cone).
+  equations:
+  - V = pi*r**2*z/3
+  variables:
+    V: volume
+    r: length
+    z: length
+  assumes:
+  - conical shape
+  does_not_apply: a deflected shape that is not a cone, e.g. a clamped plate or membrane under uniform pressure, whose swept
+    volume is closer to a paraboloid's (pi r^2 z / 2)
+  tests:
+  - given:
+      r: 3.0
+      z: 1.0
+    expect:
+      V: 9.42477796
+  - given:
+      r: 3.0
+      z: 1.0
+    does_not_apply: a paraboloid of the same base and height holds pi*9/2 = 14.14, not 9.42
+  cites:
+    text: 'Zwillinger D (ed.). CRC Standard Mathematical Tables and Formulae, 33rd ed., CRC Press 2018, section 4.6 (solids:
+      right circular cone)'
+    quote: V = 1/3 πr^2 h
+- formula: membrane_pressure_residual_stress
+  kind: model
+  statement: For a clamped circular membrane of radius r and thickness t under residual tensile stress sig, at small deflection
+    the uniform pressure P and centre deflection z are related linearly, P = C1 sig t z / r^2 (C1 = 4 for a circular membrane);
+    the cubic stretching term C2 E t z^3 / r^4 is neglected.
+  equations:
+  - P = C1*sig*t*z/r**2
+  variables:
+    P: pressure
+    C1: dimensionless
+    sig: stress
+    t: length
+    z: length
+    r: length
+  assumes:
+  - clamped circular membrane
+  - uniform pressure over the membrane
+  - small deflection (cubic stretching term negligible)
+  - residual tensile stress dominates (bending stiffness negligible)
+  does_not_apply: large deflection, where the cubic term C2 E t z^3 / r^4 matters; a stress-free or thick plate dominated
+    by bending; a load concentrated at the centre rather than a uniform pressure
+  tests:
+  - given:
+      C1: 4.0
+      sig: 2.0
+      t: 1.0
+      z: 1.0
+      r: 2.0
+    expect:
+      P: 2.0
+  - given:
+      C1: 4.0
+      sig: 2.0
+      t: 1.0
+      z: 1.0
+      r: 2.0
+    does_not_apply: with the cubic term (C2 = 3.5, E = 3) the pressure is 2 + 3.5*3/16 = 2.66, not 2
+  cites:
+    text: 'Senturia SD. Microsystem Design, Kluwer 2001, ch. 11 (energy methods: load-deflection of a membrane with residual
+      stress, P = C1 t sigma0 d / a^2 + C2 f(nu) t E d^3 / a^4, C1 = 4 for a circular membrane)'
+    url: https://doi.org/10.1007/b117574
+- formula: membrane_load_from_channel_displacement
+  kind: derived
+  statement: A displacement x of fluid in a channel of width w and depth h, driven by a circular diaphragm of radius r (swept
+    volume c*w*h*x, deflected as a cone, loaded by a uniform pressure resisted by residual membrane stress), gives the pressure
+    P = 3 c C1 sig t w h x / (pi r^4) and the force on the diaphragm F = 3 c C1 sig t w h x / r^2.
+  equations:
+  - F = 3*c*C1*sig*t*w*h*x/r**2
+  - P = 3*c*C1*sig*t*w*h*x/(pi*r**4)
+  variables:
+    F: force
+    P: pressure
+    A: area
+    V: volume
+    z: length
+    c: dimensionless
+    C1: dimensionless
+    sig: stress
+    t: length
+    w: length
+    h: length
+    x: length
+    r: length
+  assumes:
+  - A = pi*r**2
+  - V = c*w*h*x
+  uses:
+  - formula: stress_def
+    subs:
+      sigma: P
+      F: F
+      A: A
+  - formula: cone_volume
+    subs:
+      V: V
+      r: r
+      z: z
+  - formula: membrane_pressure_residual_stress
+    subs:
+      P: P
+      C1: C1
+      sig: sig
+      t: t
+      z: z
+      r: r
+  does_not_apply: a channel whose displaced volume is not proportional to the particle displacement (leaks, compliant walls,
+    a flow profile not captured by c); large diaphragm deflection; a diaphragm shape other than a cone
+  tests:
+  - given:
+      c: 1.0
+      C1: 4.0
+      sig: 2.0
+      t: 1.0
+      w: 1.0
+      h: 1.0
+      x: 1.0
+      r: 2.0
+    expect:
+      F: 6.0
+      P: 0.477464829
+  - given:
+      c: 0.94
+      C1: 4
+      sig: 240000
+      t: 0.0001
+      w: 0.0002
+      h: 0.0002
+      x: 1.0e-05
+      r: 0.0015
+    expect:
+      F: 4.8128e-05
+      P: 6.8087192
+  - given:
+      c: 1.0
+      C1: 4.0
+      sig: 2.0
+      t: 1.0
+      w: 1.0
+      h: 1.0
+      x: 1.0
+      r: 2.0
+    does_not_apply: a paraboloid swept volume (pi r^2 z / 2) gives F = 4, not 6

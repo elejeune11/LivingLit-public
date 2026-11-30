@@ -1,0 +1,3261 @@
+record: 2018_Ma-Z
+formula_library_version: 35
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F2b.point_force:
+    item: F2b
+    measure: static force (individual fibre point force F′)
+    formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2/(128*a**3*(L - a)**2)
+    anchor:
+      quote: so that we could calculate the point force (F′) applied to the fibres based on equation (2)
+      where: Methods, Force measurement
+    library:
+      formula: fixed_beam_point_force_circular
+      vars:
+        F: Fp
+        E: Ef
+        D: D
+        a: a
+        L: L
+        d: delta
+    inputs:
+      Ef: &id001
+        printed: '183.9'
+        unit: MPa
+        kind: constant
+        anchor:
+          quote: calculated the elastic modulus of the material as 183.9
+          where: Results, Mechanical load affected cardiac microtissue contractile functions
+      D:
+        printed: '5'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: ability to control fibre diameter (for example, 5 versus 10
+          where: Results, Matrix fabrication
+      L: &id002
+        printed: '500'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+          where: Supplementary methods, Finite element modeling
+          file: NIHMS1500551-supplement-2.pdf
+        note: fibre length; the main text gives 'parallel 500-µm-long fibres'
+      a:
+        not_stated: true
+        kind: per sample
+        note: force position (where the maximal deflection locates), measured per tissue from recorded images
+      delta:
+        not_stated: true
+        kind: per sample
+        note: preload fibre deflection in the resting diastolic state; measured per tissue, not printed
+    alternatives:
+    - label: deflection factor restored
+      formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2*delta/(128*a**3*(L - a)**2)
+      note: equation (2) as printed has no deflection δ, though the text says δ is measured for it; with δ it is the clamped–clamped
+        beam with a point load, deflection at its maximum
+    note: equation (2) is printed identically in the journal version and the author manuscript
+  F2b.distributed_force:
+    item: F2b
+    measure: static force (distributed force f)
+    formula: f = Fp/Ah
+    anchor:
+      quote: The distributed force (f) was calculated by dividing the individual fibre point force (F′) by the half-cylinder
+        surface area of the applied force to the fibre.
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: Fp
+        A: Ah
+    inputs:
+      Fp:
+        derived: F2b.point_force
+        kind: per sample
+      Ah:
+        not_stated: true
+        kind: not stated
+        note: half-cylinder surface area of the applied force; the loaded length is not stated
+  F2b.total_force:
+    item: F2b
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2b.distributed_force
+        kind: per sample
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W (y) multiplied by thickness H (z), as stated
+    note: the forces are read from Fig. 3d (F3def readings) but no value is printed, so there is no output
+  F2c.point_force:
+    item: F2c
+    measure: static force (individual fibre point force F′)
+    formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2/(128*a**3*(L - a)**2)
+    anchor:
+      quote: so that we could calculate the point force (F′) applied to the fibres based on equation (2)
+      where: Methods, Force measurement
+    library:
+      formula: fixed_beam_point_force_circular
+      vars:
+        F: Fp
+        E: Ef
+        D: D
+        a: a
+        L: L
+        d: delta
+    inputs:
+      Ef: *id001
+      D:
+        printed: '10'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: ability to control fibre diameter (for example, 5 versus 10
+          where: Results, Matrix fabrication
+      L: *id002
+      a:
+        not_stated: true
+        kind: per sample
+        note: force position (where the maximal deflection locates), measured per tissue from recorded images
+      delta:
+        not_stated: true
+        kind: per sample
+        note: preload fibre deflection in the resting diastolic state; measured per tissue, not printed
+    alternatives:
+    - label: deflection factor restored
+      formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2*delta/(128*a**3*(L - a)**2)
+      note: equation (2) as printed has no deflection δ, though the text says δ is measured for it; with δ it is the clamped–clamped
+        beam with a point load, deflection at its maximum
+    note: equation (2) is printed identically in the journal version and the author manuscript
+  F2c.distributed_force:
+    item: F2c
+    measure: static force (distributed force f)
+    formula: f = Fp/Ah
+    anchor:
+      quote: The distributed force (f) was calculated by dividing the individual fibre point force (F′) by the half-cylinder
+        surface area of the applied force to the fibre.
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: Fp
+        A: Ah
+    inputs:
+      Fp:
+        derived: F2c.point_force
+        kind: per sample
+      Ah:
+        not_stated: true
+        kind: not stated
+        note: half-cylinder surface area of the applied force; the loaded length is not stated
+  F2c.total_force:
+    item: F2c
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2c.distributed_force
+        kind: per sample
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W (y) multiplied by thickness H (z), as stated
+    note: the forces are read from Fig. 3d (F3def readings) but no value is printed, so there is no output
+  F2d.point_force:
+    item: F2d
+    measure: contraction force (individual fibre point force F′)
+    formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2/(128*a**3*(L - a)**2)
+    anchor:
+      quote: so that we could calculate the point force (F′) applied to the fibres based on equation (2)
+      where: Methods, Force measurement
+    library:
+      formula: fixed_beam_point_force_circular
+      vars:
+        F: Fp
+        E: Ef
+        D: D
+        a: a
+        L: L
+        d: delta
+    inputs:
+      Ef: *id001
+      D:
+        printed: '5'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: ability to control fibre diameter (for example, 5 versus 10
+          where: Results, Matrix fabrication
+      L: *id002
+      a:
+        not_stated: true
+        kind: per sample
+        note: force position (where the maximal deflection locates), measured per tissue from recorded images
+      delta:
+        not_stated: true
+        kind: per sample
+        note: afterload fibre deflection at maximal contraction (systolic state); measured per tissue, not printed
+    alternatives:
+    - label: deflection factor restored
+      formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2*delta/(128*a**3*(L - a)**2)
+      note: equation (2) as printed has no deflection δ, though the text says δ is measured for it; with δ it is the clamped–clamped
+        beam with a point load, deflection at its maximum
+    note: equation (2) is printed identically in the journal version and the author manuscript
+  F2d.distributed_force:
+    item: F2d
+    measure: contraction force (distributed force f)
+    formula: f = Fp/Ah
+    anchor:
+      quote: The distributed force (f) was calculated by dividing the individual fibre point force (F′) by the half-cylinder
+        surface area of the applied force to the fibre.
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: Fp
+        A: Ah
+    inputs:
+      Fp:
+        derived: F2d.point_force
+        kind: per sample
+      Ah:
+        not_stated: true
+        kind: not stated
+        note: half-cylinder surface area of the applied force; the loaded length is not stated
+  F2d.total_force:
+    item: F2d
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2d.distributed_force
+        kind: per sample
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W (y) multiplied by thickness H (z), as stated
+    note: the forces are read from Fig. 3d (F3def readings) but no value is printed, so there is no output
+  F2e.point_force:
+    item: F2e
+    measure: contraction force (individual fibre point force F′)
+    formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2/(128*a**3*(L - a)**2)
+    anchor:
+      quote: so that we could calculate the point force (F′) applied to the fibres based on equation (2)
+      where: Methods, Force measurement
+    library:
+      formula: fixed_beam_point_force_circular
+      vars:
+        F: Fp
+        E: Ef
+        D: D
+        a: a
+        L: L
+        d: delta
+    inputs:
+      Ef: *id001
+      D:
+        printed: '10'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: ability to control fibre diameter (for example, 5 versus 10
+          where: Results, Matrix fabrication
+      L: *id002
+      a:
+        not_stated: true
+        kind: per sample
+        note: force position (where the maximal deflection locates), measured per tissue from recorded images
+      delta:
+        not_stated: true
+        kind: per sample
+        note: afterload fibre deflection at maximal contraction (systolic state); measured per tissue, not printed
+    alternatives:
+    - label: deflection factor restored
+      formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2*delta/(128*a**3*(L - a)**2)
+      note: equation (2) as printed has no deflection δ, though the text says δ is measured for it; with δ it is the clamped–clamped
+        beam with a point load, deflection at its maximum
+    note: equation (2) is printed identically in the journal version and the author manuscript
+  F2e.distributed_force:
+    item: F2e
+    measure: contraction force (distributed force f)
+    formula: f = Fp/Ah
+    anchor:
+      quote: The distributed force (f) was calculated by dividing the individual fibre point force (F′) by the half-cylinder
+        surface area of the applied force to the fibre.
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: Fp
+        A: Ah
+    inputs:
+      Fp:
+        derived: F2e.point_force
+        kind: per sample
+      Ah:
+        not_stated: true
+        kind: not stated
+        note: half-cylinder surface area of the applied force; the loaded length is not stated
+  F2e.total_force:
+    item: F2e
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2e.distributed_force
+        kind: per sample
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W (y) multiplied by thickness H (z), as stated
+    note: the forces are read from Fig. 3d (F3def readings) but no value is printed, so there is no output
+  F3_static_5.point_force:
+    item: F3_static_5
+    measure: static force (individual fibre point force F′)
+    formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2/(128*a**3*(L - a)**2)
+    anchor:
+      quote: so that we could calculate the point force (F′) applied to the fibres based on equation (2)
+      where: Methods, Force measurement
+    library:
+      formula: fixed_beam_point_force_circular
+      vars:
+        F: Fp
+        E: Ef
+        D: D
+        a: a
+        L: L
+        d: delta
+    inputs:
+      Ef: *id001
+      D:
+        printed: '5'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: ability to control fibre diameter (for example, 5 versus 10
+          where: Results, Matrix fabrication
+      L: *id002
+      a:
+        not_stated: true
+        kind: per sample
+        note: force position (where the maximal deflection locates), measured per tissue from recorded images
+      delta:
+        not_stated: true
+        kind: per sample
+        note: preload fibre deflection in the resting diastolic state; measured per tissue, not printed
+    alternatives:
+    - label: deflection factor restored
+      formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2*delta/(128*a**3*(L - a)**2)
+      note: equation (2) as printed has no deflection δ, though the text says δ is measured for it; with δ it is the clamped–clamped
+        beam with a point load, deflection at its maximum
+    note: equation (2) is printed identically in the journal version and the author manuscript
+  F3_static_5.distributed_force:
+    item: F3_static_5
+    measure: static force (distributed force f)
+    formula: f = Fp/Ah
+    anchor:
+      quote: The distributed force (f) was calculated by dividing the individual fibre point force (F′) by the half-cylinder
+        surface area of the applied force to the fibre.
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: Fp
+        A: Ah
+    inputs:
+      Fp:
+        derived: F3_static_5.point_force
+        kind: per sample
+      Ah:
+        not_stated: true
+        kind: not stated
+        note: half-cylinder surface area of the applied force; the loaded length is not stated
+  F3_static_5.total_force:
+    item: F3_static_5
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_5.distributed_force
+        kind: per sample
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W (y) multiplied by thickness H (z); not printed for these groups
+    note: the forces are read from Fig. 3d (F3def readings) but no value is printed, so there is no output
+  F3_static_10.point_force:
+    item: F3_static_10
+    measure: static force (individual fibre point force F′)
+    formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2/(128*a**3*(L - a)**2)
+    anchor:
+      quote: so that we could calculate the point force (F′) applied to the fibres based on equation (2)
+      where: Methods, Force measurement
+    library:
+      formula: fixed_beam_point_force_circular
+      vars:
+        F: Fp
+        E: Ef
+        D: D
+        a: a
+        L: L
+        d: delta
+    inputs:
+      Ef: *id001
+      D:
+        printed: '10'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: ability to control fibre diameter (for example, 5 versus 10
+          where: Results, Matrix fabrication
+      L: *id002
+      a:
+        not_stated: true
+        kind: per sample
+        note: force position (where the maximal deflection locates), measured per tissue from recorded images
+      delta:
+        not_stated: true
+        kind: per sample
+        note: preload fibre deflection in the resting diastolic state; measured per tissue, not printed
+    alternatives:
+    - label: deflection factor restored
+      formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2*delta/(128*a**3*(L - a)**2)
+      note: equation (2) as printed has no deflection δ, though the text says δ is measured for it; with δ it is the clamped–clamped
+        beam with a point load, deflection at its maximum
+    note: equation (2) is printed identically in the journal version and the author manuscript
+  F3_static_10.distributed_force:
+    item: F3_static_10
+    measure: static force (distributed force f)
+    formula: f = Fp/Ah
+    anchor:
+      quote: The distributed force (f) was calculated by dividing the individual fibre point force (F′) by the half-cylinder
+        surface area of the applied force to the fibre.
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: Fp
+        A: Ah
+    inputs:
+      Fp:
+        derived: F3_static_10.point_force
+        kind: per sample
+      Ah:
+        not_stated: true
+        kind: not stated
+        note: half-cylinder surface area of the applied force; the loaded length is not stated
+  F3_static_10.total_force:
+    item: F3_static_10
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_10.distributed_force
+        kind: per sample
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W (y) multiplied by thickness H (z); not printed for these groups
+    note: the forces are read from Fig. 3d (F3def readings) but no value is printed, so there is no output
+  F3_contraction_5.point_force:
+    item: F3_contraction_5
+    measure: contraction force (individual fibre point force F′)
+    formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2/(128*a**3*(L - a)**2)
+    anchor:
+      quote: so that we could calculate the point force (F′) applied to the fibres based on equation (2)
+      where: Methods, Force measurement
+    library:
+      formula: fixed_beam_point_force_circular
+      vars:
+        F: Fp
+        E: Ef
+        D: D
+        a: a
+        L: L
+        d: delta
+    inputs:
+      Ef: *id001
+      D:
+        printed: '5'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: ability to control fibre diameter (for example, 5 versus 10
+          where: Results, Matrix fabrication
+      L: *id002
+      a:
+        not_stated: true
+        kind: per sample
+        note: force position (where the maximal deflection locates), measured per tissue from recorded images
+      delta:
+        not_stated: true
+        kind: per sample
+        note: afterload fibre deflection at maximal contraction (systolic state); measured per tissue, not printed
+    alternatives:
+    - label: deflection factor restored
+      formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2*delta/(128*a**3*(L - a)**2)
+      note: equation (2) as printed has no deflection δ, though the text says δ is measured for it; with δ it is the clamped–clamped
+        beam with a point load, deflection at its maximum
+    note: equation (2) is printed identically in the journal version and the author manuscript
+  F3_contraction_5.distributed_force:
+    item: F3_contraction_5
+    measure: contraction force (distributed force f)
+    formula: f = Fp/Ah
+    anchor:
+      quote: The distributed force (f) was calculated by dividing the individual fibre point force (F′) by the half-cylinder
+        surface area of the applied force to the fibre.
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: Fp
+        A: Ah
+    inputs:
+      Fp:
+        derived: F3_contraction_5.point_force
+        kind: per sample
+      Ah:
+        not_stated: true
+        kind: not stated
+        note: half-cylinder surface area of the applied force; the loaded length is not stated
+  F3_contraction_5.total_force:
+    item: F3_contraction_5
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_5.distributed_force
+        kind: per sample
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W (y) multiplied by thickness H (z); not printed for these groups
+    note: the forces are read from Fig. 3d (F3def readings) but no value is printed, so there is no output
+  F3_contraction_10_d15.point_force:
+    item: F3_contraction_10_d15
+    measure: contraction force (individual fibre point force F′)
+    formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2/(128*a**3*(L - a)**2)
+    anchor:
+      quote: so that we could calculate the point force (F′) applied to the fibres based on equation (2)
+      where: Methods, Force measurement
+    library:
+      formula: fixed_beam_point_force_circular
+      vars:
+        F: Fp
+        E: Ef
+        D: D
+        a: a
+        L: L
+        d: delta
+    inputs:
+      Ef: *id001
+      D:
+        printed: '10'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: ability to control fibre diameter (for example, 5 versus 10
+          where: Results, Matrix fabrication
+      L: *id002
+      a:
+        not_stated: true
+        kind: per sample
+        note: force position (where the maximal deflection locates), measured per tissue from recorded images
+      delta:
+        not_stated: true
+        kind: per sample
+        note: afterload fibre deflection at maximal contraction (systolic state); measured per tissue, not printed
+    alternatives:
+    - label: deflection factor restored
+      formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2*delta/(128*a**3*(L - a)**2)
+      note: equation (2) as printed has no deflection δ, though the text says δ is measured for it; with δ it is the clamped–clamped
+        beam with a point load, deflection at its maximum
+    note: equation (2) is printed identically in the journal version and the author manuscript
+  F3_contraction_10_d15.distributed_force:
+    item: F3_contraction_10_d15
+    measure: contraction force (distributed force f)
+    formula: f = Fp/Ah
+    anchor:
+      quote: The distributed force (f) was calculated by dividing the individual fibre point force (F′) by the half-cylinder
+        surface area of the applied force to the fibre.
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: Fp
+        A: Ah
+    inputs:
+      Fp:
+        derived: F3_contraction_10_d15.point_force
+        kind: per sample
+      Ah:
+        not_stated: true
+        kind: not stated
+        note: half-cylinder surface area of the applied force; the loaded length is not stated
+  F3_contraction_10_d15.total_force:
+    item: F3_contraction_10_d15
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d15.distributed_force
+        kind: per sample
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W (y) multiplied by thickness H (z); not printed for these groups
+    note: the forces are read from Fig. 3d (F3def readings) but no value is printed, so there is no output
+  F3_contraction_10_d20.point_force:
+    item: F3_contraction_10_d20
+    measure: contraction force (individual fibre point force F′)
+    formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2/(128*a**3*(L - a)**2)
+    anchor:
+      quote: so that we could calculate the point force (F′) applied to the fibres based on equation (2)
+      where: Methods, Force measurement
+    library:
+      formula: fixed_beam_point_force_circular
+      vars:
+        F: Fp
+        E: Ef
+        D: D
+        a: a
+        L: L
+        d: delta
+    inputs:
+      Ef: *id001
+      D:
+        printed: '10'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: ability to control fibre diameter (for example, 5 versus 10
+          where: Results, Matrix fabrication
+      L: *id002
+      a:
+        not_stated: true
+        kind: per sample
+        note: force position (where the maximal deflection locates), measured per tissue from recorded images
+      delta:
+        not_stated: true
+        kind: per sample
+        note: afterload fibre deflection at maximal contraction (systolic state); measured per tissue, not printed
+    alternatives:
+    - label: deflection factor restored
+      formula: Fp = 3*pi*Ef*D**4*(2*a + L)**2*delta/(128*a**3*(L - a)**2)
+      note: equation (2) as printed has no deflection δ, though the text says δ is measured for it; with δ it is the clamped–clamped
+        beam with a point load, deflection at its maximum
+    note: equation (2) is printed identically in the journal version and the author manuscript
+  F3_contraction_10_d20.distributed_force:
+    item: F3_contraction_10_d20
+    measure: contraction force (distributed force f)
+    formula: f = Fp/Ah
+    anchor:
+      quote: The distributed force (f) was calculated by dividing the individual fibre point force (F′) by the half-cylinder
+        surface area of the applied force to the fibre.
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: Fp
+        A: Ah
+    inputs:
+      Fp:
+        derived: F3_contraction_10_d20.point_force
+        kind: per sample
+      Ah:
+        not_stated: true
+        kind: not stated
+        note: half-cylinder surface area of the applied force; the loaded length is not stated
+  F3_contraction_10_d20.total_force:
+    item: F3_contraction_10_d20
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d20.distributed_force
+        kind: per sample
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W (y) multiplied by thickness H (z); not printed for these groups
+    note: the forces are read from Fig. 3d (F3def readings) but no value is printed, so there is no output
+  F2_load_static.total_force_g10d5:
+    item: F2_load_static
+    group: g10d5
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2c.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_static.total_force_g10d10:
+    item: F2_load_static
+    group: g10d10
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2c.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_static.total_force_g10d15:
+    item: F2_load_static
+    group: g10d15
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2c.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_static.total_force_g10d20:
+    item: F2_load_static
+    group: g10d20
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2c.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_static.total_force_g5d5:
+    item: F2_load_static
+    group: g5d5
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2b.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_static.total_force_g5d10:
+    item: F2_load_static
+    group: g5d10
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2b.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_static.total_force_g5d15:
+    item: F2_load_static
+    group: g5d15
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2b.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_static.total_force_g5d20:
+    item: F2_load_static
+    group: g5d20
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2b.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_contraction.total_force_g10d5:
+    item: F2_load_contraction
+    group: g10d5
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2e.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_contraction.total_force_g10d10:
+    item: F2_load_contraction
+    group: g10d10
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2e.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_contraction.total_force_g10d15:
+    item: F2_load_contraction
+    group: g10d15
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2e.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_contraction.total_force_g10d20:
+    item: F2_load_contraction
+    group: g10d20
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2e.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        item: F1c_10
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_contraction.total_force_g5d5:
+    item: F2_load_contraction
+    group: g5d5
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2d.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_contraction.total_force_g5d10:
+    item: F2_load_contraction
+    group: g5d10
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2d.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_contraction.total_force_g5d15:
+    item: F2_load_contraction
+    group: g5d15
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2d.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F2_load_contraction.total_force_g5d20:
+    item: F2_load_contraction
+    group: g5d20
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F2d.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        item: F1c_5
+        kind: per sample
+        note: tissue width W multiplied by thickness H
+  F3_load_static.total_force_w10d5:
+    item: F3_load_static
+    group: w10d5
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_10.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_w10d10:
+    item: F3_load_static
+    group: w10d10
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_10.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_w10d15:
+    item: F3_load_static
+    group: w10d15
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_10.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_w10d20:
+    item: F3_load_static
+    group: w10d20
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_10.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_k10d5:
+    item: F3_load_static
+    group: k10d5
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_10.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_k10d10:
+    item: F3_load_static
+    group: k10d10
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_10.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_k10d15:
+    item: F3_load_static
+    group: k10d15
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_10.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_k10d20:
+    item: F3_load_static
+    group: k10d20
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_10.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_w5d5:
+    item: F3_load_static
+    group: w5d5
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_w5d10:
+    item: F3_load_static
+    group: w5d10
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_w5d15:
+    item: F3_load_static
+    group: w5d15
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_w5d20:
+    item: F3_load_static
+    group: w5d20
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_k5d5:
+    item: F3_load_static
+    group: k5d5
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_k5d10:
+    item: F3_load_static
+    group: k5d10
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_k5d15:
+    item: F3_load_static
+    group: k5d15
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_static.total_force_k5d20:
+    item: F3_load_static
+    group: k5d20
+    measure: static force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_static_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_w10d5:
+    item: F3_load_contraction
+    group: w10d5
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d15.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_w10d10:
+    item: F3_load_contraction
+    group: w10d10
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d15.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_w10d15:
+    item: F3_load_contraction
+    group: w10d15
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d15.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_w10d20:
+    item: F3_load_contraction
+    group: w10d20
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d15.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_k10d5:
+    item: F3_load_contraction
+    group: k10d5
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d15.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_k10d10:
+    item: F3_load_contraction
+    group: k10d10
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d15.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_k10d15:
+    item: F3_load_contraction
+    group: k10d15
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d15.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_k10d20:
+    item: F3_load_contraction
+    group: k10d20
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_10_d15.distributed_force
+        kind: per sample
+        note: 10 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_w5d5:
+    item: F3_load_contraction
+    group: w5d5
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_w5d10:
+    item: F3_load_contraction
+    group: w5d10
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_w5d15:
+    item: F3_load_contraction
+    group: w5d15
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_w5d20:
+    item: F3_load_contraction
+    group: w5d20
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_k5d5:
+    item: F3_load_contraction
+    group: k5d5
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_k5d10:
+    item: F3_load_contraction
+    group: k5d10
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_k5d15:
+    item: F3_load_contraction
+    group: k5d15
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F3_load_contraction.total_force_k5d20:
+    item: F3_load_contraction
+    group: k5d20
+    measure: contraction force
+    formula: F = f*Acs
+    anchor:
+      quote: integrating the distributed force across the entire tissue cross-section, we calculated the total force (F) generated
+        by the cardiac microtissues
+      where: Methods, Force measurement
+    library:
+      formula: stress_def
+      vars:
+        sigma: f
+        F: F
+        A: Acs
+    inputs:
+      f:
+        derived: F3_contraction_5.distributed_force
+        kind: per sample
+        note: 5 µm fibre chain
+      Acs:
+        not_stated: true
+        kind: per sample
+        note: tissue width W multiplied by thickness H; not printed for this group
+  F2b.fibre_modulus:
+    item: F2b
+    measure: elastic modulus of the fibre (Ef), input to every force
+    formula: Ef = 64*K*dc*L**3/(3*pi*D**4*(df - dc))
+    anchor:
+      quote: Hence, the elastic modulus of the fibre was calculated via equation (1)
+      where: Methods, Fibre characterization
+    library:
+      formula: cantilever_tip_modulus_circular
+      vars:
+        E: Ef
+        K: K
+        c: dc
+        f: df
+        L: L
+        D: D
+    inputs:
+      K:
+        printed: '0.0636'
+        unit: N m−1
+        kind: constant
+        anchor:
+          quote: calculated to be 0.0636
+          where: Methods, Fibre characterization
+      dc:
+        not_stated: true
+        kind: per sample
+        note: deflection of the AFM cantilever
+      df:
+        not_stated: true
+        kind: per sample
+        note: relative deflection of the fibre
+      L: *id002
+      D:
+        printed: '5'
+        unit: µm
+        kind: per sample
+        anchor:
+          quote: the elastic modulus of the fibres with both 5 and 10
+          where: Methods, Fibre characterization
+        note: 5 and 10 µm fibres were both measured
+    note: Ef (183.9 ± 11.7 MPa) is not an evidence value, so there is no output; it is keyed on F2b, the first force item
+      it feeds. Equation (1) has the form of a tip-loaded cantilever, equation (2) of a beam clamped at both ends.
+  F5b_power.power:
+    item: F5b_power
+    measure: power output
+    formula: Pw = F*v
+    anchor:
+      quote: After multiplying the force and velocity, we also plotted the power kinetics curves
+      where: Results, Isogenic MYBPC3–/– cardiac microtissues exhibit abnormalities
+    library:
+      formula: mechanical_power_def
+      vars:
+        P: Pw
+        F: F
+        v: v
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+        note: force kinetics curve (Fig. 5a), not read
+      v:
+        not_stated: true
+        kind: per sample
+        note: contraction velocity over the same contraction
+    note: a curve over one contraction; µN × µm s–1 = pW, the panel's unit
+  F5d_power.power:
+    item: F5d_power
+    measure: power output
+    formula: Pw = F*v
+    anchor:
+      quote: After multiplying the force and velocity, we also plotted the power kinetics curves
+      where: Results, Isogenic MYBPC3–/– cardiac microtissues exhibit abnormalities
+    library:
+      formula: mechanical_power_def
+      vars:
+        P: Pw
+        F: F
+        v: v
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+        note: force kinetics curve (Fig. 5c), not read
+      v:
+        not_stated: true
+        kind: per sample
+        note: contraction velocity over the same contraction
+    note: a curve over one contraction; µN × µm s–1 = pW, the panel's unit
+  F5b_area.energy_w5:
+    item: F5b_area
+    group: w5
+    measure: area of the power kinetics curve
+    formula: not stated
+    anchor:
+      quote: measured the area under the curve as the total energy consumed by the cardiac microtissues to complete one contraction
+      where: Results, Isogenic MYBPC3–/– cardiac microtissues exhibit abnormalities
+    no_formula: the area under the power curve is an integral over time, not closed-form algebra; the curve is neither released
+      nor read
+    inputs:
+      Pw:
+        derived: F5b_power.power
+        kind: per sample
+    output: F5b_area.values.area_w5
+    note: the area's unit is not printed (pW × time)
+  F5b_area.energy_k5:
+    item: F5b_area
+    group: k5
+    measure: area of the power kinetics curve
+    formula: not stated
+    anchor:
+      quote: measured the area under the curve as the total energy consumed by the cardiac microtissues to complete one contraction
+      where: Results, Isogenic MYBPC3–/– cardiac microtissues exhibit abnormalities
+    no_formula: the area under the power curve is an integral over time, not closed-form algebra; the curve is neither released
+      nor read
+    inputs:
+      Pw:
+        derived: F5b_power.power
+        kind: per sample
+    output: F5b_area.values.area_k5
+    note: the area's unit is not printed (pW × time)
+  F5d_area.energy_w10:
+    item: F5d_area
+    group: w10
+    measure: area of the power kinetics curve
+    formula: not stated
+    anchor:
+      quote: measured the area under the curve as the total energy consumed by the cardiac microtissues to complete one contraction
+      where: Results, Isogenic MYBPC3–/– cardiac microtissues exhibit abnormalities
+    no_formula: the area under the power curve is an integral over time, not closed-form algebra; the curve is neither released
+      nor read
+    inputs:
+      Pw:
+        derived: F5d_power.power
+        kind: per sample
+    output: F5d_area.values.area_w10
+    note: the area's unit is not printed (pW × time)
+  F5d_area.energy_k10:
+    item: F5d_area
+    group: k10
+    measure: area of the power kinetics curve
+    formula: not stated
+    anchor:
+      quote: measured the area under the curve as the total energy consumed by the cardiac microtissues to complete one contraction
+      where: Results, Isogenic MYBPC3–/– cardiac microtissues exhibit abnormalities
+    no_formula: the area under the power curve is an integral over time, not closed-form algebra; the curve is neither released
+      nor read
+    inputs:
+      Pw:
+        derived: F5d_power.power
+        kind: per sample
+    output: F5d_area.values.area_k10
+    note: the area's unit is not printed (pW × time)
+  F1b_5.xy_ratio:
+    item: F1b_5
+    measure: x/y mean contraction ratio
+    formula: r = vx/vy
+    anchor: &id003
+      quote: We calculated the ratio of the contraction velocity in the x and y directions
+      where: Results, Matrix fabrication
+    library: &id004
+      formula: ratio_def
+      vars:
+        r: r
+        a: vx
+        b: vy
+    inputs: &id005
+      vx:
+        not_stated: true
+        kind: per sample
+        note: mean x velocity from motion tracking
+      vy:
+        not_stated: true
+        kind: per sample
+        note: mean y velocity from motion tracking
+  F1b_10.xy_ratio:
+    item: F1b_10
+    measure: x/y mean contraction ratio
+    formula: r = vx/vy
+    anchor: *id003
+    library: *id004
+    inputs: *id005
+  F6g.cv_tau75:
+    item: F6g
+    measure: s.d./mean of τ75 of the calcium transient
+    formula: cv = sd/m
+    anchor:
+      quote: defined as the s.d. divided by the mean of the τ75
+      where: Methods, Calcium transient dynamics analysis
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: s.d. of τ75 over the beats of one tissue
+      m:
+        not_stated: true
+        kind: per sample
+        note: mean τ75 over the beats of one tissue
+  F6h.ead_probability:
+    item: F6h
+    measure: probability of EAD per beat
+    formula: p = nead/nbeat
+    anchor:
+      quote: Probability of EAD per beat
+      where: Fig. 6h
+      kind: figure text
+    library:
+      formula: ratio_def
+      vars:
+        r: p
+        a: nead
+        b: nbeat
+    inputs:
+      nead:
+        not_stated: true
+        kind: per sample
+        note: EAD-like events in the 10 s recording
+      nbeat:
+        not_stated: true
+        kind: per sample
+        note: beats in the same recording
+    note: the named quantity (probability per beat) is the only statement of the formula
+  F6i.normalised_force:
+    item: F6i
+    measure: normalized contraction force
+    formula: Fn = F/F0
+    anchor:
+      quote: Normalized contraction force
+      where: Fig. 6i
+      kind: figure text
+    library:
+      formula: ratio_def
+      vars:
+        r: Fn
+        a: F
+        b: F0
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F0:
+        not_stated: true
+        kind: not stated
+        note: the force it is normalised to (maximum, or a reference calcium concentration) is not stated
+    alternatives:
+    - label: normalised to each tissue's maximal force
+    - label: normalised to the force at a reference calcium concentration
+  F7b_EP300.expression:
+    item: F7b_EP300
+    measure: normalized EP300 gene expression
+    formula: e = 2**(-dct)
+    anchor: &id006
+      quote: we calculated 2-ΔCt for all the experiment groups as the gene expression level, and normalized to the average
+        value of 3 WT cardiac microtissues
+      where: Supplementary methods, RT-qPCR
+      file: NIHMS1500551-supplement-2.pdf
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7b_EP300.normalised:
+    item: F7b_EP300
+    measure: normalized EP300 gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7b_EP300.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7b_CREBBP.expression:
+    item: F7b_CREBBP
+    measure: normalized CREBBP gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7b_CREBBP.normalised:
+    item: F7b_CREBBP
+    measure: normalized CREBBP gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7b_CREBBP.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7b_HDAC1.expression:
+    item: F7b_HDAC1
+    measure: normalized HDAC1 gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7b_HDAC1.normalised:
+    item: F7b_HDAC1
+    measure: normalized HDAC1 gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7b_HDAC1.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7b_GATA4.expression:
+    item: F7b_GATA4
+    measure: normalized GATA4 gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7b_GATA4.normalised:
+    item: F7b_GATA4
+    measure: normalized GATA4 gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7b_GATA4.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7a_MYH6.expression:
+    item: F7a_MYH6
+    measure: normalized MYH6 gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7a_MYH6.normalised:
+    item: F7a_MYH6
+    measure: normalized MYH6 gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7a_MYH6.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7a_MYH7.expression:
+    item: F7a_MYH7
+    measure: normalized MYH7 gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7a_MYH7.normalised:
+    item: F7a_MYH7
+    measure: normalized MYH7 gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7a_MYH7.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7a_CALM1.expression:
+    item: F7a_CALM1
+    measure: normalized CALM1 gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7a_CALM1.normalised:
+    item: F7a_CALM1
+    measure: normalized CALM1 gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7a_CALM1.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7a_CALM3.expression:
+    item: F7a_CALM3
+    measure: normalized CALM3 gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7a_CALM3.normalised:
+    item: F7a_CALM3
+    measure: normalized CALM3 gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7a_CALM3.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7a_MEF2C.expression:
+    item: F7a_MEF2C
+    measure: normalized MEF2C gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7a_MEF2C.normalised:
+    item: F7a_MEF2C
+    measure: normalized MEF2C gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7a_MEF2C.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7a_TBX5.expression:
+    item: F7a_TBX5
+    measure: normalized TBX5 gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7a_TBX5.normalised:
+    item: F7a_TBX5
+    measure: normalized TBX5 gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7a_TBX5.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  F7a_GATA4_text.expression:
+    item: F7a_GATA4_text
+    measure: normalized GATA4 gene expression
+    formula: e = 2**(-dct)
+    anchor: *id006
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: e
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct of the gene minus Ct of the housekeeping gene (housekeeping gene not named)
+  F7a_GATA4_text.normalised:
+    item: F7a_GATA4_text
+    measure: normalized GATA4 gene expression
+    formula: n = e/e0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: e
+        b: e0
+    inputs:
+      e:
+        derived: F7a_GATA4_text.expression
+        kind: per sample
+      e0:
+        not_stated: true
+        kind: constant
+        note: average 2-ΔCt of 3 WT cardiac microtissues
+  S5f_TNNT2.minus_dct:
+    item: S5f_TNNT2
+    measure: MYBPC3 mRNA level normalized to TNNT2
+    formula: y = ctref - ct
+    anchor:
+      quote: The data was analyzed using -ΔCt method relative to the housekeeping gene.
+      where: Supplementary methods, RT-qPCR
+      file: NIHMS1500551-supplement-2.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: y
+        x: ctref
+        x0: ct
+    inputs:
+      ctref:
+        not_stated: true
+        kind: per sample
+        note: Ct of TNNT2
+      ct:
+        not_stated: true
+        kind: per sample
+        note: Ct of MYBPC3
+    alternatives:
+    - label: linear 2^-ΔCt
+      formula: y = 2**(ctref - ct)
+      note: the panel may plot the linear level rather than -ΔCt
+    note: the legend says relative to TNNT2; the methods say relative to the housekeeping gene
+  S5f_MYH6.minus_dct:
+    item: S5f_MYH6
+    measure: MYBPC3 mRNA level normalized to MYH6
+    formula: y = ctref - ct
+    anchor:
+      quote: The data was analyzed using -ΔCt method relative to the housekeeping gene.
+      where: Supplementary methods, RT-qPCR
+      file: NIHMS1500551-supplement-2.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: y
+        x: ctref
+        x0: ct
+    inputs:
+      ctref:
+        not_stated: true
+        kind: per sample
+        note: Ct of MYH6
+      ct:
+        not_stated: true
+        kind: per sample
+        note: Ct of MYBPC3
+    alternatives:
+    - label: linear 2^-ΔCt
+      formula: y = 2**(ctref - ct)
+      note: the panel may plot the linear level rather than -ΔCt
+    note: the legend says relative to MYH6; the methods say relative to the housekeeping gene
+  F7c_ko10.relative_absorbance:
+    item: F7c_ko10
+    measure: hBNP expression (relative absorbance)
+    formula: n = Ab/Ab0
+    anchor: &id007
+      quote: All the absorbance values were normalized to the average values of WT cardiac microtissues on 5 µm matrices.
+      where: Supplementary methods, hBNP production study
+      file: NIHMS1500551-supplement-2.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: Ab
+        b: Ab0
+    inputs:
+      Ab:
+        not_stated: true
+        kind: per sample
+      Ab0:
+        not_stated: true
+        kind: constant
+        note: average absorbance of WT microtissues on 5 µm matrices
+  F7c_ko5.relative_absorbance:
+    item: F7c_ko5
+    measure: hBNP expression (relative absorbance)
+    formula: n = Ab/Ab0
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: Ab
+        b: Ab0
+    inputs:
+      Ab:
+        not_stated: true
+        kind: per sample
+      Ab0:
+        not_stated: true
+        kind: constant
+        note: average absorbance of WT microtissues on 5 µm matrices
+  F7c_load.relative_absorbance:
+    item: F7c_load
+    measure: hBNP expression (relative absorbance)
+    formula: n = Ab/Ab0
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: n
+        a: Ab
+        b: Ab0
+    inputs:
+      Ab:
+        not_stated: true
+        kind: per sample
+      Ab0:
+        not_stated: true
+        kind: constant
+        note: average absorbance of WT microtissues on 5 µm matrices
+  F7e_load.intensity_ratio:
+    item: F7e_load
+    measure: p300 fluorescence intensity ratio (p300/nuclei)
+    formula: r = Ip/In
+    anchor: &id008
+      quote: normalized the p300 fluorescent intensity per pixel to the nuclei fluorescent intensity per pixel
+      where: Supplementary methods, Immunostaining and microscopy
+      file: NIHMS1500551-supplement-2.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: Ip
+        b: In
+    inputs:
+      Ip:
+        not_stated: true
+        kind: per sample
+        note: p300 intensity per pixel
+      In:
+        not_stated: true
+        kind: per sample
+        note: nuclei (To-Pro-3) intensity per pixel
+  F7e_5.intensity_ratio:
+    item: F7e_5
+    measure: p300 fluorescence intensity ratio (p300/nuclei)
+    formula: r = Ip/In
+    anchor: *id008
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: Ip
+        b: In
+    inputs:
+      Ip:
+        not_stated: true
+        kind: per sample
+        note: p300 intensity per pixel
+      In:
+        not_stated: true
+        kind: per sample
+        note: nuclei (To-Pro-3) intensity per pixel
+  F7e_10.intensity_ratio:
+    item: F7e_10
+    measure: p300 fluorescence intensity ratio (p300/nuclei)
+    formula: r = Ip/In
+    anchor: *id008
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: Ip
+        b: In
+    inputs:
+      Ip:
+        not_stated: true
+        kind: per sample
+        note: p300 intensity per pixel
+      In:
+        not_stated: true
+        kind: per sample
+        note: nuclei (To-Pro-3) intensity per pixel
+  S2c.relative_count:
+    item: S2c
+    measure: cell count (% to before purification)
+    formula: c = N/N0
+    anchor:
+      quote: the cell count relative to total cell number before purification decreased over time
+      where: Supplementary Fig. S2 legend
+      file: NIHMS1500551-supplement-2.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: c
+        a: N
+        b: N0
+    inputs:
+      N:
+        not_stated: true
+        kind: per sample
+      N0:
+        not_stated: true
+        kind: per sample
+        note: total cell number before purification
+  F4d.sarcomere_index:
+    item: F4d
+    measure: sarcomere alignment index
+    formula: not stated
+    anchor:
+      quote: These high-frequency peak values can be extracted to compute the
+      where: Supplementary methods, Quantitative sarcomere analysis
+      file: NIHMS1500551-supplement-2.pdf
+    no_formula: stated only by citation (2D FFT algorithm of refS4); the index's formula is not given
+    inputs:
+      spectrum:
+        by_reference:
+          citation: refS4
+          anchor:
+            quote: using an image-processing algorithm based on 2D Fast Flourier transform (2D FFT)4
+            where: Supplementary methods, Quantitative sarcomere analysis
+            file: NIHMS1500551-supplement-2.pdf
+        kind: per sample
+assumptions:
+  F7b_EP300.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7b_CREBBP.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7b_HDAC1.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7b_GATA4.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7a_MYH6.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7a_MYH7.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7a_CALM1.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7a_CALM3.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7a_MEF2C.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7a_TBX5.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F7a_GATA4_text.expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F2b.point_force:
+    model: fixed_beam_point_force_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      both ends clamped:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      point load at distance a from one end, with a >= b:
+        reported:
+          load: we calculated the point force exerted on an individual fibre based on the fibre deflection and force position
+      deflection taken at its maximum:
+        reported:
+          position: at the position with maximal fibre deflection
+  F2c.point_force:
+    model: fixed_beam_point_force_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      both ends clamped:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      point load at distance a from one end, with a >= b:
+        reported:
+          load: we calculated the point force exerted on an individual fibre based on the fibre deflection and force position
+      deflection taken at its maximum:
+        reported:
+          position: at the position with maximal fibre deflection
+  F2d.point_force:
+    model: fixed_beam_point_force_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      both ends clamped:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      point load at distance a from one end, with a >= b:
+        reported:
+          load: we calculated the point force exerted on an individual fibre based on the fibre deflection and force position
+      deflection taken at its maximum:
+        reported:
+          position: at the position with maximal fibre deflection
+  F2e.point_force:
+    model: fixed_beam_point_force_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      both ends clamped:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      point load at distance a from one end, with a >= b:
+        reported:
+          load: we calculated the point force exerted on an individual fibre based on the fibre deflection and force position
+      deflection taken at its maximum:
+        reported:
+          position: at the position with maximal fibre deflection
+  F3_static_5.point_force:
+    model: fixed_beam_point_force_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      both ends clamped:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      point load at distance a from one end, with a >= b:
+        reported:
+          load: we calculated the point force exerted on an individual fibre based on the fibre deflection and force position
+      deflection taken at its maximum:
+        reported:
+          position: at the position with maximal fibre deflection
+  F3_static_10.point_force:
+    model: fixed_beam_point_force_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      both ends clamped:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      point load at distance a from one end, with a >= b:
+        reported:
+          load: we calculated the point force exerted on an individual fibre based on the fibre deflection and force position
+      deflection taken at its maximum:
+        reported:
+          position: at the position with maximal fibre deflection
+  F3_contraction_5.point_force:
+    model: fixed_beam_point_force_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      both ends clamped:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      point load at distance a from one end, with a >= b:
+        reported:
+          load: we calculated the point force exerted on an individual fibre based on the fibre deflection and force position
+      deflection taken at its maximum:
+        reported:
+          position: at the position with maximal fibre deflection
+  F3_contraction_10_d15.point_force:
+    model: fixed_beam_point_force_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      both ends clamped:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      point load at distance a from one end, with a >= b:
+        reported:
+          load: we calculated the point force exerted on an individual fibre based on the fibre deflection and force position
+      deflection taken at its maximum:
+        reported:
+          position: at the position with maximal fibre deflection
+  F3_contraction_10_d20.point_force:
+    model: fixed_beam_point_force_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      both ends clamped:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      point load at distance a from one end, with a >= b:
+        reported:
+          load: we calculated the point force exerted on an individual fibre based on the fibre deflection and force position
+      deflection taken at its maximum:
+        reported:
+          position: at the position with maximal fibre deflection
+  F2b.fibre_modulus:
+    model: cantilever_tip_modulus_circular
+    assumptions:
+      small deflection:
+        reported: not stated
+      linear elastic material:
+        reported:
+          modulus: which refers to the linear ratio of force load and deformation of the fibre
+      slender beam:
+        reported:
+          length: for both 5 µm and 10 µm diameter fibers with length of 500 µm
+      point load at the free end:
+        reported:
+          ends: where the fibre was fixed at both sides of the glass coverslips
+      linear spring:
+        reported: not stated
+bounds:
+- item: S7b_purity
+  value: S7b_purity.values.purity_low
+  formula: fraction_bounds
+- item: S7b_purity
+  value: S7b_purity.values.purity_high
+  formula: fraction_bounds
+proposals:
+- formula: fixed_beam_point_load_max_deflection
+  kind: model
+  statement: A slender elastic beam clamped at both ends, loaded by a point force P at distance a from one end and b from
+    the other (a >= b), deflects at most 2Pa^3b^2/(3EI(3a+b)^2), in the longer segment.
+  equations:
+  - d = 2*P*a**3*b**2/(3*E*I*(3*a + b)**2)
+  variables:
+    d: length
+    P: force
+    a: length
+    b: length
+    E: modulus
+    I: second_moment
+  assumes:
+  - small deflection
+  - linear elastic material
+  - slender beam
+  - both ends clamped
+  - point load at distance a from one end, with a >= b
+  - deflection taken at its maximum
+  does_not_apply: pinned or free ends, a load spread along the beam, a < b (swap a and b), or a deflection read at the load
+    point (then d = Pa^3b^3/(3EIL^3))
+  tests:
+  - given:
+      P: 1
+      a: 1
+      b: 1
+      E: 1
+      I: 1
+    expect:
+      d: 0.04166666667
+  - given:
+      P: 1
+      a: 2
+      b: 1
+      E: 1
+      I: 1
+    expect:
+      d: 0.1088435374
+  - given:
+      P: 1
+      a: 2
+      b: 1
+      E: 1
+      I: 1
+    does_not_apply: 'deflection read at the load point: Pa^3b^3/(3EIL^3) = 8/81 = 0.0988, not 0.1088'
+  cites:
+    text: Young and Budynas, Roark's Formulas for Stress and Strain, 7th ed., McGraw-Hill 2002, Table 8.1, case 1d (left end
+      fixed, right end fixed; concentrated intermediate load)
+    quote: Max y = -2W a^3 b^2 / (3EI (3a + b)^2) when a > b
+- formula: fixed_beam_point_force_circular
+  kind: derived
+  statement: For a slender elastic fibre of circular diameter D and length L clamped at both ends, a point force at distance
+    a from one end (a >= L/2) that gives a maximal deflection d is F = 3*pi*E*D^4*(2a+L)^2*d/(128*a^3*(L-a)^2).
+  equations:
+  - F = 3*pi*E*D**4*(2*a + L)**2*d/(128*a**3*(L - a)**2)
+  variables:
+    F: force
+    E: modulus
+    D: length
+    a: length
+    L: length
+    d: length
+    b: length
+    I: second_moment
+    R: length
+  assumes:
+  - b = L - a
+  uses:
+  - formula: fixed_beam_point_load_max_deflection
+    subs:
+      d: d
+      P: F
+      a: a
+      b: b
+      E: E
+      I: I
+  - formula: circular_second_moment_diameter
+    subs:
+      I: I
+      d: D
+      R: R
+  does_not_apply: a deflection read at the load point, ends that are not clamped, or a load nearer the end the distance a
+    is measured from (a < L/2)
+  tests:
+  - given:
+      E: 1
+      D: 2
+      a: 1
+      L: 2
+      d: 1
+    expect:
+      F: 18.84955592
+  - given:
+      E: 1
+      D: 2
+      a: 1.5
+      L: 2
+      d: 1
+    expect:
+      F: 34.90658504
+  - given:
+      E: 1
+      D: 2
+      a: 1.5
+      L: 2
+      d: 1
+    does_not_apply: 'deflection read at the load point: F = 3EIL^3 d/(a^3 b^3) = 44.68, not 34.91'
+- formula: mechanical_power_def
+  kind: definition
+  statement: The power delivered by a force acting on a body moving along the force is the force times the velocity.
+  equations:
+  - P = F*v
+  variables:
+    P: power
+    F: force
+    v: velocity
+  does_not_apply: a force at an angle to the velocity (P = F v cos φ)
+  tests:
+  - given:
+      F: 2
+      v: 3
+    expect:
+      P: 6
+  - given:
+      F: 2
+      v: 3
+    does_not_apply: 'force at 60° to the velocity: P = 3, not 6'
+  cites:
+    text: Halliday, Resnick and Walker, Fundamentals of Physics, 10th ed., Wiley 2014, Section 7-9 (Power), Eq. 7-49
+    quote: P = F · v
+- formula: cantilever_tip_modulus_circular
+  kind: derived
+  statement: A circular fibre of diameter D treated as a cantilever of length L, loaded at its tip by an AFM cantilever of
+    spring constant K deflected by c while the fibre deflects by f - c, has Young's modulus E = 64*K*c*L^3/(3*pi*D^4*(f -
+    c)).
+  equations:
+  - E = 64*K*c*L**3/(3*pi*D**4*(f - c))
+  variables:
+    E: modulus
+    K: stiffness
+    c: length
+    f: length
+    L: length
+    D: length
+    F: force
+    k: stiffness
+    x: length
+    I: second_moment
+    R: length
+  assumes:
+  - x = f - c
+  uses:
+  - formula: hooke_spring
+    subs:
+      F: F
+      k: K
+      x: c
+  - formula: hooke_spring
+    subs:
+      F: F
+      k: k
+      x: x
+  - formula: cantilever_tip_stiffness
+    subs:
+      k: k
+      E: E
+      I: I
+      L: L
+  - formula: circular_second_moment_diameter
+    subs:
+      I: I
+      d: D
+      R: R
+  does_not_apply: a fibre clamped at both ends and loaded at its centre (then E = K c L^3/(3*pi*D^4*(f - c)), 64 times smaller),
+    or a load away from the free end
+  tests:
+  - given:
+      K: 1
+      c: 1
+      f: 2
+      L: 1
+      D: 1
+    expect:
+      E: 6.790610905
+  - given:
+      K: 1
+      c: 1
+      f: 2
+      L: 1
+      D: 1
+    does_not_apply: 'fibre clamped at both ends, centre load: E = 0.1061, not 6.791'

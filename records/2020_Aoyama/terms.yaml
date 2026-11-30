@@ -1,0 +1,247 @@
+record: 2020_Aoyama
+vocabulary_version: 240
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---------------------------------------------------------------- cell line
+  - adopt:
+      field: cell_line
+      id: CVCL_T791
+      label: "454E2"
+      lookup: "searched '454E2' in Cellosaurus 57.0; exact match (HPS0077, RIKEN BRC), the line this paper obtained from the RIKEN BioResource Center"
+
+  # ---------------------------------------------------------------- hiPSC medium
+  - add_synonym:
+      id: hipsc_medium:essential_8
+      text: "Essential 8 Basal Medium"
+      anchor: "cultured in basal medium (Essential 8 Basal Medium; Life Technologies, Carlsbad, Calif)"
+
+  # ---------------------------------------------------------------- transgenes
+  - add_term:
+      field: transgene
+      id: transgene:myh6_promoter_gfp
+      label: "αMHC promoter GFP reporter"
+      parent: transgene:fluorescent_reporter
+      definition: "Enhanced GFP driven by the α-myosin heavy chain (MYH6) promoter and knocked into a safe-harbour locus, so that green fluorescence marks cardiomyocytes."
+      scope: "GFP expressed from a cardiac promoter carried on a knock-in construct; GFP expressed on its own from a vector is green fluorescent protein, a fluorophore knocked into an endogenous cardiac locus is that locus's knock-in reporter (mCherry MYH6, NKX2-5-eGFP, NKX2-5-TagRFP, TBX5-Clover2, HCN4-YFP), a yellow or red reporter on its own is Venus, enhanced yellow fluorescent protein or red fluorescent protein, and a fluorophore fused to a named cellular protein is fluorescent fusion protein."
+      qualifiers:
+        promoter: {dimension: text}
+        locus: {dimension: text}
+      synonyms:
+        - text: "aMHCp-GFP"
+          anchor: "To generate knock-in hiPSC lines expressing GFP under the aMHC promoter (aMHCp-GFP; Figure 1, A(a))"
+  - add_term:
+      field: transgene
+      id: transgene:hcn4_yfp_knock_in
+      label: "HCN4-YFP knock-in reporter"
+      parent: transgene:fluorescent_reporter
+      definition: "YFP inserted at the 3' end of the endogenous HCN4 gene behind a 2A peptide, so that yellow fluorescence follows HCN4 expression."
+      scope: "YFP driven from the endogenous HCN4 locus; the other endogenous-locus knock-ins are mCherry MYH6, NKX2-5-eGFP, NKX2-5-TagRFP and TBX5-Clover2, GFP under a cardiac promoter on a knock-in construct is αMHC promoter GFP reporter, a yellow reporter expressed on its own from a vector is Venus or enhanced yellow fluorescent protein, and a fluorophore fused to a named cellular protein is fluorescent fusion protein."
+      synonyms:
+        - text: "HCN4-YFP"
+          anchor: "the knock-in hiPSC lines expressing HCN4 with YFP (HCN4-YFP)"
+
+  # ---------------------------------------------------------------- preparation
+  - add_synonym:
+      id: preparation:intact_tissue
+      text: "beating embryoid body"
+      anchor: "extract the green ingredient of the green fluorescent protein (GFP) within the beating embryoid body (EB) images"
+
+  # ---------------------------------------------------------------- measures
+  - add_term:
+      field: measure
+      id: measure:transgene_insertion
+      label: "insertion of an introduced construct"
+      parent: measure:genomic_variant_detection
+      dimension: categorical
+      definition: "Whether an introduced construct sits at its intended locus in a line's genome, read from genotyping PCR or sequencing of genomic DNA."
+      scope: "Detection of a deliberately introduced construct in genomic DNA; detection of a variant the line already carries stays on the parent detection of a genomic variant, and detection of a variant in a transcript is detection of a variant in a transcript."
+      qualifiers:
+        construct: {dimension: text}
+  - add_term:
+      field: measure
+      id: measure:motion_spectrum_peak_frequency
+      label: "frequency of a peak in the motion power spectrum"
+      dimension: frequency
+      definition: "Frequency at which a named peak (qualifier peak) appears in the power spectrum of a video recording of a beating sample's motion."
+      scope: "A named peak of the motion spectrum, including peaks that are not the beat rate; the beat rate itself is contraction frequency, the time between beats is inter-beat interval, the rate of calcium transients is calcium transient frequency, and the rotation rate of a reentrant wave is reentry rotation frequency."
+      qualifiers:
+        peak: {dimension: text}
+  - add_term:
+      field: measure
+      id: measure:medium_osmolality
+      label: "medium osmolality"
+      dimension: osmolality
+      definition: "Osmolality of a culture medium or perfusate sample."
+      scope: "Total solute osmolality of a medium sample; its acidity is medium pH, a dissolved gas is gas partial pressure in medium or oxygen saturation of medium, and the concentration of one named solute is that solute's measure."
+  - add_term:
+      field: measure
+      id: measure:medium_temperature
+      label: "medium temperature"
+      dimension: temperature
+      definition: "Temperature of a culture medium or perfusate sample during a measurement, as monitored."
+      scope: "A monitored temperature of the bath or perfusate reported as a measured value; the temperature a measurement was set to is the context field temperature, and other properties of the same medium are medium pH, medium osmolality and gas partial pressure in medium."
+  - add_qualifier:
+      id: measure:inter_beat_interval
+      name: statistic
+      dimension: text
+  - add_synonym:
+      id: measure:inter_beat_interval
+      text: "peak to peak intervals"
+      anchor: "The analysis of the peak-to-peak widths. The average peak to peak intervals decreased"
+
+  # ---------------------------------------------------------------- standing keys for the measures this paper adds
+  - standing_key:
+      measure: measure:transgene_insertion
+      value: {must_match: [cell_line, transgene], may_vary: []}
+      direction: {must_match: [contrast], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:motion_spectrum_peak_frequency
+      value: {must_match: [platform@1, preparation, pacing, temperature, measure.peak, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, pacing, measure.peak], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:medium_osmolality
+      value: {must_match: [platform@1, preparation, time_point], may_vary: []}
+      direction: {must_match: [contrast], may_vary: []}
+  - standing_key:
+      measure: measure:medium_temperature
+      value: {must_match: [platform@1, preparation, time_point], may_vary: []}
+      direction: {must_match: [contrast], may_vary: []}
+
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: preparation
+    stated: "sorted cells"
+    terms: [preparation:facs_sorted_cells]
+    note: "the cells of these units were sorted by FACS (\"These YFP-positive cells were sorted via FACS\"); 'sorted cells' is not added as a synonym because it is broader than FACS sorting"
+
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: "gene insertion by genotyping polymerase chain reaction"
+    terms: [measure:transgene_insertion]
+    note: "one wording for both knock-in lines, so the construct is left to the unit's transgene context"
+  - field: measure
+    stated: "pluripotency marker rBC2LCN staining"
+    terms: [measure:pluripotency_marker_staining]
+    qualifiers: {markers: "rBC2LCN"}
+  - field: measure
+    stated: "GFP-positive cells by fluorescence-activated cell sorting"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "GFP"}
+  - field: measure
+    stated: "HCN4 and troponin T protein expression"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "HCN4 and troponin T"}
+    note: "the two proteins are co-stained and judged in one statement, so they are one staining with both proteins in the qualifier, not two measures"
+  - field: measure
+    stated: "dominant frequency of the power spectrum"
+    terms: [measure:contraction_frequency]
+    qualifiers: {statistic: "dominant frequency of the motion power spectrum", structure: "the beating embryoid body"}
+    note: "the paper reads the dominant frequency as the beating frequency (\"indicating that the beating frequency was lower at the late stage\")"
+  - field: measure
+    stated: "average of peak-to-peak intervals"
+    terms: [measure:inter_beat_interval]
+    qualifiers: {statistic: "average"}
+    note: "the panel's y axis is labelled Hz, which the record records as a suspected error; the measure is mapped as the printed interval"
+  - field: measure
+    stated: "frequency of the peak of the power spectrum"
+    terms: [measure:motion_spectrum_peak_frequency]
+    note: "three items share this wording for peaks 1, 2 and 3, so the peak qualifier is left to the items"
+  - field: measure
+    stated: "ΔF/Fmin of the calcium indicator dye"
+    terms: [measure:calcium_transient_trace]
+    qualifiers: {expressed_as: "% change", normalised_to: "the minimum luminance of the excited calcium indicator dye in the region of interest"}
+  - field: measure
+    stated: "synchronization of Ca2+ spiking"
+    terms: [measure:calcium_transient_synchrony]
+  - field: measure
+    stated: "Ca2+ spike frequency"
+    terms: [measure:calcium_transient_frequency]
+  - field: measure
+    stated: "relative mRNA expression level of MYH6"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "MYH6", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of GJA1"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "GJA1", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of KCND3"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCND3", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of KCNJ12"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCNJ12", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of Tbx3"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "Tbx3", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of HCN4"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "HCN4", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of GATA4"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "GATA4", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of Nkx2.5"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "Nkx2.5", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of TNNT2"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "TNNT2", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of CACNA1C"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "CACNA1C", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of CACNA1D"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "CACNA1D", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of Tbx18"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "Tbx18", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "relative mRNA expression level of p53"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "p53", expressed_as: "normalised", normalised_to: "actin-b"}
+  - field: measure
+    stated: "troponin T and myosin heavy chain 6 protein expression"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "troponin T and myosin heavy chain 6"}
+    note: "co-stained and judged in one statement, like the HCN4 and troponin T item"
+  - field: measure
+    stated: "sarcomeric structure by α-actinin staining"
+    terms: [measure:sarcomere_organisation]
+    qualifiers: {marker: "α-actinin", aspect: "striation and organisation judged by eye"}
+  - field: measure
+    stated: "connexin 43 distribution"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "connexin 43", region: "sections of the differentiated embryoid bodies"}
+    note: "the finding is the qualitative pattern of the stain (dot-shaped, then linear), not a quantified membrane fraction"
+  - field: measure
+    stated: "propidium iodide-positive rate"
+    terms: [measure:cell_death]
+    note: "the paper stains with propidium iodide \"to stain dead cells\", so this is mapped to the broader cell death rather than to apoptotic cell fraction, whose definition names propidium iodide with flow cytometry"
+  - field: measure
+    stated: "apoptosis rate by caspase-3 staining"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "caspase-3", region: "sections of differentiated cardiomyocytes"}
+    note: "a share of cells positive for an apoptosis marker stain; caspase activation is reserved for a caspase-activated reporter signal"
+  - field: measure
+    stated: "normal distribution of relative MYH6 expression"
+    terms: [measure:distribution_normality]
+    qualifiers: {of_measure: "relative mRNA expression level of MYH6", test: "Kolmogorov-Smirnov test"}
+  - field: measure
+    stated: "osmolality of the perfusate"
+    terms: [measure:medium_osmolality]
+  - field: measure
+    stated: "temperature of the perfusate"
+    terms: [measure:medium_temperature]
+  - field: measure
+    stated: "pH of the perfusate"
+    terms: [measure:medium_ph]

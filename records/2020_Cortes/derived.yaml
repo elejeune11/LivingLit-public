@@ -1,0 +1,271 @@
+record: 2020_Cortes
+formula_library_version: 66
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  S2C_ar_em.aspect_ratio:
+    item: S2C_ar_em
+    group: em
+    measure: measure:cell_aspect_ratio
+    formula: "ar = l/w"
+    anchor: {quote: "cell length to cell width ratio within hiPSC-derived cardiomyocyte cultures", where: "ESI, Figure S2 legend", file: 41598_2020_67169_MOESM1_ESM.pdf}
+    library: {formula: ratio_def, vars: {r: ar, a: l, b: w}}
+    inputs:
+      l: {not_stated: true, kind: per sample, note: "cell length; how it was measured (ImageJ) is not stated"}
+      w: {not_stated: true, kind: per sample, note: "cell width; not stated"}
+    output: S2C_ar_em.values.ar_em_text
+    aggregation: not stated
+    note: "The printed value is '7:1' ('approached 7:1'), an approximate value; whether it is the group mean or typical of single cells is not stated."
+  S2C_ar_em_vs_ctrl.fold:
+    item: S2C_ar_em_vs_ctrl
+    measure: measure:cell_aspect_ratio
+    formula: "f = ar_em/ar_ctrl"
+    anchor: {quote: "2.3X fold of control and mechanically stimulated cells", where: "Results"}
+    library: {formula: ratio_def, vars: {r: f, a: ar_em, b: ar_ctrl}}
+    inputs:
+      ar_em: {value: S2C_ar_em.values.ar_em_text, kind: not stated, note: "the electromechanical aspect ratio printed as 'approached 7:1' (same unit, day 2); taken as the group's value"}
+      ar_ctrl: {not_stated: true, kind: not stated, note: "the ctrl group's aspect ratio is drawn in Fig. S2C only (no points, no readings)"}
+    output: S2C_ar_em_vs_ctrl.values.ar_fold_em_ctrl_text
+    alternatives:
+      - {label: ratio of group means, note: "fold of the two groups' mean aspect ratios"}
+      - {label: mean of per-cell ratios, note: "not possible for unpaired groups; listed because the paper does not say how the fold was formed"}
+  S2C_ar_em_vs_mech.fold:
+    item: S2C_ar_em_vs_mech
+    measure: measure:cell_aspect_ratio
+    formula: "f = ar_em/ar_mech"
+    anchor: {quote: "2.3X fold of control and mechanically stimulated cells", where: "Results"}
+    library: {formula: ratio_def, vars: {r: f, a: ar_em, b: ar_mech}}
+    inputs:
+      ar_em: {value: S2C_ar_em.values.ar_em_text, kind: not stated, note: "the electromechanical aspect ratio printed as 'approached 7:1' (same unit, day 2); taken as the group's value"}
+      ar_mech: {not_stated: true, kind: not stated, note: "the mech group's aspect ratio is drawn in Fig. S2C only (no points, no readings)"}
+    output: S2C_ar_em_vs_mech.values.ar_fold_em_mech_text
+    alternatives:
+      - {label: ratio of group means, note: "fold of the two groups' mean aspect ratios"}
+      - {label: mean of per-cell ratios, note: "not possible for unpaired groups; listed because the paper does not say how the fold was formed"}
+  S2C_ar_em_vs_elec.fold:
+    item: S2C_ar_em_vs_elec
+    measure: measure:cell_aspect_ratio
+    formula: "f = ar_em/ar_elec"
+    anchor: {quote: "3.6X fold of cells which were only electrically stimulated", where: "Results"}
+    library: {formula: ratio_def, vars: {r: f, a: ar_em, b: ar_elec}}
+    inputs:
+      ar_em: {value: S2C_ar_em.values.ar_em_text, kind: not stated, note: "the electromechanical aspect ratio printed as 'approached 7:1' (same unit, day 2); taken as the group's value"}
+      ar_elec: {not_stated: true, kind: not stated, note: "the elec group's aspect ratio is drawn in Fig. S2C only (no points, no readings)"}
+    output: S2C_ar_em_vs_elec.values.ar_fold_em_elec_text
+    alternatives:
+      - {label: ratio of group means, note: "fold of the two groups' mean aspect ratios"}
+      - {label: mean of per-cell ratios, note: "not possible for unpaired groups; listed because the paper does not say how the fold was formed"}
+  S2B_cx43_elec_vs_ctrl.cx43_ratio:
+    item: S2B_cx43_elec_vs_ctrl
+    measure: measure:marker_positive_ratio
+    formula: "r = nd/ns"
+    anchor: {quote: "Values are expressed as the ratio between Cx43/α-SA double-positive cells relative to α-SA single positive cells", where: "ESI, Figure S2 legend", file: 41598_2020_67169_MOESM1_ESM.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: nd, b: ns}}
+    inputs:
+      nd: {not_stated: true, kind: per sample, note: "count of Cx43+/α-SA+ double-positive cells"}
+      ns: {not_stated: true, kind: per sample, note: "count of 'α-SA single positive cells'"}
+    alternatives:
+      - {label: "denominator all α-SA+ cells (fraction)", formula: "r = nd/ns", note: "if 'single positive' means every α-SA+ cell, r is a fraction in [0, 1] (fraction_bounds would apply)"}
+      - {label: "denominator α-SA+ Cx43- cells (odds)", formula: "r = nd/no", note: "if 'single positive' means α-SA+ and Cx43-, r = f/(1 - f) (ratio_from_fraction) and is unbounded above"}
+    aggregation: not stated
+    note: "No value of the ratio is printed; Fig. S2B has no points and no readings, so the step cannot be checked numerically."
+  S2B_cx43_elec_vs_mech.cx43_ratio:
+    item: S2B_cx43_elec_vs_mech
+    measure: measure:marker_positive_ratio
+    formula: "r = nd/ns"
+    anchor: {quote: "Values are expressed as the ratio between Cx43/α-SA double-positive cells relative to α-SA single positive cells", where: "ESI, Figure S2 legend", file: 41598_2020_67169_MOESM1_ESM.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: nd, b: ns}}
+    inputs:
+      nd: {not_stated: true, kind: per sample, note: "count of Cx43+/α-SA+ double-positive cells"}
+      ns: {not_stated: true, kind: per sample, note: "count of 'α-SA single positive cells'"}
+    alternatives:
+      - {label: "denominator all α-SA+ cells (fraction)", formula: "r = nd/ns", note: "if 'single positive' means every α-SA+ cell, r is a fraction in [0, 1] (fraction_bounds would apply)"}
+      - {label: "denominator α-SA+ Cx43- cells (odds)", formula: "r = nd/no", note: "if 'single positive' means α-SA+ and Cx43-, r = f/(1 - f) (ratio_from_fraction) and is unbounded above"}
+    aggregation: not stated
+    note: "No value of the ratio is printed; Fig. S2B has no points and no readings, so the step cannot be checked numerically."
+  S2B_cx43_em_vs_mech.cx43_ratio:
+    item: S2B_cx43_em_vs_mech
+    measure: measure:marker_positive_ratio
+    formula: "r = nd/ns"
+    anchor: {quote: "Values are expressed as the ratio between Cx43/α-SA double-positive cells relative to α-SA single positive cells", where: "ESI, Figure S2 legend", file: 41598_2020_67169_MOESM1_ESM.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: nd, b: ns}}
+    inputs:
+      nd: {not_stated: true, kind: per sample, note: "count of Cx43+/α-SA+ double-positive cells"}
+      ns: {not_stated: true, kind: per sample, note: "count of 'α-SA single positive cells'"}
+    alternatives:
+      - {label: "denominator all α-SA+ cells (fraction)", formula: "r = nd/ns", note: "if 'single positive' means every α-SA+ cell, r is a fraction in [0, 1] (fraction_bounds would apply)"}
+      - {label: "denominator α-SA+ Cx43- cells (odds)", formula: "r = nd/no", note: "if 'single positive' means α-SA+ and Cx43-, r = f/(1 - f) (ratio_from_fraction) and is unbounded above"}
+    aggregation: not stated
+    note: "No value of the ratio is printed; Fig. S2B has no points and no readings, so the step cannot be checked numerically."
+  F2C_tnni3_d4_mech_vs_ctrl.ddct:
+    item: F2C_tnni3_d4_mech_vs_ctrl
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+  F2C_tnni3_d4_elec_vs_ctrl.ddct:
+    item: F2C_tnni3_d4_elec_vs_ctrl
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+  F2C_tnni3_d4_em_vs_ctrl.ddct:
+    item: F2C_tnni3_d4_em_vs_ctrl
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+  F2C_tnni3_mech_d7_vs_d4.ddct:
+    item: F2C_tnni3_mech_d7_vs_d4
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+  F2C_tnni3_em_d7_vs_d4.ddct:
+    item: F2C_tnni3_em_d7_vs_d4
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+  F2C_tnni1_ctrl_d7_vs_d4.ddct:
+    item: F2C_tnni1_ctrl_d7_vs_d4
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+  F2C_tnni1_d7_mech_vs_ctrl.ddct:
+    item: F2C_tnni1_d7_mech_vs_ctrl
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+  F2C_tnni1_d7_em_vs_ctrl.ddct:
+    item: F2C_tnni1_d7_em_vs_ctrl
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+  F2C_tnni1_mech_d7_vs_d4.ddct:
+    item: F2C_tnni1_mech_d7_vs_d4
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+  F2C_tnni1_em_d7_vs_d4.ddct:
+    item: F2C_tnni1_em_d7_vs_d4
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "Relative changes in mRNA expression were determined by the ∆∆Ct method, expressed as levels relative to 18 S", where: "Methods, qPCR of TNNI1 and TNNI3"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "target (TNNI1 or TNNI3) Ct"}
+      cr: {not_stated: true, kind: per sample, note: "reference (18 S) Ct"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator target Ct; the calibrator group is not named"}
+      c0r: {not_stated: true, kind: not stated, note: "calibrator 18 S Ct; the calibrator group is not named"}
+    aggregation: not stated
+    note: "No relative-expression value is printed; Fig. 2C has no points and no readings."
+assumptions:
+  F2C_tnni3_d4_mech_vs_ctrl.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2C_tnni3_d4_elec_vs_ctrl.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2C_tnni3_d4_em_vs_ctrl.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2C_tnni3_mech_d7_vs_d4.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2C_tnni3_em_d7_vs_d4.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2C_tnni1_ctrl_d7_vs_d4.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2C_tnni1_d7_mech_vs_ctrl.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2C_tnni1_d7_em_vs_ctrl.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2C_tnni1_mech_d7_vs_d4.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2C_tnni1_em_d7_vs_d4.ddct:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+bounds: []
+proposals: []

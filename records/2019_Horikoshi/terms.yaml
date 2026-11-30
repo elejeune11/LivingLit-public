@@ -1,0 +1,181 @@
+record: 2019_Horikoshi
+vocabulary_version: 156
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---- cell lines
+- adopt:
+    field: cell_line
+    id: CVCL_A9M5
+    label: 1013-4FA
+    lookup: "lookup cellosaurus '1013' gave CVCL_B3UR '1013' (Fujifilm CDI, peripheral blood, age unspecified), which does not fit; '1013 iPSC' gave CVCL_A9M5 1013-4FA (synonym '1013 iPSC'; skin fibroblast, male, 36Y), matching the paper's 36-year-old male dermal-fibroblast line from the Melton lab"
+    synonyms:
+    - {text: 1013 iPSC, anchor: "1013 iPSC line was generated from dermal fibroblasts"}
+- adopt_own:
+    field: cell_line
+    id: cell_line:h3083
+    label: H3083
+    definition: Human iPSC line reprogrammed from peripheral blood mononuclear cells of a 59-year-old healthy male donor (laboratory of Jean Jieun Kim, Baylor College of Medicine).
+    scope: The Bai lab's PBMC-derived line from a 59-year-old healthy male donor; not the 1013 line of the same paper (Cellosaurus 1013-4FA) or any other own cell-line term.
+    lookup: "lookup cellosaurus 'H3083' and '3083': no match (only DD3083, DA03083, GM03083 and other unrelated lines)"
+# ---- treatment
+- adopt:
+    field: treatment
+    id: CHEBI:232547
+    label: etomoxir
+    lookup: "lookup chebi 'etomoxir': exact match CHEBI:232547"
+    synonyms:
+    - {text: ETO, anchor: "100 µM etomoxir (ETO, a specific irreversible inhibitor of carnitine"}
+- adopt_own:
+    field: treatment
+    id: treatment:bovine_serum_albumin
+    label: bovine serum albumin
+    definition: Bovine serum albumin given to cells as an exposure, alone as the solvent control of a fatty acid or as the carrier of a fatty acid conjugate.
+    scope: BSA as an exposure or fatty acid carrier; not fatty acid-free albumin when the paper names it so, not fetal bovine serum, and not BSA as a routine medium supplement (supplements field).
+    lookup: "lookup chebi 'bovine serum albumin', 'serum albumin', 'albumin': no bovine serum albumin (only human, rice-recombinant and radiolabelled albumins)"
+    synonyms:
+    - {text: BSA, anchor: "200 µM palmitate conjugated to 33 µM bovine serum albumin (BSA, Agilent)"}
+# ---- supplements
+- adopt:
+    field: supplements
+    id: CHEBI:17351
+    label: linoleic acid
+    lookup: "lookup chebi 'linoleic acid': exact match CHEBI:17351 (already adopted for treatment)"
+- add_synonym: {id: supplements:nonessential_amino_acids, text: nonessential amino acid, anchor: "1 mM nonessential amino acid (Thermo Fisher Scientific), insulin-transferrin-selenium"}
+- add_synonym: {id: supplements:insulin_transferrin_selenium, text: insulin-transferrin-selenium, anchor: "1 mM nonessential amino acid (Thermo Fisher Scientific), insulin-transferrin-selenium"}
+# ---- platform, purity method, purification
+- add_synonym: {id: platform:culture_2d, text: six-well plates, anchor: "plated onto new Matrigel-coated six-well plates at the split ratio of 1:6"}
+- add_synonym: {id: platform:culture_2d, text: Seahorse 96 assay plates, anchor: "Purified iPSC-CMs were seeded onto Matrigel-coated Seahorse 96 assay plates at a density of"}
+- add_synonym: {id: purity_method:immunostaining, text: immunofluorescence staining, anchor: "The purity was assessed using immunofluorescence staining of cardiac troponin T"}
+- add_synonym: {id: purification:metabolic_selection, text: lactate purification medium, anchor: evidence.F2_tnt_pos.anchor}
+# ---- measurement medium
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:unbuffered_rpmi
+    label: unbuffered RPMI
+    parent: measurement_medium:assay_medium
+    definition: RPMI without bicarbonate buffer, used as the base medium of an extracellular flux assay.
+    scope: Bicarbonate-free RPMI named by its base; not the Agilent Seahorse XF RPMI product, not unbuffered DMEM or the Seahorse XF DMEM media, not phenol red-free RPMI 1640, an imaging medium such as FluoroBrite DMEM or a calcium kit buffer.
+    synonyms:
+    - {text: unbuffered RPMI, anchor: "assay medium contained unbuffered RPMI supplemented with 100 nM"}
+# ---- measures
+- add_qualifier: {id: measure:fatty_acid_oxidation_rate, name: respiratory_state, dimension: text}
+- standing_key:
+    measure: measure:fatty_acid_oxidation_rate
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, method, measure.expressed_as, measure.respiratory_state, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.respiratory_state]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---- context
+- field: cell_line
+  stated: '1013'
+  terms: [CVCL_A9M5]
+  note: the paper's 1013 line (36-year-old male, dermal fibroblasts, Melton lab) is Cellosaurus 1013-4FA; the bare '1013' is not added as a synonym because Cellosaurus has a different line labelled '1013' (CVCL_B3UR)
+- field: wnt_activation_days
+  stated: Twenty-three hours
+  flag: {kind: not a context, note: "a duration with its number in words, which code cannot parse as a quantity; re-read and write it with digits as printed elsewhere or as '23 h' only if the paper prints it so (Methods: 'Twenty-three hours after administration of CHIR')"}
+- field: purity_method
+  stated: immunofluorescence staining of cardiac troponin T
+  terms: [purity_method:immunostaining]
+  qualifiers: {marker: cardiac troponin T}
+- field: supplements
+  stated: B27 Supplement (with insulin)
+  terms: [supplements:b27]
+  qualifiers: {insulin: with insulin}
+- field: cm_medium
+  stated: glucose free DMEM
+  terms: [cm_medium:dmem]
+  qualifiers: {glucose: glucose free}
+- field: supplements
+  stated: l-carnitine + creatine + taurine + nonessential amino acid + insulin-transferrin-selenium + linoleic-oleic acid
+  terms: ['CHEBI:16347', 'CHEBI:16919', 'CHEBI:15891', supplements:nonessential_amino_acids, supplements:insulin_transferrin_selenium, 'CHEBI:17351', 'CHEBI:16196']
+  note: "'linoleic-oleic acid' is Sigma's Linoleic Acid-Oleic Acid-albumin (Table 1), mapped to linoleic acid and oleic acid; its albumin carrier is not in the stated value"
+- field: platform
+  stated: plastic coverslips
+  terms: [platform:culture_2d]
+  split: [{words: plastic, field: substrate}]
+  note: the coverslip material (plastic) belongs to substrate; the stated substrate (Matrigel) is the coating on it, so no contradiction
+- field: preparation
+  stated: RNA extracted
+  terms: [preparation:rna_extract]
+  note: the paper prints 'Total RNA was extracted', so the record's wording cannot be anchored as a synonym
+- field: treatment
+  stated: palmitate-BSA
+  terms: ['CHEBI:7896', treatment:bovine_serum_albumin]
+  note: palmitate conjugated to BSA; mapped to the set so the BSA control differs from it only by palmitate
+- field: treatment
+  stated: palmitate-BSA + ETO
+  terms: ['CHEBI:7896', treatment:bovine_serum_albumin, 'CHEBI:232547']
+- field: treatment
+  stated: palmitate-BSA + 2-DG
+  terms: ['CHEBI:7896', treatment:bovine_serum_albumin, 'CHEBI:15866']
+# ---- measures
+- {field: measure, stated: OCT4 immunostaining, terms: [measure:pluripotency_marker_staining], qualifiers: {markers: OCT4}}
+- {field: measure, stated: SSEA4 immunostaining, terms: [measure:pluripotency_marker_staining], qualifiers: {markers: SSEA4}}
+- {field: measure, stated: troponin T immunostaining, terms: [measure:protein_staining], qualifiers: {protein: troponin T}}
+- {field: measure, stated: sarcomeric α-actinin immunostaining, terms: [measure:protein_staining], qualifiers: {protein: sarcomeric α-actinin}}
+- field: measure
+  stated: cell number
+  terms: [measure:cells_per_well]
+  qualifiers: {expressed_as: absolute}
+  note: printed per well ('3 to 4 × 10^6/well'); 'cell number' is too broad to be a synonym of cell number per well
+- field: measure
+  stated: fraction of cells remaining
+  terms: [measure:cells_per_well]
+  qualifiers: {expressed_as: '% of baseline', normalised_to: day 20}
+  note: "'60 to 80% cells were left in the wells compared to day 20'"
+- {field: measure, stated: troponin T-positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: troponin T}}
+- field: measure
+  stated: cell shape and sarcomere organization
+  flag: {kind: several measures, note: "cell shape (cell morphology) and sarcomere organisation are two measures in one value; write them as two items"}
+- {field: measure, stated: Z-line alignment, terms: [measure:ultrastructure], qualifiers: {feature: Z-line alignment}, note: transmission electron microscopy}
+- {field: measure, stated: mitochondria, terms: [measure:ultrastructure], qualifiers: {feature: mitochondria}, note: "transmission electron microscopy; number and position of mitochondria judged by eye"}
+- field: measure
+  stated: elongation
+  terms: [measure:cell_aspect_ratio]
+  note: "Methods: 'Elongation is the ratio of major-axis length to minor-axis length', i.e. a length-to-width ratio, not the 0-to-1 elongation ratio; 'elongation' is not added as a synonym because other papers use it for the 0-to-1 index"
+- {field: measure, stated: TNNT2 gene expression, terms: [measure:gene_expression], qualifiers: {gene: TNNT2, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: TNNI1 gene expression, terms: [measure:gene_expression], qualifiers: {gene: TNNI1, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: TNNI3 gene expression, terms: [measure:gene_expression], qualifiers: {gene: TNNI3, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: MYL2 gene expression, terms: [measure:gene_expression], qualifiers: {gene: MYL2, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: MYL3 gene expression, terms: [measure:gene_expression], qualifiers: {gene: MYL3, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: MYL4 gene expression, terms: [measure:gene_expression], qualifiers: {gene: MYL4, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: MYL7 gene expression, terms: [measure:gene_expression], qualifiers: {gene: MYL7, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: MYH6 gene expression, terms: [measure:gene_expression], qualifiers: {gene: MYH6, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: MYH7 gene expression, terms: [measure:gene_expression], qualifiers: {gene: MYH7, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: MYBPC3 gene expression, terms: [measure:gene_expression], qualifiers: {gene: MYBPC3, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: SCN5A gene expression, terms: [measure:gene_expression], qualifiers: {gene: SCN5A, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: KCNJ4 gene expression, terms: [measure:gene_expression], qualifiers: {gene: KCNJ4, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: KCNJ12 gene expression, terms: [measure:gene_expression], qualifiers: {gene: KCNJ12, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: KCNH2 gene expression, terms: [measure:gene_expression], qualifiers: {gene: KCNH2, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: KCNQ1 gene expression, terms: [measure:gene_expression], qualifiers: {gene: KCNQ1, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: KCND2 gene expression, terms: [measure:gene_expression], qualifiers: {gene: KCND2, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: KCND3 gene expression, terms: [measure:gene_expression], qualifiers: {gene: KCND3, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: CACNA1C gene expression, terms: [measure:gene_expression], qualifiers: {gene: CACNA1C, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: GJA1 gene expression, terms: [measure:gene_expression], qualifiers: {gene: GJA1, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: SERCA2A gene expression, terms: [measure:gene_expression], qualifiers: {gene: SERCA2A, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: RYR2 gene expression, terms: [measure:gene_expression], qualifiers: {gene: RYR2, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: PPARα gene expression, terms: [measure:gene_expression], qualifiers: {gene: PPARα, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: MYL2 protein expression, terms: [measure:protein_level], qualifiers: {protein: MYL2, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- {field: measure, stated: MYH7 protein expression, terms: [measure:protein_level], qualifiers: {protein: MYH7, expressed_as: '% of baseline', normalised_to: 'GAPDH, control medium'}}
+- field: measure
+  stated: basal respiration due to utilization of exogenous fatty acids
+  terms: [measure:fatty_acid_oxidation_rate]
+  qualifiers: {respiratory_state: basal}
+  note: "Methods: basal palmitate-BSA/ETO (minus) rate minus basal BSA/ETO (minus) rate"
+- field: measure
+  stated: maximal respiration due to utilization of exogenous fatty acids
+  terms: [measure:fatty_acid_oxidation_rate]
+  qualifiers: {respiratory_state: maximal}
+  note: "Methods: maximal palmitate-BSA/ETO (minus) rate minus maximal BSA/ETO (minus) rate"
+- field: measure
+  stated: ECAR, glycolysis
+  terms: [measure:glycolytic_rate]
+  note: "Methods 2.13: 'glycolysis: the maximum rate ... after glucose injection'; 'glycolysis' alone is not added as a synonym since it is broader than this Seahorse parameter"
+- field: measure
+  stated: glycolytic function
+  terms: [measure:ecar_time_course]
+  qualifiers: {assay: glycolysis assay}
+  note: Fig. 6B shows ECAR traces only, no derived parameters

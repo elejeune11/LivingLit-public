@@ -1,0 +1,162 @@
+record: 2018_Wu
+vocabulary_version: 197
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  - add_synonym:
+      id: CL:0002569
+      field: cell_types
+      text: "UC-MSCs"
+      anchor: "human umbilical cord-derived mesenchymal stem cells (UC-MSCs)"
+  - adopt_own:
+      field: cell_line
+      id: cell_line:wu_ucmsc_ipsc
+      label: UC-MSC-derived iPSC line of the Wu study (unnamed)
+      definition: The unnamed human iPSC line(s) reprogrammed by synthetic mRNA from umbilical cord-derived mesenchymal stem cells in the Wu 2018 study.
+      scope: The UC-MSC-derived line of this source only; not the IMR90-derived line, the DSPmut lines or any other unnamed patient or donor line.
+      lookup: "lookup cellosaurus 'UC-MSC' and 'umbilical': only immortalised UC-MSC lines (GeneCopoeia SV40-hUcMsc) and umbilical cord fibroblasts; no iPSC line; the source gives no line name or accession"
+  - add_term:
+      field: transgene
+      id: transgene:mrna_reprogramming
+      label: reprogramming factor mRNA
+      parent: transgene:reprogramming_vector
+      definition: Synthetic mRNAs encoding reprogramming factors (qualifier factors), transfected repeatedly to make iPSCs without a viral or DNA vector.
+      scope: Non-integrating, non-viral reprogramming by transfected mRNA; the integrating STEMCCA lentivirus and the Sendai virus vectors are its siblings, and episomal plasmids are a sibling to add.
+      qualifiers:
+        factors: {dimension: text}
+        kit: {dimension: text}
+      synonyms:
+        - {text: "mRNA reprogramming", anchor: "pluripotent stem cells (iPSCs) from UC-MSCs using mRNA reprogramming"}
+  - add_term:
+      field: measure
+      id: measure:reprogramming_milestone_time
+      label: time to a reprogramming milestone
+      parent: null
+      dimension: time
+      definition: "Time from the start of reprogramming to the first appearance of a stated feature (qualifier feature: reporter-positive cells, iPSC colonies)."
+      scope: Timing of events during reprogramming of somatic cells to iPSCs; the onset of spontaneous beating during cardiac differentiation is onset of spontaneous beating, and the shape of colonies is colony morphology.
+      qualifiers:
+        feature: {dimension: text}
+  - add_synonym:
+      id: measure:action_potential_frequency
+      text: "AP frequency"
+      anchor: evidence.F6b_iso.anchor
+  - standing_key:
+      measure: measure:reprogramming_milestone_time
+      value: {must_match: [measure.feature, transgene, cell_types], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.feature], may_vary: [cell_line]}
+
+mappings:
+  # ---- context
+  - field: cell_types
+    stated: "differentiated cells"
+    terms: [cell_types:differentiating_ipsc]
+    note: "the iPSC cultures under cardiac differentiation, sampled from day 0 to day 30; no synonym added because 'differentiated cells' is broader than this term"
+  - field: cell_line
+    stated: "iPSCs derived from UC-MSCs"
+    terms: [cell_line:wu_ucmsc_ipsc]
+    note: "no synonym: the words would name any UC-MSC-derived iPSC line"
+  - field: transgene
+    stated: "Oct4, Sox2, Klf4, Lin 28, and c-Myc mRNA"
+    terms: [transgene:mrna_reprogramming]
+    qualifiers: {factors: "Oct4, Sox2, Klf4, Lin 28, c-Myc", kit: "Stemgent mRNA reprogramming kit"}
+  - field: supplements
+    stated: "B27 complete supplement"
+    terms: [supplements:b27]
+    qualifiers: {formulation: "complete"}
+    note: "B27 with insulin (the protocol uses B27 without insulin before day 5); no synonym, since 'complete' is a formulation qualifier"
+  - field: seeding_density
+    stated: "low density"
+    flag: {kind: not a context, note: "seeding_density is a quantity; 'low density' prints no number ('contracting clusters were dissociated and plated at low density'), so it is neither a quantity nor a declared state"}
+  - field: time_point
+    stated: "in the presence of Iso"
+    flag: {kind: not a context, note: "time_point is a quantity; the words restate the treatment (already in treatment: isoproterenol) and print no time"}
+  - field: time_point
+    stated: "after washout of Iso"
+    flag: {kind: not a context, note: "time_point is a quantity; 'after washout' prints no time and is not a declared state (a 'washout' state would need a person's field edit)"}
+  - field: time_point
+    stated: "in the presence of CCh"
+    flag: {kind: not a context, note: "time_point is a quantity; the words restate the treatment (already in treatment: carbachol) and print no time"}
+  - field: time_point
+    stated: "after washout of CCh"
+    flag: {kind: not a context, note: "time_point is a quantity; 'after washout' prints no time and is not a declared state"}
+
+  # ---- measures
+  - field: measure
+    stated: "GFP-positive cells"
+    terms: [measure:reprogramming_milestone_time]
+    qualifiers: {feature: "GFP-positive cells"}
+    note: "the value is the day GFP-positive cells were first seen after reprogramming (Approximately 6 days)"
+  - field: measure
+    stated: "appearance of iPSC colonies"
+    terms: [measure:reprogramming_milestone_time]
+    qualifiers: {feature: "iPSC colonies"}
+  - field: measure
+    stated: "TRA-1-81 immunostaining"
+    terms: [measure:pluripotency_marker_staining]
+    qualifiers: {markers: "TRA-1-81"}
+  - field: measure
+    stated: "Oct4 immunostaining"
+    terms: [measure:pluripotency_marker_staining]
+    qualifiers: {markers: "Oct4"}
+  - field: measure
+    stated: "Nanog immunostaining"
+    terms: [measure:pluripotency_marker_staining]
+    qualifiers: {markers: "Nanog"}
+  - field: measure
+    stated: "day of onset of spontaneous contraction"
+    terms: [measure:beating_onset_time]
+    qualifiers: {reference: "start of cardiac differentiation"}
+  - field: measure
+    stated: "spontaneously beating cell clusters"
+    terms: [measure:beating_presence]
+    qualifiers: {mode: "spontaneous"}
+    note: "qualitative: beating cells on 'almost all the cell clusters' at day 14; no fraction printed"
+  - {field: measure, stated: "OCT4 mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "OCT4"}, note: "RT-PCR gel bands"}
+  - {field: measure, stated: "Nanog mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "Nanog"}}
+  - {field: measure, stated: "Sox2 mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "Sox2"}}
+  - {field: measure, stated: "GATA4 mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "GATA4"}}
+  - {field: measure, stated: "TBX5 mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "TBX5"}}
+  - {field: measure, stated: "ANF mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "ANF"}}
+  - {field: measure, stated: "sarcomeric α-actin mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "sarcomeric α-actin"}}
+  - {field: measure, stated: "cTnT mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "cTnT"}}
+  - {field: measure, stated: "SERCA2a mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "SERCA2a"}}
+  - {field: measure, stated: "GAPDH mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "GAPDH"}, note: "the internal control"}
+  - {field: measure, stated: "Nkx2.5 mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "Nkx2.5"}}
+  - {field: measure, stated: "MEF2C mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "MEF2C"}}
+  - {field: measure, stated: "MLC-2a mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "MLC-2a"}}
+  - {field: measure, stated: "α-MHC mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "α-MHC"}}
+  - {field: measure, stated: "Ryr2 mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "Ryr2"}}
+  - {field: measure, stated: "MLC-2v mRNA expression", terms: [measure:gene_expression], qualifiers: {gene: "MLC-2v"}}
+  - {field: measure, stated: "sarcomeric α-actin immunostaining", terms: [measure:protein_staining], qualifiers: {protein: "sarcomeric α-actin"}}
+  - {field: measure, stated: "cTnT immunostaining", terms: [measure:protein_staining], qualifiers: {protein: "cTnT"}}
+  - field: measure
+    stated: "cross-striation of myofilaments"
+    terms: [measure:sarcomere_organisation]
+    qualifiers: {aspect: "cross-striation", marker: "sarcomeric α-actin and cTnT"}
+  - field: measure
+    stated: "MLC-2a and MLC-2v co-expression"
+    terms: [measure:staining_colocalisation]
+    qualifiers: {protein: "MLC-2a and MLC-2v"}
+  - field: measure
+    stated: "cells positive for sarcomeric α-actin and cTnT"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "sarcomeric α-actin and cTnT"}
+    note: "one percentage printed for both markers; whether it is double-positive cells or either marker is not stated"
+  - {field: measure, stated: "cells positive for MLC-2a", terms: [measure:marker_positive_cells], qualifiers: {marker: "MLC-2a"}}
+  - {field: measure, stated: "cells positive for MLC-2v", terms: [measure:marker_positive_cells], qualifiers: {marker: "MLC-2v"}}
+  - field: measure
+    stated: "spontaneous Ca2+ transients"
+    terms: [measure:calcium_transient_presence]
+  - field: measure
+    stated: "Ca2+ transient frequency"
+    terms: [measure:calcium_transient_frequency]
+    note: "the Fig. 7 legend calls it 'beating frequency' of Ca2+ transients"
+  - field: measure
+    stated: "Ca2+ transient upstroke Vmax"
+    terms: [measure:calcium_transient_rise_rate]
+    qualifiers: {statistic: "maximum"}
+  - field: measure
+    stated: "Ca2+ transient decay rate"
+    terms: [measure:calcium_transient_decay_rate]
+    note: "IonWizard 'decay rate' is not defined in the paper (slope or 1/tau)"

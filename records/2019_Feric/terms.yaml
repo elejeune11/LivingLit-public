@@ -1,0 +1,148 @@
+record: 2019_Feric
+vocabulary_version: 232
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- adopt:
+    field: treatment
+    id: CHEBI:80303
+    label: Pituitary adenylate cyclase-activating peptide-27
+    lookup: Searched pinned ChEBI for "PACAP" (no relevant hit) and "pituitary adenylate cyclase" (80302 is PACAP-38, 80303 is PACAP-27); the paper
+      says PACAP27 is a 27-amino acid peptide.
+    synonyms:
+    - text: PACAP27
+      anchor: activating peptide (PACAP27) induced an increase in contractile force with EC50 of 1.1 nM
+- adopt:
+    field: treatment
+    id: CHEBI:249982
+    label: FPL 64176
+    lookup: Searched pinned ChEBI for "FPL64176" and "FPL 64176"; exact hit.
+    synonyms:
+    - text: FPL64176
+      anchor: Treatment with FPL64176 induced a robust increase in contractile force with EC50 of 502 nM
+- add_synonym:
+    id: measurement_medium:culture_medium
+    text: tissue culture medium
+    anchor: tissue culture medium volume
+- add_synonym:
+    id: measure:contraction_time_to_peak
+    text: time to maximal twitch amplitude
+    anchor: TTPT, time to maximal twitch amplitude
+- add_term:
+    field: measure
+    id: measure:complete_inhibition_concentration
+    label: concentration giving complete inhibition
+    parent: null
+    definition: Concentration of a compound at which a stated response (qualifier response) is completely inhibited.
+    scope: Complete abolition of a response; not half-maximal inhibition (IC50), not half the maximal response (EC50) and not a clinical exposure
+      (effective therapeutic plasma concentration).
+    qualifiers:
+      response:
+        dimension: text
+    dimension: concentration
+- standing_key:
+    measure: measure:complete_inhibition_concentration
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - pacing
+      - temperature
+      - species
+      - treatment
+      - genotype
+      - disease_model
+      - measure.response
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.response
+      may_vary:
+      - cell_line
+      - day_of_measurement
+mappings:
+- field: substrate
+  stated: collagen/Matrigel/fibrin gel
+  terms:
+  - substrate:collagen_type_not_stated
+  - substrate:matrigel
+  - substrate:fibrin_hydrogel
+  note: The paper does not state the collagen type.
+- field: preparation
+  stated: engineered cardiac tissues
+  terms:
+  - preparation:intact_tissue
+  note: Living whole tissues suspended between wires; not a synonym, since the phrase names the construct and not its state.
+- field: preparation
+  stated: fixed in 10% neutral buffered formalin
+  terms:
+  - preparation:fixed
+  qualifiers:
+    fixative: 10% neutral buffered formalin
+- field: measure
+  stated: active force (Tpeak) normalized to cross-sectional area
+  terms:
+  - measure:twitch_stress
+  note: The rest-potentiated group shares this wording; its rest is in the pacing qualifiers.
+- field: measure
+  stated: capture of field stimulation
+  terms:
+  - measure:pacing_entrainment
+- field: measure
+  stated: EC50 of contractile force
+  terms:
+  - measure:ec50
+  qualifiers:
+    response: contractile force
+- field: measure
+  stated: IC50 of contractile force
+  terms:
+  - measure:ic50
+  qualifiers:
+    response: contractile force
+- field: measure
+  stated: effective plasma concentration
+  terms:
+  - measure:effective_therapeutic_plasma_concentration
+  note: Table 1 column heading; the paper does not say total or free.
+- field: measure
+  stated: concentration giving complete inhibition of contraction
+  terms:
+  - measure:complete_inhibition_concentration
+  qualifiers:
+    response: contraction
+- field: measure
+  stated: time to maximal twitch amplitude (TTPT)
+  terms:
+  - measure:contraction_time_to_peak
+- field: measure
+  stated: relaxation time from maximal twitch amplitude to 90% of twitch amplitude (RT90)
+  terms:
+  - measure:relaxation_time
+  qualifiers:
+    level: 90%
+- field: measure
+  stated: twitch width at 50% twitch amplitude (TW50)
+  terms:
+  - measure:twitch_width_at_level
+  qualifiers:
+    level: 50%
+- field: measure
+  stated: maximal rate of contraction (+dT/dt)
+  terms:
+  - measure:max_force_rise_rate
+  note: Printed in µN/s, so force per time and not stress per time.
+- field: measure
+  stated: maximal rate of relaxation (-dT/dt)
+  terms:
+  - measure:max_force_decay_rate
+  note: Printed in µN/s, so force per time and not stress per time.
+- field: measure
+  stated: ectopic activity
+  terms:
+  - measure:arrhythmic_event
+  qualifiers:
+    event: ectopic activity

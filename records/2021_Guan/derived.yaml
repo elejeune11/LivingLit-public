@@ -1,0 +1,261 @@
+record: 2021_Guan
+formula_library_version: 83
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+
+  # ---- Fig. 2: protein species, a Venn diagram of two sets ----
+  F2_shared.shared_percent:
+    item: F2_shared
+    measure: number of shared protein species
+    formula: "p = s/m"
+    anchor: {quote: "approximately 80% of the total protein species in Myo-Gel", where: "Section 3.2"}
+    library: {formula: ratio_def, vars: {r: p, a: s, b: m}}
+    inputs:
+      s: {value: F2_shared.values.shared, kind: constant}
+      m: {value: F2_species_counts.values.myogel_species, kind: constant}
+    output: F2_shared.values.shared_percent
+    note: "printed as 'approximately 80%'; the counts give 858/1065"
+
+  F2_species_counts.spgel_total:
+    item: F2_species_counts
+    group: spgel
+    measure: number of protein species identified
+    formula: "t = s + u"
+    anchor: {quote: "we found 623 other tissue-specific protein species in the Sp-Gel", where: "Discussion"}
+    library: {formula: sum_of_parts, vars: {t: t, a: s, b: u}}
+    inputs:
+      s: {value: F2_shared.values.shared, kind: constant}
+      u: {value: F2_spgel_specific.values.spgel_specific, kind: constant}
+    output: F2_species_counts.values.spgel_species
+    note: "the Venn diagram (Fig. 2B) splits each set into shared and specific species; 'other' names the split"
+
+  F2_species_counts.myogel_total:
+    item: F2_species_counts
+    group: myogel
+    measure: number of protein species identified
+    formula: "t = s + u"
+    anchor: {quote: "Sp-Gel and Myo-Gel shared 858 protein species", where: "Section 3.2"}
+    library: {formula: sum_of_parts, vars: {t: t, a: s, b: u}}
+    inputs:
+      s: {value: F2_shared.values.shared, kind: constant}
+      u: {value: F2_myogel_specific.values.myogel_specific, kind: constant}
+    output: F2_species_counts.values.myogel_species
+    note: "the Venn diagram (Fig. 2B) prints 207 as the Myo-Gel-specific part"
+
+  # ---- Fig. 7B: LVEF decrease of PBS against sham ----
+  F7B_ef_pbs_vs_sham.lvef_decrease:
+    item: F7B_ef_pbs_vs_sham
+    measure: left ventricular ejection fraction (LVEF)
+    formula: "d = x0 - x"
+    anchor: {quote: "showed a 33.67 ± 1.69% decrease in LVEF compared to the sham group", where: "Section 3.6"}
+    library: {formula: difference_from_reference, vars: {d: d, x: x0, x0: x}}
+    inputs:
+      x0: {value: F7B_ef_pbs_vs_sham.values.lvef_sham, part: mean, kind: per sample}
+      x: {value: F7B_ef_pbs_vs_sham.values.lvef_pbs, part: mean, kind: per sample}
+    output: F7B_ef_pbs_vs_sham.values.lvef_decrease
+    alternatives:
+      - {label: "relative decrease (percent of the sham LVEF)", formula: "d = (x0 - x)/x0"}
+    note: "a decrease 'compared to the sham group' between different mice; the paper prints an SD (1.69) for it that is smaller than either group's SD, and says not how it was formed"
+
+  # ---- Fig. 7B: echocardiographic LVEF and LVFS ----
+  F7B_ef_pbs_vs_sham.lvef_pbs: &lvef
+    item: F7B_ef_pbs_vs_sham
+    group: pbs
+    measure: left ventricular ejection fraction (LVEF)
+    formula: not stated
+    anchor: &a_echo {quote: "were calculated using two-dimensional and M-mode images", where: "Section 2.17"}
+    no_formula: "the Methods name the images (two-dimensional and M-mode) but no formula; neither the diameters nor a volume method is given"
+    inputs:
+      dd: {not_stated: true, kind: per sample}
+      ds: {not_stated: true, kind: per sample}
+    output: F7B_ef_pbs_vs_sham.values.lvef_pbs
+    alternatives:
+      - {label: "cube method (ejection_fraction_cube)", formula: "EF = (dd**3 - ds**3)/dd**3"}
+      - {label: "Teichholz volumes (not in the library)", note: "V = 7*d**3/(2.4 + d), d in cm"}
+
+  F7B_ef_pbs_vs_sham.lvef_sham:
+    <<: *lvef
+    group: sham
+    output: F7B_ef_pbs_vs_sham.values.lvef_sham
+
+  F7B_ef_spgel_vs_pbs.lvef_spgel:
+    <<: *lvef
+    item: F7B_ef_spgel_vs_pbs
+    group: spgel
+    output: F7B_ef_spgel_vs_pbs.values.lvef_spgel
+
+  F7B_ef_cells_vs_pbs.lvef_cells:
+    <<: *lvef
+    item: F7B_ef_cells_vs_pbs
+    group: cells
+    output: F7B_ef_cells_vs_pbs.values.lvef_cells
+
+  F7B_ef_gelcells_vs_pbs.lvef_gelcells:
+    <<: *lvef
+    item: F7B_ef_gelcells_vs_pbs
+    group: gelcells
+    output: F7B_ef_gelcells_vs_pbs.values.lvef_gelcells
+
+  F7B_fs_pbs_vs_sham.lvfs:
+    item: F7B_fs_pbs_vs_sham
+    measure: left ventricular fractional shortening (LVFS)
+    formula: not stated
+    anchor: *a_echo
+    no_formula: "fractional shortening is named, but the Methods give no formula and no LVFS value is printed"
+    inputs:
+      dd: {not_stated: true, kind: per sample}
+      ds: {not_stated: true, kind: per sample}
+    alternatives:
+      - {label: "fractional shortening as the relative decrease of the diameter (relative_decrease)", formula: "FS = (dd - ds)/dd"}
+
+  # ---- Fig. 7D: infarct size ----
+  F7D_spgel_vs_pbs.infarct_spgel: &infarct
+    item: F7D_spgel_vs_pbs
+    group: spgel
+    measure: infarct size
+    formula: not stated
+    anchor: &a_inf {quote: "staining were performed to analyze the infarct size of the infarct zone", where: "Section 2.18"}
+    no_formula: "infarct size in % is stated only as analysed on Masson's trichrome sections; neither an area nor a midline-length method is given"
+    inputs:
+      infarct: {not_stated: true, kind: per sample}
+      lv: {not_stated: true, kind: per sample}
+    output: F7D_spgel_vs_pbs.values.infarct_spgel
+    alternatives:
+      - {label: "fibrotic area over left-ventricular area (ratio_def)", formula: "s = a/b"}
+      - {label: "fibrotic midline length over LV midline circumference (ratio_def)", formula: "s = a/b"}
+
+  F7D_spgel_vs_pbs.infarct_pbs:
+    <<: *infarct
+    group: pbs
+    output: F7D_spgel_vs_pbs.values.infarct_pbs
+
+  F7D_cells_vs_pbs.infarct_cells:
+    <<: *infarct
+    item: F7D_cells_vs_pbs
+    group: cells
+    output: F7D_cells_vs_pbs.values.infarct_cells
+
+  F7D_gelcells_vs_pbs.infarct_gelcells:
+    <<: *infarct
+    item: F7D_gelcells_vs_pbs
+    group: gelcells
+    output: F7D_gelcells_vs_pbs.values.infarct_gelcells
+
+  # ---- fold ratios printed in the text, inputs not printed ----
+  F1H_modulus_ratio.ratio:
+    item: F1H_modulus_ratio
+    group: spgel
+    measure: ratio of storage modulus to loss modulus after gelation
+    formula: "r = G1/G2"
+    anchor: {quote: "was 10-fold greater than the loss modulus", where: "Section 3.1"}
+    library: {formula: ratio_def, vars: {r: r, a: G1, b: G2}}
+    inputs:
+      G1: {not_stated: true, kind: not stated, note: "storage modulus G′ after gelation, plotted in Fig. 1H, not printed"}
+      G2: {not_stated: true, kind: not stated, note: "loss modulus G″ after gelation, plotted in Fig. 1H, not printed"}
+    output: F1H_modulus_ratio.values.ratio
+
+  F6F_d3.ratio_d3:
+    item: F6F_d3
+    measure: total radiant efficiency
+    formula: "r = a/b"
+    anchor: {quote: "fluorescence intensity of the cells-SpGel group was 6 times higher than that of the cell-only group", where: "Section 3.5"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "cells-SpGel radiant efficiency, plotted in Fig. 6F, not printed or read"}
+      b: {not_stated: true, kind: per sample, note: "cell-only radiant efficiency, plotted in Fig. 6F, not printed or read"}
+    output: F6F_d3.values.ratio_d3
+    aggregation: not stated
+
+  F6G_d1.ratio_d1:
+    item: F6G_d1
+    measure: engrafted cell density
+    formula: "r = a/b"
+    anchor: &a_f6g {quote: "approximately 7-fold and 3-fold higher than that of PBS-iECs/iCMs", where: "Section 3.5"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "SpGel engrafted cell density on day 1, plotted in Fig. 6G, not printed or read"}
+      b: {not_stated: true, kind: per sample, note: "PBS engrafted cell density on day 1, plotted in Fig. 6G, not printed or read"}
+    output: F6G_d1.values.ratio_d1
+    aggregation: not stated
+
+  F6G_d7.ratio_d7:
+    item: F6G_d7
+    measure: engrafted cell density
+    formula: "r = a/b"
+    anchor: *a_f6g
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "SpGel engrafted cell density on day 7, plotted in Fig. 6G, not printed or read"}
+      b: {not_stated: true, kind: per sample, note: "PBS engrafted cell density on day 7, plotted in Fig. 6G, not printed or read"}
+    output: F6G_d7.values.ratio_d7
+    aggregation: not stated
+
+  # ---- Fig. S3: percent of SpGel remaining ----
+  S3_remaining.remaining:
+    item: S3_remaining
+    group: spgel
+    measure: percent of SpGel remaining
+    formula: "p = w/w0"
+    anchor: {quote: "Percent of SpGel remaining was estimated", where: "Supplementary methods, Biodegradation of SpGel in vivo", file: mmc1.docx}
+    library: {formula: ratio_def, vars: {r: p, a: w, b: w0}}
+    inputs:
+      w: {not_stated: true, kind: per sample, note: "weight of the excised sample on day 14"}
+      w0: {not_stated: true, kind: per sample, note: "weight at implantation ('SpGel was weighed and implanted subcutaneously')"}
+    output: S3_remaining.values.remaining
+    aggregation: not stated
+
+  # ---- Fig. S5: qPCR by 2^-ΔΔCt (no values printed) ----
+  S5i_OCT4.rel_expr: &ddct
+    item: S5i_OCT4
+    measure: relative mRNA expression of OCT4
+    formula: "r = 2^(-ddct)"
+    anchor: &a_ddct {quote: "all data were analyzed using the 2−ΔΔCt method", where: "Supplementary methods, qPCR", file: mmc1.docx}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample, note: "ΔΔCt against GAPDH and the iPSC calibrator; no Ct values printed"}
+    aggregation: not stated
+    note: "relative expression is plotted in Fig. S5 only; no value is printed, so there is no output to rebuild"
+
+  S5i_CD144.rel_expr: {<<: *ddct, item: S5i_CD144, measure: relative mRNA expression of CD144}
+  S5i_CD31.rel_expr: {<<: *ddct, item: S5i_CD31, measure: relative mRNA expression of CD31}
+  S5i_vWF.rel_expr: {<<: *ddct, item: S5i_vWF, measure: relative mRNA expression of vWF}
+  S5i_CDH5.rel_expr: {<<: *ddct, item: S5i_CDH5, measure: relative mRNA expression of CDH5}
+  S5ii_OCT4.rel_expr: {<<: *ddct, item: S5ii_OCT4, measure: relative mRNA expression of OCT4}
+  S5ii_MYL3.rel_expr: {<<: *ddct, item: S5ii_MYL3, measure: relative mRNA expression of MYL3}
+  S5ii_SLC8A1.rel_expr: {<<: *ddct, item: S5ii_SLC8A1, measure: relative mRNA expression of SLC8A1}
+  S5ii_TNNT2.rel_expr: {<<: *ddct, item: S5ii_TNNT2, measure: relative mRNA expression of TNNT2}
+
+assumptions:
+  S5i_OCT4.rel_expr: &ddct_ass
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  S5i_CD144.rel_expr: *ddct_ass
+  S5i_CD31.rel_expr: *ddct_ass
+  S5i_vWF.rel_expr: *ddct_ass
+  S5i_CDH5.rel_expr: *ddct_ass
+  S5ii_OCT4.rel_expr: *ddct_ass
+  S5ii_MYL3.rel_expr: *ddct_ass
+  S5ii_SLC8A1.rel_expr: *ddct_ass
+  S5ii_TNNT2.rel_expr: *ddct_ass
+
+bounds:
+  - {item: F2_shared, value: F2_shared.values.shared_percent, formula: fraction_bounds}
+  - {item: S3_remaining, value: S3_remaining.values.remaining, formula: fraction_bounds}
+  - {item: F3C_cd31_cd144, value: F3C_cd31_cd144.values.ipsc_text, formula: fraction_bounds}
+  - {item: F3C_cd31_cd144, value: F3C_cd31_cd144.values.iec_text, formula: fraction_bounds}
+  - {item: F3C_cd31_cd144, value: F3C_cd31_cd144.values.ipsc_figure, formula: fraction_bounds}
+  - {item: F3C_cd31_cd144, value: F3C_cd31_cd144.values.iec_figure, formula: fraction_bounds}
+  - {item: F7B_ef_pbs_vs_sham, value: F7B_ef_pbs_vs_sham.values.lvef_pbs, formula: fraction_bounds}
+  - {item: F7B_ef_pbs_vs_sham, value: F7B_ef_pbs_vs_sham.values.lvef_sham, formula: fraction_bounds}
+  - {item: F7B_ef_spgel_vs_pbs, value: F7B_ef_spgel_vs_pbs.values.lvef_spgel, formula: fraction_bounds}
+  - {item: F7B_ef_cells_vs_pbs, value: F7B_ef_cells_vs_pbs.values.lvef_cells, formula: fraction_bounds}
+  - {item: F7B_ef_gelcells_vs_pbs, value: F7B_ef_gelcells_vs_pbs.values.lvef_gelcells, formula: fraction_bounds}
+  - {item: F7D_spgel_vs_pbs, value: F7D_spgel_vs_pbs.values.infarct_spgel, formula: fraction_bounds}
+  - {item: F7D_spgel_vs_pbs, value: F7D_spgel_vs_pbs.values.infarct_pbs, formula: fraction_bounds}
+  - {item: F7D_cells_vs_pbs, value: F7D_cells_vs_pbs.values.infarct_cells, formula: fraction_bounds}
+  - {item: F7D_gelcells_vs_pbs, value: F7D_gelcells_vs_pbs.values.infarct_gelcells, formula: fraction_bounds}
+
+proposals: []

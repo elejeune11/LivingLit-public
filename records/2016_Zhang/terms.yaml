@@ -1,0 +1,235 @@
+record: 2016_Zhang
+vocabulary_version: 148
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- substrate
+- add_synonym:
+    id: substrate:alginate_hydrogel
+    text: alginate
+    anchor: consisted of a mixture of alginate (Sigma-Aldrich), gelatin methacryloyl (GelMA)
+# ---------------------------------------------------------------- platform
+- add_term:
+    field: platform
+    id: platform:bioprinted_microfibrous_scaffold
+    label: bioprinted microfibrous scaffold
+    parent: null
+    definition: A multi-layer lattice of hydrogel microfibres extruded by a bioprinter, either cell-laden or seeded with cells afterwards, whose unit-grid geometry is a qualifier.
+    scope: A printed lattice of microfibres used as a scaffold (cell-free, cell-laden or seeded); not an electrospun or pull-spun fibrous scaffold, not a seeded scaffold whose format is not stated (cell-seeded biomaterial scaffold), and not a solid tissue shaped by printing a cell bioink (bioprinted tissue, under 3D engineered tissue).
+    qualifiers:
+      unit grid: {dimension: text}
+      perfusion: {dimension: text}
+      housing: {dimension: text}
+# ---------------------------------------------------------------- cm_medium
+- add_term:
+    field: cm_medium
+    id: cm_medium:egm
+    label: endothelial growth medium (EGM)
+    parent: null
+    definition: Lonza's endothelial growth medium, named EGM by the source without a version number.
+    scope: EGM without a version; the EGM-2 formulation is its own term (EGM-2), and a 1:1 mixture with another basal medium maps to both, with the ratio in the qualifier mixing_ratio.
+    synonyms:
+    - text: EGM
+      anchor: cultured in endothelial growth medium (EGM, Lonza)
+    qualifiers:
+      mixing_ratio: {dimension: text}
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:printability
+    label: printability
+    parent: null
+    dimension: categorical
+    definition: Whether a bioink of a stated composition can be extruded into continuous filaments that keep their shape, judged by eye.
+    scope: Whether an ink prints; not its viscosity (ink viscosity), not the width of a printed filament (printed filament width) and not agreement with a template image (fabrication fidelity).
+- add_term:
+    field: measure
+    id: measure:fiber_spacing
+    label: spacing between scaffold fibres
+    parent: null
+    dimension: length
+    definition: Distance between neighbouring parallel fibres of a printed or fibrous scaffold, along a stated direction (qualifier direction).
+    scope: The gap or pitch between fibres; not the fibres' own diameter (fiber diameter), not the pores within a fibre's material (pore size) and not the period of a surface relief (topographic feature wavelength).
+    qualifiers:
+      direction: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:endothelialization
+    label: endothelialization
+    parent: null
+    dimension: categorical
+    definition: How fully endothelial cells cover the surfaces of a scaffold or construct, judged from images.
+    scope: An endothelial covering of scaffold surfaces; not connected endothelial networks inside a construct (endothelial network formation), not lumens (lumen formation) and not tubes formed on a gel (tube formation).
+- add_term:
+    field: measure
+    id: measure:endothelial_coverage
+    label: endothelial area coverage of a scaffold
+    parent: measure:endothelialization
+    dimension: dimensionless
+    definition: Share of the surface area of a scaffold or hydrogel occupied by endothelial cells, measured from fluorescence images.
+    scope: A measured area share; endothelialization judged by eye stays on the parent.
+- add_term:
+    field: measure
+    id: measure:stained_area_coverage
+    label: stained area coverage of the image
+    parent: null
+    dimension: dimensionless
+    definition: Share of the area of fluorescence images covered by immunostaining for a stated protein (qualifier protein).
+    scope: Stained area over the whole imaged area; not over another labelled area (stained area ratio), not per nucleus (stained area per nucleus), not a lipid stain (lipid-stained area fraction) and not a component's share of a tissue section (tissue area fraction).
+    qualifiers:
+      protein: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:beating_slowdown_time
+    label: time to slowing of spontaneous beating
+    parent: null
+    dimension: time
+    definition: Time after which the spontaneous beating of cells or tissues markedly slows, counted from a stated reference event (qualifier reference).
+    scope: When beating slows; not when it stops (time to cessation of beating), not when it starts (onset of spontaneous beating) and not the beat rate itself (contraction frequency).
+    qualifiers:
+      reference: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:dead_cells_per_area
+    label: dead cells per area
+    parent: measure:cell_death
+    dimension: number_per_area
+    definition: Number of dead cells per unit area of a sample, counted in live/dead-stained images.
+    scope: A count of dead cells per area; a share of dead cells among all cells stays on cell death, and a ratio of dead to live stain is dead-to-live ratio.
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:printability
+    value: {must_match: [substrate], may_vary: [platform]}
+    direction: {must_match: [contrast], may_vary: [platform]}
+- standing_key:
+    measure: measure:fiber_spacing
+    value: {must_match: [platform@1, substrate, measure.direction], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.direction], may_vary: [cell_line]}
+- standing_key:
+    measure: measure:endothelialization
+    value: {must_match: [platform@1, endothelial_cell, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:endothelial_coverage
+    value: {must_match: [platform@1, endothelial_cell, day_of_measurement, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:stained_area_coverage
+    value: {must_match: [platform@1, preparation, measure.protein, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.protein], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:beating_slowdown_time
+    value: {must_match: [platform@1, pacing, measure.reference, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing, measure.reference], may_vary: [cell_line]}
+- standing_key:
+    measure: measure:dead_cells_per_area
+    value: {must_match: [platform@1, cm_medium, incubator_atmosphere, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- platform
+- field: platform
+  stated: bioprinted scaffold + microfluidic bioreactor
+  terms: [platform:bioprinted_microfibrous_scaffold]
+  qualifiers: {housing: microfluidic bioreactor}
+  note: The same printed microfibre lattice housed in a two-layer microfluidic bioreactor (Fig. 6); the bioreactor is a housing qualifier, perfusion rate stays in the record's perfusion qualifier.
+# ---------------------------------------------------------------- cm_medium
+- field: cm_medium
+  stated: 1:1 mixture of EGM and DMEM
+  terms: [cm_medium:egm, cm_medium:dmem]
+  qualifiers: {mixing_ratio: '1:1'}
+- field: cm_medium
+  stated: 1:1 mixture of EGM and RPMI/B27
+  terms: [cm_medium:egm, cm_medium:rpmi_1640]
+  qualifiers: {mixing_ratio: '1:1'}
+  split:
+  - {words: B27, field: supplements}
+  note: B27 is a supplement added to RPMI; supplements is not stated for this unit.
+# ---------------------------------------------------------------- cell_types
+- field: cell_types
+  stated: neonatal rat cardiomyocytes
+  terms: [CL:0000746]
+  split:
+  - {words: rat, field: species}
+  - {words: neonatal, field: donor_age}
+  note: Species (rat) and donor age (2-day-old) are already in their own fields and agree. CL:0002495 (fetal cardiomyocyte, CL synonym "neonatal cardiomyocyte") was considered but its label contradicts a 2-day-old donor; age is donor_age's job.
+- field: cell_types
+  stated: neonatal rat cardiomyocytes + HUVECs
+  terms: [CL:0000746, CL:0002618]
+  split:
+  - {words: rat, field: species}
+  - {words: neonatal, field: donor_age}
+# ---------------------------------------------------------------- time_point (quantity; words only are flagged)
+- field: time_point
+  stated: immediately after bioprinting
+  flag: {kind: not a context, note: 'A processing stage of the cell-free fibre in words, not a time with a unit or the state baseline; time_point cannot hold it. The as-printed vs swollen groups could carry the stage in other_conditions.'}
+- field: time_point
+  stated: after complete swelling
+  flag: {kind: not a context, note: 'A processing stage (swelling in PBS) in words, not a time with a unit; time_point cannot hold it.'}
+- field: time_point
+  stated: before alginate release
+  flag: {kind: not a context, note: 'A material stage (before alginate leaching) in words, not a time with a unit; time_point cannot hold it.'}
+- field: time_point
+  stated: after alginate leach
+  flag: {kind: not a context, note: 'A material stage (after alginate leaching, about 5-10 days per the text) in words, not a time with a unit; time_point cannot hold it.'}
+- field: time_point
+  stated: immediately post seeding
+  flag: {kind: not a context, note: 'Words, not a time with a unit; if a number is wanted the reader could write a time after seeding, otherwise other_conditions.'}
+- field: time_point
+  stated: first few days
+  flag: {kind: placeholder, note: 'A vague span with no number ("robust during the first few days"); not one time point.'}
+- field: time_point
+  stated: all time points tested
+  flag: {kind: several conditions, note: 'Names every time point of the experiment at once; the days are not listed in the value.'}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: microfiber spacing in x direction
+  terms: [measure:fiber_spacing]
+  qualifiers: {direction: x}
+- field: measure
+  stated: microfiber spacing in y direction
+  terms: [measure:fiber_spacing]
+  qualifiers: {direction: y}
+- field: measure
+  stated: microfiber diameter
+  terms: [measure:fiber_diameter]
+- field: measure
+  stated: HUVEC hydrogel area occupation
+  terms: [measure:endothelial_coverage]
+- field: measure
+  stated: density of adhered cardiomyocytes
+  terms: [measure:adherent_cells_per_area]
+  note: Cells per mm2 of the microfibrous scaffold immediately after seeding; the term's scope says flat substrate, the closest existing attachment-per-area measure.
+- field: measure
+  stated: connexin-43 area coverage
+  terms: [measure:stained_area_coverage]
+  qualifiers: {protein: connexin-43}
+- field: measure
+  stated: cardiomyocyte alignment angle
+  terms: [measure:orientation_distribution]
+  qualifiers: {structure: cardiomyocytes}
+  note: Angles of individual cells to the long axis of the grid; values are bounds of the distribution (all < 40 deg, most within 20 deg), not a mean angle.
+- field: measure
+  stated: time to onset of spontaneous beating
+  terms: [measure:beating_onset_time]
+  qualifiers: {reference: start of culture}
+- field: measure
+  stated: time of beating slow-down
+  terms: [measure:beating_slowdown_time]
+  qualifiers: {reference: start of culture}
+- field: measure
+  stated: duration of spontaneous beating
+  terms: [measure:beating_cessation_time]
+  qualifiers: {reference: start of culture}
+  note: '"continued beating until Days 15-22", "for up to 28 days": the day beating stopped, counted in days of culture.'
+- field: measure
+  stated: number of dead cells per mm2
+  terms: [measure:dead_cells_per_area]
+- field: measure
+  stated: relative beating rate
+  terms: [measure:contraction_frequency]
+  qualifiers: {expressed_as: '% of baseline'}
+- field: measure
+  stated: secreted vWF level
+  terms: [measure:secreted_protein_level]
+  qualifiers: {protein: vWF, expressed_as: '% of baseline'}

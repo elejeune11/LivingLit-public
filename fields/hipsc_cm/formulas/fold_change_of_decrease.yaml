@@ -1,0 +1,33 @@
+# Written by code from changes.yaml (version 72); never edited.
+formula: fold_change_of_decrease
+kind: derived
+statement: 'A decrease reported as a signed (negative) fold change is minus the reciprocal of the ratio: fc = -1/r for a ratio
+  r below 1.'
+equations:
+- fc = -1/r
+variables:
+  fc: dimensionless
+  r: dimensionless
+  q: dimensionless
+assumes:
+- fc = -q
+uses:
+- formula: reciprocal_def
+  subs:
+    r: q
+    b: r
+does_not_apply: a fold change printed as the ratio itself (below 1), as a relative change r - 1, or as a log ratio
+tests:
+- given:
+    r: 0.5
+  expect:
+    fc: -2.0
+    q: 2.0
+- given:
+    r: 0.8
+  expect:
+    fc: -1.25
+    q: 1.25
+- given:
+    r: 0.5
+  does_not_apply: relative change r - 1 = -0.5 is not the signed fold change -2

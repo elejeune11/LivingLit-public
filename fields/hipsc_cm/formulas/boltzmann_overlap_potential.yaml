@@ -1,0 +1,52 @@
+# Written by code from changes.yaml (version 50); never edited.
+formula: boltzmann_overlap_potential
+kind: derived
+statement: The potential at which a Boltzmann activation curve (Va, ka) and a Boltzmann steady-state inactivation curve (Vi,
+  ki) are equal is Vo = (ki*Va + ka*Vi)/(ka + ki).
+equations:
+- Vo = (ki*Va + ka*Vi)/(ka + ki)
+variables:
+  Vo: voltage
+  Va: voltage
+  Vi: voltage
+  ka: voltage
+  ki: voltage
+  m: dimensionless
+  h: dimensionless
+assumes:
+- m = h
+uses:
+- formula: boltzmann_activation
+  subs:
+    m: m
+    V: Vo
+    Vh: Va
+    k: ka
+- formula: boltzmann_inactivation
+  subs:
+    h: h
+    V: Vo
+    Vh: Vi
+    k: ki
+does_not_apply: the peak of the window current (product m*h), which differs from the crossing point when ka and ki differ
+tests:
+- given:
+    Va: -34.6
+    Vi: -89.8
+    ka: 5.8
+    ki: 6.1
+  expect:
+    Vo: -61.504201680672
+- given:
+    Va: -42.4
+    Vi: -61.4
+    ka: 1.8
+    ki: 7.6
+  expect:
+    Vo: -46.0382978723404
+- given:
+    Va: -34.6
+    Vi: -89.8
+    ka: 5.8
+    ki: 6.1
+  does_not_apply: 'midpoint of the half-maximal voltages: -62.2, not -61.50'

@@ -1,0 +1,320 @@
+record: 2019_Yu
+vocabulary_version: 195
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context
+- add_term:
+    field: platform
+    id: platform:light_projection_bioprinted_construct
+    label: light-projection bioprinted construct
+    parent: platform:engineered_3d
+    definition: A three-dimensional construct photopolymerised from a bioink by projecting a digital light pattern (DLP-based, scanningless
+      printing), its exposure time and printed pattern in qualifiers.
+    scope: A construct shaped by projecting light patterns into a photocrosslinkable bioink; an extruded construct is bioprinted tissue, a
+      laser-written fibre patch is laser-printed photocured hydrogel fibre patch, and a gel cast in a mould, between pillars or wires, on a
+      strip or in a ring goes to that term.
+    qualifiers:
+      exposure_time: {dimension: time}
+      pattern: {dimension: text}
+- add_term:
+    field: substrate
+    id: substrate:liver_ecm_hydrogel
+    label: decellularized liver ECM hydrogel
+    parent: substrate:hydrogel
+    definition: A hydrogel made by solubilizing the extracellular matrix of decellularized liver tissue, in which cells are embedded.
+    scope: A gel made from solubilized decellularized liver matrix (source species and crosslinkers are qualifiers); a gel from heart matrix
+      is decellularized cardiac ECM hydrogel, and fibrin, Matrigel, Geltrex, collagen, GelMA and synthetic gels go to their own terms.
+    qualifiers:
+      source: {dimension: text}
+- add_term:
+    field: preparation
+    id: preparation:lyophilized_sample
+    label: lyophilized sample
+    parent: null
+    definition: A tissue or matrix sample frozen and freeze-dried (lyophilized) before it is digested or assayed.
+    scope: A freeze-dried biological sample, used for biochemical content assays; a cell-free material dried for conductivity or electron
+      microscopy is dried material sample, and whether cells were removed first is the separate term decellularized tissue.
+    synonyms:
+    - text: lyophilized
+      anchor: Decellularized tissue samples as well as their respective native tissue controls were frozen and lyophilized for 48 h
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:ringer_solution
+    label: Ringer's solution
+    parent: null
+    definition: A physiological salt solution (Ringer's) used as the bath during a measurement.
+    scope: Ringer's salt solution as the bath; Tyrode's, Krebs, HBSS, PBS, an extracellular solution or a saline of unstated composition go
+      to their own terms.
+    synonyms:
+    - text: Ringer's buffer solution
+      anchor: were immersed into Ringer's buffer solution at 37 °C
+    - text: Ringer's physiological solution
+      anchor: samples were immersed in Ringer's physiological solution at 37 °C
+- add_term:
+    field: cm_medium
+    id: cm_medium:hepatocyte_maintenance_medium
+    label: hepatocyte maintenance medium
+    parent: null
+    definition: The maintenance medium for purchased hiPSC-derived hepatocytes, named only as hepatocyte maintenance medium.
+    scope: A medium for hepatocytes named as their maintenance medium; a cardiomyocyte supplier's maintenance medium is hiPSC-CM supplier's
+      maintenance medium, and a named base medium (RPMI 1640, DMEM, William's E) goes to that term.
+    synonyms:
+    - text: hepatocyte maintenance medium
+      anchor: Meanwhile, hepatocyte maintenance medium was used to culture the liver tissue constructs
+- add_synonym:
+    id: CL:0000182
+    text: hiPSC-Heps
+    anchor: hiPSC-hepatocytes (hiPSC-Heps)
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:tissue_dna_content
+    text: residual dsDNA content
+    anchor: Residual dsDNA content quantification
+- add_qualifier:
+    id: measure:printed_filament_width
+    name: feature
+    dimension: text
+- add_qualifier:
+    id: measure:qualitative_cell_alignment
+    name: reference_axis
+    dimension: text
+- add_qualifier:
+    id: measure:beating_synchrony
+    name: region
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:atp_content
+    label: ATP content
+    parent: null
+    dimension: amount
+    definition: Amount of ATP in a cell or construct sample, by a luciferase luminescence assay read against an ATP standard, used as a
+      proxy for viable, metabolically active cells.
+    scope: ATP present in a sample at one time; the rate of ATP production from oxygen consumption is ATP production, reduction of a
+      resazurin reagent is metabolic activity, dye-reduction viability is metabolic viability, and live/dead fractions are cell viability.
+- add_term:
+    field: measure
+    id: measure:qualitative_cell_packing
+    label: qualitative cell packing
+    parent: null
+    dimension: categorical
+    definition: How densely cells are packed in a stated region of a culture or construct (qualifier region), judged from images without
+      counting.
+    scope: Packing judged by eye; counted cells per area are cells per tissue area or cells per culture area, cell alignment is qualitative
+      cell alignment, and multicellular clumps are cell aggregation.
+    qualifiers:
+      region: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:cell_aggregation
+    label: cell aggregation
+    parent: null
+    dimension: categorical
+    definition: Whether and how far cells inside a construct or culture gather into clusters, aggregates or spheroids, judged from images,
+      a stated feature (qualifier feature) such as cluster size.
+    scope: Clumping of cells within a construct judged by eye; a measured diameter of suspension aggregates is cell aggregate diameter, of
+      small dissociated clusters cell cluster diameter, and packing without clumps is qualitative cell packing.
+    qualifiers:
+      feature: {dimension: text}
+- standing_key:
+    measure: measure:atp_content
+    value:
+      must_match: [platform@1, cell_types, day_of_measurement, seeding_density, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:qualitative_cell_packing
+    value:
+      must_match: [platform@1, cell_types, measure.region, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.region]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cell_aggregation
+    value:
+      must_match: [platform@1, cell_types, measure.feature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.feature]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: donor_age
+  stated: three-month-old
+  flag:
+    kind: not a context
+    note: A donor age the quantity parser cannot read in this hyphenated adjective form ('three months' or '3 months' parse); please
+      re-record the value as printed in a parseable form, e.g. 'three months' (anchor 'three-month-old healthy Yorkshire pigs'). No other
+      flag kind fits; this is a parsing request, not a doubt about the context.
+- field: platform
+  stated: 3D bioprinted construct
+  terms: [platform:light_projection_bioprinted_construct]
+  note: The paper prints with a custom DLP-based scanningless bioprinter. The same wording is used for acellular constructs (Fig. 3, 4;
+    cell_types not applicable) and cell-laden ones (Fig. 5, 6); identical text is mapped once.
+- field: substrate
+  stated: HdECM bioink
+  terms: [substrate:cardiac_ecm_hydrogel, substrate:gelma_hydrogel]
+  qualifiers:
+    source: porcine left ventricle
+  note: HdECM bioink is pepsin-solubilized porcine heart dECM mixed 1:1 with GelMA and photocrosslinked with LAP (other_conditions).
+- field: substrate
+  stated: LdECM bioink
+  terms: [substrate:liver_ecm_hydrogel, substrate:gelma_hydrogel]
+  qualifiers:
+    source: porcine liver
+- field: substrate
+  stated: collagen I bioink
+  terms: [substrate:collagen_hydrogel, substrate:gelma_hydrogel]
+  note: Collagen I replaces the dECM in the GelMA bioink.
+- field: substrate
+  stated: without dECM or collagen I
+  flag:
+    kind: not a context
+    note: Names what the 2D controls lacked, not what they were cultured on; please record the substrate the paper states for the 2D
+      controls (or not stated).
+- field: supplements
+  stated: ROCK inhibitor + fetal bovine serum
+  terms: [CHEBI:50925, supplements:fetal_bovine_serum]
+  no_ontology_term: an unnamed ROCK (Rho-associated kinase) inhibitor; ChEBI has no class for it, so the nearest broader class EC 2.7.11.1
+    inhibitor is used
+  note: Searched ChEBI for 'ROCK inhibitor', 'Rho-associated kinase inhibitor' and 'Rho kinase inhibitor' (no hits).
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: collagen content
+  terms: [measure:ecm_component_content]
+  qualifiers:
+    component: collagen
+- field: measure
+  stated: glycosaminoglycan content
+  terms: [measure:ecm_component_content]
+  qualifiers:
+    component: glycosaminoglycan
+- field: measure
+  stated: removal of cellular content and preservation of microarchitecture (H&E)
+  terms: [measure:histological_organisation]
+  qualifiers:
+    feature: removal of cellular content and preservation of microarchitecture (H&E)
+- field: measure
+  stated: ECM constituent staining (collagen I, collagen IV, fibronectin, laminin)
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: collagen I, collagen IV, fibronectin, laminin
+  note: One panel finding; the four proteins are kept together as the protein qualifier.
+- field: measure
+  stated: printed line width
+  terms: [measure:printed_filament_width]
+  qualifiers:
+    feature: parallel lines
+- field: measure
+  stated: printed vascular network feature width
+  terms: [measure:printed_filament_width]
+  qualifiers:
+    feature: hierarchal vascular network
+- field: measure
+  stated: cell viability (Live/Dead staining)
+  terms: [measure:cell_viability]
+- field: measure
+  stated: metabolic activity (ATP per construct)
+  terms: [measure:atp_content]
+  note: CellTiter-Glo 3D luminescence against an ATP standard curve; the paper calls it metabolic activity, but it is ATP content, not
+    resazurin reduction.
+- field: measure
+  stated: cell alignment parallel to printed lines
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers:
+    structure: cells
+    reference_axis: printed lines
+- field: measure
+  stated: cell packing along printed lines
+  terms: [measure:qualitative_cell_packing]
+  qualifiers:
+    region: along printed lines
+- field: measure
+  stated: spontaneous beating
+  terms: [measure:beating_presence]
+  qualifiers:
+    mode: spontaneous
+- field: measure
+  stated: regions with synchronous contraction parallel to printed lines
+  terms: [measure:beating_synchrony]
+  qualifiers:
+    region: parallel to printed lines
+- field: measure
+  stated: hiPSC-Hep aggregation
+  terms: [measure:cell_aggregation]
+  qualifiers:
+    feature: extent of aggregation
+- field: measure
+  stated: hiPSC-Hep cluster size conforming to printed hexagonal pattern
+  terms: [measure:cell_aggregation]
+  qualifiers:
+    feature: cluster size conforming to printed hexagonal pattern
+- field: measure
+  stated: hiPSC-Hep aggregate and spheroid size
+  terms: [measure:cell_aggregation]
+  qualifiers:
+    feature: aggregate and spheroid size
+  note: Judged visibly larger in immunostained images, not a measured diameter.
+- field: measure
+  stated: α-actinin and actin positive staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: α-actinin, actin
+- field: measure
+  stated: cellular localization along patterned lines
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers:
+    structure: cells
+    reference_axis: patterned lines
+- field: measure
+  stated: E-cadherin and albumin positive staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: E-cadherin, albumin
+- field: measure
+  stated: NKX2.5 expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: NKX2.5
+    expressed_as: fold
+    normalised_to: GAPDH and 2D controls
+- field: measure
+  stated: MLC-2v expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: MLC-2v
+    expressed_as: fold
+    normalised_to: GAPDH and 2D controls
+- field: measure
+  stated: TNNT expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: TNNT
+    expressed_as: fold
+    normalised_to: GAPDH and 2D controls
+- field: measure
+  stated: AFP expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: AFP
+    expressed_as: fold
+    normalised_to: GAPDH and 2D controls
+- field: measure
+  stated: TTR expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: TTR
+    expressed_as: fold
+    normalised_to: GAPDH and 2D controls
+- field: measure
+  stated: ALB expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: ALB
+    expressed_as: fold
+    normalised_to: GAPDH and 2D controls

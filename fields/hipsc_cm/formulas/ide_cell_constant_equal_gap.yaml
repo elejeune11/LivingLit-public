@@ -1,0 +1,43 @@
+# Written by code from changes.yaml (version 101); never edited.
+formula: ide_cell_constant_equal_gap
+kind: model
+statement: For a planar interdigitated electrode of N fingers overlapping over length L, with finger width equal to the gap
+  (S = W) and a thick electrolyte layer, the conformal-mapping cell constant is K = 2/((N - 1)L) (the elliptic-integral factor
+  K(k)/K(k') equals 1 for k = cos(π/4)); n identical cells connected in parallel divide it by n.
+equations:
+- K = 2/(n*(N - 1)*L)
+variables:
+  K: 1/length
+  L: length
+  N: count
+  n: count
+assumes:
+- finger width equal to the gap between fingers (S = W)
+- n identical IDE cells connected in parallel
+- fingers long compared with the gap (end effects negligible)
+- electrolyte layer much thicker than the electrode period
+does_not_apply: finger width different from the gap (the factor K(k)/K(k') is then not 1), cells in series, a thin electrolyte
+  layer, or L taken as the full finger length rather than the overlap
+tests:
+- given:
+    n: 1.0
+    N: 11.0
+    L: 0.1
+  expect:
+    K: 2.0
+- given:
+    n: 2.0
+    N: 11.0
+    L: 0.1
+  expect:
+    K: 1.0
+- given:
+    n: 1.0
+    N: 11.0
+    L: 0.1
+  does_not_apply: 'cells in series multiply rather than divide: two cells give 4.0, not 1.0'
+cites:
+  text: 'W. Olthuis, W. Streekstra and P. Bergveld, Theoretical and experimental determination of cell constants of planar-interdigitated
+    electrolyte conductivity sensors, Sensors and Actuators B 24-25 (1995) 252-256: K = 2/((N-1)L) · K(k)/K(sqrt(1-k^2)),
+    k = cos(π/2 · W/(S+W))'
+  url: https://doi.org/10.1016/0925-4005(95)85053-8

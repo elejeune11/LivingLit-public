@@ -1,0 +1,47 @@
+# Written by code from changes.yaml (version 64); never edited.
+formula: ca_removal_rate_partition
+kind: model
+statement: 'Flux balance of cytosolic Ca removal in a cardiomyocyte: the rate constant of the twitch Ca decline (1/tau) is
+  the sum of the rate constants of SR Ca uptake, Na/Ca exchange and slow non-NCX pathways; with caffeine (no SR uptake) the
+  decline rate is the NCX plus non-NCX rate, and with caffeine in Na- and Ca-free solution (no NCX) it is the non-NCX rate
+  alone.'
+equations:
+- kt = 1/Ttw
+- kt = ks + kn + ko
+- 1/Tc = kn + ko
+- 1/Tz = ko
+variables:
+  kt: frequency
+  ks: frequency
+  kn: frequency
+  ko: frequency
+  Ttw: time
+  Tc: time
+  Tz: time
+assumes:
+- first-order removal (monoexponential decline)
+- parallel removal pathways with additive rate constants
+- caffeine abolishes SR Ca uptake
+- Na- and Ca-free solution abolishes Na/Ca exchange
+- the other pathways unchanged between twitch, caffeine and Na-free conditions
+does_not_apply: incomplete block of SR uptake by caffeine or of NCX by Na-free solution; a decline that is not monoexponential;
+  half-times or times to 50 % decay used in place of time constants
+tests:
+- given:
+    Ttw: 0.5
+    Tc: 1.25
+    Tz: 10.0
+  expect:
+    kt: 2.0
+    ks: 1.2
+    kn: 0.7
+    ko: 0.1
+- given:
+    Ttw: 0.5
+    Tc: 1.25
+    Tz: 10.0
+  does_not_apply: half-times read as time constants (k = ln2/t50) give kt 1.39, not 2.0
+cites:
+  text: Bers DM (2000). Calcium fluxes involved in control of cardiac myocyte contraction. Circ Res 87:275-281 (relative contributions
+    of Ca removal from the decline of twitch, caffeine and Na-free caffeine Ca transients)
+  url: https://doi.org/10.1161/01.RES.87.4.275

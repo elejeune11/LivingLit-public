@@ -1,0 +1,57 @@
+# Written by code from changes.yaml (version 83); never edited.
+formula: cv_of_three
+kind: derived
+statement: The coefficient of variation of three values a, b, c (sample SD with divisor n - 1, over their mean) is sqrt(((2a-b-c)^2
+  + (2b-a-c)^2 + (2c-a-b)^2)/2)/(a + b + c).
+equations:
+- cv = sqrt(((2*a - b - c)**2 + (2*b - a - c)**2 + (2*c - a - b)**2)/2)/(a + b + c)
+variables:
+  cv: dimensionless
+  a: D
+  b: D
+  c: D
+  m: D
+  sd: D
+  S: D
+  Q: D**2
+  n: count
+assumes:
+- n = 3
+- S = a + b + c
+- Q = a**2 + b**2 + c**2
+uses:
+- formula: mean_def
+  subs:
+    m: m
+    S: S
+    n: n
+- formula: sd_def
+  subs:
+    sd: sd
+    Q: Q
+    m: m
+    n: n
+- formula: cv_def
+  subs:
+    cv: cv
+    sd: sd
+    m: m
+does_not_apply: a population SD (divisor n), a range over the mean, or a different number of values
+tests:
+- given:
+    a: 1.0
+    b: 2.0
+    c: 3.0
+  expect:
+    cv: 0.5
+- given:
+    a: 70.0
+    b: 30.0
+    c: 20.0
+  expect:
+    cv: 0.6614378277661476
+- given:
+    a: 1.0
+    b: 2.0
+    c: 3.0
+  does_not_apply: 'population SD over the mean: 0.408, not 0.5'

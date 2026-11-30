@@ -1,0 +1,195 @@
+record: 2019_Hoang
+vocabulary_version: 290
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: hipsc_coating:geltrex
+    text: growth factor-reduced Geltrex
+    anchor: hESC-qualified growth factor-reduced Geltrex (Life Technologies) coated substrates
+- add_synonym:
+    id: purification:metabolic_selection
+    text: glucose-depleted lactate medium
+    anchor: replated for purification procedures with glucose-depleted lactate medium
+- add_synonym:
+    id: platform:culture_2d
+    text: 6-well C-Dish
+    anchor: hiPSC-CMs were electrical stimulated using a C-Pace unit and a 6-well C-Dish
+- add_synonym:
+    id: measure:inter_beat_interval
+    text: Peak-Peak Interval
+    anchor: Peak-Peak Interval (s)
+- add_synonym:
+    id: measure:contraction_motion_trace
+    text: contraction motion waveform
+    anchor: Short term changes to contraction motion waveform and average contraction velocities
+- add_term:
+    field: platform
+    id: platform:cm_cluster_format_not_stated
+    label: cardiomyocyte cluster, format not stated
+    parent: null
+    definition: A multicellular cluster of cardiomyocytes in culture whose format (on a flat surface, microdissected,
+      or in suspension) is not stated.
+    scope: Use when a paper names cardiomyocyte clusters without saying how they are held; clusters microdissected and
+      replated are microdissected cluster replated on a flat surface, clusters left in the differentiation dish are
+      net-shaped or sheet-shaped CM cluster, a scaffold-free suspension aggregate is cell aggregate, and a cell layer is
+      2D culture or monolayer.
+    synonyms:
+    - text: tissue clusters
+      anchor: six beating tissue clusters were used for video recording
+- add_term:
+    field: measure
+    id: measure:signal_fractal_dimension
+    label: fractal dimension of a recorded signal
+    parent: null
+    definition: A non-integer dimension estimated from a recorded time series of a stated signal (qualifier signal),
+      describing the complexity of the signal or of its reconstructed phase space.
+    scope: A fractal dimension of a time series (its kinds are narrower terms); not a spread of a measure across beats,
+      recordings or samples (variability terms), not a regularity grade of beating, and not a waveform shape described
+      qualitatively.
+    dimension: dimensionless
+    qualifiers:
+      signal:
+        dimension: text
+      statistic:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:capacity_dimension
+    label: capacity dimension
+    parent: measure:signal_fractal_dimension
+    definition: Fractal dimension of a signal estimated from how a variation estimator (variogram or box count) scales
+      with the time lag or box size.
+    scope: The capacity (box-counting type) dimension, from scaling with lag; not the correlation dimension, which comes
+      from the correlation sum of a reconstructed phase space.
+    dimension: dimensionless
+    synonyms:
+    - text: capacity dimension
+      anchor: The capacity dimension with respect to time lag
+- add_term:
+    field: measure
+    id: measure:correlation_dimension
+    label: correlation dimension
+    parent: measure:signal_fractal_dimension
+    definition: Fractal dimension of a signal's reconstructed phase space, the slope of the log correlation sum against
+      log distance (Grassberger-Procaccia), followed over embedding dimension.
+    scope: The correlation dimension of a phase-space reconstruction; not the capacity dimension, which comes from the
+      scaling of a variation estimator with lag.
+    dimension: dimensionless
+    synonyms:
+    - text: correlation dimension
+      anchor: but the correlation dimension with respect to embedding dimension (m) showed different trends
+- standing_key:
+    measure: measure:signal_fractal_dimension
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, method, measure.signal, measure.statistic, treatment,
+        genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.signal]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:capacity_dimension
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, method, measure.signal, measure.statistic, treatment,
+        genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.signal]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:correlation_dimension
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, method, measure.signal, measure.statistic, treatment,
+        genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.signal]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: supplements
+  stated: B27 complete
+  terms: [supplements:b27]
+  qualifiers:
+    formulation: complete
+  note: '"B27 complete" (RPMI + B27-C) is B27 with insulin; kept as a formulation qualifier, not a synonym.'
+- field: measure
+  stated: peak-to-peak interval
+  terms: [measure:inter_beat_interval]
+  note: Interval between peaks of the motion waveform; the paper prints 'peak-to-peak (PP) interval' and 'Peak-Peak
+    Interval', never this exact wording, so the table wording is added as a synonym instead.
+- field: measure
+  stated: mean capacity dimension
+  terms: [measure:capacity_dimension]
+  qualifiers:
+    signal: contraction motion waveform
+    statistic: mean
+- field: measure
+  stated: steady correlation dimension
+  terms: [measure:correlation_dimension]
+  qualifiers:
+    signal: contraction motion waveform
+    statistic: steady (plateau over embedding dimension)
+- field: measure
+  stated: capacity dimension (SD over the 30 days)
+  terms: [measure:within_sample_variability]
+  qualifiers:
+    of_measure: capacity dimension
+    statistic: SD over 30 daily recordings
+- field: measure
+  stated: capacity dimension (SD across clusters)
+  terms: [measure:between_sample_variability]
+  qualifiers:
+    of_measure: capacity dimension
+    statistic: SD
+    replicate_level: tissue cluster
+- field: measure
+  stated: correlation dimension (SD over the 30 days)
+  terms: [measure:within_sample_variability]
+  qualifiers:
+    of_measure: correlation dimension
+    statistic: SD over 30 daily recordings
+- field: measure
+  stated: correlation dimension (SD across clusters)
+  terms: [measure:between_sample_variability]
+  qualifiers:
+    of_measure: correlation dimension
+    statistic: SD
+    replicate_level: tissue cluster
+- field: measure
+  stated: capacity dimension (SD over the 7 hours)
+  terms: [measure:within_sample_variability]
+  qualifiers:
+    of_measure: capacity dimension
+    statistic: SD over 7 hourly recordings
+- field: measure
+  stated: correlation dimension (SD over the 7 hours)
+  terms: [measure:within_sample_variability]
+  qualifiers:
+    of_measure: correlation dimension
+    statistic: SD over 7 hourly recordings
+- field: measure
+  stated: contraction motion waveform
+  terms: [measure:contraction_motion_trace]
+  qualifiers:
+    metric: block-matching motion vectors (optical flow)
+- field: measure
+  stated: contraction peak amplitude
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers:
+    metric: peak of the block-matching motion waveform
+  note: Read from optical-flow motion waveforms; no synonym, since the wording could name a force elsewhere.
+- field: measure
+  stated: normalized beat rate
+  terms: [measure:contraction_frequency]
+  qualifiers:
+    expressed_as: normalised
+    normalised_to: each drug's own baseline before dosing
+  note: No unit printed on the axis (fold or % not stated), so expressed_as is 'normalised'.
+- field: measure
+  stated: normalized contraction velocity
+  terms: [measure:contractile_velocity]
+  qualifiers:
+    expressed_as: normalised
+    normalised_to: each drug's own baseline before dosing

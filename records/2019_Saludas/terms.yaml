@@ -1,0 +1,193 @@
+record: 2019_Saludas
+vocabulary_version: 284
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # --- synonyms (code matches these next time)
+  - add_synonym:
+      id: platform:monolayer
+      text: "beating monolayers"
+      anchor: "At this point, hiPSC-CMs formed beating monolayers."
+  - add_synonym:
+      id: preparation:rna_extract
+      text: "TRI Reagent"
+      anchor: "RNA extraction was carried out with TRI Reagent"
+  - add_synonym:
+      id: measure:zeta_potential
+      text: "z potential"
+      anchor: "Particles presented a negative surface charge with a z potential of"
+  - add_synonym:
+      id: measure:lv_wall_thickness
+      text: "left ventricle wall thickness"
+      anchor: "Left ventricle wall thickness was slightly"
+
+  # --- qualifiers
+  - add_qualifier: {id: hipsc_coating:gfr_matrigel, name: dilution, dimension: text}
+  - add_qualifier: {id: substrate:collagen_coating, name: collagen_concentration, dimension: concentration}
+
+  # --- new own terms
+  - add_term:
+      field: substrate
+      id: substrate:plga_microparticles
+      label: PLGA microparticles
+      parent: substrate:plga
+      definition: "Micrometre-scale spherical particles of poly(lactic-co-glycolic acid), made by emulsion and solvent evaporation, that cells adhere to as carriers."
+      scope: "PLGA in particle form; electrospun PLGA fibres or films stay on the parent poly(lactic-co-glycolic acid)."
+      synonyms:
+        - {text: "PLGA MPs", anchor: "PLGA MPs were prepared by the multiple emulsion solvent evaporation method"}
+  - add_term:
+      field: substrate
+      id: substrate:poly_d_lysine
+      label: poly-D-lysine
+      definition: "The synthetic cationic polymer poly-D-lysine, adsorbed onto a surface or particle to make it positively charged and adhesive for cells."
+      scope: "Poly-D-lysine as a coating; poly-L-ornithine, collagen, fibronectin, gelatin and Matrigel coatings have their own terms."
+      qualifiers: {concentration: {dimension: concentration}}
+  - add_term:
+      field: platform
+      id: platform:low_attachment_suspension_culture
+      label: suspension culture in a low-attachment well
+      definition: "Cells kept in suspension, alone or with carriers, in a well whose surface is treated so that cells do not attach to it."
+      scope: "Cells unattached to the vessel and not formed into a cast construct; scaffold-free aggregates are cell aggregate, cells grown on carriers as a culture method are microcarrier culture, and cells attached to a flat vessel surface are 2D culture."
+  - add_term:
+      field: measure
+      id: measure:live_cell_number
+      label: number of live cells by live/dead staining
+      parent: measure:cell_viability
+      dimension: dimensionless
+      definition: "Number of cells carrying the live stain of a live/dead assay in images of a culture, counted or judged by eye."
+      scope: "An amount of live cells, not their share of all cells (the parent), not a live-stained area fraction, not a metabolic dye signal (metabolic viability) and not cells found against cells seeded."
+      synonyms:
+        - {text: "number of viable cells", anchor: "the number of viable cells after 1 day of incubation was increased"}
+  - adopt_own:
+      field: treatment
+      id: treatment:intramyocardial_microparticle_injection
+      label: intramyocardial microparticle injection
+      definition: "Injection of a suspension of acellular polymer microparticles into the myocardium of a recipient animal."
+      scope: "Acellular particles injected into the heart wall; dissociated cells injected are intramyocardial cell injection, and surgically placed patches are cell-free patch implantation."
+      lookup: "ChEBI searched for 'poly(lactic-co-glycolic acid)' and 'microparticle': no class (only poly(D-lysine)); an injection procedure is not a ChEBI entity."
+  - adopt_own:
+      field: treatment
+      id: treatment:intramyocardial_cell_microparticle_injection
+      label: intramyocardial injection of cells adhered to microparticles
+      parent: treatment:intramyocardial_cell_injection
+      definition: "Injection into the myocardium of a recipient animal of dissociated cells that were first adhered to polymer microparticles as carriers."
+      scope: "Cells delivered on particle carriers; a plain cell suspension stays on the parent intramyocardial cell injection, and particles without cells are intramyocardial microparticle injection."
+      lookup: "ChEBI searched for 'poly(lactic-co-glycolic acid)' and 'microparticle': no class; a cell delivery procedure is not a ChEBI entity."
+      synonyms:
+        - {text: "hiPSC-CM-MPs", anchor: "in animals injected with MPs alone or with hiPSC-CMs adhered to biomimetic MPs (hiPSC-CM-MPs)"}
+
+  # --- standing key for the measure this paper adds
+  - standing_key:
+      measure: measure:live_cell_number
+      value:
+        must_match: [platform@1, substrate, time_point, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, time_point]
+
+mappings:
+  # context
+  - field: hipsc_coating
+    stated: "1:180 Growth Factor Reduced Matrigel"
+    terms: [hipsc_coating:gfr_matrigel]
+    qualifiers: {dilution: "1:180"}
+  - field: purity_method
+    stated: "FACS staining for cTnT"
+    terms: [purity_method:flow_cytometry]
+    qualifiers: {marker: "cTnT"}
+  - field: preparation
+    stated: "Fix & Perm kit"
+    terms: [preparation:fixed, preparation:permeabilised_cells]
+    note: "Fix & Perm kit fixes and permeabilises cells before intracellular cTnT staining for FACS."
+  - field: substrate
+    stated: "coating with 30 μg/ml collagen and 100 μg/ml PDL"
+    terms: [substrate:collagen_coating, substrate:poly_d_lysine]
+    qualifiers: {collagen_concentration: "30 μg/ml", concentration: "100 μg/ml"}
+    note: "The coated object (PLGA MPs) is not in the value and is not added; the legend of Fig. 2 calls the collagen type I, but the value does not."
+  - field: substrate
+    stated: "coating with 60 μg/ml collagen and 100 μg/ml PDL"
+    terms: [substrate:collagen_coating, substrate:poly_d_lysine]
+    qualifiers: {collagen_concentration: "60 μg/ml", concentration: "100 μg/ml"}
+  - field: substrate
+    stated: "coating with 30 μg/ml fibronectin and 100 μg/ml PDL"
+    terms: [substrate:fibronectin, substrate:poly_d_lysine]
+    qualifiers: {amount: "30 μg/ml", concentration: "100 μg/ml"}
+  - field: platform
+    stated: "ultra-low cluster flat-bottom sterile polystyrene plate"
+    terms: [platform:low_attachment_suspension_culture]
+    split:
+      - {words: "ultra-low cluster flat-bottom sterile polystyrene plate", field: substrate}
+    note: "The value names the vessel; the vessel's material and surface belong in substrate (low-attachment culture plate)."
+  - field: preparation
+    stated: "mechanically dissociated cells"
+    terms: [preparation:dissociated_cells]
+  - field: measurement_medium
+    stated: "RPMI-B27 medium"
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: "RPMI-B27"}
+  - field: treatment
+    stated: "MPs coated with PDL and collagen"
+    terms: [treatment:intramyocardial_microparticle_injection]
+    note: "Injected intramyocardially (Methods, In Vivo Studies); the coating is already in substrate."
+  - field: preparation
+    stated: "paraffin-embedded serial sections"
+    terms: [preparation:paraffin_section]
+
+  # measures
+  - field: measure
+    stated: "purity of cardiac troponin T-positive cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cardiac troponin T"}
+  - field: measure
+    stated: "expression of pluripotency-associated genes (NANOG, POU5F1, SOX2)"
+    flag: {kind: several measures, note: "Three genes in one item; gene expression is one measure per gene (qualifier gene), so each gene needs its own item."}
+  - field: measure
+    stated: "expression of cardiac genes (NKX2-5, GATA4, MEF2C, MYH6, MYH7, MYL2, MYL7, HCN4)"
+    flag: {kind: several measures, note: "Eight genes in one item; gene expression is one measure per gene (qualifier gene), so each gene needs its own item."}
+  - field: measure
+    stated: "a-sarcomeric actinin staining and nucleation"
+    flag: {kind: several measures, note: "Sarcomere organisation (α-actinin staining) and nucleation (mononucleated cells) are two measures."}
+  - field: measure
+    stated: "volume mean particle diameter"
+    terms: [measure:particle_size]
+    qualifiers: {statistic: "volume mean"}
+  - field: measure
+    stated: "adhesion of hiPSC-CMs to MPs"
+    terms: [measure:qualitative_cell_adhesion]
+    note: "Judged from bright-field images without a count; carriers are within the term's scope."
+  - field: measure
+    stated: "number of viable cells (Live/Dead staining)"
+    terms: [measure:live_cell_number]
+  - field: measure
+    stated: "cell survival (Alamar Blue)"
+    terms: [measure:metabolic_viability]
+    qualifiers: {assay: "Alamar Blue", expressed_as: "fold"}
+  - field: measure
+    stated: "end-systolic volume (ESV)"
+    terms: [measure:lv_end_systolic_volume]
+    note: "Echocardiographic LV volume in mice; no synonym added, since 'end-systolic volume' alone could also be a left atrial volume."
+  - field: measure
+    stated: "end-diastolic volume (EDV)"
+    terms: [measure:lv_end_diastolic_volume]
+  - field: measure
+    stated: "infarct size (ischemic area as a percentage of the total left ventricle area)"
+    terms: [measure:infarct_size]
+  - field: measure
+    stated: "engrafted cells as a percentage of injected cells"
+    terms: [measure:engraftment_rate]
+  - field: measure
+    stated: "presence and morphology of transplanted hiPSC-CMs"
+    flag: {kind: several measures, note: "Presence of donor cells (engraftment) and their morphology are two measures."}
+  - field: measure
+    stated: "morphology of engrafted hiPSC-CMs (size, elongation, alignment)"
+    terms: [measure:cell_morphology]
+    qualifiers: {feature: "size, elongation, alignment"}
+  - field: measure
+    stated: "dystrophin expression in engrafted cells"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "dystrophin", region: "engrafted cells"}
+  - field: measure
+    stated: "connexin-43 expression at the interface between transplanted cells"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "connexin-43", region: "interface between transplanted cells"}

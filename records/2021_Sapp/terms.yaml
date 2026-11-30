@@ -1,0 +1,231 @@
+record: 2021_Sapp
+vocabulary_version: 182
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms for existing terms
+- add_synonym: {id: hipsc_medium:essential_8_flex, text: E8 Flex medium, anchor: 'All iPS and ESC lines were maintained in E8 Flex medium (Life Technologies A2858501)'}
+- add_synonym: {id: hipsc_coating:gfr_matrigel, text: Matrigel growth factor reduced matrix, anchor: 'on Matrigel growth factor reduced matrix (Corning 354230) coated plates and passaged regularly'}
+- add_synonym: {id: substrate:gfr_matrigel, text: Matrigel growth factor reduced matrix, anchor: 'on Matrigel growth factor reduced matrix (Corning 354230) coated plates and passaged regularly'}
+- add_synonym: {id: platform:culture_2d, text: 96 well optical bottom plates, anchor: 'in 96 well optical bottom plates (Thermo Fisher 165305) for 72 hours'}
+- add_synonym: {id: platform:culture_2d, text: T225 flasks, anchor: 'at 12.5 million cells per flask into 8 T225 flasks (Thermo Fisher 159934)'}
+- add_synonym: {id: preparation:lysate, text: protein lysate, anchor: 'Heart tissue protein lysate was obtained from explanted human cardiac tissue'}
+- add_synonym: {id: measure:transduction_efficiency, text: Percent Infection, anchor: 'Percent Infection'}
+# ---------------------------------------------------------------- adopted ids
+- adopt:
+    field: cell_line
+    id: CVCL_9771
+    label: WA01
+    lookup: searched Cellosaurus for "H1" and "H1ESC"; WA01 is the H1 human embryonic stem cell line (synonyms H1, H1-hESC)
+    synonyms:
+    - {text: H1ESC, anchor: 'Infection Efficiency in H1ESC line using standard (control) or reverse transduction approaches'}
+- adopt:
+    field: cell_line
+    id: CVCL_1092
+    label: BT-549
+    lookup: searched Cellosaurus for "BT-549"; exact match, synonym BT549
+    synonyms:
+    - {text: BT549, anchor: 'BT549 breast cancer cells were obtained from ATCC and maintained in RPMI'}
+- adopt:
+    field: cell_line
+    id: CVCL_0063
+    label: HEK293T
+    lookup: searched Cellosaurus for "HEK293T"; exact match
+    synonyms:
+    - {text: HEK293T, anchor: 'HEK293T cells were obtained from Sonia Sharma(LJI)'}
+- adopt:
+    field: cell_types
+    id: CL:0001064
+    label: malignant cell
+    lookup: searched CL for "breast cancer cell", "mammary" and "malignant cell"; CL has no breast carcinoma cell class, so the nearest broader class is malignant cell
+- adopt:
+    field: treatment
+    id: CHEBI:17939
+    label: puromycin
+    lookup: searched ChEBI for "puromycin"; exact match, already adopted as a supplement, adopted here for the treatment field
+- adopt:
+    field: treatment
+    id: CHEBI:28819
+    label: naringin
+    lookup: searched ChEBI for "naringin"; exact match
+    synonyms:
+    - {text: Naringin, anchor: 'Bt549 breast cancer cells were treated with SLCO1A2 inhibitor Naringin at 50 μM or vehicle control'}
+# ---------------------------------------------------------------- own terms in adopted fields
+- adopt_own:
+    field: cell_line
+    id: cell_line:ipsl1
+    label: IPSL1 hiPSC line
+    definition: The human iPS cell line called IPSL1, a gift from Eric Adler, used throughout the Sapp 2021 study.
+    lookup: searched Cellosaurus for "IPSL1" and "iPS-L1"; no accession matches this line, which the paper names only as a gift from Eric Adler
+    scope: The line the Sapp 2021 study calls IPSL1; every other hiPSC or hESC line, named or unnamed, is its own term.
+    synonyms:
+    - {text: IPSL1, anchor: 'IPSL1 was obtained from Eric Adler'}
+- adopt_own:
+    field: treatment
+    id: treatment:thiazovivin
+    label: thiazovivin
+    definition: The small-molecule ROCK inhibitor thiazovivin, given to cells during plating.
+    lookup: searched ChEBI for "thiazovivin"; the compound has no ChEBI id in the pinned release
+    scope: The named compound thiazovivin given as an exposure; other named compounds and other kinds of exposure are their own terms, and thiazovivin as a routine medium addition is the supplement thiazovivin.
+- adopt_own:
+    field: disease_model
+    id: disease_model:doxorubicin_cardiotoxicity
+    label: doxorubicin-induced cardiotoxicity
+    definition: Cardiac cell injury and death caused by exposure to the anthracycline doxorubicin.
+    lookup: searched MONDO for "cardiotoxicity", "drug-induced cardiomyopathy" and "toxic cardiomyopathy"; MONDO has drug-induced myopathy and drug-induced liver injury but no anthracycline or drug-induced cardiotoxicity class
+    scope: Cardiac injury caused by doxorubicin exposure; hypertrophy, fibrosis and the non-failing heart are their own own-term disease models, and an inherited disease is a MONDO id.
+    synonyms:
+    - {text: doxorubicin induced cardiotoxicity, anchor: 'we further determined the role of SLCO1A2 in doxorubicin induced cardiotoxicity'}
+# ---------------------------------------------------------------- own terms
+- add_term:
+    field: transgene
+    id: transgene:mcherry
+    label: mCherry
+    parent: transgene:rfp
+    definition: The red fluorescent protein mCherry, introduced as a reporter of vector delivery or of a promoter's activity.
+    scope: The named mCherry protein; a red fluorescent reporter whose variant is not named is red fluorescent protein, and an mCherry knocked into MYH6 is the mCherry MYH6 knock-in reporter.
+    synonyms:
+    - {text: mCherry, anchor: 'Using a lentiviral mCherry reporter system, we found that human iPS cells were resistant to viral infection'}
+- add_term:
+    field: transgene
+    id: transgene:genome_wide_crispr_library
+    label: genome-wide pooled CRISPR/Cas9 sgRNA library
+    parent: transgene:crispr_knockout_vector
+    definition: A pooled lentiviral library of Cas9 and single-guide RNAs targeting genes across the genome, delivered so that each cell carries one guide.
+    scope: A pooled library covering many genes, used for screening; a vector carrying guides against one named target is the CRISPR/Cas9 knockout vector itself.
+    qualifiers: {library: {dimension: text}}
+    synonyms:
+    - {text: Brunello library, anchor: 'were infected with the Brunello library at an efficiency rate of 30% and selected for lentiviral incorporation using puromycin'}
+    - {text: CRISPR/Cas9 library, anchor: 'Uninfected H1ESCs (control) or those transduced with CRISPR/Cas9 library (virus)'}
+- add_qualifier: {id: transgene:overexpressed_gene, name: expression_mode, dimension: text}
+# ---------------------------------------------------------------- new measures
+- add_term:
+    field: measure
+    id: measure:crispr_screen_readout
+    label: pooled CRISPR screen readout
+    definition: A quantity read out from sequencing the single-guide RNAs recovered from a pooled CRISPR screen.
+    scope: Quantities computed from a pooled screen's guide-RNA sequencing; the expression of one gene is gene expression, and a count of hits chosen from a screen is the number of screen hits.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:sgrna_abundance
+    label: sgRNA abundance for a gene
+    parent: measure:crispr_screen_readout
+    definition: Read-count abundance of the single-guide RNAs targeting one gene (qualifier gene) in a screened cell population.
+    scope: The abundance of one gene's guides, absolute or as a change between arms; a statistical score combining a gene's guides is the sgRNA enrichment score, and the fraction of a library still detected is a library representation measure.
+    dimension: dimensionless
+    qualifiers: {gene: {dimension: text}, scale: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:sgrna_score
+    label: sgRNA enrichment score for a gene
+    parent: measure:crispr_screen_readout
+    definition: A score for one gene (qualifier gene) computed from the distribution of its single-guide RNAs' read counts between two arms of a screen.
+    scope: A score combining a gene's guides; the read-count abundance itself is sgRNA abundance for a gene, and library coverage is a library representation measure.
+    dimension: dimensionless
+    qualifiers: {gene: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:sgrna_library_representation
+    label: fraction of library sgRNAs represented
+    parent: measure:crispr_screen_readout
+    definition: Fraction of the library's single-guide RNAs detected above a stated read-count threshold (qualifier level) in a sample.
+    scope: Counted over guides; counted over the genes a library targets it is the fraction of library genes represented or the number of library genes represented.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:gene_library_representation
+    label: fraction of library genes represented
+    parent: measure:crispr_screen_readout
+    definition: Fraction of the genes a library targets that are still represented by a stated number of single-guide RNAs above a read-count threshold (qualifier level).
+    scope: A fraction of genes; the same count given as a number of genes is the number of library genes represented, and counting over guides is the fraction of library sgRNAs represented.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:genes_represented_count
+    label: number of library genes represented
+    parent: measure:crispr_screen_readout
+    definition: Number of the genes a library targets that are represented by a stated number of single-guide RNAs (qualifier level) in a sample.
+    scope: A count of genes; given as a fraction of the library's genes it is the fraction of library genes represented, and counting over guides is the fraction of library sgRNAs represented.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:drug_uptake
+    label: cellular drug uptake
+    definition: Amount of an administered drug (qualifier drug) taken up into cells, measured in the cells or their lysate.
+    scope: An administered drug's amount inside cells; an endogenous small molecule's amount is metabolite abundance, and uptake of a labelled fatty acid, of LDL or of exosomes has its own measure.
+    dimension: dimensionless
+    qualifiers: {drug: {dimension: text}}
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:crispr_screen_readout
+    value: {must_match: [platform@1, preparation, transgene, measure.level, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.level], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:sgrna_abundance
+    value: {must_match: [platform@1, transgene, measure.gene, measure.scale, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.gene], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:sgrna_score
+    value: {must_match: [platform@1, transgene, measure.gene, method, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.gene], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:sgrna_library_representation
+    value: {must_match: [platform@1, transgene, measure.level, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.level], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:gene_library_representation
+    value: {must_match: [platform@1, transgene, measure.level, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.level], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:genes_represented_count
+    value: {must_match: [platform@1, transgene, measure.level, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.level], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:drug_uptake
+    value: {must_match: [platform@1, preparation, temperature, measure.drug, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.drug], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- {field: cm_medium, stated: glucose free RPMI, terms: [cm_medium:rpmi_1640], qualifiers: {glucose: glucose free}}
+- {field: supplements, stated: 10% FBS, terms: [supplements:fetal_bovine_serum], qualifiers: {concentration: 10%}}
+- {field: cell_types, stated: breast cancer cells, terms: [CL:0001064], no_ontology_term: a breast carcinoma cell class; CL has malignant cell and mammary gland epithelial cell but no breast cancer cell}
+- {field: treatment, stated: doxorubicin + vehicle control, terms: [CHEBI:28748, treatment:vehicle_not_stated], qualifiers: {control: 'vehicle control for naringin; solvent not stated'}}
+- {field: transgene, stated: Brunello LentiCRISPR library, terms: [transgene:genome_wide_crispr_library], qualifiers: {library: Brunello, vector: lentiCRISPR}}
+- {field: transgene, stated: SLCO1A2 targeting shRNA, terms: [transgene:shrna_knockdown], qualifiers: {target: SLCO1A2}}
+- {field: transgene, stated: SLCO1A2 over-expression, terms: [transgene:overexpressed_gene], qualifiers: {gene: SLCO1A2}}
+- {field: transgene, stated: stable SLCO1A2 over-expression, terms: [transgene:overexpressed_gene], qualifiers: {gene: SLCO1A2, expression_mode: stable}}
+- field: seeding_density
+  stated: half density
+  flag: {kind: placeholder, note: 'the group is named "low density" and the density is given only as half of the standard one, which is itself not printed; seeding_density is a quantity and no number can be recorded'}
+# ---------------------------------------------------------------- measures
+- {field: measure, stated: '% mCherry (+)', terms: [measure:transduction_efficiency], qualifiers: {marker: mCherry}}
+- {field: measure, stated: POU5F1 gene expression, terms: [measure:gene_expression], qualifiers: {gene: POU5F1}}
+- {field: measure, stated: Nanog gene expression, terms: [measure:gene_expression], qualifiers: {gene: NANOG}}
+- {field: measure, stated: Sox2 gene expression, terms: [measure:gene_expression], qualifiers: {gene: SOX2}}
+- {field: measure, stated: SLCO1A2 gene expression, terms: [measure:gene_expression], qualifiers: {gene: SLCO1A2}}
+- {field: measure, stated: 'Cell Number (in Millions)', terms: [measure:cells_per_well]}
+- {field: measure, stated: Cell Count, terms: [measure:cells_per_well]}
+- {field: measure, stated: Normalized Cell Count, terms: [measure:cells_per_well], qualifiers: {expressed_as: normalised}}
+- {field: measure, stated: cTNT protein expression, terms: [measure:marker_positive_cells], qualifiers: {marker: cTNT}, note: 'read by flow cytometry, so taken as the fraction of cTNT-positive cells rather than a protein amount'}
+- {field: measure, stated: MLC2 protein expression, terms: [measure:marker_positive_cells], qualifiers: {marker: MLC2}, note: 'read by flow cytometry, so taken as the fraction of MLC2-positive cells rather than a protein amount'}
+- {field: measure, stated: SLCO1A2 protein expression, terms: [measure:protein_level], qualifiers: {protein: SLCO1A2}}
+- {field: measure, stated: SLCO1B3 protein expression, terms: [measure:protein_level], qualifiers: {protein: SLCO1B3}}
+- {field: measure, stated: Doxorubicin Uptake, terms: [measure:drug_uptake], qualifiers: {drug: doxorubicin}}
+- {field: measure, stated: percent of sgRNAs present at 10 read-counts or higher, terms: [measure:sgrna_library_representation], qualifiers: {level: 10 read-counts or higher}}
+- {field: measure, stated: percentage of genes present with 2 or more sgRNAs at more than 50 read-counts, terms: [measure:gene_library_representation], qualifiers: {level: 2 or more sgRNAs at more than 50 read-counts}}
+- {field: measure, stated: number of genes, terms: [measure:genes_represented_count], note: 'the bars give the number of genes with 0, 1, 2 or 3-or-more sgRNAs; each value carries its own count on the x axis'}
+- {field: measure, stated: 'log2 fold change in SLCO1A2 sgRNA count, doxorubicin versus control', terms: [measure:sgrna_abundance], qualifiers: {gene: SLCO1A2, scale: log2, expressed_as: fold, normalised_to: untreated control cardiomyocytes}}
+- {field: measure, stated: 'log2 fold change in SLCO1B3 sgRNA count, doxorubicin versus control', terms: [measure:sgrna_abundance], qualifiers: {gene: SLCO1B3, scale: log2, expressed_as: fold, normalised_to: untreated control cardiomyocytes}}
+- {field: measure, stated: sgRNA Score for SLCO1A2, terms: [measure:sgrna_score], qualifiers: {gene: SLCO1A2}}
+- {field: measure, stated: sgRNA Score for SLCO1B3, terms: [measure:sgrna_score], qualifiers: {gene: SLCO1B3}}
+- {field: measure, stated: enrichment score for the Ribosomal Proteins annotation cluster, terms: [measure:annotation_cluster_enrichment_score], qualifiers: {annotation: Ribosomal Proteins, gene_set: genes with fewer than 2 sgRNAs at the iPS cell stage}}
+- {field: measure, stated: enrichment score for the RNA Elongation annotation cluster, terms: [measure:annotation_cluster_enrichment_score], qualifiers: {annotation: RNA Elongation, gene_set: genes with fewer than 2 sgRNAs at the iPS cell stage}}
+- {field: measure, stated: enrichment score for the tRNA Biosynthesis annotation cluster, terms: [measure:annotation_cluster_enrichment_score], qualifiers: {annotation: tRNA Biosynthesis, gene_set: genes with fewer than 2 sgRNAs at the iPS cell stage}}
+- {field: measure, stated: enrichment score for the RNA Splicing annotation cluster, terms: [measure:annotation_cluster_enrichment_score], qualifiers: {annotation: RNA Splicing, gene_set: genes with fewer than 2 sgRNAs at the cardiomyocyte stage}}
+- {field: measure, stated: enrichment score for the mRNA Processing annotation cluster, terms: [measure:annotation_cluster_enrichment_score], qualifiers: {annotation: mRNA Processing, gene_set: genes with fewer than 2 sgRNAs at the cardiomyocyte stage}}
+- {field: measure, stated: enrichment score for the Translation annotation cluster, terms: [measure:annotation_cluster_enrichment_score], qualifiers: {annotation: Translation, gene_set: genes with fewer than 2 sgRNAs at the cardiomyocyte stage}}
+- {field: measure, stated: enrichment score for the Iron Metabolism annotation cluster, terms: [measure:annotation_cluster_enrichment_score], qualifiers: {annotation: Iron Metabolism, gene_set: top 100 genes enriched in doxorubicin-treated versus untreated cardiomyocytes}}
+- {field: measure, stated: enrichment score for the Membrane Proteins annotation cluster, terms: [measure:annotation_cluster_enrichment_score], qualifiers: {annotation: Membrane Proteins, gene_set: top 100 genes enriched in doxorubicin-treated versus untreated cardiomyocytes}}
+- {field: measure, stated: enrichment score for the Mitochondrial Proteins annotation cluster, terms: [measure:annotation_cluster_enrichment_score], qualifiers: {annotation: Mitochondrial Proteins, gene_set: top 100 genes enriched in doxorubicin-treated versus untreated cardiomyocytes}}

@@ -1,0 +1,297 @@
+record: 2015_Tan
+vocabulary_version: 122
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms
+- add_synonym:
+    id: platform:cell_aggregate
+    text: cardiac spheroids
+    anchor: Schematic overview of e-SiNWs reinforced cardiac spheroids
+- add_synonym:
+    id: substrate:agarose_hydrogel
+    text: agarose
+    anchor: prepared by seeding cardiomyocytes into agarose microwells were shown to improve cardiac functions
+- add_synonym:
+    id: preparation:intact_tissue
+    text: beating spheroids
+    anchor: Video and image analysis of beating spheroids.
+- add_synonym:
+    id: preparation:intact_tissue
+    text: whole spheroids
+    anchor: This is further supported by calcium transient imaging of whole spheroids
+- add_synonym:
+    id: measure:fractional_area_change
+    text: fractional area change
+    anchor: (A) Averaged fractional area change (i.e., contraction amplitude) over 3 days
+- add_synonym:
+    id: measure:z_disk_width
+    text: Z-line width
+    anchor: (G) Z-line width measurements based on α-SA-stained Z-line structures
+# ---------------------------------------------------------------- maturation strategy: conductive nanomaterials
+- add_term:
+    field: maturation_strategy
+    id: maturation_strategy:conductive_nanomaterial
+    label: incorporated conductive nanomaterial
+    parent: null
+    definition: An electrically conductive nanomaterial (nanowires, nanotubes, nanoparticles) mixed into the cells or construct to improve electrical coupling and maturation.
+    scope: A conductive material added among the cells; not electrical stimulation applied by electrodes, not a substrate the cells sit on (substrate), and not alignment cues or co-culture.
+    qualifiers:
+      ratio: {dimension: text}
+      concentration: {dimension: concentration}
+- add_term:
+    field: maturation_strategy
+    id: maturation_strategy:silicon_nanowires
+    label: electrically conductive silicon nanowires
+    parent: maturation_strategy:conductive_nanomaterial
+    definition: Electrically conductive (doped) silicon nanowires mixed with the cells when a construct is formed.
+    scope: Silicon nanowires specifically; other conductive nanomaterials (gold nanowires, carbon nanotubes) stay on the parent or get their own child.
+    synonyms:
+    - text: e-SiNWs
+      anchor: a trace amount (i.e., ~0.004% w/v) of electrically conductive silicon nanowires (e-SiNWs) in
+    - text: electrically conductive silicon nanowires
+      anchor: a trace amount (i.e., ~0.004% w/v) of electrically conductive silicon nanowires (e-SiNWs) in
+# ---------------------------------------------------------------- preparation: TEM sections
+- add_term:
+    field: preparation
+    id: preparation:resin_ultrathin_section
+    label: resin-embedded ultrathin section
+    parent: preparation:fixed
+    definition: An ultrathin (tens of nanometres) section of fixed, resin-embedded tissue cut for transmission electron microscopy.
+    scope: Resin sections for electron microscopy; not paraffin sections for light microscopy (paraffin section), not whole-mount samples and not metaphase spreads.
+    qualifiers:
+      thickness: {dimension: length}
+# ---------------------------------------------------------------- dissociation reagent
+- add_term:
+    field: dissociation_reagent
+    id: dissociation_reagent:neonatal_isolation_kit
+    label: neonatal cardiomyocyte isolation kit
+    parent: null
+    definition: A commercial enzyme kit for isolating cells from neonatal rodent hearts, its enzymes not stated by the source.
+    scope: A named neonatal heart isolation kit whose contents are not stated; a stated enzyme goes to its own term (collagenase, trypsin), and hiPSC-CM dissociation kits to theirs.
+    synonyms:
+    - text: neonatal isolation kit
+      anchor: by using the neonatal isolation kit
+# ---------------------------------------------------------------- cell types
+- adopt:
+    field: cell_types
+    id: CL:0002494
+    label: cardiocyte
+    lookup: "lookup cl 'cardiac cell' and 'heart': CL:0002494 cardiocyte (synonym 'heart cell') is the class for any cell of the heart; no CL class for cells of the left ventricle as a mixed population"
+    synonyms:
+    - text: cardiac cells
+      anchor: Rat-neonatal cardiac cells and spheroids were cultured in
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:material_spatial_distribution
+    label: spatial distribution of an added material
+    parent: null
+    dimension: categorical
+    definition: Where an added non-cellular material (qualifier material) lies within a construct and how it is spread, judged from images (qualifier aspect, such as uniformity or extracellular location).
+    scope: Placement of an added material such as nanowires or particles; not the arrangement of a cell population (spatial distribution of a cell population), not scaffold microstructure (material microstructure) and not cell ultrastructure.
+    qualifiers:
+      material: {dimension: text}
+      aspect: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:stained_area_per_nucleus
+    label: stained area per nucleus
+    parent: null
+    dimension: area
+    definition: Image area covered by immunofluorescence for a stated protein (qualifier protein) divided by the number of nuclei in the imaged region.
+    scope: Stained area per nucleus count; not a ratio of two labelled areas (stained area ratio), not mean staining intensity (protein fluorescence intensity) and not a fraction of positive cells (marker-positive cells).
+    qualifiers:
+      protein: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:orientation_peak_window_fraction
+    label: fraction of orientations within a window of the peak
+    parent: measure:orientation_index
+    dimension: dimensionless
+    definition: Area of a structure's orientation histogram within a stated angle (qualifier tolerance) of its peak orientation, divided by the histogram's total area.
+    scope: A window fraction around the histogram's own peak; other single indices from a directionality histogram stay on the parent orientation index; not a share of counted cells within a window of a reference axis (fraction of cells aligned within a tolerance angle).
+    qualifiers:
+      tolerance: {dimension: angle}
+- add_qualifier:
+    id: measure:marker_positive_cells
+    name: region
+    dimension: text
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:material_spatial_distribution
+    value:
+      must_match: [platform@1, preparation, measure.material, measure.aspect]
+      may_vary: [cell_line, species]
+    direction:
+      must_match: [contrast, measure.material, measure.aspect]
+      may_vary: [cell_line, species]
+- standing_key:
+    measure: measure:stained_area_per_nucleus
+    value:
+      must_match: [platform@1, preparation, measure.protein, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:orientation_peak_window_fraction
+    value:
+      must_match: [platform@1, preparation, measure.structure, measure.tolerance, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.structure]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: preparation
+  stated: spheroid sections
+  terms: [preparation:resin_ultrathin_section]
+  qualifiers: {thickness: 70 nm}
+  note: TEM of glutaraldehyde-fixed, PolyBed 812-embedded 70-nm spheroid sections (Methods, Transmission Electron Microscopy). The paper also says 'spheroid sections' for TUNEL frozen sections, so no synonym.
+- field: pacing
+  stated: stimulation during measurement
+  terms: [pacing:electrical_pacing]
+  note: The paper's only stimulation is electrical (C-Pace); how the measurement stimulus was given is not stated, so the broader electrical pacing, no synonym (the words would fit optical pacing too).
+- field: substrate
+  stated: gelatin-coated glass cover slips
+  terms: [substrate:glass, substrate:gelatin_coating]
+  qualifiers: {concentration: 0.1%}
+  note: '0.1% gelatin-coated glass cover slips (Spheroid spreading assay; Calcium transient imaging).'
+- field: supplements
+  stated: 10% heat inactivated fetal bovine serum + 1% penicillin-streptomycin + 1% non-essential amino acids
+  terms: [supplements:fetal_bovine_serum, CHEBI:17334, CHEBI:17076, supplements:nonessential_amino_acids]
+  note: 10% heat-inactivated FBS, 1% penicillin-streptomycin (penicillin and streptomycin), 1% non-essential amino acids; amounts and heat inactivation kept here because one mapping cannot carry a concentration per term.
+- field: cell_types
+  stated: rat left-ventricle neonatal cardiac cells
+  terms: [CL:0002494]
+  no_ontology_term: cells of the left ventricle as a mixed population (CL has no such class)
+  split:
+  - {words: rat, field: species}
+  - {words: neonatal, field: donor_age}
+  note: Mixed cardiac cells isolated from neonatal rat left ventricle; not stated to be cardiomyocytes only. species (rat) and donor_age (2-day-old) are already filled and agree.
+- field: cell_types
+  stated: Rat-neonatal cardiomyocyte
+  terms: [CL:0000746]
+  split:
+  - {words: Rat, field: species}
+  - {words: neonatal, field: donor_age}
+- field: cell_types
+  stated: adult left ventricular cardiomyocyte
+  terms: [CL:2000046]
+  split:
+  - {words: adult, field: donor_age}
+  note: '"left" is not kept by the CL class.'
+- field: day_of_measurement
+  stated: D0
+  flag: {kind: not a context, note: "a day label that code cannot read as a quantity; the reader should write it as the paper's day number, e.g. 'Day 0' (day of the stimulation regime, after the initial 4 days of spheroid culture)"}
+- field: day_of_measurement
+  stated: D1
+  flag: {kind: not a context, note: "a day label that code cannot read as a quantity; write it as 'Day 1'"}
+- field: day_of_measurement
+  stated: D2
+  flag: {kind: not a context, note: "a day label that code cannot read as a quantity; write it as 'Day 2'"}
+- field: day_of_measurement
+  stated: D3
+  flag: {kind: not a context, note: "a day label that code cannot read as a quantity; write it as 'Day 3'"}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: e-SiNW distribution within spheroids
+  terms: [measure:material_spatial_distribution]
+  qualifiers: {material: e-SiNWs, aspect: distribution within spheroids}
+- field: measure
+  stated: e-SiNW location
+  terms: [measure:material_spatial_distribution]
+  qualifiers: {material: e-SiNWs, aspect: extracellular or intracellular location}
+- field: measure
+  stated: diameter of spheroids
+  terms: [measure:tissue_width]
+  note: spheroid diameter; the wording is not printed as such, so no synonym.
+- field: measure
+  stated: contraction amplitude
+  terms: [measure:fractional_area_change]
+  note: The paper defines it as fractional area change ('Averaged fractional area change (i.e., contraction amplitude)'); no synonym, since 'contraction amplitude' means force or displacement elsewhere.
+- field: measure
+  stated: average contraction amplitude
+  terms: [measure:fractional_area_change]
+  note: Legends define it as fractional area change of spontaneously beating spheroids.
+- field: measure
+  stated: α-SA protein expression level
+  terms: [measure:protein_level]
+  qualifiers: {protein: α-SA, normalised_to: 'GAPDH, then the r-NC group', expressed_as: fold}
+- field: measure
+  stated: Cx-43 protein expression level
+  terms: [measure:protein_level]
+  qualifiers: {protein: Cx-43, normalised_to: 'GAPDH, then the r-NC group', expressed_as: fold}
+- field: measure
+  stated: β-MHC protein expression level
+  terms: [measure:protein_level]
+  qualifiers: {protein: β-MHC, normalised_to: 'GAPDH, then the r-NC group', expressed_as: fold}
+- field: measure
+  stated: immunofluorescent staining of α-SA, cTnI, Cx-43 and β-MHC
+  flag: {kind: several measures, note: "one image item for four proteins (α-SA, cTnI, Cx-43, β-MHC); each protein is its own protein-staining measure, so the reader should write one item per protein"}
+- field: measure
+  stated: α-SA fluorescent protein area per nuclei
+  terms: [measure:stained_area_per_nucleus]
+  qualifiers: {protein: α-SA}
+  note: normalisation differs between figures (S3B normalized over r-NC); values carry their own.
+- field: measure
+  stated: cTnI fluorescent protein area per nuclei
+  terms: [measure:stained_area_per_nucleus]
+  qualifiers: {protein: cTnI}
+- field: measure
+  stated: Cx-43 fluorescent protein area per nuclei
+  terms: [measure:stained_area_per_nucleus]
+  qualifiers: {protein: Cx-43}
+- field: measure
+  stated: β-MHC fluorescent protein area per nuclei
+  terms: [measure:stained_area_per_nucleus]
+  qualifiers: {protein: β-MHC}
+- field: measure
+  stated: TUNEL-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TUNEL}
+- field: measure
+  stated: cell death at the center of spheroids
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TUNEL, region: center of spheroids}
+  note: judged from TUNEL staining (the item's method); cell death's scope sends apoptosis by a marker stain to marker-positive cells.
+- field: measure
+  stated: calcium transient F/F0
+  terms: [measure:calcium_transient_trace]
+  qualifiers: {expressed_as: fold, normalised_to: background fluorescence intensity}
+- field: measure
+  stated: peak F/F0
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {expressed_as: fold, normalised_to: background fluorescence intensity}
+  note: F0 is background fluorescence, not the diastolic level (Fig. 4 legend).
+- field: measure
+  stated: sarcomere expression and organization within spheroids
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: assembly and location within spheroids}
+- field: measure
+  stated: sarcomere alignment within whole spheroid
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: alignment within whole spheroid}
+- field: measure
+  stated: sarcomere structure of single cells
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: structure of single cells}
+- field: measure
+  stated: GJA1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJA1, normalised_to: GAPDH and ACTB, expressed_as: normalised}
+- field: measure
+  stated: MYL2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, normalised_to: GAPDH and ACTB, expressed_as: normalised}
+- field: measure
+  stated: CACNA1C/CACNA1G mRNA expression ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: CACNA1C/CACNA1G, normalised_to: GAPDH and ACTB, expressed_as: normalised}
+- field: measure
+  stated: fraction Z-line alignment
+  terms: [measure:orientation_peak_window_fraction]
+  qualifiers: {structure: α-SA-stained Z-lines, tolerance: 20°}
+  note: area under the OrientationJ distribution within ±20° of the peak divided by the total area.

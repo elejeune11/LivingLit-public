@@ -1,0 +1,48 @@
+# Written by code from changes.yaml (version 53); never edited.
+formula: relative_decrease_rate
+kind: derived
+statement: The relative decrease of a value from its starting value per unit time, (x0 - x)/(x0*t), is the relative decrease
+  divided by the time over which it occurred.
+equations:
+- r = (x0 - x)/(x0*t)
+variables:
+  r: frequency
+  x: D
+  x0: D
+  t: time
+  s: dimensionless
+  dx: D
+assumes:
+- dx = x0 - x
+uses:
+- formula: relative_decrease
+  subs:
+    s: s
+    x: x
+    x0: x0
+    dx: dx
+- formula: ratio_def
+  subs:
+    r: r
+    a: s
+    b: t
+does_not_apply: a compounded (exponential) fall per unit time, 1 - (x/x0)^(1/t); a fall relative to a value other than the
+  starting value
+tests:
+- given:
+    x0: 100.0
+    x: 80.0
+    t: 1.0
+  expect:
+    r: 0.2
+- given:
+    x0: 100.0
+    x: 64.0
+    t: 2.0
+  expect:
+    r: 0.18
+- given:
+    x0: 100.0
+    x: 64.0
+    t: 2.0
+  does_not_apply: a compounded fall per unit time gives 0.2, not 0.18

@@ -1,0 +1,215 @@
+record: 2015_Tan
+formula_library_version: 55
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # --- fractional area change (contraction amplitude): a named operation, standard (rest - contracted)/rest
+  F3a_rNS.fac: &fac
+    item: F3a_rNS
+    formula: fac = (A0 - A)/A0
+    anchor: {quote: "Averaged fractional area change (i.e., contraction amplitude) over 3 days for r-NS spheroids", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: fac, x: A, x0: A0}}
+    inputs: &fac_in
+      A0: {not_stated: true, kind: per sample, note: "spheroid area at rest (relaxed), from threshold edge detection; which frame is taken as rest is not stated"}
+      A: {not_stated: true, kind: per sample, note: spheroid area at peak contraction}
+    note: &fac_note "a named operation (fractional area change) taken as the standard (rest area - contracted area)/rest area; the paper gives no formula. No values are printed or read, so nothing is rebuilt."
+  F3c_rWS.fac:
+    <<: *fac
+    item: F3c_rWS
+    anchor: {quote: "Averaged fractional area change over 3 days for r-WS spheroids", where: Fig. 3 legend}
+  F3bd_profiles.fac: &fac3bd
+    <<: *fac
+    item: F3bd_profiles
+    anchor: {quote: "(i.e., fractional area change and beats per minute)", where: Video and image analysis of beating spheroids, file: NIHMS684242-supplement-Supplementary.pdf}
+  F3bd_rNS_v_rNC.fac: {<<: *fac3bd, item: F3bd_rNS_v_rNC}
+  F3bd_rNS_v_rNC_p.fac: {<<: *fac3bd, item: F3bd_rNS_v_rNC_p}
+  F3bd_rWS_v_rWC.fac: {<<: *fac3bd, item: F3bd_rWS_v_rWC}
+  F3bd_rWS_v_rWC_p.fac: {<<: *fac3bd, item: F3bd_rWS_v_rWC_p}
+  F3bd_rWS_v_rNS.fac: {<<: *fac3bd, item: F3bd_rWS_v_rNS}
+  F4a_hWC_v_hNC.fac: &fac4
+    <<: *fac
+    item: F4a_hWC_v_hNC
+    anchor: {quote: "Representative fractional area change (i.e., contraction amplitude) of spontaneously beating spheroids", where: "Fig. 4B,C legend"}
+  F4a_hNS_v_hNC.fac: {<<: *fac4, item: F4a_hNS_v_hNC}
+  F4a_hWS_v_hNC.fac: {<<: *fac4, item: F4a_hWS_v_hNC}
+  F4a_hNS_v_hWC.fac: {<<: *fac4, item: F4a_hNS_v_hWC}
+  F4a_hWS_v_hWC.fac: {<<: *fac4, item: F4a_hWS_v_hWC}
+  F4a_hWS_v_hNS.fac: {<<: *fac4, item: F4a_hWS_v_hNS}
+  F4bc_Day0.fac: {<<: *fac4, item: F4bc_Day0}
+  F4bc_Day6.fac: {<<: *fac4, item: F4bc_Day6}
+  S7c_hWC_v_hNC.fac: &fac7
+    <<: *fac
+    item: S7c_hWC_v_hNC
+    anchor: {quote: "Average contraction amplitude (i.e., fractional area change) of spontaneously beating spheroids", where: Supporting Information Figure 7C legend, file: NIHMS684242-supplement-Supplementary.pdf}
+  S7c_hNS_v_hNC.fac: {<<: *fac7, item: S7c_hNS_v_hNC}
+  S7c_hNS_v_hWC.fac: {<<: *fac7, item: S7c_hNS_v_hWC}
+  S7c_hWS_v_hWC.fac: {<<: *fac7, item: S7c_hWS_v_hWC}
+  S7c_hWS_v_hNS.fac: {<<: *fac7, item: S7c_hWS_v_hNS}
+
+  # --- Fig. 4A: amplitude averaged over Day 1 to Day 7
+  F4a_hWC_v_hNC.day_average: &dayavg
+    item: F4a_hWC_v_hNC
+    formula: m = S/n
+    anchor: {quote: "Average contraction amplitude from Day 1 to Day 7 of each group", where: Fig. 4A legend}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: "sum of the daily fractional area changes, Day 1 to Day 7 (each from the .fac step)"}
+      n: {not_stated: true, kind: constant, note: "number of days averaged; Day 1 to Day 7 gives 7 if every day was recorded, not stated"}
+    note: whether days are averaged per spheroid before the group mean, or group means averaged over days, is not stated
+  F4a_hNS_v_hNC.day_average: {<<: *dayavg, item: F4a_hNS_v_hNC}
+  F4a_hWS_v_hNC.day_average: {<<: *dayavg, item: F4a_hWS_v_hNC}
+  F4a_hNS_v_hWC.day_average: {<<: *dayavg, item: F4a_hNS_v_hWC}
+  F4a_hWS_v_hWC.day_average: {<<: *dayavg, item: F4a_hWS_v_hWC}
+  F4a_hWS_v_hNS.day_average: {<<: *dayavg, item: F4a_hWS_v_hNS}
+
+  # --- percent increase of hWC over hNC (the paper's 55 %)
+  F4a_hWC_v_hNC.amp_increase_text: &inc
+    item: F4a_hWC_v_hNC
+    formula: d = (x - x0)/x0
+    anchor: {quote: "averaged more than 55% higher than the hiPSC-NC spheroids from Day 1 to Day 7", where: p. 2769}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {derived: F4a_hWC_v_hNC.day_average, kind: per sample, note: "group hWC: average contraction amplitude, Day 1 to Day 7 (Fig. 4A bar; not read)"}
+      x0: {derived: F4a_hWC_v_hNC.day_average, kind: per sample, note: "group hNC: average contraction amplitude, Day 1 to Day 7 (Fig. 4A bar; not read)"}
+    output: F4a_hWC_v_hNC.values.amp_increase_text
+    aggregation: not stated
+    alternatives:
+    - {label: ratio of the day-averaged group means, formula: d = (x - x0)/x0, note: "x, x0 the Fig. 4A bar heights"}
+    - {label: mean over Day 1 to Day 7 of the daily relative change, note: "the text's 'averaged ... from Day 1 to Day 7' may average daily percentages"}
+    note: printed as a lower bound ('more than'); Fig. 4A has no readings, so code cannot rebuild it
+  F4a_hWC_v_hNC.amp_increase_abstract:
+    <<: *inc
+    anchor: {quote: ">55% increase in average contraction amplitude", where: Abstract}
+    output: F4a_hWC_v_hNC.values.amp_increase_abstract
+
+  # --- Western blot: relative to GAPDH, normalised to r-NC
+  F3e_aSA.relative_expression: &wb
+    item: F3e_aSA
+    formula: r = (P/G)/(P0/G0)
+    anchor: {quote: "expression levels relative to GAPDH expression after 7 days with or without electrical stimulation normalized to the r-NC group", where: Fig. 3E legend}
+    library: {formula: ratio_of_products, vars: {r: r, a1: P, b1: P0, a2: G0, b2: G}}
+    inputs:
+      P: {not_stated: true, kind: per sample, note: band intensity of the protein (ImageJ)}
+      G: {not_stated: true, kind: per sample, note: GAPDH band intensity in the same lane}
+      P0: {not_stated: true, kind: constant, note: protein band intensity of the r-NC group}
+      G0: {not_stated: true, kind: constant, note: GAPDH band intensity of the r-NC group}
+    note: whether r-NC is normalised per experiment (per blot) or to the r-NC mean is not stated
+  F3e_Cx43.relative_expression: {<<: *wb, item: F3e_Cx43}
+  F3e_bMHC.relative_expression: {<<: *wb, item: F3e_bMHC}
+
+  # --- immunofluorescence: fluorescence-covered area per nuclei, normalised to NC
+  S3b_aSA.area_per_nuclei: &ifr
+    item: S3b_aSA
+    formula: r = (Af/Nn)/(Af0/Nn0)
+    anchor: {quote: "Protein expression levels based on fluorescent signal-covered area per nuclei normalized over r-NC expression", where: Supporting Information Figure 3 legend, file: NIHMS684242-supplement-Supplementary.pdf}
+    library: {formula: ratio_of_products, vars: {r: r, a1: Af, b1: Af0, a2: Nn0, b2: Nn}}
+    inputs: &if_in
+      Af: {not_stated: true, kind: per sample, note: fluorescence-covered area in one picture region}
+      Nn: {not_stated: true, kind: per sample, note: number of nuclei in the same picture region}
+      Af0: {not_stated: true, kind: constant, note: fluorescence-covered area of the NC reference (r-NC or hiPSC-NC)}
+      Nn0: {not_stated: true, kind: constant, note: number of nuclei of the NC reference}
+    note: "Methods: 'fluorescence area coverage divided by the number of nuclei', then normalised over the NC group; whether NC is its regions' mean is not stated"
+  S3b_cTnI.area_per_nuclei: {<<: *ifr, item: S3b_cTnI}
+  S3b_Cx43.area_per_nuclei: {<<: *ifr, item: S3b_Cx43}
+  S3b_bMHC.area_per_nuclei: {<<: *ifr, item: S3b_bMHC}
+  F5_aSA.area_per_nuclei: &iff5
+    <<: *ifr
+    item: F5_aSA
+    anchor: {quote: "Protein expression analysis based on fluorescent signal-covered area per nuclei normalized over", where: Fig. 5C legend}
+  F5_cTnI.area_per_nuclei: {<<: *iff5, item: F5_cTnI}
+  F5_Cx43.area_per_nuclei: {<<: *iff5, item: F5_Cx43}
+  F5_bMHC.area_per_nuclei: {<<: *iff5, item: F5_bMHC}
+  S5c_aSA.area_per_nuclei: &ifs5
+    <<: *ifr
+    item: S5c_aSA
+    anchor: {quote: "Protein expression analysis based on fluorescent signal-covered area per nuclei normalized over hiPSC-NC expression", where: Supporting Information Figure 5C legend, file: NIHMS684242-supplement-Supplementary.pdf}
+  S5c_cTnI.area_per_nuclei: {<<: *ifs5, item: S5c_cTnI}
+  S7d_aSA.area_per_nuclei: &ifs7
+    <<: *ifr
+    item: S7d_aSA
+    anchor: {quote: "Protein expression analysis based on fluorescent signal-covered area per nuclei normalized over hiPSC-NC expression", where: Supporting Information Figure 7D legend, file: NIHMS684242-supplement-Supplementary.pdf}
+  S7d_cTnI.area_per_nuclei: {<<: *ifs7, item: S7d_cTnI}
+
+  # --- calcium transients: F/F0
+  F4de_traces.f_over_f0: &ff0
+    item: F4de_traces
+    formula: r = F/F0
+    anchor: {quote: "F/F0, refers to measured fluorescence intensity normalized to background fluorescence intensity", where: "Fig. 4D,E legend"}
+    library: {formula: ratio_def, vars: {r: r, a: F, b: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: "measured fluorescence intensity, per frame and region of interest"}
+      F0: {not_stated: true, kind: per sample, note: "background fluorescence intensity (the paper's F0 is background, not the diastolic baseline)"}
+  F4f_peak.f_over_f0:
+    <<: *ff0
+    item: F4f_peak
+    note: taken at the transient peak; how the seven regions of interest per spheroid are combined into one value is not stated
+
+  # --- qPCR: dCt, then 2^(-dCt)
+  S6_GJA1.dct: &dct
+    item: S6_GJA1
+    formula: dct = ct - cr
+    anchor: {quote: "normalized as the change in cycle threshold (Ct) to GAPDH and ACTB (dCt)", where: qRT-PCR, file: NIHMS684242-supplement-Supplementary.pdf}
+    library: {formula: difference_from_reference, vars: {d: dct, x: ct, x0: cr}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: Ct of the target gene}
+      cr: {not_stated: true, kind: per sample, note: reference Ct from GAPDH and ACTB; how the two references are combined is not stated}
+    alternatives:
+    - {label: reference Ct the arithmetic mean of GAPDH and ACTB Ct, formula: cr = (cg + ca)/2}
+    - {label: "ACTB only, as the Supporting Information Figure 6 axis reads 'normalized to β-actin'", formula: cr = ca}
+    - {label: GAPDH only, formula: cr = cg}
+  S6_MYL2.dct: {<<: *dct, item: S6_MYL2}
+  S6_GJA1.expression: &expr
+    item: S6_GJA1
+    formula: e = 2^(-dct)
+    anchor: {quote: "mRNA expression = 2^(-(dCt))", where: qRT-PCR, file: NIHMS684242-supplement-Supplementary.pdf}
+    library: {formula: ddct_relative_expression, vars: {r: e, ddct: dct}}
+    inputs:
+      dct: {derived: S6_GJA1.dct, kind: per sample}
+    note: the paper exponentiates dCt (no calibrator group subtracted); the library's 2^-x form is mapped with ddct = dCt. Whether values are then normalised to hiPSC-NC is not stated
+  S6_MYL2.expression:
+    <<: *expr
+    item: S6_MYL2
+    inputs:
+      dct: {derived: S6_MYL2.dct, kind: per sample}
+  S6_CACNA1C_G.ratio:
+    item: S6_CACNA1C_G
+    formula: q = eC/eG
+    anchor: {quote: "increased ratio of gene expression of the calcium channel L-type/T-type subunits (CACNA1C/CACNA1G)", where: p. 2769}
+    library: {formula: ratio_def, vars: {r: q, a: eC, b: eG}}
+    inputs:
+      eC: {not_stated: true, kind: per sample, note: "CACNA1C mRNA expression, 2^(-dCt) as for S6_GJA1"}
+      eG: {not_stated: true, kind: per sample, note: "CACNA1G mRNA expression, 2^(-dCt) as for S6_GJA1"}
+    note: the ratio equals 2^(-(dCt_C - dCt_G)); whether it is formed per sample or from means is not stated
+
+  # --- sarcomere length and Z-line alignment
+  F6f_hWC_v_hNC.sarcomere_length: &sl
+    item: F6f_hWC_v_hNC
+    formula: sl = Lp/ns
+    anchor: {quote: "were measured and divided by the number of sarcomeres (space between profile peaks)", where: Single cell cardiomyocyte analysis, file: NIHMS684242-supplement-Supplementary.pdf}
+    library: {formula: ratio_def, vars: {r: sl, a: Lp, b: ns}}
+    inputs:
+      Lp: {not_stated: true, kind: per sample, note: length of the fluorescence profile line through at least 6 consecutive sarcomeres}
+      ns: {not_stated: true, kind: per sample, note: number of sarcomeres (spaces between profile peaks) along the line}
+    note: 3 striated regions per cell; how the 3 are combined into one value per cell (n = 9 cells) is not stated
+  F6f_hWC_v_pre.sarcomere_length: {<<: *sl, item: F6f_hWC_v_pre}
+  F6h_hWC_v_hNC.alignment_fraction: &za
+    item: F6h_hWC_v_hNC
+    formula: f = a20/atot
+    anchor: {quote: "The area under the curve at ±20° the peak orientation degree divided by the total area under the curve", where: Single cell cardiomyocyte analysis, file: NIHMS684242-supplement-Supplementary.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a20, b: atot}}
+    inputs:
+      a20: {not_stated: true, kind: per sample, note: area under the OrientationJ orientation distribution within ±20° of its peak}
+      atot: {not_stated: true, kind: per sample, note: total area under the orientation distribution}
+    note: a part of a whole, so in [0, 1] (fraction_bounds); no value is printed or read to bound
+  F6h_hWC_v_pre.alignment_fraction: {<<: *za, item: F6h_hWC_v_pre}
+  F6h_rat.alignment_fraction: {<<: *za, item: F6h_rat}
+assumptions:
+  S6_GJA1.expression: &ddct_as
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  S6_MYL2.expression: *ddct_as
+bounds: []
+proposals: []

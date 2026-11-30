@@ -1,0 +1,334 @@
+record: 2016_Eng
+vocabulary_version: 85
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- context fields
+- add_synonym:
+    id: CVCL_D093
+    text: hES02
+    anchor: using hESC-derived cardiomyocytes (hES02 line)
+- add_term:
+    field: cm_medium
+    id: cm_medium:stempro_34
+    label: StemPro-34
+    parent: null
+    definition: StemPro-34 serum-free medium (Life Technologies), originally formulated for haematopoietic cells, used as the base medium for differentiating and culturing cardiomyocytes.
+    scope: StemPro-34 based medium, its additions in supplements; not RPMI 1640, DMEM, IMDM, α-MEM, Medium 199, BPEL, CDM3 or a vendor cardiomyocyte maintenance medium (iCell, Cor.4U), and not a medium named only as EHT, NBS or mixed cell-type medium.
+- adopt_own:
+    field: supplements
+    id: supplements:transferrin
+    label: transferrin
+    definition: The iron-binding serum glycoprotein transferrin, added to the culture medium without saying whether it is iron-loaded (holo) or iron-free (apo).
+    scope: Purified transferrin added on its own; not a serum or serum replacement that contains it (fetal bovine serum, horse serum, KnockOut Serum Replacement, AlbuMAX), not a supplement mix (B27, EGM-2MV, antibiotic-antimycotic), and not a growth factor (VEGF, TGFβ-1, Long R3 IGF-1).
+    lookup: "livinglit lookup chebi transferrin: CHEBI:2786 Apotransferrin and CHEBI:746965 Holo-transferrin only; the paper does not say which form, and ChEBI has no class for transferrin of unstated form."
+- add_synonym:
+    id: supplements:vegf
+    text: vascular endothelial growth factor
+    anchor: vascular endothelial growth factor
+- add_synonym:
+    id: CHEBI:760509
+    field: supplements
+    text: basic fibroblast growth factor
+    anchor: basic fibroblast growth factor (CM Media) until the end of the study
+- add_synonym:
+    id: preparation:cryosection
+    text: cryosectioned
+    anchor: overnight and cryosectioned at 8
+- add_synonym:
+    id: preparation:intact_tissue
+    text: EBs
+    anchor: Video acquisition of EBs was taken at least 20 min after stopping electrical stimulation
+- add_term:
+    field: preparation
+    id: preparation:small_cell_clusters
+    label: small cell clusters
+    parent: preparation:dissociated_cells
+    definition: Living clusters of a few cells made by partially dissociating a tissue or aggregate, measured without replating.
+    scope: Partially dissociated multicellular clusters (a few coupled cells); not cells replated on a new surface before measurement (replated cells), and not single cells, which stay on the parent term.
+    synonyms:
+    - text: small cell clusters
+      anchor: partially dissociated to create small cell clusters
+# ---- measures
+- add_synonym:
+    id: measure:action_potential_peak_potential
+    text: Peak voltage
+    anchor: evidence.F4h_peak.anchor
+- add_synonym:
+    id: measure:diastolic_depolarisation_rate
+    text: End-diastolic depolarization slope
+    anchor: evidence.S10b_EDD.anchor
+- add_synonym:
+    id: measure:upstroke_velocity
+    text: maximal upstroke velocity
+    anchor: maximal upstroke velocity
+- add_term:
+    field: measure
+    id: measure:cumulative_contraction_strain
+    label: cumulative contraction strain
+    parent: null
+    dimension: dimensionless
+    definition: Sum of the contractile strain of all contractions within a recording period, from image correlation of videos of a beating tissue or aggregate.
+    scope: Strain summed over every contraction in a period, so it rises with beat rate as well as with strain per contraction; the strain of one contraction is an image-based contraction amplitude (metric strain per beat), not this term, and it is not tissue shortening as a fraction of length (contractile shortening) or area change (fractional change in area).
+- add_term:
+    field: measure
+    id: measure:cell_cluster_diameter
+    label: cell cluster diameter
+    parent: null
+    dimension: length
+    definition: Diameter of small multicellular clusters of a few cells, such as those made by partial dissociation for patch clamp.
+    scope: Size of a cluster of a few cells; not the diameter of a single cell (cell diameter), of an embryoid body (embryoid body diameter), of a myofibril or of a fibre.
+- standing_key:
+    measure: measure:cumulative_contraction_strain
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, method, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:cell_cluster_diameter
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+mappings:
+# ---- context
+- field: differentiation_factors
+  stated: BMP-4 + Activin A + basic fibroblast growth factor + hDKK and/or XAV939
+  flag:
+    kind: alternatives
+    note: "'hDKK and/or XAV939' gives alternative Wnt inhibitors (either or both); the set of factors is not one context. Re-read: write the factors actually used, or state that either was used."
+- field: measurement_medium
+  stated: CM Media
+  terms: [measurement_medium:culture_medium]
+  qualifiers:
+    medium: CM Media (StemPro-34 with VEGF and bFGF)
+  note: The paper's own culture medium (CM Media) used as the bath for videos and calcium imaging; no synonym added, as 'CM Media' names this paper's recipe.
+- field: dissociation_reagent
+  stated: Liberase TM
+  terms: [dissociation_reagent:collagenase]
+  qualifiers:
+    type: Liberase TM
+    concentration: 75 µg/ml
+  note: Liberase TM is a purified collagenase I/II blend with thermolysin; collagenase with its type as a qualifier, as the collagenase scope asks.
+- field: time_point
+  stated: following washout
+  flag:
+    kind: not a context
+    note: "time_point takes a number or a declared state; 'following washout' is neither. Methods state videos were taken after washing three times and equilibrating for 20 min; re-read (e.g. '20 min after washout')."
+# ---- measures
+- field: measure
+  stated: troponin/DAPI
+  terms: [measure:stained_area_ratio]
+  qualifiers:
+    protein: troponin
+    normalised_to: DAPI
+    expressed_as: normalised
+  note: Axis 'Relative troponin/DAPI'; troponin-stained area relative to DAPI.
+- field: measure
+  stated: connexin-43 count/DAPI
+  terms: [measure:protein_puncta_per_cell]
+  qualifiers:
+    protein: connexin-43
+    normalised_to: DAPI-stained nuclei
+  note: Count of connexin-43 gap-junction spots per nucleus (text 'a greater number of connexin-43 gap junctions').
+- field: measure
+  stated: relative fluorescent area (troponin and hERG)
+  terms: [measure:stained_area_ratio]
+  qualifiers:
+    protein: troponin and hERG
+    expressed_as: normalised
+  note: One panel 'Relative fluorescent area'; the legend does not say whether it is of troponin, hERG or both, so the protein qualifier keeps both names and will not match a single-protein value.
+- field: measure
+  stated: sarcomere thickness
+  terms: [measure:z_disk_width]
+  note: "Methods: 'Sarcomere thickness was measured as the width of a single Z-line' (TEM). No synonym added: elsewhere 'sarcomere thickness' may mean myofibril width."
+- field: measure
+  stated: sarcomere width
+  terms: [measure:z_disk_width]
+  note: Fig. 5c TEM, representative images ('widest sarcomeres'); taken as the same Z-line width the paper defines for sarcomere thickness.
+- field: measure
+  stated: TNNI3 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: GJA1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJA1, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: TTN expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TTN, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: KCNH2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNH2, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: MYH6 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: NKX2.5 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NKX2.5, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: NPPA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NPPA, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: MYL2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: ANKRD1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ANKRD1, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: IGF1R expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: IGF1R, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: KCNJ2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNJ2, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: RYR2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: SLC8A1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SLC8A1, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: CACNA1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CACNA1, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+  note: CACNA1 as printed (a gene family prefix; the subunit is not named).
+- field: measure
+  stated: GJA5 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJA5, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: GJC1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJC1, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: GJD3 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJD3, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: SCN5A expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN5A, expressed_as: fold, normalised_to: "control group (ΔΔCt, calsequestrin reference)"}
+- field: measure
+  stated: KCNH2 expression (microarray)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNH2}
+  note: Microarray; the method lives on the item, not the measure.
+- field: measure
+  stated: GJA5 expression (microarray)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJA5}
+- field: measure
+  stated: IGF1R expression (microarray)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: IGF1R}
+- field: measure
+  stated: CAMK2B expression (microarray)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CAMK2B}
+- field: measure
+  stated: VWF expression (microarray)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: VWF}
+- field: measure
+  stated: CDH6 expression (microarray)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CDH6}
+- field: measure
+  stated: CNN2 expression (microarray)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CNN2}
+- field: measure
+  stated: MYLK expression (microarray)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYLK}
+- field: measure
+  stated: KDR+ PDGFR-A+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: KDR+ PDGFR-A+}
+- field: measure
+  stated: KDR+ PDGFR-A− cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: KDR+ PDGFR-A−}
+- field: measure
+  stated: KDR− PDGFR-A+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: KDR− PDGFR-A+}
+- field: measure
+  stated: KDR− PDGFR-A− cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: KDR− PDGFR-A−}
+- field: measure
+  stated: SIRPA-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: SIRPA}
+- field: measure
+  stated: cTnT-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: troponin-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: troponin}
+- field: measure
+  stated: TUNEL+/DAPI
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TUNEL, normalised_to: DAPI-stained nuclei}
+  note: Percent of nuclei TUNEL-positive (apoptosis by a marker stain, which the cell death scope sends to marker-positive cells).
+- field: measure
+  stated: percent rapid depolarizing cells
+  terms: [measure:cardiomyocyte_subtype_proportion]
+  qualifiers: {subtype: rapid depolarizer}
+  note: Cells classed from their action potentials (dV/dtmax above Q3 + 1.5 IQR); an electrophysiological class kept apart from ventricular/atrial/nodal by the subtype qualifier.
+- field: measure
+  stated: strain per beat
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers: {metric: strain per beat}
+  note: Image-correlation strain summed over contractions and divided by their number; the legend's 'Strain rate per beat' is the reader's suspected error.
+- field: measure
+  stated: normalized cumulative strain
+  terms: [measure:cumulative_contraction_strain]
+  qualifiers: {expressed_as: normalised}
+  note: What it is normalised to is not printed.
+- field: measure
+  stated: calcium transient full width half maximum
+  terms: [measure:calcium_transient_fwhm]
+- field: measure
+  stated: calcium transient decay time constant (tau)
+  terms: [measure:calcium_transient_decay_constant]
+- field: measure
+  stated: action potential duration at 90% repolarization (APD90)
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: action potential duration at 30% repolarization (APD30)
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD30}
+- field: measure
+  stated: action potential duration at 50% repolarization (APD50)
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: spontaneous action potential rate
+  terms: [measure:action_potential_frequency]
+  note: "Methods: 'rate of spontaneous APs' of patch-clamped small cell clusters."
+- field: measure
+  stated: percent EB area by fluorescence
+  flag:
+    kind: several measures
+    note: "One item holds the percent EB area of two labels ('Percent EB area displaying each fluorescence', red and green CellTracker) per mixing ratio; write one item per label."

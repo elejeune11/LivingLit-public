@@ -1,0 +1,315 @@
+record: 2018_Macqueen
+formula_library_version: 43
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---------------------------------------------------------------- ejection fraction (TXT1)
+  TXT1_EF.ef_nrvm:
+    item: TXT1_EF
+    group: nrvm
+    measure: ejection fraction
+    formula: "EF = dV/EDV"
+    anchor: {quote: "Thus, ejection fractions were ~1% (rat)", where: "Results, Intraventricular pressure and volume measurements"}
+    library: {formula: ratio_def, vars: {r: EF, a: dV, b: EDV}}
+    inputs:
+      dV: {value: TXT1_dV.values.dV_nrvm_text, kind: not stated}
+      EDV:
+        printed: "~500"
+        unit: μl
+        anchor: {quote: "ventricles have a diastolic chamber volume of ~500", where: Abstract}
+        kind: constant
+        note: the scaffold's design diastolic volume; the paper does not say a measured end-diastolic volume was used
+    output: TXT1_EF.values.EF_nrvm_text
+    note: '"Thus" ties the ejection fraction to the printed volume change; the denominator is not named, so the design volume is taken as the one the abstract prints.'
+  TXT1_EF.ef_hipsc:
+    item: TXT1_EF
+    group: hipsc
+    measure: ejection fraction
+    formula: "EF = dV/EDV"
+    anchor: {quote: "Thus, ejection fractions were ~1% (rat)", where: "Results, Intraventricular pressure and volume measurements"}
+    library: {formula: ratio_def, vars: {r: EF, a: dV, b: EDV}}
+    inputs:
+      dV: {value: TXT1_dV.values.dV_hipsc_text, kind: not stated}
+      EDV:
+        printed: "~500"
+        unit: μl
+        anchor: {quote: "ventricles have a diastolic chamber volume of ~500", where: Abstract}
+        kind: constant
+        note: the scaffold's design diastolic volume; the paper does not say a measured end-diastolic volume was used
+    output: TXT1_EF.values.EF_hipsc_text
+  TXT1_EF.factor_lo:
+    item: TXT1_EF
+    measure: ejection fraction
+    formula: "f = EFh/EF"
+    anchor: {quote: "smaller than expected for healthy mammalian ventricles by factors of roughly 50", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: EFh, b: EF}}
+    inputs:
+      EFh: {not_stated: true, kind: not stated, note: no healthy mammalian ejection fraction is printed}
+      EF: {value: TXT1_EF.values.EF_hi_discussion, kind: not stated}
+    output: TXT1_EF.values.factor_lo_discussion
+    note: The smaller factor (50) is paired with the larger ejection fraction (1.0 %); the paper prints the two ranges without pairing them.
+  TXT1_EF.factor_hi:
+    item: TXT1_EF
+    measure: ejection fraction
+    formula: "f = EFh/EF"
+    anchor: {quote: "smaller than expected for healthy mammalian ventricles by factors of roughly 50", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: EFh, b: EF}}
+    inputs:
+      EFh: {not_stated: true, kind: not stated, note: no healthy mammalian ejection fraction is printed}
+      EF: {value: TXT1_EF.values.EF_lo_discussion, kind: not stated}
+    output: TXT1_EF.values.factor_hi_discussion
+    note: The larger factor (250) is paired with the smaller ejection fraction (~0.2 %).
+  TXT1_EF.fraction_of_healthy_rat:
+    item: TXT1_EF
+    measure: ejection fraction
+    formula: "r = EF/EFh"
+    anchor: {quote: "ejection fraction of healthy rats", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: EF, b: EFh}}
+    inputs:
+      EF: {value: TXT1_EF.values.EF_nrvm_discussion, kind: not stated}
+      EFh: {not_stated: true, kind: not stated, note: no healthy rat ejection fraction is printed or cited at this sentence}
+    output: TXT1_EF.values.EF_fraction_of_healthy_rat
+
+  # ---------------------------------------------------------------- stroke work (TXT1)
+  TXT1_WS.ws_nrvm:
+    item: TXT1_WS
+    group: nrvm
+    measure: stroke work
+    formula: "WS = dP*dV"
+    anchor: {quote: "stroke work was WS ~ 0.25 mmHg", where: "Results, Intraventricular pressure and volume measurements"}
+    library: {formula: pressure_volume_work, vars: {W: WS, P: dP, V: dV}}
+    inputs:
+      dP: {value: TXT1_dP.values.dP_text, kind: not stated}
+      dV: {value: TXT1_dV.values.dV_nrvm_text, kind: not stated}
+    output: TXT1_WS.values.WS_nrvm_text
+    alternatives:
+      - label: elliptical loop area
+        formula: "WS = pi*dP*dV/4"
+        note: the paper describes its PV loops as elliptical; the area of an ellipse with full axes dP and dV is pi/4 of the product
+    note: '"Thus ... stroke work was" follows the printed pressure and volume changes; 50 μmHg × 5 μl = 0.25 mmHg × μl, so the product is the stated formula. Units μmHg and μl differ from the output unit mmHg × μl.'
+  TXT1_WS.ws_hipsc:
+    item: TXT1_WS
+    group: hipsc
+    measure: stroke work
+    formula: "WS = dP*dV"
+    anchor: {quote: "stroke work was WS ~ 0.25 mmHg", where: "Results, Intraventricular pressure and volume measurements"}
+    library: {formula: pressure_volume_work, vars: {W: WS, P: dP, V: dV}}
+    inputs:
+      dP: {value: TXT1_dP.values.dP_text, kind: not stated}
+      dV: {value: TXT1_dV.values.dV_hipsc_text, kind: not stated}
+    output: TXT1_WS.values.WS_hipsc_text
+    alternatives:
+      - label: elliptical loop area
+        formula: "WS = pi*dP*dV/4"
+        note: the paper describes its PV loops as elliptical
+  TXT1_WS.factor_mouse:
+    item: TXT1_WS
+    measure: stroke work
+    formula: "f = WSn/WS"
+    anchor: {quote: "was less than mouse, rat or human left ventricles", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: WSn, b: WS}}
+    inputs:
+      WSn:
+        by_reference:
+          citation: c24
+          anchor: {quote: "was less than mouse, rat or human left ventricles", where: Discussion}
+        kind: not stated
+      WS: {not_stated: true, kind: not stated, note: which engineered stroke work (0.05 or 0.25 mmHg × μl) is divided is not stated}
+    output: TXT1_WS.values.factor_mouse_discussion
+  TXT1_WS.factor_rat:
+    item: TXT1_WS
+    measure: stroke work
+    formula: "f = WSn/WS"
+    anchor: {quote: "was less than mouse, rat or human left ventricles", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: WSn, b: WS}}
+    inputs:
+      WSn:
+        by_reference:
+          citation: c24
+          anchor: {quote: "was less than mouse, rat or human left ventricles", where: Discussion}
+        kind: not stated
+      WS: {not_stated: true, kind: not stated, note: which engineered stroke work is divided is not stated}
+    output: TXT1_WS.values.factor_rat_discussion
+  TXT1_WS.factor_human:
+    item: TXT1_WS
+    measure: stroke work
+    formula: "f = WSn/WS"
+    anchor: {quote: "was less than mouse, rat or human left ventricles", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: WSn, b: WS}}
+    inputs:
+      WSn:
+        by_reference:
+          citation: c24
+          anchor: {quote: "was less than mouse, rat or human left ventricles", where: Discussion}
+        kind: not stated
+      WS: {not_stated: true, kind: not stated, note: which engineered stroke work is divided is not stated}
+    output: TXT1_WS.values.factor_human_discussion
+
+  # ---------------------------------------------------------------- normalised stroke work (F3b)
+  F3b_ws_rat.normalised:
+    item: F3b_ws_rat
+    measure: stroke work
+    formula: "r = WS/WS0"
+    anchor: {quote: "WS/WS0", where: Fig. 3b axis label, kind: figure text}
+    library: {formula: ratio_def, vars: {r: r, a: WS, b: WS0}}
+    inputs:
+      WS: {not_stated: true, kind: per sample, note: absolute stroke work per dose is not printed or plotted}
+      WS0: {not_stated: true, kind: per sample, note: each ventricle's own stroke work before isoproterenol}
+  F3b_ws_hum.normalised:
+    item: F3b_ws_hum
+    measure: stroke work
+    formula: "r = WS/WS0"
+    anchor: {quote: "WS/WS0", where: Fig. 3b axis label, kind: figure text}
+    library: {formula: ratio_def, vars: {r: r, a: WS, b: WS0}}
+    inputs:
+      WS: {not_stated: true, kind: per sample, note: absolute stroke work per dose is not printed or plotted}
+      WS0: {not_stated: true, kind: per sample, note: each ventricle's own stroke work before isoproterenol}
+
+  # ---------------------------------------------------------------- beat rate % increase (F3c)
+  F3c_pct_rat_m4_0.increase:
+    item: F3c_pct_rat_m4_0
+    measure: beat rate
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "Beat rate (% increase)", where: Fig. 3c axis label, kind: figure text}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {reading: f3c_beat_rate/hz_rat__rat_m4, kind: per sample}
+      x0: {reading: f3c_beat_rate/hz_rat__rat_0, kind: per sample}
+    output: F3c_pct_rat_m4_0.values.increase_text
+    aggregation: mean of per-sample
+    note: The % panel puts every ventricle at 0 at baseline, so each ventricle's change is taken from its own baseline. The Hz points are drawn in the same ventricle order in every dose group (their per-index % changes reproduce the read % points), so readings pair by index.
+  F3c_pct_hum_m4_0.increase:
+    item: F3c_pct_hum_m4_0
+    measure: beat rate
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "Beat rate (% increase)", where: Fig. 3c axis label, kind: figure text}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {reading: f3c_beat_rate/hz_hum__hum_m4, kind: per sample}
+      x0: {reading: f3c_beat_rate/hz_hum__hum_0, kind: per sample}
+    output: F3c_pct_hum_m4_0.values.increase_text
+    aggregation: mean of per-sample
+
+  # ---------------------------------------------------------------- conduction velocity (F1d)
+  F1d_cv_nrvm.cv:
+    item: F1d_cv_nrvm
+    group: nrvm_apical
+    measure: calcium wavefront propagation velocity
+    formula: "v = d/(t2 - t1)"
+    anchor: {quote: "Mean calcium wavefront propagation velocity from apex to base", where: "Results, Model ventricle chambers"}
+    library: {formula: conduction_velocity_def, vars: {v: v, d: d, t2: t2, t1: t1}}
+    inputs:
+      d: {not_stated: true, kind: not stated, note: apex-to-base path length not printed}
+      t2: {not_stated: true, kind: not stated, note: activation time at the base (average time to maximum upstroke slope)}
+      t1: {not_stated: true, kind: not stated, note: activation time at the apex}
+    output: F1d_cv_nrvm.values.cv_nrvm_text
+    aggregation: not stated
+  F1d_cv_hipsc.cv:
+    item: F1d_cv_hipsc
+    group: hipsc_apical
+    measure: calcium wavefront propagation velocity
+    formula: "v = d/(t2 - t1)"
+    anchor: {quote: "Mean calcium wavefront propagation velocity from apex to base", where: "Results, Model ventricle chambers"}
+    library: {formula: conduction_velocity_def, vars: {v: v, d: d, t2: t2, t1: t1}}
+    inputs:
+      d: {not_stated: true, kind: not stated, note: apex-to-base path length not printed}
+      t2: {not_stated: true, kind: not stated, note: activation time at the base}
+      t1: {not_stated: true, kind: not stated, note: activation time at the apex}
+    output: F1d_cv_hipsc.values.cv_hipsc_text
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- cell density (S3B)
+  S3B_volume.density:
+    item: S3B_volume
+    group: nrvm
+    measure: cell density
+    formula: "rho = Nc/V"
+    anchor: {quote: "for a total cell number", where: Discussion}
+    library: {formula: ratio_def, vars: {r: rho, a: Nc, b: V}}
+    inputs:
+      Nc: {value: S3B_volume.values.total_cells, kind: constant}
+      V: {value: S3B_volume.values.scaffold_volume, kind: constant}
+    output: S3B_volume.values.density_volume
+  S3B_volume.fold_vs_rat_heart:
+    item: S3B_volume
+    measure: cell density
+    formula: "f = rhoh/rho"
+    anchor: {quote: "which is approximately tenfold less than", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: rhoh, b: rho}}
+    inputs:
+      rhoh:
+        by_reference:
+          citation: c75
+          anchor: {quote: "in 21-day-old or 3-month-old rat hearts", where: Discussion}
+        kind: not stated
+      rho: {value: S3B_volume.values.density_volume, kind: constant}
+    output: S3B_volume.values.fold_vs_rat_heart
+  S3B_area.density:
+    item: S3B_area
+    group: nrvm
+    measure: cell density
+    formula: "rho = Nc/A"
+    anchor: {quote: "DAPI channel thresholding and nuclei counts provided a cell density estimate", where: Supplementary Fig. S3B legend, file: NIHMS976895-supplement-1.pdf}
+    library: {formula: ratio_def, vars: {r: rho, a: Nc, b: A}}
+    inputs:
+      Nc: {not_stated: true, kind: not stated, note: nuclei count not printed}
+      A: {not_stated: true, kind: not stated, note: cross-section area counted not printed}
+    output: S3B_area.values.density_area
+
+  # ---------------------------------------------------------------- XPS composition (S2C)
+  S2C_gelatin.content:
+    item: S2C_gelatin
+    measure: gelatin content
+    formula: "g = cN/fN"
+    anchor: {quote: "each normalized to the element’s percentage within their respective", where: "Methods, X-ray photoelectron spectroscopy"}
+    library: {formula: ratio_def, vars: {r: g, a: cN, b: fN}}
+    inputs:
+      cN: {not_stated: true, kind: per sample, note: measured nitrogen percentage; plotted values not read}
+      fN: {not_stated: true, kind: constant, note: nitrogen percentage of gelatin; not printed}
+  S2C_solvent.content:
+    item: S2C_solvent
+    measure: solvent (HFIP) content
+    formula: "s = cF/fF"
+    anchor: {quote: "each normalized to the element’s percentage within their respective", where: "Methods, X-ray photoelectron spectroscopy"}
+    library: {formula: ratio_def, vars: {r: s, a: cF, b: fF}}
+    inputs:
+      cF: {not_stated: true, kind: per sample, note: measured fluorine percentage; plotted values not read}
+      fF: {not_stated: true, kind: constant, note: fluorine percentage of HFIP; not printed}
+
+  # ---------------------------------------------------------------- alignment (S3C)
+  S3C_oop.oop:
+    item: S3C_oop
+    measure: cell alignment (orientational order parameter)
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: the orientational order parameter is stated only by name and citation (refs 35, 54); its formula is not printed and the library has no entry for it
+    inputs:
+      orientations:
+        by_reference:
+          citation: c54
+          anchor: {quote: "as the orientational order parameter (OOP) that ranges from zero", where: "Results, Model ventricle chambers"}
+        kind: per sample
+
+assumptions: {}
+
+bounds:
+  - {item: TXT1_EF, value: TXT1_EF.values.EF_nrvm_text, formula: fraction_bounds}
+  - {item: TXT1_EF, value: TXT1_EF.values.EF_hipsc_text, formula: fraction_bounds}
+  - {item: TXT1_EF, value: TXT1_EF.values.EF_nrvm_discussion, formula: fraction_bounds}
+  - {item: TXT1_EF, value: TXT1_EF.values.EF_hi_discussion, formula: fraction_bounds}
+  - {item: TXT1_EF, value: TXT1_EF.values.EF_lo_discussion, formula: fraction_bounds}
+
+proposals:
+  - formula: pressure_volume_work
+    kind: derived
+    statement: The work done by a uniform pressure P pushing a boundary of area A through a distance d, displacing the volume V = A*d, is W = P*V.
+    equations: [W = P*V]
+    variables: {W: energy, P: pressure, V: volume, F: force, A: area, d: length}
+    assumes: [V = A*d]
+    uses:
+      - {formula: work_def, subs: {W: W, F: F, d: d}}
+      - {formula: stress_def, subs: {sigma: P, F: F, A: A}}
+    does_not_apply: a pressure that varies while the volume changes (work is then the area of the pressure-volume loop, e.g. pi/4 times the product of the pressure and volume ranges for an elliptical loop)
+    tests:
+      - {given: {P: 2.0, V: 3.0}, expect: {W: 6.0}}
+      - {given: {P: 2.0, V: 3.0}, does_not_apply: "elliptical pressure-volume loop with full ranges 2 and 3: loop area pi*2*3/4 = 4.71, not 6"}

@@ -1,0 +1,65 @@
+# Written by code from changes.yaml (version 107); never edited.
+formula: volume_swelling_ratio_from_mass
+kind: derived
+statement: A gel whose dry polymer has density rp and which takes up solvent of density rs swells in volume by Qv = 1 + (rp/rs)(Qm
+  - 1), Qm being its mass swelling ratio, when the volumes of polymer and solvent add.
+equations:
+- Qv = 1 + rp*(Qm - 1)/rs
+variables:
+  Qv: dimensionless
+  Qm: dimensionless
+  rp: mass/volume
+  rs: mass/volume
+  Vs: volume
+  Vd: volume
+  Vw: volume
+  Ms: mass
+  Md: mass
+  Mw: mass
+assumes:
+- volumes of polymer and solvent are additive in the swollen gel
+- the dry gel is polymer only (no residual solvent)
+uses:
+- formula: ratio_def
+  subs:
+    r: Qv
+    a: Vs
+    b: Vd
+- formula: ratio_def
+  subs:
+    r: Qm
+    a: Ms
+    b: Md
+- formula: sum_of_parts
+  subs:
+    t: Vs
+    a: Vd
+    b: Vw
+- formula: sum_of_parts
+  subs:
+    t: Ms
+    a: Md
+    b: Mw
+- formula: density_def
+  subs:
+    m: Md
+    rho: rp
+    V: Vd
+- formula: density_def
+  subs:
+    m: Mw
+    rho: rs
+    V: Vw
+does_not_apply: mixing with a volume change, or a dry gel holding residual solvent or salt
+tests:
+- given:
+    rp: 1.12
+    rs: 1.0
+    Qm: 3.0
+  expect:
+    Qv: 3.24
+- given:
+    rp: 1.12
+    rs: 1.0
+    Qm: 3.0
+  does_not_apply: 'densities ignored (Qv taken as Qm): 3.0, not 3.24'

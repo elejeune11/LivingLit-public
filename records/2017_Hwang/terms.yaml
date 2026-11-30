@@ -1,0 +1,251 @@
+record: 2017_Hwang
+vocabulary_version: 176
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+  - adopt:
+      field: cell_line
+      id: CVCL_0A05
+      label: "ATCC-BYS0112"
+      lookup: "searched Cellosaurus for 'ATCC-BYS0112', the line named in Materials; exact hit"
+
+  - adopt:
+      field: treatment
+      id: CHEBI:75046
+      label: "phleomycin D1"
+      lookup: "searched ChEBI for 'zeocin' (no hit) and for 'phleomycin'; Zeocin is the trade name of the phleomycin D1 formulation, so the id is phleomycin D1"
+      synonyms:
+        - text: "Zeocin"
+          anchor: "we treated with 250 µg/ml Zeocin for 48 hr for purification"
+
+  - adopt:
+      field: supplements
+      id: CHEBI:5699
+      label: "Hexadimethrine bromide"
+      lookup: "searched ChEBI for 'polybrene' (no hit) and for 'hexadimethrine'; polybrene is hexadimethrine bromide"
+      synonyms:
+        - text: "polybrene"
+          anchor: "added 10 µl of concentrated virus, 6 µg/ml polybrene and 10 µM"
+
+  - add_synonym:
+      id: cm_medium:rpmi_1640
+      text: "RPMI/B-27"
+      anchor: "we replaced the mTeSR™1 medium with RPMI/B-27 minus insulin medium"
+
+  - add_synonym:
+      id: preparation:lysate
+      text: "cell homogenate"
+      anchor: "Cell homogenates (20 µg protein) were separated by 10–12% sodium dodecyl sulfate-polyacrylamide gel electrophoresis"
+
+  - add_synonym:
+      id: CL:0002248
+      field: cell_types
+      text: "human induced pluripotent stem cells"
+      anchor: "Purification of small molecule-induced cardiomyocytes from human induced pluripotent stem cells using a reporter system"
+
+  - add_synonym:
+      id: platform:cell_sheet
+      text: "cardiomyocyte sheet"
+      anchor: "In this study, we generated cardiomyocyte sheet using temperatureresponsive culture plates"
+
+  - add_synonym:
+      id: measure:upstroke_velocity
+      text: "maximum rate of rise of action potential stroke"
+      anchor: "dV/dtmax, the maximum rate of rise of action potential stroke"
+
+  - add_term:
+      field: measure
+      id: measure:reporter_fluorescence_presence
+      label: "presence of fluorescent reporter signal"
+      parent: measure:reporter_fluorescence_intensity
+      dimension: categorical
+      definition: "Whether cells visibly carry the fluorescence of a genetically encoded fluorescent reporter (qualifier reporter), judged from images without measuring an intensity."
+      scope: "Use when a source only states that cells do or do not show the reporter's fluorescence; a measured per-cell intensity stays on the parent, and the share of cells counted as positive is marker-positive cells."
+
+  - standing_key:
+      measure: measure:reporter_fluorescence_presence
+      value:
+        must_match: [platform@1, preparation, transgene, measure.reporter, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.reporter]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  - field: purification
+    stated: "selection with Zeocin"
+    terms: [purification:genetic_selection]
+    qualifiers: {agent: "Zeocin"}
+    note: "selection of cells carrying the TNNT2-driven Zeocin-resistance gene"
+
+  - field: transgene
+    stated: "TNNT2-copGFP-T2A-ZeoR"
+    terms: [transgene:gfp, transgene:drug_resistance_gene]
+    qualifiers: {promoter: "TNNT2", drug: "Zeocin"}
+    note: "one lentiviral cassette carrying both copGFP and the Zeocin-resistance gene under the TNNT2 promoter"
+
+  - field: measure
+    stated: "percentage of cTnT-positive cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cTnT"}
+
+  - field: measure
+    stated: "percentage of cTnT-producing cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cTnT"}
+
+  - field: measure
+    stated: "percentage of GFP-positive cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "GFP"}
+    note: "one wording used both for the share of cells carrying the reporter after infection and for the share after selection"
+
+  - field: measure
+    stated: "cTnT protein expression"
+    terms: [measure:protein_level]
+    qualifiers: {protein: "cTnT", normalised_to: "β-actin"}
+
+  - field: measure
+    stated: "MLC2a protein expression"
+    terms: [measure:protein_level]
+    qualifiers: {protein: "MLC2a", normalised_to: "β-actin"}
+
+  - field: measure
+    stated: "MLC2v protein expression"
+    terms: [measure:protein_level]
+    qualifiers: {protein: "MLC2v", normalised_to: "β-actin"}
+
+  - field: measure
+    stated: "α-actinin protein expression"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "α-actinin"}
+
+  - field: measure
+    stated: "N-cadherin protein expression"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "N-cadherin", region: "cell-cell interface"}
+
+  - field: measure
+    stated: "connexin 43 protein expression"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "connexin 43", region: "cell-cell interface"}
+
+  - field: measure
+    stated: "cTnT expression"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "cTnT"}
+
+  - field: measure
+    stated: "MLC2a expression"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "MLC2a"}
+
+  - field: measure
+    stated: "MLC2v expression"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "MLC2v"}
+
+  - field: measure
+    stated: "TNNT2 mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "TNNT2"}
+    note: "one wording used in three units whose stated normalisation differs (GAPDH in Fig. 3, not stated elsewhere), so normalised_to is left out"
+
+  - field: measure
+    stated: "MYL7 mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "MYL7"}
+
+  - field: measure
+    stated: "MYL2 mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "MYL2"}
+
+  - field: measure
+    stated: "OCT4 mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "OCT4"}
+
+  - field: measure
+    stated: "NANOG mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "NANOG"}
+
+  - field: measure
+    stated: "Brachyury T mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "Brachyury T", normalised_to: "GAPDH"}
+
+  - field: measure
+    stated: "MESP1 mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "MESP1", normalised_to: "GAPDH"}
+
+  - field: measure
+    stated: "GATA4 mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "GATA4", normalised_to: "GAPDH"}
+
+  - field: measure
+    stated: "ISL1 mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "ISL1", normalised_to: "GAPDH"}
+
+  - field: measure
+    stated: "MEF2C mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "MEF2C", normalised_to: "GAPDH"}
+
+  - field: measure
+    stated: "Nkx2.5 mRNA expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "Nkx2.5", normalised_to: "GAPDH"}
+
+  - field: measure
+    stated: "day of onset of cell contraction"
+    terms: [measure:beating_onset_time]
+    qualifiers: {reference: "start of differentiation"}
+
+  - field: measure
+    stated: "cell survival under 250 µg/ml Zeocin"
+    terms: [measure:cell_viability]
+    note: "stated only as complete death of uninfected cells against survival of infected cells, with no quantity; mapped to the broader viability measure"
+
+  - field: measure
+    stated: "contractile properties"
+    terms: [measure:contractility_not_stated]
+
+  - field: measure
+    stated: "proportion of GFP-positive cells with each action potential type"
+    terms: [measure:cardiomyocyte_subtype_proportion]
+
+  - field: measure
+    stated: "action potential duration at 50% repolarization"
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: "APD50"}
+
+  - field: measure
+    stated: "action potential duration at 90% repolarization"
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: "APD90"}
+
+  - field: measure
+    stated: "maximum rate of rise of the action potential"
+    terms: [measure:upstroke_velocity]
+
+  - field: measure
+    stated: "macroscopic appearance of the cardiomyocyte sheet"
+    terms: [measure:tissue_morphology]
+    qualifiers: {feature: "macroscopic appearance"}
+
+  - field: measure
+    stated: "green fluorescence of the cells composing the sheet"
+    terms: [measure:reporter_fluorescence_presence]
+    qualifiers: {reporter: "copGFP"}
+
+  - field: measure
+    stated: "spontaneous motility"
+    terms: [measure:beating_presence]
+    qualifiers: {mode: "spontaneous"}

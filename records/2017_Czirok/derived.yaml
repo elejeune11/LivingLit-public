@@ -1,0 +1,57 @@
+record: 2017_Czirok
+formula_library_version: 112
+agent: {model: llm, instructions: formulas_v3}
+
+# Every quantity this paper derives is a field operation on the optical-flow displacement field (divergence,
+# thresholding, tile sums, radial averages, local integrals). None has a printed value, and the displacement
+# fields themselves are not in the record (image sequences at osf.io are missing). The derivations below record
+# the stated methods for the completeness list; none can be rebuilt.
+derived:
+  F6_contractility.convergence:
+    item: F6_contractility
+    group: cm
+    measure: measure:convergence_derived_contractility
+    formula: "C = -Derivative(ux, x) - Derivative(uy, y)"
+    anchor: {quote: "Since contractility implies negative divergence, we denote C = − ∇ ⋅ u as convergence.", where: "Results, Mechanics of a contractile cell layer"}
+    no_formula: >-
+      Convergence is the negative divergence of a displacement field, a differential operator over a 2-D field,
+      then median-filtered, high-pass filtered, contrast-weighted and thresholded at C > 0; beyond closed-form
+      algebra (BoxGraph). No printed value.
+    inputs:
+      ux: {item: F6_displacement, kind: per sample, note: "x component of the optical-flow displacement field"}
+      uy: {item: F6_displacement, kind: per sample, note: "y component of the optical-flow displacement field"}
+      x: {not_stated: true, kind: not stated, note: "image coordinate"}
+      y: {not_stated: true, kind: not stated, note: "image coordinate"}
+    note: "s*(r) = C(r) for C(r) > 0, 0 otherwise (thresholded convergence); filters as described in Methods, Noise reduction and Local contrast weighting (ref. 40)."
+  F7_contractility.tile_total:
+    item: F7_contractility
+    group: cm
+    measure: measure:convergence_derived_contractility
+    formula: "not stated"
+    anchor: {quote: "measured the total convergence and the total myosin IIa immunofluorescence intensity within each tile", where: "Results, Convergence analysis"}
+    no_formula: >-
+      The total of the thresholded convergence field within each image tile (a sum over pixels of a divergence
+      field); the tile size and the summation are not stated as an equation. No printed value; the tile points
+      are read in fig7d but their inputs (displacement fields) are not available.
+    inputs:
+      s: {not_stated: true, kind: per sample, note: "thresholded convergence s* per pixel; displacement fields not in the record"}
+  F5_convergence.radial_profile:
+    item: F5_convergence
+    group: cm
+    measure: measure:contraction_motion_radial_profile
+    formula: "not stated"
+    anchor: {quote: "obtained by radial averaging of the corresponding convergence (c) and displacement (d) maps", where: "Fig. 5 legend"}
+    no_formula: "Radial average of the convergence map (negative divergence of the displacement field) around a contractile center; a field operation beyond closed-form algebra. No printed value."
+    inputs:
+      C: {not_stated: true, kind: per sample, note: "convergence map (Fig. 5c); not in the record"}
+  F8ac_beat.local_integral:
+    item: F8ac_beat
+    group: div7
+    formula: "not stated"
+    anchor: {quote: "contractile center is visualized by beat patterns obtained as the local integral of the convergence field", where: "Fig. 8 legend"}
+    no_formula: "Local integral of the convergence field at each contractile center; integration region not stated; a field operation beyond closed-form algebra. No printed value."
+    inputs:
+      C: {not_stated: true, kind: per sample, note: "convergence field; not in the record"}
+
+bounds:
+  - {item: TXT1_purity, value: TXT1_purity.values.positive_text, formula: fraction_bounds}

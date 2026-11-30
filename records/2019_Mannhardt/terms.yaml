@@ -1,0 +1,151 @@
+record: 2019_Mannhardt
+vocabulary_version: 231
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: cm_medium:dmem
+    text: Dulbecco's modified Eagle's medium
+    anchor: EHT medium (Dulbecco's modified Eagle's medium
+- add_synonym:
+    id: preparation:intact_tissue
+    text: living EHT
+    anchor: photo of a living EHT
+- add_term:
+    field: maturation_strategy
+    id: maturation_strategy:perfusion_culture
+    label: perfusion culture through a channel in the tissue
+    definition: Culture in which medium is driven through a channel inside an engineered tissue, to supply its interior.
+    scope: Medium flowing through the tissue's own channel; not rocking or medium moving around a free-floating construct (dynamic
+      culture), not still medium (static culture), and not any electrical, optical, mechanical, medium-composition, gene, topographic,
+      material or co-culture strategy.
+    synonyms:
+    - text: continuous perfusion
+      anchor: cultivated under continuous perfusion through an artificial channel
+- add_term:
+    field: measure
+    id: measure:contraction_induced_charge
+    label: contraction-induced piezoelectric charge
+    definition: Electric charge that a contracting tissue induces in a piezoelectric element it bends, obtained by integrating
+      the induced current over time, as the charge peak or its curve.
+    scope: Charge as a readout of contraction; not force in newtons (twitch force), not the impedance signal of contraction
+      (impedance contraction amplitude), not a contraction amplitude whose readout is not fixed, and not charge injected by
+      a stimulator (injected stimulation charge).
+    synonyms:
+    - text: charge amplitude
+      anchor: resulted in an increase in charge amplitude, contraction time T1
+    dimension: charge
+- standing_key:
+    measure: measure:contraction_induced_charge
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, mechanical_load, measure.expressed_as,
+        measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- add_term:
+    field: measure
+    id: measure:contraction_burst_duration
+    label: contraction burst duration
+    definition: Duration of one burst, a run of fast contractions in a tissue that alternates between bursts and slow beating
+      or pauses.
+    scope: The length of a burst of contractions; not one contraction's duration (twitch duration), not the pause between bursts,
+      not a sustained arrhythmia episode such as an induced tachycardia (duration of arrhythmia episodes), and not a burst of
+      spikes on electrodes (network burst duration).
+    dimension: time
+- standing_key:
+    measure: measure:contraction_burst_duration
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- add_term:
+    field: measure
+    id: measure:contraction_pause_duration
+    label: pause duration between contraction bursts
+    definition: Duration of the pause in beating between two successive bursts of contractions of a tissue.
+    scope: The pause between bursts; not the interval between successive beats (inter-beat interval) and not the length of the
+      burst itself (contraction burst duration).
+    dimension: time
+- standing_key:
+    measure: measure:contraction_pause_duration
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- add_term:
+    field: measure
+    id: measure:reciprocal_contraction_relaxation_time
+    label: reciprocal of contraction time plus relaxation time
+    definition: One divided by the sum of the contraction time and the relaxation time of a contraction, each taken at a stated
+      level (qualifier level).
+    scope: The reciprocal of one contraction's T1 plus T2; not the beat rate (contraction frequency), and not either time alone
+      or their sum.
+    dimension: frequency
+- standing_key:
+    measure: measure:reciprocal_contraction_relaxation_time
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.level, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: platform
+  stated: strip-like EHT
+  terms: [platform:tissue_between_pillars]
+  note: EHT strip spanning two posts (two silicone tubes, or one silicone tube and one piezo-bending actuator); the posts differ
+    between units, so no posts qualifier.
+- field: platform
+  stated: 24-well EHT
+  terms: [platform:tissue_between_pillars]
+  note: The strip-like EHT of the 24-well rack, compared in the text with the patch-like EHT.
+- field: platform
+  stated: patch-like EHT
+  terms: [platform:patch_on_flexible_poles]
+  note: Held by slightly flexible silicone T beams on the piezo rack (Fig. 5b-d).
+- field: cell_types
+  stated: neonatal rat cardiomyocytes
+  terms: [CL:0000746]
+  note: Species and age are in their own fields. CL lists "neonatal cardiomyocyte" as a synonym of fetal cardiomyocyte (CL:0002495),
+    not used because the donors are postnatal (day 0-3).
+- field: measurement_medium
+  stated: protein-free Tyrode's solution
+  terms: [measurement_medium:tyrode_solution]
+  qualifiers: {formulation: protein-free}
+- field: measure
+  stated: charge
+  terms: [measure:contraction_induced_charge]
+- field: measure
+  stated: correlation of charge and force
+  terms: [measure:between_measure_correlation]
+  qualifiers: {measures: charge and force}
+- field: measure
+  stated: contraction time T1
+  terms: [measure:contraction_time_to_peak]
+  qualifiers: {level: 80%}
+  note: T1 at 80% peak height (Fig. 2 legend; T1 80% on Fig. 4 axes; 80% from peak in Fig. S3 legend).
+- field: measure
+  stated: relaxation time T2
+  terms: [measure:relaxation_time]
+  qualifiers: {level: 80%}
+  note: T2 at 80% peak height (Fig. 2 legend; T2 80% on Fig. 4 axes; 80% from peak in Fig. S3 legend).
+- field: measure
+  stated: contraction peak
+  flag:
+    kind: several measures
+    note: Fig. 2d overlays two quantities, the induced charge (piezo) and the contraction force (video-optical); one item each is needed.
+- field: measure
+  stated: early aftercontractions
+  terms: [measure:arrhythmic_event]
+  qualifiers: {event: early aftercontractions}
+- field: measure
+  stated: 1/(T1+T2)
+  terms: [measure:reciprocal_contraction_relaxation_time]
+  qualifiers: {level: 80%}

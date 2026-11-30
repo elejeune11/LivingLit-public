@@ -1,0 +1,1437 @@
+record: 2022_Ellis
+formula_library_version: 90
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F2B_viability.live_pct_ii_3h:
+    item: F2B_viability
+    group: ii_3h
+    formula: v = L/T
+    anchor: &id001
+      quote: Live cell (%) = [(live cell number)/(total cell number)] × 100
+      where: Section 2.9, Equation (1)
+    library:
+      formula: ratio_def
+      vars:
+        r: v
+        a: L
+        b: T
+    inputs:
+      L:
+        not_stated: true
+        kind: per sample
+      T:
+        not_stated: true
+        kind: per sample
+    output: F2B_viability.values.viab_ii3h_legend
+    aggregation: not stated
+    note: Equation (1) multiplies by 100; written as the fraction because a value in % is a fraction ×100 in chains (04-formulas, Percent).
+      Live and total counts are not printed.
+  F2B_viability.live_pct_ri_3h:
+    item: F2B_viability
+    group: ri_3h
+    formula: v = L/T
+    anchor: *id001
+    library:
+      formula: ratio_def
+      vars:
+        r: v
+        a: L
+        b: T
+    inputs:
+      L:
+        not_stated: true
+        kind: per sample
+      T:
+        not_stated: true
+        kind: per sample
+    output: F2B_viability.values.viab_ri3h_legend
+    aggregation: not stated
+    note: Equation (1) multiplies by 100; written as the fraction because a value in % is a fraction ×100 in chains (04-formulas, Percent).
+      Live and total counts are not printed.
+  F2B_viability.death_ri:
+    item: F2B_viability
+    formula: d = Vii - Vri
+    anchor: &id002
+      quote: HEART model cardiomyocyte viability dropped by ≈28.55% throughout the MI mimicking event, with 20.25% of death seen during
+        ischemia and 8.35% of death observed during reperfusion injury
+      where: Section 3.1
+    library:
+      formula: difference_from_reference
+      vars:
+        d: d
+        x: Vii
+        x0: Vri
+    inputs:
+      Vii:
+        value: F2B_viability.values.viab_ii3h_legend
+        part: mean
+        kind: per sample
+      Vri:
+        value: F2B_viability.values.viab_ri3h_legend
+        part: mean
+        kind: per sample
+    output: F2B_viability.values.death_ri_text
+    note: Death during reperfusion as the drop in viability from the end of II (3 h) to the end of RI (3 h); the paper prints the split
+      without its formula (difference of the two legend viabilities assumed).
+  F2B_viability.death_ii:
+    item: F2B_viability
+    formula: d = Vb - Vii
+    anchor: *id002
+    library:
+      formula: difference_from_reference
+      vars:
+        d: d
+        x: Vb
+        x0: Vii
+    inputs:
+      Vb:
+        not_stated: true
+        kind: per sample
+        note: baseline viability is not printed (bar in Fig. 2B only)
+      Vii:
+        value: F2B_viability.values.viab_ii3h_legend
+        part: mean
+        kind: per sample
+    output: F2B_viability.values.death_ii_text
+    alternatives:
+    - label: baseline viability taken as 100 %
+      formula: d = 1 - Vii
+      note: 100 - 79.75 = 20.25, the printed value
+  F2B_viability.drop_total:
+    item: F2B_viability
+    formula: t = a + b
+    anchor: *id002
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: a
+        b: b
+    inputs:
+      a:
+        value: F2B_viability.values.death_ii_text
+        kind: per sample
+      b:
+        value: F2B_viability.values.death_ri_text
+        kind: per sample
+    output: F2B_viability.values.drop_total_text
+    alternatives:
+    - label: baseline viability minus RI viability
+      formula: t = Vb - Vri
+      note: 'with baseline 100 %: 100 - 71.45 = 28.55, the printed value'
+    note: The text splits the total drop into the II and RI parts.
+  F2B_viability.death_ratio:
+    item: F2B_viability
+    formula: r = a/b
+    anchor:
+      quote: showing an approximate death distribution of 2:1
+      where: Fig. 2 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: a
+        b: b
+    inputs:
+      a:
+        value: F2B_viability.values.death_ii_text
+        kind: per sample
+      b:
+        value: F2B_viability.values.death_ri_text
+        kind: per sample
+    output: F2B_viability.values.death_ratio_legend
+    note: Death during II relative to death during RI; printed as '2:1' (approximate), 20.25/8.35 by the text's numbers.
+  F2C_casp_ii1h.fold:
+    item: F2C_casp_ii1h
+    group: ii_1h
+    formula: r = N/N0
+    anchor: &id003
+      quote: the number of caspase-3-positive cells was normalized to baseline caspase-3 expression
+      where: Section 2.10
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: N
+        b: N0
+    inputs:
+      N:
+        not_stated: true
+        kind: per sample
+      N0:
+        not_stated: true
+        kind: not stated
+        note: baseline caspase-3 count; whether one baseline mean or per sample is not stated
+    output: F2C_casp_ii1h.values.fold_text
+    aggregation: not stated
+  F2C_casp_ii2h.fold:
+    item: F2C_casp_ii2h
+    group: ii_2h
+    formula: r = N/N0
+    anchor: *id003
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: N
+        b: N0
+    inputs:
+      N:
+        not_stated: true
+        kind: per sample
+      N0:
+        not_stated: true
+        kind: not stated
+        note: baseline caspase-3 count; whether one baseline mean or per sample is not stated
+    output: F2C_casp_ii2h.values.fold_text
+    aggregation: not stated
+  F2C_casp_ii3h.fold:
+    item: F2C_casp_ii3h
+    group: ii_3h
+    formula: r = N/N0
+    anchor: *id003
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: N
+        b: N0
+    inputs:
+      N:
+        not_stated: true
+        kind: per sample
+      N0:
+        not_stated: true
+        kind: not stated
+        note: baseline caspase-3 count; whether one baseline mean or per sample is not stated
+    output: F2C_casp_ii3h.values.fold_text
+    aggregation: not stated
+  F2C_casp_ri.fold_ri_1h:
+    item: F2C_casp_ri
+    group: ri_1h
+    formula: r = N/N0
+    anchor: *id003
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: N
+        b: N0
+    inputs:
+      N:
+        not_stated: true
+        kind: per sample
+      N0:
+        not_stated: true
+        kind: not stated
+    output: F2C_casp_ri.values.fold_ri1h_text
+    aggregation: not stated
+    alternatives:
+    - label: reference is baseline (as the Methods state)
+      formula: r = N/N0
+    - label: reference is the end of ischemia (3 h II)
+      formula: r = N/Nii3
+    - label: increment over the 3 h II fold, stacked on the II bar in Fig. 2C
+      formula: r = N/N0 - Nii3/N0
+    note: The text calls 0.71 and 0.58 an 'increase', which is not possible for a ratio to the same baseline below 1.
+  F2C_casp_ri.fold_ri_2h:
+    item: F2C_casp_ri
+    group: ri_2h
+    formula: r = N/N0
+    anchor: *id003
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: N
+        b: N0
+    inputs:
+      N:
+        not_stated: true
+        kind: per sample
+      N0:
+        not_stated: true
+        kind: not stated
+    output: F2C_casp_ri.values.fold_ri2h_text
+    aggregation: not stated
+    alternatives:
+    - label: reference is baseline (as the Methods state)
+      formula: r = N/N0
+    - label: reference is the end of ischemia (3 h II)
+      formula: r = N/Nii3
+    - label: increment over the 3 h II fold, stacked on the II bar in Fig. 2C
+      formula: r = N/N0 - Nii3/N0
+    note: The text calls 0.71 and 0.58 an 'increase', which is not possible for a ratio to the same baseline below 1.
+  F2C_casp_ri.fold_ri_3h:
+    item: F2C_casp_ri
+    group: ri_3h
+    formula: r = N/N0
+    anchor: *id003
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: N
+        b: N0
+    inputs:
+      N:
+        not_stated: true
+        kind: per sample
+      N0:
+        not_stated: true
+        kind: not stated
+    output: F2C_casp_ri.values.fold_ri3h_text
+    aggregation: not stated
+    alternatives:
+    - label: reference is baseline (as the Methods state)
+      formula: r = N/N0
+    - label: reference is the end of ischemia (3 h II)
+      formula: r = N/Nii3
+    - label: increment over the 3 h II fold, stacked on the II bar in Fig. 2C
+      formula: r = N/N0 - Nii3/N0
+    note: The text calls 0.71 and 0.58 an 'increase', which is not possible for a ratio to the same baseline below 1.
+  F2D_ratio.ratio_baseline:
+    item: F2D_ratio
+    group: baseline
+    formula: r = w/l
+    anchor: &id004
+      quote: averaged to find the ratio of each image with width always being considered the shortest of the two distances
+      where: Section 2.9
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: w
+        b: l
+    inputs:
+      w:
+        not_stated: true
+        kind: per sample
+      l:
+        not_stated: true
+        kind: per sample
+    output: F2D_ratio.values.ratio_base_text
+    aggregation: not stated
+    note: 10 cells per image, n = 3 images; whether widths and lengths or per-cell ratios are averaged is not stated.
+  F2D_ratio.ratio_ri_1h:
+    item: F2D_ratio
+    group: ri_1h
+    formula: r = w/l
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: w
+        b: l
+    inputs:
+      w:
+        not_stated: true
+        kind: per sample
+      l:
+        not_stated: true
+        kind: per sample
+    output: F2D_ratio.values.ratio_ri1h_text
+    aggregation: not stated
+    note: 10 cells per image, n = 3 images; whether widths and lengths or per-cell ratios are averaged is not stated.
+  F2D_ratio.ratio_ri_2h:
+    item: F2D_ratio
+    group: ri_2h
+    formula: r = w/l
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: w
+        b: l
+    inputs:
+      w:
+        not_stated: true
+        kind: per sample
+      l:
+        not_stated: true
+        kind: per sample
+    output: F2D_ratio.values.ratio_ri2h_text
+    aggregation: not stated
+    note: 10 cells per image, n = 3 images; whether widths and lengths or per-cell ratios are averaged is not stated.
+  F2D_ratio.ratio_ri_3h:
+    item: F2D_ratio
+    group: ri_3h
+    formula: r = w/l
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: w
+        b: l
+    inputs:
+      w:
+        not_stated: true
+        kind: per sample
+      l:
+        not_stated: true
+        kind: per sample
+    output: F2D_ratio.values.ratio_ri3h_text
+    aggregation: not stated
+    note: 10 cells per image, n = 3 images; whether widths and lengths or per-cell ratios are averaged is not stated.
+  F3_miR1_SAW_hii_vs_hb.conc:
+    item: F3_miR1_SAW_hii_vs_hb
+    formula: not stated
+    anchor: &id005
+      quote: The principle of anion exchange membrane (AEM)-based sensing of miRNA is discussed in previous publications.
+      where: Section 2.14
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_SAW_hii_vs_hb.fold:
+    item: F3_miR1_SAW_hii_vs_hb
+    group: hii_saw
+    formula: r = c/c0
+    anchor: &id006
+      quote: demonstrated over a 100-fold increase in miR-1 expression at both injury stages when compared to baseline
+      where: Section 4
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: 'hii_saw concentration: bars only in Fig. 3D'
+      c0:
+        not_stated: true
+        kind: per sample
+        note: 'hb_saw concentration: bars only in Fig. 3D'
+    output: F3_miR1_SAW_hii_vs_hb.values.fold_text
+    aggregation: not stated
+  F3_miR1_SAW_hri_vs_hb.conc:
+    item: F3_miR1_SAW_hri_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_SAW_hri_vs_hb.fold:
+    item: F3_miR1_SAW_hri_vs_hb
+    group: hri_saw
+    formula: r = c/c0
+    anchor: *id006
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: 'hri_saw concentration: bars only in Fig. 3D'
+      c0:
+        not_stated: true
+        kind: per sample
+        note: 'hb_saw concentration: bars only in Fig. 3D'
+    output: F3_miR1_SAW_hri_vs_hb.values.fold_text
+    aggregation: not stated
+  F3_miR1_SAW_pre_vs_nor.conc:
+    item: F3_miR1_SAW_pre_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_SAW_pci_vs_nor.conc:
+    item: F3_miR1_SAW_pci_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_noSAW_hii_vs_hb.conc:
+    item: F3_miR1_noSAW_hii_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_noSAW_hri_vs_hb.conc:
+    item: F3_miR1_noSAW_hri_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_noSAW_pre_vs_nor.conc:
+    item: F3_miR1_noSAW_pre_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_noSAW_pci_vs_nor.conc:
+    item: F3_miR1_noSAW_pci_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_SAW_hb_vs_nor.conc:
+    item: F3_miR1_SAW_hb_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_SAW_hii_vs_pre.conc:
+    item: F3_miR1_SAW_hii_vs_pre
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR1_SAW_hri_vs_pci.conc:
+    item: F3_miR1_SAW_hri_vs_pci
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_SAW_hii_vs_hb.conc:
+    item: F3_miR208b_SAW_hii_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_SAW_hii_vs_hb.fold:
+    item: F3_miR208b_SAW_hii_vs_hb
+    group: hii_saw
+    formula: r = c/c0
+    anchor: &id007
+      quote: an ≈100-fold increase in expression was observed in HEART model effluent for both ischemic and reperfusion injury
+      where: Section 4
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: 'hii_saw concentration: bars only in Fig. 3D'
+      c0:
+        not_stated: true
+        kind: per sample
+        note: 'hb_saw concentration: bars only in Fig. 3D'
+    output: F3_miR208b_SAW_hii_vs_hb.values.fold_text
+    aggregation: not stated
+  F3_miR208b_SAW_hri_vs_hb.conc:
+    item: F3_miR208b_SAW_hri_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_SAW_hri_vs_hb.fold:
+    item: F3_miR208b_SAW_hri_vs_hb
+    group: hri_saw
+    formula: r = c/c0
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: 'hri_saw concentration: bars only in Fig. 3D'
+      c0:
+        not_stated: true
+        kind: per sample
+        note: 'hb_saw concentration: bars only in Fig. 3D'
+    output: F3_miR208b_SAW_hri_vs_hb.values.fold_text
+    aggregation: not stated
+  F3_miR208b_SAW_pre_vs_nor.conc:
+    item: F3_miR208b_SAW_pre_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_SAW_pci_vs_nor.conc:
+    item: F3_miR208b_SAW_pci_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_noSAW_hii_vs_hb.conc:
+    item: F3_miR208b_noSAW_hii_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_noSAW_hri_vs_hb.conc:
+    item: F3_miR208b_noSAW_hri_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_noSAW_pre_vs_nor.conc:
+    item: F3_miR208b_noSAW_pre_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_noSAW_pci_vs_nor.conc:
+    item: F3_miR208b_noSAW_pci_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_SAW_hb_vs_nor.conc:
+    item: F3_miR208b_SAW_hb_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_SAW_hii_vs_pre.conc:
+    item: F3_miR208b_SAW_hii_vs_pre
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR208b_SAW_hri_vs_pci.conc:
+    item: F3_miR208b_SAW_hri_vs_pci
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_SAW_hii_vs_hb.conc:
+    item: F3_miR499_SAW_hii_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_SAW_hii_vs_hb.fold:
+    item: F3_miR499_SAW_hii_vs_hb
+    group: hii_saw
+    formula: r = c/c0
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: 'hii_saw concentration: bars only in Fig. 3D'
+      c0:
+        not_stated: true
+        kind: per sample
+        note: 'hb_saw concentration: bars only in Fig. 3D'
+    output: F3_miR499_SAW_hii_vs_hb.values.fold_text
+    aggregation: not stated
+  F3_miR499_SAW_hri_vs_hb.conc:
+    item: F3_miR499_SAW_hri_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_SAW_hri_vs_hb.fold:
+    item: F3_miR499_SAW_hri_vs_hb
+    group: hri_saw
+    formula: r = c/c0
+    anchor: *id007
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        not_stated: true
+        kind: per sample
+        note: 'hri_saw concentration: bars only in Fig. 3D'
+      c0:
+        not_stated: true
+        kind: per sample
+        note: 'hb_saw concentration: bars only in Fig. 3D'
+    output: F3_miR499_SAW_hri_vs_hb.values.fold_text
+    aggregation: not stated
+  F3_miR499_SAW_pre_vs_nor.conc:
+    item: F3_miR499_SAW_pre_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_SAW_pci_vs_nor.conc:
+    item: F3_miR499_SAW_pci_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_noSAW_hii_vs_hb.conc:
+    item: F3_miR499_noSAW_hii_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_noSAW_hri_vs_hb.conc:
+    item: F3_miR499_noSAW_hri_vs_hb
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_noSAW_pre_vs_nor.conc:
+    item: F3_miR499_noSAW_pre_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_noSAW_pci_vs_nor.conc:
+    item: F3_miR499_noSAW_pci_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_SAW_hb_vs_nor.conc:
+    item: F3_miR499_SAW_hb_vs_nor
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_SAW_hii_vs_pre.conc:
+    item: F3_miR499_SAW_hii_vs_pre
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F3_miR499_SAW_hri_vs_pci.conc:
+    item: F3_miR499_SAW_hri_vs_pci
+    formula: not stated
+    anchor: *id005
+    no_formula: miRNA concentration from the AEM sensor's current-voltage response is stated only by citation (c54)
+    inputs:
+      signal:
+        by_reference:
+          citation: c54
+          anchor: *id005
+        kind: per sample
+  F4A_conc.fold_ii_text_vs_hb:
+    item: F4A_conc
+    group: hii
+    formula: r = c/c0
+    anchor: &id008
+      quote: II effluent showing approximately a two-fold increase in exosome release from the same incubation time
+      where: Section 3.3
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        value: F4A_conc.values.conc_hii_text
+        kind: per sample
+      c0:
+        value: F4A_conc.values.conc_hb_text
+        kind: per sample
+    output: F4A_conc.values.fold_ii_text
+    note: II against baseline; the printed fold relates II to both other conditions.
+  F4A_conc.fold_ii_text_vs_hri:
+    item: F4A_conc
+    group: hii
+    formula: r = c/c0
+    anchor: *id008
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        value: F4A_conc.values.conc_hii_text
+        kind: per sample
+      c0:
+        value: F4A_conc.values.conc_hri_text
+        kind: per sample
+    output: F4A_conc.values.fold_ii_text
+    note: II against RI; the printed fold relates II to both other conditions.
+  F4A_conc.fold_ii_legend_vs_hb:
+    item: F4A_conc
+    group: hii
+    formula: r = c/c0
+    anchor: &id009
+      quote: obtained from the ischemic injury was approximately three times that obtained from the other two conditions
+      where: Fig. 4 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        value: F4A_conc.values.conc_hii_text
+        kind: per sample
+      c0:
+        value: F4A_conc.values.conc_hb_text
+        kind: per sample
+    output: F4A_conc.values.fold_ii_legend
+    note: II against baseline; the printed fold relates II to both other conditions.
+  F4A_conc.fold_ii_legend_vs_hri:
+    item: F4A_conc
+    group: hii
+    formula: r = c/c0
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: c
+        b: c0
+    inputs:
+      c:
+        value: F4A_conc.values.conc_hii_text
+        kind: per sample
+      c0:
+        value: F4A_conc.values.conc_hri_text
+        kind: per sample
+    output: F4A_conc.values.fold_ii_legend
+    note: II against RI; the printed fold relates II to both other conditions.
+  F5C_cd63.rel_hb:
+    item: F5C_cd63
+    group: hb
+    formula: r = I/I9
+    anchor: &id010
+      quote: Density measurements were assessed relative to average density measurement for CD9
+      where: Section 2.18
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5C_cd63.values.mean_hb_text
+    aggregation: not stated
+  F5C_cd63.rel_hii:
+    item: F5C_cd63
+    group: hii
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5C_cd63.values.mean_hii_text
+    aggregation: not stated
+  F5C_cd63.rel_hri:
+    item: F5C_cd63
+    group: hri
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5C_cd63.values.mean_hri_text
+    aggregation: not stated
+  F5C_cd63.rel_nor:
+    item: F5C_cd63
+    group: nor
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5C_cd63.values.mean_nor_text
+    aggregation: not stated
+  F5C_cd63.rel_pre:
+    item: F5C_cd63
+    group: pre
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5C_cd63.values.mean_pre_text
+    aggregation: not stated
+  F5C_cd63.rel_pci:
+    item: F5C_cd63
+    group: pci
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5C_cd63.values.mean_pci_text
+    aggregation: not stated
+  F5D_tsg101.rel_hb:
+    item: F5D_tsg101
+    group: hb
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5D_tsg101.values.mean_hb_text
+    aggregation: not stated
+  F5D_tsg101.rel_hii:
+    item: F5D_tsg101
+    group: hii
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5D_tsg101.values.mean_hii_text
+    aggregation: not stated
+  F5D_tsg101.rel_hri:
+    item: F5D_tsg101
+    group: hri
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5D_tsg101.values.mean_hri_text
+    aggregation: not stated
+  F5D_tsg101.rel_nor:
+    item: F5D_tsg101
+    group: nor
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5D_tsg101.values.mean_nor_text
+    aggregation: not stated
+  F5D_tsg101.rel_pre:
+    item: F5D_tsg101
+    group: pre
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5D_tsg101.values.mean_pre_text
+    aggregation: not stated
+  F5D_tsg101.rel_pci:
+    item: F5D_tsg101
+    group: pci
+    formula: r = I/I9
+    anchor: *id010
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: I
+        b: I9
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+      I9:
+        not_stated: true
+        kind: not stated
+        note: '''average density measurement for CD9'': over blots, groups or trials is not stated'
+    output: F5D_tsg101.values.mean_pci_text
+    aggregation: not stated
+  S2A_tnnt.expr:
+    item: S2A_tnnt
+    formula: r = 2^(-dct)
+    anchor: &id011
+      quote: Gene expression levels were calculated using the ΔCT and normalized to GAPDH
+      where: Section 2.11
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct(target) - Ct(GAPDH); no Ct values printed, bars only
+    note: The ΔCT method named; 2^-ΔCT is the ΔΔCT model with no calibrator. No printed value to rebuild.
+  S2A_nkx25.expr:
+    item: S2A_nkx25
+    formula: r = 2^(-dct)
+    anchor: *id011
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct(target) - Ct(GAPDH); no Ct values printed, bars only
+    note: The ΔCT method named; 2^-ΔCT is the ΔΔCT model with no calibrator. No printed value to rebuild.
+  S2A_mhc6.expr:
+    item: S2A_mhc6
+    formula: r = 2^(-dct)
+    anchor: *id011
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct(target) - Ct(GAPDH); no Ct values printed, bars only
+    note: The ΔCT method named; 2^-ΔCT is the ΔΔCT model with no calibrator. No printed value to rebuild.
+  S2A_myl2.expr:
+    item: S2A_myl2
+    formula: r = 2^(-dct)
+    anchor: *id011
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct(target) - Ct(GAPDH); no Ct values printed, bars only
+    note: The ΔCT method named; 2^-ΔCT is the ΔΔCT model with no calibrator. No printed value to rebuild.
+  S2A_casq2.expr:
+    item: S2A_casq2
+    formula: r = 2^(-dct)
+    anchor: *id011
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct(target) - Ct(GAPDH); no Ct values printed, bars only
+    note: The ΔCT method named; 2^-ΔCT is the ΔΔCT model with no calibrator. No printed value to rebuild.
+  S2B_gja5.expr:
+    item: S2B_gja5
+    formula: r = 2^(-dct)
+    anchor: *id011
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct(target) - Ct(GAPDH); no Ct values printed, bars only
+    note: The ΔCT method named; 2^-ΔCT is the ΔΔCT model with no calibrator. No printed value to rebuild.
+  S2C_ryr2.expr:
+    item: S2C_ryr2
+    formula: r = 2^(-dct)
+    anchor: *id011
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct(target) - Ct(GAPDH); no Ct values printed, bars only
+    note: The ΔCT method named; 2^-ΔCT is the ΔΔCT model with no calibrator. No printed value to rebuild.
+  S2D_cd31.expr:
+    item: S2D_cd31
+    formula: r = 2^(-dct)
+    anchor: *id011
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct(target) - Ct(GAPDH); no Ct values printed, bars only
+    note: The ΔCT method named; 2^-ΔCT is the ΔΔCT model with no calibrator. No printed value to rebuild.
+  S2D_vecad.expr:
+    item: S2D_vecad
+    formula: r = 2^(-dct)
+    anchor: *id011
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: dct
+    inputs:
+      dct:
+        not_stated: true
+        kind: per sample
+        note: Ct(target) - Ct(GAPDH); no Ct values printed, bars only
+    note: The ΔCT method named; 2^-ΔCT is the ΔΔCT model with no calibrator. No printed value to rebuild.
+assumptions:
+  S2A_tnnt.expr:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S2A_nkx25.expr:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S2A_mhc6.expr:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S2A_myl2.expr:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S2A_casq2.expr:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S2B_gja5.expr:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S2C_ryr2.expr:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S2D_cd31.expr:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  S2D_vecad.expr:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+bounds:
+- item: F2B_viability
+  value: F2B_viability.values.viab_ii3h_legend
+  formula: fraction_bounds
+- item: F2B_viability
+  value: F2B_viability.values.viab_ri3h_legend
+  formula: fraction_bounds
+- item: F2B_viability
+  value: F2B_viability.values.drop_total_text
+  formula: fraction_bounds
+- item: F2B_viability
+  value: F2B_viability.values.death_ii_text
+  formula: fraction_bounds
+- item: F2B_viability
+  value: F2B_viability.values.death_ri_text
+  formula: fraction_bounds
+proposals: []

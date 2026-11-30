@@ -1,0 +1,504 @@
+# Mappings and vocabulary edits for 2021_Marchiano (03-vocabulary).
+record: 2021_Marchiano
+vocabulary_version: 136
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+  # ---------------------------------------------------------------- adopted ids
+  - adopt:
+      field: disease_model
+      id: MONDO:0100096
+      label: COVID-19
+      lookup: searched the pinned MONDO release for "COVID-19"; exact match, the disease this paper models in hPSC-CMs
+
+  - adopt:
+      field: cell_types
+      id: CL:0002518
+      label: kidney epithelial cell
+      lookup: searched the pinned CL release for "kidney epithelial cell"; exact match for the VERO control line's cell type
+      synonyms:
+        - text: kidney epithelial
+          anchor: VERO cells, a primate kidney epithelial line with established SARS-CoV-2 tropism
+
+  - adopt:
+      field: differentiation_factors
+      id: CHEBI:749433
+      label: becaplermin
+      lookup: searched ChEBI for "PDGF-BB" and "platelet-derived growth factor"; becaplermin (recombinant human PDGF-BB) carries PDGF-BB as its synonym
+      synonyms:
+        - text: PDGF-BB
+          anchor: LM cells were resuspended as single cells in CDM-PVA supplemented with PDGF-BB (10 ng/mL) and TGF- β1 (2 ng/mL) for 12 days
+
+  - add_synonym:
+      id: CL:0002322
+      field: cell_types
+      text: embryonic stem cells
+      anchor: ESC, embryonic stem cells (day 0); ME, mesoderm (day 2); CP, cardiac progenitors (day 5)
+
+  # ---------------------------------------------------------------- own terms in adopted fields
+  - adopt_own:
+      field: differentiation_factors
+      id: differentiation_factors:tgfb1
+      label: TGF-β1 (differentiation factor)
+      definition: Transforming growth factor beta 1, a protein growth factor used here to drive smooth muscle differentiation.
+      lookup: searched ChEBI for "TGF-beta1", "TGF-β1" and "transforming growth factor beta"; ChEBI has no entry for this protein
+      scope: Use for TGF-β1 given to differentiate cells; the Wnt agonists and antagonists, BMP4, Activin A and VEGF are their own terms.
+      synonyms:
+        - text: TGF-β1
+          anchor: SMC induction was initiated with the addition of CDM-PVA with PDGFBB (10ng/mL) and TGF-β1 (2 ng/mL) for 12 days
+
+  - adopt_own:
+      field: cell_line
+      id: cell_line:vero
+      label: VERO
+      definition: The Vero line of African green monkey kidney epithelial cells, used here as a positive control for ACE2 and as the indicator cells of the plaque assay.
+      lookup: searched the pinned Cellosaurus 57.0 index for "VERO", "Vero" and "Vero cell"; the pinned index keeps only Homo sapiens lines, so the Cellosaurus entry Vero (CVCL_0059) cannot be adopted
+      scope: Use for the Vero monkey kidney line; the human pluripotent lines (RUES2, H7, H9, WTC11) are their own terms.
+
+  - adopt_own:
+      field: treatment
+      id: treatment:sars_cov_2
+      label: SARS-CoV-2
+      definition: Severe acute respiratory syndrome coronavirus 2 applied to cultures as an infectious exposure, dosed as multiplicity of infection.
+      lookup: searched ChEBI for "SARS-CoV-2" and "coronavirus"; ChEBI holds only vaccine-related entities (inactivated virus, spike protein), not the live virus as an exposure
+      scope: Use for exposure to the wild-type virus; the mNeonGreen reporter clone is its own term, and viral vectors used to deliver a gene are viral transduction.
+      qualifiers:
+        MOI: {dimension: dimensionless}
+        strain: {dimension: text}
+      synonyms:
+        - text: SARS-CoV-2/Wa-1
+          anchor: we incubated highly pure hPSC-CMs (over 80% positive for cardiac troponin T [cTnT+]; Figure S2A) with SARS-CoV-2/Wa-1 strain
+
+  - adopt_own:
+      field: treatment
+      id: treatment:icsars_cov2_mng
+      label: icSARS-CoV2-mNG
+      definition: An infectious clone of SARS-CoV-2 carrying a mNeonGreen reporter, applied to cultures as an infectious exposure.
+      lookup: searched ChEBI for "SARS-CoV-2", "mNeonGreen" and "reporter virus"; ChEBI has no entry for a reporter virus
+      scope: Use for the mNeonGreen reporter virus; exposure to the wild-type virus is SARS-CoV-2.
+      qualifiers:
+        MOI: {dimension: dimensionless}
+
+  # ---------------------------------------------------------------- own trees
+  - add_term:
+      field: species
+      id: species:primate
+      label: primate
+      definition: A primate named only by its order, as when a source calls a cell line primate without naming the species.
+      scope: Use when a source states only "primate" (a monkey kidney line here); human cells go to human, and rat, mouse, rabbit and pig have their own terms.
+      xref: [NCBITaxon:9443]
+
+  - add_term:
+      field: cm_medium
+      id: cm_medium:mtesr1
+      label: mTeSR1 (as the cells' medium)
+      definition: mTeSR1 (STEMCELL Technologies), a feeder-free medium for pluripotent stem cells, when it is the medium of the cells being compared.
+      scope: Use when undifferentiated pluripotent cells in mTeSR1 are the compared sample; RPMI 1640, DMEM, IMDM and the other base media of cardiomyocytes are their own terms.
+      synonyms:
+        - text: mTeSR1
+          anchor: maintained in mTeSR1 (Stemcell Technologies) on tissue culture dishes coated with Matrigel
+
+  - add_synonym:
+      id: cm_medium:dmem_f12
+      field: cm_medium
+      text: DMEM F12
+      anchor: Both LM- and NC-SMCs were subsequently maintained in DMEM F12 (Gibco) supplemented with 10% FBS for 7 days prior to freezing
+
+  - add_synonym:
+      id: preparation:dissociated_cells
+      field: preparation
+      text: single cell suspension
+      anchor: A single cell suspension was generated from cultures of RUES2 hESC-CMs at day 30 of differentiation
+
+  - add_synonym:
+      id: preparation:lysate
+      field: preparation
+      text: lysed using RIPA Buffer
+      anchor: hPSC-CMs were lysed using RIPA Buffer. Samples were run on mini-PROTEAN TGX precast gels
+
+  - add_synonym:
+      id: platform:microelectrode_array
+      field: platform
+      text: MEA plate
+      anchor: Intracellular and extracellular viral particles in H7 hESC-CMs seeded and infected in the MEA plate
+
+  # ---------------------------------------------------------------- measures
+  - add_synonym:
+      id: measure:field_potential_amplitude
+      field: measure
+      text: depolarization spike amplitude
+      anchor: SARS-CoV-2 infection rapidly resulted in reduced beating rate, lower depolarization spike amplitude, and decreased electrical conduction velocity
+
+  - add_synonym:
+      id: measure:conduction_velocity
+      field: measure
+      text: electrical conduction velocity
+      anchor: SARS-CoV-2 infection rapidly resulted in reduced beating rate, lower depolarization spike amplitude, and decreased electrical conduction velocity
+
+  - add_synonym:
+      id: measure:twitch_force
+      field: measure
+      text: maximal twitch force
+      anchor: The maximal twitch force in infected tissues decreased as early as 72 hpi
+
+  - add_term:
+      field: measure
+      id: measure:cytopathic_effect
+      label: cytopathic effect
+      dimension: categorical
+      definition: Virus-induced degeneration of a culture — rounding, detachment, lysis and loss of beating — as judged from bright-field images.
+      scope: Use for the overall degeneration of an infected culture judged by eye; the share of cells that have died is cell death, the share alive is cell viability, and the shape of single cells is cell morphology.
+      synonyms:
+        - text: cytopathic effects
+          anchor: hESC-SMCs exposed to SARS-CoV-2 did not show any cytopathic effects even at the highest MOI at 72 hpi
+
+  - add_term:
+      field: measure
+      id: measure:intracellular_viral_rna
+      label: intracellular viral RNA
+      dimension: dimensionless
+      definition: Amount of a virus's RNA inside infected cells, from qPCR of a stated viral target (qualifier target), against a host reference transcript.
+      scope: Use for viral RNA inside the cells; infectious particles released into the medium are infectious virus titre, the share of sequencing reads of viral origin is viral sequencing read fraction, and a host gene's mRNA is gene expression.
+      qualifiers:
+        virus: {dimension: text}
+        target: {dimension: text}
+      synonyms:
+        - text: intracellular viral RNA
+          anchor: we quantified extracellular viral particles and intracellular viral RNA (by plaque assay and quantitative reverse transcription PCR [qRT-PCR], respectively)
+        - text: viral RNA
+          anchor: we quantified extracellular viral particles and intracellular viral RNA (by plaque assay and quantitative reverse transcription PCR [qRT-PCR], respectively)
+
+  - add_term:
+      field: measure
+      id: measure:infectious_virus_titer
+      label: infectious virus titre
+      dimension: number_per_volume
+      definition: Number of infectious virus particles per volume of culture medium, counted as plaque-forming units in a plaque assay.
+      scope: Use for infectious particles released into the medium; viral RNA inside the cells is intracellular viral RNA, and the share of viral sequencing reads is viral sequencing read fraction.
+      qualifiers:
+        virus: {dimension: text}
+        assay: {dimension: text}
+      synonyms:
+        - text: extracellular viral particles
+          anchor: we quantified extracellular viral particles and intracellular viral RNA (by plaque assay and quantitative reverse transcription PCR [qRT-PCR], respectively)
+
+  - add_term:
+      field: measure
+      id: measure:viral_read_fraction
+      label: viral sequencing read fraction
+      dimension: dimensionless
+      definition: Share of a sample's sequencing reads that map to a virus's genome.
+      scope: Use for the share of reads of viral origin; the number of reads meeting a sequencing criterion is sequencing read count, and viral RNA measured by qPCR is intracellular viral RNA.
+      qualifiers:
+        virus: {dimension: text}
+
+  - add_term:
+      field: measure
+      id: measure:virion_width
+      label: virion width
+      dimension: length
+      definition: Width of a virus particle measured in electron micrographs.
+      scope: Use for the size of a virus particle; the diameter of secreted vesicles is exosome diameter and of cells is cell diameter.
+      qualifiers:
+        virus: {dimension: text}
+
+  - add_term:
+      field: measure
+      id: measure:viral_entry_route
+      label: route of viral entry and egress
+      dimension: categorical
+      definition: The cellular route by which virions enter or leave a cell (direct fusion, endocytosis, exocytosis), judged from electron micrographs.
+      scope: Use for how virions cross the cell's membranes; the degeneration they cause is cytopathic effect and their amount is intracellular viral RNA or infectious virus titre.
+      qualifiers:
+        virus: {dimension: text}
+        phase: {dimension: text}
+
+  - add_term:
+      field: measure
+      id: measure:gene_detected_cell_fraction
+      label: fraction of cells expressing a gene
+      parent: measure:marker_positive_cells
+      dimension: dimensionless
+      definition: Share of cells in which a stated gene's transcript (qualifier gene) is detected, from single-cell transcriptomes.
+      scope: Counted on the transcripts of one gene in single-cell data; the parent counts cells positive for a stained marker, sarcomere containing cells counts cells with sarcomeres, and marker-positive cells per field is a count per imaged field.
+      qualifiers:
+        gene: {dimension: text}
+
+  # ---------------------------------------------------------------- standing keys
+  - standing_key:
+      measure: measure:cytopathic_effect
+      value:
+        must_match: [platform@1, preparation, treatment, genotype, disease_model, time_point]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:intracellular_viral_rna
+      value:
+        must_match: [platform@1, preparation, treatment, genotype, disease_model, time_point,
+                     measure.expressed_as, measure.normalised_to]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:infectious_virus_titer
+      value:
+        must_match: [platform@1, preparation, treatment, genotype, disease_model, time_point,
+                     measure.expressed_as]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:viral_read_fraction
+      value:
+        must_match: [platform@1, preparation, treatment, genotype, disease_model, time_point,
+                     measure.expressed_as]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:virion_width
+      value:
+        must_match: [preparation, treatment, method]
+        may_vary: [cell_line, platform, day_of_measurement]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:viral_entry_route
+      value:
+        must_match: [preparation, treatment, method]
+        may_vary: [cell_line, platform, day_of_measurement]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:gene_detected_cell_fraction
+      value:
+        must_match: [measure.gene, platform@1, preparation, treatment, genotype, disease_model,
+                     measure.expressed_as]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast, measure.gene]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: cell_line
+    stated: WTC11c
+    terms: [CVCL_Y803]
+    note: the paper's name for the WTC11 hiPSC line (a gift of Dr. Bruce Conklin); Cellosaurus has WTC11 as GM25256 and no entry for a subclone "c", so the value maps to the line itself
+
+  - field: cell_line
+    stated: H7 + WTC11c
+    terms: [CVCL_9772, CVCL_Y803]
+
+
+  - field: supplements
+    stated: 10% FBS
+    terms: [supplements:fetal_bovine_serum]
+    qualifiers: {concentration: 10%}
+
+  - field: supplements
+    stated: 10% heat-inactivated FBS + penicillin + streptomycin
+    terms: [supplements:fetal_bovine_serum, CHEBI:17334, CHEBI:17076]
+    qualifiers: {concentration: 10%}
+    note: the serum is heat-inactivated and the antibiotics are each 100 U/mL; the concentration qualifier is the serum's
+
+  - field: dissociation_reagent
+    stated: 0.5% Trypsin
+    terms: [dissociation_reagent:trypsin]
+    qualifiers: {concentration: 0.5%}
+
+  - field: dissociation_reagent
+    stated: Versene supplemented with 0.5% Trypsin
+    terms: [dissociation_reagent:edta_solution, dissociation_reagent:trypsin]
+    qualifiers: {concentration: 0.5%}
+    note: the concentration is the trypsin's
+
+  - field: purity_method
+    stated: flow cytometry for cardiac troponin T
+    terms: [purity_method:flow_cytometry]
+    qualifiers: {marker: cardiac troponin T}
+
+  - field: genotype
+    stated: ACE2 knockout
+    terms: [genotype:gene_knockout]
+    qualifiers: {gene: ACE2}
+
+  - field: platform
+    stated: 3D-EHT
+    terms: [platform:tissue_between_pillars]
+    note: the paper's 3D engineered heart tissue is cast around a pair of silicone posts, one rigid and one flexible; "3D-EHT" is left unmatched as a synonym because other papers use it for other formats
+
+  - field: mechanical_load
+    stated: suspended between pairs of silicone posts
+    terms: [mechanical_load:auxotonic]
+    qualifiers: {posts: "two silicone posts, one rigid and one flexible"}
+
+  - field: measurement_medium
+    stated: RPMI-1640 supplemented with B-27
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: RPMI-1640, additive: B-27}
+
+  - field: measurement_medium
+    stated: 3D-EHT media
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: 3D-EHT media}
+
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: ACE2 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: ACE2}
+    note: FPKM from bulk RNA-seq in Fig. 1A and ΔΔCt against HPRT1 in Figs. S1A and S1D; the normalisation differs by figure, so it is left to the values
+
+  - field: measure
+    stated: TMPRSS2 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: TMPRSS2}
+
+  - field: measure
+    stated: PIKFYVE and FURIN expression
+    flag:
+      kind: several measures
+      note: two genes' expression in one value (PIKFYVE and FURIN); a gene expression mapping carries one gene, so each gene is its own measure
+
+  - field: measure
+    stated: IFNB1 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: IFNB1}
+
+  - field: measure
+    stated: IFNL1 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: IFNL1}
+
+  - field: measure
+    stated: IFIT1 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: IFIT1}
+
+  - field: measure
+    stated: IFITM1 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: IFITM1}
+
+  - field: measure
+    stated: MYL2 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: MYL2}
+
+  - field: measure
+    stated: MYH6 expression
+    terms: [measure:gene_expression]
+    qualifiers: {gene: MYH6}
+
+  - field: measure
+    stated: fraction of cells expressing ACE2
+    terms: [measure:gene_detected_cell_fraction]
+    qualifiers: {gene: ACE2}
+
+  - field: measure
+    stated: fraction of cells expressing CTSB
+    terms: [measure:gene_detected_cell_fraction]
+    qualifiers: {gene: CTSB}
+
+  - field: measure
+    stated: fraction of cells expressing CTSL
+    terms: [measure:gene_detected_cell_fraction]
+    qualifiers: {gene: CTSL}
+
+  - field: measure
+    stated: ACE2 level normalized by GADPH
+    terms: [measure:protein_level]
+    qualifiers: {protein: ACE2, normalised_to: GAPDH}
+    note: the Fig. 1D legend prints "GADPH"; the record labels it a suspected misspelling of the loading control GAPDH, and the qualifier carries the gene symbol so that it matches other papers' loading controls
+
+  - field: measure
+    stated: ACE2 protein (western blot)
+    terms: [measure:protein_level]
+    qualifiers: {protein: ACE2}
+    note: shown as the presence or absence of the full-length band in the knockout clones, not quantified
+
+  - field: measure
+    stated: ACE2-positive cells (flow cytometry)
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: ACE2}
+
+  - field: measure
+    stated: cardiomyocyte purity (cTnT+)
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: cardiac troponin T, population: cardiomyocytes}
+
+  - field: measure
+    stated: SARS-CoV-2 nucleocapsid protein staining
+    terms: [measure:protein_staining]
+    qualifiers: {protein: SARS-CoV-2 nucleocapsid}
+
+  - field: measure
+    stated: cell death (cytopathic effects)
+    terms: [measure:cytopathic_effect]
+
+  - field: measure
+    stated: mNeonGreen fluorescence (viral entry)
+    terms: [measure:reporter_activity]
+    qualifiers: {reporter: mNeonGreen of icSARS-CoV2-mNG}
+
+  - field: measure
+    stated: width of viral particles
+    terms: [measure:virion_width]
+    qualifiers: {virus: SARS-CoV-2}
+
+  - field: measure
+    stated: mode of viral entry and egress
+    terms: [measure:viral_entry_route]
+    qualifiers: {virus: SARS-CoV-2}
+
+  - field: measure
+    stated: percentage of RNA-seq reads mapping to the SARS-CoV-2 genome
+    terms: [measure:viral_read_fraction]
+    qualifiers: {virus: SARS-CoV-2}
+
+  - field: measure
+    stated: gene ontology enrichment FDR (upregulated pathway)
+    terms: [measure:enrichment_p_value]
+    qualifiers: {annotation: GO biological process, gene_set: genes upregulated by infection}
+
+  - field: measure
+    stated: gene ontology enrichment FDR (downregulated pathway)
+    terms: [measure:enrichment_p_value]
+    qualifiers: {annotation: GO biological process, gene_set: genes downregulated by infection}
+
+  - field: measure
+    stated: field potential duration corrected by beat rate (FPDc)
+    terms: [measure:field_potential_duration]
+    qualifiers: {correction: "Fridericia (FPD divided by the cube root of the beat period)"}
+
+  - field: measure
+    stated: cardiomyocyte density
+    terms: [measure:cells_per_tissue_area]
+    qualifiers: {cell_type: cardiomyocytes}
+    note: read from immunofluorescent images of 3D-EHT cryosections; no number is printed
+
+  - field: measure
+    stated: cell rounding
+    terms: [measure:cell_morphology]
+    qualifiers: {feature: rounding}
+
+  - field: measure
+    stated: alignment with the longitudinal axis of the 3D-EHT
+    terms: [measure:alignment_to_tissue_axis]
+    qualifiers: {structure: cardiomyocytes}

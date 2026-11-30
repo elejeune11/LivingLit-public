@@ -1,0 +1,51 @@
+# Written by code from changes.yaml (version 36); never edited.
+formula: fixed_beam_point_load_max_deflection
+kind: model
+statement: A slender elastic beam clamped at both ends, loaded by a point force P at distance a from one end and b from the
+  other (a >= b), deflects at most 2Pa^3b^2/(3EI(3a+b)^2), in the longer segment.
+equations:
+- d = 2*P*a**3*b**2/(3*E*I*(3*a + b)**2)
+variables:
+  d: length
+  P: force
+  a: length
+  b: length
+  E: modulus
+  I: second_moment
+assumes:
+- small deflection
+- linear elastic material
+- slender beam
+- both ends clamped
+- point load at distance a from one end, with a >= b
+- deflection taken at its maximum
+does_not_apply: pinned or free ends, a load spread along the beam, a < b (swap a and b), or a deflection read at the load
+  point (then d = Pa^3b^3/(3EIL^3))
+tests:
+- given:
+    P: 1.0
+    a: 1.0
+    b: 1.0
+    E: 1.0
+    I: 1.0
+  expect:
+    d: 0.04166666667
+- given:
+    P: 1.0
+    a: 2.0
+    b: 1.0
+    E: 1.0
+    I: 1.0
+  expect:
+    d: 0.1088435374
+- given:
+    P: 1.0
+    a: 2.0
+    b: 1.0
+    E: 1.0
+    I: 1.0
+  does_not_apply: 'deflection read at the load point: Pa^3b^3/(3EIL^3) = 8/81 = 0.0988, not 0.1088'
+cites:
+  text: Young and Budynas, Roark's Formulas for Stress and Strain, 7th ed., McGraw-Hill 2002, Table 8.1, case 1d (left end
+    fixed, right end fixed; concentrated intermediate load)
+  quote: Max y = -2W a^3 b^2 / (3EI (3a + b)^2) when a > b

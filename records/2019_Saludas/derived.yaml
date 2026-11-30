@@ -1,0 +1,208 @@
+record: 2019_Saludas
+formula_library_version: 285
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  F3_lvef_2m.lvef_cm_2m:
+    item: F3_lvef_2m
+    group: cm_2m
+    measure: "left ventricular ejection fraction (LVEF)"
+    formula: "LVEF = (EDV - ESV)/EDV"
+    anchor: {quote: "The left ventricular ejection fraction (LVEF), fractional area change (FAC), end-systolic volume (ESV), and end-diastolic volume (EDV) were studied.", where: "Materials and Methods, Cardiac Function Evaluation"}
+    library: {formula: relative_decrease, vars: {s: LVEF, x0: EDV, x: ESV}}
+    inputs:
+      EDV: {value: F3_edv_2m.values.edv_cm, part: mean, kind: per sample}
+      ESV: {value: F3_esv_2m.values.esv_cm, part: mean, kind: per sample}
+    output: F3_lvef_2m.values.lvef_cm
+    aggregation: not stated
+    alternatives:
+      - label: "LVEF computed by the Vevo 770 from another view or model than the printed ESV and EDV (method by citation, Benavides-Vallve et al., 2012)"
+        note: "the named quantity fixes the formula; the paper does not say the printed volumes are the ones LVEF was computed from"
+    note: "ejection fraction is a named operation (stroke volume over end-diastolic volume); the echocardiographic method is stated only by citation"
+
+  F3_lvef_2m.lvef_mp_2m:
+    item: F3_lvef_2m
+    group: mp_2m
+    measure: "left ventricular ejection fraction (LVEF)"
+    formula: "LVEF = (EDV - ESV)/EDV"
+    anchor: {quote: "The left ventricular ejection fraction (LVEF), fractional area change (FAC), end-systolic volume (ESV), and end-diastolic volume (EDV) were studied.", where: "Materials and Methods, Cardiac Function Evaluation"}
+    library: {formula: relative_decrease, vars: {s: LVEF, x0: EDV, x: ESV}}
+    inputs:
+      EDV: {value: F3_edv_2m.values.edv_mp, part: mean, kind: per sample}
+      ESV: {value: F3_esv_2m.values.esv_mp, part: mean, kind: per sample}
+    output: F3_lvef_2m.values.lvef_mp
+    aggregation: not stated
+    alternatives:
+      - label: "LVEF computed by the Vevo 770 from another view or model than the printed ESV and EDV (method by citation, Benavides-Vallve et al., 2012)"
+    note: "ejection fraction is a named operation; the echocardiographic method is stated only by citation"
+
+  F3_fac_2m.fac_cm_2m:
+    item: F3_fac_2m
+    group: cm_2m
+    measure: "fractional area change (FAC)"
+    formula: "FAC = (EDA - ESA)/EDA"
+    anchor: {quote: "The left ventricular ejection fraction (LVEF), fractional area change (FAC), end-systolic volume (ESV), and end-diastolic volume (EDV) were studied.", where: "Materials and Methods, Cardiac Function Evaluation"}
+    library: {formula: relative_decrease, vars: {s: FAC, x0: EDA, x: ESA}}
+    inputs:
+      EDA: {not_stated: true, kind: per sample}
+      ESA: {not_stated: true, kind: per sample}
+    output: F3_fac_2m.values.fac_cm
+    aggregation: not stated
+    note: "fractional area change is a named operation; end-diastolic and end-systolic areas are not printed"
+
+  F3_fac_2m.fac_mp_2m:
+    item: F3_fac_2m
+    group: mp_2m
+    measure: "fractional area change (FAC)"
+    formula: "FAC = (EDA - ESA)/EDA"
+    anchor: {quote: "The left ventricular ejection fraction (LVEF), fractional area change (FAC), end-systolic volume (ESV), and end-diastolic volume (EDV) were studied.", where: "Materials and Methods, Cardiac Function Evaluation"}
+    library: {formula: relative_decrease, vars: {s: FAC, x0: EDA, x: ESA}}
+    inputs:
+      EDA: {not_stated: true, kind: per sample}
+      ESA: {not_stated: true, kind: per sample}
+    output: F3_fac_2m.values.fac_mp
+    aggregation: not stated
+
+  F4_infarct.infarct_cm_2m:
+    item: F4_infarct
+    group: cm_2m
+    measure: "infarct size"
+    formula: "IS = Ai/Alv"
+    anchor: {quote: "the data were expressed as a percentage of the ischemic area versus the total left ventricle area", where: "Materials and Methods, Morphometric and Histologic Studies"}
+    library: {formula: ratio_def, vars: {r: IS, a: Ai, b: Alv}}
+    inputs:
+      Ai: {not_stated: true, kind: per sample}
+      Alv: {not_stated: true, kind: per sample}
+    output: F4_infarct.values.infarct_cm
+    aggregation: not stated
+    alternatives:
+      - label: "areas summed over the 12 sections before dividing"
+      - label: "percentage per section, averaged over the 12 sections"
+
+  F4_infarct.infarct_mp_2m:
+    item: F4_infarct
+    group: mp_2m
+    measure: "infarct size"
+    formula: "IS = Ai/Alv"
+    anchor: {quote: "the data were expressed as a percentage of the ischemic area versus the total left ventricle area", where: "Materials and Methods, Morphometric and Histologic Studies"}
+    library: {formula: ratio_def, vars: {r: IS, a: Ai, b: Alv}}
+    inputs:
+      Ai: {not_stated: true, kind: per sample}
+      Alv: {not_stated: true, kind: per sample}
+    output: F4_infarct.values.infarct_mp
+    aggregation: not stated
+    alternatives:
+      - label: "areas summed over the 12 sections before dividing"
+      - label: "percentage per section, averaged over the 12 sections"
+
+  F5_engraftment_2m.engrafted:
+    item: F5_engraftment_2m
+    group: cm_2m
+    measure: "engrafted cells as a percentage of injected cells"
+    formula: "E = Ne/Ni"
+    anchor: {quote: "Data were expressed as a percentage of the number of engrafted cells versus the number of injected cells.", where: "Materials and Methods, Morphometric and Histologic Studies"}
+    library: {formula: ratio_def, vars: {r: E, a: Ne, b: Ni}}
+    inputs:
+      Ne: {not_stated: true, kind: per sample, note: "counted on 15 serial sections 50 μm apart and extrapolated to the whole graft length; counts not printed"}
+      Ni: {printed: "150,000", unit: "cells", anchor: {quote: "hiPSC-CM-MPs (150,000 hiPSC-CMs adhered to 0.150 mg MPs coated with PDL and collagen, n 5 11)", where: "Materials and Methods, In Vivo Studies Using a Chronic MI Model"}, kind: constant}
+    output: F5_engraftment_2m.values.engrafted
+
+  TXT3_survival_1d.fold_1d_text:
+    item: TXT3_survival_1d
+    measure: "cell survival (Alamar Blue)"
+    formula: "fold = Smp/Salone"
+    anchor: {quote: "a significant 1.7-fold increase in cell survival over the culture of cells alone", where: "Results, In Vitro Survival of Cells"}
+    library: {formula: ratio_def, vars: {r: fold, a: Smp, b: Salone}}
+    inputs:
+      Smp: {not_stated: true, kind: per sample, note: "survival calculated following the manufacturer's instructions (Alamar Blue absorbance at 570 and 600 nm); values not printed"}
+      Salone: {not_stated: true, kind: per sample}
+    output: TXT3_survival_1d.values.fold_1d_text
+    aggregation: not stated
+
+  TXT3_survival_1d.fold_1d_abstract:
+    item: TXT3_survival_1d
+    measure: "cell survival (Alamar Blue)"
+    formula: "fold = Smp/Salone"
+    anchor: {quote: "demonstrating a 1.70-fold and", where: "Abstract"}
+    library: {formula: ratio_def, vars: {r: fold, a: Smp, b: Salone}}
+    inputs:
+      Smp: {not_stated: true, kind: per sample}
+      Salone: {not_stated: true, kind: per sample}
+    output: TXT3_survival_1d.values.fold_1d_abstract
+    aggregation: not stated
+
+  TXT3_survival_4d.fold_4d_text:
+    item: TXT3_survival_4d
+    measure: "cell survival (Alamar Blue)"
+    formula: "fold = Smp/Salone"
+    anchor: {quote: "a 1.99-fold increase after 4 days", where: "Results, In Vitro Survival of Cells"}
+    library: {formula: ratio_def, vars: {r: fold, a: Smp, b: Salone}}
+    inputs:
+      Smp: {not_stated: true, kind: per sample}
+      Salone: {not_stated: true, kind: per sample}
+    output: TXT3_survival_4d.values.fold_4d_text
+    aggregation: not stated
+
+  TXT3_survival_4d.fold_4d_abstract:
+    item: TXT3_survival_4d
+    measure: "cell survival (Alamar Blue)"
+    formula: "fold = Smp/Salone"
+    anchor: {quote: "1.99-fold increase in cell survival after 1 and 4 days", where: "Abstract"}
+    library: {formula: ratio_def, vars: {r: fold, a: Smp, b: Salone}}
+    inputs:
+      Smp: {not_stated: true, kind: per sample}
+      Salone: {not_stated: true, kind: per sample}
+    output: TXT3_survival_4d.values.fold_4d_abstract
+    aggregation: not stated
+
+  F1C_pluripotency.ddct:
+    item: F1C_pluripotency
+    group: cm
+    measure: "relative expression of NANOG, POU5F1, SOX2"
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "was selected as a housekeeping gene and the results were analyzed", where: "Materials and Methods, Cell Culture"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample}
+      cr: {not_stated: true, kind: per sample, note: "reference gene GAPDH"}
+      c0t: {not_stated: true, kind: not stated, note: "calibrator not named (hiPSCs, as plotted in Fig. 1C)"}
+      c0r: {not_stated: true, kind: not stated}
+    note: "the 2-ΔΔCt method is named (printed as 22DDCt in the text extraction); Fig. 1C values are not recorded, so no output"
+
+  F1C_cardiac.ddct:
+    item: F1C_cardiac
+    group: cm
+    measure: "relative expression of cardiac genes"
+    formula: "r = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "was selected as a housekeeping gene and the results were analyzed", where: "Materials and Methods, Cell Culture"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample}
+      cr: {not_stated: true, kind: per sample, note: "reference gene GAPDH"}
+      c0t: {not_stated: true, kind: not stated}
+      c0r: {not_stated: true, kind: not stated}
+    note: "Fig. 1C values are not recorded, so no output"
+
+assumptions:
+  F1C_pluripotency.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F1C_cardiac.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+
+bounds:
+  - {item: F3_lvef_2m, value: F3_lvef_2m.values.lvef_cm, formula: fraction_bounds}
+  - {item: F3_lvef_2m, value: F3_lvef_2m.values.lvef_mp, formula: fraction_bounds}
+  - {item: F3_fac_2m, value: F3_fac_2m.values.fac_cm, formula: fraction_bounds}
+  - {item: F3_fac_2m, value: F3_fac_2m.values.fac_mp, formula: fraction_bounds}
+  - {item: F4_infarct, value: F4_infarct.values.infarct_cm, formula: fraction_bounds}
+  - {item: F4_infarct, value: F4_infarct.values.infarct_mp, formula: fraction_bounds}
+  - {item: F5_engraftment_2m, value: F5_engraftment_2m.values.engrafted, formula: fraction_bounds}
+  - {item: F1B_purity, value: F1B_purity.values.purity_text, formula: fraction_bounds}
+
+proposals: []

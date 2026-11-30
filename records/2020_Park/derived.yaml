@@ -1,0 +1,156 @@
+record: 2020_Park
+formula_library_version: 64
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F3B_stress.stress_nonen:
+    item: F3B_stress
+    group: nonen
+    measure: measure:twitch_stress
+    formula: s = F/A
+    anchor:
+      quote: stimulus was normalized by cross-sectional area as determined by optical coherence tomography in order to calculate peak stress
+      where: Section 2.15
+    library: {formula: stress_def, vars: {sigma: s, F: F, A: A}}
+    inputs:
+      F: {reading: F3B/Peak Force non-enCMs, kind: per sample, note: 'peak active force at 5% stretch, 1 Hz field stimulus; read in mN'}
+      A: {reading: F3B/Cross-Sectional Area non-enCMs, kind: per sample, note: CSA from optical coherence tomography; read in mm^2}
+    output_unit: kPa
+    aggregation: not stated
+    note: No stress value is printed; the stress points are read (F3B/Peak Stress non-enCMs, kPa), so code can judge the read stress
+      against force/CSA. mN/mm^2 = kPa. The figure does not say which force point pairs with which CSA point, so only means can be
+      compared.
+  F3B_stress.stress_en_hcf:
+    item: F3B_stress
+    group: en_hcf
+    measure: measure:twitch_stress
+    formula: s = F/A
+    anchor:
+      quote: stimulus was normalized by cross-sectional area as determined by optical coherence tomography in order to calculate peak stress
+      where: Section 2.15
+    library: {formula: stress_def, vars: {sigma: s, F: F, A: A}}
+    inputs:
+      F: {reading: F3B/Peak Force enCMs+HCFs, kind: per sample, note: read in mN}
+      A: {reading: F3B/Cross-Sectional Area enCMs+HCFs, kind: per sample, note: read in mm^2}
+    output_unit: kPa
+    aggregation: not stated
+    note: As for nonen; read stress points are F3B/Peak Stress enCMs+HCFs (kPa).
+  TS1_strain_ecm_pga.cv_ecm:
+    item: TS1_strain_ecm_pga
+    group: ecm
+    measure: measure:contraction_motion_amplitude
+    formula: cv = sd/m
+    anchor: not stated
+    library: {formula: cv_def, vars: {cv: cv, sd: sd, m: m}}
+    inputs:
+      sd: {value: TS1_strain_ecm_pga.values.strain_ecm_err_table, kind: constant, note: the ± printed beside the mean in Table S1}
+      m: {value: TS1_strain_ecm_pga.values.strain_ecm_table, kind: constant}
+    output: TS1_strain_ecm_pga.values.cv_ecm_table
+    alternatives:
+    - label: ± is SEM as Section 2.17 states (n=3)
+      formula: cv = sd*sqrt(3)/m
+      note: if the ± were an SEM, the CV would be ±·√3/mean = 0.30, not the printed 0.17
+    note: 'The named operation is the Table S1 column header ''Coefficient of variation'' (supplement mmc7.docx inside the zip, which
+      the gate cannot search), so the anchor is written not stated. Mapping sd to the printed ± tests the reader''s suspected error
+      (± is an SD, not the SEM the Methods state).'
+  TS1_strain_ecm_pga.cv_pga:
+    item: TS1_strain_ecm_pga
+    group: pga
+    measure: measure:contraction_motion_amplitude
+    formula: cv = sd/m
+    anchor: not stated
+    library: {formula: cv_def, vars: {cv: cv, sd: sd, m: m}}
+    inputs:
+      sd: {value: TS1_strain_ecm_pga.values.strain_pga_err_table, kind: constant}
+      m: {value: TS1_strain_ecm_pga.values.strain_pga_table, kind: constant}
+    output: TS1_strain_ecm_pga.values.cv_pga_table
+    alternatives:
+    - label: ± is SEM as Section 2.17 states (n=3)
+      formula: cv = sd*sqrt(3)/m
+    note: Table S1 column 'Coefficient of variation' (supplement .docx, not searchable by the gate).
+  TS1_strain_coll.cv_coll:
+    item: TS1_strain_coll
+    group: coll
+    measure: measure:contraction_motion_amplitude
+    formula: cv = sd/m
+    anchor: not stated
+    library: {formula: cv_def, vars: {cv: cv, sd: sd, m: m}}
+    inputs:
+      sd: {value: TS1_strain_coll.values.strain_coll_err_table, kind: constant}
+      m: {value: TS1_strain_coll.values.strain_coll_table, kind: constant}
+    output: TS1_strain_coll.values.cv_coll_table
+    alternatives:
+    - label: ± is SEM as Section 2.17 states (n=3)
+      formula: cv = sd*sqrt(3)/m
+    note: Table S1 column 'Coefficient of variation' (supplement .docx, not searchable by the gate).
+  TS1_strain_ecm_pga.strain:
+    item: TS1_strain_ecm_pga
+    measure: measure:contraction_motion_amplitude
+    formula: not stated
+    anchor:
+      quote: strain data was gathered from videos during contraction of hiPSC-CMs for each tested scaffold material
+      where: Section 3.2
+    no_formula: the paper does not state how global strain is computed from the videos (no reference length, no definition); the library
+      holds no strain definition
+    inputs: {}
+  TS1_strain_coll.strain:
+    item: TS1_strain_coll
+    measure: measure:contraction_motion_amplitude
+    formula: not stated
+    anchor:
+      quote: strain data was gathered from videos during contraction of hiPSC-CMs for each tested scaffold material
+      where: Section 3.2
+    no_formula: the paper does not state how global strain is computed from the videos
+    inputs: {}
+  S2B_ctnt.per_nucleus:
+    item: S2B_ctnt
+    formula: r = a/b
+    anchor: not stated
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: background-corrected integrated cTnT fluorescent density}
+      b: {not_stated: true, kind: per sample, note: 'number of nuclei from the DAPI channel (Gaussian filter, watershed, particle analysis)'}
+    aggregation: not stated
+    note: 'Fig. S2 legend (supplement .docx, not searchable): ''cTnT integrated fluorescent density which was divided by the number
+      of nuclei''. No inputs are printed and the S2B readings are not stored (the shared figure parts cannot open the zip), so code
+      cannot rebuild it.'
+  S7_tunel.fraction:
+    item: S7_tunel
+    formula: f = a/b
+    anchor: not stated
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: TUNEL positive cells per section}
+      b: {not_stated: true, kind: per sample, note: total cell number per section (>50 cells)}
+    aggregation: not stated
+    note: 'Fig. S7 legend (supplement .docx, not searchable): ''TUNEL positive cells were divided by total cell number and quantified''.
+      Plotted as TUNEL positive cells (%); readings not stored.'
+  S7_viable.viable:
+    item: S7_viable
+    formula: v = 1 - f
+    anchor:
+      quote: TUNEL analysis of the TEPC revealed
+      where: Section 3.3
+    library: {formula: complement_fraction, vars: {c: v, f: f}}
+    inputs:
+      f: {not_stated: true, kind: not stated, note: 'whole-TEPC fraction of TUNEL positive cells; the per-location fractions (S7_tunel,
+          Fig. S7C) are plotted but not stored as readings, and how locations are pooled is not stated'}
+    output: S7_viable.values.viable_text
+    note: Viability is taken as the complement of the TUNEL positive fraction ("TUNEL analysis of the TEPC revealed ∼98% of the cells
+      remained viable"); percent read as fraction ×100.
+  F1D_ctnt.percent:
+    item: F1D_ctnt
+    formula: f = a/b
+    anchor: not stated
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: cTnT+ cells on a cytospin slide}
+      b: {not_stated: true, kind: per sample, note: total cells counted (nuclei)}
+    aggregation: not stated
+    note: The axis label 'cTnT+ cells (%)' (raster) names a percentage of cells; the legend says only 'hiPSC-CM quantification by cTnT'.
+      No counts are printed, so code cannot rebuild it.
+assumptions: {}
+bounds:
+- {item: S7_viable, value: S7_viable.values.viable_text, formula: fraction_bounds}
+proposals: []

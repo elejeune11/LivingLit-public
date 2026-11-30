@@ -1,0 +1,101 @@
+record: 2018_Hart
+vocabulary_version: 315
+agent: {model: llm, instructions: terms_v4}
+edits:
+  - add_term:
+      field: platform
+      id: platform:ide_culture_well_device
+      label: interdigitated-electrode device with one culture well
+      parent: platform:culture_2d
+      definition: Cells grown as a layer on a single fabricated substrate carrying interdigitated electrodes, with one culture well affixed over them, whose impedance is recorded.
+      scope: One fabricated IDE substrate with a single affixed culture well (electrode pitch as a qualifier); a commercial multiwell plate with interdigitated electrodes in each well is interdigitated-electrode well plate, a chip with both an electrode array and interdigitated electrodes is microelectrode and interdigitated electrode chip, one electrode per well is single-electrode sensor plate, an IDE culture whose format is not stated is interdigitated-electrode culture, format not stated, and a plain layer with no electrodes is monolayer or 2D culture.
+      qualifiers: {pitch: {dimension: length}}
+      synonyms:
+        - {text: nIDE, anchor: Completed nIDE device with culture well and wires attached}
+  - add_term:
+      field: platform
+      id: platform:ide_culture_format_not_stated
+      label: interdigitated-electrode culture, format not stated
+      parent: platform:culture_2d
+      definition: Cells grown as a layer on interdigitated electrodes that record impedance, the source naming only the electrodes and not the device format (single-well chip or multiwell plate).
+      scope: Use only when a source says IDE without the device format; a single fabricated IDE substrate with one culture well is interdigitated-electrode device with one culture well, a multiwell IDE plate is interdigitated-electrode well plate, and a chip with an electrode array as well is microelectrode and interdigitated electrode chip.
+      qualifiers: {pitch: {dimension: length}}
+      synonyms:
+        - {text: IDE, anchor: a decrease in impedance from an IDE without a nanostructured substrate}
+  - add_synonym: {id: platform:culture_2d, text: six-well plate, anchor: nanostructured PAN was placed in the six-well plate}
+  - add_term:
+      field: substrate
+      id: substrate:polyacrylonitrile
+      label: polyacrylonitrile
+      parent: null
+      definition: A polyacrylonitrile (PAN) film that cells or electrodes sit on, here cast on a glass carrier.
+      scope: The polymer PAN as the culture surface (its surface relief, such as nanoholes, as qualifier topography); not polystyrene, a culture plate, glass, PDMS or a hydrogel.
+      qualifiers: {topography: {dimension: text}}
+      synonyms:
+        - {text: polyacrylonitrile, anchor: IDEs are placed atop a nanostructured polyacrylonitrile (PAN) substrate}
+        - {text: PAN, anchor: IDEs are placed atop a nanostructured polyacrylonitrile (PAN) substrate}
+  - adopt:
+      field: treatment
+      id: CHEBI:61639
+      label: poly(acrylonitrile) polymer
+      lookup: searched chebi for "polyacrylonitrile" and "poly(acrylonitrile)"; the polymer (CHEBI:61639) chosen over the macromolecule (CHEBI:53571) since a film of the material was placed in the wells
+  - add_synonym: {id: preparation:lysate, text: lysis, anchor: mixed for two minutes to induce lysis}
+  - add_synonym: {id: measurement_medium:water, text: DI water, anchor: diluted with DI water in a ratio of 1:10}
+  - add_term:
+      field: measurement_medium
+      id: measurement_medium:aqueous_medium_not_stated
+      label: aqueous medium, composition not stated
+      parent: null
+      definition: A water-based bath the source calls only an aqueous medium, without naming its composition.
+      scope: Use only when the source says aqueous medium without naming it; named media, salines, buffers and plain water take their own terms (culture medium as bath, saline solution, water).
+      synonyms:
+        - {text: aqueous medium, anchor: was higher than the nIDE with just aqueous medium (27.37 kΩ at 1 kHz)}
+mappings:
+  - field: substrate
+    stated: nanostructured PAN
+    terms: [substrate:polyacrylonitrile]
+    qualifiers: {topography: nanostructured}
+    note: PAN film with 50 nm nanoholes at 200 nm pitch; the nanostructuring is a second dimension, kept as a qualifier
+  - field: treatment
+    stated: nanostructured PAN
+    terms: [CHEBI:61639]
+    note: a piece of nanostructured PAN film placed in wells of cells cultured on polystyrene (biocompatibility test); "nanostructured" has no treatment qualifier and is kept here
+  - field: substrate
+    stated: without a nanostructured substrate
+    flag: {kind: not a context, note: 'names only the absence of nanostructuring, not what the comparator IDE sits on; the substrate material is not stated in the paper, so the reader should write not stated and keep the non-nanostructured contrast elsewhere'}
+  - field: measure
+    stated: IDE dimensions relative to design
+    terms: [measure:fabrication_fidelity]
+    qualifiers: {aspect: electrode dimensions}
+    note: gold IDE structures measured within 99.37 % of the designed dimensions; method of comparison not stated
+  - field: measure
+    stated: nanohole diameter
+    terms: [measure:topography_feature_width]
+    qualifiers: {feature: nanoholes}
+  - field: measure
+    stated: surface coverage by cardiomyocytes
+    terms: [measure:cell_surface_coverage]
+    qualifiers: {cell_type: cardiomyocytes}
+  - field: measure
+    stated: fluorescence
+    terms: [measure:atp_content]
+    note: the signal of the CellTiter-Glo luminescent (ATP) viability assay, reported in RFU and called fluorescence in the Results (suspected error on the item); raw signal, not read against an ATP standard
+  - field: measure
+    stated: biocompatibility relative to control
+    terms: [measure:atp_content]
+    qualifiers: {expressed_as: '% of baseline', normalised_to: control}
+    note: CellTiter-Glo signal of PAN-exposed wells as a percent of control wells
+  - field: measure
+    stated: impedance
+    terms: [measure:cell_layer_impedance]
+    note: impedance of the nIDE with cells, beads or medium only; frequency (1 kHz) is carried by the values, and one item reads the whole spectrum
+  - field: measure
+    stated: cell index
+    terms: [measure:cell_layer_impedance]
+    qualifiers: {expressed_as: '% change', normalised_to: background impedance on the nIDE}
+    note: CI = ΔZ/Zo (Equation 1), ΔZ the change in the real part of impedance, Zo the background impedance on the nIDE; printed as a fraction
+  - field: measure
+    stated: percent cell index
+    terms: [measure:cell_layer_impedance]
+    qualifiers: {expressed_as: '% of baseline'}
+    note: '%CI = CIc/CIo (Equation 2): cell index relative to the cell index with no norepinephrine; values carry normalised_to'

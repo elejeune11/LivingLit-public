@@ -1,0 +1,443 @@
+record: 2018_Schaefer
+formula_library_version: 83
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---------------------------------------------------------------- in vitro patch (Results 3.1)
+  F2a_lumen_density.density_bilayer:
+    item: F2a_lumen_density
+    group: bilayer
+    measure: lumen density
+    formula: rho = n/A
+    anchor: {quote: "contained more lumens than the BPC-only control (34 ± 12 vs 7 ± 3 lumens/mm2", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: rho, a: n, b: A}}
+    inputs:
+      n: {not_stated: true, kind: per sample, note: lumen counts per cross-section are not printed}
+      A: {not_stated: true, kind: per sample, note: the BPC-layer area counted is not printed}
+    output: F2a_lumen_density.values.lumens_bilayer_text
+    aggregation: not stated
+    note: The unit lumens/mm2 names the operation (lumens counted per cross-sectional area); neither part is printed.
+  F2a_lumen_density.density_bpc_only:
+    item: F2a_lumen_density
+    group: bpc_only
+    measure: lumen density
+    formula: rho = n/A
+    anchor: {quote: "contained more lumens than the BPC-only control (34 ± 12 vs 7 ± 3 lumens/mm2", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: rho, a: n, b: A}}
+    inputs:
+      n: {not_stated: true, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: F2a_lumen_density.values.lumens_bpc_only_text
+    aggregation: not stated
+  F2cd_cm_density.density_bilayer:
+    item: F2cd_cm_density
+    group: bilayer
+    measure: CM density
+    formula: rho = n/A
+    anchor: {quote: "(237.0 ± 10.7 vs. 35.2 ± 9.4 CM/mm2, N=4, p<0.05)", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: rho, a: n, b: A}}
+    inputs:
+      n: {not_stated: true, kind: per sample, note: CMs counted per cross-section are not printed}
+      A: {not_stated: true, kind: per sample, note: the CM-layer area of the section is not printed (Table S2 gives height and width only)}
+    output: F2cd_cm_density.values.density_bilayer_text
+    aggregation: not stated
+  F2cd_cm_density.density_cm_only:
+    item: F2cd_cm_density
+    group: cm_only
+    measure: CM density
+    formula: rho = n/A
+    anchor: {quote: "(237.0 ± 10.7 vs. 35.2 ± 9.4 CM/mm2, N=4, p<0.05)", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: rho, a: n, b: A}}
+    inputs:
+      n: {not_stated: true, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: F2cd_cm_density.values.density_cm_only_text
+    aggregation: not stated
+  F2cd_cm_count.count_bilayer:
+    item: F2cd_cm_count
+    group: bilayer
+    measure: estimated total CM count
+    formula: not stated
+    anchor: {quote: "the approximate total CM count was estimated based on the number of cells in a cross sectional slice", where: Results 3.1}
+    no_formula: the scaling from the cells in one cross-sectional slice to the whole patch (slice thickness, patch length, which area) is described in words only, not as a formula
+    inputs:
+      rho: {value: F2cd_cm_density.values.density_bilayer_text, kind: per sample}
+      h: {value: TS2_cm_height.values.cm_height_bilayer_table, kind: per sample}
+      w: {value: TS2_cm_width.values.cm_width_bilayer_table, kind: per sample}
+      L: {value: TS2_length.values.length_bilayer_table, kind: constant}
+      t: {not_stated: true, kind: constant, note: the in vitro section thickness is not printed (9 μm is given for heart sections only)}
+    output: F2cd_cm_count.values.count_bilayer_text
+    note: "Rests on the stated assumptions of even distribution at casting and limited migration. Density × (height × width) × length / slice thickness gives a ratio of ~3.2 between groups, not the printed 3.4, so the exact scaling is not recoverable."
+  F2cd_cm_count.count_cm_only:
+    item: F2cd_cm_count
+    group: cm_only
+    measure: estimated total CM count
+    formula: not stated
+    anchor: {quote: "the approximate total CM count was estimated based on the number of cells in a cross sectional slice", where: Results 3.1}
+    no_formula: the scaling from the cells in one cross-sectional slice to the whole patch is described in words only, not as a formula
+    inputs:
+      rho: {value: F2cd_cm_density.values.density_cm_only_text, kind: per sample}
+      h: {value: TS2_cm_height.values.cm_height_cm_only_table, kind: per sample}
+      w: {value: TS2_cm_width.values.cm_width_cm_only_table, kind: per sample}
+      L: {value: TS2_length.values.length_cm_only_table, kind: constant}
+      t: {not_stated: true, kind: constant}
+    output: F2cd_cm_count.values.count_cm_only_text
+  F2cd_cm_count.ratio:
+    item: F2cd_cm_count
+    measure: ratio of estimated CM counts, bi-layer to CM-only
+    formula: r = Nb/Nc
+    anchor: {quote: "the final bi-layer patch CM count was only 3.4x that of the CM-only patch", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: Nb, b: Nc}}
+    inputs:
+      Nb: {value: F2cd_cm_count.values.count_bilayer_text, part: mean, kind: per sample}
+      Nc: {value: F2cd_cm_count.values.count_cm_only_text, part: mean, kind: per sample}
+    output: F2cd_cm_count.values.count_ratio_discussion
+    output_unit: fold
+    note: Taken as the ratio of the two printed mean counts (497k / 146k); both inputs carry the same 'k' multiplier, so it cancels.
+  TXT1_apoptosis.percent_bilayer:
+    item: TXT1_apoptosis
+    group: bilayer
+    measure: cTnT+ cells undergoing apoptosis
+    formula: f = a/c
+    anchor: {quote: "CM-only samples had more cTnT+ cells undergoing apoptosis than the bi-layer samples (75.4 ± 15.3% (N=3) vs. 37.5 ± 15.5%", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: c}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: annexin V+ cTnT+ cells counted are not printed}
+      c: {not_stated: true, kind: per sample, note: cTnT+ cells counted are not printed}
+    output: TXT1_apoptosis.values.apoptosis_bilayer_text
+    aggregation: not stated
+    note: A percent of cTnT+ cells; read as annexin V+ cTnT+ cells over all cTnT+ cells.
+  TXT1_apoptosis.percent_cm_only:
+    item: TXT1_apoptosis
+    group: cm_only
+    measure: cTnT+ cells undergoing apoptosis
+    formula: f = a/c
+    anchor: {quote: "CM-only samples had more cTnT+ cells undergoing apoptosis than the bi-layer samples (75.4 ± 15.3% (N=3) vs. 37.5 ± 15.5%", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: c}}
+    inputs:
+      a: {not_stated: true, kind: per sample}
+      c: {not_stated: true, kind: per sample}
+    output: TXT1_apoptosis.values.apoptosis_cm_only_text
+    aggregation: not stated
+  # ---------------------------------------------------------------- twitch force (Figure 3, Discussion)
+  F3_fpic_2wk.input_cm_count:
+    item: F3_fpic_2wk
+    measure: number of CMs seeded per gel
+    formula: N = c*V
+    anchor: {quote: "Fibrin gel forming solution was composed of 4 mg/ml fibrinogen, 4 M/ml hiPSC-CMs", where: Methods 2.2}
+    library: {formula: count_from_density_volume, vars: {N: N, c: c, V: V}}
+    inputs:
+      c: {printed: "4", unit: M/ml, anchor: {quote: "4 M/ml hiPSC-CMs", where: Methods 2.2}, kind: constant}
+      V: {printed: "120", unit: μl, anchor: {quote: "The total volume of each gel was 120 μl", where: Methods 2.2}, kind: constant}
+    note: "4 M/ml × 120 μl = 480k cells per CM gel; the bi-layer's CM layer is formed the same way (240 μl total for the two layers, Discussion), so both groups seed the same number. Not printed as a count. The seeded cells were 75-95% cTnT+ (Supplemental Information), so 'input CMs' may count all seeded cells."
+    alternatives:
+    - {label: input count corrected for purity, formula: N = p*c*V, note: "p = 0.75-0.95 cTnT+ (Supplemental Information); not stated that it was applied"}
+  F3_fpic_2wk.fpic_bilayer:
+    item: F3_fpic_2wk
+    group: bilayer_2wk
+    measure: twitch force per input CM
+    formula: f = F/N
+    anchor: {quote: "the force normalized to the number of input CMs at the time of sample casting", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: f, a: F, b: N}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: twitch force is plotted in Figure 3 only and has not been read}
+      N: {derived: F3_fpic_2wk.input_cm_count, kind: constant}
+    output: F3_fpic_2wk.values.fpic_bilayer_discussion
+    aggregation: not stated
+  F3_fpic_2wk.fpic_cm_only:
+    item: F3_fpic_2wk
+    group: cm_only_2wk
+    measure: twitch force per input CM
+    formula: f = F/N
+    anchor: {quote: "the force normalized to the number of input CMs at the time of sample casting", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: f, a: F, b: N}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: twitch force is plotted in Figure 3 only and has not been read}
+      N: {derived: F3_fpic_2wk.input_cm_count, kind: constant}
+    output: F3_fpic_2wk.values.fpic_cm_only_discussion
+    aggregation: not stated
+  F3_fpic_1wk.fpic:
+    item: F3_fpic_1wk
+    measure: twitch force per input CM
+    formula: f = F/N
+    anchor: {quote: "the force normalized to the number of input CMs at the time of sample casting", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: f, a: F, b: N}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: twitch force at one week is plotted in Figure 3 only}
+      N: {derived: F3_fpic_2wk.input_cm_count, kind: constant}
+    note: No value is printed at one week; recorded so the input count and the constant-scaling check (same P for force and force per input CM) are on file.
+  F3_force_2wk.ratio_10fold:
+    item: F3_force_2wk
+    measure: twitch force ratio, bi-layer to CM-only
+    formula: r = Fb/Fc
+    anchor: {quote: "the nearly 10-fold increased twitch force observed in the bi-layer patch compared to the CM-only patch", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: Fb, b: Fc}}
+    inputs:
+      Fb: {not_stated: true, kind: per sample, note: "Figure 3 only; not read"}
+      Fc: {not_stated: true, kind: per sample, note: "Figure 3 only; not read"}
+    output: F3_force_2wk.values.force_ratio_discussion
+    aggregation: not stated
+    alternatives:
+    - {label: from the printed forces per input CM with equal input counts, formula: r = fb/fc, note: "2.17/0.3 = 7.2 (derived by LivingLit; not evaluated by code here)"}
+  F3_force_2wk.ratio_7_5x:
+    item: F3_force_2wk
+    measure: twitch force ratio, bi-layer to CM-only
+    formula: r = Fb/Fc
+    anchor: {quote: "the twitch force produced by the bi-layer patch was nearly 7.5x that of the CM-only patch", where: Discussion}
+    library: {formula: ratio_def, vars: {r: r, a: Fb, b: Fc}}
+    inputs:
+      Fb: {not_stated: true, kind: per sample, note: "Figure 3 only; not read"}
+      Fc: {not_stated: true, kind: per sample, note: "Figure 3 only; not read"}
+    output: F3_force_2wk.values.force_ratio_discussion2
+    aggregation: not stated
+    alternatives:
+    - {label: from the printed forces per input CM with equal input counts, formula: r = fb/fc, note: "2.17/0.3 = 7.2 (derived by LivingLit; not evaluated by code here)"}
+  # ---------------------------------------------------------------- Western blot (Supplemental Figure 1)
+  S1_cTnI_ssTnI.fold_results:
+    item: S1_cTnI_ssTnI
+    measure: cTnI:ssTnI ratio normalised to CM-only
+    formula: r = xb/xc
+    anchor: {quote: "followed by dividing all sample data by the CM-only value", where: "Supplemental Information, Western Blot"}
+    library: {formula: ratio_def, vars: {r: r, a: xb, b: xc}}
+    inputs:
+      xb: {not_stated: true, kind: per sample, note: "cTnI:ssTnI of the bi-layer sample after division by the cTnC loading control; bands not quantified in print"}
+      xc: {not_stated: true, kind: constant, note: the CM-only value used as the reference; whether a mean of the N = 2 CM-only samples is not stated}
+    output: S1_cTnI_ssTnI.values.ratio_text
+    aggregation: not stated
+  S1_cTnI_ssTnI.fold_discussion:
+    item: S1_cTnI_ssTnI
+    measure: cTnI:ssTnI ratio normalised to CM-only
+    formula: r = xb/xc
+    anchor: {quote: "followed by dividing all sample data by the CM-only value", where: "Supplemental Information, Western Blot"}
+    library: {formula: ratio_def, vars: {r: r, a: xb, b: xc}}
+    inputs:
+      xb: {not_stated: true, kind: per sample}
+      xc: {not_stated: true, kind: constant}
+    output: S1_cTnI_ssTnI.values.ratio_discussion
+    aggregation: not stated
+  # ---------------------------------------------------------------- in vivo (Results 3.2-3.5)
+  F5_engraftment.rate:
+    item: F5_engraftment
+    measure: engraftment rate
+    formula: f = a/b
+    anchor: {quote: "The patch was found in all study animals after explantation resulting in an engraftment rate of 100%.", where: Results 3.2}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: constant, note: "'all study animals': the number with a patch found is not printed as a count"}
+      b: {not_stated: true, kind: constant, note: the number of implanted animals analysed is not printed as one count (design N 7 + 7 + 6; one animal died at two weeks)}
+    output: F5_engraftment.values.engraftment_text
+  F5D_human_vessel_angle.difference:
+    item: F5D_human_vessel_angle
+    group: subset
+    measure: difference in angle, human vessels vs CMs
+    formula: d = av - ac
+    anchor: {quote: "the angles of the human and rat vessels were measured in each subsection and compared to the average angle of the cardiomyocytes of that section", where: Methods 2.11}
+    library: {formula: difference_from_reference, vars: {d: d, x: av, x0: ac}}
+    inputs:
+      av: {not_stated: true, kind: per sample}
+      ac: {not_stated: true, kind: per sample, note: the average CM angle of each subsection}
+    output: F5D_human_vessel_angle.values.angle_human_text
+    aggregation: not stated
+    alternatives:
+    - {label: absolute difference, formula: d = Abs(av - ac), note: "'compared to' does not say signed or absolute; a mean of 5.8 with SD 40.2 suggests signed"}
+  F5D_rat_vessel_angle.difference:
+    item: F5D_rat_vessel_angle
+    group: subset
+    measure: difference in angle, rat vessels vs CMs
+    formula: d = av - ac
+    anchor: {quote: "the angles of the human and rat vessels were measured in each subsection and compared to the average angle of the cardiomyocytes of that section", where: Methods 2.11}
+    library: {formula: difference_from_reference, vars: {d: d, x: av, x0: ac}}
+    inputs:
+      av: {not_stated: true, kind: per sample}
+      ac: {not_stated: true, kind: per sample}
+    output: F5D_rat_vessel_angle.values.angle_rat_text
+    aggregation: not stated
+    alternatives:
+    - {label: absolute difference, formula: d = Abs(av - ac)}
+  F6_perfused_fraction.fraction_cm_down:
+    item: F6_perfused_fraction
+    group: cm_down
+    measure: perfused fraction of human vessels
+    formula: f = a/(a + b)
+    anchor: {quote: "comparing the number of hCD31+ vessels that were co-labeled by the perfusion labels with those that were only hCD31+", where: Methods 2.10}
+    library: {formula: part_of_whole, vars: {f: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: hCD31+ vessels co-labelled by UEA-I}
+      b: {not_stated: true, kind: per sample, note: vessels only hCD31+}
+    output: F6_perfused_fraction.values.perf_cm_down_text
+    aggregation: not stated
+    alternatives:
+    - {label: co-labelled over only-hCD31+, formula: f = a/b, note: "'compared with those that were only hCD31+' could be read as this ratio; a fraction (Figure 6D, 0-1) implies a/(a+b)"}
+  F6_perfused_fraction.fraction_bpc_down:
+    item: F6_perfused_fraction
+    group: bpc_down
+    measure: perfused fraction of human vessels
+    formula: f = a/(a + b)
+    anchor: {quote: "comparing the number of hCD31+ vessels that were co-labeled by the perfusion labels with those that were only hCD31+", where: Methods 2.10}
+    library: {formula: part_of_whole, vars: {f: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample}
+      b: {not_stated: true, kind: per sample}
+    output: F6_perfused_fraction.values.perf_bpc_down_text
+    aggregation: not stated
+    alternatives:
+    - {label: co-labelled over only-hCD31+, formula: f = a/b}
+  F6_total_vessels.total_cm_down:
+    item: F6_total_vessels
+    group: cm_down
+    measure: total vessels (human and perfused rat)
+    formula: t = h + r
+    anchor: {quote: "The total number of vessels, human and perfused rat, was not different between groups", where: Results 3.3}
+    library: {formula: sum_of_parts, vars: {t: t, a: h, b: r}}
+    inputs:
+      h: {value: F6_human_vessels.values.human_cm_down_text, part: mean, kind: per sample}
+      r: {value: F6_rat_vessels.values.rat_cm_down_text, part: mean, kind: per sample}
+    output: F6_total_vessels.values.total_cm_down_text
+    note: A sum is linear, so the mean of per-animal totals equals the sum of the group means (same animals).
+  F6_total_vessels.total_bpc_down:
+    item: F6_total_vessels
+    group: bpc_down
+    measure: total vessels (human and perfused rat)
+    formula: t = h + r
+    anchor: {quote: "The total number of vessels, human and perfused rat, was not different between groups", where: Results 3.3}
+    library: {formula: sum_of_parts, vars: {t: t, a: h, b: r}}
+    inputs:
+      h: {value: F6_human_vessels.values.human_bpc_down_text, part: mean, kind: per sample}
+      r: {value: F6_rat_vessels.values.rat_bpc_down_text, part: mean, kind: per sample}
+    output: F6_total_vessels.values.total_bpc_down_text
+  F6_total_vessels.total_cm_only:
+    item: F6_total_vessels
+    group: cm_only
+    measure: total vessels (human and perfused rat)
+    formula: t = h + r
+    anchor: {quote: "The total number of vessels, human and perfused rat, was not different between groups", where: Results 3.3}
+    library: {formula: sum_of_parts, vars: {t: t, a: h, b: r}}
+    inputs:
+      h: {not_stated: true, kind: per sample, note: no human-vessel value is printed for the CM-only patch (it carries no BOECs); the printed total equals the printed rat value (104 ± 52)}
+      r: {value: F6_rat_vessels.values.rat_cm_only_text, part: mean, kind: per sample}
+    output: F6_total_vessels.values.total_cm_only_text
+  F7_infarct_size.size_cm_down:
+    item: F7_infarct_size
+    group: cm_down
+    measure: infarct size
+    formula: f = As/Aw
+    anchor: {quote: "The infarct size was measured in terms of the percent area of the LV free wall occupied by scar.", where: Methods 2.9}
+    library: {formula: ratio_def, vars: {r: f, a: As, b: Aw}}
+    inputs:
+      As: {not_stated: true, kind: per sample, note: scar area in the LV free wall}
+      Aw: {not_stated: true, kind: per sample, note: LV free wall area}
+    output: F7_infarct_size.values.size_cm_down_text
+    aggregation: not stated
+  F7_infarct_size.size_bpc_down:
+    item: F7_infarct_size
+    group: bpc_down
+    measure: infarct size
+    formula: f = As/Aw
+    anchor: {quote: "The infarct size was measured in terms of the percent area of the LV free wall occupied by scar.", where: Methods 2.9}
+    library: {formula: ratio_def, vars: {r: f, a: As, b: Aw}}
+    inputs:
+      As: {not_stated: true, kind: per sample}
+      Aw: {not_stated: true, kind: per sample}
+    output: F7_infarct_size.values.size_bpc_down_text
+    aggregation: not stated
+  F7_infarct_size.size_cm_only:
+    item: F7_infarct_size
+    group: cm_only
+    measure: infarct size
+    formula: f = As/Aw
+    anchor: {quote: "The infarct size was measured in terms of the percent area of the LV free wall occupied by scar.", where: Methods 2.9}
+    library: {formula: ratio_def, vars: {r: f, a: As, b: Aw}}
+    inputs:
+      As: {not_stated: true, kind: per sample}
+      Aw: {not_stated: true, kind: per sample}
+    output: F7_infarct_size.values.size_cm_only_text
+    aggregation: not stated
+  F7_infarct_size.size_sham:
+    item: F7_infarct_size
+    group: sham
+    measure: infarct size
+    formula: f = As/Aw
+    anchor: {quote: "The infarct size was measured in terms of the percent area of the LV free wall occupied by scar.", where: Methods 2.9}
+    library: {formula: ratio_def, vars: {r: f, a: As, b: Aw}}
+    inputs:
+      As: {not_stated: true, kind: per sample}
+      Aw: {not_stated: true, kind: per sample}
+    output: F7_infarct_size.values.size_sham_text
+    aggregation: not stated
+  F7_scar_thickness_cm_down.per_animal:
+    item: F7_scar_thickness_cm_down
+    measure: LV scar thickness of one animal
+    formula: m = S/n
+    anchor: {quote: "Scar thickness was determined by averaging 9–12 measurements of LV thickness in the region occupied by scar.", where: Methods 2.9}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: sum of the LV thickness measurements of one animal}
+      n: {printed: 9–12, unit: count, anchor: {quote: "averaging 9–12 measurements", where: Methods 2.9}, kind: per sample}
+    note: Per-animal value; the printed group values (1443 ± 511, 862 ± 84 μm) are means over animals of these, so no output is named.
+  F7_scar_thickness_bpc_down.per_animal:
+    item: F7_scar_thickness_bpc_down
+    measure: LV scar thickness of one animal
+    formula: m = S/n
+    anchor: {quote: "Scar thickness was determined by averaging 9–12 measurements of LV thickness in the region occupied by scar.", where: Methods 2.9}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      n: {printed: 9–12, unit: count, anchor: {quote: "averaging 9–12 measurements", where: Methods 2.9}, kind: per sample}
+  F7_scar_thickness_cm_only.per_animal:
+    item: F7_scar_thickness_cm_only
+    measure: LV scar thickness of one animal
+    formula: m = S/n
+    anchor: {quote: "Scar thickness was determined by averaging 9–12 measurements of LV thickness in the region occupied by scar.", where: Methods 2.9}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      n: {printed: 9–12, unit: count, anchor: {quote: "averaging 9–12 measurements", where: Methods 2.9}, kind: per sample}
+  S4_ef_base.ef:
+    item: S4_ef_base
+    measure: ejection fraction
+    formula: not stated
+    anchor: {quote: "Ejection fraction and fractional shortening were determined from two long axis and three short axis views", where: Methods 2.7}
+    no_formula: the views are named but not the formula (Vevo 2100 measurement; cube, area-length or other method not stated); no value is printed
+  S4_ef_1wk.ef:
+    item: S4_ef_1wk
+    measure: ejection fraction
+    formula: not stated
+    anchor: {quote: "Ejection fraction and fractional shortening were determined from two long axis and three short axis views", where: Methods 2.7}
+    no_formula: formula not stated; no value is printed
+  S4_ef_4wk.ef:
+    item: S4_ef_4wk
+    measure: ejection fraction
+    formula: not stated
+    anchor: {quote: "Ejection fraction and fractional shortening were determined from two long axis and three short axis views", where: Methods 2.7}
+    no_formula: formula not stated; no value is printed
+  S4_fs_base.fs:
+    item: S4_fs_base
+    measure: fractional shortening
+    formula: not stated
+    anchor: {quote: "Ejection fraction and fractional shortening were determined from two long axis and three short axis views", where: Methods 2.7}
+    no_formula: formula not stated (no fractional-shortening entry in the library either); no value is printed
+  S4_fs_1wk.fs:
+    item: S4_fs_1wk
+    measure: fractional shortening
+    formula: not stated
+    anchor: {quote: "Ejection fraction and fractional shortening were determined from two long axis and three short axis views", where: Methods 2.7}
+    no_formula: formula not stated; no value is printed
+  S4_fs_4wk.fs:
+    item: S4_fs_4wk
+    measure: fractional shortening
+    formula: not stated
+    anchor: {quote: "Ejection fraction and fractional shortening were determined from two long axis and three short axis views", where: Methods 2.7}
+    no_formula: formula not stated; no value is printed
+assumptions: {}
+bounds:
+- {item: TXT1_apoptosis, value: TXT1_apoptosis.values.apoptosis_bilayer_text, formula: fraction_bounds}
+- {item: TXT1_apoptosis, value: TXT1_apoptosis.values.apoptosis_cm_only_text, formula: fraction_bounds}
+- {item: F5_engraftment, value: F5_engraftment.values.engraftment_text, formula: fraction_bounds}
+- {item: F6_perfused_fraction, value: F6_perfused_fraction.values.perf_cm_down_text, formula: fraction_bounds}
+- {item: F6_perfused_fraction, value: F6_perfused_fraction.values.perf_bpc_down_text, formula: fraction_bounds}
+- {item: F7_infarct_size, value: F7_infarct_size.values.size_cm_down_text, formula: fraction_bounds}
+- {item: F7_infarct_size, value: F7_infarct_size.values.size_bpc_down_text, formula: fraction_bounds}
+- {item: F7_infarct_size, value: F7_infarct_size.values.size_cm_only_text, formula: fraction_bounds}
+- {item: F7_infarct_size, value: F7_infarct_size.values.size_sham_text, formula: fraction_bounds}
+proposals: []

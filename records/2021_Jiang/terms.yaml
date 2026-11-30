@@ -1,0 +1,161 @@
+record: 2021_Jiang
+vocabulary_version: 253
+agent: {model: llm, instructions: terms_v4}
+edits:
+- adopt:
+    field: differentiation_factors
+    id: CHEBI:9168
+    label: sirolimus
+    lookup: "livinglit lookup chebi 'rapamycin' gives only rapamycin analogues; 'sirolimus' gives CHEBI:9168 (exact), the INN of rapamycin"
+    synonyms:
+    - {text: rapamycin, anchor: "additional CHIR99021 (6 mM, Selleckchem, Shanghai, China) and rapamycin (10 nmol/L,"}
+- adopt:
+    field: differentiation_factors
+    id: CHEBI:132086
+    label: BMS-493
+    lookup: "livinglit lookup chebi 'BMS493' and 'BMS 493' both give CHEBI:132086 BMS-493 (exact)"
+    synonyms:
+    - {text: BMS493, anchor: "From day 5e7, BMS493 (1 mM,"}
+- adopt:
+    field: cell_types
+    id: CL:0002540
+    label: mesenchymal stem cell of the bone marrow
+    lookup: "livinglit lookup cl 'mesenchymal stem cell of the bone marrow' gives CL:0002540 (exact); 'bone marrow' lists stromal cell of bone marrow (CL:0010001), which is not a stem cell"
+    synonyms:
+    - {text: bone marrow MSCs, anchor: "bone marrow MSCs were isolated from a healthy volunteer as previously described"}
+- add_synonym:
+    id: CL:1001608
+    field: cell_types
+    text: HFFs
+    anchor: "HFFs were purchased from the cell bank of"
+- add_synonym:
+    id: measure:tissue_condensation
+    text: global centripetal contracture
+    anchor: evidence.F2A_contracture.anchor
+- add_term:
+    field: measure
+    id: measure:senescence_beta_gal_area
+    label: senescence-associated β-galactosidase-positive area
+    parent: null
+    dimension: area
+    definition: Area of cultured cells stained positive for senescence-associated β-galactosidase, a histochemical readout of cellular senescence.
+    scope: A senescence stain of cultured cells, read as stained area; immunostained area for a protein is stained area coverage of the image, a dye stain read qualitatively is histochemical staining of a culture, and a lipid stain is lipid-stained area fraction.
+- add_term:
+    field: measure
+    id: measure:tissue_sectioning_integrity
+    label: tissue integrity for sectioning
+    parent: null
+    dimension: categorical
+    definition: Whether an engineered tissue is mechanically strong enough to be cut into intact sections in a stated orientation (qualifier axis).
+    scope: A judged fitness of a construct for sectioning; a measured peak stress at failure is ultimate tensile strength, and counts of tissues that broke in culture are tissue breakage.
+    qualifiers:
+      axis: {dimension: text}
+- standing_key:
+    measure: measure:senescence_beta_gal_area
+    value:
+      must_match: [cell_types, platform@1, measure.expressed_as, measure.level, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, cell_types, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:tissue_sectioning_integrity
+    value:
+      must_match: [platform@1, measure.axis, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.axis]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---- context
+- field: differentiation_factors
+  stated: CHIR99021 + rapamycin + XAY939 + KY02111 + BMS493
+  terms: [CHEBI:91091, CHEBI:9168, CHEBI:62878, differentiation_factors:ky02111, CHEBI:132086]
+  note: "'XAY939' as printed is taken as XAV939 (CHEBI:62878), the Wnt inhibitor of that protocol (the reader flags it as a suspected misprint); no synonym is added, since 'xay939' is a validation-study canary"
+- field: differentiation_factors
+  stated: CHIR99021 + rapamycin + XAY939 + KY02111 + retinoic acid
+  terms: [CHEBI:91091, CHEBI:9168, CHEBI:62878, differentiation_factors:ky02111, CHEBI:26536]
+  note: "'XAY939' taken as XAV939 as above; retinoic acid is printed without isomer, so the parent class CHEBI:26536"
+- field: substrate
+  stated: collagen + Matrigel
+  terms: [substrate:collagen_hydrogel, substrate:matrigel]
+  qualifiers: {collagen_source: rat tail}
+  note: "methods print 'type I rat tail collagen' mixed with Matrigel and cells at 8:1:1 by volume, so 'collagen' here is the collagen I hydrogel; no synonym added because bare 'collagen' is broader than collagen I"
+- field: mechanical_load
+  stated: pillars as anchors
+  terms: [mechanical_load:end_anchored]
+  note: "PDMS pillars at both ends anchor the gel; the paper computes force from pillar bending but never names the load regime, so not auxotonic"
+# ---- measures
+- field: measure
+  stated: α-actinin and MLC-2v immunostaining
+  terms: [measure:cardiac_marker_panel_staining]
+  qualifiers: {markers: α-actinin and MLC-2v}
+- field: measure
+  stated: proportion of VCM (cTnT+ MLC-2v+ by flow cytometry)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT+ MLC-2v+, population: ventricular cardiomyocytes}
+  note: flow cytometry is the method, not part of the measure; the item also carries quadrant values of other populations (see ambiguity log)
+- field: measure
+  stated: proportion of ACM (cTnT+ MLC-2v− by flow cytometry)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT+ MLC-2v−, population: atrial cardiomyocytes}
+  note: flow cytometry is the method; the item also carries quadrant values of other populations (see ambiguity log)
+- field: measure
+  stated: vimentin immunostaining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: vimentin}
+- field: measure
+  stated: SA-β-gal-positive area
+  terms: [measure:senescence_beta_gal_area]
+  qualifiers: {expressed_as: fold, normalised_to: young cells}
+  note: "y axis printed 'SA-β-gal area (Fold of the young-cells)'; no synonym because the PDF text extracts β as 'b'"
+- field: measure
+  stated: average width of ECT
+  terms: [measure:tissue_width]
+  note: "the legend prints 'average width of ECTs' (plural), so the stated wording is not a printed synonym"
+- field: measure
+  stated: contracture and remodeling of ECT
+  terms: [measure:tissue_condensation]
+  note: one judgement from bright-field images D1 to D6 of the cast gel compacting and reshaping; 'remodeling' is the same compaction, not a second measure
+- field: measure
+  stated: beating pattern
+  terms: [measure:beating_uniformity]
+  note: "whole-tissue beat against 'local island beat' is a graded extent of beating within a construct; 'beating pattern' is too generic for a synonym"
+- field: measure
+  stated: tissue rupture
+  terms: [measure:tissue_breakage]
+- field: measure
+  stated: spontaneous beating
+  terms: [measure:beating_presence]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: contraction
+  terms: [measure:beating_presence]
+  note: "'ECTs stopped contraction at 0.1 µM' nifedipine: whether the tissues still beat"
+- field: measure
+  stated: H-E staining
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: nuclei and cell distribution}
+  note: H-E is the stain (method); the finding is nuclei discernible and cells evenly distributed
+- field: measure
+  stated: Masson staining (collagen)
+  terms: [measure:matrix_deposition_histology]
+  qualifiers: {component: collagen}
+- field: measure
+  stated: collagen in tissue
+  terms: [measure:matrix_deposition_histology]
+  qualifiers: {component: collagen}
+  note: the reader notes no collagen stain of the VCM group is shown; mapped as the stated matrix judgement
+- field: measure
+  stated: α-actinin and vimentin immunostaining
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: distribution of cardiomyocytes and fibroblasts}
+  note: the finding is the spatial distribution of the two cell types in sections, not staining of one protein and not cell-type proportions
+- field: measure
+  stated: cross-sectional area
+  terms: [measure:tissue_cross_sectional_area]
+  note: bare 'cross-sectional area' would also fit cells, so no synonym
+- field: measure
+  stated: tissue strength for long-axis sectioning
+  terms: [measure:tissue_sectioning_integrity]
+  qualifiers: {axis: long axis}

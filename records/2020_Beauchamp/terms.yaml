@@ -1,0 +1,259 @@
+record: 2020_Beauchamp
+vocabulary_version: 93
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- adopted fields
+- adopt_own:
+    field: cell_line
+    id: cell_line:icell2_cardiomyocytes
+    label: iCell2 cardiomyocytes (CDI)
+    definition: Commercial hiPSC-derived cardiomyocytes sold as iCell Cardiomyocytes2 by Cellular Dynamics International; the paper does not name the source hiPSC line.
+    scope: Use for the iCell2 (iCell Cardiomyocytes2) product only; the earlier iCell Cardiomyocytes product is iCell cardiomyocytes (CDI), and a named or unnamed hiPSC line differentiated in the lab takes its own term.
+    lookup: searched Cellosaurus for "iCell2", "iCell Cardiomyocytes2" and "iCell Cardiomyocytes" (no entry); the product is not the existing own term iCell cardiomyocytes (a different product), and the paper names no source line, so no CVCL id is taken
+    synonyms:
+    - text: iCell2
+      anchor: Commercially available human iPSC-derived cardiomyocytes (iCell2 cardiomyocytes and Cor.4U cardiomyocytes)
+- add_synonym:
+    id: CL:0002548
+    text: CF
+    anchor: Primary, human embryonic cardiac fibroblasts (CF) were obtained from ScienCell
+- adopt:
+    field: supplements
+    id: CHEBI:8093
+    label: phenylephrine
+    lookup: livinglit lookup chebi phenylephrine (exact label match; the salt forms were not stated)
+# ---- own context fields
+- add_synonym:
+    id: replating_coating:gelatin
+    text: gelatine
+    anchor: allowed to adhere to cleaned and gelatine-coated glass coverslips
+- add_synonym:
+    id: substrate:glass
+    text: glass-bottom dishes
+    anchor: seeded on fibronectin-coated glass-bottom dishes (Mattek) for 2D culture
+- add_synonym:
+    id: pacing:field_stimulation
+    text: electrical field pacing
+    anchor: Electrical field pacing is useful for revealing functional alterations
+- add_term:
+    field: cm_medium
+    id: cm_medium:supplier_maintenance_medium
+    label: hiPSC-CM supplier's maintenance medium, product not named
+    parent: null
+    definition: The maintenance medium supplied by the manufacturer of commercial hiPSC-derived cardiomyocytes, when the paper does not name the product.
+    scope: Use only when a paper says the cardiomyocyte supplier's own medium was used without naming it; a named product takes its own term (iCell Cardiomyocytes Maintenance Medium, Cor.4U culture medium), and a lab-made medium takes its base medium (RPMI 1640, DMEM and others).
+# ---- measures
+- add_synonym:
+    id: measure:inter_beat_interval
+    text: peak to peak time
+    anchor: 'Figures 6, 7: peak to peak time (p-p), contraction duration'
+- add_term:
+    field: measure
+    id: measure:staining_colocalisation
+    label: co-localisation of two immunostained proteins
+    parent: measure:protein_staining
+    dimension: categorical
+    definition: Whether the immunostaining signals of two stated proteins (qualifier protein, both named) overlap in the same cells or structures, judged from images.
+    scope: Overlap of two proteins' staining judged by eye; not the staining pattern of one protein (protein staining), not pluripotency or germ-layer marker panels (pluripotency marker staining, three germ layer marker staining), and not a correlation coefficient between intensities (correlation between staining intensities).
+- standing_key:
+    measure: measure:staining_colocalisation
+    value:
+      must_match: [platform@1, preparation, measure.protein, measure.region, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein, measure.region]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---- context
+- field: stromal_cell
+  stated: primary human embryonic cardiac fibroblasts
+  terms: [CL:0002548]
+  qualifiers: {origin: primary}
+  split:
+  - {words: embryonic, field: donor_age}
+  note: '"human" is already the species; "embryonic" is the donor age of the fibroblasts, which donor_age does not hold (not stated)'
+- field: replating_coating
+  stated: human fibronectin
+  terms: [replating_coating:fibronectin]
+  qualifiers: {source: human}
+  note: the coating of the flasks the CF were expanded on, not a cardiomyocyte replating step
+- field: substrate
+  stated: polystyrene
+  terms: [substrate:culture_plate]
+  note: '"fibronectin-coated polystyrene culture dishes"; no synonym added because "polystyrene" alone is broader than a culture plate'
+- field: substrate
+  stated: scaffold-free
+  flag:
+    kind: not a context
+    note: '"scaffold-free" states that there is no substrate (a self-assembled spheroid); the field state for that is "none", which the reader should write'
+- field: cm_medium
+  stated: maintenance medium
+  terms: [cm_medium:supplier_maintenance_medium]
+  note: the supplier's medium for iCell2 units (F1-F3) and for Cor.4U units (F6A on) is different, so neither named product term can be used for this one wording
+- field: purification
+  stated: puromycin selection
+  terms: [purification:genetic_selection]
+  qualifiers: {agent: puromycin}
+- field: measurement_medium
+  stated: DMEM
+  terms: [measurement_medium:hepes_buffered_dmem]
+  qualifiers: {hepes: 25 mM}
+  note: every occurrence carries the reader's qualifier HEPES 25 mM ("DMEM containing 25 mM HEPES buffer was used for recordings")
+- field: seeding_density
+  stated: low density
+  flag:
+    kind: not a context
+    note: a qualitative wording in a quantity field; no number is printed ("seeded first at low density"), so it is not stated as a quantity
+# ---- measures
+- field: measure
+  stated: inner structure
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: inner structure}
+  note: SEM of a cut spheroid face (compact cellular material, no vacuoles); organisation of the whole construct, not organelle ultrastructure
+- field: measure
+  stated: spheroid surface
+  terms: [measure:tissue_morphology]
+  qualifiers: {feature: surface}
+- field: measure
+  stated: cell shape
+  terms: [measure:cell_morphology]
+  qualifiers: {feature: cell shape}
+- field: measure
+  stated: fibroblast morphology
+  terms: [measure:cell_morphology]
+  qualifiers: {feature: fibroblast morphology}
+- field: measure
+  stated: cardiomyocyte morphology
+  terms: [measure:cell_morphology]
+  qualifiers: {feature: cardiomyocyte morphology}
+- field: measure
+  stated: vimentin and beta-myosin heavy chain co-localisation
+  terms: [measure:staining_colocalisation]
+  qualifiers: {protein: vimentin; beta-myosin heavy chain}
+- field: measure
+  stated: actin stress fibers
+  terms: [measure:protein_staining]
+  qualifiers: {protein: actin}
+  note: presence of actin stress fibres versus a cortical actin pattern, from phalloidin/actin staining
+- field: measure
+  stated: alpha-SMA immunostaining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: alpha-SMA}
+- field: measure
+  stated: laminin immunostaining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: laminin}
+- field: measure
+  stated: connexin-43 immunostaining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: connexin-43}
+- field: measure
+  stated: cell alignment
+  terms: [measure:tissue_anisotropy]
+  note: qualitative alignment of cells along the spheroid curvature; no synonym because "cell alignment" is also used for quantified alignment
+- field: measure
+  stated: alpha-SMA/vimentin protein ratio
+  terms: [measure:protein_level]
+  qualifiers: {protein: alpha-SMA, normalised_to: vimentin}
+- field: measure
+  stated: vimentin protein
+  terms: [measure:protein_level]
+  qualifiers: {protein: vimentin}
+- field: measure
+  stated: sarcomere M-bands
+  terms: [measure:ultrastructure]
+  qualifiers: {feature: sarcomere M-bands}
+- field: measure
+  stated: cell-cell contacts between non-myocytes and hiPSC-CMs
+  terms: [measure:ultrastructure]
+  qualifiers: {feature: cell-cell contacts between non-myocytes and hiPSC-CMs}
+- field: measure
+  stated: mitochondrial cristae density
+  terms: [measure:mitochondrial_morphology]
+  qualifiers: {feature: cristae density}
+- field: measure
+  stated: VIM mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: VIM}
+  note: 2-ΔΔCt against GAPDH and a reference group that differs by panel (F4A, F4B, F4C), so normalised_to and expressed_as are left to the values
+- field: measure
+  stated: ACTA2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACTA2}
+- field: measure
+  stated: POSTN mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: POSTN}
+- field: measure
+  stated: MYOM1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYOM1}
+- field: measure
+  stated: MYOM2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYOM2}
+- field: measure
+  stated: TNNI1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI1}
+- field: measure
+  stated: TNNI3 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3}
+- field: measure
+  stated: TNNI3 versus TNNI1 expression change
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: TNNI3/TNNI1}
+  note: a bracket test between the TNNI3 and TNNI1 changes in the same samples, read as the TNNI3/TNNI1 relation
+- field: measure
+  stated: action potential duration at 30%
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD30}
+  note: the Fig. 5 legend says 20 %; the text and axes say 30 % (suspected error recorded by the reader)
+- field: measure
+  stated: action potential duration at 50%
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: action potential duration at 90%
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: spontaneous beating
+  terms: [measure:beating_presence]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: contraction amplitude
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers: {metric: MUSCLEMOTION contraction amplitude}
+  note: video motion analysis with the MUSCLEMOTION macro; no synonym because "contraction amplitude" elsewhere may be force or shortening
+- field: measure
+  stated: contraction amplitude alternans
+  terms: [measure:alternans_amplitude]
+  qualifiers: {signal: contraction amplitude}
+  note: observed qualitatively ("occasionally"), no size printed
+- field: measure
+  stated: capture of field pacing
+  terms: [measure:pacing_entrainment]
+- field: measure
+  stated: spheroid diameter
+  terms: [measure:tissue_width]
+  note: the phrase "spheroid diameter" is not printed, so no synonym ("in diameter" is)
+- field: measure
+  stated: calcium release synchrony
+  terms: [measure:calcium_transient_synchrony]
+- field: measure
+  stated: surface smoothness and sphericity
+  flag:
+    kind: several measures
+    note: surface smoothness and sphericity are two measures in one item; the reader should split them (both rest on Supplementary Movie 2)
+- field: measure
+  stated: CF surface layer
+  terms: [measure:cell_spatial_distribution]
+  qualifiers: {population: CF}
+- field: measure
+  stated: flattening on an adhesive surface
+  terms: [measure:tissue_morphology]
+  qualifiers: {feature: flattening on an adhesive surface}

@@ -1,0 +1,189 @@
+record: 2017_Werley
+vocabulary_version: 201
+agent: {model: llm, instructions: terms_v4}
+edits:
+  # ---- context: synonyms and new terms
+  - add_synonym: {id: platform:micropatterned_culture, text: "patterned island",
+                  anchor: "Growth on patterned islands identifies factors that influence hiPSC-CM maturation"}
+  - add_qualifier: {id: platform:micropatterned_culture, name: edge_length, dimension: length}
+  - add_qualifier: {id: platform:micropatterned_culture, name: region, dimension: text}
+  - add_synonym: {id: measurement_medium:assay_medium, text: "imaging buffer",
+                  anchor: "the medium was replaced with a low-autofluorescence imaging buffer"}
+  - add_term:
+      field: transgene
+      id: transgene:caviar
+      label: CaViar
+      parent: null
+      definition: "A genetically encoded dual reporter fusing the voltage indicator QuasAr2 to the calcium indicator GCaMP6f, reporting membrane voltage and calcium in the same cells."
+      scope: "A combined voltage and calcium reporter in one construct; not a calcium indicator alone (genetically encoded calcium indicator) or a voltage indicator alone (genetically encoded voltage indicator), and not a fluorescent protein that reports no cellular variable."
+      synonyms:
+        - {text: "CaViar", anchor: "The CaViar construct was cloned into the pLenti-CMV-puro plasmid"}
+  - add_term:
+      field: transgene
+      id: transgene:quasar2
+      label: QuasAr2
+      parent: transgene:voltage_indicator
+      definition: "QuasAr2, a microbial-rhodopsin-based genetically encoded voltage indicator read by its near-infrared fluorescence."
+      scope: "The rhodopsin-based indicator QuasAr2; not Archon1, ArcLight, ASAP2 or Varnam, and not the CaViar fusion that also carries a calcium indicator."
+      synonyms:
+        - {text: "QuasAr2", anchor: "a fusion of the voltage indicator QuasAr2"}
+  # ---- measures: synonyms
+  - add_synonym: {id: measure:calcium_transient_amplitude, text: "Amplitude of the calcium transient",
+                  anchor: "c) Amplitude of the calcium transient as a function of island size"}
+  - add_synonym: {id: measure:action_potential_amplitude, text: "Amplitude of the voltage transient",
+                  anchor: "d) Amplitude of the voltage transient"}
+  - add_synonym: {id: measure:upstroke_velocity, text: "maximum upstroke rate",
+                  anchor: "we calculated the maximum upstroke rate"}
+  - add_synonym: {id: measure:inter_beat_interval, text: "Mean spontaneous beat period",
+                  anchor: "a) Mean spontaneous beat period"}
+  - add_synonym: {id: measure:action_potential_duration, text: "action potential width",
+                  anchor: "We did not detect island size-dependent changes in action potential width."}
+  - add_synonym: {id: measure:cell_diameter, text: "Mean cell diameter",
+                  anchor: "Mean cell diameter was 50 μm."}
+  - add_synonym: {id: measure:action_potential, text: "AP waveform",
+                  anchor: "Bottom: effect of QuasAr2 expression on AP waveform."}
+  - add_qualifier: {id: measure:transcriptomic_maturation_index, name: gene_set, dimension: text}
+  # ---- measures: new terms
+  - add_term:
+      field: measure
+      id: measure:excitation_wavelength
+      label: action potential wavelength
+      parent: null
+      dimension: length
+      definition: "Length of tissue excited at once by a propagating action potential, the conduction velocity times the action potential duration."
+      scope: "The excited length of one propagating action potential; not the spacing between successive wavefronts (spatial period of excitation waves), not conduction velocity (a speed) and not a length of cells, tissue or topography."
+      synonyms:
+        - {text: "AP wavelength", anchor: "conduction velocity v = 120 mm/s and AP wavelength"}
+  - add_term:
+      field: measure
+      id: measure:perimeter_cell_fraction
+      label: fraction of cells on the construct perimeter
+      parent: null
+      dimension: dimensionless
+      definition: "Share of the cells of a patterned island or construct that lie on its perimeter."
+      scope: "A geometric share of cells at a construct's edge; not cell area or perimeter of single cells (cell perimeter), not a share of cells positive for a marker and not a count of constructs."
+  - add_term:
+      field: measure
+      id: measure:detected_gene_count
+      label: number of genes detected
+      parent: null
+      dimension: dimensionless
+      qualifiers: {threshold: {dimension: text}}
+      definition: "Number of genes per sequencing library whose expression exceeds a stated detection threshold (qualifier threshold)."
+      scope: "A count of genes detected in a library, a sequencing quality figure; not a count of differentially expressed genes, not the number of reads (sequencing read count) and not a share of reads mapped (read mapping rate)."
+      synonyms:
+        - {text: "genes detected per sample", anchor: "The average number of genes detected per sample was"}
+  # ---- standing keys for the measures this paper adds
+  - standing_key:
+      measure: measure:excitation_wavelength
+      value: {must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:perimeter_cell_fraction
+      value: {must_match: [platform], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:detected_gene_count
+      value: {must_match: [preparation, measure.threshold], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.threshold], may_vary: [cell_line]}
+mappings:
+  # ---- context
+  - field: cm_medium
+    stated: "maintenance medium"
+    terms: [cm_medium:supplier_maintenance_medium]
+    qualifiers: {supplier: "Cellular Dynamics International"}
+    note: "\"plating and maintenance medium were purchased from Cellular Dynamics International\"; the product is not named, so not mapped to iCell Maintenance Medium."
+  - field: preparation
+    stated: "total RNA extracted"
+    terms: [preparation:rna_extract]
+  - field: preparation
+    stated: "immunostained"
+    terms: [preparation:fixed]
+    note: "islands immunostained for cardiac troponin T; immunostaining is done on fixed cells. No synonym added: immunostaining names a stain, not the preparation."
+  - field: day_of_measurement
+    stated: "days post plating"
+    flag: {kind: several conditions, note: "S10 plots beat rate against several days post plating (4 to 12 dpp); the unit's day is not one value. Write the days as groups or a range."}
+  # ---- measures
+  - field: measure
+    stated: "maximum upstroke rate of the voltage, max(ΔF/F0/dt)"
+    terms: [measure:upstroke_velocity]
+    note: "Optical upstroke rate of the QuasAr2 signal in ΔF/F0 per time, not V/s; the values' units keep them apart."
+  - field: measure
+    stated: "standard deviation of beat period across islands"
+    terms: [measure:between_sample_variability]
+    qualifiers: {of_measure: "beat period", statistic: "standard deviation"}
+  - field: measure
+    stated: "rise time (20% to 80%) of the voltage transient"
+    terms: [measure:action_potential_rise_time]
+    qualifiers: {level: "20% to 80%"}
+    note: "The record flags that Fig. 3e's axis is labelled as a max rise rate; mapped as the legend states."
+  - field: measure
+    stated: "number of islands recorded"
+    terms: [measure:construct_count]
+    qualifiers: {criterion: "islands recorded"}
+  - field: measure
+    stated: "percentage of cells on the island perimeter"
+    terms: [measure:perimeter_cell_fraction]
+  - field: measure
+    stated: "typical magnitude of the calcium and voltage transients"
+    flag: {kind: several measures, note: "Names the calcium transient amplitude and the voltage transient amplitude in one item; write one item per measure."}
+  - field: measure
+    stated: "number of islands in one 1.2 x 3.3 mm field of view"
+    terms: [measure:construct_count]
+    qualifiers: {criterion: "islands in one 1.2 x 3.3 mm field of view"}
+  - field: measure
+    stated: "number of islands in the voltage rise rate histogram"
+    terms: [measure:construct_count]
+    qualifiers: {criterion: "islands in the voltage rise rate histogram"}
+  - field: measure
+    stated: "distribution of calcium transient amplitude and voltage amplitude over pixels"
+    flag: {kind: several measures, note: "Two measures (calcium transient amplitude and voltage amplitude) in one item; write one item per measure."}
+  - field: measure
+    stated: "waveform parameters of synthetic sub-islands"
+    flag: {kind: several measures, note: "\"waveform parameters\" covers several measures (amplitudes, upstroke, widths); name the parameters, one item each."}
+  - field: measure
+    stated: "action potential waveform reported by FluoVolt fluorescence"
+    terms: [measure:action_potential]
+    note: "FluoVolt is the method, not part of the measure."
+  - field: measure
+    stated: "day of onset of spontaneous beating"
+    terms: [measure:beating_onset_time]
+    qualifiers: {reference: "plating"}
+  - field: measure
+    stated: "spontaneous beat rate at 12 dpp"
+    terms: [measure:contraction_frequency]
+    note: "The day (12 dpp) is the item's day_of_measurement, not part of the measure."
+  - field: measure
+    stated: "delay of the action potential upstroke between regions"
+    terms: [measure:activation_delay]
+  - field: measure
+    stated: "myofibril banding (cardiac troponin T immunostaining)"
+    terms: [measure:sarcomere_organisation]
+    qualifiers: {aspect: "banding", marker: "cardiac troponin T"}
+  - field: measure
+    stated: "distance along the cardiac progenitor to adult cardiomyocyte axis (all differentially expressed genes)"
+    terms: [measure:transcriptomic_maturation_index]
+    qualifiers: {reference: "cardiac progenitor to adult cardiomyocyte axis", gene_set: "3,463 genes differentially expressed between cardiac progenitors and adult cardiomyocytes"}
+  - field: measure
+    stated: "share of the cardiac progenitor to adult cardiomyocyte difference accounted for (149 differentially expressed genes)"
+    terms: [measure:transcriptomic_maturation_index]
+    qualifiers: {reference: "cardiac progenitor to adult cardiomyocyte axis", gene_set: "149 genes differentially expressed between confluent monolayers and small islands"}
+  - field: measure
+    stated: "number of genes detected per sample at TPM > 10"
+    terms: [measure:detected_gene_count]
+    qualifiers: {threshold: "TPM > 10"}
+  - field: measure
+    stated: "percentage of reads mapped"
+    terms: [measure:read_mapping_rate]
+    note: "The item holds rates against the genome (93%) and the transcriptome (63%); the reference differs between its values."
+  - {field: measure, stated: "TNNI3 expression", terms: [measure:gene_expression], qualifiers: {gene: TNNI3}}
+  - {field: measure, stated: "MYL2 expression", terms: [measure:gene_expression], qualifiers: {gene: MYL2}}
+  - {field: measure, stated: "ACTA1 expression", terms: [measure:gene_expression], qualifiers: {gene: ACTA1}}
+  - {field: measure, stated: "PDLIM3 expression", terms: [measure:gene_expression], qualifiers: {gene: PDLIM3}}
+  - {field: measure, stated: "TCAP expression", terms: [measure:gene_expression], qualifiers: {gene: TCAP}}
+  - {field: measure, stated: "MYH7 expression", terms: [measure:gene_expression], qualifiers: {gene: MYH7}}
+  - {field: measure, stated: "MYH6 expression", terms: [measure:gene_expression], qualifiers: {gene: MYH6}}
+  - {field: measure, stated: "FN1 expression", terms: [measure:gene_expression], qualifiers: {gene: FN1}}
+  - field: measure
+    stated: "action potential waveform parameters"
+    flag: {kind: several measures, note: "Covers several waveform parameters (amplitudes, rise time) in one item; name the parameter, one item each."}

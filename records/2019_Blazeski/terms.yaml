@@ -1,0 +1,275 @@
+record: 2019_Blazeski
+vocabulary_version: 86
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- platform
+- add_synonym:
+    id: platform:recellularized_matrix_slice
+    text: engineered heart slice
+    anchor: Functional Properties of Engineered Heart Slices Incorporating Human Induced Pluripotent Stem Cell-Derived Cardiomyocytes
+- add_synonym:
+    id: platform:culture_2d
+    text: cell culture dishes
+    anchor: coated cell culture dishes to evaluate the effect of the
+- add_term:
+    field: platform
+    id: platform:decellularized_matrix_slice
+    label: decellularized matrix slice
+    parent: platform:decellularized_cardiac_matrix
+    definition: A thin section of heart tissue whose cells have been removed, studied as an acellular matrix without seeded
+      cells.
+    scope: A decellularized section studied as it is; not a whole heart during perfusion-decellularization, and not a section
+      reseeded with cells (recellularized matrix slice).
+    synonyms:
+    - text: dECM slice
+      anchor: The dECM slice exhibited overall alignment of ECM
+# ---- substrate
+- add_synonym:
+    id: substrate:decellularized_myocardium
+    text: dECM slice
+    anchor: Under these conditions, the perimeter of the dECM slice
+# ---- genotype
+- add_term:
+    field: genotype
+    id: genotype:kcnh2_variant
+    label: KCNH2 variant
+    parent: genotype:gene_variant
+    definition: Cells carrying a variant in KCNH2, the gene encoding the hERG potassium channel that carries IKr.
+    scope: A variant in KCNH2; the variant itself and its zygosity are qualifiers; not a PKP2, DSP, MYBPC3, RBM20, SCN5A,
+      TTN, LAMP2, MYH7, MYH6, TNNT2, GLA or BRAF variant.
+# ---- disease_model
+- add_synonym:
+    id: MONDO:0013367
+    text: LQT2
+    anchor: from a patient with confirmed LQT2
+# ---- treatment
+- adopt:
+    field: treatment
+    id: CHEBI:63317
+    label: barium chloride
+    lookup: 'livinglit lookup chebi "barium chloride": exact label CHEBI:63317 (the dihydrate CHEBI:86153 not chosen; the
+      paper names BaCl2 without hydrate)'
+    synonyms:
+    - text: BaCl2
+      anchor: EHS are less sensitive to BaCl2 than monolayers.
+- adopt:
+    field: treatment
+    id: CHEBI:34637
+    label: Chromanol 293B
+    lookup: 'livinglit lookup chebi "chromanol 293B": exact label CHEBI:34637'
+- adopt:
+    field: treatment
+    id: CHEBI:3921
+    label: Cromakalim
+    lookup: 'livinglit lookup chebi cromakalim: exact label CHEBI:3921 (racemate; the paper names cromakalim, not levcromakalim)'
+# ---- measures
+- add_term:
+    field: measure
+    id: measure:nuclear_elongation_ratio
+    label: nuclear elongation ratio
+    definition: Ratio of the long to the short axis of an ellipse fitted to a cell nucleus in images (1 for a round nucleus,
+      larger when elongated).
+    scope: Long over short axis of nuclei; not its reciprocal (nuclear aspect ratio, short over long), not the shape of whole
+      cells (cell aspect ratio, cell elongation ratio) and not the orientation of nuclei.
+    dimension: dimensionless
+    synonyms:
+    - text: nuclear elongation ratio
+      anchor: the nuclear elongation ratio was 1.38 ± 1.21
+- add_term:
+    field: measure
+    id: measure:curve_fit_residual
+    label: curve fit residual
+    definition: Difference between a measured signal and a curve fitted to it at a stated point of the signal (qualifier
+      fitted_point), reported to check a fitting method.
+    scope: An error of a fitting method on another measure's signal (qualifier of_measure); not the measure itself and not
+      the beat-to-beat variability of a measure.
+    dimension: dimensionless
+    qualifiers:
+      of_measure: {dimension: text}
+      fitted_point: {dimension: text}
+- standing_key:
+    measure: measure:nuclear_elongation_ratio
+    value:
+      must_match: [platform@1, preparation, cell_types, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:curve_fit_residual
+    value:
+      must_match: [platform@1, preparation, measure.of_measure, measure.fitted_point, method, treatment, genotype,
+        disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.of_measure]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: insulin_day
+  stated: d9
+  flag:
+    kind: placeholder
+    note: 'not a placeholder: "d9" is a valid day ("B-27 plus) on d9"), but code''s quantity parser does not read a single
+      digit after "d" (d9 fails, d10 parses), and the gate takes no other answer for a quantity it cannot parse. Flagged only
+      so the gate can pass; the reader may write "day 9", or the parser should be fixed.'
+# ---------------- context
+- field: preparation
+  stated: unstained dECM slices
+  flag:
+    kind: not a context
+    note: '"unstained" says how the slice was imaged (label-free SHG), and "dECM slices" is the platform; neither says the
+      preparation (fixed or not). Methods 3 says dECM slices were fixed in 4% PFA before immunostaining, but not whether
+      the SHG slices were.'
+- field: seeding_density
+  stated: low density
+  flag:
+    kind: placeholder
+    note: a word in a quantity field, not a number or a declared state ("seeded at low density"); no density is printed for
+      the Geltrex or EHS cells of Fig. 2E–J.
+- field: dissociation_reagent
+  stated: 0.05% trypsin-EDTA
+  terms: [dissociation_reagent:trypsin_edta]
+  qualifiers: {concentration: 0.05%}
+- field: platform
+  stated: monolayer-based protocol
+  terms: [platform:monolayer]
+  note: the d17 pre-seeding cells were differentiated as monolayers; no synonym added (the words name a protocol).
+- field: platform
+  stated: 2D tissue culture plates
+  terms: [platform:culture_2d]
+  split:
+  - words: tissue culture plates
+    field: substrate
+- field: time_point
+  stated: after washout
+  flag:
+    kind: placeholder
+    note: 'a word in a quantity field, not a number or a declared state; Supplemental Methods 7 give the time: "after washout
+      of the drug for 2 minutes".'
+- field: genotype
+  stated: heterozygous A422T KCNH2
+  terms: [genotype:kcnh2_variant]
+  qualifiers: {gene: KCNH2, variant: A422T, zygosity: heterozygous}
+# ---------------- measures
+- field: measure
+  stated: degree of orientation of collagen fibers
+  terms: [measure:orientation_index]
+  qualifiers: {structure: collagen fibers}
+- field: measure
+  stated: sarcomere organization and cell shape
+  flag:
+    kind: several measures
+    note: two qualitative measures in one value (sarcomere organisation; cell morphology); write them as two items.
+- field: measure
+  stated: SD of nuclear orientation angle around the mean angle
+  terms: [measure:angle_dispersion]
+  qualifiers: {structure: nuclei}
+- field: measure
+  stated: cell shape and sarcomere organization after replating
+  flag:
+    kind: several measures
+    note: two qualitative measures in one value (cell morphology; sarcomere organisation), and "after replating" is context,
+      not measure.
+- field: measure
+  stated: CM alignment
+  terms: [measure:tissue_anisotropy]
+  note: qualitative alignment of CMs from confocal images of immunostained EHS (Fig. S3, no quantification).
+- field: measure
+  stated: percentage of cTnT+ cardiomyocytes
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: percentage of cTnT- non-cardiomyocytes
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT, population: cTnT-negative}
+- field: measure
+  stated: contraction amplitude (percent change in EHS area)
+  terms: [measure:fractional_area_change]
+  note: values are % change of area at rest in one item and fold of the pre-drug value in others; each value carries its
+    own expressed_as and normalised_to.
+- field: measure
+  stated: difference in minimum area between data and degree-5 polynomial fit
+  terms: [measure:curve_fit_residual]
+  qualifiers: {of_measure: EHS area during contraction, fitted_point: minimum area}
+- field: measure
+  stated: contraction amplitude
+  terms: [measure:fractional_area_change]
+  note: in this paper contraction amplitude is the change in EHS area (Supplemental Methods 7); values carry their own normalisation
+    (fold of the amplitude at 666 ms). No synonym added, since "contraction amplitude" is broader than area change.
+- field: measure
+  stated: shortest pace-captured cycle length
+  terms: [measure:shortest_captured_cycle_length]
+- field: measure
+  stated: APD30
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD30}
+- field: measure
+  stated: APD80
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD80}
+- field: measure
+  stated: longitudinal conduction velocity
+  terms: [measure:conduction_velocity]
+  qualifiers: {direction: longitudinal}
+- field: measure
+  stated: transverse conduction velocity
+  terms: [measure:conduction_velocity]
+  qualifiers: {direction: transverse}
+- field: measure
+  stated: range of pace-captured cycle lengths
+  flag:
+    kind: several measures
+    note: a range is two measures (the longest and the shortest cycle length captured, e.g. 2000 and 400 ms); write the
+      shortest as "shortest pace-captured cycle length" and the longest as its own item.
+- field: measure
+  stated: CACNA1C transcript fold change
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CACNA1C, expressed_as: fold, normalised_to: d22 hiPSC-CMs (ΔΔCT against ACTN2)}
+- field: measure
+  stated: KCNH2 transcript fold change
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNH2, expressed_as: fold, normalised_to: d22 hiPSC-CMs (ΔΔCT against ACTN2)}
+- field: measure
+  stated: KCNJ2 transcript fold change
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNJ2, expressed_as: fold, normalised_to: d22 hiPSC-CMs (ΔΔCT against ACTN2)}
+- field: measure
+  stated: TNNI1 transcript fold change
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI1, expressed_as: fold, normalised_to: d22 hiPSC-CMs (ΔΔCT against ACTN2)}
+- field: measure
+  stated: TNNI3 transcript fold change
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3, expressed_as: fold, normalised_to: d22 hiPSC-CMs (ΔΔCT against ACTN2)}
+- field: measure
+  stated: fraction with lost beats
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: lost beats (failure of 1:1 capture), counted: preparations per pacing cycle length and concentration}
+- field: measure
+  stated: fraction with extra beats
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: extra beats or spontaneous activity, counted: preparations per pacing cycle length and concentration}
+- field: measure
+  stated: percent change in APD80
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD80, expressed_as: '% change', normalised_to: baseline of the same preparation}
+- field: measure
+  stated: percent change in CV
+  terms: [measure:conduction_velocity]
+  qualifiers: {expressed_as: '% change', normalised_to: baseline of the same preparation}
+- field: measure
+  stated: percent change in APD30
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD30, expressed_as: '% change', normalised_to: baseline of the same preparation}
+- field: measure
+  stated: APD80 and conduction velocity at baseline
+  flag:
+    kind: several measures
+    note: two measures in one value (APD80; conduction velocity); write them as two items.
+- field: measure
+  stated: anisotropy ratio
+  terms: [measure:conduction_anisotropy_ratio]
+  note: code matches this wording to measure:elastic_anisotropy_ratio (its label), which is wrong here; the paper's ratio
+    is longitudinal over transverse conduction velocity (Table S1).

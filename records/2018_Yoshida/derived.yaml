@@ -1,0 +1,618 @@
+record: 2018_Yoshida
+formula_library_version: 46
+derived:
+
+  # ---------------------------------------------------------------- Fig. 4B-D: Seahorse mitochondrial stress test
+  F4B_basal_50.basal:
+    item: F4B_basal_50
+    measure: basal respiration
+    formula: "basal = S/n"
+    anchor: {quote: "The basal respiration rate was defined as the average values of OCR measured from time point 1 to 4", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}
+    library: {formula: mean_def, vars: {m: basal, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: sum of the OCR at measurement points 1-4 of one well; no OCR values are printed or released}
+      n: {printed: "4", unit: count, anchor: {quote: "OCR measured from time point 1 to 4", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}, kind: constant}
+    note: Basal respiration is the raw mean OCR of points 1-4; the paper subtracts no non-mitochondrial respiration. Applies to both groups (SF50, CM) of the item.
+
+  F4B_basal_25.basal:
+    item: F4B_basal_25
+    measure: basal respiration
+    formula: "basal = S/n"
+    anchor: {quote: "The basal respiration rate was defined as the average values of OCR measured from time point 1 to 4", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}
+    library: {formula: mean_def, vars: {m: basal, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: sum of the OCR at measurement points 1-4 of one well; no OCR values are printed or released}
+      n: {printed: "4", unit: count, anchor: {quote: "OCR measured from time point 1 to 4", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}, kind: constant}
+    note: Applies to both groups (SF25, CM) of the item.
+
+  F4C_atp_50.atp:
+    item: F4C_atp_50
+    measure: ATP production
+    formula: "atp = b - o"
+    anchor: {quote: "production was defined as the difference in OCR between the basal respiration and the OCR value after 2.5", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}
+    library: {formula: mito_stress_test_partition, vars: {atp: atp, b: b, o: o}}
+    inputs:
+      b: {item: F4B_basal_50, kind: per sample}
+      o: {not_stated: true, kind: per sample, note: OCR after 2.5 uM oligomycin; not printed}
+    aggregation: not stated
+    note: The direction of "the difference" is not stated; basal minus oligomycin OCR is taken as the only one giving a positive ATP production. Applies to both groups (SF50, CM).
+
+  F4C_atp_25.atp:
+    item: F4C_atp_25
+    measure: ATP production
+    formula: "atp = b - o"
+    anchor: {quote: "production was defined as the difference in OCR between the basal respiration and the OCR value after 2.5", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}
+    library: {formula: mito_stress_test_partition, vars: {atp: atp, b: b, o: o}}
+    inputs:
+      b: {item: F4B_basal_25, kind: per sample}
+      o: {not_stated: true, kind: per sample, note: OCR after 2.5 uM oligomycin; not printed}
+    aggregation: not stated
+    note: Applies to both groups (SF25, CM).
+
+  F4D_spare_50.spare:
+    item: F4D_spare_50
+    measure: spare respiratory capacity
+    formula: "spare = f - b"
+    anchor: {quote: "Spare respiratory capacity was defined as the difference in OCR", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}
+    library: {formula: difference_from_reference, vars: {d: spare, x: f, x0: b}}
+    inputs:
+      f: {not_stated: true, kind: per sample, note: OCR after 1 uM FCCP (maximal respiration); not printed}
+      b: {item: F4B_basal_50, kind: per sample}
+    aggregation: not stated
+    note: The sentence continues on the next page ("between the basal respiration and the OCR value after 1 uM FCCP injection"). Applies to both groups (SF50, CM).
+
+  F4D_spare_25.spare:
+    item: F4D_spare_25
+    measure: spare respiratory capacity
+    formula: "spare = f - b"
+    anchor: {quote: "Spare respiratory capacity was defined as the difference in OCR", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}
+    library: {formula: difference_from_reference, vars: {d: spare, x: f, x0: b}}
+    inputs:
+      f: {not_stated: true, kind: per sample, note: OCR after 1 uM FCCP (maximal respiration); not printed}
+      b: {item: F4B_basal_25, kind: per sample}
+    aggregation: not stated
+    note: Applies to both groups (SF25, CM).
+
+  # ---------------------------------------------------------------- Fig. 4F: metabolic potential (stressed / normal, printed in %)
+  F4F_ocr_50.stressed_ocr:
+    item: F4F_ocr_50
+    measure: OCR metabolic potential
+    formula: "r = a/b"
+    anchor: {quote: "The stressed OCR was defined as the ratio of the OCR under stressed conditions with 1", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: OCR under stressed conditions (1 uM FCCP)}
+      b: {not_stated: true, kind: per sample, note: OCR under normal conditions; whether this is the basal respiration of Fig. 4B is not stated}
+    aggregation: not stated
+    output_unit: "%"
+    note: Printed as a percentage (211%, 238%). Applies to both groups (SF50, CM).
+
+  F4F_ocr_25.stressed_ocr:
+    item: F4F_ocr_25
+    measure: OCR metabolic potential
+    formula: "r = a/b"
+    anchor: {quote: "The stressed OCR was defined as the ratio of the OCR under stressed conditions with 1", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: OCR under stressed conditions (1 uM FCCP)}
+      b: {not_stated: true, kind: per sample, note: OCR under normal conditions}
+    aggregation: not stated
+    output_unit: "%"
+    note: Applies to both groups (SF25, CM).
+
+  F4F_ecar_anova.stressed_ecar:
+    item: F4F_ecar_anova
+    measure: ECAR metabolic potential
+    formula: "r = a/b"
+    anchor: {quote: "the stressed ECAR was defined as the ratio of the ECAR under stressed conditions to the ECAR under normal conditions", where: "Supplemental Methods, Measurement of Mitochondrial Function", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: ECAR under stressed conditions (2.5 uM oligomycin)}
+      b: {not_stated: true, kind: per sample, note: ECAR under normal conditions}
+    aggregation: not stated
+    output_unit: "%"
+    note: Applies to the three groups (CM, SF25, SF50).
+
+  # ---------------------------------------------------------------- Fig. 4G: ROS ratio (oxidative stress / normal)
+  F4G_ros_MSC.ros_ratio:
+    item: F4G_ros_MSC
+    measure: ratio of ROS level, oxidative stress to normal
+    formula: "r = a/b"
+    anchor: {quote: "Ratio of reactive oxygen species (ROS) levels in cells undergoing oxidative stress compared with normal cells", where: "Fig. 4G legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: DCF signal of cells under oxidative stress}
+      b: {not_stated: true, kind: not stated, note: DCF signal of normal cells; whether each group has its own normal reference is not stated}
+    aggregation: not stated
+    note: Applies to both groups (CMMSC, CM).
+
+  F4G_ros_SF.ros_ratio:
+    item: F4G_ros_SF
+    measure: ratio of ROS level, oxidative stress to normal
+    formula: "r = a/b"
+    anchor: {quote: "Ratio of reactive oxygen species (ROS) levels in cells undergoing oxidative stress compared with normal cells", where: "Fig. 4G legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: DCF signal of cells under oxidative stress}
+      b: {not_stated: true, kind: not stated, note: DCF signal of normal cells}
+    aggregation: not stated
+    note: Applies to both groups (CMSF, CM).
+
+  # ---------------------------------------------------------------- Fig. 4H-I: mitochondrial genes in media, "relative levels"
+  F4H_nadh_MSC.relative:
+    item: F4H_nadh_MSC
+    measure: NADH level in culture media
+    formula: "not stated"
+    anchor: {quote: "levels of mitochondrial genes, such as NADH and COX3, were", where: "Results, p. 2685", file: main.pdf}
+    no_formula: '"relative levels" names no reference or normalisation; the axis unit (ng/ul/10e5 cells) and CM = 1.00 disagree on what was computed'
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      x0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: normalised to the CM group mean (CM printed as 1.00), formula: "r = x/x0"}
+      - {label: absolute amount per 10^5 cells as the axis unit says, note: no division by a reference}
+
+  F4H_nadh_SF.relative:
+    item: F4H_nadh_SF
+    measure: NADH level in culture media
+    formula: "not stated"
+    anchor: {quote: "levels of mitochondrial genes, such as NADH and COX3, were", where: "Results, p. 2685", file: main.pdf}
+    no_formula: '"relative levels" names no reference or normalisation; the axis unit (ng/ul/10e5 cells) and CM = 1.00 disagree on what was computed'
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      x0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: normalised to the CM group mean (CM printed as 1.00), formula: "r = x/x0"}
+      - {label: absolute amount per 10^5 cells as the axis unit says, note: no division by a reference}
+
+  F4I_cox3_MSC.relative:
+    item: F4I_cox3_MSC
+    measure: COX3 level in culture media
+    formula: "not stated"
+    anchor: {quote: "levels of mitochondrial genes, such as NADH and COX3, were", where: "Results, p. 2685", file: main.pdf}
+    no_formula: '"relative levels" names no reference or normalisation; the axis unit (ng/ul/10e5 cells) and CM = 1.00 disagree on what was computed'
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      x0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: normalised to the CM group mean (CM printed as 1.00), formula: "r = x/x0"}
+      - {label: absolute amount per 10^5 cells as the axis unit says, note: no division by a reference}
+
+  F4I_cox3_SF.relative:
+    item: F4I_cox3_SF
+    measure: COX3 level in culture media
+    formula: "not stated"
+    anchor: {quote: "levels of mitochondrial genes, such as NADH and COX3, were", where: "Results, p. 2685", file: main.pdf}
+    no_formula: '"relative levels" names no reference or normalisation; the axis unit (ng/ul/10e5 cells) and CM = 1.00 disagree on what was computed'
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      x0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: normalised to the CM group mean (CM printed as 1.00), formula: "r = x/x0"}
+      - {label: absolute amount per 10^5 cells as the axis unit says, note: no division by a reference}
+
+  # ---------------------------------------------------------------- qRT-PCR normalised against a housekeeping gene
+  F4K_stc1.normalised:
+    item: F4K_stc1
+    measure: STC1 mRNA expression
+    formula: "r = t/g"
+    anchor: {quote: "Expression of the STC1 gene in the CM and CM+SF groups, normalized against GAPDH expression", where: "Fig. 4K legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: t, b: g}}
+    inputs:
+      t: {not_stated: true, kind: per sample, note: STC1 expression (Ct values not printed or released)}
+      g: {not_stated: true, kind: per sample, note: GAPDH expression}
+    alternatives:
+      - {label: "2^-ddCt relative to the CM group (CM printed as 1.0); not stated", formula: "r = 2**(-((ct - cr) - (c0t - c0r)))"}
+    note: The control group is printed as 1.0, so a second normalisation to the control is implied but not stated.
+
+  F8J_MIX_sham.normalised:
+    item: F8J_MIX_sham
+    measure: HGF mRNA expression
+    formula: "r = t/g"
+    anchor: {quote: "genes in each group, normalized against GAPDH expression", where: "Fig. 8J-L legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: t, b: g}}
+    inputs:
+      t: {not_stated: true, kind: per sample, note: HGF expression}
+      g: {not_stated: true, kind: per sample, note: GAPDH expression}
+    alternatives:
+      - {label: "2^-ddCt relative to the sham group (sham printed as 1.0); not stated", formula: "r = 2**(-((ct - cr) - (c0t - c0r)))"}
+
+  F8J_MIX_CM.normalised:
+    item: F8J_MIX_CM
+    measure: HGF mRNA expression
+    formula: "r = t/g"
+    anchor: {quote: "genes in each group, normalized against GAPDH expression", where: "Fig. 8J-L legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: t, b: g}}
+    inputs:
+      t: {not_stated: true, kind: per sample, note: HGF expression}
+      g: {not_stated: true, kind: per sample, note: GAPDH expression}
+    alternatives:
+      - {label: "2^-ddCt relative to the sham group (sham printed as 1.0); not stated", formula: "r = 2**(-((ct - cr) - (c0t - c0r)))"}
+
+  F8K_MIX_sham.normalised:
+    item: F8K_MIX_sham
+    measure: SDF-1 mRNA expression
+    formula: "r = t/g"
+    anchor: {quote: "genes in each group, normalized against GAPDH expression", where: "Fig. 8J-L legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: t, b: g}}
+    inputs:
+      t: {not_stated: true, kind: per sample, note: SDF-1 expression}
+      g: {not_stated: true, kind: per sample, note: GAPDH expression}
+    alternatives:
+      - {label: "2^-ddCt relative to the sham group (sham printed as 1.0); not stated", formula: "r = 2**(-((ct - cr) - (c0t - c0r)))"}
+
+  F8L_MIX_sham.normalised:
+    item: F8L_MIX_sham
+    measure: VEGF mRNA expression
+    formula: "r = t/g"
+    anchor: {quote: "genes in each group, normalized against GAPDH expression", where: "Fig. 8J-L legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: t, b: g}}
+    inputs:
+      t: {not_stated: true, kind: per sample, note: VEGF expression}
+      g: {not_stated: true, kind: per sample, note: GAPDH expression}
+    alternatives:
+      - {label: "2^-ddCt relative to the sham group (sham printed as 1.0); not stated", formula: "r = 2**(-((ct - cr) - (c0t - c0r)))"}
+
+  F8B_MIX_sham.normalised:
+    item: F8B_MIX_sham
+    measure: human DNA in whole rat heart
+    formula: "r = h/b"
+    anchor: {quote: "The samples were normalized to the rat housekeeping gene", where: "Supplemental Methods, RT-qPCR", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: h, b: b}}
+    inputs:
+      h: {not_stated: true, kind: per sample, note: human genomic DNA signal}
+      b: {not_stated: true, kind: per sample, note: rat beta-actin signal}
+    alternatives:
+      - {label: "also relative to the CM sheet group (CM sheet printed as 1.0); not stated"}
+
+  F8B_MIX_CMsheet.normalised:
+    item: F8B_MIX_CMsheet
+    measure: human DNA in whole rat heart
+    formula: "r = h/b"
+    anchor: {quote: "The samples were normalized to the rat housekeeping gene", where: "Supplemental Methods, RT-qPCR", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: h, b: b}}
+    inputs:
+      h: {not_stated: true, kind: per sample, note: human genomic DNA signal}
+      b: {not_stated: true, kind: per sample, note: rat beta-actin signal}
+    alternatives:
+      - {label: "also relative to the CM sheet group (CM sheet printed as 1.0); not stated"}
+
+  F8B_MIX_MSCsheet.normalised:
+    item: F8B_MIX_MSCsheet
+    measure: human DNA in whole rat heart
+    formula: "r = h/b"
+    anchor: {quote: "The samples were normalized to the rat housekeeping gene", where: "Supplemental Methods, RT-qPCR", file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: h, b: b}}
+    inputs:
+      h: {not_stated: true, kind: per sample, note: human genomic DNA signal}
+      b: {not_stated: true, kind: per sample, note: rat beta-actin signal}
+    alternatives:
+      - {label: "also relative to the CM sheet group (CM sheet printed as 1.0); not stated"}
+
+  # ---------------------------------------------------------------- ratios and percentages of areas and cells
+  F1H_mhc.ratio:
+    item: F1H_mhc
+    measure: MHC-beta to MHC-alpha ratio
+    formula: "r = mb/ma"
+    anchor: {quote: "as determined by western blotting (n = 4 for each group)", where: "Fig. 1H legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: mb, b: ma}}
+    inputs:
+      mb: {not_stated: true, kind: per sample, note: MHC-beta band intensity (ChemiDoc)}
+      ma: {not_stated: true, kind: per sample, note: MHC-alpha band intensity}
+    aggregation: not stated
+    note: The legend reads "Ratio of MHC-b to MHC-a ... as determined by western blotting"; whether bands were first normalised to GAPDH is not stated.
+
+  F1D_ctnt.fraction:
+    item: F1D_ctnt
+    measure: percentage of cTnT-positive cells
+    formula: "f = p/(p + q)"
+    anchor: {quote: "Percentage of cTnT-positive cells in the CM and CM+SF groups as determined by flow cytometry", where: "Fig. 1D legend", file: main.pdf}
+    library: {formula: part_of_whole, vars: {f: f, a: p, b: q}}
+    inputs:
+      p: {not_stated: true, kind: per sample, note: "cTnT-positive events in the gate; not the Fig. 1E cell numbers (n = 3 there, n = 5 here)"}
+      q: {not_stated: true, kind: per sample, note: cTnT-negative events}
+    output_unit: "%"
+    note: Fig. 1E counts are not used as inputs; the percentage is read from the flow plots, not computed from Fig. 1E.
+
+  F2G_cx43.area_fraction:
+    item: F2G_cx43
+    measure: Cx43 fluorescence area
+    formula: "f = a/b"
+    anchor: {quote: "Percent of fluorescence area, which was stained with Cx43 and N-cadherin", where: "Fig. 2G legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: Cx43-stained area}
+      b: {not_stated: true, kind: not stated, note: reference area (image field or cell area) not stated}
+    output_unit: "%"
+
+  F2G_ncad.area_fraction:
+    item: F2G_ncad
+    measure: N-cadherin fluorescence area
+    formula: "f = a/b"
+    anchor: {quote: "Percent of fluorescence area, which was stained with Cx43 and N-cadherin", where: "Fig. 2G legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: N-cadherin-stained area}
+      b: {not_stated: true, kind: not stated, note: reference area not stated}
+    output_unit: "%"
+
+  F3B_area.beating_fraction:
+    item: F3B_area
+    measure: beating area
+    formula: "f = a/b"
+    anchor: {quote: "Percentage of beating area", where: "Fig. 3B-E legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: beating area from SI8000C Analyzer}
+      b: {not_stated: true, kind: not stated, note: reference area (field of view) not stated}
+    output_unit: "%"
+
+  F8H_MIX_sham.fibrotic_fraction:
+    item: F8H_MIX_sham
+    measure: fibrotic area
+    formula: "f = a/b"
+    anchor: {quote: "graph shows the percentage of fibrotic to myocardial tissue in each group", where: "Fig. 8H legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: Sirius Red-positive (fibrotic) area}
+      b: {not_stated: true, kind: per sample, note: myocardial tissue area}
+    output_unit: "%"
+
+  F8H_MIX_MSC.fibrotic_fraction:
+    item: F8H_MIX_MSC
+    measure: fibrotic area
+    formula: "f = a/b"
+    anchor: {quote: "graph shows the percentage of fibrotic to myocardial tissue in each group", where: "Fig. 8H legend", file: main.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: Sirius Red-positive (fibrotic) area}
+      b: {not_stated: true, kind: per sample, note: myocardial tissue area}
+    output_unit: "%"
+
+  # ---------------------------------------------------------------- Fig. 8C: LVEF (cube formula) and relative LVEF
+  F8C_1w_MIX_sham.lvef:
+    item: F8C_1w_MIX_sham
+    measure: left ventricular ejection fraction
+    formula: "LVEF = (LVEDD**3 - LVESD**3)/LVEDD**3"
+    anchor: {quote: "The left ventricular ejection fraction (LVEF) was calculated as follows: LVEF (%) = [(LVEDD3 − LVESD3) / LVEDD3]4.", where: "Supplemental Methods, Echocardiography", file: mmc1.pdf}
+    library: {formula: ejection_fraction_cube, vars: {EF: LVEF, dd: LVEDD, ds: LVESD}}
+    inputs:
+      LVEDD: {not_stated: true, kind: per sample, note: M-mode end-diastolic dimension; not printed}
+      LVESD: {not_stated: true, kind: per sample, note: M-mode end-systolic dimension; not printed}
+    alternatives:
+      - {label: 'as printed, with the trailing "4" read as a factor', formula: "LVEF = 4*(LVEDD**3 - LVESD**3)/LVEDD**3"}
+    note: The printed formula ends in "]4"; it is written here without the 4 (read as a stray superscript or a lost "x 100"). Absolute LVEF is never printed; this step feeds the relative LVEF of every Fig. 8C item and is keyed on one of them.
+
+  F8C_1w_MIX_sham.relative_ef:
+    item: F8C_1w_MIX_sham
+    measure: relative left ventricular ejection fraction
+    formula: "not stated"
+    anchor: {quote: "Serial changes in the relative left ventricular ejection fraction in each group compared with sham rats", where: "Fig. 8C legend", file: main.pdf}
+    no_formula: how the LVEF is made relative to sham (difference in EF points, or change relative to the sham mean) is not stated
+    inputs:
+      EF: {derived: F8C_1w_MIX_sham.lvef, kind: per sample}
+      EF0: {not_stated: true, kind: not stated, note: sham LVEF at the same time point}
+    alternatives:
+      - {label: difference from the sham mean in EF points (difference_from_reference), formula: "rEF = EF - EF0"}
+      - {label: change relative to the sham mean (relative_change), formula: "rEF = (EF - EF0)/EF0"}
+  F8C_1w_MIX_MSCsheet.relative_ef:
+    item: F8C_1w_MIX_MSCsheet
+    measure: relative left ventricular ejection fraction
+    formula: "not stated"
+    anchor: {quote: "Serial changes in the relative left ventricular ejection fraction in each group compared with sham rats", where: "Fig. 8C legend", file: main.pdf}
+    no_formula: how the LVEF is made relative to sham is not stated
+    inputs:
+      EF: {derived: F8C_1w_MIX_sham.lvef, kind: per sample}
+      EF0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: difference from the sham mean in EF points (difference_from_reference), formula: "rEF = EF - EF0"}
+      - {label: change relative to the sham mean (relative_change), formula: "rEF = (EF - EF0)/EF0"}
+  F8C_2w_MIX_sham.relative_ef:
+    item: F8C_2w_MIX_sham
+    measure: relative left ventricular ejection fraction
+    formula: "not stated"
+    anchor: {quote: "Serial changes in the relative left ventricular ejection fraction in each group compared with sham rats", where: "Fig. 8C legend", file: main.pdf}
+    no_formula: how the LVEF is made relative to sham is not stated
+    inputs:
+      EF: {derived: F8C_1w_MIX_sham.lvef, kind: per sample}
+      EF0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: difference from the sham mean in EF points (difference_from_reference), formula: "rEF = EF - EF0"}
+      - {label: change relative to the sham mean (relative_change), formula: "rEF = (EF - EF0)/EF0"}
+  F8C_2w_MIX_CMsheet.relative_ef:
+    item: F8C_2w_MIX_CMsheet
+    measure: relative left ventricular ejection fraction
+    formula: "not stated"
+    anchor: {quote: "Serial changes in the relative left ventricular ejection fraction in each group compared with sham rats", where: "Fig. 8C legend", file: main.pdf}
+    no_formula: how the LVEF is made relative to sham is not stated
+    inputs:
+      EF: {derived: F8C_1w_MIX_sham.lvef, kind: per sample}
+      EF0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: difference from the sham mean in EF points (difference_from_reference), formula: "rEF = EF - EF0"}
+      - {label: change relative to the sham mean (relative_change), formula: "rEF = (EF - EF0)/EF0"}
+  F8C_2w_MIX_MSCsheet.relative_ef:
+    item: F8C_2w_MIX_MSCsheet
+    measure: relative left ventricular ejection fraction
+    formula: "not stated"
+    anchor: {quote: "Serial changes in the relative left ventricular ejection fraction in each group compared with sham rats", where: "Fig. 8C legend", file: main.pdf}
+    no_formula: how the LVEF is made relative to sham is not stated
+    inputs:
+      EF: {derived: F8C_1w_MIX_sham.lvef, kind: per sample}
+      EF0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: difference from the sham mean in EF points (difference_from_reference), formula: "rEF = EF - EF0"}
+      - {label: change relative to the sham mean (relative_change), formula: "rEF = (EF - EF0)/EF0"}
+  F8C_4w_MIX_sham.relative_ef:
+    item: F8C_4w_MIX_sham
+    measure: relative left ventricular ejection fraction
+    formula: "not stated"
+    anchor: {quote: "Serial changes in the relative left ventricular ejection fraction in each group compared with sham rats", where: "Fig. 8C legend", file: main.pdf}
+    no_formula: how the LVEF is made relative to sham is not stated
+    inputs:
+      EF: {derived: F8C_1w_MIX_sham.lvef, kind: per sample}
+      EF0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: difference from the sham mean in EF points (difference_from_reference), formula: "rEF = EF - EF0"}
+      - {label: change relative to the sham mean (relative_change), formula: "rEF = (EF - EF0)/EF0"}
+  F8C_4w_MIX_CMsheet.relative_ef:
+    item: F8C_4w_MIX_CMsheet
+    measure: relative left ventricular ejection fraction
+    formula: "not stated"
+    anchor: {quote: "Serial changes in the relative left ventricular ejection fraction in each group compared with sham rats", where: "Fig. 8C legend", file: main.pdf}
+    no_formula: how the LVEF is made relative to sham is not stated
+    inputs:
+      EF: {derived: F8C_1w_MIX_sham.lvef, kind: per sample}
+      EF0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: difference from the sham mean in EF points (difference_from_reference), formula: "rEF = EF - EF0"}
+      - {label: change relative to the sham mean (relative_change), formula: "rEF = (EF - EF0)/EF0"}
+  F8C_4w_MIX_MSCsheet.relative_ef:
+    item: F8C_4w_MIX_MSCsheet
+    measure: relative left ventricular ejection fraction
+    formula: "not stated"
+    anchor: {quote: "Serial changes in the relative left ventricular ejection fraction in each group compared with sham rats", where: "Fig. 8C legend", file: main.pdf}
+    no_formula: how the LVEF is made relative to sham is not stated
+    inputs:
+      EF: {derived: F8C_1w_MIX_sham.lvef, kind: per sample}
+      EF0: {not_stated: true, kind: not stated}
+    alternatives:
+      - {label: difference from the sham mean in EF points (difference_from_reference), formula: "rEF = EF - EF0"}
+      - {label: change relative to the sham mean (relative_change), formula: "rEF = (EF - EF0)/EF0"}
+
+  # ---------------------------------------------------------------- derived by software, method not stated
+  F3H_peak_50_25.peak_ratio:
+    item: F3H_peak_50_25
+    measure: calcium transient peak ratio
+    formula: "not stated"
+    anchor: {quote: "to obtain beating rate, peak ratio, rising slope, and peak width duration", where: "Supplemental Methods, Calcium Imaging", file: mmc1.pdf}
+    no_formula: computed by FDSS software U8524-12; which fluorescence values the ratio divides is not stated
+    inputs:
+      Fpk: {not_stated: true, kind: per sample}
+      F0: {not_stated: true, kind: per sample}
+    alternatives:
+      - {label: peak over baseline fluorescence (F/F0), formula: "r = Fpk/F0"}
+  F3H_peak_50_CM.peak_ratio:
+    item: F3H_peak_50_CM
+    measure: calcium transient peak ratio
+    formula: "not stated"
+    anchor: {quote: "to obtain beating rate, peak ratio, rising slope, and peak width duration", where: "Supplemental Methods, Calcium Imaging", file: mmc1.pdf}
+    no_formula: computed by FDSS software U8524-12; which fluorescence values the ratio divides is not stated
+    inputs:
+      Fpk: {not_stated: true, kind: per sample}
+      F0: {not_stated: true, kind: per sample}
+    alternatives:
+      - {label: peak over baseline fluorescence (F/F0), formula: "r = Fpk/F0"}
+
+  F2B_sph_MSC.sphericity:
+    item: F2B_sph_MSC
+    measure: cell sphericity
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: no definition of the sphericity index is given (Methods or legends)
+  F2B_sph_SF.sphericity:
+    item: F2B_sph_SF
+    measure: cell sphericity
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: no definition of the sphericity index is given (Methods or legends)
+
+  F8F_MIX_sham.ees:
+    item: F8F_MIX_sham
+    measure: end-systolic elastance
+    formula: "not stated"
+    anchor: {quote: "End-systolic elastance and end-diastolic elastance were determined by transiently compressing the inferior vena cava.", where: "Supplemental Methods, Cardiac Catheterization", file: mmc1.pdf}
+    no_formula: slope of pressure-volume loops under caval occlusion, computed by Integral 3 software; the fit is not stated
+  F8F_MIX_CM.ees:
+    item: F8F_MIX_CM
+    measure: end-systolic elastance
+    formula: "not stated"
+    anchor: {quote: "End-systolic elastance and end-diastolic elastance were determined by transiently compressing the inferior vena cava.", where: "Supplemental Methods, Cardiac Catheterization", file: mmc1.pdf}
+    no_formula: slope of pressure-volume loops under caval occlusion, computed by Integral 3 software; the fit is not stated
+  F8F_MIX_MSC.ees:
+    item: F8F_MIX_MSC
+    measure: end-systolic elastance
+    formula: "not stated"
+    anchor: {quote: "End-systolic elastance and end-diastolic elastance were determined by transiently compressing the inferior vena cava.", where: "Supplemental Methods, Cardiac Catheterization", file: mmc1.pdf}
+    no_formula: slope of pressure-volume loops under caval occlusion, computed by Integral 3 software; the fit is not stated
+  F8G_MIX_sham.eed:
+    item: F8G_MIX_sham
+    measure: end-diastolic elastance
+    formula: "not stated"
+    anchor: {quote: "End-systolic elastance and end-diastolic elastance were determined by transiently compressing the inferior vena cava.", where: "Supplemental Methods, Cardiac Catheterization", file: mmc1.pdf}
+    no_formula: slope of pressure-volume loops under caval occlusion, computed by Integral 3 software; the fit (linear or exponential EDPVR) is not stated
+  F8G_MIX_CM.eed:
+    item: F8G_MIX_CM
+    measure: end-diastolic elastance
+    formula: "not stated"
+    anchor: {quote: "End-systolic elastance and end-diastolic elastance were determined by transiently compressing the inferior vena cava.", where: "Supplemental Methods, Cardiac Catheterization", file: mmc1.pdf}
+    no_formula: slope of pressure-volume loops under caval occlusion, computed by Integral 3 software; the fit (linear or exponential EDPVR) is not stated
+  F8G_MIX_MSC.eed:
+    item: F8G_MIX_MSC
+    measure: end-diastolic elastance
+    formula: "not stated"
+    anchor: {quote: "End-systolic elastance and end-diastolic elastance were determined by transiently compressing the inferior vena cava.", where: "Supplemental Methods, Cardiac Catheterization", file: mmc1.pdf}
+    no_formula: slope of pressure-volume loops under caval occlusion, computed by Integral 3 software; the fit (linear or exponential EDPVR) is not stated
+
+assumptions:
+  F4C_atp_50.atp:
+    model: mito_stress_test_partition
+    assumptions:
+      oligomycin fully inhibits ATP synthase: {reported: not stated}
+      oligomycin does not change proton leak: {reported: not stated}
+  F4C_atp_25.atp:
+    model: mito_stress_test_partition
+    assumptions:
+      oligomycin fully inhibits ATP synthase: {reported: not stated}
+      oligomycin does not change proton leak: {reported: not stated}
+  F8C_1w_MIX_sham.lvef:
+    model: ejection_fraction_cube
+    assumptions:
+      left ventricle a prolate ellipsoid with its long axis twice its minor axis: {reported: not stated}
+      the minor-axis dimension represents the whole ventricle (no regional wall-motion abnormality): {reported: not stated}
+
+bounds:
+  - {item: F1B_purity, value: F1B_purity.values.purity_d16, formula: fraction_bounds}
+  - {item: F1D_ctnt, value: F1D_ctnt.values.ctnt_CM, formula: fraction_bounds}
+  - {item: F1D_ctnt, value: F1D_ctnt.values.ctnt_CMSF, formula: fraction_bounds}
+  - {item: F2G_cx43, value: F2G_cx43.values.cx43_CM, formula: fraction_bounds}
+  - {item: F2G_cx43, value: F2G_cx43.values.cx43_CMSF, formula: fraction_bounds}
+  - {item: F2G_ncad, value: F2G_ncad.values.ncad_CM, formula: fraction_bounds}
+  - {item: F2G_ncad, value: F2G_ncad.values.ncad_CMSF, formula: fraction_bounds}
+  - {item: F3B_area, value: F3B_area.values.area_CM, formula: fraction_bounds}
+  - {item: F3B_area, value: F3B_area.values.area_CMSF, formula: fraction_bounds}
+  - {item: F8H_MIX_sham, value: F8H_MIX_sham.values.fib_MIX, formula: fraction_bounds}
+  - {item: F8H_MIX_sham, value: F8H_MIX_sham.values.fib_sham, formula: fraction_bounds}
+  - {item: F8H_MIX_MSC, value: F8H_MIX_MSC.values.fib_MSCsheet, formula: fraction_bounds}
+
+proposals:
+  - formula: cube_lv_volume
+    kind: model
+    statement: The cube method treats the left ventricle as a prolate ellipsoid whose long axis is twice its minor axis, so its volume is the cube of the minor-axis internal dimension, V = d^3.
+    equations: ["V = d**3"]
+    variables: {V: volume, d: length}
+    assumes:
+      - left ventricle a prolate ellipsoid with its long axis twice its minor axis
+      - the minor-axis dimension represents the whole ventricle (no regional wall-motion abnormality)
+    does_not_apply: dilated or spherical ventricles (long axis less than twice the minor axis), regional wall-motion abnormalities, or the Teichholz correction V = 7 d^3/(2.4 + d)
+    tests:
+      - {given: {d: 2.0}, expect: {V: 8.0}}
+      - {given: {d: 0.5}, expect: {V: 0.125}}
+      - {given: {d: 2.0}, does_not_apply: "Teichholz volume 7*8/(2.4 + 2) = 12.7, not 8"}
+    cites:
+      text: Pombo JF, Troy BL, Russell RO Jr (1971). Left ventricular volumes and ejection fraction by echocardiography. Circulation 43:480-490
+      url: https://doi.org/10.1161/01.CIR.43.4.480
+  - formula: ejection_fraction_cube
+    kind: derived
+    statement: With ventricular volumes taken as the cube of the end-diastolic and end-systolic minor-axis dimensions, the ejection fraction (EDV - ESV)/EDV is (dd^3 - ds^3)/dd^3.
+    equations: ["EF = (dd**3 - ds**3)/dd**3"]
+    variables: {EF: dimensionless, dd: length, ds: length, Vd: volume, Vs: volume}
+    uses:
+      - {formula: relative_decrease, subs: {s: EF, x0: Vd, x: Vs}}
+      - {formula: cube_lv_volume, subs: {V: Vd, d: dd}}
+      - {formula: cube_lv_volume, subs: {V: Vs, d: ds}}
+    does_not_apply: the fractional shortening (dd - ds)/dd, or the Teichholz volumes
+    tests:
+      - {given: {dd: 2.0, ds: 1.0}, expect: {EF: 0.875}}
+      - {given: {dd: 0.8, ds: 0.6}, expect: {EF: 0.578125}}
+      - {given: {dd: 2.0, ds: 1.0}, does_not_apply: "fractional shortening (2 - 1)/2 = 0.5, not 0.875"}

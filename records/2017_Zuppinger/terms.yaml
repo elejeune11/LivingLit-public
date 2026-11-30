@@ -1,0 +1,150 @@
+record: 2017_Zuppinger
+vocabulary_version: 311
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: platform:culture_2d
+    text: glass-bottom dish
+    anchor: Cells cultured for 10 days on glass-bottom dishes (MatTek)
+- add_term:
+    field: measure
+    id: measure:staining_population_uniformity
+    label: uniformity of protein staining across a cell population
+    parent: measure:protein_staining
+    dimension: categorical
+    definition: Whether the immunostaining of a stated protein (qualifier protein) is equal in every cell of a population or patchy and
+      cell-autonomous, judged from images.
+    scope: How evenly one protein stains across cells, judged by eye; not a graded strength of staining (graded protein staining), not
+      where in the cell the protein sits (subcellular localisation), not the overlap of two proteins (co-localisation), not one judgement
+      over a marker panel (cardiac, atrial/ventricular, pluripotency, germ-layer, neural, MSC, lineage or ECM panels), and not a counted
+      fraction of positive cells (marker-positive cells) or an intensity spread within one image.
+- add_term:
+    field: measure
+    id: measure:protein_staining_grade
+    label: graded protein staining
+    parent: measure:protein_staining
+    dimension: categorical
+    qualifiers:
+      scale:
+        dimension: text
+    definition: A semi-quantitative grade (such as +, ++, +++) on a stated scale (qualifier scale) of the immunolabeling of a stated protein
+      (qualifier protein), judged together with its organisation in the cells.
+    scope: An ordinal by-eye grade of one protein's staining; not how evenly it stains across cells (uniformity of protein staining), not
+      where in the cell the protein sits (subcellular localisation), not the overlap of two proteins (co-localisation), not one judgement
+      over a marker panel (cardiac, atrial/ventricular, pluripotency, germ-layer, neural, MSC, lineage or ECM panels), and not a measured
+      fluorescence intensity.
+- standing_key:
+    measure: measure:staining_population_uniformity
+    value:
+      must_match: [platform@1, preparation, measure.protein, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:protein_staining_grade
+    value:
+      must_match: [platform@1, preparation, measure.protein, measure.scale, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein, measure.scale]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: cm_medium
+  stated: maintenance medium
+  terms: [cm_medium:axol_cardiomyocyte_maintenance_medium]
+  note: the record qualifier product ax2530 names the Axol product; no synonym added because "maintenance medium" alone is broader than
+    this product
+- field: platform
+  stated: chamber slides
+  terms: [platform:isolated_cells_in_bath]
+  note: freshly isolated ARVM seeded on slides and fixed at once, never cultured; no synonym added because chamber slides in other papers
+    hold 2D cultures
+- field: measure
+  stated: alpha- and beta-myosin heavy chain immunolabeling
+  terms: [measure:cardiac_marker_panel_staining]
+  qualifiers: {markers: alpha-myosin heavy chain; beta-myosin heavy chain}
+  note: the two isoforms are judged together (nearly identical pattern)
+- field: measure
+  stated: MLC2v and MLC2a immunolabeling
+  terms: [measure:atrial_ventricular_marker_staining]
+  qualifiers: {markers: MLC2v; MLC2a}
+- {field: measure, stated: vimentin immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: vimentin}}
+- {field: measure, stated: myomesin immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: myomesin}}
+- {field: measure, stated: sarcomeric alpha-actinin immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: sarcomeric alpha-actinin}}
+- {field: measure, stated: alpha-tubulin immunolabeling (microtubules), terms: [measure:protein_staining], qualifiers: {protein: alpha-tubulin}}
+- {field: measure, stated: laminin immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: laminin}}
+- {field: measure, stated: beta-catenin immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: beta-catenin}}
+- {field: measure, stated: connexin-43 immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: connexin-43}}
+- {field: measure, stated: BIN-1 immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: BIN-1}}
+- {field: measure, stated: SERCA2a immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: SERCA2a}}
+- {field: measure, stated: ryanodine receptor immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: ryanodine receptor}}
+- {field: measure, stated: EH-myomesin immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: EH-myomesin}}
+- {field: measure, stated: telethonin immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: telethonin}}
+- {field: measure, stated: CARP immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: CARP}}
+- {field: measure, stated: M-protein immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: M-protein}}
+- {field: measure, stated: N-cadherin immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: N-cadherin}}
+- {field: measure, stated: junctophilin-2 immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: junctophilin-2}}
+- {field: measure, stated: cardiac troponin-I immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: cardiac troponin-I}}
+- {field: measure, stated: alpha-smooth muscle actin immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: alpha-smooth muscle actin}}
+- {field: measure, stated: cardiac troponin-T immunolabeling, terms: [measure:protein_staining], qualifiers: {protein: cardiac troponin-T}}
+- field: measure
+  stated: N-cadherin and desmoglein-2 immunolabeling
+  terms: [measure:staining_colocalisation]
+  qualifiers: {protein: N-cadherin; desmoglein-2}
+  note: the finding is partial co-localisation of the two proteins at cell-cell contacts
+- field: measure
+  stated: fraction of cells with organized telethonin
+  terms: [measure:sarcomere_containing_cells]
+  qualifiers: {marker: telethonin}
+  note: cells counted whose labelled protein is organised in sarcomeres
+- field: measure
+  stated: fraction of cells with organized CARP
+  terms: [measure:sarcomere_containing_cells]
+  qualifiers: {marker: CARP}
+  note: cells counted whose labelled protein is organised in sarcomeres
+- {field: measure, stated: fraction of cells expressing cardiac troponin-I, terms: [measure:marker_positive_cells], qualifiers: {marker: cardiac troponin-I}}
+- {field: measure, stated: fraction of cells expressing alpha-smooth muscle actin, terms: [measure:marker_positive_cells], qualifiers: {marker: alpha-smooth muscle actin}}
+- {field: measure, stated: fraction of cells expressing desmin, terms: [measure:marker_positive_cells], qualifiers: {marker: desmin}}
+- {field: measure, stated: fraction of cells expressing MLC2v, terms: [measure:marker_positive_cells], qualifiers: {marker: MLC2v}}
+- {field: measure, stated: fraction of cells expressing MLC2a, terms: [measure:marker_positive_cells], qualifiers: {marker: MLC2a}}
+- field: measure
+  stated: fraction of cells expressing both MLC2v and MLC2a
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v and MLC2a (double positive)}
+- field: measure
+  stated: actin and vimentin immunolabeling
+  flag:
+    kind: several measures
+    note: staining of two proteins (actin, vimentin) in one measure; no panel term covers this pair and protein staining takes one protein;
+      write one item per protein
+- field: measure
+  stated: form factor (cell length/width ratio)
+  terms: [measure:cell_aspect_ratio]
+  note: the paper defines form factor as length divided by width; no synonym added because "form factor" elsewhere often means circularity
+- field: measure
+  stated: CARP nuclear localization
+  terms: [measure:protein_subcellular_localisation]
+  qualifiers: {protein: CARP, compartment: nucleus}
+- field: measure
+  stated: cardiac troponin-T immunolabeling uniformity
+  terms: [measure:staining_population_uniformity]
+  qualifiers: {protein: cardiac troponin-T}
+- {field: measure, stated: All actin labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: actin (all), scale: + to +++}}
+- {field: measure, stated: Alpha smooth muscle actin labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: alpha-smooth muscle actin, scale: + to +++}}
+- {field: measure, stated: Beta-catenin labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: beta-catenin, scale: + to +++}}
+- {field: measure, stated: BIN-1 labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: BIN-1, scale: + to +++}}
+- {field: measure, stated: Cardiac troponin-I labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: cardiac troponin-I, scale: + to +++}}
+- {field: measure, stated: Cardiac troponin-T labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: cardiac troponin-T, scale: + to +++}}
+- {field: measure, stated: CARP labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: CARP, scale: + to +++}}
+- {field: measure, stated: Connexin-43 labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: connexin-43, scale: + to +++}}
+- {field: measure, stated: Myomesin labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: myomesin, scale: + to +++}}
+- {field: measure, stated: EH-myomesin labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: EH-myomesin, scale: + to +++}}
+- {field: measure, stated: M-protein labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: M-protein, scale: + to +++}}
+- {field: measure, stated: Myosin light chain 2a labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: MLC2a, scale: + to +++}}
+- {field: measure, stated: Myosin light chain 2v labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: MLC2v, scale: + to +++}}
+- {field: measure, stated: SERCA2a labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: SERCA2a, scale: + to +++}}
+- {field: measure, stated: Telethonin (T-cap) labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: telethonin, scale: + to +++}}
+- {field: measure, stated: Vimentin labeling and organization, terms: [measure:protein_staining_grade], qualifiers: {protein: vimentin, scale: + to +++}}

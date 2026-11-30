@@ -1,0 +1,198 @@
+record: 2019_Toepfer
+vocabulary_version: 113
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- measures
+- add_term:
+    field: measure
+    id: measure:sarcomere_shortening
+    label: sarcomere shortening
+    definition: Shortening of sarcomeres during a contraction, as a percentage of their resting length.
+    scope: Shortening of sarcomeres tracked in images; not shortening of a whole tissue or cell (contractile shortening)
+      and not sarcomere length itself.
+    dimension: dimensionless
+    synonyms:
+    - text: sarcomere contractility
+      anchor: Sarcomere contractility had less variability postdifferentiation day 20
+- add_term:
+    field: measure
+    id: measure:unentrained_cell_fraction
+    label: fraction of cells not following pacing
+    parent: measure:pacing_entrainment
+    definition: Share of paced cells whose beats do not follow the electrical stimulus.
+    scope: The share of cells that fail to follow pacing at one frequency; not a graded beat-interval deviation
+      (deviation of beat interval from pacing cycle length).
+    dimension: dimensionless
+- add_qualifier:
+    id: measure:sarcomere_count
+    name: per
+    dimension: text
+- add_qualifier:
+    id: measure:sarcomere_length
+    name: phase
+    dimension: text
+- add_synonym:
+    id: measure:relaxation_time
+    text: relaxation duration
+    anchor: Relaxation duration decreased with differentiation day and was stabilized by day 20
+# ---- treatment (code names of adopted ChEBI compounds)
+- add_synonym:
+    id: CHEBI:756998
+    text: MYK-461
+    anchor: with 1 μmol/L MYK-461 reducing cellular contractility
+- add_synonym:
+    id: CHEBI:188664
+    text: CK-1827452
+    anchor: Both CK-1827452 and MYK-461 reduced
+# ---- cell types
+- adopt:
+    field: cell_types
+    id: CL:0008002
+    label: skeletal muscle fiber
+    lookup: 'livinglit lookup cl "skeletal muscle fiber": exact label match CL:0008002'
+    synonyms:
+    - text: skeletal muscle fibers
+      anchor: Differentiation of the TTN-GFP reporter hiPSC line into skeletal muscle fibers
+# ---- transgene
+- add_term:
+    field: transgene
+    id: transgene:titin_fusion
+    label: titin fluorescent fusion
+    parent: transgene:fluorescent_fusion_protein
+    definition: Titin (TTN) fused to a fluorescent protein, marking sarcomeric Z-discs.
+    scope: Tagged titin; not tagged α-actinin-2, myomesin-1, N-cadherin, connexin-43 or SERCA2.
+    synonyms:
+    - text: TTN-GFP
+      anchor: endogenous GFP-tags on titin (TTN-GFP; Online Figure II)
+- add_term:
+    field: transgene
+    id: transgene:myomesin1_fusion
+    label: myomesin-1 fluorescent fusion
+    parent: transgene:fluorescent_fusion_protein
+    definition: Myomesin-1 (MYOM1) fused to a fluorescent protein, marking the sarcomeric M-band.
+    scope: Tagged myomesin-1, marking the M-band; not tagged titin, α-actinin-2 or other Z-disc proteins.
+    synonyms:
+    - text: MYOM1-RFP
+      anchor: or myomesin (MYOM1-RFP; Online Figure III)
+- add_synonym:
+    id: transgene:actinin2_fusion
+    text: mApple-ACTN-2
+    anchor: Infection of hiPSC-CMs With mApple-ACTN-2
+# ---- preparation
+- add_synonym:
+    id: preparation:small_cell_clusters
+    text: small hiPSC-CM clusters
+    anchor: Five-second video imaging was conducted on small hiPSC-CM clusters of 2 to 4 cells
+- add_qualifier:
+    id: preparation:small_cell_clusters
+    name: cells_per_cluster
+    dimension: text
+# ---- standing keys
+- standing_key:
+    measure: measure:sarcomere_shortening
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line, method]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement, method]
+- standing_key:
+    measure: measure:unentrained_cell_fraction
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: differentiation_factors
+  stated: GSK3i + WNTi
+  terms: [CHEBI:91092, CHEBI:78031]
+  note: Classes of molecule only, read from the Online Fig. II/III timeline images; GSK3i maps to the GSK-3 (tau-protein
+    kinase) inhibitor role, WNTi to the Wnt signalling inhibitor role. No synonym added because the words are figure
+    text and do not extract.
+- field: preparation
+  stated: small hiPSC-CM clusters of 2 to 4 cells
+  terms: [preparation:small_cell_clusters]
+  qualifiers: {cells_per_cluster: 2 to 4}
+- field: platform
+  stated: imaging-optimized 12-well plates
+  terms: [platform:culture_2d]
+  qualifiers: {format: imaging-optimized 12-well plate}
+  note: Small clusters of 2 to 4 cells on Matrigel-coated wells; not a confluent monolayer, so the parent 2D term.
+- field: platform
+  stated: 96-well imaging plates
+  terms: [platform:culture_2d]
+  qualifiers: {format: 96-well imaging plate}
+- field: platform
+  stated: micropatterned fibronectin polyacrylamide hydrogel substrates
+  terms: [platform:micropatterned_culture]
+  split:
+  - {words: fibronectin, field: replating_coating}
+  - {words: polyacrylamide hydrogel, field: substrate}
+  note: Island size or cells per island not stated in this paper (by reference to [4]); kept at micropatterned
+    culture rather than micropatterned single cell. The coating and material agree with the unit's replating_coating
+    and substrate.
+- field: transgene
+  stated: TTN-GFP
+  terms: [transgene:titin_fusion]
+  qualifiers: {fluorophore: GFP}
+- field: transgene
+  stated: MYOM1-RFP
+  terms: [transgene:myomesin1_fusion]
+  qualifiers: {fluorophore: RFP}
+- field: transgene
+  stated: mApple-ACTN-2 lentivirus
+  terms: [transgene:actinin2_fusion]
+  qualifiers: {fluorophore: mApple, vector: lentivirus}
+- field: measurement_medium
+  stated: RPMI 1640 plus B27 and insulin medium
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: RPMI 1640, additive: B27 and insulin}
+- field: genotype
+  stated: heterozygous MYBPC3 truncation
+  terms: [genotype:mybpc3_variant]
+  qualifiers: {zygosity: heterozygous, consequence: truncation}
+- field: measure
+  stated: sarcomeres measured per movie
+  terms: [measure:sarcomere_count]
+  qualifiers: {per: movie}
+- field: measure
+  stated: mean sarcomere count
+  terms: [measure:sarcomere_count]
+  qualifiers: {per: field of view}
+- field: measure
+  stated: contraction time
+  terms: [measure:contraction_time_to_peak]
+  note: SarcTrack contraction time is the contraction limb of the sawtooth fit, from rest to peak shortening; no
+    synonym added because other papers use contraction time for the whole twitch.
+- field: measure
+  stated: contracted sarcomere length
+  terms: [measure:sarcomere_length]
+  qualifiers: {phase: contracted}
+- field: measure
+  stated: relaxed sarcomere length
+  terms: [measure:sarcomere_length]
+  qualifiers: {phase: relaxed}
+- field: measure
+  stated: gene expression profile
+  terms: [measure:principal_component_score]
+  qualifiers: {gene_set: transcriptome}
+  note: RNA-seq shown as a principal component analysis (component not stated).
+- field: measure
+  stated: fraction of cells without electric adherence to pacing
+  terms: [measure:unentrained_cell_fraction]
+- field: measure
+  stated: correlation of sarcomere shortening with relaxation duration
+  terms: [measure:between_measure_correlation]
+  qualifiers: {measures: sarcomere shortening and relaxation duration}
+- field: measure
+  stated: correlation of sarcomere shortening with contraction duration
+  terms: [measure:between_measure_correlation]
+  qualifiers: {measures: sarcomere shortening and contraction duration}
+- field: measure
+  stated: MyBPC protein level
+  terms: [measure:protein_level]
+  qualifiers: {protein: MyBPC, normalised_to: β-actin}

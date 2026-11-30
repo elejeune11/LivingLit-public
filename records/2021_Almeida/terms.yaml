@@ -1,0 +1,216 @@
+record: 2021_Almeida
+vocabulary_version: 227
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- cell line
+- add_synonym:
+    id: CVCL_K054
+    text: DF19−9−11T.H
+    anchor: The hiPSC line DF19−9−11T.H (WiCell) was used in this study
+# ---- platform
+- add_synonym:
+    id: platform:cell_aggregate
+    text: aggregates
+    anchor: aggregates) were obtained by forced aggregation in AggreWell400Ex
+- add_term:
+    field: platform
+    id: platform:decellularized_matrix_particles
+    label: decellularized cardiac matrix particles
+    parent: platform:decellularized_cardiac_matrix
+    definition: Particles milled from decellularized heart tissue, characterised as an acellular matrix without seeded cells.
+    scope: Milled or powdered matrix particles studied as they are; not a whole heart during perfusion-decellularization and
+      not a thin intact decellularized section (decellularized matrix slice).
+# ---- preparation
+- add_qualifier:
+    id: preparation:decellularized_tissue
+    name: method
+    dimension: text
+- add_term:
+    field: preparation
+    id: preparation:enzymatic_tissue_digest
+    label: enzymatic tissue digest
+    parent: preparation:lysate
+    definition: A tissue or aggregate sample digested whole by an enzyme (such as papain) so that its DNA, collagen or glycosaminoglycans
+      can be assayed.
+    scope: A whole-sample enzymatic digest for biochemical content assays; not a protein or RNA lysate fraction (nuclear,
+      cytoplasmic, nuclear or mitochondrial fraction, myofilament protein extract) and not cells dissociated alive.
+    qualifiers:
+      enzyme:
+        dimension: text
+- add_synonym:
+    id: preparation:intact_tissue
+    text: live-cell aggregates
+    anchor: The beating rate was estimated by visualizing live-cell aggregates under an inverted microscope
+# ---- substrate
+- add_term:
+    field: substrate
+    id: substrate:decellularized_myocardium_particles
+    label: decellularized myocardium particles
+    parent: substrate:decellularized_myocardium
+    definition: Milled particles of decellularized heart-muscle matrix mixed with cells as a matrix component of an aggregate
+      or tissue.
+    scope: Matrix particles incorporated among the cells; not an intact decellularized slice that cells are seeded onto (the
+      parent) and not a solubilised cardiac ECM hydrogel.
+    qualifiers:
+      concentration:
+        dimension: text
+      amount:
+        dimension: text
+      species:
+        dimension: text
+# ---- measures
+- add_synonym:
+    id: measure:tissue_dna_content
+    text: dsDNA content
+    anchor: an endonuclease combination greatly reduced dsDNA content, but proteomic analysis
+- add_synonym:
+    id: measure:z_disk_width
+    text: Z line length
+    anchor: (f) Mean Z line length of CM+ECM and CM aggregates
+- add_qualifier:
+    id: measure:particle_size
+    name: statistic
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:aggregate_sphericity
+    label: cell aggregate sphericity
+    definition: A sphericity index of whole multicellular aggregates or spheroids, measured from images.
+    scope: Shape of a whole aggregate; not the sphericity of single cells (cell sphericity index) and not aggregate size
+      (cell aggregate diameter).
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:angle_dispersion_sem
+    label: angle dispersion as standard error of the mean
+    parent: measure:angle_dispersion
+    definition: The standard error of the mean of the angles of a stated structure (qualifier structure) within one image,
+      averaged over images.
+    scope: A standard error of angles, which shrinks with the number of angles measured; not the standard deviation of angles
+      (the parent) and not its reciprocal.
+    dimension: angle
+- standing_key:
+    measure: measure:aggregate_sphericity
+    value:
+      must_match: [platform@1, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:angle_dispersion_sem
+    value:
+      must_match: [platform@1, preparation, measure.structure, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.structure]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: platform
+  stated: ECM particles
+  terms: [platform:decellularized_matrix_particles]
+  note: cryomilled, freeze-dried particles of physically decellularized human LV myocardium (Fig. 1); no synonym added because
+    "ECM particles" could name particles from any tissue.
+- field: preparation
+  stated: physical decellularization
+  terms: [preparation:decellularized_tissue]
+  qualifiers: {method: physical}
+- field: preparation
+  stated: digested
+  terms: [preparation:enzymatic_tissue_digest]
+  qualifiers: {enzyme: papain}
+  note: "Methods 2.2.2: samples were digested in 500 μL of papain solution; no synonym because 'digested' elsewhere can mean
+    enzymatic dissociation into cells."
+- field: substrate
+  stated: ECM particles
+  terms: [substrate:decellularized_myocardium_particles]
+  qualifiers: {species: human}
+  note: the record carries concentration 1% (w/v) and amount 3 ng of ECM per cell on the value.
+- field: measure
+  stated: soluble collagen content
+  terms: [measure:ecm_component_content]
+  qualifiers: {component: soluble collagen, normalised_to: tissue wet weight}
+- field: measure
+  stated: insoluble collagen content
+  terms: [measure:ecm_component_content]
+  qualifiers: {component: insoluble collagen, normalised_to: tissue wet weight}
+- field: measure
+  stated: s-GAG content
+  terms: [measure:ecm_component_content]
+  qualifiers: {component: sulfated glycosaminoglycans}
+  note: normalised to tissue wet weight in Fig. 1c and to dsDNA mass in Fig. 2d, so normalised_to is left to the values.
+- field: measure
+  stated: total collagen content
+  terms: [measure:ecm_component_content]
+  qualifiers: {component: total collagen (hydroxyproline), normalised_to: dsDNA mass}
+- field: measure
+  stated: ECM particle Feret diameter
+  terms: [measure:particle_size]
+  qualifiers: {statistic: Feret diameter}
+- field: measure
+  stated: metabolic activity (resazurin reduction per aggregate)
+  terms: [measure:metabolic_activity]
+  qualifiers: {expressed_as: normalised, normalised_to: "per aggregate; CM condition at day 11"}
+- field: measure
+  stated: SIRPα/β+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: SIRPα/β (CD172a/b), fluorophore: PE}
+- field: measure
+  stated: MYH7 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold, scale: log2, normalised_to: GAPDH and day 11 of each condition}
+- field: measure
+  stated: MYH6 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold, scale: log2, normalised_to: GAPDH and day 11 of each condition}
+- field: measure
+  stated: MYL2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, expressed_as: fold, scale: log2, normalised_to: GAPDH and day 11 of each condition}
+- field: measure
+  stated: MYL7 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL7, expressed_as: fold, scale: log2, normalised_to: GAPDH and day 11 of each condition}
+- field: measure
+  stated: TNNI3 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3, expressed_as: fold, scale: log2, normalised_to: GAPDH and day 11 of each condition}
+- field: measure
+  stated: MYH7/MYH6 expression ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: MYH7/MYH6, expressed_as: fold, scale: log2, normalised_to: GAPDH and day 11 of each condition}
+- field: measure
+  stated: MYL2/MYL7 expression ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: MYL2/MYL7, expressed_as: fold, scale: log2, normalised_to: GAPDH and day 11 of each condition}
+- field: measure
+  stated: sarcomere angle dispersion
+  terms: [measure:angle_dispersion_sem]
+  qualifiers: {structure: sarcomere edges}
+  note: "Methods 2.4.8: the standard error of the mean of angle measurements was computed per frame and averaged."
+- field: measure
+  stated: time to 80% decay
+  terms: [measure:calcium_transient_decay_time]
+  qualifiers: {level: decay to 80 %, expressed_as: absolute}
+  note: from peak to 20 % of normalised intensity (Methods 2.4.9).
+- field: measure
+  stated: time to peak
+  terms: [measure:calcium_transient_rise_time]
+  qualifiers: {level: minimum to maximum, expressed_as: absolute}
+  note: calcium transient (Fig. 4); no synonym because 'time to peak' also names contraction time to peak.
+- field: measure
+  stated: maximal decay velocity
+  terms: [measure:calcium_transient_decay_rate]
+  qualifiers: {statistic: maximal}
+  note: calcium transient slope during decay (Methods 2.4.9); no synonym because the wording could name contraction relaxation
+    velocity.
+- field: measure
+  stated: aggregate sphericity
+  terms: [measure:aggregate_sphericity]
+  note: "Fig. S3b: degree of sphericity of aggregates; the wording is not printed as such, so no synonym."
+- field: measure
+  stated: aggregate Feret diameter
+  terms: [measure:aggregate_diameter]
+  qualifiers: {statistic: Feret diameter}

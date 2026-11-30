@@ -1,0 +1,158 @@
+record: 2019_Abecasis
+formula_library_version: 112
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  S4a_de.de_count:
+    item: S4a_de
+    measure: differentially expressed proteins
+    formula: "de = up + down"
+    anchor:
+      quote: 461 proteins (corresponding to 20%) were found to be differentially expressed between both conditions, which included 269 (12%) upregulated proteins and 192 (8%) downregulated
+      where: Results
+    library: {formula: sum_of_parts, vars: {t: de, a: up, b: down}}
+    inputs:
+      up: {value: S4a_de.values.up_text, kind: constant}
+      down: {value: S4a_de.values.down_text, kind: constant}
+    output: S4a_de.values.de_text
+  S4a_de.de_pct:
+    item: S4a_de
+    measure: differentially expressed proteins
+    formula: "p = de/total"
+    anchor:
+      quote: In total, 461 proteins (corresponding to 20%) were found to be differentially expressed
+      where: Results
+    library: {formula: ratio_def, vars: {r: p, a: de, b: total}}
+    inputs:
+      de: {value: S4a_de.values.de_text, kind: constant}
+      total: {value: S4a_quant.values.nprot_legend, kind: constant, note: '2266 as printed in the Supplementary Fig. 4a legend; the main text prints 2,266'}
+    output: S4a_de.values.de_pct_text
+    alternatives:
+    - {label: denominator 2269 (Supplementary Methods count), note: 'S4a_quant.values.nprot_methods; 461/2269 = 20.3 %, same printed 20 %'}
+  S4a_de.up_pct:
+    item: S4a_de
+    measure: differentially expressed proteins
+    formula: "p = up/total"
+    anchor:
+      quote: which included 269 (12%) upregulated proteins
+      where: Results
+    library: {formula: ratio_def, vars: {r: p, a: up, b: total}}
+    inputs:
+      up: {value: S4a_de.values.up_text, kind: constant}
+      total: {value: S4a_quant.values.nprot_legend, kind: constant}
+    output: S4a_de.values.up_pct_text
+    alternatives:
+    - {label: denominator 2269 (Supplementary Methods count), note: 'S4a_quant.values.nprot_methods'}
+  S4a_de.down_pct:
+    item: S4a_de
+    measure: differentially expressed proteins
+    formula: "p = down/total"
+    anchor:
+      quote: 192 (8%) downregulated proteins in the coculture
+      where: Results
+    library: {formula: ratio_def, vars: {r: p, a: down, b: total}}
+    inputs:
+      down: {value: S4a_de.values.down_text, kind: constant}
+      total: {value: S4a_quant.values.nprot_legend, kind: constant}
+    output: S4a_de.values.down_pct_text
+    alternatives:
+    - {label: denominator 2269 (Supplementary Methods count), note: 'S4a_quant.values.nprot_methods'}
+  S4e_ecm.up_pct:
+    item: S4e_ecm
+    measure: differentially expressed extracellular matrix proteins
+    formula: "p = up/total"
+    anchor:
+      quote: a total of 93 proteins were identified, from which 20% are significantly upregulated
+      where: Results
+    library: {formula: ratio_def, vars: {r: p, a: up, b: total}}
+    inputs:
+      up: {value: S4e_ecm.values.up_legend, kind: constant, note: '19 up-regulated ECM proteins, Supplementary Fig. 4e'}
+      total: {value: S4e_ecm.values.total_text, kind: constant}
+    output: S4e_ecm.values.up_pct_text
+  S4e_ecm.down_pct:
+    item: S4e_ecm
+    measure: differentially expressed extracellular matrix proteins
+    formula: "p = down/total"
+    anchor:
+      quote: 4% are significantly downregulated in coculture conditions
+      where: Results
+    library: {formula: ratio_def, vars: {r: p, a: down, b: total}}
+    inputs:
+      down: {value: S4e_ecm.values.down_legend, kind: constant, note: '4 down-regulated ECM proteins, Supplementary Fig. 4e'}
+      total: {value: S4e_ecm.values.total_text, kind: constant}
+    output: S4e_ecm.values.down_pct_text
+  F2a_tnni.fold:
+    item: F2a_tnni
+    measure: TNNI3/TNNI1 protein expression ratio
+    formula: "fc = r_co/r_mono"
+    anchor:
+      quote: troponin I (TNNI3/TNNI1, 2.4-fold increase)
+      where: Results
+    library: {formula: ratio_def, vars: {r: fc, a: r_co, b: r_mono}}
+    inputs:
+      r_co: {not_stated: true, kind: per sample, note: 'coculture mean bar in Fig. 2a; no points and no reading recorded'}
+      r_mono: {not_stated: true, kind: per sample, note: 'monoculture mean bar in Fig. 2a; no points and no reading recorded'}
+    output: F2a_tnni.values.fold_text
+    aggregation: not stated
+  F2a_myh.fold:
+    item: F2a_myh
+    measure: MYH7/MYH6 protein expression ratio
+    formula: "fc = r_co/r_mono"
+    anchor:
+      quote: myosin-heavy chain (MYH7/MYH6, 5.1-fold increase)
+      where: Results
+    library: {formula: ratio_def, vars: {r: fc, a: r_co, b: r_mono}}
+    inputs:
+      r_co: {not_stated: true, kind: per sample, note: 'coculture mean bar in Fig. 2a; no reading recorded'}
+      r_mono: {not_stated: true, kind: per sample, note: 'monoculture mean bar in Fig. 2a; no reading recorded'}
+    output: F2a_myh.values.fold_text
+    aggregation: not stated
+  F2a_myl.fold:
+    item: F2a_myl
+    measure: MYL2/MYL7 protein expression ratio
+    formula: "fc = r_co/r_mono"
+    anchor:
+      quote: myosin-light chain (MYL2/MYL7, five-fold increase
+      where: Results
+    library: {formula: ratio_def, vars: {r: fc, a: r_co, b: r_mono}}
+    inputs:
+      r_co: {not_stated: true, kind: per sample, note: 'coculture mean bar in Fig. 2a; no reading recorded'}
+      r_mono: {not_stated: true, kind: per sample, note: 'monoculture mean bar in Fig. 2a; no reading recorded'}
+    output: F2a_myl.values.fold_text
+    aggregation: not stated
+  F2b_gja1.fold:
+    item: F2b_gja1
+    measure: GJA1 protein expression
+    formula: "fc = x_co/x_mono"
+    anchor:
+      quote: GJA1 (connexin 43, Cx43; two-fold increase)
+      where: Results
+    library: {formula: ratio_def, vars: {r: fc, a: x_co, b: x_mono}}
+    inputs:
+      x_co: {not_stated: true, kind: per sample, note: 'coculture mean bar in Fig. 2b; no reading recorded'}
+      x_mono: {not_stated: true, kind: per sample, note: 'monoculture mean bar in Fig. 2b; no reading recorded'}
+    output: F2b_gja1.values.fold_text
+    aggregation: not stated
+  F2b_zo1.fold:
+    item: F2b_zo1
+    measure: ZO-1 protein expression
+    formula: "fc = x_co/x_mono"
+    anchor:
+      quote: zonula occludens-1 (ZO-1; 3.5-fold increase; Figure 2b)
+      where: Results
+    library: {formula: ratio_def, vars: {r: fc, a: x_co, b: x_mono}}
+    inputs:
+      x_co: {not_stated: true, kind: per sample, note: 'coculture mean bar in Fig. 2b; no reading recorded'}
+      x_mono: {not_stated: true, kind: per sample, note: 'monoculture mean bar in Fig. 2b; no reading recorded'}
+    output: F2b_zo1.values.fold_text
+    aggregation: not stated
+assumptions: {}
+bounds:
+- {item: TXT1_cd31, value: TXT1_cd31.values.cd31_co, formula: fraction_bounds}
+- {item: S4a_de, value: S4a_de.values.de_pct_text, formula: fraction_bounds}
+- {item: S4a_de, value: S4a_de.values.up_pct_text, formula: fraction_bounds}
+- {item: S4a_de, value: S4a_de.values.down_pct_text, formula: fraction_bounds}
+- {item: S4e_ecm, value: S4e_ecm.values.up_pct_text, formula: fraction_bounds}
+- {item: S4e_ecm, value: S4e_ecm.values.down_pct_text, formula: fraction_bounds}
+proposals: []

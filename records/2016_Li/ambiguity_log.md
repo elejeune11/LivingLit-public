@@ -1,0 +1,42 @@
+## Record reader
+
+- **AF vs Flat as one field.** The paper compares aligned PMGI fibres (AF), random fibres (RF) and gelatin-coated flat substrates (Flat; fibronectin-coated for iCell). I put the whole difference in `substrate` ("aligned fibers" / "random fibers" / "gelatin" / "fibronectin", PMGI and spinning time as qualifiers). `replating_coating` is left *not stated*: the gelatin/fibronectin coating is the Flat group's substrate, and the AF surface coating is not stated. `platform` holds "MEA" where the cells were on the MEA. Alternative: platform "aligned fibers" vs "flat" plus substrate; rejected as one fact in two fields.
+- **Maturation strategy.** The paper frames AF as promoting maturation, but never names it a maturation strategy; I left `maturation_strategy` *not stated* rather than copying the substrate's words into it.
+- **Supp. Fig. 1 bracket.** One bracket spans AF, RF and Flat with a drop at each bar, under one "**". Recorded as two pairs (AF vs Flat, RF vs Flat); an AF vs RF test is not shown. The text says "between the three types of substrates".
+- **Fig. 6(d) aligned vs vertical (\*\*P < 0.01).** The two directions are measured in the same AF samples, so per the brief they are two measure items (`F6d_cv_aligned`, `F6d_cv_vertical`) on one group. The printed P sits only in their notes, so no check can use it. The schema has no paired-measure test form.
+- **Asterisks with no threshold in the legend** (Supp. Fig. 4(d), 4(e)). Written as "*P < 0.05 (Methods)" from the Methods' paper-wide threshold.
+- **Test.** No legend names a test. Every starred pair uses the Methods: "difference between two groups was analyzed by Student's t-test". The Fig. 5 and S4 day series look like several t-tests, not a family.
+- **Unstarred bars.** Days with no bracket are written as measurement items (`groups: [AF_dX, Flat_dX]`), not as n.s. pairs, because no test is printed for them. Where the text states "no difference" (cQT; beat rate days 6/10; CV days 2/6/10), I added `stated_direction: none`. The claim "no dramatic difference" in CV opposes F5h day 14 (\*\*) and S4f day 2 (\*).
+- **Values not recorded.** "a fiber diameter larger than 5 µm" (19% PMGI) is a lower bound, and "more than twofold larger" (Fig. 6d) is a ratio bound. The schema has no bound form, so neither is a value; each stays in its claim quote. No other number is printed for any group: all results are bars (left to the figures reader), and Fig. 4(d) prints only N = 8 / N = 6.
+- **F4(e) and F5(d) day 6** look like the same data plotted twice. I recorded both as separate items and did not mark them as duplicates.
+- **Premature beats (Fig. 4d).** No test is printed. I recorded it as `compares: [AF, Flat]` with test and P not stated, plus `stated_direction: down`, because the text presents it as a comparison.
+- **"significantly more cells were positive" (MLC2v, β-MHC).** No count or test is printed, only images. Recorded as a pair with `stated_direction: up` and a suspected error.
+- **TXT1 (IMR vs iCell).** The text compares the cell sources from representative traces (Fig. 5c, S4a) and from Fig. 5f vs S4d. I made a unit with four groups (line × substrate) and main-effect items with no test. Cell source differs together with medium, Flat coating and handling, so this is aliased by design.
+- **Day numbering.** "Age of culture (d)" counts days on the MEA after plating, not differentiation days. `day_of_measurement` holds "day 2/6/10/14" as printed; `cm_day_at_formation` holds "day 30–50" for IMR only (not stated for iCell).
+- **IMR differentiation** is stated only by citation [1] (Minami 2012). The differentiation fields are by reference; purification and purity are *not stated*, not by reference, because the citing sentence covers differentiation and maintenance only.
+- **Medium alternatives.** BSA "or 0.4% human serum albumin". I kept BSA in `supplements` and put the alternative in a note. The serum-free switch from day 2 is in `other_conditions`.
+- **Fibre-only units (F1bc, F1d)** take every cell field as *not applicable*, and inherit the paper-wide *not stated* defaults (e.g. purification) along with the cell units.
+- **Cross-references.** "Supplementary Figures 2(b) and 2(g)" and "Supplementary Figures 4(e) and 5(g)" cite panels that do not exist (they mean Fig. 2(g) and Fig. 5(g)). Fig. 3(a) is cited for an RF comparison but shows AF and Flat only.
+- **Supplementary Fig. 3** is a schematic of the MEA analysis and holds no items, so it is not a unit.
+
+## Vocabulary agent
+
+- **Fibre substrates.** "aligned fibers" and "random fibers" name the form, not the material; the material (PMGI) is in each group's qualifiers. Following the earlier PCL precedent (material in `substrate`, electrospun mesh in `platform`), I added `substrate:pmgi` and mapped both values to it with `fiber_orientation` aligned / random, plus a split request to `platform` (record has *not stated*, *not applicable* or MEA there; platform is a set, so MEA + electrospun fibrous scaffold would not contradict).
+- **QT interval overridden.** Code matches "QT interval" to `measure:qt_interval`, whose scope is the in vivo ECG and excludes electrode field potentials. On this MEA the QT interval is the field potential duration, so I stored an assigned mapping to `measure:field_potential_duration`; "corrected QT interval" maps there with `correction: Fridericia`.
+- **Printed formula vs. record.** The paper prints "cQT interval = QT interval/√RR interval" (square-root sign) while naming Fridericia (cube root); the record's definition says cube root. Possibly a typesetting loss; the reader may wish to label it.
+- **"premature beat rate"** read as the share of samples with premature beats (`arrhythmia_incidence`, counted: samples), since Fig. 4(d) shows one bar per group with N samples and no error bars; it could instead be a share of beats (`ventricular_ectopic_burden`).
+- **Qualitative alignment.** α-actinin, TnT2 and TEM sarcomeric-bundle "orientation/organisation" all map to `qualitative_cell_alignment` (structure as qualifier); "TnT2 organisation" is used in the text for orientation, not striation.
+- **Not given synonyms:** "harvested cells" (→ dissociated cells) and "Maintenance Media" (→ iCell maintenance medium) are too generic to be synonyms.
+- **Conduction direction** qualifiers written as *longitudinal* / *transverse* (paper: along / perpendicular to the fibre direction) so they can meet other papers' wording.
+- No flags.
+
+## Formula agent
+
+- **Attachment rate written as a fraction.** Methods print `rate (%) = adhered × 100 / seeded`; written as `rate = Na/Ns` with `output_unit: %`, because a % value is a fraction ×100 in chains (04-formulas, Percent). Writing the ×100 would make code call the step inconsistent with `ratio_def`. The spec does not say which form an agent should write.
+- **cQT formula.** The text layer reads `QT interval/√RR interval` with a stray `3` on the line above: the cube-root index. I read it as Fridericia (`QT/RR^(1/3)`), which matches the formula's name. It is anchored on the words "Fridericia correction formula", not on the radical. If it were a square root, that would be Bazett's formula under Fridericia's name.
+- **Conduction velocity is named, not defined.** No method says how CV came from the local activation times (two electrodes, or the gradient of the 16-electrode map). I mapped it to `conduction_velocity_def` as a named quantity, with the map-fit alternative labelled. The 200 µm electrode pitch is printed but is not stated as the distance used, so `dist` is not stated.
+- **RR not linked to the beating-rate items.** RR = 1/beating rate (Fig. 5(g), Suppl. Fig. 4(e)), but those items are in beats/min, not an interval, so RR is `not_stated` with a note rather than an `item` input.
+- **T-wave ratio denominator.** The 60 MEA electrodes vs the 16 marked for recording (Suppl. Fig. 3); alternatives labelled.
+- **Paired test, Fig. 6(d).** Recorded as `r = va/vv` (the text says "more than twofold"). The tested quantity (paired difference?) is not stated.
+- **Premature beat rate:** no formula. It may be the share of samples or the share of beats; N = 8 / 6 sits only in figure text, so it cannot be a `printed` input.
+- **Nothing can be rebuilt.** The record has no values, readings or data: all figures are bars without points, and none were digitised. Every derivation is a symbolic library check only. `fraction_bounds` (attachment rate, T-wave ratio, premature rate) could not be applied for lack of value paths.

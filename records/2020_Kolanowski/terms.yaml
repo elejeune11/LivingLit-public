@@ -1,0 +1,392 @@
+record: 2020_Kolanowski
+vocabulary_version: 110
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms on existing terms
+- add_synonym:
+    id: platform:culture_2d
+    text: 6-well plate
+    anchor: iPSC-CMs were seeded to Geltrex-coated 6-well plates
+- add_synonym:
+    id: mechanical_load:static_culture
+    text: static
+    anchor: 'comparing four conditions: the 6-well static control, the geometry static control, the semistatic chip and the MPS chip'
+- add_synonym:
+    id: preparation:live_cells
+    text: living cells
+    anchor: living cells cultured on the coverslips were stained with MitoTrackerRed
+# ---------------------------------------------------------------- own terms in context fields
+- add_term:
+    field: platform
+    id: platform:chip_chamber_culture
+    label: 2D culture in a microfluidic chip chamber
+    parent: platform:culture_2d
+    definition: Cells grown as a layer on the floor of a culture chamber inside a microfabricated chip, which channels may perfuse with medium.
+    scope: A cell layer inside a chip's culture chamber (whether the chamber is open or covered is the qualifier chamber; medium flow goes to mechanical_load); not an open dish, well, plate or coverslip (2D culture, monolayer), not micropatterned islands, microposts, grooves, inserts or thin films, and not a 3D microtissue or cell-laden gel in a chip (microfluidic cardiac microphysiological system, perfused hydrogel microfluidic chip).
+    qualifiers:
+      chamber: {dimension: text}
+- add_term:
+    field: mechanical_load
+    id: mechanical_load:pulsatile_flow
+    label: pulsatile medium flow
+    parent: mechanical_load:fluid_shear_stress
+    definition: Medium pumped over a cell layer in cyclic pulses during culture, loading the cells with pulsing shear and pressure; regime, pulse frequency and pumping pressure are qualifiers.
+    scope: Flow that pulses (pumped in cycles, continuously or in intervals); not steady flow stated only as a shear stress (the parent), and not cyclic stretch of the substrate by a device.
+    synonyms:
+    - text: cyclic pulsatile flow
+      anchor: the combination of geometry with cyclic pulsatile flow significantly
+    qualifiers:
+      regime: {dimension: text}
+      frequency: {dimension: frequency}
+      pumping_speed: {dimension: frequency}
+      pumping_frequency: {dimension: frequency}
+      pumping_pressure: {dimension: text}
+- adopt_own:
+    field: cell_line
+    id: cell_line:iwt_d2_3
+    label: iWT.D2.3
+    definition: A clone of the healthy-donor hiPSC line iWT.D2, printed together with iWT.D2.1 as "iWT.D2.1/2.3".
+    scope: The clone iWT.D2.3 only; iWT.D2.1 has its Cellosaurus accession (CVCL_A4IV), and other own lines are other donors or clones.
+    lookup: "livinglit lookup cellosaurus 'iWT.D2.3', 'iWT.D2' and 'UMGi001': only iWT.D2.1 (CVCL_A4IV, UMGi001-A) is found; no accession for a clone iWT.D2.3"
+- add_qualifier:
+    id: measure:mitochondrial_area_fraction
+    name: reference_area
+    dimension: text
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:medium_flow_velocity
+    label: medium flow velocity in a culture device
+    parent: null
+    dimension: velocity
+    definition: Speed of medium flowing through the channels or culture chamber of a culture device, measured (for example by particle image velocimetry) or calculated, at a stated location (qualifier location).
+    scope: Flow of medium in a device; not flow inside vessels (intravascular flow velocity), not conduction, contraction or relaxation velocity, and not a volume flow rate.
+    qualifiers:
+      statistic: {dimension: text}
+      location: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:medium_shear_stress
+    label: shear stress of flowing medium
+    parent: null
+    dimension: stress
+    definition: Shear stress that medium flowing through a culture device exerts on the cells or chamber wall, measured or calculated from the flow velocity, at a stated location (qualifier location).
+    scope: Shear from medium flow as a measured or calculated value; the shear a culture is exposed to as a condition is mechanical_load (fluid shear stress); not contractile or wall stress of a tissue and not a pressure.
+    qualifiers:
+      statistic: {dimension: text}
+      location: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:device_membrane_deflection
+    label: device membrane deflection
+    parent: null
+    dimension: length
+    definition: Displacement of a flexible membrane of a culture device (such as the lid of a culture chamber) under the pressure of pumped medium, measured with a displacement sensor.
+    scope: How far a device's membrane moves under pressure; not deflection of a post bent by a tissue (post deflection), not contraction displacement and not a pressure.
+- add_term:
+    field: measure
+    id: measure:device_chamber_pressure
+    label: medium pressure in a culture chamber
+    parent: null
+    dimension: pressure
+    definition: Pressure of the medium in the culture chamber of a perfused culture device, its part (pulse, basal) in qualifier component.
+    scope: Hydrostatic or pumping pressure of medium in a device chamber; not left ventricular pressure in vivo, not a gas partial pressure, and not a stress of a tissue.
+    qualifiers:
+      component: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:surface_roughness
+    label: surface roughness
+    parent: null
+    dimension: length
+    definition: Roughness of a culture surface measured by profilometry, as a stated roughness parameter (qualifier parameter, e.g. Sa, the arithmetic mean height).
+    scope: Average height variation of a surface; not the depth or period of deliberate relief features (topographic feature depth, topographic feature wavelength) and not substrate stiffness.
+    synonyms:
+    - text: surface roughness
+      anchor: the surface roughness of the cell culture chamber was analyzed
+    qualifiers:
+      parameter: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:rna_extract_concentration
+    label: RNA concentration of an extract
+    parent: null
+    dimension: mass_per_volume
+    definition: Concentration of total RNA in an extract from cells, measured by spectrophotometry.
+    scope: Amount of RNA recovered per volume of extract, a sample-quality figure; not the expression of a gene (gene expression), not RNA integrity and not a medium component concentration.
+    synonyms:
+    - text: RNA concentration
+      anchor: evidence.TXT3_rna.anchor
+- add_term:
+    field: measure
+    id: measure:flow_aligned_contraction_fraction
+    label: share of recordings contracting along the flow direction
+    parent: null
+    dimension: dimensionless
+    definition: Share of analysed videos or video frames of a perfused culture in which the main direction of the contraction motion vectors lies along the medium flow direction.
+    scope: Alignment of contraction with an imposed flow; not the share of motion along a tissue's long axis (fraction of contraction along the tissue axis), not the histogram of motion directions (orientation distribution) and not qualitative direction of contraction.
+- add_term:
+    field: measure
+    id: measure:mitochondrial_network_aspect_ratio
+    label: mitochondrial network aspect ratio
+    parent: measure:mitochondrial_morphology
+    dimension: dimensionless
+    definition: Length over width of mitochondrial fragments in a stained mitochondrial network, from image network analysis.
+    scope: Elongation of mitochondrial fragments as a ratio; not their length or width alone (mitochondrial length, mitochondrial width), and not the area they cover (mitochondrial area fraction).
+- add_term:
+    field: measure
+    id: measure:protein_fluorescence_intensity_ratio
+    label: ratio of two proteins' staining intensities
+    parent: measure:protein_fluorescence_intensity
+    dimension: dimensionless
+    definition: Fluorescence intensity of immunostaining for one protein divided by that of another in the same cells (qualifier protein names both, as printed).
+    scope: A ratio of two proteins' staining intensities; not one protein's intensity (the parent), not a ratio of protein levels from blots (ratio of two proteins' levels) and not a ratio of marker-positive populations.
+- add_term:
+    field: measure
+    id: measure:contraction_vector_gradient
+    label: gradient of contraction motion vectors
+    parent: null
+    dimension: dimensionless
+    definition: Spatial gradient of the magnitude of the contraction velocity vector field of a culture, from video motion analysis, normalised to the maximum vector magnitude as an index.
+    scope: Spatial unevenness of contraction speed across a culture; not its rotation (vorticity of contraction motion vectors), not contraction velocity or displacement, and not an orientation distribution.
+- add_term:
+    field: measure
+    id: measure:contraction_vector_vorticity
+    label: vorticity of contraction motion vectors
+    parent: null
+    dimension: dimensionless
+    definition: Curl of the contraction velocity vector field of a culture, from video motion analysis, normalised to the maximum vector magnitude as an index.
+    scope: Rotation in the contraction motion field; not the gradient of its magnitude (gradient of contraction motion vectors), not contraction velocity and not an orientation distribution.
+- add_term:
+    field: measure
+    id: measure:medium_oxygen_level
+    label: oxygen level in medium
+    parent: null
+    dimension: dimensionless
+    definition: Oxygen content of culture medium in a device, read with an optical oxygen probe and given as a percentage gas-phase oxygen equivalent.
+    scope: Oxygen in the medium as a percentage level; not a partial pressure (gas partial pressure in medium), not the haemoglobin-style saturation of a blood-gas analyser (oxygen saturation of medium), not the incubator gas (incubator_atmosphere) and not oxygen consumption rate.
+    synonyms:
+    - text: Medium oxygen level
+      anchor: (B) Medium oxygen levels in the different operational modes.
+# ---------------------------------------------------------------- standing keys for the measures added here
+- standing_key:
+    measure: measure:medium_flow_velocity
+    value: {must_match: [platform@1, mechanical_load, measure.statistic, measure.location], may_vary: []}
+    direction: {must_match: [contrast, measure.location], may_vary: []}
+- standing_key:
+    measure: measure:medium_shear_stress
+    value: {must_match: [platform@1, mechanical_load, measure.statistic, measure.location], may_vary: []}
+    direction: {must_match: [contrast, measure.location], may_vary: []}
+- standing_key:
+    measure: measure:device_membrane_deflection
+    value: {must_match: [platform@1, mechanical_load], may_vary: []}
+    direction: {must_match: [contrast], may_vary: []}
+- standing_key:
+    measure: measure:device_chamber_pressure
+    value: {must_match: [platform@1, mechanical_load, measure.component], may_vary: []}
+    direction: {must_match: [contrast, measure.component], may_vary: []}
+- standing_key:
+    measure: measure:surface_roughness
+    value: {must_match: [platform@1, substrate, measure.parameter], may_vary: []}
+    direction: {must_match: [contrast, measure.parameter], may_vary: []}
+- standing_key:
+    measure: measure:rna_extract_concentration
+    value: {must_match: [platform@1, preparation], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:flow_aligned_contraction_fraction
+    value: {must_match: [platform@1, preparation, pacing, mechanical_load, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:mitochondrial_network_aspect_ratio
+    value: {must_match: [platform@1, preparation, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:protein_fluorescence_intensity_ratio
+    value: {must_match: [platform@1, preparation, measure.protein, measure.region, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.protein], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:contraction_vector_gradient
+    value: {must_match: [platform@1, preparation, pacing, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:contraction_vector_vorticity
+    value: {must_match: [platform@1, preparation, pacing, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:medium_oxygen_level
+    value: {must_match: [platform@1, incubator_atmosphere, time_point], may_vary: []}
+    direction: {must_match: [contrast], may_vary: []}
+mappings:
+# ---------------------------------------------------------------- context
+- field: cell_line
+  stated: iWT.D2.1/2.3 + iBM76.3
+  terms: [CVCL_A4IV, cell_line:iwt_d2_3, CVCL_A4IZ]
+  note: Read "iWT.D2.1/2.3" as two clones of iWT.D2 (D2.1 and D2.3); only D2.1 has a Cellosaurus accession, D2.3 is an own term.
+- field: platform
+  stated: microdevice
+  terms: [platform:chip_chamber_culture]
+  note: No synonym added; "microdevice" is broader than a 2D culture in a chip chamber.
+- field: platform
+  stated: chips with open culture chambers
+  terms: [platform:chip_chamber_culture]
+  qualifiers: {chamber: open}
+  note: The geometry static control, the same chamber geometry as the microdevice without perfusion.
+- field: cm_medium
+  stated: RPMI1640 with HEPES and GlutaMax
+  terms: [cm_medium:rpmi_1640]
+  qualifiers: {formulation: with HEPES and GlutaMax}
+- field: preparation
+  stated: monolayer
+  flag:
+    kind: not a context
+    note: '"monolayer" names the culture format (platform), not how the sample was prepared for measurement; please re-read preparation for these video-motion units (F3AE, F3GI, F7C).'
+  split:
+  - {words: monolayer, field: platform}
+- field: time_point
+  stated: d0
+  flag:
+    kind: not a context
+    note: An axis tick that code cannot read as a quantity; write the time point as a quantity (e.g. "day 0" of hypoxia).
+- field: time_point
+  stated: d1
+  flag:
+    kind: not a context
+    note: An axis tick that code cannot read as a quantity; write the time point as a quantity (e.g. "day 1" of hypoxia).
+- field: time_point
+  stated: d2
+  flag:
+    kind: not a context
+    note: An axis tick that code cannot read as a quantity; write the time point as a quantity (e.g. "day 2" of hypoxia).
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: maximum flow velocity
+  terms: [measure:medium_flow_velocity]
+  qualifiers: {statistic: maximum}
+- field: measure
+  stated: maximum shear force
+  terms: [measure:medium_shear_stress]
+  qualifiers: {statistic: maximum}
+  note: The paper calls it shear force but prints it in dyn cm−2, a stress.
+- field: measure
+  stated: membrane deflection
+  terms: [measure:device_membrane_deflection]
+- field: measure
+  stated: chamber pressure
+  terms: [measure:device_chamber_pressure]
+  qualifiers: {component: pulse}
+  note: The pressure the pump's pulses produce in the chamber (about 15 mmHg), against the basal pressure.
+- field: measure
+  stated: basal chamber pressure
+  terms: [measure:device_chamber_pressure]
+  qualifiers: {component: basal}
+- field: measure
+  stated: surface roughness Sa
+  terms: [measure:surface_roughness]
+  qualifiers: {parameter: Sa}
+- field: measure
+  stated: cTNT-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTNT}
+- field: measure
+  stated: direction of motion vectors
+  terms: [measure:orientation_distribution]
+  qualifiers: {structure: contraction motion vectors}
+- field: measure
+  stated: motion vectors pointing in the flow direction
+  terms: [measure:flow_aligned_contraction_fraction]
+- field: measure
+  stated: relative contraction velocity
+  terms: [measure:contractile_velocity]
+  qualifiers: {expressed_as: normalised}
+  note: Fig. 3D is relative to the 6-well control at day 3, Fig. 3H to the 6-well control; normalised_to left to the values.
+- field: measure
+  stated: relative displacement
+  terms: [measure:contraction_displacement]
+  qualifiers: {expressed_as: normalised}
+  note: Fig. 3E and 3I are normalised to different references; normalised_to left to the values.
+- field: measure
+  stated: displacement
+  terms: [measure:contraction_displacement]
+  note: Fig. 7C axis Displacement [μm]; no synonym, "displacement" alone is broader than contraction displacement.
+- field: measure
+  stated: aspect ratio
+  terms: [measure:cell_aspect_ratio]
+  note: Single iPSC-CMs, x/y; no synonym, "aspect ratio" alone also names nuclear and mitochondrial ratios.
+- field: measure
+  stated: TNNI3/TNNI1 ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: TNNI3/TNNI1, expressed_as: normalised, normalised_to: 6-well static control at day 4}
+- field: measure
+  stated: EGR1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: EGR1}
+- field: measure
+  stated: MT-CO1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MT-CO1}
+- field: measure
+  stated: OPA1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: OPA1}
+- field: measure
+  stated: DRP1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: DRP1}
+- field: measure
+  stated: HEY1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HEY1}
+- field: measure
+  stated: HEY2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HEY2}
+- field: measure
+  stated: HIF1α expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HIF1α}
+- field: measure
+  stated: EGLN1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: EGLN1}
+- field: measure
+  stated: EGLN2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: EGLN2}
+- field: measure
+  stated: mitochondria network aspect ratio
+  terms: [measure:mitochondrial_network_aspect_ratio]
+- field: measure
+  stated: mitochondria content
+  terms: [measure:mitochondrial_area_fraction]
+  qualifiers: {reference_area: total cell area}
+  note: Defined as the percentage of mitochondrial area out of total cell area; no synonym, "mitochondria content" also names DNA- or dye-based content.
+- field: measure
+  stated: percentage of MLC2A+/MLC2V+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2A+/MLC2V+}
+- field: measure
+  stated: percentage of MLC2V+/MLC2A- cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2V+/MLC2A-}
+- field: measure
+  stated: percentage of MLC2V-/MLC2A+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2V-/MLC2A+}
+- field: measure
+  stated: MLC2A/MLC2V intensity ratio
+  terms: [measure:protein_fluorescence_intensity_ratio]
+  qualifiers: {protein: MLC2A/MLC2V, region: MLC2A+/MLC2V+ cells}
+- field: measure
+  stated: BPM index
+  terms: [measure:contraction_frequency]
+  qualifiers: {expressed_as: normalised, normalised_to: d0}
+  note: Fig. 7C axis "BPM Index [relative to d0]".
+- field: measure
+  stated: gradient of contraction vectors
+  terms: [measure:contraction_vector_gradient]
+- field: measure
+  stated: vorticity of contraction vectors
+  terms: [measure:contraction_vector_vorticity]

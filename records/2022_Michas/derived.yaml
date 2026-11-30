@@ -1,0 +1,1145 @@
+record: 2022_Michas
+formula_library_version: 99
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  ST1_stiffness.k_thin_50:
+    item: ST1_stiffness
+    group: thin
+    formula: k = dF/dx
+    anchor:
+      quote: The stiffness was calculated as the derivative of the force-displacement curve
+      where: Methods, Scaffold mechanical characterization
+    no_formula: the local slope (derivative) of a measured curve, not closed-form algebra; the Fig. 1K curves are not read
+      (no points)
+    inputs:
+      dF:
+        item: F1IK_curves
+        kind: per sample
+        note: force increment along the force-displacement curve of each of the n = 3 scaffolds (curves not read)
+      dx:
+        not_stated: true
+        kind: per sample
+        note: displacement increment at 50 µm ('We used data at 50-µm displacement'); the step or fit used for the derivative
+          is not stated
+    output: ST1_stiffness.values.stiff_thin_50_mean_table
+    aggregation: mean of per-sample
+  ST1_stiffness.k_thick_50:
+    item: ST1_stiffness
+    group: thick
+    formula: k = dF/dx
+    anchor:
+      quote: The stiffness was calculated as the derivative of the force-displacement curve
+      where: Methods, Scaffold mechanical characterization
+    no_formula: the local slope (derivative) of a measured curve, not closed-form algebra; the Fig. 1K curves are not read
+      (no points)
+    inputs:
+      dF:
+        item: F1IK_curves
+        kind: per sample
+        note: force increment along the force-displacement curve of each of the n = 3 scaffolds (curves not read)
+      dx:
+        not_stated: true
+        kind: per sample
+        note: displacement increment at 50 µm ('We used data at 50-µm displacement'); the step or fit used for the derivative
+          is not stated
+    output: ST1_stiffness.values.stiff_thick_50_mean_table
+    aggregation: mean of per-sample
+  ST1_stiffness.k_thin_150:
+    item: ST1_stiffness
+    group: thin
+    formula: k = dF/dx
+    anchor:
+      quote: The stiffness was calculated as the derivative of the force-displacement curve
+      where: Methods, Scaffold mechanical characterization
+    no_formula: the local slope (derivative) of a measured curve, not closed-form algebra; the Fig. 1K curves are not read
+      (no points)
+    inputs:
+      dF:
+        item: F1IK_curves
+        kind: per sample
+        note: force increment along the force-displacement curve of each of the n = 3 scaffolds (curves not read)
+      dx:
+        not_stated: true
+        kind: per sample
+        note: 'displacement increment at the 150-µm peak displacement (Fig. S4 legend: ''calculated at 50μm and 150μm compression'');
+          the step or fit used for the derivative is not stated'
+    output: ST1_stiffness.values.stiff_thin_150_mean_table
+    aggregation: mean of per-sample
+  ST1_stiffness.k_thick_150:
+    item: ST1_stiffness
+    group: thick
+    formula: k = dF/dx
+    anchor:
+      quote: The stiffness was calculated as the derivative of the force-displacement curve
+      where: Methods, Scaffold mechanical characterization
+    no_formula: the local slope (derivative) of a measured curve, not closed-form algebra; the Fig. 1K curves are not read
+      (no points)
+    inputs:
+      dF:
+        item: F1IK_curves
+        kind: per sample
+        note: force increment along the force-displacement curve of each of the n = 3 scaffolds (curves not read)
+      dx:
+        not_stated: true
+        kind: per sample
+        note: 'displacement increment at the 150-µm peak displacement (Fig. S4 legend: ''calculated at 50μm and 150μm compression'');
+          the step or fit used for the derivative is not stated'
+    output: ST1_stiffness.values.stiff_thick_150_mean_table
+    aggregation: mean of per-sample
+  F2_ef.ef:
+    item: F2_ef
+    group: chamber
+    formula: EF = SV/EDV
+    anchor:
+      quote: stroke volume of ~65 nl, and ~9.6% ejection fraction
+      where: Results, Fig. 2
+    library:
+      formula: ratio_def
+      vars:
+        r: EF
+        a: SV
+        b: EDV
+    inputs:
+      SV:
+        value: F2_sv.values.sv_text
+        kind: constant
+        note: the same representative device's stroke volume
+      EDV:
+        not_stated: true
+        kind: constant
+        note: the chamber's end-diastolic volume is not printed
+    output: F2_ef.values.ef_text
+    note: '''Ejection fraction'' names its formula (stroke volume / end-diastolic volume); EDV is not printed, so the value
+      cannot be rebuilt.'
+  F3NQ_ef.ef:
+    item: F3NQ_ef
+    group: chamber_valves
+    formula: EF = V/EDV
+    anchor:
+      quote: net volume displacement (~4.14% ejection fraction) from the supply well to the output well
+      where: Results, Fig. 3
+    library:
+      formula: ratio_def
+      vars:
+        r: EF
+        a: V
+        b: EDV
+    inputs:
+      V:
+        not_stated: true
+        kind: constant
+        note: net volume displaced per beat from the supply to the output well; not printed
+      EDV:
+        not_stated: true
+        kind: constant
+    output: F3NQ_ef.values.ef_text
+  F4EG_ef.ef:
+    item: F4EG_ef
+    group: loaded
+    formula: EF = SV/EDV
+    anchor:
+      quote: ~4.06% ejection fraction
+      where: Results, Fig. 4
+    library:
+      formula: ratio_def
+      vars:
+        r: EF
+        a: SV
+        b: EDV
+    inputs:
+      SV:
+        not_stated: true
+        kind: constant
+        note: this device's stroke volume is not printed (Table S2 gives only the interdevice mean)
+      EDV:
+        not_stated: true
+        kind: constant
+    output: F4EG_ef.values.ef_text
+  S13_ef.ef_ch1:
+    item: S13_ef
+    group: loaded
+    formula: EF = SV/EDV
+    anchor:
+      quote: The average ejection fractions are (Chamber 1) 4.06%
+      where: Fig. S13 legend
+      file: sciadv.abm3791_sm.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: EF
+        a: SV
+        b: EDV
+    inputs:
+      SV:
+        not_stated: true
+        kind: per sample
+        note: per-cycle stroke volumes of chamber 1 are not printed
+      EDV:
+        not_stated: true
+        kind: constant
+    output: S13_ef.values.ef_ch1_legend
+    aggregation: not stated
+  S13_ef.ef_ch2:
+    item: S13_ef
+    group: loaded
+    formula: EF = SV/EDV
+    anchor:
+      quote: The average ejection fractions are (Chamber 1) 4.06%
+      where: Fig. S13 legend
+      file: sciadv.abm3791_sm.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: EF
+        a: SV
+        b: EDV
+    inputs:
+      SV:
+        not_stated: true
+        kind: per sample
+      EDV:
+        not_stated: true
+        kind: constant
+    output: S13_ef.values.ef_ch2_legend
+    aggregation: not stated
+  S13_ef.ef_ch3:
+    item: S13_ef
+    group: loaded
+    formula: EF = SV/EDV
+    anchor:
+      quote: The average ejection fractions are (Chamber 1) 4.06%
+      where: Fig. S13 legend
+      file: sciadv.abm3791_sm.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: EF
+        a: SV
+        b: EDV
+    inputs:
+      SV:
+        not_stated: true
+        kind: per sample
+      EDV:
+        not_stated: true
+        kind: constant
+    output: S13_ef.values.ef_ch3_legend
+    aggregation: not stated
+  F3M_rect.rect:
+    item: F3M_rect
+    group: f1
+    formula: rr = (Vo - Vc)/Vo
+    anchor:
+      quote: rectification ratio was defined as (Vopen − Vclosed)/Vopen
+      where: Methods, Valve characterization
+    library:
+      formula: relative_decrease
+      vars:
+        s: rr
+        x0: Vo
+        x: Vc
+    inputs:
+      Vo:
+        not_stated: true
+        kind: per sample
+        note: volume crossing the valve in the positive phase of each pulse cycle
+      Vc:
+        not_stated: true
+        kind: per sample
+        note: volume regurgitating in the negative phase of each pulse cycle
+    output: F3M_rect.values.rect_text
+    aggregation: mean of per-sample
+    note: '''The reported rectification ratio was the average across all the cycles'' (n = 7 at 1 Hz).'
+  F3K_resistance.ratio:
+    item: F3K_resistance
+    formula: r = Rc/Ro
+    anchor:
+      quote: the valve’s microfluidic resistance increased by two orders of magnitude
+      where: Results, Fig. 3
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: Rc
+        b: Ro
+    inputs:
+      Rc:
+        not_stated: true
+        kind: constant
+        note: closed-state resistance; how it was obtained from the flow-pressure points is not stated
+      Ro:
+        not_stated: true
+        kind: constant
+    output: F3K_resistance.values.ratio_text
+    alternatives:
+    - label: equal pressure
+      formula: r = Qo/Qc
+      note: at one pressure step, Rc/Ro = Qo/Qc with Qo, Qc the readings f3k_flow/Forward flow and f3k_flow/Reverse flow at
+        the same x (e.g. ~76 at 10 Pa, ~83 at 20 Pa); the pressure the paper compares at is not stated
+    note: The printed output is 'two' orders of magnitude, not a single number code can judge.
+  F3L_open.p:
+    item: F3L_open
+    group: valve
+    formula: p = Q*R
+    anchor:
+      quote: averaged across n = 5 flow cycles and multiplied with the theoretical hydraulic resistance of the hollow microfluidic
+        channel
+      where: Methods, Valve characterization
+    library:
+      formula: hydraulic_resistance_def
+      vars:
+        dp: p
+        Q: Q
+        R: R
+    inputs:
+      Q:
+        not_stated: true
+        kind: per sample
+        note: flow rate in the empty parallel channel at the transition time lag, per flow cycle; not printed
+      R:
+        not_stated: true
+        kind: constant
+        note: theoretical hydraulic resistance of the empty 400-µm-diameter, 5-mm-long channel; its value and formula are
+          not printed
+    output: F3L_open.values.open_text
+    aggregation: of means
+    note: The flow rate is averaged over the cycles first, then multiplied by R (one constant), so mean of per-sample and
+      of means agree.
+  F3L_close.p:
+    item: F3L_close
+    group: valve
+    formula: p = Q*R
+    anchor:
+      quote: averaged across n = 5 flow cycles and multiplied with the theoretical hydraulic resistance of the hollow microfluidic
+        channel
+      where: Methods, Valve characterization
+    library:
+      formula: hydraulic_resistance_def
+      vars:
+        dp: p
+        Q: Q
+        R: R
+    inputs:
+      Q:
+        not_stated: true
+        kind: per sample
+      R:
+        not_stated: true
+        kind: constant
+        note: theoretical hydraulic resistance of the empty 400-µm-diameter, 5-mm-long channel; not printed
+    output: F3L_close.values.close_text
+    aggregation: of means
+  F4C_afterload.p_c90:
+    item: F4C_afterload
+    group: c90
+    formula: p = Q*R
+    anchor:
+      quote: the afterload pressure was calculated as the product of the flow rate and the channel resistance
+      where: Methods, Pressure calculation
+    library:
+      formula: hydraulic_resistance_def
+      vars:
+        dp: p
+        Q: Q
+        R: R
+    inputs:
+      Q:
+        not_stated: true
+        kind: per sample
+        note: flow rate in the constrictor channel of each of the n = 4 devices; not printed
+      R:
+        not_stated: true
+        kind: constant
+        note: resistance of the 90-µm constrictor channel from an FEM simulation; not printed
+    output: F4C_afterload.values.c90_text
+    aggregation: mean of per-sample
+  F4C_afterload.p_c70:
+    item: F4C_afterload
+    group: c70
+    formula: p = Q*R
+    anchor:
+      quote: the afterload pressure was calculated as the product of the flow rate and the channel resistance
+      where: Methods, Pressure calculation
+    library:
+      formula: hydraulic_resistance_def
+      vars:
+        dp: p
+        Q: Q
+        R: R
+    inputs:
+      Q:
+        not_stated: true
+        kind: per sample
+      R:
+        not_stated: true
+        kind: constant
+        note: resistance of the 70-µm constrictor channel from an FEM simulation; not printed
+    output: F4C_afterload.values.c70_text
+    aggregation: mean of per-sample
+  S11_output.base_ch1:
+    item: S11_output
+    group: f0p6_start
+    formula: Q = 60*V*f
+    anchor:
+      quote: using the formula 60 × (ejection volume) × (frequency)
+      where: Methods, Frequency sweep
+    no_formula: no library entry for an ejection volume projected to 60 s; the stated 60 converts per second to per minute,
+      and code reads µL and µl/min as printed
+    inputs:
+      V:
+        value: S11_sv.values.base_ch1_legend
+        kind: constant
+      f:
+        printed: '0.6'
+        unit: Hz
+        anchor:
+          quote: starting with the 0.6-Hz frequency
+          where: Methods, Frequency sweep
+        kind: constant
+    output: S11_output.values.base_ch1_legend
+  S11_output.base_ch2:
+    item: S11_output
+    group: f0p6_start
+    formula: Q = 60*V*f
+    anchor:
+      quote: using the formula 60 × (ejection volume) × (frequency)
+      where: Methods, Frequency sweep
+    no_formula: no library entry for an ejection volume projected to 60 s; the stated 60 converts per second to per minute,
+      and code reads µL and µl/min as printed
+    inputs:
+      V:
+        value: S11_sv.values.base_ch2_legend
+        kind: constant
+      f:
+        printed: '0.6'
+        unit: Hz
+        anchor:
+          quote: starting with the 0.6-Hz frequency
+          where: Methods, Frequency sweep
+        kind: constant
+    output: S11_output.values.base_ch2_legend
+  S11_output.base_ch3:
+    item: S11_output
+    group: f0p6_start
+    formula: Q = 60*V*f
+    anchor:
+      quote: using the formula 60 × (ejection volume) × (frequency)
+      where: Methods, Frequency sweep
+    no_formula: no library entry for an ejection volume projected to 60 s; the stated 60 converts per second to per minute,
+      and code reads µL and µl/min as printed
+    inputs:
+      V:
+        value: S11_sv.values.base_ch3_legend
+        kind: constant
+      f:
+        printed: '0.6'
+        unit: Hz
+        anchor:
+          quote: starting with the 0.6-Hz frequency
+          where: Methods, Frequency sweep
+        kind: constant
+    output: S11_output.values.base_ch3_legend
+  ST1_load.cv_load_thin_50_table:
+    item: ST1_load
+    group: thin
+    formula: cv = sd/m
+    anchor: &id001
+      quote: the percentage over each bar denotes its coefficient of variation
+      where: Fig. S4 legend
+      file: sciadv.abm3791_sm.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_load.values.load_thin_50_sd_table
+        kind: constant
+      m:
+        value: ST1_load.values.load_thin_50_mean_table
+        kind: constant
+    output: ST1_load.values.load_thin_50_cv_table
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_load.cv_load_thin_50_fig:
+    item: ST1_load
+    group: thin
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_load.values.load_thin_50_sd_table
+        kind: constant
+      m:
+        value: ST1_load.values.load_thin_50_mean_table
+        kind: constant
+    output: ST1_load.values.load_thin_50_cv_fig
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_load.cv_load_thick_50_table:
+    item: ST1_load
+    group: thick
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_load.values.load_thick_50_sd_table
+        kind: constant
+      m:
+        value: ST1_load.values.load_thick_50_mean_table
+        kind: constant
+    output: ST1_load.values.load_thick_50_cv_table
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_load.cv_load_thick_50_fig:
+    item: ST1_load
+    group: thick
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_load.values.load_thick_50_sd_table
+        kind: constant
+      m:
+        value: ST1_load.values.load_thick_50_mean_table
+        kind: constant
+    output: ST1_load.values.load_thick_50_cv_fig
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_load.cv_load_thin_150_table:
+    item: ST1_load
+    group: thin
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_load.values.load_thin_150_sd_table
+        kind: constant
+      m:
+        value: ST1_load.values.load_thin_150_mean_table
+        kind: constant
+    output: ST1_load.values.load_thin_150_cv_table
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_load.cv_load_thin_150_fig:
+    item: ST1_load
+    group: thin
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_load.values.load_thin_150_sd_table
+        kind: constant
+      m:
+        value: ST1_load.values.load_thin_150_mean_table
+        kind: constant
+    output: ST1_load.values.load_thin_150_cv_fig
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_load.cv_load_thick_150_table:
+    item: ST1_load
+    group: thick
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_load.values.load_thick_150_sd_table
+        kind: constant
+      m:
+        value: ST1_load.values.load_thick_150_mean_table
+        kind: constant
+    output: ST1_load.values.load_thick_150_cv_table
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_load.cv_load_thick_150_fig:
+    item: ST1_load
+    group: thick
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_load.values.load_thick_150_sd_table
+        kind: constant
+      m:
+        value: ST1_load.values.load_thick_150_mean_table
+        kind: constant
+    output: ST1_load.values.load_thick_150_cv_fig
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_stiffness.cv_stiff_thin_50_table:
+    item: ST1_stiffness
+    group: thin
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_stiffness.values.stiff_thin_50_sd_table
+        kind: constant
+      m:
+        value: ST1_stiffness.values.stiff_thin_50_mean_table
+        kind: constant
+    output: ST1_stiffness.values.stiff_thin_50_cv_table
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_stiffness.cv_stiff_thin_50_fig:
+    item: ST1_stiffness
+    group: thin
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_stiffness.values.stiff_thin_50_sd_table
+        kind: constant
+      m:
+        value: ST1_stiffness.values.stiff_thin_50_mean_table
+        kind: constant
+    output: ST1_stiffness.values.stiff_thin_50_cv_fig
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_stiffness.cv_stiff_thick_50_table:
+    item: ST1_stiffness
+    group: thick
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_stiffness.values.stiff_thick_50_sd_table
+        kind: constant
+      m:
+        value: ST1_stiffness.values.stiff_thick_50_mean_table
+        kind: constant
+    output: ST1_stiffness.values.stiff_thick_50_cv_table
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_stiffness.cv_stiff_thick_50_fig:
+    item: ST1_stiffness
+    group: thick
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_stiffness.values.stiff_thick_50_sd_table
+        kind: constant
+      m:
+        value: ST1_stiffness.values.stiff_thick_50_mean_table
+        kind: constant
+    output: ST1_stiffness.values.stiff_thick_50_cv_fig
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_stiffness.cv_stiff_thin_150_table:
+    item: ST1_stiffness
+    group: thin
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_stiffness.values.stiff_thin_150_sd_table
+        kind: constant
+      m:
+        value: ST1_stiffness.values.stiff_thin_150_mean_table
+        kind: constant
+    output: ST1_stiffness.values.stiff_thin_150_cv_table
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_stiffness.cv_stiff_thin_150_fig:
+    item: ST1_stiffness
+    group: thin
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_stiffness.values.stiff_thin_150_sd_table
+        kind: constant
+      m:
+        value: ST1_stiffness.values.stiff_thin_150_mean_table
+        kind: constant
+    output: ST1_stiffness.values.stiff_thin_150_cv_fig
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_stiffness.cv_stiff_thick_150_table:
+    item: ST1_stiffness
+    group: thick
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_stiffness.values.stiff_thick_150_sd_table
+        kind: constant
+      m:
+        value: ST1_stiffness.values.stiff_thick_150_mean_table
+        kind: constant
+    output: ST1_stiffness.values.stiff_thick_150_cv_table
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST1_stiffness.cv_stiff_thick_150_fig:
+    item: ST1_stiffness
+    group: thick
+    formula: cv = sd/m
+    anchor: *id001
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST1_stiffness.values.stiff_thick_150_sd_table
+        kind: constant
+      m:
+        value: ST1_stiffness.values.stiff_thick_150_mean_table
+        kind: constant
+    output: ST1_stiffness.values.stiff_thick_150_cv_fig
+    note: CV of the n = 3 scaffolds at this displacement, from the mean and SD in the same row of Table S1
+  ST2_ibi.cv_ibi_table:
+    item: ST2_ibi
+    group: loaded
+    formula: cv = sd/m
+    anchor: &id002
+      quote: The percentages over each plot denote the coefficient of variation when the means of the 3 devices are averaged
+      where: Fig. S14 legend
+      file: sciadv.abm3791_sm.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_ibi.values.ibi_sd_table
+        kind: constant
+      m:
+        value: ST2_ibi.values.ibi_mean_table
+        kind: constant
+    output: ST2_ibi.values.ibi_cv_table
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_ibi.cv_ibi_fig:
+    item: ST2_ibi
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_ibi.values.ibi_sd_table
+        kind: constant
+      m:
+        value: ST2_ibi.values.ibi_mean_table
+        kind: constant
+    output: ST2_ibi.values.ibi_cv_fig
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_ej90.cv_ej90_table:
+    item: ST2_ej90
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_ej90.values.ej90_sd_table
+        kind: constant
+      m:
+        value: ST2_ej90.values.ej90_mean_table
+        kind: constant
+    output: ST2_ej90.values.ej90_cv_table
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_ej90.cv_ej90_fig:
+    item: ST2_ej90
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_ej90.values.ej90_sd_table
+        kind: constant
+      m:
+        value: ST2_ej90.values.ej90_mean_table
+        kind: constant
+    output: ST2_ej90.values.ej90_cv_fig
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_ej50.cv_ej50_table:
+    item: ST2_ej50
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_ej50.values.ej50_sd_table
+        kind: constant
+      m:
+        value: ST2_ej50.values.ej50_mean_table
+        kind: constant
+    output: ST2_ej50.values.ej50_cv_table
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_ej50.cv_ej50_fig:
+    item: ST2_ej50
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_ej50.values.ej50_sd_table
+        kind: constant
+      m:
+        value: ST2_ej50.values.ej50_mean_table
+        kind: constant
+    output: ST2_ej50.values.ej50_cv_fig
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_fill90.cv_fill90_table:
+    item: ST2_fill90
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_fill90.values.fill90_sd_table
+        kind: constant
+      m:
+        value: ST2_fill90.values.fill90_mean_table
+        kind: constant
+    output: ST2_fill90.values.fill90_cv_table
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_fill90.cv_fill90_fig:
+    item: ST2_fill90
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_fill90.values.fill90_sd_table
+        kind: constant
+      m:
+        value: ST2_fill90.values.fill90_mean_table
+        kind: constant
+    output: ST2_fill90.values.fill90_cv_fig
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_fill50.cv_fill50_table:
+    item: ST2_fill50
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_fill50.values.fill50_sd_table
+        kind: constant
+      m:
+        value: ST2_fill50.values.fill50_mean_table
+        kind: constant
+    output: ST2_fill50.values.fill50_cv_table
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_fill50.cv_fill50_fig:
+    item: ST2_fill50
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_fill50.values.fill50_sd_table
+        kind: constant
+      m:
+        value: ST2_fill50.values.fill50_mean_table
+        kind: constant
+    output: ST2_fill50.values.fill50_cv_fig
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_sv.cv_sv_table:
+    item: ST2_sv
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_sv.values.sv_sd_table
+        kind: constant
+      m:
+        value: ST2_sv.values.sv_mean_table
+        kind: constant
+    output: ST2_sv.values.sv_cv_table
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_sv.cv_sv_fig:
+    item: ST2_sv
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_sv.values.sv_sd_table
+        kind: constant
+      m:
+        value: ST2_sv.values.sv_mean_table
+        kind: constant
+    output: ST2_sv.values.sv_cv_fig
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_minflow.cv_minflow_table:
+    item: ST2_minflow
+    group: loaded
+    formula: cv = sd/Abs(m)
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_minflow.values.minflow_sd_table
+        kind: constant
+      m:
+        value: ST2_minflow.values.minflow_mean_table
+        kind: constant
+    output: ST2_minflow.values.minflow_cv_table
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+    alternatives:
+    - label: signed mean
+      formula: cv = sd/m
+      note: the mean is negative (-0.113) and the printed CV positive, so the CV is taken over the magnitude of the mean
+  ST2_minflow.cv_minflow_fig:
+    item: ST2_minflow
+    group: loaded
+    formula: cv = sd/Abs(m)
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_minflow.values.minflow_sd_table
+        kind: constant
+      m:
+        value: ST2_minflow.values.minflow_mean_table
+        kind: constant
+    output: ST2_minflow.values.minflow_cv_fig
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+    alternatives:
+    - label: signed mean
+      formula: cv = sd/m
+      note: the mean is negative (-0.113) and the printed CV positive, so the CV is taken over the magnitude of the mean
+  ST2_maxflow.cv_maxflow_table:
+    item: ST2_maxflow
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_maxflow.values.maxflow_sd_table
+        kind: constant
+      m:
+        value: ST2_maxflow.values.maxflow_mean_table
+        kind: constant
+    output: ST2_maxflow.values.maxflow_cv_table
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+  ST2_maxflow.cv_maxflow_fig:
+    item: ST2_maxflow
+    group: loaded
+    formula: cv = sd/m
+    anchor: *id002
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        value: ST2_maxflow.values.maxflow_sd_table
+        kind: constant
+      m:
+        value: ST2_maxflow.values.maxflow_mean_table
+        kind: constant
+    output: ST2_maxflow.values.maxflow_cv_fig
+    note: CV of the n = 3 device means, from the interdevice mean and SD in the same row of Table S2
+assumptions: {}
+bounds:
+- item: F2_ef
+  value: F2_ef.values.ef_text
+  formula: fraction_bounds
+- item: F3NQ_ef
+  value: F3NQ_ef.values.ef_text
+  formula: fraction_bounds
+- item: F4EG_ef
+  value: F4EG_ef.values.ef_text
+  formula: fraction_bounds
+- item: S13_ef
+  value: S13_ef.values.ef_ch1_legend
+  formula: fraction_bounds
+- item: S13_ef
+  value: S13_ef.values.ef_ch2_legend
+  formula: fraction_bounds
+- item: S13_ef
+  value: S13_ef.values.ef_ch3_legend
+  formula: fraction_bounds
+proposals:
+- formula: hydraulic_resistance_def
+  kind: definition
+  statement: The hydraulic resistance of a channel is the pressure drop across it divided by the volumetric flow rate through
+    it, so the pressure drop is the flow rate times the resistance.
+  equations:
+  - dp = R*Q
+  variables:
+    dp: pressure
+    R: pressure*time/volume
+    Q: volume/time
+  does_not_apply: a pressure drop that includes hydrostatic or inertial (unsteady) terms, or a resistance taken for a different
+    channel than the one carrying the flow
+  tests:
+  - given:
+      R: 2.0
+      Q: 3.0
+    expect:
+      dp: 6.0
+  - given:
+      R: 2.0
+      Q: 3.0
+    does_not_apply: a flow rate divided by the resistance (1.5) is not the pressure drop
+  cites:
+    text: H. Bruus, Theoretical Microfluidics (Oxford University Press, 2008), section 4.2, Hydraulic resistance and compliance
+      (Δp = R_hyd Q); also K. W. Oh et al., Design of pressure-driven microfluidic networks using electric circuit analogy,
+      Lab Chip 12, 515 (2012)
+    url: https://doi.org/10.1039/C2LC20799K

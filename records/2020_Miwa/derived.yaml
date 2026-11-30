@@ -1,0 +1,183 @@
+record: 2020_Miwa
+formula_library_version: 79
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---------------------------------------------------------------- F1: cells per spheroid at seeding
+  F1_cellnum_d0.cells_per_spheroid_lo:
+    item: F1_cellnum_d0
+    group: d0
+    formula: "n = N/W"
+    anchor: {quote: "Initial cell number in each spheroid was calculated to be 200e220 cells", where: "Results 3.1"}
+    library: {formula: ratio_def, vars: {r: n, a: N, b: W}}
+    inputs:
+      N:
+        printed: "3 × 10^6"
+        unit: "cells"
+        anchor: {quote: "106 single cell, dissociated hiPSCs (of the 253G1", where: "Results 3.1"}
+        kind: constant
+        note: "cells seeded per 100 mm EZSPHERE dish; printed '3 × 10^6' (the × and superscript are lost in extraction)"
+      W:
+        printed: "14,000"
+        unit: "cells"
+        anchor: {quote: "with approximately 14,000 individual micro-wells", where: "Results 3.1"}
+        kind: constant
+        note: "micro-wells per dish (one spheroid per micro-well), printed as approximately 14,000; unit written as a count"
+    output: F1_cellnum_d0.values.cellnum_lo
+    note: "The text says the number was 'calculated' from the seeding just stated; that it is cells seeded divided by micro-wells per dish is LivingLit's reading of 'cell number in each spheroid'. 3e6/14,000 = 214; the printed range is 200–220."
+  F1_cellnum_d0.cells_per_spheroid_hi:
+    item: F1_cellnum_d0
+    group: d0
+    formula: "n = N/W"
+    anchor: {quote: "Initial cell number in each spheroid was calculated to be 200e220 cells", where: "Results 3.1"}
+    library: {formula: ratio_def, vars: {r: n, a: N, b: W}}
+    inputs:
+      N:
+        printed: "3 × 10^6"
+        unit: "cells"
+        anchor: {quote: "106 single cell, dissociated hiPSCs (of the 253G1", where: "Results 3.1"}
+        kind: constant
+      W:
+        printed: "14,000"
+        unit: "cells"
+        anchor: {quote: "with approximately 14,000 individual micro-wells", where: "Results 3.1"}
+        kind: constant
+    output: F1_cellnum_d0.values.cellnum_hi
+    note: "Upper end of the printed range; same calculation as cells_per_spheroid_lo."
+
+  # ---------------------------------------------------------------- F2C: "11% more" CTNT+ (day 7 reaggregation)
+  F2C_ctnt_re7_ctrl7.ctnt_more:
+    item: F2C_ctnt_re7_ctrl7
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "94.7% of the cells from the reaggregated spheroids were CTNTþ cardiomyocytes, 11% more than in non-reaggregated control spheroids", where: "Results 3.2"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F2C_ctnt_re7_ctrl7.values.ctnt_re7_text, kind: constant}
+      x0: {value: F2C_ctnt_re7_ctrl7.values.ctnt_ctrl7_text, kind: constant}
+    output: F2C_ctnt_re7_ctrl7.values.ctnt_more_text
+    alternatives:
+      - {label: "percentage-point difference", formula: difference_from_reference, note: "d = x - x0 = 10.4 percentage points"}
+    note: "'X% more than' read as a relative change (12.3%); the percentage-point difference (10.4) is the labelled alternative. Neither is 11 at printed precision; the record already labels a suspected error."
+
+  # ---------------------------------------------------------------- S1: "purity improvement of approximately 31%" (201B7)
+  S1_ctnt_201B7.improvement:
+    item: S1_ctnt_201B7
+    formula: "d = (x - x0)/x0"
+    anchor: {quote: "rity improvement of approximately 31% by the result of reaggre", where: "Results 3.2"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: S1_ctnt_201B7.values.ctnt_re, kind: constant}
+      x0: {value: S1_ctnt_201B7.values.ctnt_ctrl, kind: constant}
+    output: S1_ctnt_201B7.values.improvement
+    alternatives:
+      - {label: "percentage-point difference", formula: difference_from_reference, note: "d = x - x0 = 18.9 percentage points"}
+
+  # ---------------------------------------------------------------- qRT-PCR fold differences (bars plotted only; no readings)
+  F3B_myl2_1000_ctrl.fold:
+    item: F3B_myl2_1000_ctrl
+    formula: "r = a/b"
+    anchor: {quote: "approximately 20 and 5 times higher, respectively, than levels in the non-reaggregated controls", where: "Results 3.4"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: "MYL2 relative expression (normalized to GAPDH), 1000 cells/micro-well; plotted in Fig. 3B only, not read"}
+      b: {not_stated: true, kind: not stated, note: "MYL2 relative expression (normalized to GAPDH), control; plotted in Fig. 3B only, not read"}
+    output: F3B_myl2_1000_ctrl.values.ratio
+    note: "How expression was quantified (ΔΔCt or a standard curve) is not stated beyond 'normalized to that of GAPDH'."
+  F3B_myl7_1000_ctrl.fold:
+    item: F3B_myl7_1000_ctrl
+    formula: "r = a/b"
+    anchor: {quote: "approximately 20 and 5 times higher, respectively, than levels in the non-reaggregated controls", where: "Results 3.4"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: "MYL7 relative expression, 1000 cells/micro-well; plotted in Fig. 3B only, not read"}
+      b: {not_stated: true, kind: not stated, note: "MYL7 relative expression, control; plotted in Fig. 3B only, not read"}
+    output: F3B_myl7_1000_ctrl.values.ratio
+  S2_tnnt2_re7_re4.fold:
+    item: S2_tnnt2_re7_re4
+    formula: "r = a/b"
+    anchor: {quote: "were approximately 2e4 times higher in the day 7 reaggregation group than in the day 4 reaggregation group", where: "Results 3.3"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: "TNNT2 relative expression, day 7 reaggregation; S2B Fig. not in the folder"}
+      b: {not_stated: true, kind: not stated, note: "TNNT2 relative expression, day 4 reaggregation; S2B Fig. not in the folder"}
+    note: "No output: the printed 2–4 range spans TNNT2, MYL2 and MYL7 together, so neither end is this gene's ratio."
+  S2_myl2_re7_re4.fold:
+    item: S2_myl2_re7_re4
+    formula: "r = a/b"
+    anchor: {quote: "were approximately 2e4 times higher in the day 7 reaggregation group than in the day 4 reaggregation group", where: "Results 3.3"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: "MYL2 relative expression, day 7 reaggregation; S2B Fig. not in the folder"}
+      b: {not_stated: true, kind: not stated, note: "MYL2 relative expression, day 4 reaggregation; S2B Fig. not in the folder"}
+    note: "No output: the printed 2–4 range spans three genes."
+  S2_myl7_re7_re4.fold:
+    item: S2_myl7_re7_re4
+    formula: "r = a/b"
+    anchor: {quote: "were approximately 2e4 times higher in the day 7 reaggregation group than in the day 4 reaggregation group", where: "Results 3.3"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: "MYL7 relative expression, day 7 reaggregation; S2B Fig. not in the folder"}
+      b: {not_stated: true, kind: not stated, note: "MYL7 relative expression, day 4 reaggregation; S2B Fig. not in the folder"}
+    note: "No output: the printed 2–4 range spans three genes."
+  F4F_wnt5b_re_ctrl.fold:
+    item: F4F_wnt5b_re_ctrl
+    formula: "r = a/b"
+    anchor: {quote: "WNT5B expression levels in reaggregated spheroids were approximately 1.5 times greater than those in non-reaggregated spheroids", where: "Results 3.5"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: "WNT5B relative expression (to day 6), reaggregated; plotted in Fig. 4F only; which days is not stated"}
+      b: {not_stated: true, kind: not stated, note: "WNT5B relative expression (to day 6), non-reaggregated; plotted in Fig. 4F only"}
+    output: F4F_wnt5b_re_ctrl.values.ratio
+
+  # ---------------------------------------------------------------- F4C: "about 2–3 fold growth"
+  F4C_count.growth:
+    item: F4C_count
+    formula: "r = a/b"
+    anchor: {quote: "cell proliferation (about 2e3 fold growth) during the cardiac differentiation process was observed", where: "Discussion"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: not stated, note: "final cell count; which group and day is not stated; Fig. 4C plotted only"}
+      b: {not_stated: true, kind: not stated, note: "initial cell count; which group and day is not stated"}
+    note: "No output: the 2–3 range is not tied to a group or pair (record note), so neither end is one ratio."
+
+assumptions: {}
+
+bounds:
+  - {item: F1_flow_d6_PpKlow, value: F1_flow_d6_PpKlow.values.frac_d6_text, formula: fraction_bounds}
+  - {item: F1_flow_d6_PpKlow, value: F1_flow_d6_PpKlow.values.frac_d6_fig, formula: fraction_bounds}
+  - {item: F1_flow_d6_PmKm, value: F1_flow_d6_PmKm.values.frac_d6_text, formula: fraction_bounds}
+  - {item: F1_flow_d6_PmKm, value: F1_flow_d6_PmKm.values.frac_d6_fig, formula: fraction_bounds}
+  - {item: F1_flow_d6_PmKhigh, value: F1_flow_d6_PmKhigh.values.frac_d6_text, formula: fraction_bounds}
+  - {item: F1_flow_d6_PmKhigh, value: F1_flow_d6_PmKhigh.values.frac_d6_fig, formula: fraction_bounds}
+  - {item: F1_flow_d7_PlowKm, value: F1_flow_d7_PlowKm.values.frac_d7_text, formula: fraction_bounds}
+  - {item: F1_flow_d7_PlowKm, value: F1_flow_d7_PlowKm.values.frac_d7_fig, formula: fraction_bounds}
+  - {item: F1_flow_d7_PmKhigh, value: F1_flow_d7_PmKhigh.values.frac_d7_text, formula: fraction_bounds}
+  - {item: F1_flow_d7_PmKhigh, value: F1_flow_d7_PmKhigh.values.frac_d7_fig, formula: fraction_bounds}
+  - {item: F1_viab_d6, value: F1_viab_d6.values.viab_d6, formula: fraction_bounds}
+  - {item: F1_viab_d7, value: F1_viab_d7.values.viab_d7, formula: fraction_bounds}
+  - {item: F2C_ctnt_re7_ctrl7, value: F2C_ctnt_re7_ctrl7.values.ctnt_re7_text, formula: fraction_bounds}
+  - {item: F2C_ctnt_re7_ctrl7, value: F2C_ctnt_re7_ctrl7.values.ctnt_ctrl7_text, formula: fraction_bounds}
+  - {item: F2C_ctnt_re6_ctrl6, value: F2C_ctnt_re6_ctrl6.values.ctnt_re6_text, formula: fraction_bounds}
+  - {item: F2C_ctnt_re6_ctrl6, value: F2C_ctnt_re6_ctrl6.values.ctnt_re6_fig, formula: fraction_bounds}
+  - {item: F2C_ctnt_re6_ctrl6, value: F2C_ctnt_re6_ctrl6.values.ctnt_ctrl6_text, formula: fraction_bounds}
+  - {item: F2C_ctnt_re6_ctrl6, value: F2C_ctnt_re6_ctrl6.values.ctnt_ctrl6_fig, formula: fraction_bounds}
+  - {item: F2C_iso_ctrl6, value: F2C_iso_ctrl6.values.iso_ctrl6_fig, formula: fraction_bounds}
+  - {item: F2C_iso_ctrl7, value: F2C_iso_ctrl7.values.iso_ctrl7_fig, formula: fraction_bounds}
+  - {item: S1_ctnt_201B7, value: S1_ctnt_201B7.values.ctnt_re, formula: fraction_bounds}
+  - {item: S1_ctnt_201B7, value: S1_ctnt_201B7.values.ctnt_ctrl, formula: fraction_bounds}
+  - {item: F4D_ctnt_ctrl_range, value: F4D_ctnt_ctrl_range.values.range_lo, formula: fraction_bounds}
+  - {item: F4D_ctnt_ctrl_range, value: F4D_ctnt_ctrl_range.values.range_hi, formula: fraction_bounds}
+  - {item: F4D_ctnt_re_range, value: F4D_ctnt_re_range.values.range_lo, formula: fraction_bounds}
+  - {item: F4D_ctnt_re_range, value: F4D_ctnt_re_range.values.range_hi, formula: fraction_bounds}
+  - {item: F2C_ctnt_re7_ctrl7, value: F2C_ctnt_re7_ctrl7.values.ctnt_re7_fig, formula: fraction_bounds}
+  - {item: F2C_ctnt_re7_ctrl7, value: F2C_ctnt_re7_ctrl7.values.ctnt_ctrl7_fig, formula: fraction_bounds}
+  - {item: F4D_ctnt_d8, value: F4D_ctnt_d8.values.ctnt_r8_fig, formula: fraction_bounds}
+  - {item: F4D_ctnt_d8, value: F4D_ctnt_d8.values.ctnt_c8_fig, formula: fraction_bounds}
+  - {item: F4D_ctnt_d10, value: F4D_ctnt_d10.values.ctnt_r10_fig, formula: fraction_bounds}
+  - {item: F4D_ctnt_d10, value: F4D_ctnt_d10.values.ctnt_c10_fig, formula: fraction_bounds}
+  - {item: F4D_ctnt_d12, value: F4D_ctnt_d12.values.ctnt_r12_fig, formula: fraction_bounds}
+  - {item: F4D_ctnt_d12, value: F4D_ctnt_d12.values.ctnt_c12_fig, formula: fraction_bounds}
+  - {item: F4D_ctnt_d14, value: F4D_ctnt_d14.values.ctnt_r14_fig, formula: fraction_bounds}
+  - {item: F4D_ctnt_d14, value: F4D_ctnt_d14.values.ctnt_c14_fig, formula: fraction_bounds}
+
+proposals: []

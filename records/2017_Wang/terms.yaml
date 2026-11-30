@@ -1,0 +1,375 @@
+record: 2017_Wang
+vocabulary_version: 89
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context fields
+- adopt_own:
+    field: cell_line
+    id: cell_line:kb3
+    label: KB3
+    definition: The KB3 hiPSC line, made in-house by the Chen lab (Nanjing).
+    scope: The Chen lab's homemade KB3 line only; not NC5 or any other named line.
+    lookup: Searched Cellosaurus for "KB3"; only unrelated lines (OKB3, KB-3-1, TKB-3) found; the paper calls the line homemade.
+- adopt_own:
+    field: cell_line
+    id: cell_line:nc5
+    label: NC5
+    definition: The NC5 hiPSC line from Help Stem Cell Innovations (catalogue NC2001).
+    scope: The commercial NC5 line (NC2001) only; not KB3 or any other named line.
+    lookup: Searched Cellosaurus for "NC5", "NC-5", "NC2001", "Help Stem Cell" and "Nuwacell"; no hiPSC line found.
+- adopt:
+    field: treatment
+    id: CHEBI:78510
+    label: dorsomorphin
+    lookup: Searched ChEBI for "dorsomorphin"; exact match.
+- add_synonym:
+    id: CL:0002248
+    text: hiPSCs
+    anchor: hiPSCs maintained pluripotency on graphene sheets
+- add_synonym:
+    id: measurement_medium:extracellular_solution
+    text: external bath solution
+    anchor: The external bath solution contained 140 mM NaCl, 5 mM KCl, 1.8 mM CaCl2
+- add_term:
+    field: substrate
+    id: substrate:coverslip_material_not_stated
+    label: coverslip, material not stated
+    parent: null
+    definition: A coverslip that cells sit on, where the source does not say what it is made of.
+    scope: Use when a source names only a coverslip; a coverslip the source calls glass is glass, and a coated or polymer-covered coverslip goes to that material.
+    synonyms:
+    - text: coverslip
+      anchor: transferred onto a coverslip using PMMA-assisted transfer technique
+- add_qualifier:
+    id: substrate:graphene_material
+    name: modification
+    dimension: text
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:charge_carrier_mobility
+    label: charge carrier mobility
+    parent: null
+    dimension: mobility
+    definition: Mobility of charge carriers (qualifier carrier, electron or hole) in a conductive material, from a field-effect transistor transfer curve.
+    scope: A transport property of a material; not its conductivity or resistivity and not a Dirac point voltage.
+    qualifiers:
+      carrier: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:dirac_point_voltage
+    label: Dirac point voltage
+    parent: null
+    dimension: voltage
+    definition: Gate voltage at which a graphene field-effect transistor has its minimum conductance.
+    scope: A gate voltage of a graphene device, a readout of its doping; not a membrane potential and not a carrier mobility.
+    synonyms:
+    - text: Dirac point
+      anchor: The Dirac point locates at ∼18 V
+- add_term:
+    field: measure
+    id: measure:raman_band_position
+    label: Raman band position
+    parent: null
+    dimension: wavenumber
+    definition: Raman shift at which a stated band (qualifier band, such as G or 2D) of a material peaks.
+    scope: Position of one Raman band; not the ratio of two band intensities (Raman D:G ratio).
+    qualifiers:
+      band: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:rod_shaped_cell_fraction
+    label: rod-shaped cell fraction
+    parent: null
+    dimension: dimensionless
+    definition: Share of cells classed as rod-shaped by an aspect-ratio threshold (qualifier threshold).
+    scope: A share of cells above a shape threshold; not the mean aspect ratio itself (cell aspect ratio) and not a qualitative description of shape (cell morphology).
+    qualifiers:
+      threshold: {dimension: text}
+    synonyms:
+    - text: rod-like shape cells
+      anchor: a rod-like shape (rod-like shape cells; ratio
+- add_term:
+    field: measure
+    id: measure:polynucleated_cell_fraction
+    label: bi- or multinucleated cell fraction
+    parent: null
+    dimension: dimensionless
+    definition: Share of cells with more than one nucleus, binucleated and multinucleated cells counted together.
+    scope: Cells with two or more nuclei together; not binucleated cells alone (binucleated cell fraction), not cells with more than two nuclei (multinucleated cell fraction), and not DNA content by flow cytometry (polyploid cell fraction).
+- add_term:
+    field: measure
+    id: measure:polyploid_cell_fraction
+    label: polyploid cell fraction
+    parent: null
+    dimension: dimensionless
+    definition: Share of cells whose DNA content, by a DNA stain in flow cytometry, is at or above a stated ploidy (qualifier threshold, such as 4N).
+    scope: DNA content per cell or event; not a count of nuclei by imaging (bi- or multinucleated cell fraction) and not cell cycle phase fractions.
+    qualifiers:
+      threshold: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:sarcoplasmic_reticulum_density
+    label: sarcoplasmic reticulum density
+    parent: null
+    dimension: number_per_area
+    definition: Number of sarcoplasmic reticulum profiles per area of electron micrograph section.
+    scope: A count of sarcoplasmic reticulum per section area; not qualitative ultrastructure, not T-tubule density and not mitochondrial area.
+- add_term:
+    field: measure
+    id: measure:sequencing_yield
+    label: sequencing yield
+    parent: null
+    dimension: dimensionless
+    definition: Number of bases sequenced per sample.
+    scope: Bases per sample, a sequencing quality figure; not the number of reads (sequencing read count) and not the share of reads mapped (read mapping rate).
+- add_term:
+    field: measure
+    id: measure:read_mapping_rate
+    label: read mapping rate
+    parent: null
+    dimension: dimensionless
+    definition: Share of a sample's sequencing reads that map to the reference genome or transcriptome.
+    scope: A share of reads, a sequencing quality figure; not the number of reads (sequencing read count) and not bases sequenced (sequencing yield).
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:charge_carrier_mobility
+    value: {must_match: [substrate, temperature, measure.carrier], may_vary: []}
+    direction: {must_match: [contrast, measure.carrier], may_vary: []}
+- standing_key:
+    measure: measure:dirac_point_voltage
+    value: {must_match: [substrate, temperature], may_vary: []}
+    direction: {must_match: [contrast], may_vary: []}
+- standing_key:
+    measure: measure:raman_band_position
+    value: {must_match: [substrate, measure.band], may_vary: [cell_types]}
+    direction: {must_match: [contrast, measure.band], may_vary: [cell_types]}
+- standing_key:
+    measure: measure:rod_shaped_cell_fraction
+    value: {must_match: [platform@1, preparation, measure.threshold, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:polynucleated_cell_fraction
+    value: {must_match: [platform@1, preparation, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:polyploid_cell_fraction
+    value: {must_match: [platform@1, preparation, measure.threshold, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:sarcoplasmic_reticulum_density
+    value: {must_match: [platform@1, preparation, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:sequencing_yield
+    value: {must_match: [preparation], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line]}
+- standing_key:
+    measure: measure:read_mapping_rate
+    value: {must_match: [preparation], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: preparation
+  stated: protein extract
+  terms: [preparation:lysate]
+  note: '"Proteins were extracted and analyzed from hiPSC-CMs" (Western blot); the exact words "protein extract" are not printed, so no synonym.'
+- field: pacing
+  stated: current pulse pacing
+  terms: [pacing:current_clamp_stimulation]
+  note: Whole-cell patch clamp in current-clamp mode, "current pulse at 1 Hz steady-state pacing"; the stated words are not printed together, so no synonym.
+- field: measurement_medium
+  stated: standard solution
+  terms: [measurement_medium:extracellular_solution]
+  note: The ICa bath (120 mM choline chloride, 20 mM CsCl, 1.8 mM CaCl2); "standard solution" is too generic for a synonym.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: hole mobility
+  terms: [measure:charge_carrier_mobility]
+  qualifiers: {carrier: hole}
+- field: measure
+  stated: Raman G band position
+  terms: [measure:raman_band_position]
+  qualifiers: {band: G}
+- field: measure
+  stated: Raman 2D band position
+  terms: [measure:raman_band_position]
+  qualifiers: {band: 2D}
+- field: measure
+  stated: cellular and colony size
+  flag: {kind: several measures, note: 'Two measures in one value (cell size and colony size), from SEM images.'}
+- field: measure
+  stated: cTnT+ cells (differentiation efficiency)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: MLC2v+ cells (ventricular-like proportion)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v}
+- field: measure
+  stated: flow cytometry quadrant fractions (representative dot plot)
+  flag: {kind: several measures, note: 'Four populations in one value (Q1–Q4 of cTnT vs MLC2v: cTnT+MLC2v+, cTnT+MLC2v− and the others); each quadrant is its own marker-positive fraction.'}
+- field: measure
+  stated: rod-like cell proportion
+  terms: [measure:rod_shaped_cell_fraction]
+  qualifiers: {threshold: aspect ratio over 1.5}
+- field: measure
+  stated: multinucleated cells
+  terms: [measure:polynucleated_cell_fraction]
+  note: The paper's multinucleation share is read by propidium iodide flow cytometry and set against adult "binucleated or multinucleated" CMs, so it counts cells with more than one nucleus, not only those with more than two.
+- field: measure
+  stated: ≥4N cell fraction (representative histogram)
+  terms: [measure:polyploid_cell_fraction]
+  qualifiers: {threshold: ≥4N}
+- field: measure
+  stated: myofibril density and organization
+  flag: {kind: several measures, note: 'Two measures in one value (myofibril number/density and their spatial organisation), from confocal images.'}
+- field: measure
+  stated: myofibril alignment and density
+  flag: {kind: several measures, note: 'Two measures in one value (myofibril alignment and myofibril density), from TEM images; the finding also names Z-disc formation.'}
+- field: measure
+  stated: MEF2C mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MEF2C}
+- field: measure
+  stated: GATA4 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GATA4}
+- field: measure
+  stated: NKX2.5 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NKX2.5}
+- field: measure
+  stated: ACTC1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACTC1}
+- field: measure
+  stated: TNNT2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT2}
+- field: measure
+  stated: CX43 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CX43}
+- field: measure
+  stated: RyR mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RyR}
+- field: measure
+  stated: SERCA2a mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SERCA2a}
+- field: measure
+  stated: KCNQ1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNQ1}
+- field: measure
+  stated: SCN5A mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN5A}
+- field: measure
+  stated: CACNA1C mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CACNA1C}
+- field: measure
+  stated: BMP4 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: BMP4}
+- field: measure
+  stated: sarcoplasmic reticulum number per area
+  terms: [measure:sarcoplasmic_reticulum_density]
+- field: measure
+  stated: mitochondrial area
+  terms: [measure:mitochondrial_cross_sectional_area]
+  note: Area of single mitochondria on TEM (μm2, median per mitochondrion); no synonym, since "mitochondrial area" elsewhere can mean an area fraction.
+- field: measure
+  stated: cTnI isoform expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: cTnI, expressed_as: normalised, normalised_to: 'cTnC, shown as % of adult'}
+- field: measure
+  stated: ssTnI isoform expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: ssTnI, expressed_as: normalised, normalised_to: 'cTnC, shown as % of control'}
+- field: measure
+  stated: Cx43 immunostaining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: Cx43}
+- field: measure
+  stated: Cx43 protein expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: Cx43, expressed_as: fold, normalised_to: GAPDH}
+- field: measure
+  stated: Ca2+ transient 50% decay time
+  terms: [measure:calcium_transient_decay_time]
+  qualifiers: {level: 50% decay}
+- field: measure
+  stated: APD50
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: APD90
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: ICa peak current density
+  terms: [measure:current_density]
+  qualifiers: {current: ICa}
+- field: measure
+  stated: ICa,L peak current density
+  terms: [measure:current_density]
+  qualifiers: {current: 'ICa,L'}
+- field: measure
+  stated: IK peak current density
+  terms: [measure:current_density]
+  qualifiers: {current: IK}
+- field: measure
+  stated: IKr peak current density
+  terms: [measure:current_density]
+  qualifiers: {current: IKr}
+- field: measure
+  stated: expression of cardiac structure genes (ACTA1, MYH6, MYO18B, SEMA3E)
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'cardiac structure genes (ACTA1, MYH6, MYO18B, SEMA3E)'}
+- field: measure
+  stated: expression of ion channel genes (TRPC5, CAV1, S100A10)
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'ion channel genes (TRPC5, CAV1, S100A10)'}
+- field: measure
+  stated: expression of cardiac transcription factor genes (NKX2.5, ATF3, CSRP3)
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'cardiac transcription factor genes (NKX2.5, ATF3, CSRP3)'}
+- field: measure
+  stated: principal component analysis of all genes
+  terms: [measure:principal_component_score]
+  qualifiers: {gene_set: all genes}
+- field: measure
+  stated: 'gene ontology enrichment: sarcomere organization'
+  terms: [measure:enrichment_p_value]
+  qualifiers: {annotation: 'GO: sarcomere organization'}
+- field: measure
+  stated: 'gene ontology enrichment: FA metabolism'
+  terms: [measure:enrichment_p_value]
+  qualifiers: {annotation: 'GO: FA metabolism'}
+- field: measure
+  stated: 'gene ontology enrichment: calcium ion homeostasis'
+  terms: [measure:enrichment_p_value]
+  qualifiers: {annotation: 'GO: calcium ion homeostasis'}
+- field: measure
+  stated: 'gene ontology enrichment: BMP signaling pathway'
+  terms: [measure:enrichment_p_value]
+  qualifiers: {annotation: 'GO: BMP signaling pathway'}
+- field: measure
+  stated: RNA-seq reads
+  terms: [measure:sequencing_read_count]
+- field: measure
+  stated: RNA-seq yield
+  terms: [measure:sequencing_yield]
+- field: measure
+  stated: RNA-seq mapped rate
+  terms: [measure:read_mapping_rate]
+- field: measure
+  stated: electrical conductivity (I–V curve)
+  terms: [measure:material_conductivity]
+  note: Oxygen-plasma-modified vs unmodified graphene, read from an I–V curve; the method is not part of the measure.

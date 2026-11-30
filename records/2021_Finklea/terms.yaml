@@ -1,0 +1,242 @@
+record: 2021_Finklea
+vocabulary_version: 83
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---- context synonyms
+- add_synonym:
+    id: platform:hydrogel_microsphere
+    text: hydrogel microspheres
+    anchor: we have established a microfluidic system to rapidly encapsulate hiPSCs in hydrogel microspheres
+- add_synonym:
+    id: platform:embryoid_body
+    text: self-aggregated EBs
+    anchor: is significantly higher than self-aggregated EBs using the same protocol
+- add_synonym:
+    id: preparation:intact_tissue
+    text: whole microspheres
+    anchor: CM distribution and morphology in both whole microspheres and sections was observed
+# ---- cell line absent from Cellosaurus
+- adopt_own:
+    field: cell_line
+    id: cell_line:scvi55
+    label: SCVI55
+    definition: The hiPSC line SCVI55 from the Stanford Cardiovascular Institute (Joseph C. Wu), as named by the source.
+    scope: Only the line printed as SCVI55; other Stanford SCVI lines (SCVI20, SCVI-273 and the SCVIi accessions) are separate lines, and no Cellosaurus accession is known for this one.
+    lookup: "Searched the pinned Cellosaurus for SCVI55, SCVI-55, SCVI 55, SCVI-55i, SCVIi055-A and SCVIi005-A; SCVIi055-A (CVCL_C1S2) is SCVI-868 and SCVIi001-A (CVCL_A5FU) is SCVI-550, neither is SCVI55; no accession found."
+    synonyms:
+    - {text: SCVI55, anchor: The hiPSC line SCVI55 was obtained from Joseph C. Wu MD}
+# ---- measure synonyms
+- add_synonym:
+    id: measure:tissue_width
+    text: Microsphere diameter
+    anchor: Microsphere diameter, roundness, and early growth quantification
+- add_synonym:
+    id: measure:cardiomyocyte_yield
+    text: CMs per input hiPSC
+    anchor: 1.4 ± 1.3 CMs per input hiPSC, respectively
+# ---- new measures
+- add_term:
+    field: measure
+    id: measure:construct_outline_roundness
+    label: construct outline roundness index
+    parent: null
+    definition: A 0-to-1 index of how round the outline of a whole construct (microsphere, aggregate, tissue) is in images, 1 for a circle, under the name the source gives it (qualifier index).
+    scope: Roundness or circularity of a whole construct's outline; the outline of single cells is cell circularity index or cell roundness index, and the qualitative shape of a construct is tissue morphology.
+    dimension: dimensionless
+    qualifiers:
+      index: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:fabrication_throughput
+    label: fabrication throughput
+    parent: null
+    definition: Number of items (constructs, encapsulated cells) a fabrication process produces per unit time, the item named in qualifier item.
+    scope: Output rate of a fabrication device or process; not a count of cells in a construct (cell number per construct), not cardiomyocyte yield per input hiPSC, and not a beat rate.
+    dimension: frequency
+    qualifiers:
+      item: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:cell_number_per_batch
+    label: cell number per differentiation batch
+    parent: measure:cell_number
+    definition: Number of cells, or of a stated cell type (qualifier cell_type), obtained from one differentiation batch of many constructs or aggregates.
+    scope: Cells summed over a whole batch; cells in one construct stay on the parent cell number per construct, and output per input hiPSC is cardiomyocyte yield.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:matrix_deposition_histology
+    label: extracellular matrix deposition by histological stain
+    parent: null
+    definition: Qualitative amount or distribution of a stated extracellular matrix component (qualifier component) in tissue sections, seen with a histological stain such as Masson's trichrome.
+    scope: Matrix seen in stained sections; a biochemical assay per tissue mass is extracellular matrix component content, immunostaining of one protein is protein staining, and the overall organisation of a section is histological organisation.
+    dimension: categorical
+    qualifiers:
+      component: {dimension: text}
+# ---- standing keys for the measures this paper adds
+- standing_key:
+    measure: measure:construct_outline_roundness
+    value: {must_match: [platform@1, measure.index, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.index], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:fabrication_throughput
+    value: {must_match: [platform@1, measure.item], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.item], may_vary: [cell_line]}
+- standing_key:
+    measure: measure:cell_number_per_batch
+    value: {must_match: [platform@1, measure.cell_type, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.cell_type], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:matrix_deposition_histology
+    value: {must_match: [platform@1, preparation, measure.component, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.component], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---- context
+- field: cm_medium
+  stated: RPMI/B27
+  terms: [cm_medium:rpmi_1640]
+  split: [{words: B27, field: supplements}]
+  note: RPMI 1640 base medium with B27; B27 is a supplement (supplements:b27), sent back as a split request.
+- field: mechanical_load
+  stated: static suspension
+  terms: [mechanical_load:unloaded, mechanical_load:static_culture]
+  note: free-floating in suspension bears no external load (unloaded); 'static' says no bioreactor or other dynamic stimulus (static culture).
+- field: preparation
+  stated: plated microspheres
+  terms: [preparation:intact_tissue]
+  qualifiers: {mounting: plated on a surface}
+  note: whole engineered microspheres plated for optical mapping ("plated engineered cardiac tissue microspheres").
+# ---- measures
+- field: measure
+  stated: microsphere circularity
+  terms: [measure:construct_outline_roundness]
+  qualifiers: {index: circularity}
+- field: measure
+  stated: microsphere roundness
+  terms: [measure:construct_outline_roundness]
+  qualifiers: {index: roundness}
+  note: the paper names the same quantity roundness (text, Supplementary Table 1) and circularity (Fig. 1 legend); the index qualifier keeps each wording.
+- field: measure
+  stated: relative optical density (XTT)
+  terms: [measure:colorimetric_intensity]
+  qualifiers: {reagent: XTT, expressed_as: normalised}
+- field: measure
+  stated: microsphere size
+  terms: [measure:tissue_projected_area]
+  qualifiers: {expressed_as: fold}
+  note: Fig. 2d plots normalised microsphere area; the text words the same factors as diameter (the reader's suspected error); mapped to the plotted area.
+- field: measure
+  stated: number of cells per encapsulated hiPSC
+  terms: [measure:cell_number]
+  qualifiers: {expressed_as: normalised}
+  note: values carry normalised_to (encapsulated hiPSC on day −3).
+- field: measure
+  stated: DNA content
+  terms: [measure:cell_number]
+  qualifiers: {proxy: DNA content, expressed_as: fold}
+  note: DNA quantified (bisbenzimide) to verify proliferation; values carry normalised_to (day 0).
+- field: measure
+  stated: cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: MF20+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MF20}
+- field: measure
+  stated: TE-7+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TE-7}
+- field: measure
+  stated: PDGFRα+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: PDGFRα}
+- field: measure
+  stated: MYL11+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MYL11}
+- field: measure
+  stated: cTnT+/Ki67+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT+/Ki67+}
+  note: double-positive (proliferating cardiomyocytes) share of all cells.
+- field: measure
+  stated: P4HB+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: P4HB}
+- field: measure
+  stated: total cell number per batch
+  terms: [measure:cell_number_per_batch]
+- field: measure
+  stated: CM number per batch
+  terms: [measure:cell_number_per_batch]
+  qualifiers: {cell_type: cardiomyocyte}
+- field: measure
+  stated: Oct4 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Oct4, expressed_as: fold}
+  note: normalised_to differs by gene (hiPSCs for Oct4, day 10 for the others); left to the values.
+- field: measure
+  stated: MLC2v expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2v, expressed_as: fold}
+- field: measure
+  stated: αMHC expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: αMHC, expressed_as: fold}
+- field: measure
+  stated: βMHC expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: βMHC, expressed_as: fold}
+- field: measure
+  stated: Cx43 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Cx43, expressed_as: fold}
+- field: measure
+  stated: βMHC/αMHC expression ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: βMHC/αMHC}
+- field: measure
+  stated: sarcomere alignment
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: alignment}
+  note: judged from αSA-stained cryosection images; no values.
+- field: measure
+  stated: collagen deposition
+  terms: [measure:matrix_deposition_histology]
+  qualifiers: {component: collagen}
+- field: measure
+  stated: maximum 1:1 capture rate
+  terms: [measure:maximum_capture_rate]
+- field: measure
+  stated: calcium transient duration at 50% repolarization
+  terms: [measure:calcium_transient_duration]
+  qualifiers: {level: 50% repolarization}
+- field: measure
+  stated: calcium transient duration at 80% repolarization
+  terms: [measure:calcium_transient_duration]
+  qualifiers: {level: 80% repolarization}
+- field: measure
+  stated: maximum relaxation velocity
+  terms: [measure:relaxation_velocity]
+  qualifiers: {statistic: maximum}
+- field: measure
+  stated: microsphere production rate
+  terms: [measure:fabrication_throughput]
+  qualifiers: {item: microspheres}
+- field: measure
+  stated: hiPSCs per microsphere
+  terms: [measure:cell_number]
+  qualifiers: {cell_type: hiPSC, stage: at encapsulation}
+- field: measure
+  stated: cell encapsulation rate
+  terms: [measure:fabrication_throughput]
+  qualifiers: {item: encapsulated cells}
+- field: measure
+  stated: fraction of microspheres contracting
+  terms: [measure:beating_construct_fraction]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: duration of spontaneous contraction in culture
+  terms: [measure:longest_culture_duration]
+  note: microspheres kept in culture over 3 years with spontaneous contraction maintained.

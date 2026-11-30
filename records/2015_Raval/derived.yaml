@@ -1,0 +1,235 @@
+record: 2015_Raval
+formula_library_version: 112
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  # ---------------------------------------------------------------- Fig. 2D: GAA activity (nmol 4-MU / mg protein / h)
+  F2D_acid_pompe_vs_control.activity:
+    item: F2D_acid_pompe_vs_control
+    formula: "A = n/(t*P)"
+    anchor: {quote: "Activity is measured as nmol of 4-MU released/mg of protein/h", where: Fig. 2 legend}
+    library: {formula: ratio_to_product, vars: {q: A, m: n, t: t, x: P}}
+    inputs:
+      n: {by_reference: {citation: c21, anchor: {quote: "to release the fluorophore 4-methylumbelliferone (4-MU) as described previously (21)", where: Experimental Procedures}}, kind: per sample, note: nmol of 4-MU released; assay by citation}
+      t: {not_stated: true, kind: not stated, note: incubation time (h) not printed}
+      P: {not_stated: true, kind: per sample, note: mg of protein in the lysate; protein assay not stated}
+    note: Bars only (Fig. 2D), no values printed or read; activity method by citation (21).
+  F2D_neutral.activity:
+    item: F2D_neutral
+    formula: "A = n/(t*P)"
+    anchor: {quote: "Activity is measured as nmol of 4-MU released/mg of protein/h", where: Fig. 2 legend}
+    library: {formula: ratio_to_product, vars: {q: A, m: n, t: t, x: P}}
+    inputs:
+      n: {by_reference: {citation: c21, anchor: {quote: "to release the fluorophore 4-methylumbelliferone (4-MU) as described previously (21)", where: Experimental Procedures}}, kind: per sample, note: nmol of 4-MU released at pH 7; assay by citation}
+      t: {not_stated: true, kind: not stated, note: incubation time (h) not printed}
+      P: {not_stated: true, kind: per sample, note: mg of protein in the lysate; protein assay not stated}
+    note: Bars only (Fig. 2D), no values printed or read.
+  F2D_acid_C1_vs_C2.activity_C1:
+    item: F2D_acid_C1_vs_C2
+    group: C1
+    formula: "A = n/(t*P)"
+    anchor: {quote: "Activity is measured as nmol of 4-MU released/mg of protein/h", where: Fig. 2 legend}
+    library: {formula: ratio_to_product, vars: {q: A, m: n, t: t, x: P}}
+    inputs:
+      n: {by_reference: {citation: c21, anchor: {quote: "to release the fluorophore 4-methylumbelliferone (4-MU) as described previously (21)", where: Experimental Procedures}}, kind: per sample}
+      t: {not_stated: true, kind: not stated}
+      P: {not_stated: true, kind: per sample}
+  F2D_acid_C1_vs_C2.activity_C2:
+    item: F2D_acid_C1_vs_C2
+    group: C2
+    formula: "A = n/(t*P)"
+    anchor: {quote: "Activity is measured as nmol of 4-MU released/mg of protein/h", where: Fig. 2 legend}
+    library: {formula: ratio_to_product, vars: {q: A, m: n, t: t, x: P}}
+    inputs:
+      n: {by_reference: {citation: c21, anchor: {quote: "to release the fluorophore 4-methylumbelliferone (4-MU) as described previously (21)", where: Experimental Procedures}}, kind: per sample}
+      t: {not_stated: true, kind: not stated}
+      P: {not_stated: true, kind: per sample}
+  F2D_acid_C1_vs_C2.ratio:
+    item: F2D_acid_C1_vs_C2
+    formula: "R = A1/A2"
+    anchor: {quote: "The GAA activity of Control 1 was approximately ½ that of Control 2", where: Results}
+    library: {formula: ratio_def, vars: {r: R, a: A1, b: A2}}
+    inputs:
+      A1: {derived: F2D_acid_C1_vs_C2.activity_C1, kind: per sample, note: Control 1 mean activity}
+      A2: {derived: F2D_acid_C1_vs_C2.activity_C2, kind: per sample, note: Control 2 mean activity}
+    output: F2D_acid_C1_vs_C2.values.ratio_C1_C2_text
+    note: A ratio of the two lines' mean activities (bars in Fig. 2D, not read); printed as "approximately ½".
+
+  # ---------------------------------------------------------------- Fig. 5: normalised force and its derivative
+  F5A_unpaced_twitch.normalised_force:
+    item: F5A_unpaced_twitch
+    formula: "y = F/Fmax"
+    anchor: {quote: "force normalized to maximum force (F/Fmax)", where: Fig. 5 legend}
+    library: {formula: ratio_def, vars: {r: y, a: F, b: Fmax}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: force at each time point of the averaged twitch (30 contractions per ECT)}
+      Fmax: {not_stated: true, kind: per sample, note: each ECT's peak twitch force (assumed own peak; not stated)}
+    aggregation: not stated
+    alternatives:
+      - {label: Fmax the ECT's own peak of the averaged twitch, note: curve peaks at 1}
+      - {label: Fmax a group or reference maximum, note: not stated which maximum}
+  F5B_paced_vs_unpaced_twitch.normalised_force:
+    item: F5B_paced_vs_unpaced_twitch
+    formula: "y = F/Fmax"
+    anchor: {quote: "force normalized to maximum force (F/Fmax)", where: Fig. 5 legend}
+    library: {formula: ratio_def, vars: {r: y, a: F, b: Fmax}}
+    inputs:
+      F: {not_stated: true, kind: per sample}
+      Fmax: {not_stated: true, kind: per sample}
+    aggregation: not stated
+  F5C_paced_twitch.normalised_force:
+    item: F5C_paced_twitch
+    formula: "y = F/Fmax"
+    anchor: {quote: "force normalized to maximum force (F/Fmax)", where: Fig. 5 legend}
+    library: {formula: ratio_def, vars: {r: y, a: F, b: Fmax}}
+    inputs:
+      F: {not_stated: true, kind: per sample}
+      Fmax: {not_stated: true, kind: per sample}
+    aggregation: not stated
+  F5D_paced_dFdt.derivative:
+    item: F5D_paced_dFdt
+    formula: "g = (y2 - y1)/dt"
+    anchor: {quote: "first derivative (dF/dt, dt 0.001s) of the F/Fmax versus time curves", where: Fig. 5 legend}
+    library: {formula: difference_over_quantity, vars: {r: g, x1: y2, x2: y1, y: dt}}
+    inputs:
+      y2: {derived: F5C_paced_twitch.normalised_force, kind: per sample, note: F/Fmax at t + dt}
+      y1: {derived: F5C_paced_twitch.normalised_force, kind: per sample, note: F/Fmax at t}
+      dt: {printed: "0.001", unit: s, anchor: {quote: "first derivative (dF/dt, dt 0.001s) of the F/Fmax versus time curves", where: Fig. 5 legend}, kind: constant}
+    alternatives:
+      - {label: forward difference, formula: "g = (y2 - y1)/dt"}
+      - {label: central difference, formula: "g = (y2 - y0)/(2*dt)", note: difference scheme not stated}
+    note: Curves only, no values printed or read.
+
+  # ---------------------------------------------------------------- Table 3: kinetic intervals
+  T3_ttp_unpaced_P1_vs_C1.time_to_peak: &ttp
+    item: T3_ttp_unpaced_P1_vs_C1
+    formula: "ttp = tpk - tst"
+    anchor: {quote: "Time to peak, time from external pacing voltage initiating the contraction to peak force generation", where: Table 3 legend}
+    library: {formula: difference_from_reference, vars: {d: ttp, x: tpk, x0: tst}}
+    inputs:
+      tpk: {not_stated: true, kind: per sample, note: time of peak force}
+      tst: {not_stated: true, kind: per sample, note: time of the external pacing pulse}
+    note: Time stamps not printed; the interval is printed as a group mean ±S.E.
+  T3_ttp_unpaced_P1_vs_C2.time_to_peak: {<<: *ttp, item: T3_ttp_unpaced_P1_vs_C2}
+  T3_ttp_unpaced_P1_vs_P2.time_to_peak: {<<: *ttp, item: T3_ttp_unpaced_P1_vs_P2}
+  T3_ttp_paced_omnibus.time_to_peak: {<<: *ttp, item: T3_ttp_paced_omnibus}
+  T3_ttp_paced_vs_unpaced_C1.time_to_peak: {<<: *ttp, item: T3_ttp_paced_vs_unpaced_C1}
+  T3_ttp_paced_vs_unpaced_C2.time_to_peak: {<<: *ttp, item: T3_ttp_paced_vs_unpaced_C2}
+  T3_ttp_paced_vs_unpaced_P2.time_to_peak: {<<: *ttp, item: T3_ttp_paced_vs_unpaced_P2}
+  T3_t50_unpaced_P1_vs_C1.time_to_50_relaxation: &t50
+    item: T3_t50_unpaced_P1_vs_C1
+    formula: "t50 = th - tpk"
+    anchor: {quote: "Time to 50% force relaxation, time from maximum force to 50% maximum force during relaxation", where: Table 3 legend}
+    library: {formula: difference_from_reference, vars: {d: t50, x: th, x0: tpk}}
+    inputs:
+      th: {not_stated: true, kind: per sample, note: time at which force falls to 50% of maximum}
+      tpk: {not_stated: true, kind: per sample, note: time of maximum force}
+    note: Time stamps not printed; the interval is printed as a group mean ±S.E.
+  T3_t50_unpaced_P1_vs_C2.time_to_50_relaxation: {<<: *t50, item: T3_t50_unpaced_P1_vs_C2}
+  T3_t50_unpaced_P2_vs_C1.time_to_50_relaxation: {<<: *t50, item: T3_t50_unpaced_P2_vs_C1}
+  T3_t50_unpaced_P2_vs_C2.time_to_50_relaxation: {<<: *t50, item: T3_t50_unpaced_P2_vs_C2}
+  T3_t50_unpaced_P1_vs_P2.time_to_50_relaxation: {<<: *t50, item: T3_t50_unpaced_P1_vs_P2}
+  T3_t50_unpaced_C2_vs_C1.time_to_50_relaxation: {<<: *t50, item: T3_t50_unpaced_C2_vs_C1}
+  T3_t50_paced_P1_vs_C1.time_to_50_relaxation: {<<: *t50, item: T3_t50_paced_P1_vs_C1}
+  T3_t50_paced_P1_vs_C2.time_to_50_relaxation: {<<: *t50, item: T3_t50_paced_P1_vs_C2}
+  T3_t50_paced_P2_vs_C1.time_to_50_relaxation: {<<: *t50, item: T3_t50_paced_P2_vs_C1}
+  T3_t50_paced_P2_vs_C2.time_to_50_relaxation: {<<: *t50, item: T3_t50_paced_P2_vs_C2}
+  T3_t50_paced_P1_vs_P2.time_to_50_relaxation: {<<: *t50, item: T3_t50_paced_P1_vs_P2}
+  T3_t50_paced_C2_vs_C1.time_to_50_relaxation: {<<: *t50, item: T3_t50_paced_C2_vs_C1}
+  T3_t50_paced_vs_unpaced_C1.time_to_50_relaxation: {<<: *t50, item: T3_t50_paced_vs_unpaced_C1}
+  T3_t50_paced_vs_unpaced_C2.time_to_50_relaxation: {<<: *t50, item: T3_t50_paced_vs_unpaced_C2}
+
+  # ---------------------------------------------------------------- Fig. 6C: LC3-II/GAPDH, relative to maximum; fold over baseline
+  F6C_timecourse.density_ratio:
+    item: F6C_timecourse
+    formula: "r = L/G"
+    anchor: {quote: "quantification of LC3-II/GADPH density ratios from B relative to the maximum ratio set to 1", where: Fig. 6 legend}
+    library: {formula: ratio_def, vars: {r: r, a: L, b: G}}
+    inputs:
+      L: {not_stated: true, kind: per sample, note: LC3-II band density}
+      G: {not_stated: true, kind: per sample, note: GAPDH band density}
+  F6C_timecourse.relative_to_max:
+    item: F6C_timecourse
+    formula: "y = r/rmax"
+    anchor: {quote: "quantification of LC3-II/GADPH density ratios from B relative to the maximum ratio set to 1", where: Fig. 6 legend}
+    library: {formula: ratio_def, vars: {r: y, a: r, b: rmax}}
+    inputs:
+      r: {derived: F6C_timecourse.density_ratio, kind: per sample}
+      rmax: {not_stated: true, kind: not stated, note: "which maximum (per blot, per line or overall) is not stated"}
+    aggregation: not stated
+    alternatives:
+      - {label: maximum per line (time course of each line peaks at 1)}
+      - {label: maximum per blot}
+      - {label: maximum over all lines}
+    note: Line plot of means ±S.E. only; no values printed or read.
+  F6C_CQ_fold.fold:
+    item: F6C_CQ_fold
+    formula: "f = rCQ/r0"
+    anchor: {quote: "the rise was between 15- and 20-fold above baseline ratios", where: Results}
+    library: {formula: ratio_def, vars: {r: f, a: rCQ, b: r0}}
+    inputs:
+      rCQ: {derived: F6C_timecourse.relative_to_max, kind: per sample, note: "LC3-II/GAPDH after 48 h CQ, per line"}
+      r0: {derived: F6C_timecourse.relative_to_max, kind: per sample, note: "LC3-II/GAPDH at D0 (baseline), per line"}
+    aggregation: not stated
+    note: >-
+      The printed 15 and 20 (fold_low_text, fold_high_text) bound the range over the four lines, so no single output is
+      named; Fig. 6C not read.
+
+  # ---------------------------------------------------------------- Fig. 6E, 9B, 12C: densitometric ratios
+  F6E_p62.density_ratio:
+    item: F6E_p62
+    formula: "r = p/G"
+    anchor: {quote: "quantification of p62 and conjugated ubiquitin (Conj-Ub) to GAPDH density ratios", where: Fig. 6 legend}
+    library: {formula: ratio_def, vars: {r: r, a: p, b: G}}
+    inputs:
+      p: {not_stated: true, kind: per sample, note: p62 band density}
+      G: {not_stated: true, kind: per sample, note: GAPDH band density}
+    aggregation: mean of per-sample
+    note: '"Density ratios were averaged from four independent control (two C1 + two C2) and Pompe (two P1 + two P2) samples".'
+  F6E_conjugated_ubiquitin.density_ratio:
+    item: F6E_conjugated_ubiquitin
+    formula: "r = u/G"
+    anchor: {quote: "quantification of p62 and conjugated ubiquitin (Conj-Ub) to GAPDH density ratios", where: Fig. 6 legend}
+    library: {formula: ratio_def, vars: {r: r, a: u, b: G}}
+    inputs:
+      u: {not_stated: true, kind: per sample, note: conjugated ubiquitin lane density}
+      G: {not_stated: true, kind: per sample, note: GAPDH band density}
+    aggregation: mean of per-sample
+  F9B_WGA_enrichment.lamp2_to_total:
+    item: F9B_WGA_enrichment
+    formula: "r = L/P"
+    anchor: {quote: "amount of LAMP2-to-total protein ratio", where: Results}
+    library: {formula: ratio_def, vars: {r: r, a: L, b: P}}
+    inputs:
+      L: {not_stated: true, kind: per sample, note: LAMP2 amount}
+      P: {not_stated: true, kind: per sample, note: total protein}
+    note: Direction only (WGA-bound vs input); no values printed.
+  F12C_IIH6c4.ratio:
+    item: F12C_IIH6c4
+    formula: "r = a/b"
+    anchor: {quote: "quantification of α/β dystroglycan ratios in A", where: Fig. 12 legend}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: αDG (IIH6c4) band density}
+      b: {not_stated: true, kind: per sample, note: βDG band density}
+    aggregation: not stated
+  F12C_VIA41.ratio:
+    item: F12C_VIA41
+    formula: "r = a/b"
+    anchor: {quote: "quantification of α/β dystroglycan ratios in A", where: Fig. 12 legend}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: αDG (VIA4-1) band density}
+      b: {not_stated: true, kind: per sample, note: βDG band density}
+    aggregation: not stated
+  F12C_laminin.ratio:
+    item: F12C_laminin
+    formula: "r = l/b"
+    anchor: {quote: "laminin binding to βDG ratios in D", where: Fig. 12 legend}
+    library: {formula: ratio_def, vars: {r: r, a: l, b: b}}
+    inputs:
+      l: {not_stated: true, kind: per sample, note: laminin overlay band density}
+      b: {not_stated: true, kind: per sample, note: βDG band density}
+    aggregation: not stated
+assumptions: {}
+bounds: []
+proposals: []

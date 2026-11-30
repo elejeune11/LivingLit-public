@@ -1,0 +1,237 @@
+record: 2021_Tamargo
+vocabulary_version: 90
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---------------------------------------------------------------- context
+- add_term:
+    field: platform
+    id: platform:millipillar
+    label: milliPillar
+    parent: platform:tissue_between_pillars
+    definition: A six-well cast PDMS platform with built-in carbon electrodes in which millimetre-scale cardiac tissues form in a hydrogel between two flexible PDMS pillars whose deflection gives their force.
+    scope: The milliPillar format; the Heart-Dyno insert, the microfabricated tissue gauge and other two-pillar tissues are siblings or stay on the parent.
+    synonyms:
+    - {text: milliPillar, anchor: The milliPillar platform was designed to accommodate six wells}
+- add_qualifier: {id: pacing:electrical_pacing, name: waveform, dimension: text}
+- add_synonym: {id: purification:metabolic_selection, text: starvation medium, anchor: 'On day 10, a starvation medium, RPMI-no glucose'}
+- add_synonym: {id: CL:0000746, field: cell_types, text: iPS-cardiomyocytes, anchor: Quantification of iPS-cardiomyocytes alignment in WTC11-GCaMP6f/NHCF collagen and fibrin tissues}
+- add_term:
+    field: dissociation_reagent
+    id: dissociation_reagent:pancreatin
+    label: pancreatin
+    definition: A mixture of pancreatic digestive enzymes used, often with collagenase, to dissociate tissues or cultures into single cells.
+    scope: Pancreatin as named by the source; not collagenase, trypsin, trypsin-EDTA, TrypLE, Accutase, Accumax, DNase, an EDTA solution or a protease of unstated type.
+    xref: [CHEBI:753089]
+- adopt_own:
+    field: cell_line
+    id: cell_line:bs2
+    label: BS2
+    definition: An hiPSC line obtained from the Stem Cell Core at Columbia University, named BS2 by the source.
+    scope: The Columbia Stem Cell Core line BS2 only; other own lines are other donors or sources, and Cellosaurus lines keep their accessions.
+    lookup: "Searched the pinned Cellosaurus (57.0) for 'BS2' and 'BS2 iPSC': only Bloom syndrome lines (BS2CH, BS2KA, BS2KAF), EBV-BS2 lines and unrelated iPSC lines; no Columbia hiPSC line named BS2."
+- add_synonym: {id: maturation_strategy:intensity_training, text: ramp stimulation, anchor: 'the ramp stimulation protocol has been'}
+- add_synonym: {id: preparation:intact_tissue, text: tissues within the platform, anchor: We also validate the long-term culture of tissues within the platform}
+- add_synonym: {id: preparation:paraffin_section, text: paraffin tissue sections, anchor: 'For paraffin tissue sections, tissues were fixed in 4% paraformaldehyde'}
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:loading_unloading_hysteresis
+    label: loading–unloading hysteresis
+    parent: measure:force_displacement_curve
+    dimension: categorical
+    definition: Whether the loading and unloading branches of a stated specimen's force-displacement curve (qualifier specimen) differ, judged from the curve.
+    scope: The difference between loading and unloading of a calibration structure such as a pillar; not the force-displacement curve or its slope (post spring constant), and not beat-to-beat contraction hysteresis of a tissue.
+- add_term:
+    field: measure
+    id: measure:stimulation_current_density
+    label: stimulation current per electrolyte volume
+    dimension: current_per_volume
+    definition: Electrical current delivered by a stimulator into the culture medium, divided by the volume of the electrolyte.
+    scope: Stimulator current per volume of medium (statistic, such as peak, as a qualifier); not an ionic membrane current per capacitance (current density) and not the injected charge.
+    qualifiers: {statistic: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:injected_stimulation_charge
+    label: injected stimulation charge
+    dimension: charge
+    definition: Electric charge a stimulator injects into the culture medium per stimulation pulse.
+    scope: Charge per pulse, counted per well or per platform (qualifier basis); not the stimulation current and not a membrane charge of cells.
+    qualifiers: {basis: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:injected_charge_density
+    label: injected stimulation charge per electrolyte volume
+    parent: measure:injected_stimulation_charge
+    dimension: charge_per_volume
+    definition: Electric charge a stimulator injects per pulse, divided by the volume of the electrolyte.
+    scope: Injected charge per volume of medium; charge per well or per platform stays on the parent.
+- add_term:
+    field: measure
+    id: measure:calcium_transient_trace
+    label: calcium transient trace
+    dimension: dimensionless
+    definition: The calcium indicator signal of a tissue or cell over time, shown as a curve (a recording or an averaged transient).
+    scope: The waveform of the calcium signal over time; not a single amplitude, rise, decay or width value of the transient, and not a force or stress trace.
+- add_term:
+    field: measure
+    id: measure:post_rest_twitch_stress
+    label: post-rest twitch stress
+    parent: measure:twitch_stress
+    dimension: stress
+    definition: Twitch stress of the first beat when pacing resumes after a rest interval.
+    scope: Absolute stress of the first beat after a pause; not steady-state twitch stress (the parent) and not the post-rest change relative to steady state (post-rest potentiation).
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:loading_unloading_hysteresis
+    value: {must_match: [platform, measure.specimen], may_vary: [day_of_measurement]}
+    direction: {must_match: [contrast, measure.specimen], may_vary: [platform]}
+- standing_key:
+    measure: measure:stimulation_current_density
+    value: {must_match: [platform, pacing, measurement_medium, measure.statistic], may_vary: []}
+    direction: {must_match: [contrast, pacing], may_vary: [platform]}
+- standing_key:
+    measure: measure:injected_stimulation_charge
+    value: {must_match: [platform, pacing, measurement_medium, measure.basis], may_vary: []}
+    direction: {must_match: [contrast, pacing, measure.basis], may_vary: [platform]}
+- standing_key:
+    measure: measure:injected_charge_density
+    value: {must_match: [platform, pacing, measurement_medium], may_vary: []}
+    direction: {must_match: [contrast, pacing], may_vary: [platform]}
+- standing_key:
+    measure: measure:calcium_transient_trace
+    value: {must_match: [platform@1, preparation, pacing, temperature, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:post_rest_twitch_stress
+    value: {must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, mechanical_load, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: pacing
+  stated: biphasic
+  terms: [pacing:electrical_pacing]
+  qualifiers: {waveform: biphasic}
+  note: stimulator waveform applied to an electrolyte-filled platform (Fig. 3C-D); pulse width, voltage and frequency are the group's own qualifiers
+- field: pacing
+  stated: monophasic
+  terms: [pacing:electrical_pacing]
+  qualifiers: {waveform: monophasic}
+  note: stimulator waveform applied to an electrolyte-filled platform (Fig. 3C-D)
+- field: purity_method
+  stated: flow cytometry for cTnT
+  terms: [purity_method:flow_cytometry]
+  qualifiers: {marker: cTnT}
+- field: cm_medium
+  stated: RPMI-B27
+  terms: [cm_medium:rpmi_1640]
+  split: [{words: B27, field: supplements}]
+  note: B27 is a medium supplement (supplements:b27); the supplements field holds only ascorbic acid
+- field: dissociation_reagent
+  stated: collagenase type II + pancreatin
+  terms: [dissociation_reagent:collagenase, dissociation_reagent:pancreatin]
+  qualifiers: {type: II}
+- field: cell_line
+  stated: WTC11-GCaMP6f
+  terms: [CVCL_Y803]
+  no_ontology_term: WTC11-GCaMP6f (WTC-11 with GCaMP6f in one AAVS1 allele, from the Conklin lab, Gladstone) has no Cellosaurus 57.0 entry; CVCL_E6IL (UCSFi001-A-79, WTC11-AAVS1-GCaMP6-C1) is an ISMMS clone of unstated GCaMP6 variant, so not assumed to be the same line
+  note: the reporter is in transgene (GCaMP6f), which agrees
+- field: stromal_cell
+  stated: NHCF
+  terms: [CL:2000066]
+  note: Methods name the cells NHCF-V (Lonza CC-2904), ventricular cardiac fibroblasts; no synonym added because NHCF alone could also name atrial cells
+- field: substrate
+  stated: collagen
+  terms: [substrate:collagen_type_not_stated]
+  note: collagen gel from Advanced Biomatrix (cat. no. 5279); the text never states the collagen type
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: pillar force–displacement relationship
+  terms: [measure:force_displacement_curve]
+  qualifiers: {specimen: PDMS pillar}
+- field: measure
+  stated: pillar hysteresis
+  terms: [measure:loading_unloading_hysteresis]
+  qualifiers: {specimen: PDMS pillar}
+- {field: measure, stated: pillar force–displacement coefficient, terms: [measure:post_spring_constant], note: slope of pillar force against displacement (μN/μm)}
+- field: measure
+  stated: potential across platform and current density
+  flag: {kind: several measures, note: 'one item holds two traces, the voltage across the platform and the stimulation current density (Fig. 3C left and right); write them as two items'}
+- field: measure
+  stated: peak current density
+  terms: [measure:stimulation_current_density]
+  qualifiers: {statistic: peak}
+- {field: measure, stated: injected charge density, terms: [measure:injected_charge_density]}
+- field: measure
+  stated: injected charge per well per pulse
+  terms: [measure:injected_stimulation_charge]
+  qualifiers: {basis: per well per pulse}
+- {field: measure, stated: current density normalised by electrolyte volume, terms: [measure:stimulation_current_density]}
+- {field: measure, stated: tissue remodeling and compaction, terms: [measure:tissue_condensation], note: qualitative compaction of the tissue seen in brightfield images; remodeling here is the compaction itself}
+- field: measure
+  stated: tissue compaction and cardiomyocyte alignment
+  flag: {kind: several measures, note: 'H&E images are read for two things, tissue compaction and cardiomyocyte alignment; write one item per measure'}
+- field: measure
+  stated: troponin-T and vimentin immunostaining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: troponin-T; vimentin}
+  note: one co-stained image set showing where cardiomyocytes and fibroblasts sit
+- field: measure
+  stated: iPS-cardiomyocytes alignment
+  terms: [measure:orientation_distribution]
+  qualifiers: {structure: iPS-cardiomyocytes}
+  note: polar histograms of orientation angle
+- field: measure
+  stated: sarcomeric α-actinin striations
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: α-actinin striations}
+- field: measure
+  stated: MLC2v and MLC2a immunostaining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: MLC2v; MLC2a}
+  note: one co-stained image set for ventricular characterisation
+- {field: measure, stated: force, terms: [measure:force_trace], note: representative force trace (Fig. 5B)}
+- {field: measure, stated: calcium transient, terms: [measure:calcium_transient_trace], note: representative GCaMP6f trace (Fig. 5B)}
+- {field: measure, stated: Tau, terms: [measure:calcium_transient_decay_constant], note: 'calcium transient; defined as the time for the peak to fall to 1/e'}
+- {field: measure, stated: FWHM, terms: [measure:calcium_transient_fwhm]}
+- field: measure
+  stated: Contract 50
+  terms: [measure:calcium_transient_rise_time]
+  qualifiers: {level: Contract 50}
+  note: calcium transient, from 50 % on the rise to peak
+- field: measure
+  stated: Relax 50
+  terms: [measure:calcium_transient_decay_time]
+  qualifiers: {level: Relax 50}
+  note: calcium transient, from peak to 50 % on the decay
+- field: measure
+  stated: FW90M
+  terms: [measure:calcium_transient_duration]
+  qualifiers: {level: FW90M}
+  note: calcium transient width between the two 10 %-of-peak points
+- field: measure
+  stated: Contract 90
+  terms: [measure:calcium_transient_rise_time]
+  qualifiers: {level: Contract 90}
+  note: calcium transient, from 10 % on the rise to peak
+- field: measure
+  stated: Relax 90
+  terms: [measure:calcium_transient_decay_time]
+  qualifiers: {level: Relax 90}
+  note: calcium transient, from peak to 10 % on the decay
+- {field: measure, stated: 1 Hz force generation, terms: [measure:twitch_stress], note: printed in mN/mm2; the 1 Hz is the item's pacing}
+- {field: measure, stated: postrest potentiation force, terms: [measure:post_rest_twitch_stress], note: 'first beat at 1 Hz after 20 s rest, printed in mN/mm2 (absolute, not a ratio)'}
+- field: measure
+  stated: maximum relaxation velocity
+  terms: [measure:relaxation_velocity]
+  qualifiers: {statistic: maximum}
+- field: measure
+  stated: maximum beating frequency
+  terms: [measure:contraction_frequency]
+  qualifiers: {statistic: maximum}
+  note: highest beat rate reached during the stimulation regimen, regardless of stimulation frequency
+- field: measure
+  stated: normalized active force
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: normalised}
+  note: normalisation reference not stated (curves start at 1.0 at 0.5 Hz), so normalised_to is left out
+- {field: measure, stated: force generation, terms: [measure:twitch_stress], note: 'Table S1 column; most rows in mN/mm2, two rows (Mannhardt, Dostanić) print mN with an approximated mN/mm2 in brackets'}

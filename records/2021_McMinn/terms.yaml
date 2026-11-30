@@ -1,0 +1,334 @@
+record: 2021_McMinn
+vocabulary_version: 275
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: CVCL_C437
+    text: IMR90-4
+    anchor: IMR90-4 human iPSCs (WiCell Research Institute
+- add_synonym:
+    id: platform:chip_chamber_culture
+    text: KOALA microchannel
+    anchor: culture in a KOALA microchannel after cell seeding
+- add_synonym:
+    id: measure:adherent_cells_per_area
+    text: number of adhered iPSCs per culture area
+    anchor: Total number of adhered iPSCs per culture area over time in KOALA microchannels versus well plates
+- add_term:
+    field: measure
+    id: measure:adhered_cells_per_compartment
+    label: adhered cell number per culture compartment
+    parent: measure:cell_number
+    definition: Number of cells attached in one culture compartment (a well, microchannel or chamber) at a stated time after seeding.
+    scope: Attached cells counted in one whole culture compartment of any format, to compare attachment or growth between formats or
+      coatings; a count in one well of a multi-well plate without regard to attachment is cell number per well, cells in one colony
+      cell number per colony, and cells summed over a differentiation batch cell number per differentiation batch.
+    dimension: dimensionless
+    synonyms:
+    - text: number of adhered iPSCs
+      anchor: Total number of adhered iPSCs over time in Matrigel or vitronectin-coated KOALA microchannels
+- set_scope:
+    id: measure:cells_per_well
+    scope: Cells in one culture well; cells in one colony is cell number per colony, cells per differentiation batch is cell number
+      per differentiation batch, and attached cells counted per culture compartment to compare formats is adhered cell number per culture
+      compartment.
+- set_scope:
+    id: measure:cells_per_colony
+    scope: Cells in one colony; cells per well is cells per well, cells per differentiation batch is cell number per differentiation
+      batch, and attached cells per culture compartment is adhered cell number per culture compartment.
+- add_term:
+    field: measure
+    id: measure:adhered_cells_per_medium_volume
+    label: adhered cells per medium volume
+    definition: Number of cells attached in a culture compartment divided by the volume of medium that compartment holds.
+    scope: Attached cells in an adherent culture per volume of its medium; cells harvested from a suspension culture per volume is cell
+      yield per culture volume, cells per volume of a cell suspension is cells per volume of a cell suspension, cells per volume of
+      tissue is cells per tissue volume, and attached cells per substrate area is adherent cells per substrate area.
+    dimension: number_per_volume
+    synonyms:
+    - text: number of adhered iPSCs per culture volume
+      anchor: Total number of adhered iPSCs per culture volume over time in KOALA microchannels versus well plates
+- add_term:
+    field: measure
+    id: measure:device_fluid_transfer_fraction
+    label: fraction of fluid transferred between devices
+    definition: Share of the fluid in a donor culture device that a transfer step moves into a receiving device, measured without cells.
+    scope: Cell-free transfer of liquid by a device step, measured with a tracer; the share of cells moved or recovered by a handling
+      step is cell yield after a processing step, and hydraulic properties of a valve are hydraulic resistance of a microfluidic valve.
+    dimension: dimensionless
+- set_scope:
+    id: measure:processing_cell_yield
+    scope: Recovery of input cells through a handling step; not cardiomyocyte yield per input hiPSC from differentiation, not cell viability
+      (share of the recovered cells alive), not recovery after cryopreservation, and not the cell-free share of fluid a device step
+      moves (fraction of fluid transferred between devices).
+- add_term:
+    field: measure
+    id: measure:neural_rosette_formation
+    label: neural rosette formation
+    definition: Whether differentiating neuroepithelial cells form polarized rosette structures, judged in images.
+    scope: Presence of rosette structures in a neural differentiation; the shape of stem-cell colonies is colony morphology, of single
+      cells cell morphology, of a whole construct tissue morphology, and staining of a neural marker panel is neural marker panel staining.
+    dimension: categorical
+    synonyms:
+    - text: rosette structures
+      anchor: the formation of polarized rosette structures that can be visualized by immunofluorescent staining
+- add_term:
+    field: measure
+    id: measure:contracting_region_count
+    label: number of contracting regions observed
+    parent: measure:beating_presence
+    definition: Count of separate instances of contracting cells observed in a culture.
+    scope: A count of contracting spots or instances within cultures, not a share; beating aggregates counted after a differentiation
+      are number of beating aggregates, a share of constructs that beat is fraction of constructs beating, of differentiation runs fraction
+      of differentiations beating, of cells fraction of cells beating, of area fraction of area beating, stopped beating is fraction
+      of constructs that stopped beating, a graded extent is beating uniformity, and an area is contracting area.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:microbial_contamination
+    label: microbial contamination
+    definition: Whether a culture shows contamination by microorganisms over a stated period.
+    scope: Presence of bacterial, fungal or other microbial contamination in a culture; not cell viability, cell death or virus titre
+      (infectious virus titre).
+    dimension: categorical
+    synonyms:
+    - text: microorganism contamination
+      anchor: we noticed no microorganism contamination in either platform over 7 days
+- standing_key:
+    measure: measure:adhered_cells_per_compartment
+    value:
+      must_match:
+      - platform@1
+      - cell_types
+      - hipsc_coating
+      - seeding_density
+      - day_of_measurement
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - cell_types
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:adhered_cells_per_medium_volume
+    value:
+      must_match:
+      - platform@1
+      - cell_types
+      - seeding_density
+      - day_of_measurement
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - cell_types
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:device_fluid_transfer_fraction
+    value:
+      must_match:
+      - platform@1
+      may_vary: []
+    direction:
+      must_match:
+      - contrast
+      - platform@1
+      may_vary: []
+- standing_key:
+    measure: measure:neural_rosette_formation
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - differentiation_factors
+      - cell_types
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:contracting_region_count
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - pacing
+      - differentiation_factors
+      - cell_types
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - pacing
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:microbial_contamination
+    value:
+      must_match:
+      - platform@1
+      - day_of_measurement
+      may_vary:
+      - cell_line
+      - cell_types
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - cell_types
+mappings:
+- field: hipsc_medium
+  stated: mTeSR1 or TeSR-E8
+  flag:
+    kind: alternatives
+    note: The Methods name two hiPSC media ("in mTeSR1 ... or TeSR-E8") without saying which unit used which; re-read per unit or keep
+      as stated alternatives.
+- field: wnt_activation_days
+  stated: overnight
+  flag:
+    kind: not a context
+    note: A duration in words without a number ("differentiated overnight in RPMI1640 ... with CHIR99021"); a quantity field needs a
+      number or a declared state. Re-read; not converted to a number here.
+- field: cm_medium
+  stated: RPMI1640/B27
+  terms:
+  - cm_medium:rpmi_1640
+  split:
+  - words: B27
+    field: supplements
+  note: Basal medium RPMI 1640 (code matches RPMI1640); B27 is a supplement.
+- field: measure
+  stated: percent of Oct4+/SSEA4+ cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: Oct4+/SSEA4+
+- field: measure
+  stated: SSEA4 and OCT4 immunostaining
+  terms:
+  - measure:pluripotency_marker_staining
+  qualifiers:
+    markers: SSEA4, OCT4
+- field: measure
+  stated: POU5F1 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: POU5F1
+    expressed_as: fold
+  note: RT-qPCR by ΔΔCt (fold); the calibrator differs between figures (cryovial comparison in Fig. 3B, change from start of differentiation
+    in Fig. 5), so normalised_to is left to the values.
+- field: measure
+  stated: SOX2 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SOX2
+    expressed_as: fold
+  note: As POU5F1; normalised_to left to the values.
+- field: measure
+  stated: PAX6 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PAX6
+    expressed_as: fold
+- field: measure
+  stated: T gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: T
+    expressed_as: fold
+- field: measure
+  stated: ISL1 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ISL1
+    expressed_as: fold
+- field: measure
+  stated: GATA4 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: GATA4
+    expressed_as: fold
+- field: measure
+  stated: SOX17 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SOX17
+    expressed_as: fold
+- field: measure
+  stated: FOXA2 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: FOXA2
+    expressed_as: fold
+- field: measure
+  stated: percentage of fluid transferred
+  terms:
+  - measure:device_fluid_transfer_fraction
+- field: measure
+  stated: percentage of cells transferred
+  terms:
+  - measure:processing_cell_yield
+  qualifiers:
+    step: pipette-less passaging into a new KOALA microchannel
+- field: measure
+  stated: Pax-6 and N-cadherin immunostaining
+  terms:
+  - measure:neural_marker_panel_staining
+  qualifiers:
+    markers: Pax-6, N-cadherin
+- field: measure
+  stated: Isl1 and cTnT immunostaining
+  terms:
+  - measure:lineage_marker_panel_staining
+  qualifiers:
+    markers: Isl1, cTnT
+    lineage: cardiomyocyte
+  note: A cardiac transcription factor with a sarcomeric protein; the cardiac cytoskeletal panel term is for cytoskeletal and junction
+    markers, so the generic lineage panel is used.
+- field: measure
+  stated: Sox17 and FoxA2 immunostaining
+  terms:
+  - measure:lineage_marker_panel_staining
+  qualifiers:
+    markers: Sox17, FoxA2
+    lineage: definitive endoderm
+- field: measure
+  stated: spontaneous contraction
+  terms:
+  - measure:contracting_region_count
+  note: The value is a count ("two instances of contracting cells").

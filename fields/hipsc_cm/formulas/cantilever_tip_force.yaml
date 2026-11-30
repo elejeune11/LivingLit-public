@@ -1,0 +1,49 @@
+# Written by code from changes.yaml (version 46); never edited.
+formula: cantilever_tip_force
+kind: derived
+statement: The force of a point load on a slender linear elastic cantilever, from the deflection d at the load point a distance
+  L from the fixed end, is F = 3*E*I*d/L^3.
+equations:
+- F = 3*E*I*d/L**3
+variables:
+  F: force
+  E: modulus
+  I: second_moment
+  d: length
+  L: length
+  k: stiffness
+uses:
+- formula: hooke_spring
+  subs:
+    F: F
+    k: k
+    x: d
+- formula: cantilever_tip_stiffness
+  subs:
+    k: k
+    E: E
+    I: I
+    L: L
+does_not_apply: deflection read at a height other than the load point (e.g. the post top above the tissue), a distributed
+  load, large deflections, or a short thick post
+tests:
+- given:
+    E: 1.0
+    I: 1.0
+    d: 1.0
+    L: 1.0
+  expect:
+    F: 3.0
+- given:
+    E: 2.0
+    I: 3.0
+    d: 4.0
+    L: 2.0
+  expect:
+    F: 9.0
+- given:
+    E: 1.0
+    I: 1.0
+    d: 1.0
+    L: 1.0
+  does_not_apply: 'load at mid-length (0.5) with the tip deflection 1 read at L = 1: F = 48/5 = 9.6, not 3'

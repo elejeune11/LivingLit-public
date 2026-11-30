@@ -1,0 +1,51 @@
+# Written by code from changes.yaml (version 97); never edited.
+formula: fixed_beam_central_point_force_circular
+kind: derived
+statement: For a slender elastic fibre of circular diameter D and length L clamped at both ends, a point force at its midpoint
+  that gives a maximal (midpoint) deflection d is F = 3*pi*E*D^4*d/L^3 (F = 192*E*I*d/L^3 with I = pi*D^4/64).
+equations:
+- F = 3*pi*E*D**4*d/L**3
+variables:
+  F: force
+  E: modulus
+  D: length
+  L: length
+  d: length
+  a: length
+assumes:
+- a = L/2
+uses:
+- formula: fixed_beam_point_force_circular
+  subs:
+    F: F
+    E: E
+    D: D
+    a: a
+    L: L
+    d: d
+does_not_apply: a load off the midpoint, ends that are not clamped (a pinned beam gives F = 48*E*I*d/L^3), or a deflection
+  read away from the load point
+tests:
+- given:
+    E: 1.0
+    D: 2.0
+    L: 2.0
+    d: 1.0
+    a: 1.0
+  expect:
+    F: 18.84955592
+- given:
+    E: 2.0
+    D: 1.0
+    L: 1.0
+    d: 3.0
+    a: 0.5
+  expect:
+    F: 56.54866776
+- given:
+    E: 1.0
+    D: 2.0
+    L: 2.0
+    d: 1.0
+    a: 1.0
+  does_not_apply: 'simply supported (pinned) ends: F = 48*E*I*d/L^3 = 4.712, not 18.85'

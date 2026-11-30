@@ -1,0 +1,377 @@
+record: 2016_Weinberger
+formula_library_version: 92
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  # ---------------------------------------------------------------- fig. S1, S2: relative expression
+  S1C_MYH6.expression: &s1c
+    item: S1C_MYH6
+    formula: "r = (t*g0)/(g*t0)"
+    anchor: &s1c_anchor
+      quote: Values were normalized to GUSB and related to undifferentiated hiPSCs (d0). Depicted is the factor of variation in expression
+      where: fig. S1 legend
+      file: suppl_file_8-363ra148_sm.pdf
+    library: {formula: ratio_of_products, vars: {r: r, a1: t, a2: g0, b1: t0, b2: g}}
+    inputs:
+      t: {not_stated: true, kind: per sample, note: target gene after differentiation}
+      g: {not_stated: true, kind: per sample, note: GUSB after differentiation}
+      t0: {not_stated: true, kind: not stated, note: target gene in undifferentiated hiPSCs (d0)}
+      g0: {not_stated: true, kind: not stated, note: GUSB in undifferentiated hiPSCs (d0)}
+    note: The named operations only; whether amounts came from 2^-ddCt is not stated. Bars are plotted, not printed.
+  S1C_MYH7.expression: {<<: *s1c, item: S1C_MYH7}
+  S1C_TNNT.expression: {<<: *s1c, item: S1C_TNNT}
+  S1C_CDH5.expression: {<<: *s1c, item: S1C_CDH5}
+  S1C_PECAM1.expression: {<<: *s1c, item: S1C_PECAM1}
+  S1C_FOXA2.expression: {<<: *s1c, item: S1C_FOXA2}
+  S1C_SOX17.expression: {<<: *s1c, item: S1C_SOX17}
+  S1C_MEOX1.expression: {<<: *s1c, item: S1C_MEOX1}
+  S1C_POSTN.expression: {<<: *s1c, item: S1C_POSTN}
+  S1C_CD45.expression: {<<: *s1c, item: S1C_CD45}
+  S1C_ACTA2.expression: {<<: *s1c, item: S1C_ACTA2}
+  S1C_CNN1.expression: {<<: *s1c, item: S1C_CNN1}
+  S1C_DDR2.expression: {<<: *s1c, item: S1C_DDR2}
+  S1C_VIM.expression: {<<: *s1c, item: S1C_VIM}
+  S1C_NEUROD1.expression: {<<: *s1c, item: S1C_NEUROD1}
+  S1C_SOX1.expression: {<<: *s1c, item: S1C_SOX1}
+  S1C_ATL1.expression: {<<: *s1c, item: S1C_ATL1}
+  S1C_PAX6.expression: {<<: *s1c, item: S1C_PAX6}
+  S1C_stem.expression: {<<: *s1c, item: S1C_stem}
+  S2D_OKT.expression: &s2d
+    <<: *s1c
+    item: S2D_OKT
+    anchor:
+      quote: normalized to GUSB and related to undifferentiated hiPSCs (d0). Depicted is the factor of variation in expression (n=3)
+      where: fig. S2 legend
+      file: suppl_file_8-363ra148_sm.pdf
+  S2D_T.expression: {<<: *s2d, item: S2D_T}
+  S2D_KDR.expression: {<<: *s2d, item: S2D_KDR}
+  S2D_PECAM1.expression: {<<: *s2d, item: S2D_PECAM1}
+  S2D_CDH5.expression: {<<: *s2d, item: S2D_CDH5}
+  # ---------------------------------------------------------------- fractions of cells
+  S1B_sphase.fraction:
+    item: S1B_sphase
+    group: CM
+    formula: "f = a/(a + b)"
+    anchor:
+      quote: 10.7 ± 1.3% of a-actinin–positive cells had gone through S phase
+      where: Results
+    library: {formula: part_of_whole, vars: {f: f, a: a, b: b}}
+    inputs:
+      a: {value: S1B_actpos_edupos.values.actpos_edupos, kind: per sample}
+      b: {value: S1B_actpos_eduneg.values.actpos_eduneg, kind: per sample}
+    output_unit: '%'
+    note: Inputs are the quadrants of the one representative plot, so no output is named; the printed mean is over several.
+  F5D_ki67.fraction: &cells
+    item: F5D_ki67
+    group: graft
+    formula: "f = a/b"
+    anchor:
+      quote: 12.2 ± 7.2% (n = 9 animals) of actin-positive cells were positive for Ki-67
+      where: Results
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: marker-positive cells}
+      b: {not_stated: true, kind: per sample, note: actin-positive cells}
+    output: F5D_ki67.values.ki67
+  F5D_ph3.fraction:
+    <<: *cells
+    item: F5D_ph3
+    anchor:
+      quote: 0.9 ± 0.1% (n = 3 animals) of actin-positive cells were positive for phospho-histone H3
+      where: Results
+    output: F5D_ph3.values.ph3
+  F5D_aurkb.fraction:
+    <<: *cells
+    item: F5D_aurkb
+    anchor:
+      quote: only 0.1 ± 0.2% (n = 9 animals) showed the typical band of Aurora B kinase staining
+      where: Results
+    output: F5D_aurkb.values.aurkb
+    note: The denominator is not printed for this marker; actin-positive cells follows from the sentence before.
+  # ---------------------------------------------------------------- infarct and graft size
+  F2D_infarct_hEHT_cf.infarct_hEHT: &infarct
+    item: F2D_infarct_hEHT_cf
+    group: hEHT
+    formula: "i = l/c"
+    anchor:
+      quote: Infarct size was calculated by dividing the sum of midline infarct lengths by the sum of midline circumferences from all sections
+      where: Materials and Methods
+    library: {formula: ratio_def, vars: {r: i, a: l, b: c}}
+    inputs:
+      l: {not_stated: true, kind: per sample, note: sum of midline infarct lengths}
+      c: {not_stated: true, kind: per sample, note: sum of midline circumferences}
+  F2D_infarct_hEHT_cf.infarct_cellfree: {<<: *infarct, group: cellfree}
+  F2D_infarct_hEET.infarct: {<<: *infarct, item: F2D_infarct_hEET, group: hEET}
+  F2D_infarct_all.pooled_mean:
+    item: F2D_infarct_all
+    formula: "m = (n1*m1 + n2*m2 + n3*m3)/(n1 + n2 + n3)"
+    anchor: {quote: "(mean, 22%, n = 52 animals)", where: Fig. 2 legend}
+    library: {formula: pooled_mean_three_groups, vars: {m: m, n1: n1, n2: n2, n3: n3, m1: m1, m2: m2, m3: m3}}
+    inputs:
+      m1: {reading: F2D_infarct/hEHT, kind: per sample}
+      m2: {reading: F2D_infarct/cellfree, kind: per sample}
+      m3: {reading: F2D_infarct/hEET, kind: per sample}
+      n1: {printed: '26', unit: count, kind: constant, anchor: &nq {quote: "hEHTs, n = 26; cell-free, n = 20; hEETs, n = 6", where: Materials and Methods}}
+      n2: {printed: '20', unit: count, kind: constant, anchor: *nq}
+      n3: {printed: '6', unit: count, kind: constant, anchor: *nq}
+    output: F2D_infarct_all.values.infarct_text
+    aggregation: of means
+    note: The paper says mean over 52 animals; code rebuilds that mean from the three groups (26 + 20 + 6 = 52).
+  F2D_graft.graft:
+    item: F2D_graft
+    group: graft
+    formula: "g = A/S"
+    anchor:
+      quote: amounting to 11.9 ± 23.1% of the scar area (n = 21; Fig. 2, C and D)
+      where: Results
+    library: {formula: ratio_def, vars: {r: g, a: A, b: S}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: graft area}
+      S: {not_stated: true, kind: per sample, note: total scar area}
+    output: F2D_graft.values.graft_text
+  # ---------------------------------------------------------------- electrophysiology
+  F6_total.coupled:
+    item: F6_total
+    group: hEHT
+    formula: "t = a + b"
+    anchor: {quote: "the small number of animals (two of seven) in which we found electrical coupling", where: Discussion}
+    library: {formula: sum_of_parts, vars: {t: t, a: a, b: b}}
+    inputs:
+      a: {value: F6B_coupling.values.coupled, kind: constant}
+      b: {value: F6C_coupling.values.coupled, kind: constant}
+    output: F6_total.values.coupled
+  F6F_cv.cv_hEHT: &cv
+    item: F6F_cv
+    group: hEHT
+    formula: not stated
+    anchor: not stated
+    no_formula: how transmural conduction velocity was computed from the depth line scans is not stated
+  F6F_cv.cv_cellfree: {<<: *cv, group: cellfree}
+  # ---------------------------------------------------------------- fractional area change
+  F7A_d7_basal.fac: &fac
+    item: F7A_d7_basal
+    formula: "FAC = (LVEDA - LVESA)/LVEDA"
+    anchor:
+      quote: FAC (%) was calculated as follows
+      where: Materials and Methods
+    library: {formula: relative_decrease, vars: {s: FAC, x0: LVEDA, x: LVESA}}
+    inputs:
+      LVEDA: {not_stated: true, kind: per sample, note: LV end-diastolic area}
+      LVESA: {not_stated: true, kind: per sample, note: LV end-systolic area}
+    note: Printed as [(LVEDA − LVESA):LVEDA] × 100; the factor 100 is the percent unit. Areas are not reported.
+  F7A_hEHT_d7.fac: {<<: *fac, item: F7A_hEHT_d7}
+  F7A_cf_basal.fac: {<<: *fac, item: F7A_cf_basal}
+  F7A_hEET.fac: {<<: *fac, item: F7A_hEET}
+  F7C_hEHT_d7_basal.fac: {<<: *fac, item: F7C_hEHT_d7_basal}
+  F7C_hEHT_d35_d7.fac: {<<: *fac, item: F7C_hEHT_d35_d7}
+  F7C_cf_d7_basal.fac: {<<: *fac, item: F7C_cf_d7_basal}
+  F7C_cf_d35_basal.fac: {<<: *fac, item: F7C_cf_d35_basal}
+  F7C_hEET_d7_basal.fac: {<<: *fac, item: F7C_hEET_d7_basal}
+  F7C_cf_d35_d7.fac: {<<: *fac, item: F7C_cf_d35_d7}
+  F7C_hEET_d35_d7.fac: {<<: *fac, item: F7C_hEET_d35_d7}
+  F7H_d7_basal.fac: {<<: *fac, item: F7H_d7_basal}
+  F7H_d35.fac: {<<: *fac, item: F7H_d35}
+  F7I_corr.fac: {<<: *fac, item: F7I_corr}
+  ST3_hEHT_basal.fac: {<<: *fac, item: ST3_hEHT_basal}
+  ST3_hEHT_d7.fac: {<<: *fac, item: ST3_hEHT_d7}
+  ST3_hEHT_d35.fac: {<<: *fac, item: ST3_hEHT_d35}
+  ST3_cf_basal.fac: {<<: *fac, item: ST3_cf_basal}
+  ST3_cf_d7.fac: {<<: *fac, item: ST3_cf_d7}
+  ST3_cf_d35.fac: {<<: *fac, item: ST3_cf_d35}
+  ST3_hEET_basal.fac: {<<: *fac, item: ST3_hEET_basal}
+  ST3_hEET_d7.fac: {<<: *fac, item: ST3_hEET_d7}
+  ST3_hEET_d35.fac: {<<: *fac, item: ST3_hEET_d35}
+  F7A_d7_basal.decline:
+    item: F7A_d7_basal
+    formula: "s = (x0 - x)/x0"
+    anchor:
+      quote: There was a 35% decline in fractional area change (FAC) without dilation of the left ventricle 7 days after injury
+      where: Results
+    library: {formula: relative_decrease, vars: {s: s, x0: x0, x: x}}
+    inputs:
+      x0: {not_stated: true, kind: per sample, note: "basal FAC, 72 animals; mean plotted only; per animal in table S3 (three ST3 basal items)"}
+      x: {not_stated: true, kind: per sample, note: "day 7 FAC, 72 animals; mean plotted only; per animal in table S3 (three ST3 d7 items)"}
+    output: F7A_d7_basal.values.decline
+    aggregation: not stated
+    alternatives:
+    - {label: percentage points, formula: "s = x0 - x"}
+  F7C_hEHT_d35_d7.improved:
+    item: F7C_hEHT_d35_d7
+    formula: "d = (x - x0)/x0"
+    anchor:
+      quote: whereas hEHT transplantation improved FAC by 31%
+      where: Results
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {item: ST3_hEHT_d35, kind: per sample}
+      x0: {item: ST3_hEHT_d7, kind: per sample}
+    output: F7C_hEHT_d35_d7.values.improved
+    aggregation: not stated
+    alternatives:
+    - {label: relative to day 35, formula: "d = (x - x0)/x"}
+    - {label: percentage points, formula: "d = x - x0"}
+    - {label: against day 7 of all 72 animals, note: the sentence does not say which day 7 mean}
+    note: Table S3 values are per animal with decimal commas, which code reads without the comma; not rebuilt here.
+  F7D_hEHT_cf.change_hEHT: &change
+    item: F7D_hEHT_cf
+    group: hEHT
+    formula: "d = x - x0"
+    anchor:
+      quote: differed significantly between the hEHT group (+12%, n = 35) and the cell-free control group
+      where: Results
+    library: {formula: difference_from_reference, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {item: ST3_hEHT_d35, kind: per sample}
+      x0: {item: ST3_hEHT_d7, kind: per sample}
+    output: F7D_hEHT_cf.values.hEHT
+    aggregation: mean of per-sample
+    alternatives:
+    - {label: relative to day 7, formula: "d = (x - x0)/x0"}
+    note: Points or relative is not stated. Animals are plotted one by one, hence mean of per-sample. Table S3 as above, not rebuilt.
+  F7D_hEHT_cf.change_cellfree:
+    <<: *change
+    group: cellfree
+    inputs:
+      x: {item: ST3_cf_d35, kind: per sample}
+      x0: {item: ST3_cf_d7, kind: per sample}
+    output: F7D_hEHT_cf.values.cellfree
+  F7D_hEET.change:
+    item: F7D_hEET
+    group: hEET
+    formula: "d = x - x0"
+    anchor: {quote: "Change in FAC, day 35 versus day 7", where: Fig. 7 legend}
+    library: {formula: difference_from_reference, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {item: ST3_hEET_d35, kind: per sample}
+      x0: {item: ST3_hEET_d7, kind: per sample}
+    aggregation: mean of per-sample
+    alternatives:
+    - {label: relative to day 7, formula: "d = (x - x0)/x0"}
+    note: No value printed; the mean is plotted.
+  F7F_hwbw.ratio_hEHT: &hwbw
+    item: F7F_hwbw
+    group: hEHT
+    formula: "r = HW/BW"
+    anchor: {quote: "Heart weight–to–body weight ratio did not differ between the treatment groups", where: Results}
+    library: {formula: ratio_def, vars: {r: r, a: HW, b: BW}}
+    inputs:
+      HW: {not_stated: true, kind: per sample}
+      BW: {not_stated: true, kind: per sample}
+  F7F_hwbw.ratio_cellfree: {<<: *hwbw, group: cellfree}
+  F7F_hwbw.ratio_hEET: {<<: *hwbw, group: hEET}
+  # ---------------------------------------------------------------- Discussion: mortality and engraftment
+  TXT2_injury.mort:
+    item: TXT2_injury
+    group: injury
+    formula: "f = d/N"
+    anchor: {quote: "40%, 101 of 253 guinea pigs", where: Discussion}
+    library: {formula: ratio_def, vars: {r: f, a: d, b: N}}
+    inputs:
+      d: {value: TXT2_injury.values.dead, kind: constant}
+      N: {printed: '253', unit: count, kind: constant, anchor: {quote: "40%, 101 of 253 guinea pigs", where: Discussion}}
+    output: TXT2_injury.values.mort
+  TXT2_survived.alive:
+    item: TXT2_survived
+    group: tx
+    formula: "s = N - d"
+    anchor: {quote: "perioperative mortality (80 of 152). Only 72 animals survived the whole study", where: Discussion}
+    library: {formula: difference_from_reference, vars: {d: s, x: N, x0: d}}
+    inputs:
+      N: {printed: '152', unit: count, kind: constant, anchor: {quote: "perioperative mortality (80 of 152)", where: Discussion}}
+      d: {value: TXT2_tx.values.dead, kind: constant}
+    output: TXT2_survived.values.alive
+    note: The subtraction is not written out; it holds if all deaths after transplantation were perioperative.
+  TXT3_lvshare.share:
+    item: TXT3_lvshare
+    group: graft
+    formula: "s = g*i"
+    anchor:
+      quote: A graft size of 12% of the scar area makes up a calculated 2.6% of LV mass (infarct size, 22% of LV mass)
+      where: Discussion
+    library: {formula: ratio_def, vars: {r: g, a: s, b: i}}
+    inputs:
+      g: {value: F2D_graft.values.graft_legend, kind: constant}
+      i: {value: F2D_infarct_all.values.infarct_legend, kind: constant}
+    output: TXT3_lvshare.values.lvshare
+    note: Mapped as graft share of scar = graft share of LV / scar share of LV. The inputs are an area and a length fraction, used as mass fractions.
+  TXT3_mass.mass:
+    item: TXT3_mass
+    group: graft
+    formula: "m = s*W"
+    anchor: {quote: "At an average LV weight of 1.65 g, 2.6% accounts for 43 mg of new hiPSC-derived human myocardium", where: Discussion}
+    library: {formula: ratio_def, vars: {r: s, a: m, b: W}}
+    inputs:
+      s: {value: TXT3_lvshare.values.lvshare, kind: constant}
+      W: {value: TXT3_lvw.values.lvw, kind: constant}
+    output_unit: g
+    note: Printed as 43 mg. No output is named because code has no mass units and would compare grams with milligrams; rebuilt in g.
+  TXT3_dens.density:
+    item: TXT3_dens
+    group: graft
+    formula: "q = q0*Ca/Ch"
+    anchor: {quote: "From these numbers, we calculated a hiPSC-CM density of 41 million per gram of graft", where: Discussion}
+    library: {formula: product_over_quotient, vars: {q: q, a: q0, b: Ca, c: Ch}}
+    inputs:
+      q0: {printed: '10', unit: million per gram, kind: constant, anchor: {quote: "a CM density of 10 million per gram of LV tissue (27)", where: Discussion}}
+      Ca: {printed: '179', unit: pF, kind: constant, anchor: &pf {quote: "hiPSC-CMs are substantially smaller (44 versus 179 pF)", where: Discussion}}
+      Ch: {printed: '44', unit: pF, kind: constant, anchor: *pf}
+    output: TXT3_dens.values.dens
+    note: The paper names the numbers, not the operation; density scaled inversely with cell capacitance.
+  TXT3_cells.cells:
+    item: TXT3_cells
+    group: graft
+    formula: "N = q*m"
+    anchor: {quote: "41 million per gram of graft or 1.75 million per 43 mg of graft", where: Discussion}
+    library: {formula: ratio_def, vars: {r: q, a: N, b: m}}
+    inputs:
+      q: {value: TXT3_dens.values.dens, kind: constant}
+      m: {derived: TXT3_mass.mass, kind: constant}
+    output: TXT3_cells.values.cells
+    note: The mass is the rebuilt one in g (printed 43 mg), since code does not convert mg to g.
+  TXT3_rate.rate:
+    item: TXT3_rate
+    group: graft
+    formula: "e = N/(k*N1)"
+    anchor: {quote: "representing a net engraftment rate (survival and proliferation) of 18%", where: Discussion}
+    library: {formula: ratio_to_product, vars: {q: e, m: N, t: k, x: N1}}
+    inputs:
+      N: {value: TXT3_cells.values.cells, kind: constant}
+      k: {printed: two, unit: count, kind: constant, anchor: {quote: "two hEHTs, two human endothelial cell patches (hEETs)", where: Results}}
+      N1: {printed: '5', unit: million, kind: constant, note: printed 5x106 (superscript lost in the text layer), anchor: {quote: "5x106 hiPSC-cardiomyocytes", where: Supplementary Methods, file: suppl_file_8-363ra148_sm.pdf}}
+    output: TXT3_rate.values.rate
+    alternatives:
+    - {label: cells of one hEHT, formula: "e = N/N1"}
+    note: The denominator is not stated; taken as the CMs of the two hEHTs sutured onto each heart.
+assumptions: {}
+bounds:
+- {item: S1A_actinin, value: S1A_actinin.values.actinin, formula: fraction_bounds}
+- {item: S1A_tnt, value: S1A_tnt.values.tnt, formula: fraction_bounds}
+- {item: S1A_mlc2a, value: S1A_mlc2a.values.mlc2a, formula: fraction_bounds}
+- {item: S1A_mlc2v, value: S1A_mlc2v.values.mlc2v, formula: fraction_bounds}
+- {item: S1B_sphase, value: S1B_sphase.values.sphase, formula: fraction_bounds}
+- {item: S2C_huvec, value: S2C_huvec.values.gfp, formula: fraction_bounds}
+- {item: S2C_hipsc_ec, value: S2C_hipsc_ec.values.gfp, formula: fraction_bounds}
+- {item: F2D_infarct_all, value: F2D_infarct_all.values.infarct_text, formula: fraction_bounds}
+- {item: F2D_graft, value: F2D_graft.values.graft_text, formula: fraction_bounds}
+- {item: F5D_ki67, value: F5D_ki67.values.ki67, formula: fraction_bounds}
+- {item: F5D_ph3, value: F5D_ph3.values.ph3, formula: fraction_bounds}
+- {item: F5D_aurkb, value: F5D_aurkb.values.aurkb, formula: fraction_bounds}
+- {item: TXT2_injury, value: TXT2_injury.values.mort, formula: fraction_bounds}
+- {item: TXT3_lvshare, value: TXT3_lvshare.values.lvshare, formula: fraction_bounds}
+- {item: TXT3_rate, value: TXT3_rate.values.rate, formula: fraction_bounds}
+proposals:
+- formula: pooled_mean_three_groups
+  kind: derived
+  statement: The mean of three groups pooled is the n-weighted mean of the group means, m = (n1*m1 + n2*m2 + n3*m3)/(n1 + n2 + n3).
+  equations: ["m = (n1*m1 + n2*m2 + n3*m3)/(n1 + n2 + n3)"]
+  variables: {m: D, m1: D, m2: D, m3: D, n: count, n1: count, n2: count, n3: count, S: D, S1: D, S2: D, S3: D}
+  assumes: ["S = S1 + S2 + S3", "n = n1 + n2 + n3"]
+  uses:
+  - {formula: mean_def, subs: {m: m, S: S, n: n}}
+  - {formula: mean_def, subs: {m: m1, S: S1, n: n1}}
+  - {formula: mean_def, subs: {m: m2, S: S2, n: n2}}
+  - {formula: mean_def, subs: {m: m3, S: S3, n: n3}}
+  does_not_apply: groups that share samples, or medians; an unweighted mean of the three group means
+  tests:
+  - {given: {n1: 1, m1: 2, n2: 2, m2: 5, n3: 1, m3: 8}, expect: {m: 5}}
+  - {given: {n1: 2, m1: 1, n2: 1, m2: 4, n3: 1, m3: 6}, expect: {m: 3}}
+  - {given: {n1: 2, m1: 1, n2: 1, m2: 4, n3: 1, m3: 6}, does_not_apply: "unweighted mean of the means: 11/3 = 3.67, not 3"}

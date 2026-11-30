@@ -1,0 +1,288 @@
+record: 2021_Kofron
+vocabulary_version: 216
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context synonyms
+- add_synonym:
+    id: CVCL_RM92
+    text: Gibco human female episomal iPSCs
+    anchor: Cardiomyocytes (CMs) were differentiated from human induced pluripotent stem cells (hiPSCs; Gibco human female episomal iPSCs) in high-density monolayer cultures
+- add_synonym:
+    id: platform:cell_aggregate
+    text: scaffold-free 3D spherical microtissue
+    anchor: Scaffold-free 3D spherical microtissues were generated using non-adhesive agarose gels with cylindrical microwells with hemispherical bottoms to guide self-assembly
+- add_synonym:
+    id: maturation_strategy:electrical_stimulation
+    text: electrical field stimulation
+    anchor: they were cultured in the presence of 1 Hz electrical field stimulation (estim)
+- add_synonym:
+    id: CL:0002548
+    field: stromal_cell
+    text: primary normal adult human cardiac fibroblasts
+    anchor: we used hiPSC-CMs without or with lactate-based purification (hiPSC-CMLP; Fig. 1A) and primary normal adult human cardiac fibroblasts (hCFs)
+- add_synonym:
+    id: CHEBI:201577
+    field: supplements
+    text: P/S
+    anchor: Lactate purified cells were fed with RPMI + B27 + 1% penicillin/streptomycin (P/S)
+# ---------------------------------------------------------------- treatments
+- adopt:
+    field: treatment
+    id: CHEBI:33216
+    label: bisphenol A
+    lookup: "livinglit lookup chebi 'bisphenol A' (exact label match; BPA as printed is bisphenol A, the environmental chemical)"
+    synonyms:
+    - text: BPA
+      anchor: AP changes in response to the environmental chemical BPA
+- add_qualifier: {id: CHEBI:34732, name: concentration, dimension: concentration}
+- add_qualifier: {id: CHEBI:87681, name: concentration, dimension: concentration}
+- add_qualifier: {id: CHEBI:33216, name: concentration, dimension: concentration}
+- add_qualifier: {id: CHEBI:64317, name: concentration, dimension: concentration}
+- add_qualifier: {id: CHEBI:34385, name: concentration, dimension: concentration}
+- add_qualifier: {id: CHEBI:34555, name: concentration, dimension: concentration}
+# ---------------------------------------------------------------- measures
+- add_qualifier:
+    id: measure:between_sample_variability
+    name: replicate_level
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:distribution_normality
+    label: normality of a measure's distribution
+    parent: null
+    definition: Whether the values of a stated measure (qualifier of_measure) across samples follow a normal distribution, by a stated test (qualifier test) or a quantile-quantile plot.
+    scope: The shape of a measure's distribution across samples, tested against normality; not the size of its spread (variability across samples, beat-to-beat variability of a measure) and not the measure itself.
+    dimension: dimensionless
+    qualifiers:
+      of_measure: {dimension: text}
+      test: {dimension: text}
+- standing_key:
+    measure: measure:distribution_normality
+    value:
+      must_match: [platform@1, preparation, pacing, measure.of_measure, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.of_measure]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: hipsc_medium
+  stated: CDM3 medium
+  flag:
+    kind: not a context
+    note: "CDM3 is the medium the cells were differentiated in ('differentiated ... in high-density monolayer cultures using CDM3 medium'), not a medium for undifferentiated hiPSCs; the hiPSC maintenance medium is not stated in Methods. Please re-read hipsc_medium (likely not stated)."
+- field: confluency
+  stated: high-density
+  flag:
+    kind: not a context
+    note: "'high-density monolayer cultures' is a word, not a confluency number or a declared state (confluent/confluence); please re-read confluency (likely not stated) and keep the wording in other_conditions."
+- field: cm_medium
+  stated: RPMI 1640 medium with B27 supplement
+  terms: [cm_medium:rpmi_1640]
+  qualifiers: {formulation: with B27 supplement}
+  note: B27 is already in supplements; per the CDM3 scope note RPMI with B27 stays on RPMI 1640 with a formulation qualifier.
+- field: supplements
+  stated: B27 + 1% P/S + 10% FBS
+  terms: [supplements:b27, CHEBI:201577, supplements:fetal_bovine_serum]
+  qualifiers: {concentration: "1% P/S, 10% FBS"}
+  note: Concentrations as printed, per component, as text.
+- field: maturation_strategy
+  stated: 1 Hz electrical field stimulation
+  terms: [maturation_strategy:electrical_stimulation]
+  qualifiers: {frequency: 1 Hz}
+  note: Mapped to the parent, not constant stimulation; the paper prints one frequency but does not say it was fixed throughout culture.
+- field: pacing
+  stated: 0.5 Hz
+  terms: [pacing:field_stimulation]
+  qualifiers: {frequency: 0.5 Hz}
+  note: "Methods: 'Microtissues were stimulated with a platinum field stimulation electrode' during optical mapping; the stated value carries only the frequency."
+- field: pacing
+  stated: 800 ms = 1.25 Hz = 75 bpm
+  terms: [pacing:field_stimulation]
+  qualifiers: {frequency: 1.25 Hz}
+  note: One rate printed three ways (cycle length, Hz, bpm); field stimulation per Methods.
+- field: pacing
+  stated: 1000 ms = 1 Hz = 60 bpm
+  terms: [pacing:field_stimulation]
+  qualifiers: {frequency: 1 Hz}
+  note: One rate printed three ways (cycle length, Hz, bpm); field stimulation per Methods.
+- field: time_point
+  stated: before acute exposure
+  flag:
+    kind: not a context
+    note: "Words in a quantity field, not a time or the declared state 'baseline'; please re-read time_point (the paper's 'before and after acute exposure' may be the state baseline)."
+- field: treatment
+  stated: DMSO vehicle
+  terms: [CHEBI:28262]
+  note: DMSO as the vehicle control of the E4031 arm; concentration not printed.
+- field: treatment
+  stated: 2 µM E4031
+  terms: [CHEBI:34732]
+  qualifiers: {concentration: 2 µM}
+- field: treatment
+  stated: 1 µM E4031
+  terms: [CHEBI:34732]
+  qualifiers: {concentration: 1 µM}
+- field: treatment
+  stated: 0 μM ranolazine
+  terms: [CHEBI:87681]
+  qualifiers: {concentration: 0 μM}
+  note: The zero dose of the ranolazine series, kept as printed so the dose contrast is a number.
+- field: treatment
+  stated: 2 μM ranolazine
+  terms: [CHEBI:87681]
+  qualifiers: {concentration: 2 μM}
+- field: treatment
+  stated: 10 μM ranolazine
+  terms: [CHEBI:87681]
+  qualifiers: {concentration: 10 μM}
+- field: treatment
+  stated: 100 μM ranolazine
+  terms: [CHEBI:87681]
+  qualifiers: {concentration: 100 μM}
+- field: treatment
+  stated: 0 nM BPA
+  terms: [CHEBI:33216]
+  qualifiers: {concentration: 0 nM}
+  note: The zero dose of the BPA series, kept as printed so the dose contrast is a number.
+- field: treatment
+  stated: 1 nM BPA
+  terms: [CHEBI:33216]
+  qualifiers: {concentration: 1 nM}
+- field: treatment
+  stated: 10 nM BPA
+  terms: [CHEBI:33216]
+  qualifiers: {concentration: 10 nM}
+- field: treatment
+  stated: 100 nM BPA
+  terms: [CHEBI:33216]
+  qualifiers: {concentration: 100 nM}
+- field: treatment
+  stated: 1000 nM BPA
+  terms: [CHEBI:33216]
+  qualifiers: {concentration: 1000 nM}
+- field: treatment
+  stated: 0 µM E4031 + 100 nM ISO
+  terms: [CHEBI:64317]
+  qualifiers: {concentration: 100 nM}
+  note: 0 µM E4031 is no E4031; the group received isoproterenol (ISO) alone, so only isoprenaline is mapped.
+- field: treatment
+  stated: 2 µM E4031 + 100 nM isoproterenol
+  terms: [CHEBI:34732, CHEBI:64317]
+  qualifiers: {concentration: "2 µM E4031, 100 nM isoproterenol"}
+  note: Two drugs in one group; a mapping holds one concentration qualifier, so both are written as text.
+- field: treatment
+  stated: 100 nM isoproterenol
+  terms: [CHEBI:64317]
+  qualifiers: {concentration: 100 nM}
+- field: treatment
+  stated: 0.5 mM 4-AP
+  terms: [CHEBI:34385]
+  qualifiers: {concentration: 0.5 mM}
+- field: treatment
+  stated: 300 nM BayK8644
+  terms: [CHEBI:34555]
+  qualifiers: {concentration: 300 nM}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: microtissue diameter
+  terms: [measure:aggregate_diameter]
+  note: Diameter of scaffold-free spherical microtissues (cell aggregates); no synonym added because 'microtissue' names other formats elsewhere (tissue width carries 'MT diameter').
+- field: measure
+  stated: APD80 distribution normality
+  terms: [measure:distribution_normality]
+  qualifiers: {of_measure: APD80}
+  note: Kolmogorov–Smirnov test or Q-Q plot per item; the test stays in the item's stats.
+- field: measure
+  stated: standard deviation of APD80 beat-to-beat in the same microtissue
+  terms: [measure:beat_to_beat_variability]
+  qualifiers: {of_measure: APD80, statistic: standard deviation}
+- field: measure
+  stated: standard deviation of APD80 microtissue-to-microtissue in the same mold
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: APD80, statistic: standard deviation, replicate_level: microtissue-to-microtissue in the same mold}
+- field: measure
+  stated: standard deviation of APD80 mold-to-mold in the same batch
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: APD80, statistic: standard deviation, replicate_level: mold-to-mold in the same batch}
+- field: measure
+  stated: standard deviation of APD80 batch-to-batch
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: APD80, statistic: standard deviation, replicate_level: batch-to-batch}
+- field: measure
+  stated: APD80
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD80}
+- field: measure
+  stated: APD30
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD30}
+- field: measure
+  stated: APD50
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: APDMxR
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APDMxR}
+  note: APD to the point of maximum repolarisation rate (end of rapid repolarisation), a level defined by a waveform feature rather than a percentage.
+- field: measure
+  stated: APDtri
+  terms: [measure:action_potential_repolarisation_time]
+  qualifiers: {level: APDMxR − APD50}
+  note: The paper defines APD triangulation as APDMxR − APD50, a stated interval between two repolarisation levels; the triangulation term's scope sends that to repolarisation time.
+- field: measure
+  stated: excitability
+  terms: [measure:pacing_entrainment]
+  note: Defined as the percentage of captured APs during 10 s of recording at 2 s pacing cycle length (one stated frequency); no synonym, since 'excitability' means other things in other sources.
+- field: measure
+  stated: EAD incidence
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: early afterdepolarization, counted: microtissues}
+- field: measure
+  stated: rise time
+  terms: [measure:action_potential_rise_time]
+  note: Rise time of the AP upstroke (record definition); level not stated.
+- field: measure
+  stated: rise time mean difference
+  terms: [measure:action_potential_rise_time]
+  note: A mean difference between groups is the value's kind (difference), not another measure.
+- field: measure
+  stated: APD30 mean difference
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD30}
+  note: A mean difference between groups is the value's kind (difference), not another measure.
+- field: measure
+  stated: APD50 mean difference
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+  note: A mean difference between groups is the value's kind (difference), not another measure.
+- field: measure
+  stated: APD80 mean difference
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD80}
+  note: A mean difference between groups is the value's kind (difference), not another measure.
+- field: measure
+  stated: APDMxR mean difference
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APDMxR}
+  note: A mean difference between groups is the value's kind (difference), not another measure.
+- field: measure
+  stated: APDtri mean difference
+  terms: [measure:action_potential_repolarisation_time]
+  qualifiers: {level: APDMxR − APD50}
+  note: A mean difference between groups is the value's kind (difference), not another measure.
+- field: measure
+  stated: microtissues with a biphasic increase in stimulation time delay
+  terms: [measure:constructs_with_response]
+  qualifiers: {response: biphasic increase in stimulation time delay}
+- field: measure
+  stated: slope of APDtri versus APDMxR
+  terms: [measure:between_measure_slope]
+  qualifiers: {measures: APDtri versus APDMxR}
+- field: measure
+  stated: cardiac troponin T positive
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cardiac troponin T}

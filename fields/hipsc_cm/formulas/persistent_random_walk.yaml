@@ -1,0 +1,47 @@
+# Written by code from changes.yaml (version 85); never edited.
+formula: persistent_random_walk
+kind: model
+statement: For a cell migrating as a persistent random walk with speed S and persistence time P in nd dimensions, the mean
+  squared displacement after time t is 2*nd*mu*(t - P*(1 - exp(-t/P))), and the random motility coefficient is mu = S^2*P/nd.
+equations:
+- d2 = 2*nd*mu*(t - P*(1 - exp(-t/P)))
+- mu = S**2*P/nd
+variables:
+  d2: area
+  nd: count
+  mu: area/time
+  t: time
+  P: time
+  S: velocity
+assumes:
+- persistent random walk (speed S and persistence time P constant over the fitted interval)
+- isotropic migration
+does_not_apply: directed migration (chemotaxis, drift), anomalous diffusion, or a coefficient taken as S^2*P without dividing
+  by the number of dimensions
+tests:
+- given:
+    S: 2.0
+    P: 3.0
+    nd: 2.0
+    t: 3.0
+  expect:
+    mu: 6.0
+    d2: 26.48731968
+- given:
+    S: 1.0
+    P: 1.0
+    nd: 3.0
+    t: 1.0
+  expect:
+    mu: 0.333333333
+    d2: 0.735758882
+- given:
+    S: 2.0
+    P: 3.0
+    nd: 2.0
+    t: 3.0
+  does_not_apply: 'coefficient taken as S^2*P: 12, not 6'
+cites:
+  text: 'Stokes, Lauffenburger and Williams, Migration of individual microvessel endothelial cells: stochastic model and parameter
+    measurement. J. Cell Sci. 99, 419-430 (1991)'
+  url: https://doi.org/10.1242/jcs.99.2.419

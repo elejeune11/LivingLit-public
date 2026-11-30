@@ -1,0 +1,104 @@
+record: 2019_Guerzoni
+formula_library_version: 110
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  F3B_via_d1.viability_neg_d1:
+    item: F3B_via_d1
+    group: neg_d1
+    measure: cell viability
+    formula: "v = nl/(nl + nd)"
+    anchor: {quote: "For the quantification of cell viability, 10 images with multiple cell-loaded microgels are taken for each condition", where: "Experimental Section, LIVE/DEAD Cell Viability Assay"}
+    library: {formula: part_of_whole, vars: {f: v, a: nl, b: nd}}
+    inputs:
+      nl: {not_stated: true, kind: per sample, note: live cells counted with Find Maxima (LIVE/DEAD); counts not printed}
+      nd: {not_stated: true, kind: per sample, note: dead cells counted with Find Maxima (LIVE/DEAD); counts not printed}
+    output: F3B_via_d1.values.via_neg_d1_text
+    aggregation: not stated
+    note: the named operation 'quantification of cell viability' from LIVE/DEAD live and dead counts is taken as live/(live + dead); printed as a percentage ('∼58')
+  F3B_via_d1.viability_pos_d1:
+    item: F3B_via_d1
+    group: pos_d1
+    measure: cell viability
+    formula: "v = nl/(nl + nd)"
+    anchor: {quote: "For the quantification of cell viability, 10 images with multiple cell-loaded microgels are taken for each condition", where: "Experimental Section, LIVE/DEAD Cell Viability Assay"}
+    library: {formula: part_of_whole, vars: {f: v, a: nl, b: nd}}
+    inputs:
+      nl: {not_stated: true, kind: per sample, note: live cells counted with Find Maxima (LIVE/DEAD); counts not printed}
+      nd: {not_stated: true, kind: per sample, note: dead cells counted with Find Maxima (LIVE/DEAD); counts not printed}
+    output: F3B_via_d1.values.via_pos_d1_text
+    aggregation: not stated
+    note: as F3B_via_d1.viability_neg_d1; printed '∼82'
+  F4A_via_d1.viability_neg_d1:
+    item: F4A_via_d1
+    group: neg_d1
+    measure: cell viability
+    formula: "v = nl/(nl + nd)"
+    anchor: {quote: "For the quantification of cell viability, 10 images with multiple cell-loaded microgels are taken for each condition", where: "Experimental Section, LIVE/DEAD Cell Viability Assay"}
+    library: {formula: part_of_whole, vars: {f: v, a: nl, b: nd}}
+    inputs:
+      nl: {not_stated: true, kind: per sample, note: live cells counted with Find Maxima (LIVE/DEAD); counts not printed}
+      nd: {not_stated: true, kind: per sample, note: dead cells counted with Find Maxima (LIVE/DEAD); counts not printed}
+    output: F4A_via_d1.values.via_neg_d1_text
+    aggregation: not stated
+    note: as F3B_via_d1.viability_neg_d1; hiPSC-CM/NHCF-V microgels; printed '∼45'
+  F4A_via_d1.viability_pos_d1:
+    item: F4A_via_d1
+    group: pos_d1
+    measure: cell viability
+    formula: "v = nl/(nl + nd)"
+    anchor: {quote: "For the quantification of cell viability, 10 images with multiple cell-loaded microgels are taken for each condition", where: "Experimental Section, LIVE/DEAD Cell Viability Assay"}
+    library: {formula: part_of_whole, vars: {f: v, a: nl, b: nd}}
+    inputs:
+      nl: {not_stated: true, kind: per sample, note: live cells counted with Find Maxima (LIVE/DEAD); counts not printed}
+      nd: {not_stated: true, kind: per sample, note: dead cells counted with Find Maxima (LIVE/DEAD); counts not printed}
+    output: F4A_via_d1.values.via_pos_d1_text
+    aggregation: not stated
+    note: as F3B_via_d1.viability_neg_d1; hiPSC-CM/NHCF-V microgels; printed '∼60'
+  F4C_bf_d10.frequency_pos_d10:
+    item: F4C_bf_d10
+    group: pos_d10
+    measure: beating frequency
+    formula: "f = 1/T"
+    anchor: {quote: "The quantiﬁcation of the beating frequencies is performed with Fiji software via frame-by-frame analysis and correlation with elapsed time.", where: "Experimental Section, Beating Frequency Assessment of Mini Cardiac Tissues"}
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {not_stated: true, kind: per sample, note: duration of one beating cycle from frame-by-frame analysis; three cycles in each of three mini tissues; periods not printed}
+    output: F4C_bf_d10.values.bf_pos_d10_text
+    aggregation: not stated
+    alternatives:
+    - {label: frequency as cycles counted over an elapsed time, note: "'correlation with elapsed time' may mean N cycles over a time window (f = N/t) rather than the reciprocal of one period; same library entry with T = t/N"}
+    note: frequency printed in BPM ('in the range of 60 BPM'); the per-cycle values (nine per group per day) are not printed
+  F2B_elastic_modulus.hertz:
+    item: F2B_elastic_modulus
+    measure: nanoscale elastic modulus (E)
+    formula: "F = 4*E*sqrt(R)*d^(3/2)/(3*(1 - nu^2))"
+    anchor: {quote: "using the Hertz model for data analysis.49,50", where: "Results and Discussion, p. 3751"}
+    library: {formula: hertz_sphere_indentation, vars: {F: F, E: E, R: R, d: d, nu: nu}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: "force from cantilever deflection (spring constant k = 0.2614 N/m); fitted up to 2 nN of forces up to 7 nN"}
+      R: {not_stated: true, kind: constant, note: "the probe is printed as a 2 μm (±5%)-diameter silica sphere, so R would be 1 μm; the radius itself is not printed"}
+      d: {not_stated: true, kind: per sample, note: indentation depth from the force curves; not printed}
+      nu: {not_stated: true, kind: not stated, note: Poisson's ratio not stated}
+    alternatives:
+    - {label: incompressible sample (nu = 0.5), formula: hertz_sphere_incompressible}
+    note: "the 'Hertz model' is named and cited (refs 49, 50); the equation is not printed. No modulus value is printed (bars only, no readings), so there is no output to rebuild"
+assumptions:
+  F2B_elastic_modulus.hertz:
+    model: hertz_sphere_indentation
+    assumptions:
+      rigid spherical indenter:
+        reported: {probe: "silicon dioxide sphere on a gold-coated A-shaped cantilever"}
+      homogeneous isotropic linear elastic material:
+        reported: not stated
+      frictionless contact:
+        reported: not stated
+      indentation depth small relative to the probe radius:
+        reported: not stated
+      sample thickness much larger than the contact radius:
+        reported: not stated
+bounds:
+- {item: F3B_via_d1, value: F3B_via_d1.values.via_neg_d1_text, formula: fraction_bounds}
+- {item: F3B_via_d1, value: F3B_via_d1.values.via_pos_d1_text, formula: fraction_bounds}
+- {item: F4A_via_d1, value: F4A_via_d1.values.via_neg_d1_text, formula: fraction_bounds}
+- {item: F4A_via_d1, value: F4A_via_d1.values.via_pos_d1_text, formula: fraction_bounds}
+proposals: []

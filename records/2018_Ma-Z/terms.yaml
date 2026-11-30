@@ -1,0 +1,329 @@
+record: 2018_Ma-Z
+vocabulary_version: 77
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- context: platform, substrate, load, preparation, purification
+- add_term:
+    field: platform
+    id: platform:filamentous_matrix_microtissue
+    label: microtissue on a filamentous fibre matrix
+    parent: platform:engineered_3d
+    definition: A 3D cardiac microtissue that self-assembles across a matrix of parallel, micrometre-diameter synthetic fibres
+      printed between two supports, without an encapsulating gel.
+    scope: Use for tissues formed across arrays of parallel printed fibres; not for tissues cast in a hydrogel between two
+      pillars or posts, wires, strips or end anchors, and not for electrospun fibrous scaffolds.
+    synonyms:
+    - text: filamentous matrix
+      anchor: Bright-field image of a fabricated filamentous matrix orthogonal to the fiber long axis
+    - text: filamentous matrices
+      anchor: We seeded hiPSC-CMs onto filamentous matrices without any additional cell-encapsulating ECM gel.
+- add_term:
+    field: substrate
+    id: substrate:ormoclear
+    label: OrmoClear
+    definition: A photo-curable organic–inorganic hybrid polymer, structured by two-photon polymerization into rigid fibres or
+      layers.
+    scope: Use for structures printed from OrmoClear resin; not for PDMS, polycaprolactone, hydrogels, glass or culture plastic.
+    synonyms:
+    - text: OrmoClear
+      anchor: The filamentous matrices were fabricated by TPP using the photo-curable organic–inorganic hybrid polymer OrmoClear
+    qualifiers:
+      elastic_modulus:
+        dimension: stress
+- add_qualifier:
+    id: mechanical_load:auxotonic
+    name: fibre_diameter
+    dimension: length
+- add_synonym:
+    id: purification:metabolic_selection
+    text: lactate purification media
+    anchor: Instead of 6 days of treatment with lactate purification media, we treated our cells for only 4 days
+- add_synonym:
+    id: preparation:collected_medium
+    text: cell supernatants
+    anchor: measure hBNP level in the cell supernatants at 20 day using a microplate reader
+# ---- measures
+- add_synonym:
+    id: measure:tissue_cross_sectional_area
+    text: tissue cross-section
+    anchor: There was no significant difference in tissue cross-section size between WT and MYBPC3–/– cardiac microtissues
+- add_synonym:
+    id: measure:diastolic_force
+    text: static force
+    anchor: The static force and contraction force were calculated based on preload deflection at diastolic status
+- add_synonym:
+    id: measure:contractile_power
+    text: power output
+    anchor: MYBPC3–/– cardiac microtissues on 5 µm matrices showed higher power output and energy consumption compared with
+      WT microtissues.
+- add_term:
+    field: measure
+    id: measure:contraction_axis_velocity_ratio
+    label: ratio of contraction velocity along two axes
+    definition: Mean contraction velocity of a tissue along one image axis divided by that along the perpendicular axis, from
+      motion tracking.
+    scope: A ratio of velocities along two axes; not a ratio of displacements along two axes, not the share of contractile
+      motion along the tissue axis, and not a contraction velocity itself.
+    dimension: dimensionless
+    synonyms:
+    - text: x/y mean contraction ratio
+      anchor: Tissue cross-section (mm2) x/y mean contraction ratio
+- add_term:
+    field: measure
+    id: measure:beat_to_beat_variability
+    label: beat-to-beat variability of a measure
+    definition: Spread of a stated per-beat measure (qualifier of_measure) across the beats of one recording, as a stated statistic
+      (qualifier statistic).
+    scope: Spread across successive beats within one sample; not the spread across replicate samples (variability across
+      samples), not the spread across cells (cell-to-cell variability), and not beat-to-beat change in beat interval.
+    dimension: dimensionless
+    qualifiers:
+      of_measure:
+        dimension: text
+      statistic:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:calcium_indicator_signal_not_stated
+    label: calcium indicator signal, statistic not stated
+    definition: A level of a calcium indicator's signal (qualifier indicator) whose statistic (peak, baseline, amplitude or
+      integral) the source does not state.
+    scope: Use only when the source does not say which part of the signal it reports; not the peak level (peak calcium indicator
+      signal), the level between transients (resting calcium indicator signal), the transient amplitude or the integrated
+      transient.
+    dimension: dimensionless
+    qualifiers:
+      indicator:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:force_extracellular_calcium_relation
+    label: force against extracellular calcium concentration
+    definition: How contractile force changes as the extracellular calcium concentration of the bath is varied, a readout of
+      calcium sensitivity.
+    scope: Force across bath calcium concentrations; not force against calcium transient amplitude (force-calcium amplitude
+      relation), not a slope of stress against calcium, and not an EC50.
+    dimension: categorical
+- standing_key:
+    measure: measure:contraction_axis_velocity_ratio
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:beat_to_beat_variability
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model, measure.of_measure,
+        measure.statistic]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.of_measure]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:calcium_indicator_signal_not_stated
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model, measure.indicator,
+        measure.expressed_as]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.indicator]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:force_extracellular_calcium_relation
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, mechanical_load, treatment, genotype, disease_model,
+        measure.expressed_as]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---- context
+- field: preparation
+  stated: singularized cells
+  terms: [preparation:dissociated_cells]
+  note: cells dissociated with trypsin for flow cytometry; the paper prints 'Cells were singularized', not the phrase.
+- field: preparation
+  stated: homogenized cells
+  terms: [preparation:lysate]
+  note: cells homogenized before RNA purification for RT-qPCR; the paper prints 'homogenized and RNA purified'.
+- field: cm_medium
+  stated: RPMI/B27+C
+  terms: [cm_medium:rpmi_1640]
+  split:
+  - words: B27+C
+    field: supplements
+  note: RPMI 1640 with B27 complete supplement; the B27 supplement belongs in supplements.
+- field: dissociation_reagent
+  stated: collagenase II + 0.25% trypsin
+  terms: [dissociation_reagent:collagenase, dissociation_reagent:trypsin]
+  qualifiers:
+    type: II
+    concentration: 0.25%
+  note: type II is the collagenase's; 0.25% is the trypsin's (sequential treatment).
+- field: dissociation_reagent
+  stated: 0.25% trypsin
+  terms: [dissociation_reagent:trypsin]
+  qualifiers:
+    concentration: 0.25%
+- field: mechanical_load
+  stated: 5 µm fibres
+  terms: [mechanical_load:auxotonic]
+  qualifiers:
+    fibre_diameter: 5 µm
+  note: the tissue contracts against flexible fibres whose deflection gives the force; the paper sets fibre stiffness by
+    diameter ("thicker fibres have a higher mechanical stiffness").
+- field: mechanical_load
+  stated: 10 µm fibres
+  terms: [mechanical_load:auxotonic]
+  qualifiers:
+    fibre_diameter: 10 µm
+  note: as for 5 µm fibres; the stiffer of the two matrices.
+- field: genotype
+  stated: MYBPC3–/–
+  terms: [genotype:mybpc3_variant]
+  qualifiers:
+    gene: MYBPC3
+    variant: –/–
+  note: an isogenic MYBPC3 knockout made by TALENs in the WTC background.
+# ---- measures
+- field: measure
+  stated: tissue cross-section (z–y direction)
+  terms: [measure:tissue_cross_sectional_area]
+  note: the z–y section plane is the cross-section orthogonal to the tissue's long axis.
+- field: measure
+  stated: upstroke time to peak force (τmax)
+  terms: [measure:contraction_time_to_peak]
+- field: measure
+  stated: early decay time of 50% peak force (τ50)
+  terms: [measure:relaxation_time]
+  qualifiers:
+    level: τ50
+- field: measure
+  stated: late decay time of 75% peak force (τ75)
+  terms: [measure:relaxation_time]
+  qualifiers:
+    level: τ75
+- field: measure
+  stated: area of the power kinetics curve (total energy consumed to complete one contraction)
+  terms: [measure:contractile_work]
+  note: area under force × velocity over one contraction, i.e. work per contraction; the unit is not printed.
+- field: measure
+  stated: GCaMP6f peak intensity
+  terms: [measure:peak_calcium_signal]
+  qualifiers:
+    indicator: GCaMP6f
+- field: measure
+  stated: overall intensity of GCaMP6f
+  terms: [measure:calcium_indicator_signal_not_stated]
+  qualifiers:
+    indicator: GCaMP6f
+  note: the text contrasts it with the GCaMP maximum but does not say whether it is a mean, integral or amplitude.
+- field: measure
+  stated: τ50 of the calcium transient
+  terms: [measure:calcium_transient_decay_time]
+  qualifiers:
+    level: τ50
+- field: measure
+  stated: τ75 of the calcium transient
+  terms: [measure:calcium_transient_decay_time]
+  qualifiers:
+    level: τ75
+- field: measure
+  stated: s.d./mean of τ75 of the calcium transient
+  terms: [measure:beat_to_beat_variability]
+  qualifiers:
+    of_measure: calcium transient τ75
+    statistic: s.d./mean
+- field: measure
+  stated: probability of EAD per beat
+  terms: [measure:abnormal_calcium_event_frequency]
+  qualifiers:
+    criterion: EAD-like calcium dynamics, per beat
+- field: measure
+  stated: normalized contraction force against extracellular calcium concentration
+  terms: [measure:force_extracellular_calcium_relation]
+  qualifiers:
+    expressed_as: normalised
+- field: measure
+  stated: normalized EP300 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: EP300, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: normalized CREBBP gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CREBBP, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: normalized HDAC1 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HDAC1, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: normalized GATA4 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GATA4, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: normalized MYH6 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: normalized MYH7 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: normalized CALM1 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CALM1, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: normalized CALM3 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CALM3, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: normalized MEF2C gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MEF2C, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: normalized TBX5 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TBX5, expressed_as: fold, normalised_to: average of 3 WT cardiac microtissues}
+- field: measure
+  stated: hBNP expression (relative absorbance)
+  terms: [measure:secreted_protein_level]
+  qualifiers: {protein: hBNP, expressed_as: normalised, normalised_to: average of WT cardiac microtissues on 5 µm matrices}
+  note: ELISA of the cell supernatants; absorbance normalised to the WT 5 µm average.
+- field: measure
+  stated: p300 fluorescence intensity ratio (p300/nuclei)
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers: {protein: p300, expressed_as: normalised, normalised_to: nuclei channel}
+- field: measure
+  stated: CM purity (% cTnT+ cells)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TNNT2}
+  note: the legend names the marker TNNT2 (cardiac troponin T); written as the gene symbol so it matches S7b.
+- field: measure
+  stated: cell count (% to before purification)
+  terms: [measure:cell_number]
+  qualifiers: {stage: lactate purification, expressed_as: '% of baseline', normalised_to: total cell number before purification}
+- field: measure
+  stated: z axis thickness of the cardiac microtissue
+  terms: [measure:tissue_thickness]
+- field: measure
+  stated: MYBPC3 mRNA level normalized to TNNT2
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYBPC3, expressed_as: normalised, normalised_to: TNNT2}
+- field: measure
+  stated: MYBPC3 mRNA level normalized to MYH6
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYBPC3, expressed_as: normalised, normalised_to: MYH6}
+- field: measure
+  stated: MYBPC3 protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: MYBPC3}
+  note: western blot showing presence or absence of the MYBPC3 band.
+- field: measure
+  stated: percentage of TNNT2+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TNNT2}

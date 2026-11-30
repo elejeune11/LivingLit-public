@@ -1,0 +1,371 @@
+# Formula agent, instructions formulas_v3
+record: 2015_Marsano
+formula_library_version: 83
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---------------------------------------------------------------- F2d: nominal gel strain from bead positions
+  F2d_strain_xx.strain:
+    item: F2d_strain_xx
+    group: gel
+    formula: e = (xF - x0)/(x0 - xs)
+    anchor:
+      quote: nominal strains in the x-direction (εxx) were calculated from the measurements of the maximal displacement along the x-axis of couples of beads
+      where: Methods, Cyclic strain characterization
+    library: {formula: ratio_of_differences, vars: {r: e, x1: xF, x2: x0, y1: x0, y2: xs}}
+    inputs:
+      xF: {not_stated: true, kind: per sample, note: bead x-coordinate in the deformed configuration (maximal membrane elevation)}
+      x0: {not_stated: true, kind: per sample, note: bead x-coordinate in the undeformed configuration}
+      xs: {not_stated: true, kind: per sample, note: "x-coordinate of the gel yz symmetry plane (for a bead pair across the axis, half their distance)"}
+    output: F2d_strain_xx.values.strain_xx
+    aggregation: mean of per-sample
+    note: >-
+      The equation εxx = ((xF − xsim) − (x0 − xsim))/(x0 − xsim) = (xF − x0)/(x0 − xsim) is printed (as an image, on
+      p. 607) for the numerical model's nodes; the experimental text describes the same nominal strain from bead pairs on
+      opposite sides of the symmetry axis. 'The mean and standard deviation (SD) of the measured εxx and εzz were
+      calculated', hence mean of per-sample.
+  F2d_strain_zz.strain:
+    item: F2d_strain_zz
+    group: gel
+    formula: e = (zF - z0)/(z0 - zs)
+    anchor:
+      quote: z-nominal strains (εzz) were calculated from the measurements of the maximal displacements along the z-axis of couples of beads
+      where: Methods, Cyclic strain characterization
+    library: {formula: ratio_of_differences, vars: {r: e, x1: zF, x2: z0, y1: z0, y2: zs}}
+    inputs:
+      zF: {not_stated: true, kind: per sample, note: bead z-coordinate in the deformed configuration}
+      z0: {not_stated: true, kind: per sample, note: bead z-coordinate in the undeformed configuration}
+      zs: {not_stated: true, kind: per sample, note: reference z-coordinate (printed as zsim in the image equation)}
+    output: F2d_strain_zz.values.strain_zz
+    aggregation: mean of per-sample
+    note: The equation εzz = ((zF − zsim) − (z0 − zsim))/(z0 − zsim) = (zF − z0)/(z0 − zsim) is printed as an image for the numerical model.
+
+  # ---------------------------------------------------------------- F3a: cell-type fractions
+  F3a_cm_fraction.fraction_monolayer:
+    item: F3a_cm_fraction
+    group: monolayer
+    formula: f = c/n
+    anchor: &a_f3a
+      quote: relative fractions of neonatal rat cardiomyocytes (cardiac Troponin I -cTpn I- positive cells) and cardiac fibroblasts (vimentin positive cells) normalized to the total cell number
+      where: Methods, Cell isolation and characterization
+    library: &lib_frac {formula: ratio_def, vars: {r: f, a: c, b: n}}
+    inputs: &in_frac
+      c: {not_stated: true, kind: per sample, note: count of marker-positive cells}
+      n: {not_stated: true, kind: per sample, note: total cell number (DAPI nuclei)}
+    output: F3a_cm_fraction.values.cm_monolayer
+    aggregation: not stated
+  F3a_cm_fraction.fraction_gel3d:
+    item: F3a_cm_fraction
+    group: gel3d
+    formula: f = c/n
+    anchor: *a_f3a
+    library: *lib_frac
+    inputs: *in_frac
+    output: F3a_cm_fraction.values.cm_gel3d
+    aggregation: not stated
+  F3a_fb_fraction.fraction_monolayer:
+    item: F3a_fb_fraction
+    group: monolayer
+    formula: f = c/n
+    anchor: *a_f3a
+    library: *lib_frac
+    inputs: *in_frac
+    output: F3a_fb_fraction.values.fb_monolayer
+    aggregation: not stated
+  F3a_fb_fraction.fraction_gel3d:
+    item: F3a_fb_fraction
+    group: gel3d
+    formula: f = c/n
+    anchor: *a_f3a
+    library: *lib_frac
+    inputs: *in_frac
+    output: F3a_fb_fraction.values.fb_gel3d
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- F3b, F3c: proliferating and live fractions
+  F3b_proliferation.fraction_stimulated:
+    item: F3b_proliferation
+    group: stimulated
+    formula: f = c/n
+    anchor: &a_f3b
+      quote: calculated as the ratio between the total number of Ki67+ cells and the total number of cell nuclei
+      where: Fig. 3 legend
+    library: *lib_frac
+    inputs: &in_f3b
+      c: {not_stated: true, kind: per sample, note: Ki67+ cell count}
+      n: {not_stated: true, kind: per sample, note: total cell nuclei (DAPI)}
+    output: F3b_proliferation.values.prolif_stim
+    aggregation: not stated
+  F3b_proliferation.fraction_static:
+    item: F3b_proliferation
+    group: static
+    formula: f = c/n
+    anchor: *a_f3b
+    library: *lib_frac
+    inputs: *in_f3b
+    output: F3b_proliferation.values.prolif_static
+    aggregation: not stated
+  F3c_viability.fraction_stimulated:
+    item: F3c_viability
+    group: stimulated
+    formula: f = c/n
+    anchor: &a_f3c
+      quote: calculated as the number of living cells normalized to the total number of cells
+      where: Fig. 3 legend
+    library: *lib_frac
+    inputs: &in_f3c
+      c: {not_stated: true, kind: per sample, note: live (calcein-labelled) cell count}
+      n: {not_stated: true, kind: per sample, note: total cell count}
+    output: F3c_viability.values.live_stim
+    aggregation: not stated
+  F3c_viability.fraction_static:
+    item: F3c_viability
+    group: static
+    formula: f = c/n
+    anchor: *a_f3c
+    library: *lib_frac
+    inputs: *in_f3c
+    output: F3c_viability.values.live_static
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- F4d: Cx43+ area per cardiomyocyte
+  F4d_cx43_area.per_cm_stimulated:
+    item: F4d_cx43_area
+    group: stimulated
+    formula: a = A/n
+    anchor: &a_f4d
+      quote: Cx43 expression was quantified by dividing the total Cx43-positive area normalized to the total number of cardiomyocytes
+      where: Methods, Image analysis
+    library: &lib_f4d {formula: ratio_def, vars: {r: a, a: A, b: n}}
+    inputs: &in_f4d
+      A: {not_stated: true, kind: per sample, note: total Cx43-positive area (three regions per construct)}
+      n: {not_stated: true, kind: per sample, note: "number of cardiomyocytes (cTnI-positive, vimentin-negative)"}
+    output: F4d_cx43_area.values.cx43_stim
+    aggregation: not stated
+  F4d_cx43_area.per_cm_static:
+    item: F4d_cx43_area
+    group: static
+    formula: a = A/n
+    anchor: *a_f4d
+    library: *lib_f4d
+    inputs: *in_f4d
+    output: F4d_cx43_area.values.cx43_static
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- S6: relative expression by the 2^ΔCt method
+  S6_myh6.expression: &s6
+    item: S6_myh6
+    formula: e = 2^(-dct)
+    anchor: &a_qpcr
+      quote: normalised using the CDH2 gene (glyceraldehyde-3-phosphate dehydrogenase, GAPDH) and calculated using the 2 ΔCt method
+      where: Methods, Quantitative real-time reverse transcriptase polymerase chain reaction (RT-PCR)
+    library: {formula: ddct_relative_expression, vars: {r: e, ddct: dct}}
+    inputs:
+      dct: {not_stated: true, kind: per sample, note: Ct of the target minus Ct of GAPDH; no calibrator sample named}
+    alternatives:
+    - {label: exponent without minus sign, formula: e = 2^(dct), note: 'the text layer prints "2 ΔCt"; the sign of the superscript is not legible in the text'}
+    note: Values only plotted (Fig. S6, log axis); no readings, so no output. ΔCt against GAPDH with no calibrator is the model with the calibrator's ΔCt taken as zero.
+  S6_myh7.expression: {<<: *s6, item: S6_myh7}
+  S6_mlc2a.expression: {<<: *s6, item: S6_mlc2a}
+  S6_mlc2v.expression: {<<: *s6, item: S6_mlc2v}
+  S6_tpni.expression: {<<: *s6, item: S6_tpni}
+  S6_cx43.expression: {<<: *s6, item: S6_cx43}
+  S6_ncadh.expression: {<<: *s6, item: S6_ncadh}
+
+  # ---------------------------------------------------------------- F4e: expression ratios
+  F4e_myh7_myh6.ratio:
+    item: F4e_myh7_myh6
+    formula: r = e7/e6
+    anchor:
+      quote: we assessed the ratio between the mRNA expression levels of MYH7 (Myosin heavy Chain β)/MYH6 (Myosin Heavy Chain α)
+      where: Methods, Quantitative real-time reverse transcriptase polymerase chain reaction (RT-PCR)
+    library: {formula: ratio_def, vars: {r: r, a: e7, b: e6}}
+    inputs:
+      e7: {derived: S6_myh7.expression, kind: per sample}
+      e6: {derived: S6_myh6.expression, kind: per sample}
+    aggregation: not stated
+    note: Values only plotted (Fig. 4e), no readings, so no output. Fig. 4e prints N = 4; the S6 expressions print n = 3.
+  F4e_mlc2v_mlc2a.ratio:
+    item: F4e_mlc2v_mlc2a
+    formula: r = ev/ea
+    anchor:
+      quote: MYL7 (Ventricular Regulatory Myosin Light)/MYL2 (Atrial Regulatory Myosin Light)
+      where: Methods, Quantitative real-time reverse transcriptase polymerase chain reaction (RT-PCR)
+    library: {formula: ratio_def, vars: {r: r, a: ev, b: ea}}
+    inputs:
+      ev: {derived: S6_mlc2v.expression, kind: per sample}
+      ea: {derived: S6_mlc2a.expression, kind: per sample}
+    aggregation: not stated
+    note: Values only plotted (Fig. 4e), no output. Gene-to-isoform naming is a suspected error in the record (MYL7 is the atrial, MYL2 the ventricular light chain).
+
+  # ---------------------------------------------------------------- F5b: min-max normalised intensity
+  F5b_synchronicity.normalised_intensity:
+    item: F5b_synchronicity
+    formula: y = (x - xmin)/(xmax - xmin)
+    anchor:
+      quote: Intensities were normalized based on maximum and minimum values recorded.
+      where: Methods, Beating synchronicity
+    library: {formula: min_max_normalised, vars: {n: y, x: x, xmin: xmin, xmax: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: mean pixel intensity of a region in one frame}
+      xmin: {not_stated: true, kind: per sample, note: minimum recorded intensity of the region}
+      xmax: {not_stated: true, kind: per sample, note: maximum recorded intensity of the region}
+    note: Traces only (Fig. 5b); no printed output.
+
+  # ---------------------------------------------------------------- contraction amplitude: % reduction of width
+  F5e_amplitude.amplitude_stimulated:
+    item: F5e_amplitude
+    group: stimulated
+    formula: s = (w0 - w)/w0
+    anchor: &a_amp
+      quote: The contraction amplitude was defined as the percentage reduction of the micro-cardiac tissue width throughout a beating cycle
+      where: Methods, Functional analysis
+    library: &lib_amp {formula: relative_decrease, vars: {s: s, x0: w0, x: w}}
+    inputs: &in_amp
+      w0: {not_stated: true, kind: per sample, note: relaxed width between marker pairs near the two pillar rows}
+      w: {not_stated: true, kind: per sample, note: width at peak contraction}
+    output: F5e_amplitude.values.amp_stim
+    aggregation: not stated
+    note: At least 5 marker pairs per region; how pairs and regions were averaged is not stated.
+  F5e_amplitude.amplitude_static:
+    item: F5e_amplitude
+    group: static
+    formula: s = (w0 - w)/w0
+    anchor: *a_amp
+    library: *lib_amp
+    inputs: *in_amp
+    output: F5e_amplitude.values.amp_static
+    aggregation: not stated
+  F6c_amplitude.amplitude:
+    item: F6c_amplitude
+    group: hipsc_stimulated
+    formula: s = (w0 - w)/w0
+    anchor: *a_amp
+    library: *lib_amp
+    inputs: *in_amp
+    output: F6c_amplitude.values.amp_figure
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- ETH: field perceived by cells from applied potential
+  F5c_eth.field_stimulated:
+    item: F5c_eth
+    group: stimulated
+    formula: E = Ey*V/V1
+    anchor: &a_eth
+      quote: the electric field perceived by cells in culture can be estimated by scaling the computed value (Ey ≈ 0.12 V/cm) according to the actual electric potential applied
+      where: Supplementary information, Fig. S8 legend
+      file: c5lc01356a8_suppl.pdf
+    library: &lib_eth {formula: product_over_quotient, vars: {q: E, a: Ey, b: V, c: V1}}
+    inputs: &in_eth
+      Ey:
+        printed: '0.12'
+        unit: V/cm
+        anchor: {quote: (Ey ≈ 0.12 V/cm), where: "Supplementary information, Fig. S8 legend", file: c5lc01356a8_suppl.pdf}
+        kind: constant
+      V1:
+        printed: '1'
+        unit: V
+        anchor: {quote: upon application of a 1V electric potential between two opposite wells, where: "Supplementary information, Fig. S8 legend", file: c5lc01356a8_suppl.pdf}
+        kind: constant
+      V: {not_stated: true, kind: per sample, note: minimum applied pacing amplitude giving sustained 60 bpm capture}
+    alternatives: &alt_eth
+    - label: voltage-divider factor
+      formula: E = V/(8.2*d)
+      note: the supplement also states a factor R2/(R1+2R2) = 1/8.2 (≈ 0.122) 'applied to correct the external electric field'; the path length d is not stated
+    output: F5c_eth.values.eth_stim
+    output_unit: V cm−1
+    aggregation: not stated
+    note: The text prints the rat ETH in V; the Fig. 5c axis and the human section print V cm−1 (suspected unit error in the record). The derivation yields a field, so output_unit is V cm−1.
+  F5c_eth.field_static:
+    item: F5c_eth
+    group: static
+    formula: E = Ey*V/V1
+    anchor: *a_eth
+    library: *lib_eth
+    inputs: *in_eth
+    alternatives: *alt_eth
+    output: F5c_eth.values.eth_static
+    output_unit: V cm−1
+    aggregation: not stated
+  F6c_eth.field_text:
+    item: F6c_eth
+    group: hipsc_stimulated
+    formula: E = Ey*V/V1
+    anchor: *a_eth
+    library: *lib_eth
+    inputs: *in_eth
+    alternatives: *alt_eth
+    output: F6c_eth.values.eth_text
+    aggregation: not stated
+  F6c_eth.field_figure:
+    item: F6c_eth
+    group: hipsc_stimulated
+    formula: E = Ey*V/V1
+    anchor: *a_eth
+    library: *lib_eth
+    inputs: *in_eth
+    alternatives: *alt_eth
+    output: F6c_eth.values.eth_figure
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- fold comparisons
+  F6c_mcr_vs_rat_stim.fold:
+    item: F6c_mcr_vs_rat_stim
+    formula: r = mr/mh
+    anchor:
+      quote: The MCR was similar to the control rat micro-tissues and 1.5-fold lower as compared to those stimulated
+      where: Results, Human iPSC-CM-based 3D micro-cardiac construct maturation
+    library: {formula: ratio_def, vars: {r: r, a: mr, b: mh}}
+    inputs:
+      mr: {not_stated: true, kind: not stated, note: "stimulated rat MCR, only plotted in Fig. 5d (no reading)"}
+      mh: {value: F6c_mcr.values.mcr_figure, part: mean, kind: not stated}
+    output: F6c_mcr_vs_rat_stim.values.mcr_fold
+    alternatives:
+    - {label: fold as human over rat, formula: r = mh/mr, note: '"1.5-fold lower" read as the human value being 1/1.5 of the rat value gives the same r; listed in case the paper meant mh/mr = 1.5'}
+    aggregation: of means
+  F6c_eth_vs_cmw.fold:
+    item: F6c_eth_vs_cmw
+    formula: r = ec/eh
+    anchor:
+      quote: responded to electric pacing signals with an electric potential threshold 10-fold lower than the stimulated CMW
+      where: Discussion
+    library: {formula: ratio_def, vars: {r: r, a: ec, b: eh}}
+    inputs:
+      ec:
+        by_reference:
+          citation: c16
+          anchor: {quote: the so-called cardiac microwire (CMW) technology, where: Discussion}
+        kind: not stated
+      eh: {value: F6c_eth.values.eth_text, part: mean, kind: not stated}
+    output: F6c_eth_vs_cmw.values.eth_fold
+    aggregation: of means
+    note: The CMW threshold comes from ref. 16 and is not printed here.
+
+assumptions:
+  S6_myh6.expression: &as_qpcr
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  S6_myh7.expression: *as_qpcr
+  S6_mlc2a.expression: *as_qpcr
+  S6_mlc2v.expression: *as_qpcr
+  S6_tpni.expression: *as_qpcr
+  S6_cx43.expression: *as_qpcr
+  S6_ncadh.expression: *as_qpcr
+
+bounds:
+- {item: F3a_cm_fraction, value: F3a_cm_fraction.values.cm_monolayer, formula: fraction_bounds}
+- {item: F3a_cm_fraction, value: F3a_cm_fraction.values.cm_gel3d, formula: fraction_bounds}
+- {item: F3a_fb_fraction, value: F3a_fb_fraction.values.fb_monolayer, formula: fraction_bounds}
+- {item: F3a_fb_fraction, value: F3a_fb_fraction.values.fb_gel3d, formula: fraction_bounds}
+- {item: F3b_proliferation, value: F3b_proliferation.values.prolif_stim, formula: fraction_bounds}
+- {item: F3b_proliferation, value: F3b_proliferation.values.prolif_static, formula: fraction_bounds}
+- {item: F3c_viability, value: F3c_viability.values.live_stim, formula: fraction_bounds}
+- {item: F3c_viability, value: F3c_viability.values.live_static, formula: fraction_bounds}
+- {item: F5e_amplitude, value: F5e_amplitude.values.amp_stim, formula: fraction_bounds}
+- {item: F5e_amplitude, value: F5e_amplitude.values.amp_static, formula: fraction_bounds}
+- {item: F6c_amplitude, value: F6c_amplitude.values.amp_figure, formula: fraction_bounds}
+
+proposals: []

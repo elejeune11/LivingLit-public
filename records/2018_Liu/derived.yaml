@@ -1,0 +1,183 @@
+record: 2018_Liu
+formula_library_version: 41
+agent: {model: llm, instructions: formulas_v3}
+
+# No readings.yaml or data.yaml exist for this paper (every plotted panel is bars only, and figures.yaml
+# reads none), and no derived value is printed. Every derivation below is therefore checked symbolically
+# against the library only; numbers cannot be rebuilt.
+
+derived:
+  # ------------------------------------------------------------ circularity index (Methods: 4πA/P²)
+  F2CL_circ.circularity:
+    item: F2CL_circ
+    measure: "circularity index"
+    formula: "C = 4*pi*A/P**2"
+    anchor: &a_circ {quote: "The circularity index was calculated as 4πA/P2, where A is the area, and P is the perimeter", where: "Methods, Immunofluorescence"}
+    library: {formula: circularity_def, vars: {c: C, A: A, P: P}}
+    inputs:
+      A: {item: F2CL_area, kind: per sample}
+      P: {item: F2CL_perim, kind: per sample}
+    aggregation: mean of per-sample
+    note: &n_circ "'The cell area, cell perimeter, and cell circularity index of each cell was analyzed': computed per cell, then averaged. The Fig. 2 legend also says all data were normalised to sheet-day 15; whether panel K is normalised is not legible from the record."
+  S2_circ_d15.circularity:
+    item: S2_circ_d15
+    measure: "circularity index"
+    formula: "C = 4*pi*A/P**2"
+    anchor: *a_circ
+    library: {formula: circularity_def, vars: {c: C, A: A, P: P}}
+    inputs:
+      A: {item: S2_area_d15, kind: per sample}
+      P: {item: S2_perim_d15, kind: per sample}
+    aggregation: mean of per-sample
+    note: "Computed per cell ('of each cell was analyzed'), then averaged."
+  S2_circ_d30.circularity:
+    item: S2_circ_d30
+    measure: "circularity index"
+    formula: "C = 4*pi*A/P**2"
+    anchor: *a_circ
+    library: {formula: circularity_def, vars: {c: C, A: A, P: P}}
+    inputs:
+      A: {item: S2_area_d30, kind: per sample}
+      P: {item: S2_perim_d30, kind: per sample}
+    aggregation: mean of per-sample
+    note: "Computed per cell ('of each cell was analyzed'), then averaged."
+
+  # ------------------------------------------------------------ qRT-PCR: comparative Ct method
+  F2GH_tnnt2.relative_expression: &qpcr
+    item: F2GH_tnnt2
+    measure: "TNNT2 mRNA expression"
+    formula: "R = 2**(-ddCt)"
+    anchor: &a_ct {quote: "The relative quantification was calculated according to the CT method", where: "Methods, qRT-PCR"}
+    library: {formula: ddct_relative_expression, vars: {r: R, ddct: ddCt}}
+    inputs:
+      ddCt: {not_stated: true, kind: per sample, note: "Ct values, reference gene and calibrator not stated; the Fig. 2 legend says data were normalised to sheet-day 15, which would make sheet-d15 the calibrator"}
+    aggregation: not stated
+    note: &n_ct "The extracted text reads 'according to the CT method'; a ΔΔ glyph may be lost in extraction. The comparative Ct (2^-ΔΔCt) method is the named operation. Reference gene not stated (Table S1 is an image)."
+  F3BC_TNNT2.relative_expression: {<<: *qpcr, item: F3BC_TNNT2, measure: "TNNT2 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_LRRC39.relative_expression: {<<: *qpcr, item: F3BC_LRRC39, measure: "LRRC39 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_MYH6.relative_expression: {<<: *qpcr, item: F3BC_MYH6, measure: "MYH6 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_MYH7.relative_expression: {<<: *qpcr, item: F3BC_MYH7, measure: "MYH7 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_TNNI3.relative_expression: {<<: *qpcr, item: F3BC_TNNI3, measure: "TNNI3 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_MYL2.relative_expression: {<<: *qpcr, item: F3BC_MYL2, measure: "MYL2 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_MYL7.relative_expression: {<<: *qpcr, item: F3BC_MYL7, measure: "MYL7 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_NPPA.relative_expression: {<<: *qpcr, item: F3BC_NPPA, measure: "NPPA mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_SERCA2.relative_expression: {<<: *qpcr, item: F3BC_SERCA2, measure: "SERCA2 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_RYR2.relative_expression: {<<: *qpcr, item: F3BC_RYR2, measure: "RYR2 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_SCN5A.relative_expression: {<<: *qpcr, item: F3BC_SCN5A, measure: "SCN5A mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_CACNA1C.relative_expression: {<<: *qpcr, item: F3BC_CACNA1C, measure: "CACNA1C mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_KCNH2.relative_expression: {<<: *qpcr, item: F3BC_KCNH2, measure: "KCNH2 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_KCNQ1.relative_expression: {<<: *qpcr, item: F3BC_KCNQ1, measure: "KCNQ1 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F3BC_KCNJ2.relative_expression: {<<: *qpcr, item: F3BC_KCNJ2, measure: "KCNJ2 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F6_ncad.relative_expression: {<<: *qpcr, item: F6_ncad, measure: "N-CAD mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F6_jup.relative_expression: {<<: *qpcr, item: F6_jup, measure: "JUP mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+  F6_cx43_mrna.relative_expression: {<<: *qpcr, item: F6_cx43_mrna, measure: "CX43 mRNA expression", inputs: {ddCt: {not_stated: true, kind: per sample}}, note: *n_ct}
+
+  # ------------------------------------------------------------ normalised to sheet-day 15 (Methods: X/xsheet-d15)
+  F2GH_ctnt.normalised: &norm
+    item: F2GH_ctnt
+    measure: "cTnT fluorescence intensity"
+    formula: "y = X/X0"
+    anchor: &a_norm {quote: "Mapping data were normalized to a 0-1 scale, X/xsheet-d15", where: "Methods, Data analysis and statistics"}
+    library: {formula: ratio_def, vars: {r: y, a: X, b: X0}}
+    inputs:
+      X: {not_stated: true, kind: per sample}
+      X0: {not_stated: true, kind: not stated, note: "the sheet-d15 value: its group mean (one constant) or a per-sample pairing is not stated"}
+    aggregation: not stated
+    note: "Fig. 2 legend: 'All data were normalized to the sheet-day 15 group'. The axis reads TNNT2/DAPI (AU), itself a ratio to DAPI; how the DAPI ratio and the sheet-d15 normalisation combine is not stated."
+  F2CL_mito.normalised:
+    <<: *norm
+    item: F2CL_mito
+    measure: "average MitoTracker density"
+    note: "Fig. 2 legend: 'All data were normalized to the sheet-day 15 group'."
+  S1_tnnt2.normalised:
+    <<: *norm
+    item: S1_tnnt2
+    measure: "percentage of TNNT2+ cells"
+    note: "Fig. S1 legend: normalised to the sheet-day 15 group. The printed 85.92% and 86.78% are from the representative histograms, not the normalised bars, so they are not this derivation's output."
+  S3_myl2.normalised:
+    <<: *norm
+    item: S3_myl2
+    measure: "percentage of MYL2 positive cells"
+    note: "Fig. S3 legend: 'All data were normalized to the sheet-day 15 group'."
+  S3_myl7.normalised:
+    <<: *norm
+    item: S3_myl7
+    measure: "percentage of MYL7 positive cells"
+    note: "Fig. S3 legend: 'All data were normalized to the sheet-day 15 group'."
+  F5C_ver.normalised: &norm_f5
+    <<: *norm
+    item: F5C_ver
+    measure: "beating rate"
+    alternatives:
+      - {label: "normalised to sheet-day 15 at 0 nM (as the legend states)", formula: "y = X/X0"}
+      - {label: "normalised to the 0 nM group of the same shape (each shape's 0 nM bar is drawn at 1)", formula: "y = X/X0"}
+    note: "Fig. 5 legend: 'All data were normalized to the sheet-day 15 group', but each shape's 0 nM bar is at 1, so the reference may be each shape's own 0 nM group."
+  F5C_iso.normalised: {<<: *norm_f5, item: F5C_iso}
+  F5C_nis.normalised: {<<: *norm_f5, item: F5C_nis}
+  F5C_nif.normalised: {<<: *norm_f5, item: F5C_nif}
+
+  # ------------------------------------------------------------ named fold change (RNAseq heat map)
+  F3A_heatmap.fold_change:
+    item: F3A_heatmap
+    measure: "fold change in cardiac maturation-related gene expression"
+    formula: "FC = Xnet/Xsheet"
+    anchor: {quote: "the fold change in cardiac maturation-related gene expression decreased in net-d15/sheet-d30 compared with the net-d15/sheet-d15", where: "Results"}
+    library: {formula: ratio_def, vars: {r: FC, a: Xnet, b: Xsheet}}
+    inputs:
+      Xnet: {not_stated: true, kind: per sample, note: "RNAseq expression of net-d15; not recorded"}
+      Xsheet: {not_stated: true, kind: per sample, note: "RNAseq expression of sheet-d15 or sheet-d30; not recorded"}
+    aggregation: not stated
+    note: "Two ratios, net-d15/sheet-d15 and net-d15/sheet-d30, shown only as a heat map; whether the map shows the ratio or its log is not stated."
+
+  # ------------------------------------------------------------ speckle-tracking velocities: method by citation only
+  F4_mhv.velocity:
+    item: F4_mhv
+    measure: "maximum horizontal velocity"
+    formula: "not stated"
+    anchor: &a_speckle {quote: "A cross-correlation-based speckle tracking method that is widely used in the field of ultrasound elastography [37]", where: "Methods, Video analysis"}
+    no_formula: &nf_speckle "velocity estimated by cross-correlation speckle tracking, stated only by citation [37]; the maximum of the local velocity per cycle is taken. Image-correlation tracking is beyond closed-form algebra."
+    inputs:
+      method: {by_reference: {citation: c37, anchor: *a_speckle}, kind: not stated}
+  F4_mlv.velocity:
+    item: F4_mlv
+    measure: "maximum longitudinal velocity"
+    formula: "not stated"
+    anchor: *a_speckle
+    no_formula: *nf_speckle
+    inputs:
+      method: {by_reference: {citation: c37, anchor: *a_speckle}, kind: not stated}
+
+assumptions:
+  F2GH_tnnt2.relative_expression: &ct_asm
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F3BC_TNNT2.relative_expression: *ct_asm
+  F3BC_LRRC39.relative_expression: *ct_asm
+  F3BC_MYH6.relative_expression: *ct_asm
+  F3BC_MYH7.relative_expression: *ct_asm
+  F3BC_TNNI3.relative_expression: *ct_asm
+  F3BC_MYL2.relative_expression: *ct_asm
+  F3BC_MYL7.relative_expression: *ct_asm
+  F3BC_NPPA.relative_expression: *ct_asm
+  F3BC_SERCA2.relative_expression: *ct_asm
+  F3BC_RYR2.relative_expression: *ct_asm
+  F3BC_SCN5A.relative_expression: *ct_asm
+  F3BC_CACNA1C.relative_expression: *ct_asm
+  F3BC_KCNH2.relative_expression: *ct_asm
+  F3BC_KCNQ1.relative_expression: *ct_asm
+  F3BC_KCNJ2.relative_expression: *ct_asm
+  F6_ncad.relative_expression: *ct_asm
+  F6_jup.relative_expression: *ct_asm
+  F6_cx43_mrna.relative_expression: *ct_asm
+
+bounds:
+  - {item: F1D_eff, value: F1D_eff.values.eff_low_lo, formula: fraction_bounds}
+  - {item: F1D_eff, value: F1D_eff.values.eff_low_hi, formula: fraction_bounds}
+  - {item: F1D_eff, value: F1D_eff.values.eff_high, formula: fraction_bounds}
+  - {item: TXT1_success, value: TXT1_success.values.success, formula: fraction_bounds}
+  - {item: S1_tnnt2, value: S1_tnnt2.values.tnnt2_sheet_figure, formula: fraction_bounds}
+  - {item: S1_tnnt2, value: S1_tnnt2.values.tnnt2_net_figure, formula: fraction_bounds}
+
+proposals: []

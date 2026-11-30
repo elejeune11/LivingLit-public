@@ -1,0 +1,234 @@
+record: 2020_Toepfer
+formula_library_version: 69
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  ST1_participants.total:
+    item: ST1_participants
+    group: total
+    measure: number of SHaRe participants
+    formula: n_total = n_sarc_pos + n_sarc_neg + n_vus_pos + n_vus_neg
+    anchor: {quote: "Total SARC+ SARC- VUS-IHM+ VUS-IHM-", where: "Supplemental Table 1, column heads", file: cir-141-828-s001.pdf}
+    library:
+      formula: sum_of_four_parts
+      vars: {t: n_total, a: n_sarc_pos, b: n_sarc_neg, c: n_vus_pos, d: n_vus_neg}
+    inputs:
+      n_sarc_pos: {value: ST1_participants.values.n_sarc_pos, kind: constant}
+      n_sarc_neg: {value: ST1_participants.values.n_sarc_neg, kind: constant}
+      n_vus_pos: {value: ST1_participants.values.n_vus_pos, kind: constant}
+      n_vus_neg: {value: ST1_participants.values.n_vus_neg, kind: constant}
+    output: ST1_participants.values.n_total
+    note: "The table's Total column is read as the sum of its four genotype columns; the paper does not say the four groups partition the cohort."
+
+  ST3_rna_h403.myh7_fraction_wt:
+    item: ST3_rna_h403
+    group: wt
+    formula: f = MYH7/(MYH6 + MYH7)
+    anchor: &fq {quote: "The percentage of MYH7 expression was calculated as MYH7/(MYH6+MYH7)", where: "Supplemental Table 3 footnote", file: cir-141-828-s001.pdf}
+    library: &pw {formula: part_of_whole, vars: {f: f, a: MYH7, b: MYH6}}
+    inputs: &counts
+      MYH7: {not_stated: true, kind: per sample}
+      MYH6: {not_stated: true, kind: per sample}
+    output: ST3_rna_h403.values.rna_wt
+    aggregation: not stated
+    note: &fnote "Called a percentage in the footnote, printed as a fraction under a row labelled MYH7/MYH6; counts not printed."
+  ST3_rna_h403.myh7_fraction_h403:
+    item: ST3_rna_h403
+    group: h403
+    formula: f = MYH7/(MYH6 + MYH7)
+    anchor: *fq
+    library: *pw
+    inputs: *counts
+    output: ST3_rna_h403.values.rna_h403
+    aggregation: not stated
+    note: *fnote
+  ST3_rna_h719.myh7_fraction_h719:
+    item: ST3_rna_h719
+    group: h719
+    formula: f = MYH7/(MYH6 + MYH7)
+    anchor: *fq
+    library: *pw
+    inputs: *counts
+    output: ST3_rna_h719.values.rna_h719
+    aggregation: not stated
+    note: *fnote
+  ST3_protein_wt.myh7_fraction_wt:
+    item: ST3_protein_wt
+    group: wt
+    formula: f = MYH7/(MYH6 + MYH7)
+    anchor: *fq
+    library: *pw
+    inputs: *counts
+    output: ST3_protein_wt.values.protein_wt
+    aggregation: not stated
+    note: *fnote
+
+  ST3_myh7_fold.fold:
+    item: ST3_myh7_fold
+    group: wt
+    measure: MYH7 expression relative to MYH6
+    formula: fold = f/(1 - f)
+    anchor: {quote: "RNA sequencing demonstrated 20-fold greater expression of MYH7 than MYH6", where: "Results, page 833"}
+    library:
+      formula: ratio_from_fraction
+      vars: {r: fold, f: f}
+    inputs:
+      f:
+        value: ST3_rna_h403.values.rna_wt
+        part: mean
+        kind: constant
+        note: "the WT MYH7 fraction MYH7/(MYH6+MYH7) of Supplemental Table 3, which the sentence cites"
+    output: ST3_myh7_fold.values.fold
+    alternatives:
+      - label: "as named: fold = MYH7/MYH6 from counts (ratio_def); counts not printed"
+        formula: fold = MYH7/MYH6
+      - label: "row label read literally: the printed MYH7/MYH6 = 0.95 is the ratio itself"
+        formula: fold = f
+        note: "would contradict '20-fold greater'"
+    note: "The named fold change MYH7/MYH6 is rebuilt from the Table III fraction f = MYH7/(MYH6+MYH7), since MYH7/MYH6 = f/(1 - f)."
+
+  F1F_srx_difference.srx_more:
+    item: F1F_srx_difference
+    measure: proportion of myosin heads in the SRX conformation
+    formula: d = srx_torpor - srx_arousal
+    anchor: {quote: "Hibernating ground squirrels had 10% more cardiac myosins in the SRX conformation than when squirrels were active", where: "Discussion, page 840"}
+    library:
+      formula: difference_from_reference
+      vars: {d: d, x: srx_torpor, x0: srx_arousal}
+    inputs:
+      srx_torpor: {value: F1F_srx_torpor_vs_summer.values.srx_torpor, kind: constant}
+      srx_arousal: {value: F1F_srx_arousal.values.srx_arousal, kind: constant}
+    output: F1F_srx_difference.values.srx_more
+    alternatives:
+      - label: "relative change (relative_change): (75 - 65)/65 = 15 %"
+        formula: d = (srx_torpor - srx_arousal)/srx_arousal
+    note: "'10% more' read as a difference in percentage points; the active-state SRX is the 65% printed for arousal and IBE together."
+
+  F1E_drx_arousal.drx_proportion:
+    item: F1E_drx_arousal
+    formula: not stated
+    anchor: {quote: "Where A1 is the amplitude of the initial rapid decay approximating the disordered relaxed state (DRX)", where: "Supplement, Mant-ATP methods", file: cir-141-828-s001.pdf}
+    no_formula: &fit "the proportion comes from the amplitudes of an unconstrained double-exponential fit (Normalized Fluorescence = 1 - A1(1 - exp(-t/T1)) - A2(1 - exp(-t/T2))); whether it is the amplitude itself or the amplitude over A1 + A2 is not stated, and curve fitting is outside closed-form checks"
+    inputs: &amps
+      A1: {not_stated: true, kind: per sample}
+      A2: {not_stated: true, kind: per sample}
+    output: F1E_drx_arousal.values.drx_arousal
+    aggregation: not stated
+    alternatives:
+      - {label: "amplitude itself: p = A1", formula: p = A1}
+      - {label: "share of the two amplitudes (part_of_whole): p = A1/(A1 + A2)", formula: p = A1/(A1 + A2)}
+  F1F_srx_arousal.srx_proportion:
+    item: F1F_srx_arousal
+    formula: not stated
+    anchor: &a2 {quote: "A2 is the slower second decay approximating the proportion of myosin heads in the super relaxed state (SRX)", where: "Supplement, Mant-ATP methods", file: cir-141-828-s001.pdf}
+    no_formula: *fit
+    inputs: *amps
+    output: F1F_srx_arousal.values.srx_arousal
+    aggregation: not stated
+    alternatives: &a2alt
+      - {label: "amplitude itself: p = A2", formula: p = A2}
+      - {label: "share of the two amplitudes (part_of_whole): p = A2/(A1 + A2)", formula: p = A2/(A1 + A2)}
+  F1F_srx_torpor_vs_summer.srx_proportion:
+    item: F1F_srx_torpor_vs_summer
+    formula: not stated
+    anchor: *a2
+    no_formula: *fit
+    inputs: *amps
+    output: F1F_srx_torpor_vs_summer.values.srx_torpor
+    aggregation: not stated
+    alternatives: *a2alt
+
+  F5C_pcr_atp.ratio_wt:
+    item: F5C_pcr_atp
+    group: wt
+    measure: phosphocreatine/ATP
+    formula: r = PCr/ATP
+    anchor: &pcr {quote: "Mass spectrometry assessment of total cell PCr/ATP", where: "Fig. 5 legend, page 836"}
+    library: &pcrlib {formula: ratio_def, vars: {r: r, a: PCr, b: ATP}}
+    inputs:
+      PCr: {reading: f5_ad/A wt, kind: per sample}
+      ATP: {reading: f5_ad/B wt, kind: per sample}
+    aggregation: not stated
+    note: "No printed output: the rebuilt ratio is for comparison with the Fig. 5C readings (f5_ad/C wt). Points of panels A and B are not linked to samples, so a mean of per-sample ratios pairs them by index only."
+  F5C_pcr_atp.ratio_variant:
+    item: F5C_pcr_atp
+    group: variant
+    measure: phosphocreatine/ATP
+    formula: r = PCr/ATP
+    anchor: *pcr
+    library: *pcrlib
+    inputs:
+      PCr: {reading: f5_ad/A variant, kind: per sample}
+      ATP: {reading: f5_ad/B variant, kind: per sample}
+    aggregation: not stated
+    note: "No printed output: the rebuilt ratio is for comparison with the Fig. 5C readings (f5_ad/C variant). Points of panels A and B are not linked to samples, so a mean of per-sample ratios pairs them by index only."
+
+  F5D_nad_nadh.ratio:
+    item: F5D_nad_nadh
+    measure: NAD/NADH
+    formula: r = NAD/NADH
+    anchor: {quote: "mutant iPSC-CMs had increased NAD/NADH ratios", where: "Results, page 837"}
+    library: {formula: ratio_def, vars: {r: r, a: NAD, b: NADH}}
+    inputs:
+      NAD: {not_stated: true, kind: per sample}
+      NADH: {not_stated: true, kind: per sample}
+    aggregation: not stated
+    note: "NAD+ and NADH were measured but not shown separately; no printed output."
+
+  F5F_glucose.per_protein: &perprot
+    item: F5F_glucose
+    formula: q = area/protein
+    anchor: {quote: "normalized by total of protein", where: "Supplement, GC-MS methods", file: cir-141-828-s001.pdf}
+    library: {formula: ratio_def, vars: {r: q, a: area, b: protein}}
+    inputs:
+      area: {not_stated: true, kind: per sample}
+      protein: {not_stated: true, kind: per sample}
+    aggregation: not stated
+    note: "Peak area normalised by total protein (per mg); neither is printed, and the item has no printed output."
+  F5G_g6p.per_protein: {<<: *perprot, item: F5G_g6p}
+  F5H_f16p.per_protein: {<<: *perprot, item: F5H_f16p}
+  F5I_3pg.per_protein: {<<: *perprot, item: F5I_3pg}
+  F5J_pep.per_protein: {<<: *perprot, item: F5J_pep}
+  F5K_lactate.per_protein: {<<: *perprot, item: F5K_lactate}
+  S3A_glucose_m403.per_protein: {<<: *perprot, item: S3A_glucose_m403}
+  S3A_glucose_m719.per_protein: {<<: *perprot, item: S3A_glucose_m719}
+  S3B_pyruvate_m403.per_protein: {<<: *perprot, item: S3B_pyruvate_m403}
+  S3B_pyruvate_m719.per_protein: {<<: *perprot, item: S3B_pyruvate_m719}
+  S3C_g6p_m403.per_protein: {<<: *perprot, item: S3C_g6p_m403}
+  S3D_succinic.per_protein: {<<: *perprot, item: S3D_succinic}
+  S3E_fumaric.per_protein: {<<: *perprot, item: S3E_fumaric}
+  S3F_aconitic.per_protein: {<<: *perprot, item: S3F_aconitic}
+  S3G_citric.per_protein: {<<: *perprot, item: S3G_citric}
+
+  F4E_max_resp_h403.maximal: &maxr
+    item: F4E_max_resp_h403
+    formula: not stated
+    anchor: {quote: "according to the manufacturer's instructions", where: "Methods, Extracellular Flux and Metabolic Analyses, page 831"}
+    no_formula: "stated only by reference to the Cell Mito Stress Kit manufacturer's instructions (analysed in WAVE software); the paper does not state how maximal respiration is computed from the stress-test OCR"
+    inputs:
+      FCCP_OCR: {not_stated: true, kind: per sample}
+      nonmito_OCR: {not_stated: true, kind: per sample}
+    alternatives:
+      - label: "kit convention (mito_maximal_respiration): maximal = OCR after FCCP - non-mitochondrial OCR"
+        formula: maxr = FCCP_OCR - nonmito_OCR
+  F4E_max_resp_h606.maximal: {<<: *maxr, item: F4E_max_resp_h606}
+  F4E_max_resp_h719.maximal: {<<: *maxr, item: F4E_max_resp_h719}
+
+assumptions: {}
+bounds:
+  - {item: F1E_drx_arousal, value: F1E_drx_arousal.values.drx_arousal, formula: fraction_bounds}
+  - {item: F1F_srx_arousal, value: F1F_srx_arousal.values.srx_arousal, formula: fraction_bounds}
+  - {item: F1F_srx_torpor_vs_summer, value: F1F_srx_torpor_vs_summer.values.srx_torpor, formula: fraction_bounds}
+  - {item: ST3_rna_h403, value: ST3_rna_h403.values.rna_wt, formula: fraction_bounds}
+  - {item: ST3_rna_h403, value: ST3_rna_h403.values.rna_h403, formula: fraction_bounds}
+  - {item: ST3_rna_h719, value: ST3_rna_h719.values.rna_h719, formula: fraction_bounds}
+  - {item: ST3_protein_wt, value: ST3_protein_wt.values.protein_wt, formula: fraction_bounds}
+  - {item: ST2_ejection_fraction, value: ST2_ejection_fraction.values.ef_nc1, formula: fraction_bounds}
+  - {item: ST2_ejection_fraction, value: ST2_ejection_fraction.values.ef_nc2, formula: fraction_bounds}
+  - {item: ST2_ejection_fraction, value: ST2_ejection_fraction.values.ef_r17c, formula: fraction_bounds}
+  - {item: ST2_ejection_fraction, value: ST2_ejection_fraction.values.ef_a226v, formula: fraction_bounds}
+  - {item: ST2_ejection_fraction, value: ST2_ejection_fraction.values.ef_y883h, formula: fraction_bounds}
+  - {item: ST2_ejection_fraction, value: ST2_ejection_fraction.values.ef_e1039g, formula: fraction_bounds}
+  - {item: ST2_ejection_fraction, value: ST2_ejection_fraction.values.ef_r1606c, formula: fraction_bounds}
+proposals: []

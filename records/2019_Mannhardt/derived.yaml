@@ -1,0 +1,203 @@
+record: 2019_Mannhardt
+formula_library_version: 90
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---- force from post deflection (video-optical)
+  F2c_force.force:
+    item: F2c_force
+    measure: contraction force
+    formula: not stated
+    anchor: {quote: the basis of calculations including the known post geometry and elas, where: Methods 2.4}
+    no_formula: 'The main text gives the force calculation by citation (Hirt et al. 2012; Vandenburgh et al. 2008) and points
+      to Figure S4; no equation is in the main text and Figure S4 was not read by the formula agent.'
+    inputs:
+      calc:
+        by_reference:
+          citation: hirt2012
+          anchor: {quote: 'terial of the silicone post (Hirt et al., 2012; Figure S4)', where: Results 3.2}
+  F2c_force.reduction:
+    item: F2c_force
+    measure: contraction force
+    formula: s = (F0 - F1)/F0
+    anchor: {quote: 'by 44 ± 7% (n = 4, Figure 2c)', where: Results 3.2}
+    library: {formula: relative_decrease, vars: {s: s, x: F1, x0: F0}}
+    inputs:
+      F0: {not_stated: true, kind: per sample, note: force with two flexible posts (group flex); no value printed or read}
+      F1: {not_stated: true, kind: per sample, note: force with one fixed post (group fix1); no value printed or read}
+    output: F2c_force.values.reduction
+    aggregation: not stated
+  # ---- two methods on the same EHTs (paired tests)
+  F2f_T1C.method_difference:
+    item: F2f_T1C
+    group: eht
+    measure: contraction time T1
+    formula: d = TC - TF
+    anchor: {quote: "Paired student's t test: ns; n = 8", where: Fig. 2 legend}
+    library: {formula: difference_from_reference, vars: {d: d, x: TC, x0: TF}}
+    inputs:
+      TC: {item: F2f_T1C, kind: per sample}
+      TF: {item: F2f_T1F, kind: per sample}
+  F2f_T2C.method_difference:
+    item: F2f_T2C
+    group: eht
+    measure: relaxation time T2
+    formula: d = TC - TF
+    anchor: {quote: "Paired student's t test: ns; n = 8", where: Fig. 2 legend}
+    library: {formula: difference_from_reference, vars: {d: d, x: TC, x0: TF}}
+    inputs:
+      TC: {item: F2f_T2C, kind: per sample}
+      TF: {item: F2f_T2F, kind: per sample}
+  # ---- % of the respective baseline (Fig. 4c)
+  F4c_amp.pct_auxotonic:
+    item: F4c_amp
+    group: auxotonic
+    measure: charge amplitude
+    formula: r = x/x0
+    anchor: &pct {quote: Data are expressed as percentage of the respective baselines before administration of isoprenaline, where: Fig. 4 legend}
+    library: &ratio {formula: ratio_def, vars: {r: r, a: x, b: x0}}
+    inputs:
+      x: {item: S6_charge_auxotonic, kind: per sample, note: group auxotonic_iso of S6; no value printed or read}
+      x0: {item: S6_charge_auxotonic, kind: per sample, note: group auxotonic_bl of S6; no value printed or read}
+    output: F4c_amp.values.aux
+    aggregation: not stated
+  F4c_amp.pct_isometric:
+    item: F4c_amp
+    group: isometric
+    measure: charge amplitude
+    formula: r = x/x0
+    anchor: *pct
+    library: *ratio
+    inputs:
+      x: {item: S6_charge_isometric, kind: per sample, note: group isometric_iso of S6; no value printed or read}
+      x0: {item: S6_charge_isometric, kind: per sample, note: group isometric_bl of S6; no value printed or read}
+    output: F4c_amp.values.isom
+    aggregation: not stated
+  F4c_T1.pct_auxotonic:
+    item: F4c_T1
+    group: auxotonic
+    measure: contraction time T1
+    formula: r = x/x0
+    anchor: *pct
+    library: *ratio
+    inputs:
+      x: {item: S6_T1_auxotonic, kind: per sample, note: group auxotonic_iso of S6; no value printed or read}
+      x0: {item: S6_T1_auxotonic, kind: per sample, note: group auxotonic_bl of S6; no value printed or read}
+    output: F4c_T1.values.aux
+    aggregation: not stated
+  F4c_T1.pct_isometric:
+    item: F4c_T1
+    group: isometric
+    measure: contraction time T1
+    formula: r = x/x0
+    anchor: *pct
+    library: *ratio
+    inputs:
+      x: {item: S6_T1_isometric, kind: per sample, note: group isometric_iso of S6; no value printed or read}
+      x0: {item: S6_T1_isometric, kind: per sample, note: group isometric_bl of S6; no value printed or read}
+    output: F4c_T1.values.isom
+    aggregation: not stated
+  F4c_T2.pct_auxotonic:
+    item: F4c_T2
+    group: auxotonic
+    measure: relaxation time T2
+    formula: r = x/x0
+    anchor: *pct
+    library: *ratio
+    inputs:
+      x: {item: S6_T2_auxotonic, kind: per sample, note: group auxotonic_iso of S6; no value printed or read}
+      x0: {item: S6_T2_auxotonic, kind: per sample, note: group auxotonic_bl of S6; no value printed or read}
+    output: F4c_T2.values.aux
+    aggregation: not stated
+  F4c_T2.pct_isometric:
+    item: F4c_T2
+    group: isometric
+    measure: relaxation time T2
+    formula: r = x/x0
+    anchor: *pct
+    library: *ratio
+    inputs:
+      x: {item: S6_T2_isometric, kind: per sample, note: group isometric_iso of S6; no value printed or read}
+      x0: {item: S6_T2_isometric, kind: per sample, note: group isometric_bl of S6; no value printed or read}
+    output: F4c_T2.values.isom
+    aggregation: not stated
+  # ---- 1/(T1+T2), from its label (Fig. S3 screenshot)
+  S3_invT.inverse_sum:
+    item: S3_invT
+    group: eht
+    measure: 1/(T1+T2)
+    formula: f = 1/(T1 + T2)
+    anchor: not stated
+    library: {formula: reciprocal_of_sum, vars: {r: f, a: T1, b: T2}}
+    inputs:
+      T1: {item: S3_T1, kind: per sample}
+      T2: {item: S3_T2, kind: per sample}
+    aggregation: not stated
+    note: The formula is the label of the value on the screenshot (an image), so no text anchor exists. The output
+      (S3_invT.values.mean) is left out because code reads the printed decimal commas as thousands separators (0,134 s as 134 s),
+      which makes the rebuilt value 1000 times too small and the verdict falsely inconsistent. Add the output once
+      decimal commas are parsed.
+  # ---- charge, the time integral of the current
+  F1c_charge.integral: &charge
+    item: F1c_charge
+    measure: charge
+    formula: Q = S
+    anchor: {quote: 'integrating the current signal [A] into', where: Methods 2.5}
+    no_formula: 'The charge is the time integral of the sampled current; no library entry covers an integral over a trace
+      and no current values are recorded.'
+    inputs:
+      S: {not_stated: true, kind: per sample, note: time integral of the induced current}
+  F4a_charge.integral:
+    <<: *charge
+    item: F4a_charge
+    measure: charge amplitude
+  F4b_charge.integral:
+    <<: *charge
+    item: F4b_charge
+    measure: charge amplitude
+  S6_charge_auxotonic.integral:
+    <<: *charge
+    item: S6_charge_auxotonic
+    measure: charge amplitude
+  S6_charge_isometric.integral:
+    <<: *charge
+    item: S6_charge_isometric
+    measure: charge amplitude
+  F5f_charge.integral:
+    <<: *charge
+    item: F5f_charge
+  TXT1_charge.integral:
+    <<: *charge
+    item: TXT1_charge
+  S3_charge.integral:
+    <<: *charge
+    item: S3_charge
+    measure: charge amplitude
+  S5_charge.integral:
+    <<: *charge
+    item: S5_charge
+    measure: charge amplitude
+bounds:
+- {item: F2c_force, value: F2c_force.values.reduction, formula: fraction_bounds}
+- {item: F2e_corr, value: F2e_corr.values.corr_text, formula: fraction_bounds}
+proposals:
+- formula: reciprocal_of_sum
+  kind: derived
+  statement: The reciprocal of the sum of two quantities of the same kind (e.g. one divided by contraction time plus relaxation
+    time) is a ratio with numerator 1 and the sum as denominator.
+  equations: [r = 1/(a + b)]
+  variables: {r: 1/D, a: D, b: D, t: D, one: dimensionless}
+  assumes: [one = 1]
+  uses:
+  - {formula: sum_of_parts, subs: {t: t, a: a, b: b}}
+  - {formula: ratio_def, subs: {r: r, a: one, b: t}}
+  does_not_apply: the sum of the reciprocals 1/a + 1/b, or a mean of per-sample reciprocals compared with the reciprocal of
+    the summed means
+  tests:
+  - given: {a: 0.25, b: 0.15}
+    expect: {r: 2.5}
+  - given: {a: 0.1, b: 0.4}
+    expect: {r: 2.0}
+  - given: {a: 0.25, b: 0.15}
+    does_not_apply: 'sum of the reciprocals: 10.667, not 2.5'

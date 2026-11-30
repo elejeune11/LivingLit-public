@@ -1,0 +1,72 @@
+# Written by code from changes.yaml (version 93); never edited.
+formula: pooled_mean_three_groups
+kind: derived
+statement: The mean of three groups pooled is the n-weighted mean of the group means, m = (n1*m1 + n2*m2 + n3*m3)/(n1 + n2
+  + n3).
+equations:
+- m = (n1*m1 + n2*m2 + n3*m3)/(n1 + n2 + n3)
+variables:
+  m: D
+  m1: D
+  m2: D
+  m3: D
+  n: count
+  n1: count
+  n2: count
+  n3: count
+  S: D
+  S1: D
+  S2: D
+  S3: D
+assumes:
+- S = S1 + S2 + S3
+- n = n1 + n2 + n3
+uses:
+- formula: mean_def
+  subs:
+    m: m
+    S: S
+    n: n
+- formula: mean_def
+  subs:
+    m: m1
+    S: S1
+    n: n1
+- formula: mean_def
+  subs:
+    m: m2
+    S: S2
+    n: n2
+- formula: mean_def
+  subs:
+    m: m3
+    S: S3
+    n: n3
+does_not_apply: groups that share samples, or medians; an unweighted mean of the three group means
+tests:
+- given:
+    n1: 1.0
+    m1: 2.0
+    n2: 2.0
+    m2: 5.0
+    n3: 1.0
+    m3: 8.0
+  expect:
+    m: 5.0
+- given:
+    n1: 2.0
+    m1: 1.0
+    n2: 1.0
+    m2: 4.0
+    n3: 1.0
+    m3: 6.0
+  expect:
+    m: 3.0
+- given:
+    n1: 2.0
+    m1: 1.0
+    n2: 1.0
+    m2: 4.0
+    n3: 1.0
+    m3: 6.0
+  does_not_apply: 'unweighted mean of the means: 11/3 = 3.67, not 3'

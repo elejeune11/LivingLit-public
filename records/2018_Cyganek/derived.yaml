@@ -1,0 +1,1953 @@
+record: 2018_Cyganek
+formula_library_version: 34
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F5G_beating.fold:
+    item: F5G_beating
+    measure: spontaneous beating frequency
+    formula: r = fa/fv
+    anchor:
+      quote: iPSC-aCMs beat around 4 times faster than iPSC-vCMs
+      where: Results, Functional analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: fa
+        b: fv
+    inputs:
+      fa:
+        value: F5G_beating.values.aCM
+        kind: constant
+        part: mean
+      fv:
+        value: F5G_beating.values.vCM
+        kind: constant
+        part: mean
+    output: F5G_beating.values.fold
+    note: '"around 4 times" read as the ratio of the two group means.'
+  F5_APD20_80.ratio_aCM:
+    item: F5_APD20_80
+    group: aCM
+    measure: APD20/APD80 ratio
+    formula: r = apd20/apd80
+    anchor:
+      quote: The APD20/APD80 ratio, a measurement of the AP plateau
+      where: Results, Functional analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: apd20
+        b: apd80
+    inputs:
+      apd20:
+        not_stated: true
+        kind: per sample
+      apd80:
+        not_stated: true
+        kind: per sample
+    output: F5_APD20_80.values.aCM
+    aggregation: not stated
+    note: APD20 and APD80 are not printed (only APD50); each cell is a mean of 5-9 recordings.
+  F5_APD20_80.ratio_vCM:
+    item: F5_APD20_80
+    group: vCM
+    measure: APD20/APD80 ratio
+    formula: r = apd20/apd80
+    anchor:
+      quote: The APD20/APD80 ratio, a measurement of the AP plateau
+      where: Results, Functional analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: apd20
+        b: apd80
+    inputs:
+      apd20:
+        not_stated: true
+        kind: per sample
+      apd80:
+        not_stated: true
+        kind: per sample
+    output: F5_APD20_80.values.vCM
+    aggregation: not stated
+    note: APD20 and APD80 are not printed (only APD50); each cell is a mean of 5-9 recordings.
+  F2C_V_pos_disc.sum_ctrl:
+    item: F2C_V_pos_disc
+    group: ctrl
+    measure: MLC2V+/MLC2A– or MLC2V+/MLC2A+ cells
+    formula: t = vpan + vpap
+    anchor:
+      quote: with 89% MLC2V+/MLC2A– or MLC2V+/MLC2A+, indicating a ventricular subtype
+      where: Discussion
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: vpan
+        b: vpap
+    inputs:
+      vpan:
+        value: F2C_V_pos_A_neg.values.ctrl
+        kind: constant
+        part: mean
+      vpap:
+        value: F2C_V_pos_A_pos.values.ctrl
+        kind: constant
+        part: mean
+    output: F2C_V_pos_disc.values.ctrl_disc
+    note: '"or" of two non-overlapping marker classes is their sum. The sentence opens "Our data are in line with previous studies showing that",
+      so the 89% may be the cited studies'' value rather than this paper''s.'
+  ST1_counts.total:
+    item: ST1_counts
+    measure: number of differentially expressed transcripts
+    formula: t = up + down
+    anchor:
+      quote: 1,902 transcripts with significant and more than 2-fold changes in expression levels (1,037 upregulated and 865 downregulated)
+      where: Results, Transcriptome and proteome
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: up
+        b: down
+    inputs:
+      up:
+        value: ST1_counts.values.up_text
+        kind: constant
+      down:
+        value: ST1_counts.values.down_text
+        kind: constant
+    output: ST1_counts.values.total_text
+  F4BC_counts.total:
+    item: F4BC_counts
+    measure: number of identified and differentially expressed proteins
+    formula: t = s + up + down
+    anchor:
+      quote: We identified 3,568 proteins present in our samples, 94 of which showed significantly higher expression and 178 of which showed significantly
+        lower
+      where: Results, Transcriptome and proteome
+    library:
+      formula: sum_of_three_parts
+      vars:
+        t: t
+        a: s
+        b: up
+        c: down
+    inputs:
+      s:
+        value: F4BC_counts.values.shared_fig
+        kind: constant
+      up:
+        value: F4BC_counts.values.up_fig
+        kind: constant
+      down:
+        value: F4BC_counts.values.down_fig
+        kind: constant
+    output: F4BC_counts.values.total_text
+    note: Reads the Fig. 4B Venn as a partition of the identified proteins into unchanged (3296), higher (94) and lower (178); the legend does
+      not name the Venn sets.
+  ST2_overlap.own_lower:
+    item: ST2_overlap
+    measure: number of overlapping differentially expressed genes
+    formula: t = o + v
+    anchor:
+      quote: List of 67 overlapping genes, which are significantly lower expressed both in iPSC-aCMs from our
+      where: Supplemental Table 2A caption
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: o
+        b: v
+    inputs:
+      o:
+        value: ST2_overlap.values.own_only_lower_fig
+        kind: constant
+      v:
+        value: ST2_overlap.values.overlap_lower_fig
+        kind: constant
+    output: ST2_overlap.values.own_lower_table
+    note: A Venn diagram (Supplemental Fig. 3B-D) splits each list into the genes found only in it and the overlap; the list size is their sum.
+  ST2_overlap.own_higher:
+    item: ST2_overlap
+    measure: number of overlapping differentially expressed genes
+    formula: t = o + v
+    anchor:
+      quote: List of 53 overlapping genes, which are significantly higher expressed both in iPSC-aCMs from our
+      where: Supplemental Table 2B caption
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: o
+        b: v
+    inputs:
+      o:
+        value: ST2_overlap.values.own_only_higher_fig
+        kind: constant
+      v:
+        value: ST2_overlap.values.overlap_higher_fig
+        kind: constant
+    output: ST2_overlap.values.own_higher_table
+    note: A Venn diagram (Supplemental Fig. 3B-D) splits each list into the genes found only in it and the overlap; the list size is their sum.
+  ST2_overlap.pub_lower:
+    item: ST2_overlap
+    measure: number of overlapping differentially expressed genes
+    formula: t = o + v
+    anchor:
+      quote: List of 67 overlapping genes, which are significantly lower expressed both in iPSC-aCMs from our
+      where: Supplemental Table 2A caption
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: o
+        b: v
+    inputs:
+      o:
+        value: ST2_overlap.values.pub_only_lower_fig
+        kind: constant
+      v:
+        value: ST2_overlap.values.overlap_lower_fig
+        kind: constant
+    output: ST2_overlap.values.pub_lower_table
+    note: A Venn diagram (Supplemental Fig. 3B-D) splits each list into the genes found only in it and the overlap; the list size is their sum.
+  ST2_overlap.pub_higher:
+    item: ST2_overlap
+    measure: number of overlapping differentially expressed genes
+    formula: t = o + v
+    anchor:
+      quote: List of 53 overlapping genes, which are significantly higher expressed both in iPSC-aCMs from our
+      where: Supplemental Table 2B caption
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: o
+        b: v
+    inputs:
+      o:
+        value: ST2_overlap.values.pub_only_higher_fig
+        kind: constant
+      v:
+        value: ST2_overlap.values.overlap_higher_fig
+        kind: constant
+    output: ST2_overlap.values.pub_higher_table
+    note: A Venn diagram (Supplemental Fig. 3B-D) splits each list into the genes found only in it and the overlap; the list size is their sum.
+  ST3_overlap.pub_lower:
+    item: ST3_overlap
+    measure: number of overlapping differentially expressed genes
+    formula: t = o + v
+    anchor:
+      quote: List of 152 overlapping genes, which are significantly lower expressed both in iPSC-aCMs from our
+      where: Supplemental Table 3A caption
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: o
+        b: v
+    inputs:
+      o:
+        value: ST3_overlap.values.pub_only_lower_fig
+        kind: constant
+      v:
+        value: ST3_overlap.values.overlap_lower_fig
+        kind: constant
+    output: ST3_overlap.values.pub_lower_table
+    note: A Venn diagram (Supplemental Fig. 3B-D) splits each list into the genes found only in it and the overlap; the list size is their sum.
+  ST4_overlap.pub_lower:
+    item: ST4_overlap
+    measure: number of overlapping differentially expressed genes
+    formula: t = o + v
+    anchor:
+      quote: List of 43 overlapping genes, which are significantly lower expressed both in iPSC-aCMs from our
+      where: Supplemental Table 4A caption
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: o
+        b: v
+    inputs:
+      o:
+        value: ST4_overlap.values.pub_only_lower_fig
+        kind: constant
+      v:
+        value: ST4_overlap.values.overlap_lower_fig
+        kind: constant
+    output: ST4_overlap.values.pub_lower_table
+    note: A Venn diagram (Supplemental Fig. 3B-D) splits each list into the genes found only in it and the overlap; the list size is their sum.
+  F4BC_counts.prot_higher:
+    item: F4BC_counts
+    measure: number of identified and differentially expressed proteins
+    formula: t = o + v
+    anchor:
+      quote: of which 24 candidates show the overlap between proteomic and transcriptomic data of iPSC-CMs
+      where: Supplemental Table 6 caption
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: o
+        b: v
+    inputs:
+      o:
+        value: ST6_overlap.values.prot_only_higher_fig
+        kind: constant
+      v:
+        value: ST6_overlap.values.rna_prot_higher_fig
+        kind: constant
+    output: F4BC_counts.values.up_legend
+    note: 'Supplemental Fig. 3E Venn: proteins only in the SILAC list plus the RNA-protein overlap give the SILAC list (Fig. 4B count).'
+  F4BC_counts.prot_lower:
+    item: F4BC_counts
+    measure: number of identified and differentially expressed proteins
+    formula: t = o + v
+    anchor:
+      quote: of which 67 candidates show the overlap between proteomic and transcriptomic data of iPSC-CMs
+      where: Supplemental Table 6 caption
+    library:
+      formula: sum_of_parts
+      vars:
+        t: t
+        a: o
+        b: v
+    inputs:
+      o:
+        value: ST6_overlap.values.prot_only_lower_fig
+        kind: constant
+      v:
+        value: ST6_overlap.values.rna_prot_lower_fig
+        kind: constant
+    output: F4BC_counts.values.down_legend
+    note: 'Supplemental Fig. 3E Venn: proteins only in the SILAC list plus the RNA-protein overlap give the SILAC list (Fig. 4B count).'
+  F4A_All.mean_lab15:
+    item: F4A_All
+    group: lab15
+    measure: incorporation rate of heavy-labeled arginine and lysine
+    formula: m = (arg + lys)/2
+    anchor:
+      quote: incorporation rates of heavy-labeled lysine, arginine, and mean are indicated
+      where: Fig. 4 legend
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: arg
+        b: lys
+    inputs:
+      arg:
+        value: F4A_Arg.values.lab15
+        kind: constant
+      lys:
+        value: F4A_Lys.values.lab15
+        kind: constant
+    output: F4A_All.values.lab15_fig
+    alternatives:
+    - label: pooled over all labelled peptides
+      note: share of heavy-labelled peptides over all peptides, weighted by the peptide count of each amino acid (counts not printed)
+  F4A_All.mean_lab30:
+    item: F4A_All
+    group: lab30
+    measure: incorporation rate of heavy-labeled arginine and lysine
+    formula: m = (arg + lys)/2
+    anchor:
+      quote: incorporation rates of heavy-labeled lysine, arginine, and mean are indicated
+      where: Fig. 4 legend
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: arg
+        b: lys
+    inputs:
+      arg:
+        value: F4A_Arg.values.lab30
+        kind: constant
+      lys:
+        value: F4A_Lys.values.lab30
+        kind: constant
+    output: F4A_All.values.lab30_fig
+    alternatives:
+    - label: pooled over all labelled peptides
+      note: share of heavy-labelled peptides over all peptides, weighted by the peptide count of each amino acid (counts not printed)
+  F4A_All.mean_lab45:
+    item: F4A_All
+    group: lab45
+    measure: incorporation rate of heavy-labeled arginine and lysine
+    formula: m = (arg + lys)/2
+    anchor:
+      quote: incorporation rates of heavy-labeled lysine, arginine, and mean are indicated
+      where: Fig. 4 legend
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: arg
+        b: lys
+    inputs:
+      arg:
+        value: F4A_Arg.values.lab45
+        kind: constant
+      lys:
+        value: F4A_Lys.values.lab45
+        kind: constant
+    output: F4A_All.values.lab45_fig
+    alternatives:
+    - label: pooled over all labelled peptides
+      note: share of heavy-labelled peptides over all peptides, weighted by the peptide count of each amino acid (counts not printed)
+  F6H_Iso.change_vEHM:
+    item: F6H_Iso
+    group: vEHM_Iso
+    measure: change of force of contraction
+    formula: d = (F - F0)/F0
+    anchor:
+      quote: 71% ± 10% increase in FOC in iPSC-vEHM
+      where: Results, Functional properties of EHM
+    library:
+      formula: relative_change
+      vars:
+        d: d
+        x: F
+        x0: F0
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F0:
+        not_stated: true
+        kind: per sample
+        note: FOC of the same EHM before Iso
+    output: F6H_Iso.values.vEHM
+    aggregation: not stated
+  F6H_Iso.change_aEHM:
+    item: F6H_Iso
+    group: aEHM_Iso
+    measure: change of force of contraction
+    formula: d = (F - F0)/F0
+    anchor:
+      quote: 73% ± 37% increase in FOC in iPSC-aEHM
+      where: Results, Functional properties of EHM
+    library:
+      formula: relative_change
+      vars:
+        d: d
+        x: F
+        x0: F0
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F0:
+        not_stated: true
+        kind: per sample
+        note: FOC of the same EHM before Iso
+    output: F6H_Iso.values.aEHM
+    aggregation: not stated
+  F6H_IsoCCh.change:
+    item: F6H_IsoCCh
+    measure: change of force of contraction
+    formula: d = (F - F0)/F0
+    anchor:
+      quote: Change of FOC in iPSC-EHM in response to acute stimulation with
+      where: Fig. 6 legend
+    library:
+      formula: relative_change
+      vars:
+        d: d
+        x: F
+        x0: F0
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F0:
+        not_stated: true
+        kind: per sample
+        note: 'reference FOC not stated: before any drug, or with Iso alone'
+    aggregation: not stated
+    note: Values only in Fig. 6H (not read).
+  F6H_CCh.change:
+    item: F6H_CCh
+    measure: change of force of contraction
+    formula: d = (F - F0)/F0
+    anchor:
+      quote: Change of FOC in iPSC-EHM in response to acute stimulation with
+      where: Fig. 6 legend
+    library:
+      formula: relative_change
+      vars:
+        d: d
+        x: F
+        x0: F0
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F0:
+        not_stated: true
+        kind: per sample
+        note: FOC of the same EHM before CCh
+    aggregation: not stated
+    note: Values only in Fig. 6H (not read).
+  F6F_FOC.foc_per_csa:
+    item: F6F_FOC
+    measure: force of contraction per cross-sectional area
+    formula: s = F/A
+    anchor:
+      quote: The overall force of contraction (FOC) corrected by CSA
+      where: Results, Functional properties of EHM
+    library:
+      formula: stress_def
+      vars:
+        sigma: s
+        F: F
+        A: A
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      A:
+        item: S5A_CSA
+        kind: per sample
+    aggregation: not stated
+    note: Values only in Fig. 6F (no points, not read); CSA per EHM is S5A_CSA.
+  F6F_inotropy.foc_per_csa:
+    item: F6F_inotropy
+    measure: force of contraction per cross-sectional area
+    formula: s = F/A
+    anchor:
+      quote: Analysis of force of contraction (FOC) in relation to cross-sectional area (CSA) of iPSC-EHM
+      where: Fig. 6 legend
+    library:
+      formula: stress_def
+      vars:
+        sigma: s
+        F: F
+        A: A
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      A:
+        item: S5A_CSA
+        kind: per sample
+    aggregation: not stated
+    note: Values only in Fig. 6F (no points, not read); CSA per EHM is S5A_CSA.
+  S5D_FOC_content.foc_per_content:
+    item: S5D_FOC_content
+    measure: force of contraction per muscle content
+    formula: r = F/c
+    anchor:
+      quote: FOC normalized to muscle content of iPSC-aEHM
+      where: Results, Functional properties of EHM
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: F
+        b: c
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      c:
+        item: S5C_content
+        kind: per sample
+    aggregation: not stated
+    note: Values only in Supplemental Fig. 5D (not read). Whether FOC or FOC/CSA is divided by the content is not stated.
+  F6G_2Hz.fold_1Hz:
+    item: F6G_2Hz
+    measure: force of contraction (fold of 1 Hz)
+    formula: r = F/F1
+    anchor:
+      quote: increasing stimulation frequencies normalized to individual EHM at 1 Hz
+      where: Fig. 6 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: F
+        b: F1
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F1:
+        not_stated: true
+        kind: per sample
+        note: FOC of the same EHM at 1 Hz
+    aggregation: mean of per-sample
+    note: Values only in Fig. 6G (no points, not read).
+  F6G_3Hz.fold_1Hz:
+    item: F6G_3Hz
+    measure: force of contraction (fold of 1 Hz)
+    formula: r = F/F1
+    anchor:
+      quote: increasing stimulation frequencies normalized to individual EHM at 1 Hz
+      where: Fig. 6 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: F
+        b: F1
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F1:
+        not_stated: true
+        kind: per sample
+        note: FOC of the same EHM at 1 Hz
+    aggregation: mean of per-sample
+    note: Values only in Fig. 6G (no points, not read).
+  F6G_vEHM_FFR.fold_1Hz:
+    item: F6G_vEHM_FFR
+    measure: force-frequency response
+    formula: r = F/F1
+    anchor:
+      quote: increasing stimulation frequencies normalized to individual EHM at 1 Hz
+      where: Fig. 6 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: F
+        b: F1
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F1:
+        not_stated: true
+        kind: per sample
+        note: FOC of the same EHM at 1 Hz
+    aggregation: mean of per-sample
+    note: Values only in Fig. 6G (no points, not read).
+  F6G_aEHM_FFR.fold_1Hz:
+    item: F6G_aEHM_FFR
+    measure: force-frequency response
+    formula: r = F/F1
+    anchor:
+      quote: increasing stimulation frequencies normalized to individual EHM at 1 Hz
+      where: Fig. 6 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: F
+        b: F1
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+      F1:
+        not_stated: true
+        kind: per sample
+        note: FOC of the same EHM at 1 Hz
+    aggregation: mean of per-sample
+    note: Values only in Fig. 6G (no points, not read).
+  S5B_EC50.ec50:
+    item: S5B_EC50
+    measure: EC50 for calcium
+    formula: not stated
+    anchor:
+      quote: Determination of half maximal effective concentration (EC50) for calcium of individual iPSC-EHM by analysis of normalized force of
+        contraction
+      where: Supplemental Fig. 5 legend
+    no_formula: EC50 from a concentration-response fit of normalized FOC per EHM; the fitted function is not stated
+    inputs:
+      Fn:
+        not_stated: true
+        kind: per sample
+  F1BC_WNT3A.rel_expr:
+    item: F1BC_WNT3A
+    measure: WNT3A expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_WNT8A.rel_expr:
+    item: F1BC_WNT8A
+    measure: WNT8A expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_LEF1_d2.rel_expr:
+    item: F1BC_LEF1_d2
+    measure: LEF1 expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_LEF1_d4.rel_expr:
+    item: F1BC_LEF1_d4
+    measure: LEF1 expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_LEF1_d6.rel_expr:
+    item: F1BC_LEF1_d6
+    measure: LEF1 expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_LEF1_d10.rel_expr:
+    item: F1BC_LEF1_d10
+    measure: LEF1 expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_LEF1_d14.rel_expr:
+    item: F1BC_LEF1_d14
+    measure: LEF1 expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_HOXA1_ctrl.rel_expr:
+    item: F1BC_HOXA1_ctrl
+    measure: HOXA1 expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_HOXA1_d4.rel_expr:
+    item: F1BC_HOXA1_d4
+    measure: HOXA1 expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_HOXA1_d6.rel_expr:
+    item: F1BC_HOXA1_d6
+    measure: HOXA1 expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_RARB_d4.rel_expr:
+    item: F1BC_RARB_d4
+    measure: RARB expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_RARB_d6.rel_expr:
+    item: F1BC_RARB_d6
+    measure: RARB expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_RARB_d10.rel_expr:
+    item: F1BC_RARB_d10
+    measure: RARB expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  F1BC_RARB_d14.rel_expr:
+    item: F1BC_RARB_d14
+    measure: RARB expression
+    formula: r = g/gapdh
+    anchor:
+      quote: values were normalized to GAPDH expression as housekeeping gene
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: g
+        b: gapdh
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    aggregation: not stated
+    note: Band intensities not printed; the Fig. 1C readings are the normalised means (outputs), not inputs.
+  S2_MYL7_d30.rel_expr:
+    item: S2_MYL7_d30
+    measure: MYL7 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_MYL7_d60.rel_expr:
+    item: S2_MYL7_d60
+    measure: MYL7 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_GJA5_d30.rel_expr:
+    item: S2_GJA5_d30
+    measure: GJA5 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_GJA5_d60.rel_expr:
+    item: S2_GJA5_d60
+    measure: GJA5 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_NR2F2_d30.rel_expr:
+    item: S2_NR2F2_d30
+    measure: NR2F2 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_NR2F2_d60.rel_expr:
+    item: S2_NR2F2_d60
+    measure: NR2F2 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_MYL2_d30.rel_expr:
+    item: S2_MYL2_d30
+    measure: MYL2 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_MYL2_d60.rel_expr:
+    item: S2_MYL2_d60
+    measure: MYL2 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_GJA1_d30.rel_expr:
+    item: S2_GJA1_d30
+    measure: GJA1 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_GJA1_d60.rel_expr:
+    item: S2_GJA1_d60
+    measure: GJA1 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_IRX4_d30.rel_expr:
+    item: S2_IRX4_d30
+    measure: IRX4 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_IRX4_d60.rel_expr:
+    item: S2_IRX4_d60
+    measure: IRX4 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_NKX25_d30.rel_expr:
+    item: S2_NKX25_d30
+    measure: NKX2-5 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  S2_NKX25_d60.rel_expr:
+    item: S2_NKX25_d60
+    measure: NKX2-5 expression
+    formula: r = (g/t)/(g0/t0)
+    anchor:
+      quote: values were normalized to CM-restricted TNNT2 expression and to controls at day 30
+      where: Methods, RNA analysis
+    library:
+      formula: ratio_of_products
+      vars:
+        r: r
+        a1: g
+        a2: t0
+        b1: t
+        b2: g0
+    inputs:
+      g:
+        not_stated: true
+        kind: per sample
+      t:
+        not_stated: true
+        kind: per sample
+      g0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+      t0:
+        not_stated: true
+        kind: per sample
+        note: day-30 control
+    aggregation: not stated
+    note: Whether each sample is divided by the mean of the day-30 controls or by its own control is not stated.
+  F3D_MYL2_d30.ddct:
+    item: F3D_MYL2_d30
+    measure: MYL2 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_MYL2_d60.ddct:
+    item: F3D_MYL2_d60
+    measure: MYL2 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_GJA1_d30.ddct:
+    item: F3D_GJA1_d30
+    measure: GJA1 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_GJA1_d60.ddct:
+    item: F3D_GJA1_d60
+    measure: GJA1 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_NR2F2_d30.ddct:
+    item: F3D_NR2F2_d30
+    measure: NR2F2 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_NR2F2_d60.ddct:
+    item: F3D_NR2F2_d60
+    measure: NR2F2 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_NPPA_d30.ddct:
+    item: F3D_NPPA_d30
+    measure: NPPA expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_NPPA_d60.ddct:
+    item: F3D_NPPA_d60
+    measure: NPPA expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_KCNA5_d30.ddct:
+    item: F3D_KCNA5_d30
+    measure: KCNA5 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_KCNA5_d60.ddct:
+    item: F3D_KCNA5_d60
+    measure: KCNA5 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_CACNA1D_d30.ddct:
+    item: F3D_CACNA1D_d30
+    measure: CACNA1D expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_CACNA1D_d60.ddct:
+    item: F3D_CACNA1D_d60
+    measure: CACNA1D expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_TNNT2_d30.ddct:
+    item: F3D_TNNT2_d30
+    measure: TNNT2 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_TNNT2_d60.ddct:
+    item: F3D_TNNT2_d60
+    measure: TNNT2 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_NKX25_d30.ddct:
+    item: F3D_NKX25_d30
+    measure: NKX2-5 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+  F3D_NKX25_d60.ddct:
+    item: F3D_NKX25_d60
+    measure: NKX2-5 expression
+    formula: r = 2^(-ddct)
+    anchor:
+      quote: Analysis was conducted using the ΔΔCT method according to the SDS 2.4 program
+      where: Methods, RNA analysis
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: normalised to GAPDH and to controls at day 30
+    aggregation: not stated
+assumptions:
+  F3D_MYL2_d30.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_MYL2_d60.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_GJA1_d30.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_GJA1_d60.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_NR2F2_d30.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_NR2F2_d60.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_NPPA_d30.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_NPPA_d60.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_KCNA5_d30.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_KCNA5_d60.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_CACNA1D_d30.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_CACNA1D_d60.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_TNNT2_d30.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_TNNT2_d60.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_NKX25_d30.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3D_NKX25_d60.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+bounds:
+- item: F1D_ctrl_noSel
+  value: F1D_ctrl_noSel.values.ctnt_ctrl_noSel
+  formula: fraction_bounds
+- item: F1D_RA_noSel
+  value: F1D_RA_noSel.values.ctnt_RA_noSel
+  formula: fraction_bounds
+- item: F1D_RA_Sel
+  value: F1D_RA_Sel.values.ctnt_RA_Sel
+  formula: fraction_bounds
+- item: F1D_ctrl_Sel
+  value: F1D_ctrl_Sel.values.ctnt_ctrl_Sel
+  formula: fraction_bounds
+- item: F1D_representative
+  value: F1D_representative.values.rep_ctrl_noSel
+  formula: fraction_bounds
+- item: F1D_representative
+  value: F1D_representative.values.rep_RA_noSel
+  formula: fraction_bounds
+- item: F1D_representative
+  value: F1D_representative.values.rep_ctrl_Sel
+  formula: fraction_bounds
+- item: F1D_representative
+  value: F1D_representative.values.rep_RA_Sel
+  formula: fraction_bounds
+- item: F2C_V_pos_A_neg
+  value: F2C_V_pos_A_neg.values.ctrl
+  formula: fraction_bounds
+- item: F2C_V_pos_A_neg
+  value: F2C_V_pos_A_neg.values.RA
+  formula: fraction_bounds
+- item: F2C_V_pos_A_pos
+  value: F2C_V_pos_A_pos.values.ctrl
+  formula: fraction_bounds
+- item: F2C_V_pos_A_pos
+  value: F2C_V_pos_A_pos.values.RA
+  formula: fraction_bounds
+- item: F2C_V_neg_A_pos
+  value: F2C_V_neg_A_pos.values.ctrl
+  formula: fraction_bounds
+- item: F2C_V_neg_A_pos
+  value: F2C_V_neg_A_pos.values.RA_text
+  formula: fraction_bounds
+- item: F2C_V_neg_A_pos
+  value: F2C_V_neg_A_pos.values.RA_disc
+  formula: fraction_bounds
+- item: F2C_V_pos_disc
+  value: F2C_V_pos_disc.values.ctrl_disc
+  formula: fraction_bounds
+- item: F3AB_PCA
+  value: F3AB_PCA.values.pc1
+  formula: fraction_bounds
+- item: F3AB_PCA
+  value: F3AB_PCA.values.pc2
+  formula: fraction_bounds
+- item: F3AB_PCA
+  value: F3AB_PCA.values.pc3_supp
+  formula: fraction_bounds
+- item: F3AB_PCA
+  value: F3AB_PCA.values.pc4_supp
+  formula: fraction_bounds
+- item: F4A_Arg
+  value: F4A_Arg.values.lab15
+  formula: fraction_bounds
+- item: F4A_Arg
+  value: F4A_Arg.values.lab30
+  formula: fraction_bounds
+- item: F4A_Arg
+  value: F4A_Arg.values.lab45
+  formula: fraction_bounds
+- item: F4A_Lys
+  value: F4A_Lys.values.lab15
+  formula: fraction_bounds
+- item: F4A_Lys
+  value: F4A_Lys.values.lab30
+  formula: fraction_bounds
+- item: F4A_Lys
+  value: F4A_Lys.values.lab45
+  formula: fraction_bounds
+- item: F4A_All
+  value: F4A_All.values.lab15_fig
+  formula: fraction_bounds
+- item: F4A_All
+  value: F4A_All.values.lab30_fig
+  formula: fraction_bounds
+- item: F4A_All
+  value: F4A_All.values.lab45_fig
+  formula: fraction_bounds
+- item: F4A_All
+  value: F4A_All.values.lab45_text
+  formula: fraction_bounds
+proposals:
+- formula: mean_of_two
+  kind: derived
+  statement: The mean of two values is half their sum.
+  equations:
+  - m = (a + b)/2
+  variables:
+    m: D
+    a: D
+    b: D
+    t: D
+    n: count
+  assumes:
+  - n = 2
+  uses:
+  - formula: sum_of_parts
+    subs:
+      t: t
+      a: a
+      b: b
+  - formula: mean_def
+    subs:
+      m: m
+      S: t
+      n: n
+  does_not_apply: a mean weighted by counts (for example pooled over peptides), a median, or more than two values
+  tests:
+  - given:
+      a: 0.6
+      b: 0.8
+    expect:
+      m: 0.7
+  - given:
+      a: 1.0
+      b: 3.0
+    does_not_apply: 'weighted 3:1 toward a: 1.5, not 2'

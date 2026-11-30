@@ -1,0 +1,145 @@
+record: 2015_Mathur
+vocabulary_version: 235
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: platform
+    id: platform:barrier_fed_tissue_chip
+    label: barrier-fed microfluidic cardiac tissue chip
+    parent: platform:engineered_3d
+    definition: A microfluidic chip in which cardiomyocytes loaded into a narrow cell chamber self-assemble without added matrix, fed by diffusion
+      through arrays of micrometre-wide barrier microchannels from adjacent media channels.
+    scope: A matrix-free microtissue confined by the chamber itself and fed through endothelial-like barriers, with no anchoring posts stated; a
+      microtissue held by posts in its chamber is microfluidic cardiac microphysiological system, a cell-laden gel perfused in a chip is perfused
+      hydrogel microfluidic chip, and tissues linked by medium are multi-tissue chip.
+- add_term:
+    field: measure
+    id: measure:tracer_fluorescence_recovery
+    label: fluorescence recovery of a diffusing tracer
+    parent: null
+    definition: Recovery of the fluorescence of a soluble fluorescent tracer (qualifier tracer) in a bleached region (qualifier region) over time.
+    scope: Recovery by diffusion of an added tracer such as FITC-dextran, a readout of mass transport; recovery of a tagged protein of the cells is
+      fluorescence recovery after photobleaching, and passage of a tracer across a cell layer is barrier permeability.
+    qualifiers:
+      tracer: {dimension: text}
+      region: {dimension: text}
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:tracer_diffusion_time
+    label: characteristic diffusion time of a tracer
+    parent: measure:tracer_fluorescence_recovery
+    definition: Characteristic time of the diffusive recovery of a fluorescent tracer (qualifier tracer) after photobleaching of a region (qualifier
+      region).
+    scope: A time characterising the recovery; the recovery curve itself stays on the parent, and the mobile fraction of a tagged protein is mobile
+      fraction.
+    qualifiers:
+      tracer: {dimension: text}
+      region: {dimension: text}
+    dimension: time
+- standing_key:
+    measure: measure:tracer_fluorescence_recovery
+    value:
+      must_match: [platform@1, preparation, temperature, measure.tracer, measure.region, measure.level, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.tracer, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:tracer_diffusion_time
+    value:
+      must_match: [platform@1, preparation, temperature, measure.tracer, measure.region, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.tracer]
+      may_vary: [cell_line, day_of_measurement]
+- add_synonym: {id: 'platform:embryoid_body', text: EBs, anchor: 30 d EBs}
+- add_synonym: {id: 'preparation:fixed', text: fixed tissue, anchor: FRAP experiments were performed on fixed tissue samples in the device}
+- add_synonym: {id: 'preparation:tissue_slice', text: tissue slices, anchor: heart tissue slices}
+- add_synonym: {id: 'transgene:gcamp6', text: GCaMP6 reporter, anchor: hiPSC line expressing a GCaMP6 reporter}
+- add_synonym: {id: 'CL:2000046', field: cell_types, text: ventricular myocyte, anchor: Animal (pig ventricular myocyte)}
+mappings:
+- field: platform
+  stated: cardiac microphysiological system
+  terms: ['platform:barrier_fed_tissue_chip']
+  note: The paper's generic name is not added as a synonym; other chips carry the same words.
+- field: preparation
+  stated: cardiac tissue
+  terms: ['preparation:intact_tissue']
+- field: preparation
+  stated: papillary muscle
+  terms: ['preparation:intact_tissue']
+  note: A whole muscle; the source states nothing else about the borrowed preparation.
+- field: dissociation_reagent
+  stated: collagenase II + trypsin/EDTA
+  terms: ['dissociation_reagent:collagenase', 'dissociation_reagent:trypsin_edta']
+  qualifiers: {type: II}
+- field: supplements
+  stated: B27-C
+  terms: ['supplements:b27']
+  qualifiers: {formulation: B27-C}
+  note: The paper does not explain C; insulin content is not assumed.
+- field: measure
+  stated: characteristic diffusion time
+  terms: ['measure:tracer_diffusion_time']
+  qualifiers: {tracer: 4 kDa FITC-dextran}
+- field: measure
+  stated: normalized fluorescence recovery
+  terms: ['measure:tracer_fluorescence_recovery']
+  qualifiers: {tracer: 4 kDa FITC-dextran, expressed_as: normalised, normalised_to: prebleach fluorescence intensity}
+- field: measure
+  stated: beating velocity along the channel axis
+  terms: ['measure:contractile_velocity']
+  qualifiers: {component: along the channel axis}
+- field: measure
+  stated: beating velocity perpendicular to the channel axis
+  terms: ['measure:contractile_velocity']
+  qualifiers: {component: perpendicular to the channel axis}
+- field: measure
+  stated: sarcomeric alpha actinin staining
+  terms: ['measure:protein_staining']
+  qualifiers: {protein: sarcomeric alpha actinin}
+- field: measure
+  stated: normalized GCaMP6 fluorescence intensity
+  terms: ['measure:calcium_transient_trace']
+  qualifiers: {expressed_as: normalised}
+- field: measure
+  stated: relative beat rate
+  terms: ['measure:contraction_frequency']
+  qualifiers: {expressed_as: normalised}
+  note: The reference of the relative rate is not stated.
+- field: measure
+  stated: incidence of arrhythmia
+  terms: ['measure:arrhythmia_incidence']
+  qualifiers: {outcome: arrhythmia}
+- field: measure
+  stated: cessation of beating
+  terms: ['measure:complete_inhibition_concentration']
+  qualifiers: {response: beating}
+  note: The item's value is the concentration above which beating ceases (1 µM), a bound and not a fitted concentration.
+- field: measure
+  stated: EC50 of beat rate
+  terms: ['measure:ec50']
+  qualifiers: {response: beat rate}
+- field: measure
+  stated: IC50 of beat rate
+  terms: ['measure:ic50']
+  qualifiers: {response: beat rate}
+- field: measure
+  stated: unbound estimated therapeutic plasma concentration
+  terms: ['measure:effective_therapeutic_plasma_concentration']
+  qualifiers: {plasma_fraction: free}
+- field: measure
+  stated: cardiac protein expression
+  terms: ['measure:cardiac_marker_panel_staining']
+  qualifiers: {markers: 'sarcomeric alpha actinin, cardiac troponin, connexin'}
+- field: measure
+  stated: cTnT positive cells
+  terms: ['measure:marker_positive_cells']
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: field potential
+  terms: ['measure:field_potential_morphology']
+  note: A recorded trace; no term for the trace alone, so the nearest field potential term.

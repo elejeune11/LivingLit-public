@@ -1,0 +1,213 @@
+record: 2020_Homma
+vocabulary_version: 198
+agent: {model: llm, instructions: terms_v4}
+edits:
+  # ---------------------------------------------------------------- synonyms on existing terms
+  - add_synonym:
+      id: differentiation_factors:vegf
+      text: vascular endothelial cell growth factor
+      anchor: "3 ng/mL activin A (R&D Systems; days 1–4), 4 μM IWR-1 (Wako Pure Chemical Industries, Osaka, Japan; days 4–6), 5 ng/mL vascular endothelial cell growth factor"
+  - add_synonym:
+      id: CL:0002570
+      text: ASCs
+      anchor: "Human adipose-derived stem cells (ASCs) were provided by Lonza"
+  - add_synonym:
+      id: substrate:temperature_responsive_dish
+      text: temperature-responsive dish
+      anchor: "attached to the surface of a temperature-responsive dish"
+  - add_synonym:
+      id: dissociation_reagent:trypsin_edta
+      text: trypsin/ethylenediaminetetraacetic acid
+      anchor: "the remaining cells were dissociated using 0.05% trypsin/ethylenediaminetetraacetic acid"
+  - add_synonym:
+      id: measure:tissue_thickness
+      text: sheet thickness
+      anchor: "Comparison of sheet thickness between control and stretched cell sheets"
+  - add_synonym:
+      id: measure:tissue_volume
+      text: sheet volume
+      anchor: "Estimated sheet volume for control and stretched cell sheets"
+  # ---------------------------------------------------------------- new platform term
+  - add_term:
+      field: platform
+      id: platform:stacked_cell_sheets
+      label: stacked detached cell sheets
+      parent: platform:detached_cell_sheet
+      definition: A scaffold-free construct made by laying two or more detached cell sheets on top of one another (number of sheets in qualifier layers).
+      scope: Several detached sheets stacked into one construct; a single detached sheet stays on detached multilayer cell sheet, and a sheet laid on a microfluidic diaphragm chip is detached cell sheet tissue on a microfluidic diaphragm chip.
+      qualifiers:
+        layers: {dimension: dimensionless}
+  # ---------------------------------------------------------------- new measures
+  - add_term:
+      field: measure
+      id: measure:applied_stretch_distance
+      label: applied stretch distance
+      parent: null
+      dimension: length
+      definition: Distance by which a stretching device lengthens the base or holder that carries a tissue, taken as the difference in its length before and after stretching.
+      scope: The displacement a device imposes to stretch a tissue; not the tissue's own length (tissue length), not a strain, and not post deflection, device membrane deflection or contraction displacement.
+      synonyms:
+        - text: stretching distance
+          anchor: "the stretching distance was calculated as the difference"
+  - add_term:
+      field: measure
+      id: measure:ecm_morphology
+      label: extracellular matrix morphology
+      parent: null
+      dimension: categorical
+      definition: Qualitative shape or arrangement of a stated extracellular matrix component (qualifier component), such as shrinkage or elongation along a direction (qualifier feature), judged from immunostained images.
+      scope: How a matrix protein looks (shrunk, elongated, oriented) by eye; not the amount of matrix in stained sections (extracellular matrix deposition by histological stain), not deformation of matrix fibres by cell forces on a fibre substrate (cell-mediated deformation of matrix fibres) and not a measured fibre width or orientation index.
+      qualifiers:
+        component: {dimension: text}
+        feature: {dimension: text}
+  - add_term:
+      field: measure
+      id: measure:host_vessel_ingrowth
+      label: ingrowth of host vessels into an implant
+      parent: null
+      dimension: categorical
+      definition: Whether blood vessels grow from the surrounding host tissue into an implanted construct, judged from stained sections.
+      scope: Presence of vessels invading an implant from the host, by eye; not vessels shown to carry an injected tracer (perfusion of vessels by the host circulation), not a measured vessel area or count per area (blood vessel density, vessel count density) and not survival of the implanted tissue (engraftment).
+  - add_term:
+      field: measure
+      id: measure:fft_orientation_intensity
+      label: orientation intensity from the 2D Fourier spectrum
+      parent: measure:orientation_index
+      dimension: dimensionless
+      definition: Ratio of the long to the short axis of the ellipse fitted to the two-dimensional Fourier power spectrum of a binarised image of a stated structure (qualifier structure), 1 for no preferred direction and larger for stronger alignment (Enomae, Han and Isogai, 2006).
+      scope: The Fourier-spectrum orientation intensity, which starts at 1 for isotropic images; other single indices from a directionality histogram stay on the parent orientation index, and the area within a window of the histogram peak is fraction of orientations within a window of the peak.
+      synonyms:
+        - text: orientation intensity
+          anchor: "orientation intensity was significantly higher for stretched cell sheets than for control cell sheets"
+  - add_term:
+      field: measure
+      id: measure:cell_length_along_axis
+      label: cell length along a reference direction
+      parent: measure:cell_length
+      dimension: length
+      definition: Length of each cell of a stated type (qualifier cell_type) measured along a fixed reference direction (qualifier reference_axis), such as the direction of stretch, whatever the cell's own orientation.
+      scope: Length along an imposed direction, which equals long-axis length only for cells aligned with it; length along each cell's own long axis stays on cell length.
+      qualifiers:
+        reference_axis: {dimension: text}
+  # ---------------------------------------------------------------- standing keys for the new measures
+  - standing_key:
+      measure: measure:applied_stretch_distance
+      value: {must_match: [platform@1, mechanical_load], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:ecm_morphology
+      value: {must_match: [platform@1, preparation, measure.component, measure.feature, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.component, measure.feature], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:host_vessel_ingrowth
+      value: {must_match: [platform@1, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:fft_orientation_intensity
+      value: {must_match: [platform@1, preparation, measure.structure, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+      direction: {must_match: [contrast, measure.structure], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:cell_length_along_axis
+      value: {must_match: [platform@1, preparation, measure.cell_type, measure.reference_axis, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.cell_type, measure.reference_axis], may_vary: [cell_line, day_of_measurement]}
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: transgene
+    stated: puromycin-resistance gene + neomycin-resistance gene
+    terms: [transgene:drug_resistance_gene]
+    note: Both parts are drug-resistance selection genes (puromycin under the mouse α-MHC promoter, neomycin under the rex-1 promoter, as the record's qualifiers say); no synonym added, since each gene name is narrower than the term and one mapping cannot carry two drugs.
+  - field: platform
+    stated: cell sheet
+    flag:
+      kind: several conditions
+      note: "The unit-level platform covers groups whose platform differs: the square-well / before-detachment groups are sheets still attached to the temperature-responsive dish (platform:cell_sheet), while the control and stretched groups are detached free sheets (platform:detached_cell_sheet). Please state platform per group (e.g. 'cell sheet' attached to a 'temperature-responsive dish' vs 'detached cell sheet'); in F3dk both groups are detached."
+  - field: platform
+    stated: double-layered cell sheet
+    terms: [platform:stacked_cell_sheets]
+    qualifiers: {layers: "2"}
+    note: '"two cell sheets generated from hiPS-CMs alone were stacked as a two-layered construct" (Section 2.4); "double" is the printed number of layers.'
+  - field: time_point
+    stated: before detachment
+    flag:
+      kind: not a context
+      note: time_point is a quantity and holds no words; "before detachment" names the sheet's attachment state (still on the temperature-responsive dish), which belongs to platform per group, not a time.
+  - field: time_point
+    stated: after detachment
+    flag:
+      kind: not a context
+      note: time_point is a quantity and holds no words; "after detachment" names the sheet's attachment state (a detached free sheet), which belongs to platform per group, not a time. If a time after detachment is printed (Section 2.7 gives "10 min after harvesting" for control sheets), write that.
+  - field: time_point
+    stated: just after harvesting
+    flag:
+      kind: not a context
+      note: time_point is a quantity and holds no words; "just after harvesting" gives no number. Leave it as not stated or put the words in a note unless a time is printed.
+  - field: composition
+    stated: equal number of hiPS-CMs and ASCs
+    flag:
+      kind: not a context
+      note: composition is a quantity field and holds no words; the paper prints "an equal number of hiPS-CMs and ASCs", which the reader may write as the printed ratio if the field takes one, otherwise in a note.
+  - field: mechanical_load
+    stated: unidirectional stretching
+    terms: [mechanical_load:static_stretch]
+    note: 'A single step stretch of the detached sheet on stretchable silicone "until the silk mesh became detached" (Section 2.6), after which the sheet keeps its length; not repeated stretching. No synonym: "unidirectional stretching" could name cyclic uniaxial stretch in another paper.'
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: sheet side length
+    terms: [measure:tissue_length]
+    note: Length of a side of the whole cell sheet from camera images; the paper prints "side length of the cell sheets", so no synonym anchors this wording.
+  - field: measure
+    stated: cell density
+    terms: [measure:cells_per_tissue_area]
+    note: cells/mm2 of the sheet; which cells were counted (hiPS-CMs and ASCs together?) is not stated, so no cell_type qualifier. No synonym ("cell density" is used for cells per volume elsewhere).
+  - field: measure
+    stated: iPS-CM shrinkage
+    terms: [measure:cell_morphology]
+    qualifiers: {feature: shrinkage}
+  - field: measure
+    stated: fibronectin shrinkage
+    terms: [measure:ecm_morphology]
+    qualifiers: {component: fibronectin, feature: shrinkage}
+  - field: measure
+    stated: fibronectin elongation along stretch direction
+    terms: [measure:ecm_morphology]
+    qualifiers: {component: fibronectin, feature: elongation along stretch direction}
+  - field: measure
+    stated: iPS-CM shape
+    terms: [measure:cell_morphology]
+    qualifiers: {feature: shape}
+  - field: measure
+    stated: CM elongation along stretch direction
+    terms: [measure:cell_morphology]
+    qualifiers: {feature: elongation along stretch direction}
+  - field: measure
+    stated: CM and fibronectin elongation along stretch direction
+    flag:
+      kind: several measures
+      note: One item names two measures, CM elongation (cell morphology) and fibronectin elongation (matrix morphology); please split it into one item per measure as in Fig. 3a–e.
+  - field: measure
+    stated: directionality histogram width
+    terms: [measure:orientation_distribution]
+    qualifiers: {structure: cTnT-positive cells}
+    note: The width of the histogram is compared by eye; no width statistic is printed.
+  - field: measure
+    stated: CM length along stretch direction
+    terms: [measure:cell_length_along_axis]
+    qualifiers: {cell_type: cTnT-positive cells, reference_axis: direction of stretch}
+    note: '"The cross-sectional length of every cTnT-positive cell" in sections cut along the stretch direction; the Fig. 3k label says width (the record''s suspected_error).'
+  - field: measure
+    stated: sheet shape
+    terms: [measure:tissue_morphology]
+    qualifiers: {feature: shape}
+  - field: measure
+    stated: synchronous contraction
+    terms: [measure:beating_synchrony]
+    note: Judged from videos (S2, S3, not in the folder); the paper prints "contracted synchronously", so no synonym anchors this wording.
+  - field: measure
+    stated: CM alignment
+    terms: [measure:qualitative_cell_alignment]
+    qualifiers: {structure: CMs, reference_axis: direction of stretch}
+    note: Judged by eye from azan and cTnT-stained sections; no synonym, since "CM alignment" names computed indices elsewhere.
+  - field: measure
+    stated: neovascularization
+    terms: [measure:host_vessel_ingrowth]
+    note: '"neovascularization from the surrounding tissue into the cardiac tissue-like construct"; no synonym, since "neovascularization" can name vessel formation within a construct in vitro.'

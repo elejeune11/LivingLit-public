@@ -1,0 +1,80 @@
+record: 2015_Du
+formula_library_version: 96
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  F2_repol_variance.repol_confluent:
+    item: F2_repol_variance
+    group: confluent
+    measure: measure:action_potential_repolarisation_time
+    formula: "TR = APD90 - APD50"
+    anchor: {quote: "Time in repolarization (calculated as APD90 APD50)", where: "p. 2, results"}
+    library: {formula: difference_from_reference, vars: {d: TR, x: APD90, x0: APD50}}
+    inputs:
+      APD90: {value: F2_apd90_variance.values.apd90_confluent_mean, part: mean, kind: per sample}
+      APD50: {not_stated: true, kind: per sample, note: "APD50 was measured per cell (Optiq) but no value is printed"}
+    output: F2_repol_variance.values.repol_confluent_mean
+    aggregation: mean of per-sample
+    note: "Per-cell values are plotted (Fig. 2 C) and tested (F-test, K-S); a difference has the same mean either way."
+
+  F2_repol_variance.repol_sparse:
+    item: F2_repol_variance
+    group: sparse
+    measure: measure:action_potential_repolarisation_time
+    formula: "TR = APD90 - APD50"
+    anchor: {quote: "Time in repolarization (calculated as APD90 APD50)", where: "p. 2, results"}
+    library: {formula: difference_from_reference, vars: {d: TR, x: APD90, x0: APD50}}
+    inputs:
+      APD90: {value: F2_apd90_variance.values.apd90_sparse_mean, part: mean, kind: per sample}
+      APD50: {not_stated: true, kind: per sample, note: "APD50 was measured per cell (Optiq) but no value is printed"}
+    output: F2_repol_variance.values.repol_sparse_mean
+    aggregation: mean of per-sample
+    note: "Per-cell values are plotted (Fig. 2 C) and tested (F-test, K-S); a difference has the same mean either way."
+
+  F2_fraction_variance.frac_confluent:
+    item: F2_fraction_variance
+    group: confluent
+    measure: measure:repolarisation_fraction
+    formula: "f = (APD90 - APD50)/APD90"
+    anchor: {quote: "(calculated as (APD90 APD50)/APD90", where: "p. 2, results"}
+    library: {formula: difference_over_quantity, vars: {r: f, x1: APD90, x2: APD50, y: APD90}}
+    inputs:
+      APD90: {value: F2_apd90_variance.values.apd90_confluent_mean, part: mean, kind: per sample}
+      APD50: {not_stated: true, kind: per sample, note: "APD50 was measured per cell (Optiq) but no value is printed"}
+    output: F2_fraction_variance.values.frac_confluent_mean
+    aggregation: mean of per-sample
+    alternatives:
+      - label: "from the printed time in repolarization (APD90 − APD50, stated in the same paragraph)"
+        formula: "f = TR/APD90"
+        note: "TR = F2_repol_variance.values.repol_confluent_mean; of means 181.8/477.4 ≈ 0.381, which a mean of per-cell ratios need not equal"
+    note: "Per-cell fractions are plotted (Fig. 2 E) and their variance tested, so the printed mean is a mean of per-cell ratios."
+
+  F2_fraction_variance.frac_sparse:
+    item: F2_fraction_variance
+    group: sparse
+    measure: measure:repolarisation_fraction
+    formula: "f = (APD90 - APD50)/APD90"
+    anchor: {quote: "(calculated as (APD90 APD50)/APD90", where: "p. 2, results"}
+    library: {formula: difference_over_quantity, vars: {r: f, x1: APD90, x2: APD50, y: APD90}}
+    inputs:
+      APD90: {value: F2_apd90_variance.values.apd90_sparse_mean, part: mean, kind: per sample}
+      APD50: {not_stated: true, kind: per sample, note: "APD50 was measured per cell (Optiq) but no value is printed"}
+    output: F2_fraction_variance.values.frac_sparse_mean
+    aggregation: mean of per-sample
+    alternatives:
+      - label: "from the printed time in repolarization (APD90 − APD50, stated in the same paragraph)"
+        formula: "f = TR/APD90"
+        note: "TR = F2_repol_variance.values.repol_sparse_mean; of means 203.1/534.6 ≈ 0.380, which a mean of per-cell ratios need not equal"
+    note: "Per-cell fractions are plotted (Fig. 2 E) and their variance tested, so the printed mean is a mean of per-cell ratios."
+
+assumptions: {}
+
+bounds:
+  - {item: F2_fraction_variance, value: F2_fraction_variance.values.frac_confluent_mean, formula: fraction_bounds}
+  - {item: F2_fraction_variance, value: F2_fraction_variance.values.frac_sparse_mean, formula: fraction_bounds}
+  - {item: F2G_confluent, value: F2G_confluent.values.r2_confluent, formula: fraction_bounds}
+  - {item: F2G_sparse, value: F2G_sparse.values.r2_sparse, formula: fraction_bounds}
+  - {item: F2H_confluent, value: F2H_confluent.values.r2_confluent, formula: fraction_bounds}
+  - {item: F2H_sparse, value: F2H_sparse.values.r2_sparse, formula: fraction_bounds}
+
+proposals: []

@@ -1,0 +1,39 @@
+# Written by code from changes.yaml (version 39); never edited.
+formula: delta_delta_ct
+kind: derived
+statement: The delta-delta Ct of a target gene is its Ct minus the reference-gene Ct in the sample, minus the same difference
+  in the calibrator.
+equations:
+- ddct = (ct - cr) - (c0t - c0r)
+variables:
+  ddct: dimensionless
+  ct: dimensionless
+  cr: dimensionless
+  c0t: dimensionless
+  c0r: dimensionless
+  d1: dimensionless
+  d0: dimensionless
+assumes:
+- d1 = ct - cr
+- d0 = c0t - c0r
+uses:
+- formula: difference_from_reference
+  subs:
+    d: ddct
+    x: d1
+    x0: d0
+does_not_apply: a delta Ct of one sample alone, or Ct values normalised by a reference gene measured in a different sample
+tests:
+- given:
+    ct: 25.0
+    cr: 20.0
+    c0t: 27.0
+    c0r: 21.0
+  expect:
+    ddct: -1.0
+- given:
+    ct: 25.0
+    cr: 20.0
+    c0t: 27.0
+    c0r: 21.0
+  does_not_apply: the sample delta Ct alone (25 - 20 = 5) is not the delta-delta Ct (-1)

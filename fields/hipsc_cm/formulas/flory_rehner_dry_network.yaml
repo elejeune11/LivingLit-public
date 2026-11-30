@@ -1,0 +1,44 @@
+# Written by code from changes.yaml (version 107); never edited.
+formula: flory_rehner_dry_network
+kind: model
+statement: For a network crosslinked in the undiluted state and swollen to equilibrium at polymer volume fraction v2, the
+  molecular weight between crosslinks Mc follows 1/Mc = 2/Mn - (vs/V1)(ln(1 - v2) + v2 + chi*v2^2)/(v2^(1/3) - v2/2) (Flory-Rehner
+  with the chain-end correction for primary chains of molecular weight Mn; vs the specific volume of the polymer, V1 the molar
+  volume of the solvent, chi the polymer-solvent interaction parameter).
+equations:
+- 1/Mc = 2/Mn - (vs/V1)*(log(1 - v2) + v2 + chi*v2^2)/(v2^(1/3) - v2/2)
+variables:
+  Mc: mass/amount
+  Mn: mass/amount
+  vs: volume/mass
+  V1: volume/amount
+  v2: dimensionless
+  chi: dimensionless
+assumes:
+- network formed in the undiluted (dry) state
+- swelling at equilibrium
+- Flory-Huggins mixing with a constant interaction parameter chi
+- tetrafunctional crosslinks in an ideal (Gaussian) network
+does_not_apply: a network crosslinked in solution (the Peppas-Merrill form, with the relaxed-state volume fraction v2r), ionic
+  gels, or gels not at swelling equilibrium
+tests:
+- given:
+    Mn: 1000.0
+    v2: 0.2
+    vs: 0.9
+    V1: 18.0
+    chi: 0.4
+  expect:
+    Mc: 365.39731117992596
+- given:
+    Mn: 1000.0
+    v2: 0.2
+    vs: 0.9
+    V1: 18.0
+    chi: 0.4
+  does_not_apply: 'chain-end term 2/Mn dropped (infinite primary chains): Mc = 576, not 365'
+cites:
+  text: N. A. Peppas, P. Bures, W. Leobandung, H. Ichikawa, Hydrogels in pharmaceutical formulations, Eur. J. Pharm. Biopharm.
+    2000, 50, 27-46 (gels crosslinked in the absence of water); P. J. Flory, Principles of Polymer Chemistry, Cornell University
+    Press, 1953, chapter XIII
+  quote: 1/Mc = 2/Mn - (v̄/V1)[ln(1 - v2,s) + v2,s + χ1 v2,s²]/(v2,s^(1/3) - v2,s/2)

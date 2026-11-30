@@ -1,0 +1,350 @@
+record: 2021_Jabbour
+formula_library_version: 89
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ------------------------------------------------ Fig. 2E: troponin T retention, % of day 0 (control hearts)
+  F2E_w2.tnt_fraction:
+    item: F2E_w2
+    measure: "% of troponin T positive cells"
+    formula: "f = a_tnt/a_eht"
+    anchor:
+      quote: "using DAB signal to measure the area of the Troponin T positive cells and haematoxylin for total EHT area"
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: f, a: a_tnt, b: a_eht}}
+    inputs:
+      a_tnt: {not_stated: true, kind: per sample, note: "troponin T positive (DAB) area per section; not printed"}
+      a_eht: {not_stated: true, kind: per sample, note: "total EHT area from haematoxylin; not printed"}
+    note: "the per-sample troponin T positive area fraction, before normalisation to day 0; no value of it is printed. It feeds every retention derivation of Fig. 2E and Supplemental Fig. 6."
+
+  F2E_w1.retention_d0:
+    item: F2E_w1
+    group: d0
+    measure: "% of troponin T positive cells"
+    formula: "r0 = 1"
+    anchor:
+      quote: "The percentages were then normalised to EHTs which had been placed on the heart and sacrificed at day 0."
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: normalized_to_own_control, vars: {my: r0}}
+    inputs: {}
+    output: F2E_w1.values.retention_d0
+    note: "day 0 is the reference group, normalised to its own mean, so its mean is 100 %. The Fig. 2E reading f2e/d0 plots the same group."
+
+  F2E_w1.retention_w1:
+    item: F2E_w1
+    group: w1
+    measure: "% of troponin T positive cells"
+    formula: "r = f/f0"
+    anchor:
+      quote: "The percentages were then normalised to EHTs which had been placed on the heart and sacrificed at day 0."
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: r, a: f, b: f0}}
+    inputs:
+      f: {derived: F2E_w2.tnt_fraction, kind: per sample}
+      f0: {not_stated: true, kind: constant, note: "the day-0 troponin T fraction (mean of the day-0 EHTs); not printed"}
+    output: F2E_w1.values.retention_w1
+    aggregation: not stated
+    alternatives:
+      - {label: "each week's sample normalised to its own day-0 control", note: "the paper does not say whether day 0 is one pooled mean or matched per experiment"}
+
+  F2E_w2.retention_w2:
+    item: F2E_w2
+    group: w2
+    measure: "% of troponin T positive cells"
+    formula: "r = f/f0"
+    anchor:
+      quote: "The percentages were then normalised to EHTs which had been placed on the heart and sacrificed at day 0."
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: r, a: f, b: f0}}
+    inputs:
+      f: {derived: F2E_w2.tnt_fraction, kind: per sample}
+      f0: {not_stated: true, kind: constant, note: "the day-0 troponin T fraction; not printed"}
+    output: F2E_w2.values.retention_w2
+    aggregation: not stated
+
+  F2E_w4.retention_w4:
+    item: F2E_w4
+    group: w4
+    measure: "% of troponin T positive cells"
+    formula: "r = f/f0"
+    anchor:
+      quote: "The percentages were then normalised to EHTs which had been placed on the heart and sacrificed at day 0."
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: r, a: f, b: f0}}
+    inputs:
+      f: {derived: F2E_w2.tnt_fraction, kind: per sample}
+      f0: {not_stated: true, kind: constant, note: "the day-0 troponin T fraction; not printed"}
+    output: F2E_w4.values.retention_w4_text
+    aggregation: not stated
+    note: "the Discussion's 'approximately 20%' (retention_w4_discussion) is the same quantity, rounded"
+
+  # ------------------------------------------------ Suppl. Fig. 6: retention in infarcted hearts
+  S6_retention_mi.retention_mi_w4:
+    item: S6_retention_mi
+    group: mi_w4
+    measure: "% of troponin T positive cells"
+    formula: "r = f/f0"
+    anchor:
+      quote: "The percentages were then normalised to EHTs which had been placed on the heart and sacrificed at day 0."
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: r, a: f, b: f0}}
+    inputs:
+      f: {derived: F2E_w2.tnt_fraction, kind: per sample, note: "the same per-sample area fraction, in MI grafts"}
+      f0: {not_stated: true, kind: constant, note: "the day-0 troponin T fraction; the panel plots an MI day-0 group at 100 (reading s6e/d0), so day 0 of the MI series is taken as the reference"}
+    output: S6_retention_mi.values.retention_mi_w4
+    aggregation: not stated
+    alternatives:
+      - {label: "normalised to the control-heart day-0 EHTs", note: "the Methods name one day-0 reference; whether MI grafts have their own is not stated"}
+
+  # ------------------------------------------------ Fig. 3C and Suppl. Fig. 7: capillary density
+  F3C_w1.capillary_density_w1:
+    item: F3C_w1
+    group: w1
+    measure: "capillary density"
+    formula: "rho = N/A"
+    anchor:
+      quote: "Cell counter plugin was then used to calculate the capillary density by"
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: rho, a: N, b: A}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: "capillaries counted manually within the EHT"}
+      A: {not_stated: true, kind: per sample, note: "EHT area from haematoxylin ('Haematoxylin was used to calculate total EHT area'), in mm2"}
+    output: F3C_w1.values.cap_w1
+    aggregation: not stated
+
+  F3C_w1.capillary_density_d0:
+    item: F3C_w1
+    group: d0
+    measure: "capillary density"
+    formula: "rho = N/A"
+    anchor:
+      quote: "Cell counter plugin was then used to calculate the capillary density by"
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: rho, a: N, b: A}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: "no capillaries before implantation: 'Capillary density increased from 0 before implantation'"}
+      A: {not_stated: true, kind: per sample}
+    output: F3C_w1.values.cap_d0
+    aggregation: not stated
+
+  F3C_w4.capillary_density_w4:
+    item: F3C_w4
+    group: w4
+    measure: "capillary density"
+    formula: "rho = N/A"
+    anchor:
+      quote: "Cell counter plugin was then used to calculate the capillary density by"
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: rho, a: N, b: A}}
+    inputs:
+      N: {not_stated: true, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    aggregation: not stated
+    note: "no value is printed for week 4; the panel is read (f3c/w4)"
+
+  S7_capillary_mi.capillary_density_mi:
+    item: S7_capillary_mi
+    group: mi_w4
+    measure: "capillary density"
+    formula: "rho = N/A"
+    anchor:
+      quote: "Cell counter plugin was then used to calculate the capillary density by"
+      where: "Supplemental Methods, Histology analysis"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: rho, a: N, b: A}}
+    inputs:
+      N: {not_stated: true, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: S7_capillary_mi.values.cap_mi
+    aggregation: not stated
+
+  # ------------------------------------------------ Suppl. Fig. 8: immune cells per mm2
+  S8_control.immune_cells_per_area:
+    item: S8_control
+    measure: "CD45 and Iba1 positive cells per mm2"
+    formula: "rho = N/A"
+    anchor:
+      quote: "CD45 and Iba1 positive cells per mm2 at weeks 1-4 after implantation."
+      where: "Supplemental Figure S8 legend"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: rho, a: N, b: A}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: "CD45 or Iba1 positive (DAB) cells"}
+      A: {not_stated: true, kind: per sample, note: "EHT area"}
+    aggregation: not stated
+    alternatives:
+      - {label: "percent positive area (the panel's y axis reads '% Area')", formula: "rho = a_pos/A", note: "the legend says cells per mm2 and the axis says % Area; which was plotted is not stated"}
+    note: "no value is printed; the panel is read (s8b). The MI series (S8_mi) uses the same formula."
+
+  # ------------------------------------------------ Suppl. Fig. 4 and S9: cell fractions
+  S4_proliferation.ki67_fraction_w4:
+    item: S4_proliferation
+    group: w4
+    measure: "percentage of ki67 positive cardiomyocytes"
+    formula: "p = n_ki67/n_cm"
+    anchor:
+      quote: "percentage of ki67 positive cells at day zero and four"
+      where: "Supplemental Figure S4 legend"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: p, a: n_ki67, b: n_cm}}
+    inputs:
+      n_ki67: {not_stated: true, kind: per sample, note: "ki67 positive nuclei in MYH6 positive cells (CellProfiler pipeline)"}
+      n_cm: {not_stated: true, kind: per sample, note: "MYH6 positive cells (or DAPI nuclei); the denominator is not stated"}
+    output: S4_proliferation.values.prolif_w4
+    aggregation: not stated
+    alternatives:
+      - {label: "denominator all DAPI nuclei", note: "the legend says 'ki67 positive cells', the Results 'cardiomyocytes proliferating'"}
+
+  S4_proliferation.ki67_fraction_d0:
+    item: S4_proliferation
+    group: d0
+    measure: "percentage of ki67 positive cardiomyocytes"
+    formula: "p = n_ki67/n_cm"
+    anchor:
+      quote: "percentage of ki67 positive cells at day zero and four"
+      where: "Supplemental Figure S4 legend"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: p, a: n_ki67, b: n_cm}}
+    inputs:
+      n_ki67: {not_stated: true, kind: per sample}
+      n_cm: {not_stated: true, kind: per sample}
+    output: S4_proliferation.values.prolif_d0
+    aggregation: not stated
+
+  S9_purity.tnt_positive_fraction:
+    item: S9_purity
+    group: cm
+    measure: "percentage of troponin T positive cells"
+    formula: "p = n_tnt/n_total"
+    anchor:
+      quote: "Purity is determined from the percentage of troponin T positive cells in the preparation by histology or FACS analysis"
+      where: "Supplemental Methods, Cell maintenance and differentiation"
+      file: jciinsight-6-144068-s077.pdf
+    library: {formula: ratio_def, vars: {r: p, a: n_tnt, b: n_total}}
+    inputs:
+      n_tnt: {not_stated: true, kind: per sample, note: "troponin T positive cells per differentiation"}
+      n_total: {not_stated: true, kind: per sample, note: "all cells ('of total')"}
+    note: "the printed 95 and 98 % are the ends of a typical range over differentiations, not one derived value, so no output is named; the bounds below apply to them"
+
+  # ------------------------------------------------ Fig. 4: function and scar
+  F4A_fac.fac:
+    item: F4A_fac
+    measure: "fractional area change"
+    formula: "FAC = (LVEDA - LVESA)/LVEDA"
+    anchor:
+      quote: "FAC was calculated as (LVEDA – LVESA)/LVEDA"
+      where: "Methods, Measurement of heart function"
+    library: {formula: relative_decrease, vars: {s: FAC, x0: LVEDA, x: LVESA}}
+    inputs:
+      LVEDA: {not_stated: true, kind: per sample, note: "left ventricular end diastolic area; average of 3 recordings"}
+      LVESA: {not_stated: true, kind: per sample, note: "left ventricular end systolic area"}
+    aggregation: not stated
+    note: "no output is named: the printed 10.04% is recorded as an improvement (a difference in FAC), and the paper does not say what it is a difference from (baseline, or sham at follow-up). If it is FAC itself, it would be this derivation's output."
+
+  F4C_infarct.scar_reduction:
+    item: F4C_infarct
+    measure: "infarct size (% LV)"
+    formula: "s = (x0 - x)/x0"
+    anchor:
+      quote: "along with reduction in infarct scar size by 35%"
+      where: "Abstract"
+    library: {formula: relative_decrease, vars: {s: s, x0: x0, x: x}}
+    inputs:
+      x0: {value: F4C_infarct.values.infarct_sham, kind: constant, note: "the sham group's median infarct size"}
+      x: {value: F4C_infarct.values.infarct_patch, kind: constant, note: "the EHT group's median infarct size"}
+    output: F4C_infarct.values.scar_reduction
+    alternatives:
+      - {label: "reduction of means (not printed)", note: "the paper does not say which central value the 35% is built from; the medians are the only ones printed"}
+      - {label: "absolute difference in % LV", formula: "s = x0 - x", note: "18.4 - 11.9 = 6.5 percentage points, not 35"}
+
+  F4C_infarct.infarct_size_patch:
+    item: F4C_infarct
+    group: patch
+    measure: "infarct size (% LV)"
+    formula: "p = a_scar/a_lv"
+    anchor:
+      quote: "Quantification of Sirius red infarct staining of rabbit heart sections"
+      where: "Fig. 4 legend"
+    library: {formula: ratio_def, vars: {r: p, a: a_scar, b: a_lv}}
+    inputs:
+      a_scar: {not_stated: true, kind: per sample, note: "Picrosirius red positive scar area; the method is not stated beyond the stain"}
+      a_lv: {not_stated: true, kind: per sample, note: "left-ventricular area (or circumference); not stated"}
+    output: F4C_infarct.values.infarct_patch
+    note: "the printed value is a median; no aggregation applies to a median of per-sample fractions"
+
+  F4C_infarct.infarct_size_sham:
+    item: F4C_infarct
+    group: sham
+    measure: "infarct size (% LV)"
+    formula: "p = a_scar/a_lv"
+    anchor:
+      quote: "Quantification of Sirius red infarct staining of rabbit heart sections"
+      where: "Fig. 4 legend"
+    library: {formula: ratio_def, vars: {r: p, a: a_scar, b: a_lv}}
+    inputs:
+      a_scar: {not_stated: true, kind: per sample}
+      a_lv: {not_stated: true, kind: per sample}
+    output: F4C_infarct.values.infarct_sham
+
+  # ------------------------------------------------ methods stated only by citation, or not at all
+  F6B1_inducibility.score:
+    item: F6B1_inducibility
+    measure: "arrhythmia inducibility score"
+    formula: "not stated"
+    anchor:
+      quote: "categorised using an arrhythmia inducibility score based on the principles as described previously (Belichard et al., 1994)"
+      where: "Supplemental Methods, Arrhythmia provocation protocol ex vivo"
+      file: jciinsight-6-144068-s077.pdf
+    no_formula: "the score is stated only by citation (Belichard et al., 1994); no scoring rule is printed"
+    inputs:
+      score:
+        by_reference:
+          citation: r31
+          anchor:
+            quote: "categorised using an arrhythmia inducibility score based on the principles as described previously (Belichard et al., 1994)"
+            where: "Supplemental Methods, Arrhythmia provocation protocol ex vivo"
+            file: jciinsight-6-144068-s077.pdf
+        kind: per sample
+
+  F1F_halfmax.halfmax:
+    item: F1F_halfmax
+    measure: "value at half maximum of the alignment curve"
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "a feature of the averaged angle-distribution curve; how the value at half maximum is taken from the curve is not stated"
+    inputs:
+      curve: {not_stated: true, kind: per sample}
+    note: "no value is printed; the panel is read (f1f_halfmax)"
+
+  F6B2_ve_burden.burden:
+    item: F6B2_ve_burden
+    measure: "ventricular ectopic burden (%)"
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "the percentage's numerator and denominator (ectopic beats over all beats, or over recording time) are not stated"
+    inputs:
+      ve: {not_stated: true, kind: per sample}
+      total: {not_stated: true, kind: per sample}
+
+bounds:
+  - {item: S4_proliferation, value: S4_proliferation.values.prolif_w4, formula: fraction_bounds}
+  - {item: S4_proliferation, value: S4_proliferation.values.prolif_d0, formula: fraction_bounds}
+  - {item: S9_purity, value: S9_purity.values.purity_lo_supp, formula: fraction_bounds}
+  - {item: S9_purity, value: S9_purity.values.purity_hi_supp, formula: fraction_bounds}
+  - {item: S9_purity, value: S9_purity.values.purity_lo_text, formula: fraction_bounds}
+  - {item: S9_purity, value: S9_purity.values.purity_hi_text, formula: fraction_bounds}
+  - {item: F4C_infarct, value: F4C_infarct.values.infarct_patch, formula: fraction_bounds}
+  - {item: F4C_infarct, value: F4C_infarct.values.infarct_patch_lo, formula: fraction_bounds}
+  - {item: F4C_infarct, value: F4C_infarct.values.infarct_patch_hi, formula: fraction_bounds}
+  - {item: F4C_infarct, value: F4C_infarct.values.infarct_sham, formula: fraction_bounds}
+  - {item: F4C_infarct, value: F4C_infarct.values.infarct_sham_lo, formula: fraction_bounds}
+  - {item: F4C_infarct, value: F4C_infarct.values.infarct_sham_hi, formula: fraction_bounds}

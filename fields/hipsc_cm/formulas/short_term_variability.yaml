@@ -1,0 +1,32 @@
+# Written by code from changes.yaml (version 87); never edited.
+formula: short_term_variability
+kind: derived
+statement: The short-term variability of a beat-to-beat duration series, STV = S/(N*sqrt(2)), is the sum S of absolute successive
+  differences divided by N times the square root of two (a ratio whose denominator is N*sqrt(2)).
+equations:
+- STV = S/(N*sqrt(2))
+variables:
+  STV: time
+  S: time
+  N: count
+  b: dimensionless
+assumes:
+- b = N*sqrt(2)
+uses:
+- formula: ratio_def
+  subs:
+    r: STV
+    a: S
+    b: b
+does_not_apply: the standard deviation of the durations, a sum without the sqrt(2) factor, or a mean of per-beat differences
+  without division by sqrt(2)
+tests:
+- given:
+    S: 60.0
+    N: 30.0
+  expect:
+    STV: 1.414213562
+- given:
+    S: 60.0
+    N: 30.0
+  does_not_apply: 'without the sqrt(2) factor: 60/30 = 2.0, not 1.414'

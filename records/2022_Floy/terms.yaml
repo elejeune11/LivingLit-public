@@ -1,0 +1,433 @@
+record: 2022_Floy
+vocabulary_version: 104
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context
+- add_synonym:
+    id: platform:culture_2d
+    text: 2D platform
+    anchor: mechanistic insight into CPC-EpiC interactions in a 2D platform
+- add_synonym:
+    id: platform:culture_2d
+    text: ibidi chamber slides
+    anchor: with an empty cell-free well between them on ibidi chamber slides
+- add_term:
+    field: cm_medium
+    id: cm_medium:lasr_basal_medium
+    label: LaSR basal medium
+    parent: cm_medium:advanced_dmem_f12
+    definition: Advanced DMEM/F12 with L-ascorbic acid 2-phosphate and GlutaMAX, used for cardiac progenitor and epicardial cultures.
+    scope: The named LaSR formulation with ascorbic acid and GlutaMAX; plain Advanced DMEM/F12 without them stays on the parent.
+    synonyms:
+    - text: LaSR basal medium
+      anchor: in LaSR basal medium with or without the TGFβ inhibitor A83-01
+- adopt:
+    field: cell_types
+    id: CL:0002664
+    label: cardioblast
+    lookup: "cl 'cardiac progenitor' -> CL:0000513 cardiac muscle myoblast (a precursor committed to cardiac muscle); cl 'progenitor' -> CL:0002664 cardioblast, whose CL synonyms are 'cardiovascular progenitor cell' and 'CPC'. The paper's day-6 CPCs give cardiomyocytes and smooth muscle cells, so the multipotent cardioblast fits better."
+    synonyms:
+    - text: CPCs
+      anchor: we differentiated human pluripotent stem cells (hPSCs) to cardiac progenitor cells (CPCs) and EpiCs
+- add_synonym:
+    id: CL:0011019
+    text: EpiCs
+    anchor: Epicardial cells (EpiCs) are necessary for myocardium formation
+- adopt:
+    field: cell_line
+    id: CVCL_VK84
+    label: WTC-mTagRFPT-CAAX-Safe harbor locus (AAVS1)-cl91
+    lookup: "cellosaurus 'WTC-mTagRFPT-CAAX', 'CAAX', 'AICS-0054': the only WTC CAAX-RFP line in the pinned release (Allen Institute AICS-0054 cl.91); the paper names the line without its clone"
+    synonyms:
+    - text: WTC-CAAX-RFP
+      anchor: CPCs were differentiated in the WTC-CAAX-RFP line
+- adopt:
+    field: cell_line
+    id: CVCL_IR32
+    label: WTC-mEGFP-LMNB1-cl210
+    lookup: "cellosaurus 'WTC-mEGFP-LMNB1', 'LMNB1', 'AICS-0013': the only WTC LMNB1-mEGFP line in the pinned release (AICS-0013 cl.210); the paper names the line without its clone"
+    synonyms:
+    - text: WTC-LMNB1-eGFP
+      anchor: EpiCs were differentiated in the WTC-LMNB1-eGFP line
+- adopt_own:
+    field: treatment
+    id: treatment:a83_01
+    label: A83-01
+    definition: A small-molecule inhibitor of the TGF-β type I receptor kinases ALK4, ALK5 and ALK7.
+    scope: A named TGF-β type I receptor inhibitor; an unnamed TGF-β inhibitor is TGF-β signalling inhibitor (compound not named), and TGF-β ligands themselves are TGFβ-1 or TGF-β2.
+    lookup: "chebi 'A83-01', 'A-83-01', 'A 83-01', 'A8301': no entry (nearest hit A83016F, unrelated); 'TGF-beta receptor' gives only the role CHEBI:91202 TGFbeta receptor antagonist"
+    synonyms:
+    - text: A83-01
+      anchor: in LaSR basal medium with or without the TGFβ inhibitor A83-01
+- adopt_own:
+    field: treatment
+    id: treatment:conditioned_medium
+    label: conditioned medium
+    definition: Medium taken off another cell culture and given, unconcentrated, to the cells studied, alone or mixed with fresh medium.
+    scope: Unconcentrated medium from another culture (its source as a qualifier); factors concentrated from it are concentrated conditioned medium factors, isolated vesicles are exosomes, and fresh medium without additions is medium alone.
+    lookup: "chebi 'conditioned medium': no entry; a mixture of secreted factors. Not treatment:concentrated_conditioned_medium, which concentrates the factors."
+    qualifiers:
+      source:
+        dimension: text
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:sarcomere_organisation_rating
+    label: mean sarcomere organisation rating
+    parent: measure:sarcomere_organisation
+    definition: Mean of ordinal grades of sarcomere organisation given by eye to immunostained cells or images on a stated scale (qualifier scale).
+    scope: A mean numeric grade from immunostaining; the share of cells at each grade is share of cells at sarcomeric organisation levels, and a grade from electron micrographs is sarcomere organisation score.
+    dimension: dimensionless
+    qualifiers:
+      scale:
+        dimension: text
+    synonyms:
+    - text: average sarcomere rating
+      anchor: We observed a lower average sarcomere rating and a distinctly lower distribution of sarcomere ratings
+- set_scope:
+    id: measure:sarcomere_organisation_level_fraction
+    scope: A counted share of cells in stated organisation grades; the graded description itself stays on the parent, the mean grade is mean sarcomere organisation rating, and a share of cells classed as disarrayed is disarrayed sarcomere cell fraction.
+- add_synonym:
+    id: measure:cell_area
+    text: CM area
+    anchor: We observed decreased CM area in LAEC cocultures compared to the LAC monoculture control
+- add_term:
+    field: measure
+    id: measure:sequenced_cell_count
+    label: number of cells sequenced
+    definition: Number of cells captured and retained in a single-cell sequencing library or dataset.
+    scope: Cells in a single-cell sequencing dataset, a sequencing quality figure; not cells in a culture (cell number), not reads (sequencing read count) and not the share of droplets holding a cell.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:cell_containing_droplet_fraction
+    label: fraction of droplets containing cells
+    definition: Share of the droplets of a droplet-based single-cell library that contain a cell rather than none.
+    scope: A droplet-capture quality figure of single-cell sequencing; not the number of cells sequenced and not the share of flow cytometry events gated as cells.
+    dimension: dimensionless
+    synonyms:
+    - text: droplets contained cells
+      anchor: MiSeq analysis confirmed greater than 90% of droplets contained cells compared to empty droplets
+- add_qualifier:
+    id: measure:gene_expression
+    name: population
+    dimension: text
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:sarcomere_organisation_rating
+    value:
+      must_match: [platform@1, preparation, measure.scale, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:sequenced_cell_count
+    value:
+      must_match: [method]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:cell_containing_droplet_fraction
+    value:
+      must_match: [method]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+mappings:
+# ---------------------------------------------------------------- context
+- field: substrate
+  stated: gelatin or Matrigel
+  flag:
+    kind: alternatives
+    note: "'combined with EpiCs on gelatin or Matrigel-coated plates': two coatings as alternatives; which one each experiment used is not stated."
+- field: cell_line
+  stated: 19-9-11 or H9
+  flag:
+    kind: alternatives
+    note: "'in either the 19–9-11 hiPSC or H9 hESC line': two lines as alternatives for the indirect cocultures (S7)."
+- field: treatment
+  stated: A83-01 + EpiC-conditioned medium
+  terms: [treatment:a83_01, treatment:conditioned_medium]
+  qualifiers:
+    source: EpiCs
+  note: 1:1 fresh LA medium to LA medium conditioned by EpiCs; A83-01 is in both.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: percentage cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cTnT
+- field: measure
+  stated: percentage WT1+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: WT1
+- field: measure
+  stated: percentage Calponin+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: Calponin
+- field: measure
+  stated: percentage MLC2v+ of cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: MLC2v
+    population: cTnT+ cells
+- field: measure
+  stated: cTnT median fluorescence intensity in cTnT+ cells
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers:
+    protein: cTnT
+    region: cTnT+ cells
+  note: by flow cytometry; the legend says mean and normalised to EpiC samples, the abbreviation list says median and the axis says normalised to LC, so expressed_as and normalised_to are left to the values.
+- field: measure
+  stated: percentage cTnI+ of cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cTnI
+    population: cTnT+ cells
+- field: measure
+  stated: median forward scatter (FSC-A) of cTnT+ cells
+  terms: [measure:cell_size]
+  qualifiers:
+    cell_type: cTnT+ cells
+    proxy: median forward scatter (FSC-A)
+  note: Fig. 1F is normalised (LC at 1.0); normalisation is left to the values.
+- field: measure
+  stated: median FSC-A of cTnT+ cells
+  terms: [measure:cell_size]
+  qualifiers:
+    cell_type: cTnT+ cells
+    proxy: median forward scatter (FSC-A)
+- field: measure
+  stated: cTnT+ cells (immunocytochemistry)
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: cTnT
+  note: presence of cTnT+ cells by immunostaining (none seen); qualitative.
+- field: measure
+  stated: percentage cTnT+ against percentage MF20+ cells
+  flag:
+    kind: several measures
+    note: two measures (percentage cTnT+ and percentage MF20+ cells) plotted against each other to show the antibodies agree; each is its own measure.
+- field: measure
+  stated: fold change in number of cTnT+ cells relative to CPCs seeded
+  terms: [measure:cells_per_well]
+  qualifiers:
+    cell_type: cTnT+ cells
+    expressed_as: fold
+    normalised_to: CPCs seeded
+- field: measure
+  stated: percentage Ki67+ of MF20+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: Ki67
+    population: MF20+ cells
+- field: measure
+  stated: binucleated CMs
+  terms: [measure:binucleated_cell_fraction]
+- field: measure
+  stated: distribution of sarcomere ranking scores
+  terms: [measure:sarcomere_organisation_level_fraction]
+  note: histogram of the share of cells at each grade of a 1–4 scale scored by eye from α-actinin and phalloidin staining.
+- field: measure
+  stated: percentage GFP+/RFP+ double positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: GFP+/RFP+ (double positive)
+- field: measure
+  stated: percentage GFP−/RFP−, GFP−/RFP+, GFP+/RFP− and GFP+/RFP+ cells
+  flag:
+    kind: several measures
+    note: four reporter categories in one value; each category is its own marker-positive fraction (the record note already suggests one item per category).
+- field: measure
+  stated: percentage cycling cells of cTnT+ cells
+  terms: [measure:cell_cycle_phase_fraction]
+  qualifiers:
+    phase: cycling
+    population: cTnT+ cells
+  note: by Vybrant DyeCycle Green DNA content.
+- field: measure
+  stated: average sarcomere length (manual)
+  terms: [measure:sarcomere_length]
+  qualifiers:
+    marker: α-actinin
+  note: the method (manual) is not part of the measure; it is on the item.
+- field: measure
+  stated: average sarcomere length (SarcTrack2)
+  terms: [measure:sarcomere_length]
+  qualifiers:
+    marker: α-actinin
+  note: the method (SarcTrack2) is not part of the measure; it is on the item.
+- field: measure
+  stated: average sarcomere angle (SarcTrack2)
+  terms: [measure:mean_orientation_angle]
+  qualifiers:
+    structure: sarcomeres
+    reference_axis: between sarcomeres
+  note: "the text calls it the 'angle between sarcomeres' (SarcTrack2); the reference is neighbouring sarcomeres, not an image or tissue axis."
+- field: measure
+  stated: standard deviation of sarcomere angle (SarcTrack2)
+  terms: [measure:angle_dispersion]
+  qualifiers:
+    structure: sarcomeres
+- field: measure
+  stated: CM perimeter
+  terms: [measure:cell_perimeter]
+  qualifiers:
+    cell_type: CMs
+- field: measure
+  stated: CM aspect ratio
+  terms: [measure:cell_aspect_ratio]
+  qualifiers:
+    cell_type: CMs
+- field: measure
+  stated: CM circularity
+  terms: [measure:cell_circularity]
+- field: measure
+  stated: percentage cTnT+ cells against percentage CPCs seeded
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cTnT
+  note: the measure is percentage cTnT+ cells; 'against percentage CPCs seeded' is the seeding-ratio contrast of the F-test on the slope, which code takes from the groups.
+- field: measure
+  stated: percentage MLC2v+ of cTnT+ cells against EpiCs:CPCs
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: MLC2v
+    population: cTnT+ cells
+  note: "'against EpiCs:CPCs' is the seeding-ratio contrast, not part of the measure."
+- field: measure
+  stated: percentage Ki67+ of MF20+ cells against EpiCs:CPCs
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: Ki67
+    population: MF20+ cells
+  note: "'against EpiCs:CPCs' is the seeding-ratio contrast, not part of the measure."
+- field: measure
+  stated: median FSC-A of cTnT+ cells against EpiCs:CPCs
+  terms: [measure:cell_size]
+  qualifiers:
+    cell_type: cTnT+ cells
+    proxy: median forward scatter (FSC-A)
+  note: "'against EpiCs:CPCs' is the seeding-ratio contrast, not part of the measure."
+- field: measure
+  stated: sequencing reads
+  terms: [measure:sequencing_read_count]
+  note: values are raw reads per fraction and reads per cell; the criterion differs between them, so it is left to the values.
+- field: measure
+  stated: cells sequenced
+  terms: [measure:sequenced_cell_count]
+  note: the item's values also hold reads per cell and genes per cell, which are other measures (see ambiguity log).
+- field: measure
+  stated: droplets containing cells
+  terms: [measure:cell_containing_droplet_fraction]
+- field: measure
+  stated: SFRP2 expression in epicardial lineage cells
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: SFRP2
+    population: epicardial lineage cells
+- field: measure
+  stated: DLK1 expression in epicardial lineage cells
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: DLK1
+    population: epicardial lineage cells
+- field: measure
+  stated: C3 expression in epicardial lineage cells
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: C3
+    population: epicardial lineage cells
+- field: measure
+  stated: CM subcluster membership
+  terms: [measure:cell_type_proportion]
+  qualifiers:
+    cell_type: CM subclusters
+  note: share of monoculture or coculture CMs in each of 7 CM subclusters; no subcluster enriched.
+- field: measure
+  stated: MYH6 expression in CMs
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: MYH6
+    population: CMs
+- field: measure
+  stated: MYH7 expression in CMs
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: MYH7
+    population: CMs
+- field: measure
+  stated: NEAT1 expression in CMs
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: NEAT1
+    population: CMs
+- field: measure
+  stated: COL2A1 expression in CMs
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: COL2A1
+    population: CMs
+- field: measure
+  stated: VCAN expression in CMs
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: VCAN
+    population: CMs
+- field: measure
+  stated: MASP1 expression in CMs
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: MASP1
+    population: CMs
+- field: measure
+  stated: DOK4 expression in CMs
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: DOK4
+    population: CMs
+- field: measure
+  stated: MYL6 expression in CMs
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: MYL6
+    population: CMs
+- field: measure
+  stated: KEGG oxidative phosphorylation gene set enrichment (GSEA)
+  terms: [measure:normalized_enrichment_score]
+  qualifiers:
+    annotation: KEGG oxidative phosphorylation
+    ranking: log2(FC)*log10(p), monoculture vs coculture CMs
+- field: measure
+  stated: KEGG ribosome gene set enrichment (GSEA)
+  terms: [measure:normalized_enrichment_score]
+  qualifiers:
+    annotation: KEGG ribosome
+    ranking: log2(FC)*log10(p), monoculture vs coculture CMs
+- field: measure
+  stated: number of cells and features in single cell dataset
+  flag:
+    kind: several measures
+    note: two measures (number of cells; number of features) in one value; cells would map to number of cells sequenced, features has no measure yet.
+- field: measure
+  stated: MYH7/MYH6 mRNA ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers:
+    gene: MYH7/MYH6
+    population: RFP+ sorted cells
+  note: the legend says MYH6/MYH7 while the axis reads MYH7/MYH6 (suspected error in the record); mapped as the record states it.
+- field: measure
+  stated: MHCβ/MHCα protein ratio
+  terms: [measure:protein_level_ratio]
+  qualifiers:
+    protein: MHCβ/MHCα
+    expressed_as: fold
+  note: "legend: 'fold change in MHCβ/α ratio'."

@@ -1,0 +1,209 @@
+record: 2016_Fong
+vocabulary_version: 163
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---------------------------------------------------------------- species
+- add_term:
+    field: species
+    id: species:cattle
+    label: cattle
+    parent: null
+    definition: Bos taurus.
+    scope: Cattle (bovine) cells, tissue or hearts, including matrix taken from them; not human, rat, mouse, rabbit, pig or primate.
+    xref: [NCBITaxon:9913]
+    synonyms:
+    - {text: bovine, anchor: Bovine adult and fetal hearts were purchased from Sierra Medical}
+# ---------------------------------------------------------------- context synonyms
+- add_synonym: {id: CL:0000746, text: iPSC-derived CMs, anchor: iPSC-derived CMs cultured in 3D as single cells displayed decreased calcium signaling and kinetics}
+- add_synonym: {id: substrate:culture_plate, text: tissue culture plates, anchor: tissue culture plates were coated with 1 mg/mL of fetal or adult bovine cardiac extracellular matrix (ECM)}
+- add_synonym: {id: platform:culture_2d, text: 12-well plates, anchor: seeded as single cells into 12-well plates}
+- add_synonym: {id: platform:engineered_3d, text: 3D gel, anchor: Completed 3D gels were cultured in polydimethylsiloxane (PDMS; Dow Corning) retention rings}
+# ---------------------------------------------------------------- substrate
+- add_term:
+    field: substrate
+    id: substrate:gfr_matrigel
+    label: growth-factor-reduced Matrigel
+    parent: substrate:matrigel
+    definition: Matrigel basement-membrane extract depleted of growth factors, used as a gel or coating.
+    scope: The growth-factor-reduced product; Matrigel not stated as growth-factor-reduced stays on Matrigel.
+    synonyms:
+    - {text: Matrigel Growth Factor Reduced, anchor: "Matrigel Growth Factor Reduced (#354230; BD)"}
+- add_qualifier: {id: substrate:cardiac_ecm_hydrogel, name: ecm_donor_age, dimension: text}
+- add_qualifier: {id: replating_coating:decellularized_heart_ecm, name: ecm_donor_age, dimension: text}
+- add_qualifier: {id: replating_coating:decellularized_heart_ecm, name: source, dimension: text}
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:elastin_fiber_autofluorescence
+    label: elastin fibre autofluorescence signal
+    parent: null
+    dimension: categorical
+    definition: Label-free multiphoton autofluorescence of elastin fibres in a tissue or matrix, showing how the fibres are distributed and organised.
+    scope: Elastin seen by its own autofluorescence without a label; collagen seen by second-harmonic generation is collagen second harmonic generation signal, matrix seen in a histological stain is extracellular matrix deposition by histological stain, and immunostaining of elastin is protein staining.
+- add_term:
+    field: measure
+    id: measure:collagen_fiber_count
+    label: number of collagen fibres per field of view
+    parent: null
+    dimension: dimensionless
+    definition: Number of collagen fibres or fibre bundles counted in one imaged field of a tissue or matrix.
+    scope: A count of collagen fibres per imaged field; cells counted per field is cells per field of view, the qualitative collagen image is collagen second harmonic generation signal, and the width of the fibres is collagen fibre width.
+- add_term:
+    field: measure
+    id: measure:collagen_fiber_width
+    label: collagen fibre width
+    parent: null
+    dimension: length
+    definition: Width of collagen fibres or fibre bundles in a native or decellularized tissue, measured from images.
+    scope: Width of native collagen fibres in a tissue or matrix; the diameter of fibres of a fabricated scaffold (electrospun, pull-spun) is fiber diameter, and the number of fibres is number of collagen fibres per field of view.
+- add_term:
+    field: measure
+    id: measure:hydrogel_gelation
+    label: hydrogel gelation outcome
+    parent: null
+    dimension: categorical
+    definition: Whether a material solution forms a gel (for example gel or watery) at a stated concentration, time and volume.
+    scope: The yes-or-no or graded outcome of gel formation; the stiffness of a formed gel is storage modulus, loss modulus or elastic modulus, and the time to gel onset is not this term.
+- add_term:
+    field: measure
+    id: measure:protein_detected_proteomics
+    label: protein detected by proteomic analysis
+    parent: measure:protein_level
+    dimension: categorical
+    definition: Whether a stated protein (qualifier protein) is identified in a mass-spectrometry proteomic analysis of a sample.
+    scope: Identified or not in a proteomic analysis; its spectral count is protein spectral count, bands on a gel or blot are presence of protein bands, phosphorylated to total ratio, co-immunoprecipitated level and ratio of two proteins' levels are their own terms, and the count of all proteins identified is number of proteins identified.
+- set_scope:
+    id: measure:protein_level
+    scope: Protein amount of a whole sample against a loading reference; not mRNA (gene expression), not staining in a region, and not mere identification in a proteomic analysis (protein detected by proteomic analysis).
+- add_term:
+    field: measure
+    id: measure:caffeine_release_time_to_peak
+    label: time to peak of the caffeine-evoked calcium release
+    parent: measure:caffeine_calcium_release
+    dimension: time
+    definition: Time from the caffeine bolus (or the start of the release) to the maximum calcium-dye signal of the caffeine-evoked release.
+    scope: Timing of the caffeine-evoked release; its rising slope is rate of the caffeine-evoked calcium release, its size is the parent, and the time to peak of electrically evoked transients is calcium transient rise time.
+- add_term:
+    field: measure
+    id: measure:caffeine_release_rate
+    label: rate of the caffeine-evoked calcium release
+    parent: measure:caffeine_calcium_release
+    dimension: rate
+    definition: Slope of the rise in calcium-dye signal per time during the caffeine-evoked calcium release.
+    scope: Rising slope of the caffeine-evoked release; its timing is time to peak of the caffeine-evoked calcium release, its size is the parent, and the rising slope of electrically evoked transients is calcium transient rising slope.
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:elastin_fiber_autofluorescence
+    value: {must_match: [preparation, species, platform@1], may_vary: [donor_age]}
+    direction: {must_match: [contrast], may_vary: [species]}
+- standing_key:
+    measure: measure:collagen_fiber_count
+    value: {must_match: [preparation, species, platform@1], may_vary: [donor_age]}
+    direction: {must_match: [contrast], may_vary: [species]}
+- standing_key:
+    measure: measure:collagen_fiber_width
+    value: {must_match: [preparation, species, platform@1], may_vary: [donor_age]}
+    direction: {must_match: [contrast], may_vary: [species]}
+- standing_key:
+    measure: measure:hydrogel_gelation
+    value: {must_match: [platform@1, substrate, species]}
+    direction: {must_match: [contrast]}
+- standing_key:
+    measure: measure:protein_detected_proteomics
+    value: {must_match: [measure.protein, preparation, species, platform@1]}
+    direction: {must_match: [contrast, measure.protein]}
+- standing_key:
+    measure: measure:caffeine_release_time_to_peak
+    value: {must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:caffeine_release_rate
+    value: {must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, treatment, genotype, disease_model, measure.expressed_as], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+
+mappings:
+# ---------------------------------------------------------------- context
+- {field: preparation, stated: control tissue, terms: [preparation:excised_tissue_sample],
+   note: "the paper's native (not decellularized) bovine heart tissue, the control for decellularized tissue in Fig. 1; no synonym, 'control tissue' is generic"}
+- {field: platform, stated: hydrogel, terms: [platform:cell_free_material_sample],
+   note: "acellular cardiac ECM hydrogels characterised alone (rheology, polymerization); no synonym, 'hydrogel' is broader than the term"}
+- {field: substrate, stated: fetal cardiac ECM, terms: [substrate:cardiac_ecm_hydrogel], qualifiers: {ecm_donor_age: fetal, source: bovine},
+   note: "gel of solubilized decellularized fetal bovine heart ECM; fibrinogen is carried by the record's own qualifier, not added as a term"}
+- {field: substrate, stated: adult cardiac ECM, terms: [substrate:cardiac_ecm_hydrogel], qualifiers: {ecm_donor_age: adult, source: bovine},
+   note: "gel of solubilized decellularized adult bovine heart ECM; fibrinogen is carried by the record's own qualifier, not added as a term"}
+- {field: substrate, stated: adult porcine cardiac ECM + fibrin, terms: [substrate:cardiac_ecm_hydrogel, substrate:fibrin_hydrogel], qualifiers: {ecm_donor_age: adult, source: porcine},
+   note: "the qualifiers describe the cardiac ECM part of the set"}
+- {field: replating_coating, stated: fetal cardiac ECM, terms: [replating_coating:decellularized_heart_ecm], qualifiers: {ecm_donor_age: fetal, source: bovine}}
+- {field: replating_coating, stated: adult cardiac ECM, terms: [replating_coating:decellularized_heart_ecm], qualifiers: {ecm_donor_age: adult, source: bovine}}
+- {field: cell_line, stated: WTC-11 GCaMP, terms: [CVCL_Y803],
+   no_ontology_term: "the Conklin-lab WTC-11 GCaMP6f TALEN knock-in subline; Cellosaurus 57.0 has CVCL_E6IL (WTC11-AAVS1-GCaMP6-C1, a Mount Sinai registration) but nothing ties it to this line, so mapped to the parent WTC-11",
+   note: "GCaMP6f is recorded in transgene"}
+- {field: dissociation_reagent, stated: collagenase II + TryplE, terms: [dissociation_reagent:collagenase, dissociation_reagent:tryple], qualifiers: {type: II},
+   note: "type II belongs to collagenase; 'TryplE' is the paper's spelling of TrypLE"}
+- {field: platform, stated: 2D gel, terms: [platform:culture_2d],
+   note: "aggregates allowed to settle onto 2D cardiac ECM gels; gel thickness not stated, so the broader 2D culture rather than gel mattress; no synonym"}
+- {field: cm_medium, stated: RPMI/B27 (with insulin), terms: [cm_medium:rpmi_1640],
+   split: [{words: B27 (with insulin), field: supplements}]}
+- {field: time_point, stated: during the addition of caffeine, flag: {kind: not a context,
+   note: "time_point is a quantity; 'during the addition of caffeine' gives no time and is not a declared state. Re-read: write the time if printed, else 'not stated' (the drug is already in treatment)"}}
+# ---------------------------------------------------------------- measures
+- {field: measure, stated: cell removal (H&E staining), terms: [measure:nuclear_stain_presence], qualifiers: {stain: H&E},
+   note: "whether nuclei remain after decellularization, judged on H&E sections"}
+- {field: measure, stated: elastin fiber distribution, terms: [measure:elastin_fiber_autofluorescence]}
+- {field: measure, stated: collagen fiber signal intensity, terms: [measure:collagen_shg_signal],
+   note: "SHG image comparison, no quantification printed; no synonym (another source's 'collagen fiber signal intensity' may be a stain)"}
+- {field: measure, stated: number of collagen fibers per field of view, terms: [measure:collagen_fiber_count]}
+- {field: measure, stated: collagen fiber width, terms: [measure:collagen_fiber_width]}
+- {field: measure, stated: "loss modulus (G'')", terms: [measure:loss_modulus]}
+- {field: measure, stated: decellularization, flag: {kind: several measures,
+   note: "the items carry two quantities: the percent decellularized ('100%') and the day it was reached ('Day 3'). Re-read as two measures (e.g. 'extent of decellularization' and 'days to decellularization')"}}
+- {field: measure, stated: hydrogel polymerization, terms: [measure:hydrogel_gelation]}
+- {field: measure, stated: Fibrinogen detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Fibrinogen}}
+- {field: measure, stated: Collagen IV detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Collagen IV}}
+- {field: measure, stated: Periostin detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Periostin}}
+- {field: measure, stated: Fibrillin-1 detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Fibrillin-1}}
+- {field: measure, stated: Collagen III detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Collagen III}}
+- {field: measure, stated: Lumican detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Lumican}}
+- {field: measure, stated: Fibronectin detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Fibronectin}}
+- {field: measure, stated: Fibulin-5 detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Fibulin-5}}
+- {field: measure, stated: Mimecan detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Mimecan}}
+- {field: measure, stated: Collagen I detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Collagen I}}
+- {field: measure, stated: Decorin detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Decorin}}
+- {field: measure, stated: Fibulin-1C detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Fibulin-1C}}
+- {field: measure, stated: Elastin detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Elastin}}
+- {field: measure, stated: Dermatopontin detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Dermatopontin}}
+- {field: measure, stated: Versican detected, terms: [measure:protein_detected_proteomics], qualifiers: {protein: Versican}}
+- {field: measure, stated: CASQ2 expression, terms: [measure:gene_expression], qualifiers: {gene: CASQ2},
+   note: "normalised to different groups in S1, F2 and ST3, so normalised_to is left to the values"}
+- {field: measure, stated: Triadin expression, terms: [measure:gene_expression], qualifiers: {gene: Triadin}, note: "normalised_to left to the values (S1, S3 differ)"}
+- {field: measure, stated: Cx43 expression, terms: [measure:gene_expression], qualifiers: {gene: Cx43}, note: "normalised_to left to the values"}
+- {field: measure, stated: CaV1.2 expression, terms: [measure:gene_expression], qualifiers: {gene: CaV1.2}, note: "normalised_to left to the values"}
+- {field: measure, stated: Junctin expression, terms: [measure:gene_expression], qualifiers: {gene: Junctin}, note: "normalised_to left to the values; the paper also prints JCN"}
+- {field: measure, stated: NCX1 expression, terms: [measure:gene_expression], qualifiers: {gene: NCX1}, note: "normalised_to left to the values"}
+- {field: measure, stated: MYL2 expression, terms: [measure:gene_expression], qualifiers: {gene: MYL2}, note: "normalised_to left to the values"}
+- {field: measure, stated: JCN expression, terms: [measure:gene_expression], qualifiers: {gene: JCN}, note: "the paper's abbreviation for junctin; kept as printed"}
+- {field: measure, stated: "calcium-handling gene expression (JCN, CaV1.2, CASQ2, NCX1)", flag: {kind: several measures,
+   note: "one range ('2- and 120-fold') printed over four genes; gene_expression needs one gene per item. Re-read: one item per gene if values exist, else keep as a claim"}}
+- {field: measure, stated: KCNJ2/Kir2.1 expression, terms: [measure:gene_expression], qualifiers: {gene: KCNJ2},
+   note: "Kir2.1 is the KCNJ2 channel's name; one gene"}
+- {field: measure, stated: HCN4 expression, terms: [measure:gene_expression], qualifiers: {gene: HCN4}}
+- {field: measure, stated: SERCA2a expression, terms: [measure:gene_expression], qualifiers: {gene: SERCA2a}}
+- {field: measure, stated: cTNT-positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: cTNT}}
+- {field: measure, stated: CaV1.2 protein, terms: [measure:protein_staining], qualifiers: {protein: CaV1.2},
+   note: "representative immunofluorescence images, no quantification"}
+- {field: measure, stated: MYL2 protein, terms: [measure:protein_staining], qualifiers: {protein: MYL2},
+   note: "representative immunofluorescence images, no quantification"}
+- {field: measure, stated: Cx43 protein, terms: [measure:protein_staining], qualifiers: {protein: Cx43},
+   note: "representative immunofluorescence images, no quantification"}
+- {field: measure, stated: calcium transient maximum upslope, terms: [measure:calcium_transient_rise_rate], qualifiers: {statistic: maximum}}
+- {field: measure, stated: calcium transient maximum downslope, terms: [measure:calcium_transient_decay_rate], qualifiers: {statistic: maximum}}
+- {field: measure, stated: time to 50% decay, terms: [measure:calcium_transient_decay_time], qualifiers: {level: 50% decay},
+   note: "GCaMP6f calcium transients; no synonym, 'time to 50% decay' also names force relaxation elsewhere"}
+- {field: measure, stated: time to 75% decay, terms: [measure:calcium_transient_decay_time], qualifiers: {level: 75% decay},
+   note: "GCaMP6f calcium transients (confocal line scan)"}
+- {field: measure, stated: time to peak, terms: [measure:calcium_transient_rise_time],
+   note: "GCaMP6f calcium transients; no synonym, 'time to peak' also names force"}
+- {field: measure, stated: calcium signaling and kinetics, terms: [measure:calcium_handling_not_stated],
+   note: "unpublished data named only as 'calcium signaling and kinetics'; no quantity named"}
+- {field: measure, stated: time to maximum fluorescent output (Fmax) after caffeine, terms: [measure:caffeine_release_time_to_peak]}
+- {field: measure, stated: velocity of calcium release (F/time) after caffeine, terms: [measure:caffeine_release_rate]}

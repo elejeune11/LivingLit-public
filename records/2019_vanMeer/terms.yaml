@@ -1,0 +1,119 @@
+record: 2019_vanMeer
+vocabulary_version: 244
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: cell_line:pluricyte_cardiomyocytes
+    text: Pluricytes
+    anchor: commercial hiPSC-CMs (Pluricytes; Ncardia, catalogue number PCK-1.5
+- add_synonym:
+    id: cm_medium:pluricyte_cardiomyocyte_medium
+    text: Pluricyte medium
+    anchor: according to manufacturer's instructions in Pluricyte medium (PCM
+- add_synonym:
+    id: supplements:revitacell
+    text: RevitaCell
+    anchor: RevitaCell (1:100, ThermoFisher Scientific) was added to the culture medium to improve cell recovery
+- add_synonym:
+    id: measure:calcium_transient_rise_time
+    text: calcium time to peak
+    anchor: Calcium time to peak
+- add_synonym:
+    id: measure:calcium_transient_decay_time
+    text: calcium decay time
+    anchor: Calcium decay time
+- adopt:
+    field: disease_model
+    id: MONDO:0002441
+    label: Jervell and Lange-Nielsen syndrome
+    lookup: lookup mondo 'Jervell and Lange-Nielsen'; the paper names the syndrome without a subtype, so the general class is adopted rather than JLNS1 (MONDO:0024540, KCNQ1), which would fill the disease from the genotype field
+- adopt_own:
+    field: cell_line
+    id: cell_line:lumc_jlns_kcnq1_r594q_homozygous
+    label: LUMC JLNS hiPSC line, KCNQ1 R594Q homozygous
+    definition: The Leiden (LUMC) hiPSC line in which the KCNQ1 p.R594Q mutation of an LQT1 patient line was made homozygous by gene targeting, used as a Jervell and Lange-Nielsen syndrome model.
+    scope: The homozygous gene-targeted JLNS derivative; not its heterozygous LQT1 parent patient line (LUMCi039-A, CVCL_A7QT), other JLNS or LQT1 patient lines, or commercial cardiomyocytes (Pluricyte, iCell).
+    lookup: lookup cellosaurus JLNS, R594Q, KCNQ1, LQT1, LUMC0021 and LUMCi039; only the heterozygous parent patient line (CVCL_A7QT, LUMCi039-A, 'iPSC LQT1R594Q') is listed, no entry for the homozygous derivative
+- adopt_own:
+    field: treatment
+    id: treatment:annine_6plus
+    label: ANNINE-6plus
+    definition: ANNINE-6plus, a water-soluble fast styryl voltage-sensitive fluorescent dye loaded into the membrane to record action potentials optically.
+    scope: A voltage-sensitive dye loaded to record membrane potential; not a calcium indicator (Rhod-3), not a membrane label (CellMask Deep Red) and not a drug acting on the cells.
+    lookup: lookup chebi ANNINE and ANNINE-6plus; no entry (only unrelated Wortmannine hits)
+- adopt_own:
+    field: treatment
+    id: treatment:cellmask_deep_red
+    label: CellMask Deep Red
+    definition: CellMask Deep Red, a far-red fluorescent plasma-membrane stain used here to track contraction by image analysis.
+    scope: A membrane label loaded to image motion; not a voltage-sensitive dye (ANNINE-6plus), not a calcium indicator (Rhod-3) and not a drug acting on the cells.
+    lookup: lookup chebi CellMask and 'CellMask Deep Red'; no entry (a proprietary membrane stain)
+- add_term:
+    field: genotype
+    id: genotype:kcnq1_variant
+    label: KCNQ1 variant
+    parent: genotype:gene_variant
+    definition: Cells carrying a variant in KCNQ1, the gene encoding the Kv7.1 potassium channel alpha subunit that carries IKs.
+    scope: A variant in KCNQ1; the variant itself and its zygosity are qualifiers; not a KCNH2 (hERG), SCN5A, RYR2, CASQ2 or other gene's variant, and not a knockout described as such (gene knockout).
+- add_term:
+    field: measure
+    id: measure:fluorescence_channel_crosstalk
+    label: fluorescence signal per excitation channel
+    definition: The signal one fluorescent label gives in each excitation channel of a multiplexed imaging set-up, read to test for crosstalk between channels.
+    scope: Whether a single dye or label is detected in channels other than its own (a set-up validation); not the peak intensity of a recorded transient (peak fluorescence amplitude), not a calcium transient amplitude and not a reporter's intensity in cells.
+    dimension: dimensionless
+- standing_key:
+    measure: measure:fluorescence_channel_crosstalk
+    value:
+      must_match: [platform@1, treatment, method]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, treatment]
+      may_vary: [cell_line]
+mappings:
+- field: cell_line
+  stated: JLNS iPSC line
+  terms: [cell_line:lumc_jlns_kcnq1_r594q_homozygous]
+  note: no synonym added; 'JLNS iPSC line' could name any JLNS patient line in another paper
+- field: genotype
+  stated: KCNQ1 p.R594Q
+  terms: [genotype:kcnq1_variant]
+  qualifiers:
+    variant: p.R594Q
+- field: measurement_medium
+  stated: PCM
+  terms: [measurement_medium:culture_medium]
+  qualifiers:
+    medium: Pluricyte medium
+  note: PCM is the paper's abbreviation for Pluricyte medium, the culture medium, used as the bath during baseline and drug measurements
+- field: measure
+  stated: contraction time
+  terms: [measure:contraction_time_to_peak]
+  note: the paper's contraction time (Co t,contr, Table 1) is the rising phase of the contraction transient, paired with relaxation time; no synonym, since 'contraction time' means the whole contraction duration in other usage
+- field: measure
+  stated: APD90
+  terms: [measure:action_potential_duration]
+  qualifiers:
+    level: APD90
+- field: measure
+  stated: action potential, calcium transient and contraction parameters
+  flag:
+    kind: several measures
+    note: one statement after manual review covering all AP, Ca and Co kinetic parameters; each parameter is its own measure
+- field: measure
+  stated: fluorescence signal intensity per excitation wavelength
+  terms: [measure:fluorescence_channel_crosstalk]
+- field: measure
+  stated: number of drugs with the correct MOA assigned
+  terms: [measure:assay_predictivity]
+  note: 10 of 12 drugs whose contractile mechanism of action, assigned by the algorithm from AP, Ca and Co readouts, matches the expected class
+- field: measure
+  stated: accuracy of MOA assignment from AP, Ca or Co only against all parameters
+  terms: [measure:assay_predictivity]
+  note: the same predictivity compared between single-transient readouts and all readouts; the readout sets are the compared arms, not part of the measure
+- field: measure
+  stated: susceptibility of response to field stimulation
+  terms: [measure:pacing_entrainment]
+  note: whether the monolayers still followed field stimulation at the second measurement; no synonym (the wording is the paper's own sentence)

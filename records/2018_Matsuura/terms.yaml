@@ -1,0 +1,180 @@
+record: 2018_Matsuura
+vocabulary_version: 259
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---- adopted fields
+  - adopt_own:
+      field: cell_line
+      id: cell_line:ff_i14
+      label: Ff-I14
+      definition: The CiRA human iPSC stock line Ff-I14 (a stock for nonclinical use), parent of the Cellosaurus subclones Ff-I14s03 and Ff-I14s04.
+      scope: Ff-I14 named without a subclone; a named subclone (Ff-I14s03, Ff-I14s04) takes its Cellosaurus id, and every other line is its own term.
+      lookup: searched 'Ff-I14' and 'FfI14' in Cellosaurus; only the subclones Ff-I14s03 (CVCL_C1DZ), Ff-I14s04 (CVCL_C1DM) and Ff-I14s04 knockouts are listed, no entry for the parent stock Ff-I14, and the paper names no subclone
+  - adopt:
+      field: treatment
+      id: CHEBI:95060
+      label: dinaciclib
+      lookup: lookup chebi 'dinaciclib' (exact)
+  - adopt:
+      field: treatment
+      id: CHEBI:16643
+      label: L-methionine
+      lookup: lookup chebi 'L-methionine' (exact); the paper names the added amino acid L-methionine
+      synonyms:
+        - text: methionine
+          anchor: KA01 medium, or KA01 medium with methionine
+  - add_synonym:
+      id: CL:0002248
+      text: human iPS cells
+      anchor: On day 0, the assigned number of human iPS cells (Ff-I14)
+  - add_synonym:
+      id: CL:0002551
+      text: normal human dermal fibroblasts
+      anchor: Normal human dermal fibroblasts (NHDFs) were purchased
+  - add_synonym:
+      id: CL:0000746
+      text: human iPS cell-derived cardiomyocytes
+      anchor: affect spontaneous beating or the cell number of human iPS cell-derived cardiomyocytes
+  # ---- own context fields
+  - add_synonym:
+      id: platform:cell_sheet
+      text: monolayered cell sheet
+      anchor: First, we fabricated monolayered cell sheets using
+  - add_synonym:
+      id: platform:culture_2d
+      text: cell culture plate
+      anchor: trypsin and cultured in 10% FBS/DMEM for 7 days on cell culture plates (Corning)
+  - add_synonym:
+      id: preparation:rna_extract
+      text: total RNA extraction
+      anchor: Total RNA extraction and reverse transcriptase-polymerase
+  - add_synonym:
+      id: preparation:implanted_tissue
+      text: transplanted onto subcutaneous tissue
+      anchor: and transplanted onto subcutaneous tissue of male Fischer 344
+  - add_term:
+      field: hipsc_medium
+      id: hipsc_medium:stemfit_ak03n
+      label: StemFit AK03N
+      definition: A feeder-free, xeno-free hiPSC maintenance medium from Ajinomoto (product AK03N).
+      scope: The Ajinomoto AK03N medium; not StemFit AK02N, StemFit with its product unnamed, mTeSR, Essential 8, StemFlex or MEF-conditioned medium.
+  - add_term:
+      field: cm_medium
+      id: cm_medium:ka01
+      label: KA01
+      definition: The Ajinomoto KA01 medium, a methionine-free version of StemFit AK03N.
+      scope: The methionine-free KA01 medium; not StemFit AK02N without solution C, DMEM, RPMI 1640 or other base media, and methionine added back is a treatment (L-methionine), not a different medium.
+      synonyms:
+        - text: KA01 medium
+          anchor: KA01 medium is methionine-free AK03N medium.
+  # ---- measures
+  - add_term:
+      field: measure
+      id: measure:tumor_incidence
+      label: tumor incidence after transplantation
+      definition: Share of animals that develop a tumor after cells or a tissue are transplanted into them.
+      scope: Tumors in transplanted animals, as a share of the animals; not cell viability or survival of tissues in culture, and not marker-positive cells remaining in a culture.
+      dimension: dimensionless
+  - add_term:
+      field: measure
+      id: measure:tumor_bearing_animals
+      label: number of tumor-bearing animals
+      parent: measure:tumor_incidence
+      definition: Number of transplanted animals that develop a tumor, as a count.
+      scope: A count of animals with a tumor at one time; the parent is the share of animals, and tumor-free survival is the time course of the share without a tumor.
+      dimension: dimensionless
+  - add_term:
+      field: measure
+      id: measure:tumor_free_survival
+      label: tumor-free survival
+      parent: measure:tumor_incidence
+      definition: Share of transplanted animals still without a tumor over time, as a Kaplan-Meier curve.
+      scope: The time course to first tumor (Kaplan-Meier); not a count of tumor-bearing animals at one time (number of tumor-bearing animals).
+      dimension: dimensionless
+      synonyms:
+        - text: tumor-free survival rate
+          anchor: Kaplan–Meier curves of tumor-free survival rates
+  - add_term:
+      field: measure
+      id: measure:marker_positive_cells_in_fields
+      label: marker-positive cells in a set of fields
+      parent: measure:cells_per_field
+      definition: Number of cells positive for a stated marker (qualifier marker) summed over a stated number of microscope fields (qualifier fields).
+      scope: A total over a stated number of fields; a per-field count is marker-positive cells per field, and the parent counts all cells per field.
+      dimension: dimensionless
+      qualifiers:
+        marker: {dimension: text}
+        fields: {dimension: text}
+  # ---- standing keys
+  - standing_key:
+      measure: measure:tumor_incidence
+      value:
+        must_match: [preparation, composition, time_point, cell_types, treatment, genotype, disease_model]
+        may_vary: [cell_line, species]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, time_point]
+  - standing_key:
+      measure: measure:tumor_bearing_animals
+      value:
+        must_match: [preparation, composition, time_point, cell_types, treatment, genotype, disease_model]
+        may_vary: [cell_line, species]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, time_point]
+  - standing_key:
+      measure: measure:tumor_free_survival
+      value:
+        must_match: [preparation, composition, cell_types, treatment, genotype, disease_model]
+        may_vary: [cell_line, species]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line]
+  - standing_key:
+      measure: measure:marker_positive_cells_in_fields
+      value:
+        must_match: [platform@1, preparation, species, cell_types, measure.marker, measure.fields, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.marker]
+        may_vary: [cell_line, measure.fields]
+
+mappings:
+  - field: cm_medium
+    stated: "10% FBS/DMEM"
+    terms: [cm_medium:dmem]
+    split: [{words: "10% FBS", field: supplements}]
+    note: DMEM is the medium; 10% fetal bovine serum belongs in supplements (supplements:fetal_bovine_serum), which the record fills only with Y27632.
+  - field: cm_medium
+    stated: "KA01 medium [methionine (+)]"
+    terms: [cm_medium:ka01]
+    split: [{words: "methionine (+)", field: treatment}]
+    note: The added L-methionine (100 μM) is already in this group's treatment, which agrees; the medium is KA01.
+  - field: transgene
+    stated: "αMHC-puro/Rex1-neo"
+    terms: [transgene:drug_resistance_gene]
+    qualifiers: {promoter: "αMHC; Rex1", drug: "puromycin; neomycin"}
+    note: Two drug-resistance cassettes in one line (αMHC-driven puromycin, Rex1-driven neomycin); both are the same kind of transgene, so one term with both promoters.
+  - field: measure
+    stated: "relative expression level of Lin28 mRNA"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "LIN28", expressed_as: normalised, normalised_to: "GAPDH or ACTB"}
+  - field: measure
+    stated: "percentage of tumor formation"
+    terms: [measure:tumor_incidence]
+  - field: measure
+    stated: "number of rats with a tumor"
+    terms: [measure:tumor_bearing_animals]
+  - field: measure
+    stated: "number of Oct3/4-positive cells in 25 fields"
+    terms: [measure:marker_positive_cells_in_fields]
+    qualifiers: {marker: "Oct3/4", fields: "25"}
+  - field: measure
+    stated: "number of cardiac troponin T-positive cells in 36 fields"
+    terms: [measure:marker_positive_cells_in_fields]
+    qualifiers: {marker: "cardiac troponin T", fields: "36"}
+  - field: measure
+    stated: "spontaneous beating"
+    terms: [measure:beating_presence]
+    qualifiers: {mode: "spontaneous"}

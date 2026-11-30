@@ -1,0 +1,294 @@
+record: 2015_Beauchamp
+vocabulary_version: 299
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context
+- add_synonym:
+    id: cm_medium:icell_plating_medium
+    text: iCell Plating Medium
+    anchor: thawed, then diluted in iCell Plating Medium (iCPM; CDI),
+- add_synonym:
+    id: CHEBI:80343
+    text: IGF-I
+    anchor: human insulin-like growth factor-I (IGF-I; Sigma) at 500 ng/
+- adopt:
+    field: treatment
+    id: CHEBI:22652
+    label: ascorbic acid
+    lookup: "livinglit lookup chebi 'ascorbic acid': exact label CHEBI:22652; the paper names 'ascorbic acid (Sigma)' without the enantiomer, so the unspecified parent class is used (already adopted for supplements)"
+- add_term:
+    field: platform
+    id: platform:hanging_drop_microtissue
+    label: hanging drop microtissue
+    parent: platform:cell_aggregate
+    definition: A single scaffold-free spheroid of differentiated cells formed by gravity-driven aggregation in a hanging drop of medium.
+    scope: One spheroid formed in a hanging drop (and kept as such after transfer to a receiving well); spheroids formed in microwells, agarose moulds or open low-attachment wells stay on cell aggregate, stem-cell aggregates for differentiation are embryoid body, agitated suspension is aggregates in stirred suspension culture, a closed chamber is aggregate enclosed in a sealed microchamber, and several fused aggregates are organoid aggregate macrotissue.
+    synonyms:
+    - text: Hanging drop MTs
+      anchor: properties have been characterized.8–12 Hanging drop MTs
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:contraction_frequency
+    text: spontaneous contraction rate
+    anchor: spontaneous contraction rate compared with larger MTs.
+- add_synonym:
+    id: measure:beating_regularity
+    text: regularity of contractions
+    anchor: led to a change in the regularity of contractions as shown in
+- add_synonym:
+    id: measure:cell_death
+    text: necrotic cells
+    anchor: Necrotic cells were usually found directly after thawing of
+- add_qualifier:
+    id: measure:cell_proliferation
+    name: population
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:indicator_dye_penetration
+    label: indicator dye penetration into a tissue
+    definition: How far a loaded fluorescent indicator dye (qualifier dye) reaches into a three-dimensional tissue, judged from optical sections.
+    scope: Depth of dye loading in a 3D tissue; not entry of a membrane-impermeant dye into a single cell as a test of its membrane (entry of a membrane-impermeant dye into a cell), and not the staining of a protein.
+    dimension: categorical
+    qualifiers:
+      dye:
+        dimension: text
+- standing_key:
+    measure: measure:indicator_dye_penetration
+    value:
+      must_match: [platform@1, preparation, measure.dye]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, measure.dye]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: cm_medium
+  stated: DMEM with Glutamax
+  terms: [cm_medium:dmem]
+  split:
+  - words: Glutamax
+    field: supplements
+  note: GlutaMAX (Ala-Gln) is a supplement of the DMEM base; the hypertrophy stimuli FCS and IGF-I are in treatment.
+- field: treatment
+  stated: without phenylephrine
+  terms: [treatment:medium_alone]
+  qualifiers:
+    control: without phenylephrine
+  note: Control arm of the phenylephrine + ascorbic acid group (Fig. 3C, below); whether it received ascorbic acid is not stated, so it is not the state none.
+- field: preparation
+  stated: cells before seeding
+  terms: [preparation:dissociated_cells]
+  note: Thawed cryopreserved single cells in suspension before seeding into hanging drops (Fig. 3D legend 'before seeding'); dissociated at the supplier, not from a tissue here.
+- field: time_point
+  stated: directly after thawing
+  flag:
+    kind: placeholder
+    note: time_point is a quantity; 'directly after thawing' names an event, not a time, and is not a declared state. The reader may leave it not stated and keep the wording in a note.
+- field: preparation
+  stated: adherent MTs
+  terms: [preparation:intact_tissue]
+  qualifiers:
+    mounting: adherent on glass-bottomed dish
+  note: Live whole microtissues attached to glass for imaging and motion tracking ('MTs adherent on glass-bottomed dishes').
+- field: temperature
+  stated: normothermic conditions
+  flag:
+    kind: placeholder
+    note: temperature is a quantity; 'normothermic conditions' is a word for an unprinted temperature, not the declared state room temperature. The paper's other F5 recordings are at 37 °C, but the value is not filled from them.
+- field: preparation
+  stated: unstained MT
+  terms: [preparation:intact_tissue]
+  note: Phase-contrast image of a whole live microtissue (Fig. 2A); no synonym added because 'unstained' alone does not say live.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: myofibrils (myomesin immunostaining)
+  terms: [measure:sarcomere_organisation]
+  qualifiers:
+    aspect: myofibril formation
+    marker: myomesin
+- field: measure
+  stated: sarcomeric cytoskeleton (immunostaining)
+  terms: [measure:sarcomere_organisation]
+  qualifiers:
+    aspect: prominence of the sarcomeric cytoskeleton
+    marker: myomesin
+- field: measure
+  stated: connexin-43 at cell–cell contacts (immunostaining)
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: connexin-43
+    region: cell–cell contacts
+- field: measure
+  stated: embryonic heart-specific myomesin isoform (immunostaining)
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: EH-myomesin
+- field: measure
+  stated: proliferation of nonmuscle cells
+  terms: [measure:cell_proliferation]
+  qualifiers:
+    population: nonmuscle cells
+- field: measure
+  stated: ErbB4 (HER4) protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: ErbB4}
+- field: measure
+  stated: VEGFR2 (Flk-1) protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: VEGFR2}
+- field: measure
+  stated: ErbB2 (HER2) protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: ErbB2}
+- field: measure
+  stated: ryanodine receptor 2 protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: RyR2}
+- field: measure
+  stated: sodium–calcium exchanger 1 protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: NCX1}
+- field: measure
+  stated: sarcoplasmic reticulum ATPase 2a protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: SERCA2a}
+- field: measure
+  stated: heat shock protein 70
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: HSP70}
+- field: measure
+  stated: beta-myosin heavy chain protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: beta-MHC}
+- field: measure
+  stated: sarcomeric alpha actinin protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: sarcomeric alpha-actinin}
+- field: measure
+  stated: alpha-smooth muscle actin protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: alpha-SMA}
+- field: measure
+  stated: embryonic heart myomesin protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: EH-myomesin}
+- field: measure
+  stated: connexin-43 protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: connexin-43}
+- field: measure
+  stated: desmin protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: desmin}
+- field: measure
+  stated: myosin light chain-2 atrial protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: MLC2a}
+- field: measure
+  stated: myosin light chain-2 ventricular protein
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: MLC2v}
+- field: measure
+  stated: spheroid formation
+  terms: [measure:tissue_formation]
+  qualifiers:
+    criterion: spheroid bodies formed
+- field: measure
+  stated: MT morphology (phase contrast)
+  terms: [measure:tissue_morphology]
+  qualifiers:
+    feature: overall shape
+- field: measure
+  stated: tissue structure and distribution of nuclei (histology)
+  terms: [measure:histological_organisation]
+  qualifiers:
+    feature: distribution of cells and nuclei
+  note: One observation from the same sections (equal cell distribution, no necrotic core, layering or vacuolization).
+- field: measure
+  stated: pockets of cellular debris (histology)
+  terms: [measure:histological_organisation]
+  qualifiers:
+    feature: pockets of cellular debris
+- field: measure
+  stated: sarcomeric striation (myomesin immunostaining)
+  terms: [measure:sarcomere_organisation]
+  qualifiers:
+    aspect: striation
+    marker: myomesin
+- field: measure
+  stated: connexin-43 pattern (immunostaining)
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: connexin-43
+- field: measure
+  stated: myofibril alignment (whole-mount immunostaining)
+  terms: [measure:sarcomere_organisation]
+  qualifiers:
+    aspect: myofibril alignment
+    marker: EH-myomesin
+- field: measure
+  stated: microtissue diameter
+  terms: [measure:aggregate_diameter]
+  note: Spheroid microtissues; no synonym added because 'microtissue diameter' also fits non-spheroid tissues.
+- field: measure
+  stated: spontaneous contractions
+  terms: [measure:beating_presence]
+  qualifiers:
+    mode: spontaneous
+- field: measure
+  stated: cell viability (live/dead staining)
+  terms: [measure:cell_viability]
+- field: measure
+  stated: necrotic cells (live/dead staining)
+  terms: [measure:cell_death]
+- field: measure
+  stated: ratio of calcein-AM-positive to necrotic cells
+  terms: [measure:live_dead_ratio]
+- field: measure
+  stated: cleaved caspase-3 positive cells (immunohistochemistry)
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cleaved caspase-3
+- field: measure
+  stated: fluo-4 dye penetration
+  terms: [measure:indicator_dye_penetration]
+  qualifiers:
+    dye: fluo-4
+- field: measure
+  stated: global Ca2+ transient
+  terms: [measure:calcium_transient_trace]
+  qualifiers:
+    expressed_as: '% change'
+  note: Line-scan traces shown as ΔF/F0.
+- field: measure
+  stated: local Ca2+ release events (sparks or wavelets)
+  terms: [measure:calcium_transient_irregularity]
+  qualifiers:
+    feature: local Ca2+ release events (sparks or wavelets) preceding global transients
+- field: measure
+  stated: Ca2+ transients during electrical field stimulation
+  terms: [measure:pacing_entrainment]
+  note: The finding is that MTs followed the stimulus and adapted from 0.2 to 0.5 Hz.
+- field: measure
+  stated: spontaneous Ca2+ release events and contractions
+  flag:
+    kind: several measures
+    note: Names two measures (spontaneous calcium release events and contractions); the reader should write one item per measure.
+- field: measure
+  stated: Ca2+ release from the sarcoplasmic reticulum
+  terms: [measure:caffeine_calcium_release]
+  note: Release evoked by 10 mM caffeine (Fig. 4E); no synonym because SR release is broader than caffeine-evoked release.
+- field: measure
+  stated: Ca2+ transient decay and recommencement of spontaneous beating
+  flag:
+    kind: several measures
+    note: Names two measures (decay of the caffeine transient and return of spontaneous beating); the reader should write one item per measure.
+- field: measure
+  stated: amplitude of MT motion
+  terms: [measure:contraction_motion_amplitude]
+  qualifiers:
+    metric: edge motion of the MT
+  note: Video edge tracking (SoftEdge); units of the traces not stated, so not contraction displacement.

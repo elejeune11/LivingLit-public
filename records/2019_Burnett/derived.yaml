@@ -1,0 +1,811 @@
+record: 2019_Burnett
+formula_library_version: 103
+agent:
+  model: llm
+  instructions: formulas_v3
+
+derived:
+  # ------------------------------------------------------------ Fig. 1: donor percentages (count / pool of 41)
+  F1_ancestry.white_pct:
+    item: F1_ancestry
+    group: pool
+    formula: "p = n/N"
+    anchor: {quote: "individuals of White (non-Hispanic) (69%), Black or African-American (19%), Hispanic or Latino (5%), and Asian (2%) ancestry", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: p, a: n, b: N}}
+    inputs:
+      n: {not_stated: true, kind: constant, note: number of White (non-Hispanic) donors; not printed}
+      N: {printed: '41', unit: count, kind: constant, anchor: {quote: "on 41 donors for which cell lysates were available for genotyping", where: Results 3.1}}
+    output: F1_ancestry.values.white
+    alternatives:
+    - {label: denominator 43 (all donors in the study), note: "the study used 43 donors; ancestry was assigned only to the 41 genotyped (Fig. 1 legend: donor pool of 41)"}
+  F1_ancestry.black_pct:
+    item: F1_ancestry
+    group: pool
+    formula: "p = n/N"
+    anchor: {quote: "individuals of White (non-Hispanic) (69%), Black or African-American (19%), Hispanic or Latino (5%), and Asian (2%) ancestry", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: p, a: n, b: N}}
+    inputs:
+      n: {not_stated: true, kind: constant, note: number of Black or African-American donors; not printed}
+      N: {printed: '41', unit: count, kind: constant, anchor: {quote: "on 41 donors for which cell lysates were available for genotyping", where: Results 3.1}}
+    output: F1_ancestry.values.black
+    alternatives:
+    - {label: denominator 43 (all donors in the study), note: ancestry was assigned only to the 41 genotyped donors}
+  F1_ancestry.hispanic_pct:
+    item: F1_ancestry
+    group: pool
+    formula: "p = n/N"
+    anchor: {quote: "individuals of White (non-Hispanic) (69%), Black or African-American (19%), Hispanic or Latino (5%), and Asian (2%) ancestry", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: p, a: n, b: N}}
+    inputs:
+      n: {not_stated: true, kind: constant, note: number of Hispanic or Latino donors; not printed}
+      N: {printed: '41', unit: count, kind: constant, anchor: {quote: "on 41 donors for which cell lysates were available for genotyping", where: Results 3.1}}
+    output: F1_ancestry.values.hispanic
+    alternatives:
+    - {label: denominator 43 (all donors in the study), note: ancestry was assigned only to the 41 genotyped donors}
+  F1_ancestry.asian_pct:
+    item: F1_ancestry
+    group: pool
+    formula: "p = n/N"
+    anchor: {quote: "individuals of White (non-Hispanic) (69%), Black or African-American (19%), Hispanic or Latino (5%), and Asian (2%) ancestry", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: p, a: n, b: N}}
+    inputs:
+      n: {not_stated: true, kind: constant, note: number of Asian donors; not printed}
+      N: {printed: '41', unit: count, kind: constant, anchor: {quote: "on 41 donors for which cell lysates were available for genotyping", where: Results 3.1}}
+    output: F1_ancestry.values.asian
+    alternatives:
+    - {label: denominator 43 (all donors in the study), note: ancestry was assigned only to the 41 genotyped donors}
+  F1_sex.male_pct:
+    item: F1_sex
+    group: pool
+    formula: "p = n/N"
+    anchor: {quote: "Balanced sex distribution consisting of both male (52%) and female (48%) donors was also achieved.", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: p, a: n, b: N}}
+    inputs:
+      n: {not_stated: true, kind: constant, note: number of male donors; not printed}
+      N: {printed: '41', unit: count, kind: constant, anchor: {quote: "on 41 donors for which cell lysates were available for genotyping", where: Results 3.1}}
+    output: F1_sex.values.male
+    alternatives:
+    - {label: denominator 43 (all donors in the study), note: "sex was assigned by genotyping, done on 41 donors"}
+  F1_sex.female_pct:
+    item: F1_sex
+    group: pool
+    formula: "p = n/N"
+    anchor: {quote: "Balanced sex distribution consisting of both male (52%) and female (48%) donors was also achieved.", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: p, a: n, b: N}}
+    inputs:
+      n: {not_stated: true, kind: constant, note: number of female donors; not printed}
+      N: {printed: '41', unit: count, kind: constant, anchor: {quote: "on 41 donors for which cell lysates were available for genotyping", where: Results 3.1}}
+    output: F1_sex.values.female
+    alternatives:
+    - {label: denominator 43 (all donors in the study), note: "sex was assigned by genotyping, done on 41 donors"}
+
+  # ------------------------------------------------------------ Fig. 3D: median of the pairwise inter-batch Pearson r (Supplemental Fig. 3)
+  F3D_bpm.median_r:
+    item: F3D_bpm
+    group: batches
+    formula: not stated
+    anchor: {quote: "beats per minute, decay/rise ratio and total cells were highly correlated across batches, with a median Pearson's r of 0.77, 0.71, and 0.78, respectively", where: Results 3.3}
+    no_formula: a median (order statistic) of the 28 pairwise Pearson r among the 8 batches of donor 1434; the library has no median entry and a median is not closed-form algebra
+    inputs:
+      r: {item: S3_BPM, kind: per sample, note: "the 28 pearson_* values (pairs of the 8 batches) in Supplemental Fig. 3; the spearman_* values are not used"}
+    output: F3D_bpm.values.median_r
+  F3D_decay.median_r:
+    item: F3D_decay
+    group: batches
+    formula: not stated
+    anchor: {quote: "beats per minute, decay/rise ratio and total cells were highly correlated across batches, with a median Pearson's r of 0.77, 0.71, and 0.78, respectively", where: Results 3.3}
+    no_formula: a median (order statistic) of the 28 pairwise Pearson r among the 8 batches of donor 1434; the library has no median entry and a median is not closed-form algebra
+    inputs:
+      r: {item: S3_decay_rise_ratio_avg, kind: per sample, note: "the 28 pearson_* values in Supplemental Fig. 3"}
+    output: F3D_decay.values.median_r
+  F3D_cells.median_r:
+    item: F3D_cells
+    group: batches
+    formula: not stated
+    anchor: {quote: "beats per minute, decay/rise ratio and total cells were highly correlated across batches, with a median Pearson's r of 0.77, 0.71, and 0.78, respectively", where: Results 3.3}
+    no_formula: a median (order statistic) of the 28 pairwise Pearson r among the 8 batches of donor 1434; the library has no median entry and a median is not closed-form algebra
+    inputs:
+      r: {item: S3_Total_Cells, kind: per sample, note: "the 28 pearson_* values in Supplemental Fig. 3"}
+    output: F3D_cells.values.median_r
+
+  # ------------------------------------------------------------ Fig. 4: baseline phenotypes defined as a ratio, a CV and a variance share
+  F4_decay_range.decay_rise_ratio:
+    item: F4_decay_range
+    group: vehicle
+    formula: "q = td/tr"
+    anchor: {quote: "The average ratio between the decay time and the rise time of the calcium flux", where: Supplemental Table (phenotype definitions)}
+    library: {formula: ratio_def, vars: {r: q, a: td, b: tr}}
+    inputs:
+      td: {not_stated: true, kind: per sample, note: decay time of the calcium transient; not printed}
+      tr: {not_stated: true, kind: per sample, note: rise time of the calcium transient; not printed}
+    aggregation: mean of per-sample
+    note: no output - the printed 1.8 and 2.7 are the lowest and highest per-donor medians of this ratio, not one ratio; recorded so the measure's definition is checked for dimensions
+  F4_peakspacing.cv:
+    item: F4_peakspacing
+    group: vehicle
+    formula: "cv = sd/m"
+    anchor: {quote: "The coefficient of variation between the spacing of the peaks", where: Supplemental Table (phenotype definitions)}
+    library: {formula: cv_def, vars: {cv: cv, sd: sd, m: m}}
+    inputs:
+      sd: {not_stated: true, kind: per sample, note: SD of the peak-to-peak spacing within a well; not printed}
+      m: {not_stated: true, kind: per sample, note: mean peak-to-peak spacing within a well; not printed}
+    note: no output - the printed '< 7%' is an upper limit holding 'in most cases' across donors, not one CV
+  F4_donor_variance.donor_share:
+    item: F4_donor_variance
+    formula: "f = vd/vt"
+    anchor: {quote: "exceeding 80% of the total variance", where: Results 3.4}
+    library: {formula: ratio_def, vars: {r: f, a: vd, b: vt}}
+    inputs:
+      vd: {not_stated: true, kind: constant, note: donor variance component of the robust linear mixed model (rlmer); not printed}
+      vt: {not_stated: true, kind: constant, note: "total variance (batch, plate, vehicle, donor and other components); not printed"}
+    note: no output - the printed 80% is a level the donor share exceeds 'for many phenotypes', not one share
+
+  # ------------------------------------------------------------ Figs. 5-6: points of departure (Hill fit, method by citation)
+  F5_dofetilide_decay.median_logpod:
+    item: F5_dofetilide_decay
+    group: dofetilide
+    formula: not stated
+    anchor: {quote: "The POD was defined as the concentration at which the concentration-response curve changed more than one standard deviation from the fit for vehicle controls.", where: Methods 2.7}
+    no_formula: POD from a four-parameter Hill fit (beyond closed-form algebra), method stated by citation (Sirenko et al., 2017); the printed value is a median across donors whose per-donor PODs are not given
+    inputs:
+      pod: {by_reference: {citation: sirenko2017, anchor: {quote: "previously described (Sirenko et al., 2017)", where: Methods 2.7}}, kind: per sample}
+    output: F5_dofetilide_decay.values.median_logpod
+  F5_cisapride_decay.median_logpod:
+    item: F5_cisapride_decay
+    group: cisapride
+    formula: not stated
+    anchor: {quote: "The POD was defined as the concentration at which the concentration-response curve changed more than one standard deviation from the fit for vehicle controls.", where: Methods 2.7}
+    no_formula: POD from a four-parameter Hill fit (beyond closed-form algebra), method stated by citation (Sirenko et al., 2017); the printed value is a median across donors whose per-donor PODs are not given
+    inputs:
+      pod: {by_reference: {citation: sirenko2017, anchor: {quote: "previously described (Sirenko et al., 2017)", where: Methods 2.7}}, kind: per sample}
+    output: F5_cisapride_decay.values.median_logpod
+  F5_iso_bpm.median_logpod:
+    item: F5_iso_bpm
+    group: isoproterenol
+    formula: not stated
+    anchor: {quote: "The POD was defined as the concentration at which the concentration-response curve changed more than one standard deviation from the fit for vehicle controls.", where: Methods 2.7}
+    no_formula: POD from a four-parameter Hill fit (beyond closed-form algebra), method stated by citation (Sirenko et al., 2017); the printed value is a median across donors whose per-donor PODs are not given
+    inputs:
+      pod: {by_reference: {citation: sirenko2017, anchor: {quote: "previously described (Sirenko et al., 2017)", where: Methods 2.7}}, kind: per sample}
+    output: F5_iso_bpm.values.median_logpod
+  F6_bpm_lowest.median_logpod:
+    item: F6_bpm_lowest
+    group: d1518
+    formula: not stated
+    anchor: {quote: "The POD was defined as the concentration at which the concentration-response curve changed more than one standard deviation from the fit for vehicle controls.", where: Methods 2.7}
+    no_formula: POD from a four-parameter Hill fit (beyond closed-form algebra), method stated by citation (Sirenko et al., 2017); the printed value is a median across 134 chemicals whose PODs are not given
+    inputs:
+      pod: {by_reference: {citation: sirenko2017, anchor: {quote: "previously described (Sirenko et al., 2017)", where: Methods 2.7}}, kind: per sample}
+    output: F6_bpm_lowest.values.median_logpod
+  F6_bpm_highest.median_logpod:
+    item: F6_bpm_highest
+    group: d1243
+    formula: not stated
+    anchor: {quote: "The POD was defined as the concentration at which the concentration-response curve changed more than one standard deviation from the fit for vehicle controls.", where: Methods 2.7}
+    no_formula: POD from a four-parameter Hill fit (beyond closed-form algebra), method stated by citation (Sirenko et al., 2017); the printed value is a median across 134 chemicals whose PODs are not given
+    inputs:
+      pod: {by_reference: {citation: sirenko2017, anchor: {quote: "previously described (Sirenko et al., 2017)", where: Methods 2.7}}, kind: per sample}
+    output: F6_bpm_highest.values.median_logpod
+  F6_decay_lowest.median_logpod:
+    item: F6_decay_lowest
+    group: d1348
+    formula: not stated
+    anchor: {quote: "The POD was defined as the concentration at which the concentration-response curve changed more than one standard deviation from the fit for vehicle controls.", where: Methods 2.7}
+    no_formula: POD from a four-parameter Hill fit (beyond closed-form algebra), method stated by citation (Sirenko et al., 2017); the printed value is a median across 134 chemicals whose PODs are not given
+    inputs:
+      pod: {by_reference: {citation: sirenko2017, anchor: {quote: "previously described (Sirenko et al., 2017)", where: Methods 2.7}}, kind: per sample}
+    output: F6_decay_lowest.values.median_logpod
+  F6_decay_highest.median_logpod:
+    item: F6_decay_highest
+    group: d1308
+    formula: not stated
+    anchor: {quote: "The POD was defined as the concentration at which the concentration-response curve changed more than one standard deviation from the fit for vehicle controls.", where: Methods 2.7}
+    no_formula: POD from a four-parameter Hill fit (beyond closed-form algebra), method stated by citation (Sirenko et al., 2017); the printed value is a median across 134 chemicals whose PODs are not given
+    inputs:
+      pod: {by_reference: {citation: sirenko2017, anchor: {quote: "previously described (Sirenko et al., 2017)", where: Methods 2.7}}, kind: per sample}
+    output: F6_decay_highest.values.median_logpod
+
+  # ------------------------------------------------------------ Fig. 7: contributions as regression R2 of a mixed model
+  F7_ancestry_bpm.r2:
+    item: F7_ancestry_bpm
+    group: lines
+    formula: not stated
+    anchor: {quote: "the relative contributions (regression R2) of sex and/or ancestry were low", where: Results 3.7}
+    no_formula: regression R2 of a fitted linear mixed effects model (lmer); not closed-form from printed values, and the per-chemical R2 behind the printed range and median are not given
+  F7_sex_bpm.r2:
+    item: F7_sex_bpm
+    group: lines
+    formula: not stated
+    anchor: {quote: "the relative contributions (regression R2) of sex and/or ancestry were low", where: Results 3.7}
+    no_formula: regression R2 of a fitted linear mixed effects model (lmer); not closed-form from printed values, and the per-chemical R2 behind the printed range and median are not given
+  F7_ancestry_decay.r2:
+    item: F7_ancestry_decay
+    group: lines
+    formula: not stated
+    anchor: {quote: "the relative contributions (regression R2) of sex and/or ancestry were low", where: Results 3.7}
+    no_formula: regression R2 of a fitted linear mixed effects model (lmer); not closed-form from printed values, and the per-chemical R2 behind the printed range and median are not given
+  F7_sex_decay.r2:
+    item: F7_sex_decay
+    group: lines
+    formula: not stated
+    anchor: {quote: "the relative contributions (regression R2) of sex and/or ancestry were low", where: Results 3.7}
+    no_formula: regression R2 of a fitted linear mixed effects model (lmer); not closed-form from printed values, and the per-chemical R2 behind the printed range and median are not given
+
+  # ------------------------------------------------------------ Fig. 8 / Methods 2.9: Bonferroni thresholds
+  F8_lisinopril_snp.threshold_per_phenotype:
+    item: F8_lisinopril_snp
+    group: lines
+    formula: "pt = alpha/s"
+    anchor: {quote: "each chemical/ phenotype was subjected to a Bonferroni threshold p-value = 2.81e-7 to control at alpha = 0.05", where: Methods 2.9}
+    library: {formula: ratio_def, vars: {r: pt, a: alpha, b: s}}
+    inputs:
+      alpha: {printed: '0.05', unit: dimensionless, kind: constant, anchor: {quote: "to control at alpha = 0.05", where: Methods 2.9}}
+      s: {printed: '177,908', unit: count, kind: constant, anchor: {quote: "The resulting 177,908 SNPs were analyzed using linear regression", where: Methods 2.9}}
+    note: "no output - the printed threshold 2.81e-7 is not a value of the record (flagged back to the record reader in the ambiguity log)"
+  F8_lisinopril_snp.threshold_experiment_wide:
+    item: F8_lisinopril_snp
+    group: lines
+    formula: "pe = alpha/(s*c)"
+    anchor: {quote: "the experiment wide threshold p-value = 2.26e-10 (for 220 million tests)", where: Methods 2.9}
+    library: {formula: ratio_to_product, vars: {q: pe, m: alpha, t: s, x: c}}
+    inputs:
+      alpha: {printed: '0.05', unit: dimensionless, kind: constant, anchor: {quote: "to control at alpha = 0.05", where: Methods 2.9}}
+      s: {printed: '177,908', unit: count, kind: constant, anchor: {quote: "The resulting 177,908 SNPs were analyzed using linear regression", where: Methods 2.9}}
+      c: {printed: '1242', unit: count, kind: constant, anchor: {quote: "for the transformed phenotypes for each of the 1242", where: Methods 2.9}}
+    note: "no output - the printed threshold 2.26e-10 is not a value of the record; the Fig. 8 legend prints the same number as the 'minimum p' of rs1715386 (the record's suspected_error)"
+
+assumptions: {}
+
+proposals:
+- formula: correlation_coefficient_bounds
+  kind: bound
+  statement: A correlation coefficient (Pearson's r, or Spearman's rho, which is Pearson's r of the ranks) lies between -1 and 1.
+  equations: ["r >= -1", "r <= 1"]
+  variables: {r: dimensionless}
+  does_not_apply: a covariance, a regression slope, or a coefficient of determination reported in percent
+  tests:
+  - given: {r: 0.45}
+  - given: {r: -0.26}
+  - given: {r: 1.3}
+    does_not_apply: a covariance or regression slope of 1.3 is not a correlation coefficient
+  cites:
+    text: 'Rodgers JL, Nicewander WA (1988). Thirteen ways to look at the correlation coefficient. The American Statistician 42(1):59-66 (the correlation coefficient is bounded by -1 and +1, the cosine of the angle between centred variable vectors)'
+    url: https://doi.org/10.2307/2685263
+
+bounds:
+- {item: F1_ancestry, value: F1_ancestry.values.white, formula: fraction_bounds}
+- {item: F1_ancestry, value: F1_ancestry.values.black, formula: fraction_bounds}
+- {item: F1_ancestry, value: F1_ancestry.values.hispanic, formula: fraction_bounds}
+- {item: F1_ancestry, value: F1_ancestry.values.asian, formula: fraction_bounds}
+- {item: F1_sex, value: F1_sex.values.male, formula: fraction_bounds}
+- {item: F1_sex, value: F1_sex.values.female, formula: fraction_bounds}
+- {item: F4_peakspacing, value: F4_peakspacing.values.cv, formula: fraction_bounds}
+- {item: F4_donor_variance, value: F4_donor_variance.values.donor_share, formula: fraction_bounds}
+- {item: F7_ancestry_bpm, value: F7_ancestry_bpm.values.lo, formula: fraction_bounds}
+- {item: F7_ancestry_bpm, value: F7_ancestry_bpm.values.hi, formula: fraction_bounds}
+- {item: F7_ancestry_bpm, value: F7_ancestry_bpm.values.median, formula: fraction_bounds}
+- {item: F7_sex_bpm, value: F7_sex_bpm.values.lo, formula: fraction_bounds}
+- {item: F7_sex_bpm, value: F7_sex_bpm.values.hi, formula: fraction_bounds}
+- {item: F7_sex_bpm, value: F7_sex_bpm.values.median, formula: fraction_bounds}
+- {item: F7_ancestry_decay, value: F7_ancestry_decay.values.lo, formula: fraction_bounds}
+- {item: F7_ancestry_decay, value: F7_ancestry_decay.values.hi, formula: fraction_bounds}
+- {item: F7_ancestry_decay, value: F7_ancestry_decay.values.median, formula: fraction_bounds}
+- {item: F7_sex_decay, value: F7_sex_decay.values.lo, formula: fraction_bounds}
+- {item: F7_sex_decay, value: F7_sex_decay.values.hi, formula: fraction_bounds}
+- {item: F7_sex_decay, value: F7_sex_decay.values.median, formula: fraction_bounds}
+- {item: F3A_intraplate, value: F3A_intraplate.values.r_all, formula: correlation_coefficient_bounds}
+- {item: F3D_bpm, value: F3D_bpm.values.median_r, formula: correlation_coefficient_bounds}
+- {item: F3D_decay, value: F3D_decay.values.median_r, formula: correlation_coefficient_bounds}
+- {item: F3D_cells, value: F3D_cells.values.median_r, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.pearson_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_BPM, value: S3_BPM.values.spearman_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.pearson_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_decay_rise_ratio_avg, value: S3_decay_rise_ratio_avg.values.spearman_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.pearson_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_spacing_cv, value: S3_peak_spacing_cv.values.spearman_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.pearson_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_Total_Cells, value: S3_Total_Cells.values.spearman_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.pearson_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_peak_amp_cv, value: S3_peak_amp_cv.values.spearman_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.pearson_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_All_Nuclei_Mean_Integr_Itensity, value: S3_All_Nuclei_Mean_Integr_Itensity.values.spearman_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.pearson_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Area, value: S3_Positive_W2_Mean_Stain_Area.values.spearman_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.pearson_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_Positive_W2_Mean_Stain_Integr_Intens, value: S3_Positive_W2_Mean_Stain_Integr_Intens.values.spearman_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_1_13, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_1_14, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_1_15, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_1_18, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_1_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_1_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_1_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_13_14, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_13_15, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_13_18, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_13_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_13_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_13_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_14_15, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_14_18, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_14_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_14_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_14_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_15_18, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_15_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_15_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_15_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_18_20, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_18_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_18_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_20_23, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_20_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.pearson_23_27, formula: correlation_coefficient_bounds}
+- {item: S3_Cell_Positive_W2_Mean_Stain_Area, value: S3_Cell_Positive_W2_Mean_Stain_Area.values.spearman_23_27, formula: correlation_coefficient_bounds}
+- {item: S8_bpm, value: S8_bpm.values.pearson, formula: correlation_coefficient_bounds}
+- {item: S8_bpm, value: S8_bpm.values.spearman, formula: correlation_coefficient_bounds}
+- {item: S8_decay, value: S8_decay.values.pearson, formula: correlation_coefficient_bounds}
+- {item: S8_decay, value: S8_decay.values.spearman, formula: correlation_coefficient_bounds}
+- {item: S8_spacing, value: S8_spacing.values.pearson, formula: correlation_coefficient_bounds}
+- {item: S8_spacing, value: S8_spacing.values.spearman, formula: correlation_coefficient_bounds}
+- {item: S8_cells, value: S8_cells.values.pearson, formula: correlation_coefficient_bounds}
+- {item: S8_cells, value: S8_cells.values.spearman, formula: correlation_coefficient_bounds}

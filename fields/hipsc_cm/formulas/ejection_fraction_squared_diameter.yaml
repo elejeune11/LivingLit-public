@@ -1,0 +1,41 @@
+# Written by code from changes.yaml (version 65); never edited.
+formula: ejection_fraction_squared_diameter
+kind: derived
+statement: With no long-axis shortening counted, the Quinones ejection fraction is the fractional shortening of the squared
+  minor-axis dimension, EF = (dd^2 - ds^2)/dd^2.
+equations:
+- EF = (dd**2 - ds**2)/dd**2
+variables:
+  EF: dimensionless
+  fd: dimensionless
+  l: dimensionless
+  dd: length
+  ds: length
+assumes:
+- l = 0
+- long-axis (apical) shortening taken as zero
+uses:
+- formula: quinones_ejection_fraction
+  subs:
+    EF: EF
+    fd: fd
+    l: l
+    dd: dd
+    ds: ds
+does_not_apply: a ventricle with long-axis shortening (Quinones correction), the cube method (dd^3 - ds^3)/dd^3, or fractional
+  shortening (dd - ds)/dd
+tests:
+- given:
+    dd: 4.0
+    ds: 3.0
+  expect:
+    EF: 0.4375
+- given:
+    dd: 2.0
+    ds: 1.0
+  expect:
+    EF: 0.75
+- given:
+    dd: 2.0
+    ds: 1.0
+  does_not_apply: cube method gives 0.875, not 0.75

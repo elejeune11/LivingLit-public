@@ -1,0 +1,151 @@
+record: 2017_Polonchuk
+vocabulary_version: 302
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # --- adopted ids
+  - adopt:
+      field: treatment
+      id: CHEBI:192723
+      label: L-NIO
+      lookup: "searched ChEBI for 'L-NIO' (exact label match) and 'iminoethyl'; the NOS inhibitor N5-(1-iminoethyl)-L-ornithine is CHEBI:192723"
+      synonyms: []
+  - adopt:
+      field: endothelial_cell
+      id: CL:2000018
+      label: endothelial cell of coronary artery
+      lookup: "searched CL for 'coronary' and 'endothelial cell of coronary artery' (exact); HCAECs are endothelial cells of the coronary artery"
+      synonyms:
+        - {text: human coronary artery endothelial cells, anchor: "Human coronary artery endothelial cells (HCAECs) were purchased"}
+        - {text: HCAECs, anchor: "Human coronary artery endothelial cells (HCAECs) were purchased"}
+  - adopt:
+      field: cell_types
+      id: CL:2000018
+      label: endothelial cell of coronary artery
+      lookup: "same id as for endothelial_cell; searched CL for 'coronary'"
+      synonyms: []
+  # --- synonyms on existing terms
+  - add_synonym: {id: CL:0002548, text: cardiac fibroblasts derived from iPSCs, anchor: "cardiac fibroblasts derived from iPSCs (iCFs)"}
+  - add_synonym: {id: CL:0000746, text: human primary cardiomyocytes, anchor: "Human primary cardiomyocytes (hCMs) were isolated from"}
+  - add_synonym: {id: platform:native_tissue, text: ex vivo human heart tissue, anchor: "Confocal analysis of ex vivo human heart tissue stained with antibodies"}
+  - add_synonym: {id: platform:monolayer, text: 2D cardiomyocyte monolayers, anchor: "whereas 2D cardiomyocyte monolayers, which were affected"}
+  - add_synonym: {id: preparation:tissue_section_embedding_not_stated, text: human heart sections, anchor: "deposition within human heart sections, hCSs and iCSs"}
+  - add_synonym: {id: preparation:tissue_slice, text: slice of human heart tissue, anchor: "slice of human heart tissue was placed on top of the 64-multielectrode"}
+  - add_synonym: {id: pacing:field_stimulation, text: External field stimulation, anchor: "External field stimulation was applied to trigger spontaneous activity"}
+  - add_synonym: {id: transgene:control_shrna, text: scrambled shRNA lentiviral particles, anchor: "NOS3 or scrambled shRNA lentiviral particles"}
+  - add_synonym: {id: measure:dead_live_ratio, text: ratio between dead versus live cells, anchor: "calculated as a ratio between dead versus live cells"}
+  # --- new terms
+  - add_term:
+      field: dissociation_reagent
+      id: dissociation_reagent:collagenase_b
+      label: collagenase B
+      parent: dissociation_reagent:collagenase
+      definition: Collagenase sold as grade B, a Clostridium histolyticum collagenase blend used to digest tissue into single cells.
+      scope: "Collagenase named as B; collagenase D, type I and type II are its siblings, and collagenase of unstated type stays on the parent term."
+      synonyms:
+        - {text: collagenase B, anchor: "1 mg/ml collagenase B (Roche, Basel, CH)"}
+  - add_term:
+      field: dissociation_reagent
+      id: dissociation_reagent:collagenase_d
+      label: collagenase D
+      parent: dissociation_reagent:collagenase
+      definition: Collagenase sold as grade D, a Clostridium histolyticum collagenase blend used to digest tissue into single cells.
+      scope: "Collagenase named as D; collagenase B, type I and type II are its siblings, and collagenase of unstated type stays on the parent term."
+      synonyms:
+        - {text: collagenase D, anchor: "1 mg/ml collagenase D (Roche, Basel, CH)"}
+  # --- qualifiers
+  - add_qualifier: {id: transgene:shrna_knockdown, name: transduced_cells, dimension: text}
+
+mappings:
+  # context
+  - field: platform
+    stated: cardiac spheroid in hanging drop culture
+    terms: [platform:hanging_drop_microtissue]
+    note: "spheroids formed in 40 μl hanging drops (Perfecta 3D Hanging Drop Plates); the stated wording is not printed verbatim, so no synonym"
+  - field: platform
+    stated: 2D cardiomyocyte monolayer
+    terms: [platform:monolayer]
+  - field: cell_types
+    stated: human primary adult cardiomyocytes
+    terms: [CL:0000746]
+    no_ontology_term: "primary adult (donor-isolated) cardiomyocyte as distinct from a stem-cell-derived cardiomyocyte; CL:0000746 covers both"
+  - field: cell_types
+    stated: human primary adult cardiomyocytes + human coronary artery endothelial cells + cardiac fibroblasts derived from iPSCs
+    terms: [CL:0000746, CL:2000018, CL:0002548]
+    no_ontology_term: "primary adult (donor-isolated) cardiomyocyte as distinct from a stem-cell-derived cardiomyocyte; CL:0000746 covers both"
+  - field: preparation
+    stated: 300 μm slice of human heart tissue
+    terms: [preparation:tissue_slice]
+    qualifiers: {thickness: 300 μm}
+  - field: transgene
+    stated: NOS3 shRNA in iCMs
+    terms: [transgene:shrna_knockdown]
+    qualifiers: {target: NOS3, vector: lentiviral particles, transduced_cells: iCMs}
+  - field: transgene
+    stated: NOS3 shRNA in ECs
+    terms: [transgene:shrna_knockdown]
+    qualifiers: {target: NOS3, vector: lentiviral particles, transduced_cells: ECs}
+  - field: transgene
+    stated: NOS3 shRNA in iCFs
+    terms: [transgene:shrna_knockdown]
+    qualifiers: {target: NOS3, vector: lentiviral particles, transduced_cells: iCFs}
+  - field: transgene
+    stated: NOS3 shRNA in EC & iCF
+    terms: [transgene:shrna_knockdown]
+    qualifiers: {target: NOS3, vector: lentiviral particles, transduced_cells: ECs and iCFs}
+    note: "one condition: both ECs and iCFs carried the NOS3 shRNA before iCS formation"
+  # measures
+  - field: measure
+    stated: time to complete spheroid aggregation
+    terms: [measure:aggregate_formation_time]
+    qualifiers: {criterion: complete aggregation}
+  - field: measure
+    stated: PECAM-positive microvascular network
+    terms: [measure:endothelial_network_formation]
+    qualifiers: {marker: PECAM}
+  - field: measure
+    stated: distribution of vimentin-positive fibroblasts within the spheroid
+    terms: [measure:cell_spatial_distribution]
+    qualifiers: {population: vimentin-positive iCFs}
+  - field: measure
+    stated: fibronectin deposition
+    terms: [measure:protein_staining]
+    qualifiers: {protein: fibronectin}
+    note: "qualitative immunostaining of one matrix protein; no synonym, since the wording names the protein and would match without its qualifier"
+  - field: measure
+    stated: collagen type IV deposition
+    terms: [measure:protein_staining]
+    qualifiers: {protein: collagen type IV}
+  - field: measure
+    stated: laminin deposition
+    terms: [measure:protein_staining]
+    qualifiers: {protein: laminin}
+  - field: measure
+    stated: ratio of dead versus live cells
+    terms: [measure:dead_live_ratio]
+    note: "ratios normalised to cell number and to a control that differs by figure (untreated spheroids; iCSs at each DOX concentration in Fig. 6 and S4), so normalised_to and expressed_as are left to the values"
+  - field: measure
+    stated: DAF-FM diacetate fluorescence (intracellular NO synthesis)
+    terms: [measure:nitric_oxide_level]
+    qualifiers: {probe: DAF-FM diacetate, expressed_as: normalised, normalised_to: "total number of cells, then control (media only)"}
+  - field: measure
+    stated: active caspase 3 fluorescence (black-versus-white ratio)
+    terms: [measure:stained_area_coverage]
+    qualifiers: {protein: active caspase 3, expressed_as: normalised, normalised_to: number of cells and untreated spheroids}
+    note: "Methods: active caspase 3-positive area over total area, a stained area fraction of the image, not a caspase reporter signal"
+  - field: measure
+    stated: frequency of spontaneous electrical activity (field potential)
+    terms: [measure:contraction_frequency]
+    note: "rate of field potentials on an MEA; the vocabulary already holds 'FP frequencies' on contraction frequency"
+  - field: measure
+    stated: sarcomere and mitochondrial ultrastructure
+    terms: [measure:ultrastructure]
+    qualifiers: {feature: sarcomeres and mitochondria}
+  - field: measure
+    stated: vimentin-positive fibroblast network within the spheroid
+    terms: [measure:cell_network_formation]
+    qualifiers: {feature: vimentin-positive iCF network}
+  - field: measure
+    stated: cardiomyocyte length
+    terms: [measure:cell_length]
+    qualifiers: {cell_type: cardiomyocytes}

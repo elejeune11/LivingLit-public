@@ -1,0 +1,359 @@
+record: 2021_Querdel
+formula_library_version: 69
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---------------------------------------------------------------- echocardiography (Fig. 3F)
+  F3F_d3_final_post.absolute:
+    item: F3F_d3_final_post
+    measure: fractional area change
+    formula: d = x - x0
+    anchor: {quote: "+8% absolute, +24% relative", where: "Results, Dose-Finding EHT Patch Transplantation Study"}
+    library: {formula: difference_from_reference, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F3F_d3_final_post.values.final_text, part: mean, kind: per sample, note: "dose 3, 4 weeks after transplantation"}
+      x0: {value: F3F_d3_final_post.values.post_text, part: mean, kind: per sample, note: "dose 3, postinjury"}
+    output: F3F_d3_final_post.values.abs_text
+    output_unit: '%'
+    aggregation: not stated
+    note: An absolute (percentage-point) change in FAC. Whether it is the difference of the group means or the mean of
+      per-animal differences is not stated; per-animal values are not available.
+  F3F_d3_final_post.relative:
+    item: F3F_d3_final_post
+    measure: fractional area change
+    formula: d = (x - x0)/x0
+    anchor: {quote: "+8% absolute, +24% relative", where: "Results, Dose-Finding EHT Patch Transplantation Study"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F3F_d3_final_post.values.final_text, part: mean, kind: per sample}
+      x0: {value: F3F_d3_final_post.values.post_text, part: mean, kind: per sample}
+    output: F3F_d3_final_post.values.rel_text
+    output_unit: '%'
+    aggregation: not stated
+    note: '"relative increase" is a named operation: the change divided by the postinjury value.'
+  F3F_d3_post_base.relative:
+    item: F3F_d3_post_base
+    measure: fractional area change
+    formula: d = (x - x0)/x0
+    anchor: {quote: "33±2% after injury [–28%]", where: "Results, Dose-Finding EHT Patch Transplantation Study"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {value: F3F_d3_final_post.values.post_text, part: mean, kind: per sample, note: "dose 3, postinjury"}
+      x0: {value: F3F_d3_post_base.values.base_text, part: mean, kind: per sample, note: "dose 3, baseline"}
+    output: F3F_d3_post_base.values.rel_text
+    aggregation: not stated
+    alternatives:
+    - label: absolute change (percentage points)
+      formula: d = x - x0
+      note: The –28% is not labelled relative or absolute; the next change in the same sentence is given both ways
+        ("+8% absolute, +24% relative"). Relative is written as the main formula; the absolute change would be –13.
+  # ---------------------------------------------------------------- dose finding: graft size, mass, cardiomyocyte number
+  F3_mass.graft_mass:
+    item: F3_mass
+    group: d3
+    measure: grafted cell mass
+    formula: M = H*f*s*g
+    anchor: {quote: "graft mass=left ventricular mass [heart mass×0.6] × scar size", where: "Discussion"}
+    library: {formula: amount_from_nested_fractions, vars: {q: M, Q: H, f1: f, f2: s, f3: g}}
+    inputs:
+      H:
+        printed: '2.4'
+        unit: g
+        anchor: {quote: a 2.4-g guinea pig heart, where: "Discussion"}
+        kind: constant
+        note: heart mass; whether one value (2.4 g) or each heart's mass was used is not stated
+      f:
+        printed: '0.6'
+        anchor: {quote: heart mass x 0.6, where: "Supplemental Methods, Histology", file: cir-143-1991-s001.pdf}
+        kind: constant
+        note: left ventricular mass as a fraction of heart mass
+      s:
+        item: F3C_scar
+        kind: per sample
+        note: scar size of dose 3 as % of the left ventricle. The text prints only the range across groups (23%–29%);
+          the dose-3 bar is in Fig. 3C, which was not read, so no value resolves for group d3.
+      g:
+        value: F3D_d3_d2.values.d3_text
+        part: mean
+        kind: per sample
+        note: graft size of dose 3 as % of the scar area (12.3±2.5)
+    output: F3_mass.values.mass_text
+    aggregation: not stated
+    alternatives:
+    - label: scar size at the lower end of the printed range (23%)
+      note: 2.4 g × 0.6 × 0.23 × 0.123 ≈ 40.7 mg.
+    - label: scar size at the upper end of the printed range (29%)
+      note: 2.4 g × 0.6 × 0.29 × 0.123 ≈ 51.4 mg.
+    note: The record's percentage units ('% of LV', '% of the scar area') and mass units (g, mg) are not known to the
+      chain code; if a dose-3 scar reading is added, the percentages and the g → mg step need unit conversion.
+  F3_mass.per_heart_weight:
+    item: F3_mass
+    group: d3
+    measure: grafted cell mass
+    formula: r = M/H
+    anchor: {quote: grafted cell mass of ≈16.5 mg/g heart weight, where: "Discussion"}
+    library: {formula: ratio_def, vars: {r: r, a: M, b: H}}
+    inputs:
+      M: {value: F3_mass.values.mass_text, part: mean, kind: per sample, note: '≈40 mg'}
+      H:
+        printed: '2.4'
+        unit: g
+        anchor: {quote: a 2.4-g guinea pig heart, where: "Discussion"}
+        kind: constant
+    output: F3_mass.values.per_g_text
+    note: '"per g heart weight" is a named ratio. mg divided by g gives mg/g directly; the chain uses both units as printed.'
+  F3_cmnum.nuclear_volume_density:
+    item: F3_cmnum
+    group: d3
+    measure: estimated grafted cardiomyocyte number
+    formula: nv = rho**1.5
+    anchor: {quote: calculated as (nuclei/mm2)1.5, where: "Supplemental Methods, Histology", file: cir-143-1991-s001.pdf}
+    no_formula: Volume nuclear density taken as the areal nuclear density to the power 1.5 is a stereological approximation
+      adopted from Liu et al. (ref 41); no library entry, and no textbook statement of it is cited, so none is proposed.
+    inputs:
+      rho: {value: F3_cmnum.values.density_text, part: mean, kind: per sample, note: "Ku80+ nuclei per mm2 in five 200 µm fields"}
+    note: Intermediate step (nuclei/mm3), no printed output. The paper then regards nuclear density as cardiomyocyte density
+      ("Assuming that each cardiomyocyte was mononucleated").
+  F3_cmnum.cardiomyocyte_number:
+    item: F3_cmnum
+    group: d3
+    measure: estimated grafted cardiomyocyte number
+    formula: N = nv*M/dens
+    anchor: {quote: cardiomyocyte number = cardiomyocytes per mm3 x graft mass/tissue density, where: "Supplemental Methods, Histology", file: cir-143-1991-s001.pdf}
+    library: {formula: product_over_quotient, vars: {q: N, a: nv, b: M, c: dens}}
+    inputs:
+      nv: {derived: F3_cmnum.nuclear_volume_density, kind: per sample}
+      M: {value: F3_mass.values.mass_text, part: mean, kind: per sample, note: "graft mass ≈40 mg (dose 3), from the Discussion"}
+      dens:
+        printed: '1.06'
+        unit: mg/mm3
+        anchor: {quote: "tissue density (1,06 mg/mm3)", where: "Supplemental Methods, Histology", file: cir-143-1991-s001.pdf}
+        kind: constant
+        note: Printed with a decimal comma as "1,06"; written here with a point because the number parser reads "1,06"
+          as 106 (a thousands separator).
+    output: F3_cmnum.values.num_disc
+    aggregation: not stated
+    note: 'Output is the Discussion''s ≈7.8×10⁶; the Results value "7.8±2.1×106" parses with mean 7.8 (the ×10⁶ sits
+      after the spread), so it is not used as output. Whether 7.8×10⁶ is the mean of per-heart estimates or the estimate
+      from mean inputs is not stated.'
+  # ---------------------------------------------------------------- mortality (Supplemental Methods)
+  F3_mort.deaths:
+    item: F3_mort
+    measure: mortality
+    formula: D = a + b
+    anchor: {quote: died within the first week after injury, where: "Supplemental Methods, Guinea pig study", file: cir-143-1991-s001.pdf}
+    library: {formula: sum_of_parts, vars: {t: D, a: a, b: b}}
+    inputs:
+      a: {value: F3_mort.values.died_pre_supp, kind: constant, note: "deaths before EHT patch implantation"}
+      b: {value: F3_mort.values.died_post_supp, kind: constant, note: "deaths after EHT patch transplantation"}
+    note: Intermediate step (total deaths); the total is not printed.
+  F3_mort.mortality:
+    item: F3_mort
+    measure: mortality
+    formula: m = D/N
+    anchor: {quote: Mortality over the complete duration of the study was 44%., where: "Supplemental Methods, Guinea pig study", file: cir-143-1991-s001.pdf}
+    library: {formula: ratio_def, vars: {r: m, a: D, b: N}}
+    inputs:
+      D: {derived: F3_mort.deaths, kind: constant}
+      N: {value: F3_mort.values.included_supp, kind: constant, note: "animals included in the dose-finding study"}
+    output: F3_mort.values.mort_supp
+    alternatives:
+    - label: deaths after transplantation over animals transplanted
+      formula: m = b/(N - a)
+      note: 33/(132 − 24) ≈ 31%.
+    note: '"Mortality over the complete duration of the study" is a named ratio (deaths over animals included); numerator
+      and denominator are not stated beyond the counts printed beside it.'
+  # ---------------------------------------------------------------- EHT patch force and isoprenaline (Fig. 2B, Results)
+  TXT1_force_culture.post_deflection:
+    item: TXT1_force_culture
+    group: patch
+    measure: force
+    formula: not stated
+    anchor: {quote: calculation from the postdeflection during culture, where: "Results, Physiological Analysis"}
+    no_formula: Force is said to be calculated from post deflection, but no formula, post stiffness, modulus or deflection
+      is printed, nor how the force on the patch's 2 rows of 4 posts is combined.
+    inputs:
+      L:
+        printed: 15 mm
+        unit: mm
+        anchor: {quote: "length of posts 15 mm, diameter 1 mm", where: "Supplemental Methods, EHT patch fabrication", file: cir-143-1991-s001.pdf}
+        kind: constant
+      D:
+        printed: 1 mm
+        unit: mm
+        anchor: {quote: "length of posts 15 mm, diameter 1 mm", where: "Supplemental Methods, EHT patch fabrication", file: cir-143-1991-s001.pdf}
+        kind: constant
+      E: {not_stated: true, kind: constant, note: "modulus of the PDMS posts"}
+      d: {not_stated: true, kind: per sample, note: "post deflection"}
+    output: TXT1_force_culture.values.force_text
+    alternatives:
+    - label: cantilever tip force with a circular post (cantilever_tip_force with circular_second_moment_diameter)
+      formula: F = 3*E*(pi*D**4/64)*d/L**3
+      note: The usual model for EHT posts; whether it was used, and per post or summed over posts, is not stated.
+  TXT1_force_per_cm.force_per_input_cell:
+    item: TXT1_force_per_cm
+    group: patch
+    measure: force per input cardiomyocyte
+    formula: r = F/N
+    anchor: {quote: Force production per input cardiomyocyte, where: "Discussion"}
+    library: {formula: ratio_def, vars: {r: r, a: F, b: N}}
+    inputs:
+      F: {value: TXT1_force_culture.values.force_text, part: mean, kind: per sample, note: "force in culture, 4.6 mN"}
+      N:
+        printed: 15x106
+        unit: cardiomyocytes
+        anchor: {quote: 15x106 (dose 3), where: "Supplemental Methods, EHT patch fabrication", file: cir-143-1991-s001.pdf}
+        kind: constant
+        note: Which patch (and so which input cell number) the force refers to is not stated; 15×10⁶ is the highest
+          casting dose.
+    output: TXT1_force_per_cm.values.fpc_text
+    output_unit: nN
+    alternatives:
+    - label: organ-bath force (2.0 mN) over 15×10⁶ cells
+      note: ≈0.13 mN/million.
+    - label: culture force over 12×10⁶ cells (dose 2 casting, or the dose-3 portion transplanted)
+      note: ≈0.38 mN/million.
+    - label: culture force over 9×10⁶ cells (dose 1 casting)
+      note: ≈0.51 mN/million.
+    note: 'Formula is the named ratio "force per input cardiomyocyte"; numbers are not stated. output_unit nN (per
+      cardiomyocyte) is numerically equal to the printed mN per million cardiomyocytes and lets the chain convert mN.'
+  F2B_iso.effect_size:
+    item: F2B_iso
+    measure: force
+    formula: d = (x - x0)/x0
+    anchor: {quote: the effect size (+39%), where: "Results, Physiological Analysis"}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: "force at the maximal isoprenaline concentration; plotted in Fig. 2B, not printed or read"}
+      x0: {not_stated: true, kind: per sample, note: "baseline force (B in Fig. 2B); not printed or read"}
+    output: F2B_iso.values.effect_text
+    aggregation: not stated
+    note: '"+39%" is read as a relative increase over baseline; the formula is not stated beyond "effect size".'
+  F2B_ec50.from_log:
+    item: F2B_ec50
+    group: iso
+    measure: isoprenaline EC50
+    formula: EC50 = c0*10**(-p)
+    anchor: {quote: sensitivity to isoprenaline (EC50=4 nmol/L), where: "Results, Physiological Analysis"}
+    library: {formula: negative_log10_concentration, vars: {c: EC50, c0: c0, p: p}}
+    inputs:
+      p: {value: F2B_ec50.values.logec50_figure, part: mean, kind: per sample, note: '-logEC50 (M), Fig. 2B label (image text)'}
+      c0: {not_stated: true, kind: constant, note: 'the reference concentration 1 mol/L, given only by the axis label
+          "-logEC50 (M)", which is image text and cannot be anchored as printed'}
+    output: F2B_ec50.values.ec50_text
+    aggregation: not stated
+    note: The text's EC50 and the figure's −logEC50 are the same quantity on two scales; 10^−7.9 M ≈ 13 nM (interval
+      11–14 nM) against the printed 4 nmol/L (already a suspected error in the record). A mean of −logEC50 converted
+      back is a geometric mean, so "of means" and "mean of per-sample" differ here.
+  # ---------------------------------------------------------------- conduction velocity, circularity
+  F2_cv.conduction_velocity:
+    item: F2_cv
+    group: patch
+    measure: conduction velocity
+    formula: v = s/(t2 - t1)
+    anchor: {quote: Conduction velocity was calculated by measuring the delay, where: "Methods, Conduction Velocity Measurement"}
+    library: {formula: conduction_velocity_def, vars: {v: v, d: s, t2: t2, t1: t1}}
+    inputs:
+      s: {not_stated: true, kind: per sample, note: "distance from the stimulation electrode (impalements at 1 mm intervals)"}
+      t2: {not_stated: true, kind: per sample, note: "time of maximum upstroke velocity"}
+      t1: {not_stated: true, kind: per sample, note: "time of the stimulation artefact"}
+    output: F2_cv.values.cv_text
+    aggregation: not stated
+    alternatives:
+    - label: slope of distance against delay over several impalements
+      note: The supplement says the delays were plotted against distance; whether CV is a regression slope or a
+        two-point ratio is not stated.
+  F1F_circ.circularity:
+    item: F1F_circ
+    measure: cardiomyocyte circularity
+    formula: c = 4*pi*A/P**2
+    anchor: {quote: a lower circularity index, where: "Results, Generation of Human EHT Patches"}
+    library: {formula: circularity_def, vars: {c: c, A: A, P: P}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: "cell area"}
+      P: {not_stated: true, kind: per sample, note: "cell perimeter"}
+    alternatives:
+    - label: square-root form (ISO 9276-6)
+      formula: c = sqrt(4*pi*A/P**2)
+      note: '"circularity index" is named but not defined beyond "1 ... a perfect circle"; the ImageJ form is written as
+        the main formula.'
+    note: No printed value (bar means only in Fig. 1F); recorded for completeness.
+assumptions: {}
+bounds:
+- {item: F1_mlc, value: F1_mlc.values.mlc2v_text, formula: fraction_bounds}
+- {item: F1_mlc, value: F1_mlc.values.mlc2a_text, formula: fraction_bounds}
+- {item: F1_pcm1, value: F1_pcm1.values.pcm1_text, formula: fraction_bounds}
+- {item: F1_ctnt, value: F1_ctnt.values.ctnt_text, formula: fraction_bounds}
+- {item: S6_graft, value: S6_graft.values.scar_text, formula: fraction_bounds}
+- {item: S6_graft, value: S6_graft.values.lvwall_text, formula: fraction_bounds}
+- {item: S7_ctnt, value: S7_ctnt.values.ctnt_text, formula: fraction_bounds}
+- {item: F3C_scar, value: F3C_scar.values.lo_text, formula: fraction_bounds}
+- {item: F3C_scar, value: F3C_scar.values.hi_text, formula: fraction_bounds}
+- {item: F3D_all, value: F3D_all.values.d1_text, formula: fraction_bounds}
+- {item: F3D_d3_d2, value: F3D_d3_d2.values.d2_text, formula: fraction_bounds}
+- {item: F3D_d3_d2, value: F3D_d3_d2.values.d3_text, formula: fraction_bounds}
+- {item: F3_mort, value: F3_mort.values.mort_supp, formula: fraction_bounds}
+- {item: F3F_d3_final_post, value: F3F_d3_final_post.values.final_text, formula: fraction_bounds}
+- {item: F3F_d3_final_post, value: F3F_d3_final_post.values.post_text, formula: fraction_bounds}
+- {item: F3F_d3_post_base, value: F3F_d3_post_base.values.base_text, formula: fraction_bounds}
+- {item: F4B_mlc2v, value: F4B_mlc2v.values.graft_text, formula: fraction_bounds}
+- {item: F4B_mlc2v, value: F4B_mlc2v.values.pre_text, formula: fraction_bounds}
+- {item: F5B_w2_base, value: F5B_w2_base.values.base_text, formula: fraction_bounds}
+- {item: F5B_w2_base, value: F5B_w2_base.values.w2_text, formula: fraction_bounds}
+- {item: F5B_w4_w2, value: F5B_w4_w2.values.w4_text, formula: fraction_bounds}
+- {item: F5C_ku80, value: F5C_ku80.values.base_text, formula: fraction_bounds}
+- {item: F5C_ku80, value: F5C_ku80.values.w2_text, formula: fraction_bounds}
+- {item: F5C_ku80, value: F5C_ku80.values.w4_text, formula: fraction_bounds}
+- {item: F5A_pcm1, value: F5A_pcm1.values.base_fig, formula: fraction_bounds}
+- {item: F5A_pcm1, value: F5A_pcm1.values.w2_fig, formula: fraction_bounds}
+- {item: F5A_pcm1, value: F5A_pcm1.values.w4_fig, formula: fraction_bounds}
+- {item: F5A_ki67_nonmyo, value: F5A_ki67_nonmyo.values.base_fig, formula: fraction_bounds}
+- {item: F5A_ki67_nonmyo, value: F5A_ki67_nonmyo.values.w2_fig, formula: fraction_bounds}
+- {item: F5A_ki67_nonmyo, value: F5A_ki67_nonmyo.values.w4_fig, formula: fraction_bounds}
+- {item: F5D_bw2_bw1, value: F5D_bw2_bw1.values.bw2_text, formula: fraction_bounds}
+- {item: F5D_bw2_bw1, value: F5D_bw2_bw1.values.bw1_text, formula: fraction_bounds}
+- {item: F5D_bw3_bw2, value: F5D_bw3_bw2.values.bw3_text, formula: fraction_bounds}
+- {item: F5D_bw4_bw3, value: F5D_bw4_bw3.values.bw4_text, formula: fraction_bounds}
+- {item: F6D_w1_eht, value: F6D_w1_eht.values.w1_text, formula: fraction_bounds}
+- {item: F6D_w1_eht, value: F6D_w1_eht.values.eht_text, formula: fraction_bounds}
+- {item: F6D_w2_eht, value: F6D_w2_eht.values.w2_text, formula: fraction_bounds}
+- {item: F6D_w4_eht, value: F6D_w4_eht.values.w4_text, formula: fraction_bounds}
+proposals:
+- formula: amount_from_nested_fractions
+  kind: derived
+  statement: A part that is a fraction f3 of a part S, which is a fraction f2 of a part L, which is a fraction f1 of a whole
+    Q, is q = Q*f1*f2*f3 (e.g. graft mass = heart mass × LV fraction × scar fraction of LV × graft fraction of scar).
+  equations: [q = Q*f1*f2*f3]
+  variables: {q: D, Q: D, L: D, S: D, f1: dimensionless, f2: dimensionless, f3: dimensionless}
+  uses:
+  - {formula: ratio_def, subs: {r: f1, a: L, b: Q}}
+  - {formula: ratio_def, subs: {r: f2, a: S, b: L}}
+  - {formula: ratio_def, subs: {r: f3, a: q, b: S}}
+  does_not_apply: a fraction taken of the whole rather than of the preceding part (e.g. graft size as % of the left ventricle
+    multiplied by scar size), or a mean of per-sample products compared with the product of means
+  tests:
+  - given: {Q: 2400.0, f1: 0.6, f2: 0.23, f3: 0.123}
+    expect: {q: 40.7376}
+  - given: {Q: 1.0, f1: 0.5, f2: 0.5, f3: 0.5}
+    expect: {q: 0.125}
+  - given: {Q: 2400.0, f1: 0.6, f2: 0.23, f3: 0.123}
+    does_not_apply: 'graft fraction taken of the whole heart instead of the scar: 2400*0.123 = 295.2, not 40.7'
+- formula: negative_log10_concentration
+  kind: derived
+  statement: The negative decimal logarithm of a concentration c relative to a reference c0 (pEC50, pIC50 and pH-type
+    values, with c0 = 1 mol/L), p = -log10(c/c0), is the negative of the log10 fold change of c over c0.
+  equations: [p = -log(c/c0)/log(10)]
+  variables: {p: dimensionless, l: dimensionless, r: dimensionless, c: concentration, c0: concentration}
+  assumes: [p = -l]
+  uses:
+  - {formula: log10_fold_change, subs: {l: l, r: r, a: c, b: c0}}
+  does_not_apply: a natural-log or log2 scale, a concentration in a unit other than the reference (−log of nM values read
+    as molar), or a mean of per-sample p values converted back and compared with an arithmetic mean concentration
+  tests:
+  - given: {c: 1.0e-08, c0: 1.0}
+    expect: {p: 8.0}
+  - given: {c: 4.0e-09, c0: 1.0}
+    expect: {p: 8.39794}
+  - given: {c: 1.0e-08, c0: 1.0}
+    does_not_apply: 'natural logarithm: -ln(1e-8) = 18.42, not 8'

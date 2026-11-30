@@ -1,0 +1,49 @@
+# Written by code from changes.yaml (version 113); never edited.
+formula: odds_ratio_from_counts
+kind: derived
+statement: The odds ratio of two groups from counts, a of n in one group against b of m in the other, (a/(n - a))/(b/(m -
+  b)), is a ratio of products.
+equations:
+- r = a*(m - b)/((n - a)*b)
+variables:
+  r: dimensionless
+  a: count
+  n: count
+  b: count
+  m: count
+  c: count
+  d: count
+assumes:
+- c = m - b
+- d = n - a
+uses:
+- formula: ratio_of_products
+  subs:
+    r: r
+    a1: a
+    a2: c
+    b1: d
+    b2: b
+does_not_apply: a risk ratio (a/n)/(b/m); a stratified (Mantel–Haenszel) or adjusted odds ratio; counts with a 0.5 continuity
+  correction
+tests:
+- given:
+    a: 2.0
+    n: 4.0
+    b: 1.0
+    m: 4.0
+  expect:
+    r: 3.0
+- given:
+    a: 10.0
+    n: 240.0
+    b: 15.0
+    m: 1818.0
+  expect:
+    r: 5.226087
+- given:
+    a: 2.0
+    n: 4.0
+    b: 1.0
+    m: 4.0
+  does_not_apply: risk ratio (2/4)/(1/4) = 2, not 3

@@ -1,0 +1,172 @@
+record: 2019_Treat
+vocabulary_version: 245
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  - add_synonym:
+      id: platform:single_electrode_sensor_plate
+      text: CardioExcyte 96
+      anchor: "Human iPSC-CMs were seeded and maintained on CardioExcyte 96"
+  - add_term:
+      field: dissociation_reagent
+      id: dissociation_reagent:collagenase_type_2
+      label: collagenase type II
+      parent: dissociation_reagent:collagenase
+      definition: Collagenase of type II, an enzyme blend used to digest matrix and dissociate cells.
+      scope: Collagenase named as type II; collagenase type I is its sibling, and collagenase of unstated type stays on the parent term.
+      synonyms:
+        - {text: collagenase II, anchor: "with 0.05% trypsin, 1 mg/ml collagenase II (Worthington, Lakewood,"}
+  - set_scope:
+      id: dissociation_reagent:collagenase_type_1
+      scope: Collagenase named as type I; collagenase type II is its sibling, and collagenase of unstated type stays on the parent term.
+  - add_synonym:
+      id: measurement_medium:tyrode_solution
+      text: "HEPES-Tyrode's solution"
+      anchor: "spontaneously beating hiPSC-CM monolayers superfused with HEPES-Tyrode's solution"
+  - adopt:
+      field: cell_line
+      id: CVCL_2737
+      label: tsA201
+      lookup: searched Cellosaurus for 'TSA201' and 'TSA-201' (exact hit CVCL_2737, tsA201)
+      synonyms:
+        - {text: TSA201, anchor: "(hERG) currents were recorded from TSA201 cells transfected with WT"}
+  - adopt_own:
+      field: treatment
+      id: treatment:ns3623
+      label: NS3623
+      definition: NS3623, 1,3-bis-(2-hydroxy-5-trifluoromethyl-phenyl)-urea, a small-molecule activator of hERG (IKr) and Kv4.3 (Ito) potassium channels.
+      scope: The hERG and Kv4.3 activator NS3623; not NS1643 (a different hERG activator) or any other named compound.
+      lookup: searched ChEBI for 'NS3623', 'NS 3623', 'NS-3623' and the chemical name '1,3-bis-(2-hydroxy-5-trifluoromethyl-phenyl)-urea' and 'bis(2-hydroxy-5-(trifluoromethyl)phenyl)urea'; no hit
+  - add_term:
+      field: measure
+      id: measure:action_potential_clamp_current
+      label: current during action potential clamp
+      parent: null
+      dimension: current
+      definition: The ionic current (qualifier current) recorded while a recorded action potential waveform is imposed on the cell as the voltage command.
+      scope: A current under an action-potential-shaped voltage command; currents from square voltage steps are current density, peak current amplitude or late current, and the voltage set by injected current is clamped membrane potential.
+      qualifiers:
+        current: {dimension: text}
+        component: {dimension: text}
+  - standing_key:
+      measure: measure:action_potential_clamp_current
+      value:
+        must_match: [platform@1, preparation, temperature, transgene, measure.current, measure.component, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.current, measure.component]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  - field: purification
+    stated: sodium L-lactate purification medium
+    terms: [purification:metabolic_selection]
+    qualifiers: {substrate: sodium L-lactate, concentration: 4 mM, duration: days 12–14}
+    note: "the paper prints 'purification medium, RPMI 1640 without glucose + 4 mM sodium L-lactate'; the stated phrase is the reader's, so no synonym"
+  - field: cm_medium
+    stated: RPMI1640/B27
+    terms: [cm_medium:rpmi_1640]
+    split: [{words: B27, field: supplements}]
+    note: "B27 is a supplement (supplements:b27), not the base medium"
+  - field: platform
+    stated: CardioExcyte 96 sensor plates
+    terms: [platform:single_electrode_sensor_plate]
+  - field: preparation
+    stated: monolayer
+    terms: [preparation:live_cells]
+    note: "cells measured in their culture on the sensor plate"
+  - field: platform
+    stated: matrigel coated dishes
+    terms: [platform:culture_2d]
+    split: [{words: matrigel coated, field: replating_coating}]
+  - field: measurement_medium
+    stated: HEPES buffer
+    terms: [measurement_medium:hepes_buffered_saline]
+    note: "Methods 2.7 gives its composition: NaCl 126, KCl 5.4, MgCl2 1.0, CaCl2 1.8, HEPES 10, glucose 10 mM, a HEPES-buffered salt solution; no synonym, since 'HEPES buffer' elsewhere may name HEPES added to a medium"
+  - field: treatment
+    stated: Cd2+
+    terms: [CHEBI:35456]
+    note: "Methods 2.7: '300 µM CdCl2 was present in the extracellular solution to block ICa'; no synonym, as the ion is broader than the salt"
+  - field: treatment
+    stated: Cd2+ + E-4031
+    terms: [CHEBI:35456, CHEBI:34732]
+  - field: treatment
+    stated: Cd2+ + NS3623
+    terms: [CHEBI:35456, treatment:ns3623]
+  - field: preparation
+    stated: spontaneously beating monolayer
+    terms: [preparation:live_cells]
+    split: [{words: spontaneously beating, field: pacing}]
+  - field: preparation
+    stated: transfected cells
+    terms: [preparation:live_cells]
+    note: "TSA201 cells transfected with hERG, patch-clamped; the transfection belongs to transgene, which is filled"
+  - field: transgene
+    stated: WT hERG ± MirP1
+    flag:
+      kind: several conditions
+      note: "'±' names two transfections (hERG alone and hERG with MirP1); the reader should say which one Fig. 8B shows, or write them as groups"
+  - field: measure
+    stated: "'pseudo' T-wave"
+    terms: [measure:field_potential_morphology]
+    qualifiers: {feature: pseudo T-wave}
+    note: "the paper describes the T-wave as flattened and prolonged, two aspects (height and timing), so the waveform-shape term is used, not T-wave amplitude"
+  - field: measure
+    stated: APD50
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD50}
+  - field: measure
+    stated: APD90
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD90}
+  - field: measure
+    stated: IKr tail current density
+    terms: [measure:current_density]
+    qualifiers: {current: IKr, component: tail current}
+  - field: measure
+    stated: IKr tail current
+    terms: [measure:current_density]
+    qualifiers: {current: IKr, component: tail current}
+    note: "Results 3.1 gives the Fig. 2C summary as a density (1.03 pA/pF, Fig. 2C), so the tail-current summaries are taken as densities"
+  - field: measure
+    stated: Ito density
+    terms: [measure:current_density]
+    qualifiers: {current: Ito}
+  - field: measure
+    stated: Ito
+    terms: [measure:current_density]
+    qualifiers: {current: Ito, expressed_as: "% of baseline"}
+    note: "values are printed as % of control; a ratio within one cell is the same for amplitude and density"
+  - field: measure
+    stated: hERG/IKr current during an action potential clamp
+    terms: [measure:action_potential_clamp_current]
+    qualifiers: {current: hERG}
+    note: "hERG expressed in TSA201 cells"
+  - field: measure
+    stated: E-4031-sensitive difference current during an action potential clamp
+    terms: [measure:action_potential_clamp_current]
+    qualifiers: {current: IKr, component: E-4031-sensitive difference current}
+  - field: measure
+    stated: KCNH2 mRNA level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNH2, normalised_to: 18S, expressed_as: normalised, scale: × 100000}
+  - field: measure
+    stated: KCND3 mRNA level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCND3, normalised_to: 18S, expressed_as: normalised, scale: × 100000}
+  - field: measure
+    stated: KCNJ2 mRNA level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNJ2, normalised_to: 18S, expressed_as: normalised, scale: × 100000}
+  - field: measure
+    stated: KCNA4 mRNA level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNA4, normalised_to: 18S, expressed_as: normalised, scale: × 100000}
+  - field: measure
+    stated: DPP6 mRNA level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: DPP6, normalised_to: 18S, expressed_as: normalised, scale: × 100000}
+  - field: measure
+    stated: KCNIP2 mRNA level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNIP2, normalised_to: 18S, expressed_as: normalised, scale: × 100000}

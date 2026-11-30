@@ -1,0 +1,138 @@
+record: 2016_Amano
+formula_library_version: 102
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F2c_ldh.ldh_lower:
+    item: F2c_ldh
+    measure: LDH leakage
+    formula: s = (L0 - L)/L0
+    anchor:
+      quote: in the filtration-LbL after 9 steps was one-third lower than that in the centrifugation-LbL
+      where: Results 3.1
+    library:
+      formula: relative_decrease
+      vars: {s: s, x: L, x0: L0}
+    inputs:
+      L:
+        not_stated: true
+        kind: per sample
+        note: total LDH activity of filtration-LbL after 9 steps; plotted in Fig. 2c only, no readings or data rows exist
+      L0:
+        not_stated: true
+        kind: per sample
+        note: total LDH activity of centrifugation-LbL after 9 steps; plotted in Fig. 2c only, no readings or data rows exist
+    output: F2c_ldh.values.ldh_lower_text
+    alternatives:
+    - label: one-third of (ratio, not a decrease)
+      formula: s = L/L0
+      note: the record reader's suspected error (filtration about one-third of centrifugation by eye); 'one-third lower' as written
+        is the relative decrease
+    aggregation: not stated
+  F2a_yield.yield_filt_lo:
+    item: F2a_yield
+    group: filt
+    measure: yield
+    formula: not stated
+    anchor: not stated
+    no_formula: yield is plotted in % and living cells counted by trypan blue, but how yield was computed (recovered living cells
+      over the initial cell number is assumed, not stated) is not given, and no input is printed
+    inputs:
+      N:
+        not_stated: true
+        kind: per sample
+        note: living cell number after coating (trypan blue); not printed
+      N0:
+        not_stated: true
+        kind: per sample
+        note: initial cell number (x axis of Fig. 2a, 1, 5, 10 × 10^6, or × 10^5 in Methods 2.5); which one gives 70–75 % is not
+          stated
+    output: F2a_yield.values.yield_filt_lo_text
+  F2a_yield.yield_filt_hi:
+    item: F2a_yield
+    group: filt
+    measure: yield
+    formula: not stated
+    anchor: not stated
+    no_formula: yield is plotted in % and living cells counted by trypan blue, but how yield was computed is not given, and no
+      input is printed
+    inputs:
+      N:
+        not_stated: true
+        kind: per sample
+        note: living cell number after coating (trypan blue); not printed
+      N0:
+        not_stated: true
+        kind: per sample
+        note: initial cell number; which one gives 70–75 % is not stated
+    output: F2a_yield.values.yield_filt_hi_text
+  S5_viability.viab_vasc:
+    item: S5_viability
+    group: vasc
+    measure: viability
+    formula: not stated
+    anchor: not stated
+    no_formula: the viability method for Fig. S5 is not stated (trypan blue is stated only for Figs. 2, 3 and S6), and no counts
+      are printed
+    inputs:
+      live:
+        not_stated: true
+        kind: per sample
+      total:
+        not_stated: true
+        kind: per sample
+    output: S5_viability.values.viab_vasc_text
+  S5_viability.viab_nonvasc:
+    item: S5_viability
+    group: nonvasc
+    measure: viability
+    formula: not stated
+    anchor: not stated
+    no_formula: the viability method for Fig. S5 is not stated, and no counts are printed
+    inputs:
+      live:
+        not_stated: true
+        kind: per sample
+      total:
+        not_stated: true
+        kind: per sample
+    output: S5_viability.values.viab_nonvasc_text
+  S6_viability.viab:
+    item: S6_viability
+    measure: viability
+    formula: not stated
+    anchor:
+      quote: cell viability after treatment with Dox was measured by trypanblue staining method
+      where: Discussion
+    no_formula: trypan-blue staining is named as the method, but the viability formula (unstained over total cells) is not stated
+      and no counts are printed
+    inputs:
+      live:
+        not_stated: true
+        kind: per sample
+      total:
+        not_stated: true
+        kind: per sample
+    output: S6_viability.values.viab_text
+  TXT2_survival.survival:
+    item: TXT2_survival
+    measure: cell number or viability
+    formula: not stated
+    anchor: not stated
+    no_formula: '''over 90% of either cell number or viability'' does not say which quantity, nor its reference (cell number
+      relative to seeding is assumed), and no inputs are printed'
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+      x0:
+        not_stated: true
+        kind: not stated
+    output: TXT2_survival.values.survival_text
+bounds:
+- {item: F2a_yield, value: F2a_yield.values.yield_filt_lo_text, formula: fraction_bounds}
+- {item: F2a_yield, value: F2a_yield.values.yield_filt_hi_text, formula: fraction_bounds}
+- {item: S5_viability, value: S5_viability.values.viab_vasc_text, formula: fraction_bounds}
+- {item: S5_viability, value: S5_viability.values.viab_nonvasc_text, formula: fraction_bounds}
+- {item: S6_viability, value: S6_viability.values.viab_text, formula: fraction_bounds}

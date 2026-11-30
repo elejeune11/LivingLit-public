@@ -1,0 +1,322 @@
+record: 2020_Brink
+vocabulary_version: 117
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms for existing terms
+- add_synonym:
+    id: CVCL_ZA25
+    text: LUMC0020iCTRL
+    anchor: Subclones from two control hiPSC lines (LUMC0020iCTRL
+- add_synonym:
+    id: platform:culture_2d
+    text: 12-well cell culture plate
+    anchor: wells of a 12-well cell culture plate
+- add_synonym:
+    id: platform:culture_2d
+    text: 24-well cell culture plates
+    anchor: glass coverslips, or in 24-well cell culture plates in Medium C
+- add_synonym:
+    id: preparation:dissociated_cells
+    text: dissociated hiPSC-CMs
+    anchor: the dissociated hiPSC-CMs were either directly replated, or cryopreserved for at least 7
+- add_synonym:
+    id: preparation:replated_cells
+    text: replated cultures
+    anchor: proportion of hiPSC-CMs present in the replated cultures by flow cytometric
+- add_synonym:
+    id: pacing:current_clamp_stimulation
+    text: current pulses through the patch pipette
+    anchor: ~1.2x threshold current pulses through the patch pipette
+- add_synonym:
+    id: pacing:field_stimulation
+    text: external field stimulator
+    anchor: 2 Hz using an external field stimulator
+- add_synonym:
+    id: measure:cell_viability
+    text: viable cells
+    anchor: percentage of viable cells for LUMC20
+- add_synonym:
+    id: measure:seeded_cell_survival
+    text: replating recovery
+    anchor: Fig. 2. Replating recovery and cardiac marker expression of non-frozen and cryopreserved hiPSC-CMs
+# ---------------------------------------------------------------- own terms
+- add_term:
+    field: cm_medium
+    id: cm_medium:ncardia_medium_c
+    label: Medium C (Ncardia)
+    parent: null
+    definition: Ncardia's proprietary cardiomyocyte maintenance medium "Medium C", base formulation not disclosed.
+    scope: A named commercial cardiomyocyte medium of undisclosed composition; not RPMI 1640, DMEM or other named base media, and not another supplier's maintenance medium (iCell, Cor.4U, or a supplier medium not named).
+    synonyms:
+    - text: Medium C
+      anchor: Medium C (NCardia) until differentiation day 20–21
+- add_term:
+    field: measure
+    id: measure:tetrazolium_salt_reduction
+    label: tetrazolium salt reduction
+    parent: null
+    dimension: dimensionless
+    definition: Cellular reducing activity read as the absorbance of the formazan that living cells form from a tetrazolium salt (WST-8 in the CCK8 assay, MTT, MTS).
+    scope: Reduction of a tetrazolium salt read as absorbance; reduction of a resazurin-based reagent is metabolic activity, the share of living cells by a live/dead stain is cell viability, and counted cells against cells seeded is surviving fraction of seeded cells.
+    qualifiers:
+      reagent: {dimension: text}
+      wavelength: {dimension: length}
+# ---------------------------------------------------------------- own terms in adopted fields
+- adopt_own:
+    field: cell_line
+    id: cell_line:lumc0033imybpc
+    label: LUMC0033iMyBPC
+    definition: hiPSC line HCM1 from a patient with hypertrophic cardiomyopathy carrying a mutation in MYBPC3 (Birket et al., 2015).
+    scope: The HCM1 patient line LUMC0033iMyBPC only; not its sibling patient line LUMC0035iMyBPC (HCM3) or other unnamed MYBPC3 patient lines.
+    lookup: Searched the pinned Cellosaurus for LUMC0033iMyBPC, LUMC0033, MyBPC and HCM1; no entry (LUMC lines found were LUMCi001–LUMCi029 under other donor numbers; HCM1 hits are other labs' lines).
+- adopt_own:
+    field: cell_line
+    id: cell_line:lumc0035imybpc
+    label: LUMC0035iMyBPC
+    definition: hiPSC line HCM3 from a patient with hypertrophic cardiomyopathy carrying a mutation in MYBPC3 (Birket et al., 2015).
+    scope: The HCM3 patient line LUMC0035iMyBPC only; not its sibling patient line LUMC0033iMyBPC (HCM1) or other unnamed MYBPC3 patient lines.
+    lookup: Searched the pinned Cellosaurus for LUMC0035iMyBPC, LUMC0035 (via LUMC00), MyBPC and HCM3; no entry.
+- adopt_own:
+    field: supplements
+    id: supplements:revitacell
+    label: RevitaCell Supplement
+    definition: Gibco's proprietary cell-survival supplement (a ROCK inhibitor with antioxidants) added to medium after dissociation or thawing.
+    scope: The named RevitaCell mixture of undisclosed full composition; not Y-27632 or thiazovivin given alone.
+    lookup: Searched the pinned ChEBI for RevitaCell and RevitaCell Supplement; no entry (a commercial mixture).
+    qualifiers:
+      dilution: {dimension: text}
+- adopt_own:
+    field: treatment
+    id: treatment:cryopreservation
+    label: cryopreservation
+    definition: Freezing cells in a cryoprotective medium, storing them frozen and thawing them before use, compared against cells never frozen.
+    scope: A freeze-store-thaw procedure applied to cells; not cryoinjury of a tissue, and the cryoprotectant (e.g. DMSO) is a qualifier (freezing_medium), not a separate treatment.
+    lookup: Searched the pinned ChEBI for cryopreservation; no entry (a procedure, not a chemical entity).
+    qualifiers:
+      freezing_medium: {dimension: text}
+      cooling_rate: {dimension: text}
+      storage: {dimension: text}
+# ---------------------------------------------------------------- standing key
+- standing_key:
+    measure: measure:tetrazolium_salt_reduction
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model, method, measure.level,
+                   measure.expressed_as, measure.normalised_to]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, measure.level]
+      may_vary: [cell_line, day_of_measurement, method]
+mappings:
+# ---------------------------------------------------------------- flags
+- field: hipsc_medium
+  stated: Essential 8 or StemFlex Medium
+  flag:
+    kind: alternatives
+    note: "Methods 4.1 says the lines were maintained 'either in Essential 8 or StemFlex Medium' without saying which line used which; one of two media, not one context and not both. Re-read per line or unit."
+- field: time_point
+  stated: directly after dissociation
+  flag:
+    kind: not a context
+    note: time_point is a quantity field and this is an event with no time; it cannot be parsed or given terms. If no time after dissociation is printed, write it in a note.
+- field: time_point
+  stated: upon thawing
+  flag:
+    kind: not a context
+    note: time_point is a quantity field and this is an event with no time; it cannot be parsed or given terms. If no time after thawing is printed, write it in a note.
+- field: seeding_density
+  stated: approximately twice as many per cm2
+  flag:
+    kind: not a context
+    note: A density relative to another group, not a quantity. Methods 4.6 prints 2.1 × 105 cells/cm2 for cryopreserved hiPSC-CMs and the Fig. 2E legend a two-fold higher density (1.8 × 105/cm2); re-read which applies to Fig. 2H.
+- field: measure
+  stated: recovery
+  flag:
+    kind: alternatives
+    note: In this paper 'recovery' names two different measures, CCK8 absorbance per cells seeded (Fig. 2C) and counted replating recovery (Fig. 2D); the Discussion sentence (data not shown) does not say which was used for CryoStor CS-10.
+# ---------------------------------------------------------------- context
+- field: cell_line
+  stated: LUMC0099iCTRL
+  terms: [CVCL_UK77]
+  note: Cellosaurus LUMCi004-A is LUMC0099iCTRL04 (synonym LUMC99); the paper names the donor line and says 'subclones' without the clone number, so no synonym is added; the only other LUMC0099 entry is an isogenic XPA line.
+- field: genotype
+  stated: myosin binding protein C3 mutation
+  terms: [genotype:mybpc3_variant]
+  note: "the paper's words are 'carrying a mutation in myosin binding protein C3'; the stated wording is not printed verbatim, so no synonym"
+- field: measurement_medium
+  stated: Medium C + CCK8 reagent
+  terms: [measurement_medium:culture_medium]
+  qualifiers:
+    medium: Medium C
+    additive: CCK8 reagent
+- field: preparation
+  stated: monolayers
+  terms: [preparation:live_cells]
+  split:
+  - words: monolayers
+    field: platform
+  note: contraction measured in live cultured monolayers; 'monolayers' also names the platform (platform:monolayer), narrower than and consistent with the unit's platform 'coverslips', so a split request, not a contradiction
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: MLC2a+ cTnT− cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2a+ cTnT−}
+- field: measure
+  stated: MLC2a+ cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2a+ cTnT+}
+- field: measure
+  stated: MLC2a− cTnT− cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2a− cTnT−}
+- field: measure
+  stated: MLC2a− cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2a− cTnT+}
+- field: measure
+  stated: MLC2v+ cTnT− cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v+ cTnT−}
+- field: measure
+  stated: MLC2v+ cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v+ cTnT+}
+- field: measure
+  stated: MLC2v− cTnT− cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v− cTnT−}
+- field: measure
+  stated: MLC2v− cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v− cTnT+}
+- field: measure
+  stated: difference in cTnT expression compared to the corresponding fresh hiPSC-CMs
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cTnT
+    expressed_as: normalised
+    normalised_to: corresponding fresh hiPSC-CMs
+  note: a difference (Δ) in cTnT+ percentage against fresh cells; expressed_as has no 'difference' value, so 'normalised' with normalised_to names the reference
+- field: measure
+  stated: cTnT+ hiPSC-CMs expressing MLC2a
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2a, population: cTnT+ hiPSC-CMs}
+- field: measure
+  stated: cTnT+ hiPSC-CMs expressing MLC2v
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: MLC2v, population: cTnT+ hiPSC-CMs}
+- field: measure
+  stated: onset of spontaneous contraction
+  terms: [measure:beating_onset_time]
+  qualifiers: {reference: start of differentiation}
+- field: measure
+  stated: absorbance per 10,000 cells seeded
+  terms: [measure:tetrazolium_salt_reduction]
+  qualifiers:
+    reagent: CCK8
+    expressed_as: normalised
+    normalised_to: 10,000 cells seeded
+- field: measure
+  stated: SCN5A expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN5A}
+- field: measure
+  stated: KCNH2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNH2}
+- field: measure
+  stated: KCNQ1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNQ1}
+- field: measure
+  stated: CACNA1C expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CACNA1C}
+- field: measure
+  stated: PLN expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PLN}
+- field: measure
+  stated: ATP2A2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ATP2A2}
+- field: measure
+  stated: RYR2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2}
+- field: measure
+  stated: TNNT2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT2}
+- field: measure
+  stated: MYL2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2}
+- field: measure
+  stated: MYL7 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL7}
+- field: measure
+  stated: MYH6 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6}
+- field: measure
+  stated: MYH7 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7}
+- field: measure
+  stated: TNNI1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI1}
+- field: measure
+  stated: TNNI3 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3}
+- field: measure
+  stated: ACTN2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACTN2}
+- field: measure
+  stated: MYH7/MYH6 expression ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers: {gene: MYH7/MYH6}
+- field: measure
+  stated: AP duration at 20% repolarisation
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD20}
+- field: measure
+  stated: AP duration at 50% repolarisation
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: AP duration at 90% repolarisation
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: correlation between APD90 and RMP
+  terms: [measure:between_measure_correlation]
+  qualifiers: {measures: APD90 and RMP}
+- field: measure
+  stated: contraction duration at 90% peak amplitude
+  terms: [measure:twitch_width_at_level]
+  qualifiers: {level: CD90}
+  note: Fig. 4B draws CD10, CD50 and CD90 as widths across the normalised trace between its rising and falling crossings (CD90 near the baseline), so twitch width at a level, not contraction duration to a relaxation level
+- field: measure
+  stated: contraction duration at 10% peak amplitude
+  terms: [measure:twitch_width_at_level]
+  qualifiers: {level: CD10}
+  note: see CD90; Fig. 4B
+- field: measure
+  stated: contraction duration at 50% peak amplitude
+  terms: [measure:twitch_width_at_level]
+  qualifiers: {level: CD50}
+  note: see CD90; Fig. 4B
+- field: measure
+  stated: time-to-peak
+  terms: [measure:contraction_time_to_peak]
+  note: contraction time-to-peak from MUSCLEMOTION traces; no synonym added, since 'time-to-peak' alone could name a calcium transient rise in another paper

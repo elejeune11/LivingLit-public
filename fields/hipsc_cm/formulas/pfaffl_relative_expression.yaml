@@ -1,0 +1,51 @@
+# Written by code from changes.yaml (version 115); never edited.
+formula: pfaffl_relative_expression
+kind: model
+statement: 'Efficiency-corrected relative expression (Pfaffl): the ratio of a target gene in a sample against a calibrator
+  is the target efficiency raised to the calibrator-minus-sample target Ct, divided by the reference efficiency raised to
+  the calibrator-minus-sample reference Ct.'
+equations:
+- r = et**(c0t - ct)/er**(c0r - cr)
+variables:
+  r: dimensionless
+  et: dimensionless
+  er: dimensionless
+  ct: dimensionless
+  cr: dimensionless
+  c0t: dimensionless
+  c0r: dimensionless
+assumes:
+- amplification efficiency of each primer pair constant across samples
+- efficiencies determined for each primer pair
+does_not_apply: efficiencies that differ between sample and calibrator, or Ct values outside the linear range of the assay
+tests:
+- given:
+    et: 2.0
+    er: 2.0
+    ct: 25.0
+    cr: 20.0
+    c0t: 27.0
+    c0r: 21.0
+  expect:
+    r: 2.0
+- given:
+    et: 1.9
+    er: 2.0
+    ct: 25.0
+    cr: 20.0
+    c0t: 27.0
+    c0r: 21.0
+  expect:
+    r: 1.805
+- given:
+    et: 1.9
+    er: 2.0
+    ct: 25.0
+    cr: 20.0
+    c0t: 27.0
+    c0r: 21.0
+  does_not_apply: 'efficiencies taken as 2 when the target''s is 1.9: 2^2/2^1 = 2, not 1.805'
+cites:
+  text: Pfaffl, A new mathematical model for relative quantification in real-time RT-PCR. Nucleic Acids Res. 29, e45 (2001)
+  quote: ratio = (E_target)^ΔCP_target(control − sample) / (E_ref)^ΔCP_ref(control − sample)
+  url: https://doi.org/10.1093/nar/29.9.e45

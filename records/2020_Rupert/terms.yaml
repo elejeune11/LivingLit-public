@@ -1,0 +1,115 @@
+record: 2020_Rupert
+vocabulary_version: 184
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: CVCL_RM92
+    text: GiPSC
+    anchor: 'Three human induced pluripotent stem cell (hiPSC) lines were used: GiPSC, NCRM-5,'
+- adopt:
+    field: cell_line
+    id: CVCL_1E75
+    label: NCRM-5
+    lookup: 'livinglit lookup cellosaurus "NCRM-5": exact label match CVCL_1E75 (NIH CRM, male CD34+ cord blood, episomal, as Table 1 says).'
+- add_synonym:
+    id: CL:2000066
+    text: adult human ventricular cardiac fibroblasts
+    anchor: Healthy adult human ventricular cardiac fibroblasts (hCFs; PromoCell) were maintained on
+- add_synonym:
+    id: platform:culture_2d
+    text: XFe96 cell culture microplate
+    anchor: seeded at 40 x 103 cells/well of a Matrigel-coated XFe96 cell culture microplate (Agilent)
+- add_synonym:
+    id: measure:twitch_stress
+    text: maximum twitch contraction stress
+    anchor: Maximum twitch contraction stress (contractile force normalized by CSA) was measured under 1 Hz stimulation
+- standing_key:
+    measure: measure:oxygen_consumption_rate
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.expressed_as, measure.normalised_to, treatment, genotype,
+        disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: platform
+  stated: 6 or 24 well plates
+  terms: [platform:culture_2d]
+  note: both plate formats are 2D culture, so the two formats give one term; no synonym added for the "or" wording.
+- field: confluency
+  stated: above or below this range
+  flag:
+    kind: several conditions
+    note: the group pools runs with plate coverage below 0.31 and above 0.44 (two disjoint ranges) and gives no number of its own; the reader
+      could write the two ranges as groups or as quantities.
+- field: preparation
+  stated: mounted
+  terms: [preparation:intact_tissue]
+  qualifiers:
+    mounting: load cell and length controller
+  note: '"Tissues were mounted on one side to a 5 mN load cell and on the other to a high-speed length controller"; "mounted" alone is too
+    generic for a synonym.'
+- field: measure
+  stated: cardiac purity
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cTnT
+  note: purity is flow cytometry for cTnT (Methods); no synonym because the marker must travel with the mapping.
+- field: measure
+  stated: cTnT+ fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cTnT
+- field: measure
+  stated: cell death and detachment
+  flag:
+    kind: several measures
+    note: two observations in one measure (cell death, measure:cell_death; detachment from the culture surface, measure:culture_detachment);
+      the reader could split them into two items.
+- field: measure
+  stated: slope of hiPSC-cardiomyocyte density against cardiac purity
+  terms: [measure:between_measure_slope]
+  qualifiers:
+    measures: hiPSC-cardiomyocyte density against cardiac purity
+    expressed_as: fold
+  note: the printed value is a 1.7-fold ratio to a one-to-one slope; normalised_to is carried by the value.
+- field: measure
+  stated: oxygen consumption rate normalized by cardiac purity
+  terms: [measure:oxygen_consumption_rate]
+  qualifiers:
+    expressed_as: normalised
+    normalised_to: cardiac purity
+- field: measure
+  stated: spontaneous beating
+  terms: [measure:beating_presence]
+  qualifiers:
+    mode: spontaneous
+  note: '"increased spontaneous beating" (observation) does not say rate or extent, so the broader beating term, not contraction frequency.'
+- field: measure
+  stated: cross-sectional area
+  terms: [measure:tissue_cross_sectional_area]
+  note: ECT cross-sectional area; no synonym, since "cross-sectional area" is broader than the tissue term (cells have their own).
+- field: measure
+  stated: maximum twitch force per cardiomyocyte
+  terms: [measure:twitch_force]
+  qualifiers:
+    expressed_as: normalised
+    normalised_to: cardiomyocyte
+  note: printed in pN/cardiomyocyte.
+- field: measure
+  stated: time to 50% relaxation
+  terms: [measure:relaxation_time]
+  qualifiers:
+    level: 50% relaxation
+- field: measure
+  stated: time to 90% relaxation
+  terms: [measure:relaxation_time]
+  qualifiers:
+    level: 90% relaxation
+- field: measure
+  stated: maximum stress
+  terms: [measure:twitch_stress]
+  note: Fig 5F "Maximum stress production" of paced ECTs is twitch stress; no synonym, since "maximum stress" could be passive stress elsewhere.

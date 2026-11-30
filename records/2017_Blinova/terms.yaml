@@ -1,0 +1,258 @@
+record: 2017_Blinova
+vocabulary_version: 202
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- treatment (ChEBI)
+- adopt: {field: treatment, id: "CHEBI:15854", label: quinine, lookup: "lookup chebi quinine: exact label match"}
+- adopt: {field: treatment, id: "CHEBI:63619", label: propafenone, lookup: "lookup chebi propafenone: exact label match"}
+- adopt: {field: treatment, id: "CHEBI:63611", label: moxifloxacin, lookup: "lookup chebi moxifloxacin: exact label match (not the hydrochloride salt, which the paper does not name)"}
+- adopt: {field: treatment, id: "CHEBI:3647", label: chlorpromazine, lookup: "lookup chebi chlorpromazine: exact label match"}
+- adopt: {field: treatment, id: "CHEBI:2955", label: azithromycin, lookup: "lookup chebi azithromycin: exact label match"}
+- adopt: {field: treatment, id: "CHEBI:45409", label: ritonavir, lookup: "lookup chebi ritonavir: exact label match"}
+- adopt: {field: treatment, id: "CHEBI:9635", label: toremifene, lookup: "lookup chebi toremifene: exact label match (not the citrate salt)"}
+- adopt: {field: treatment, id: "CHEBI:6920", label: Mibefradil, lookup: "lookup chebi mibefradil: exact label match"}
+- adopt: {field: treatment, id: "CHEBI:701", label: licarbazepine, lookup: "lookup chebi licarbazepine: exact label match"}
+- adopt: {field: treatment, id: "CHEBI:45081", label: pentamidine, lookup: "lookup chebi pentamidine: exact label match (not the isethionate salt)"}
+- add_qualifier: {id: "CHEBI:63611", name: route, dimension: text}
+# ---------------------------------------------------------------- cell types (CL), cell line (Cellosaurus)
+- adopt: {field: cell_types, id: "CL:0002072", label: nodal myocyte, lookup: "lookup cl nodal and cl pacemaker: nodal myocyte (synonym cardiac pacemaker cell); the paper says only nodal-like, no SA or AV node"}
+- add_synonym: {id: CVCL_Y550, text: Cor.4U cardiomyocytes, anchor: "Acute effects of 25 drugs on FPDc in iCell and Cor.4U cardiomyocytes"}
+# ---------------------------------------------------------------- media
+- add_synonym: {id: "cm_medium:icell_maintenance_medium", text: CDI Maintenance Medium, anchor: "CDI Maintenance Medium was replaced with serum-free Dulbecco’s Modified Eagle Medium"}
+- add_synonym: {id: "cm_medium:icell_plating_medium", text: CDI Plating Media, anchor: "resuspended in CDI Plating Media (CDI, CMM-100-110-001)"}
+- add_synonym: {id: "cm_medium:cor4u_medium", text: Axiogenesis Culture Medium, anchor: "media was changed to Axiogenesis Culture Medium (Axiogenesis, AX-M-HC250"}
+- add_synonym: {id: "measurement_medium:serum_free_dmem", text: "serum-free Dulbecco’s Modified Eagle Medium", anchor: "CDI Maintenance Medium was replaced with serum-free Dulbecco’s Modified Eagle Medium"}
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:bmcc_medium
+    label: BMCC Medium (Axiogenesis)
+    parent: measurement_medium:assay_medium
+    definition: The serum-free medium Axiogenesis (Ncardia) supplies for recordings of its cardiomyocytes, used as the bath during the measurement.
+    scope: The named Axiogenesis recording medium; not FluoroBrite DMEM, Seahorse XF media, unbuffered DMEM or RPMI, phenol red-free media or a calcium indicator kit buffer, and not the Cor.4U culture medium kept for the measurement.
+    synonyms:
+    - {text: serum-free BMCC Medium, anchor: "culture medium was completely replaced with serum-free BMCC Medium (Axiogenesis, Ax-M-HC)"}
+# ---------------------------------------------------------------- platform
+- add_synonym: {id: "platform:microelectrode_array", text: 48-well MEA plate, anchor: "re-plated at 20,000 cells/well (~2800 cells/mm2) in 48-well MEA plates"}
+- add_synonym: {id: "platform:culture_2d", text: 96-well glass bottom plates, anchor: "direct from thawed cryovials onto 96-well glass bottom plates (MatTek"}
+# ---------------------------------------------------------------- transgene
+- add_term:
+    field: transgene
+    id: transgene:kcnh2_heterologous_expression
+    label: hERG (KCNH2) channel expression
+    parent: transgene:overexpressed_gene
+    definition: An introduced KCNH2 gene expressing the hERG potassium channel, as in stably transfected cell lines used to measure drug block of IKr.
+    scope: Introduced hERG; not Kir2.1 (KCNJ2) or connexin-43 (GJA1) overexpression, ΔN90 β-catenin, YAP1(S127A), YAP1(S112A), or wild-type or F97C caveolin-3, and not a variant of the line's own KCNH2 (genotype).
+    synonyms:
+    - {text: hERG, anchor: "Stably transfected hERG, Nav1.5 cells (HEK-293)"}
+# ---------------------------------------------------------------- measures
+- add_synonym: {id: "measure:inter_beat_interval", text: beat period, anchor: "mean beat period of 1036 ± 55 ms from MEA"}
+- add_qualifier: {id: "measure:qt_interval", name: correction, dimension: text}
+- add_term:
+    field: measure
+    id: measure:within_sample_variability
+    label: variability within a sample
+    parent: null
+    dimension: dimensionless
+    definition: "Spread of a stated measure (qualifier of_measure) across repeated recordings of one sample, such as one well over time points, as a stated statistic (qualifier statistic)."
+    scope: Spread within one sample over repeated recordings; not across replicate samples (variability across samples), not across positions of one sample (spatial variability across sites), not across the beats of one recording (beat-to-beat variability of a measure) and not across cells (cell-to-cell variability).
+    qualifiers:
+      of_measure: {dimension: text}
+      statistic: {dimension: text}
+- standing_key:
+    measure: measure:within_sample_variability
+    value: {must_match: [platform@1, preparation, pacing, measure.of_measure, measure.statistic, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing, measure.of_measure, measure.statistic], may_vary: [cell_line, day_of_measurement]}
+# keys revised: ΔΔFPDc and ΔΔQTc are baseline- and vehicle-corrected values, so value keys now require expressed_as
+- standing_key:
+    measure: measure:field_potential_duration
+    value: {must_match: [platform@1, preparation, pacing, temperature, measure.correction, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:qt_interval
+    value: {must_match: [platform@1, species, measure.correction, measure.expressed_as, treatment, genotype, disease_model], may_vary: [donor_age]}
+    direction: {must_match: [contrast], may_vary: []}
+mappings:
+# ---------------------------------------------------------------- context
+- field: cell_types
+  stated: ventricular-, atrial-, and nodal-like cells
+  terms: ["CL:2000046", "CL:0002129", "CL:0002072"]
+  note: the commercial iPSC-CMs are a mix of the three types (one population, not three groups)
+- field: platform
+  stated: human adult left ventricle
+  terms: [platform:adult_heart_tissue]
+  qualifiers: {region: left ventricle}
+- field: time_point
+  stated: multiple time points throughout experiments
+  flag: {kind: several conditions, note: "control values averaged over several unnamed time points; no single time point"}
+- field: cm_medium
+  stated: CDI Plating Medium + CDI Maintenance Medium
+  terms: [cm_medium:icell_plating_medium, cm_medium:icell_maintenance_medium]
+  note: plating medium first, then maintenance medium (the supplement prints 'CDI Plating Media')
+- field: measurement_medium
+  stated: dye-free, serum-free media
+  terms: [measurement_medium:serum_free_medium]
+  note: dye-free means the voltage dye was washed out; the base medium is not named
+- field: dissociation_reagent
+  stated: 0.05% Trypsin
+  terms: [dissociation_reagent:trypsin]
+  qualifiers: {concentration: 0.05%}
+- field: treatment
+  stated: twenty-five drugs studied in acute iPSC-CM experiments
+  flag: {kind: several conditions, note: "names the 25 drugs of the study, each its own group; not one treatment"}
+- field: treatment
+  stated: untreated and vehicle, 0.1% dimethyl sulfoxide
+  flag: {kind: several conditions, note: "untreated and vehicle (0.1% DMSO) controls, which the paper combined into one control; two conditions in one value"}
+- field: pacing
+  stated: 0.1 Hz
+  terms: [pacing:electrical_pacing]
+  qualifiers: {frequency: 0.1 Hz, protocol: voltage-clamp command pulses}
+  note: "patch clamp of transfected cells: '0.1 Hz pacing rate' of the voltage protocol (AP waveform or step)"
+- field: preparation
+  stated: whole-cell patch clamp
+  flag: {kind: not a context, note: "the recording method, not how the sample was prepared; the item's method already holds it"}
+- field: transgene
+  stated: Nav1.5 + Cav1.2
+  flag: {kind: several conditions, note: "Nav1.5 (HEK-293) and Cav1.2 (CHO) were separate cell lines, not co-expressed; one group names two systems"}
+- field: cell_line
+  stated: HEK-293 + CHO
+  flag: {kind: several conditions, note: "Nav1.5 in HEK-293 and Cav1.2 in CHO, two separate cell systems pooled in one group"}
+- field: measurement_medium
+  stated: serum-containing media
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: serum-containing}
+  note: chronic MEA experiments kept the cells in their serum-containing culture medium during recordings
+- field: treatment
+  stated: intravenous moxifloxacin
+  terms: ["CHEBI:63611"]
+  qualifiers: {route: intravenous}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: KCNH2 (hERG) gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNH2, expressed_as: normalised, normalised_to: β-actin and human adult left ventricle}
+- field: measure
+  stated: KCNQ1 gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNQ1, expressed_as: normalised, normalised_to: β-actin and human adult left ventricle}
+- field: measure
+  stated: CACNA1C (Cav1.2) gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CACNA1C, expressed_as: normalised, normalised_to: β-actin and human adult left ventricle}
+- field: measure
+  stated: SCN5A (Nav1.5) gene expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN5A, expressed_as: normalised, normalised_to: β-actin and human adult left ventricle}
+- field: measure
+  stated: APD90c
+  terms: [measure:rate_corrected_apd]
+  qualifiers: {level: APD90, expressed_as: absolute}
+  note: baseline values of control wells (ms); Fridericia correction
+- field: measure
+  stated: FPDc
+  terms: [measure:field_potential_duration]
+  qualifiers: {correction: Fridericia, expressed_as: absolute}
+  note: baseline values of control wells (ms)
+- field: measure
+  stated: inter-well variability of APD90c
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: APD90c}
+  note: the table prints both SD and CV, so statistic stays with the values
+- field: measure
+  stated: inter-well variability of Beat Period
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: beat period}
+- field: measure
+  stated: inter-well variability of FPDc
+  terms: [measure:between_sample_variability]
+  qualifiers: {of_measure: FPDc}
+- field: measure
+  stated: intra-well variability of APD90c
+  terms: [measure:within_sample_variability]
+  qualifiers: {of_measure: APD90c}
+- field: measure
+  stated: intra-well variability of Beat Period
+  terms: [measure:within_sample_variability]
+  qualifiers: {of_measure: beat period}
+- field: measure
+  stated: intra-well variability of FPDc
+  terms: [measure:within_sample_variability]
+  qualifiers: {of_measure: FPDc}
+- field: measure
+  stated: sensitivity to predict clinical QTc prolongation
+  terms: [measure:assay_sensitivity]
+  qualifiers: {drug_class: QTc prolongation on the FDA label}
+- field: measure
+  stated: specificity to predict clinical QTc prolongation
+  terms: [measure:assay_specificity]
+  qualifiers: {drug_class: QTc prolongation on the FDA label}
+- field: measure
+  stated: ΔΔFPDc
+  terms: [measure:field_potential_duration]
+  qualifiers: {correction: Fridericia, expressed_as: normalised, normalised_to: baseline and time-matched vehicle control (subtracted)}
+- field: measure
+  stated: ΔΔFPDc during chronic drug exposure
+  terms: [measure:field_potential_duration]
+  qualifiers: {correction: Fridericia, expressed_as: normalised, normalised_to: baseline and time-matched vehicle control (subtracted)}
+  split: [{words: during chronic drug exposure, field: treatment}]
+- field: measure
+  stated: ΔΔAPDc
+  terms: [measure:rate_corrected_apd]
+  qualifiers: {level: APD90, expressed_as: normalised, normalised_to: baseline and time-matched vehicle control (subtracted)}
+  note: the item's definition says APD at 90% repolarization
+- field: measure
+  stated: ΔΔAPD90c
+  terms: [measure:rate_corrected_apd]
+  qualifiers: {level: APD90, expressed_as: normalised, normalised_to: baseline and time-matched vehicle control (subtracted)}
+- field: measure
+  stated: ΔΔAPD90c during chronic drug exposure
+  terms: [measure:rate_corrected_apd]
+  qualifiers: {level: APD90, expressed_as: normalised, normalised_to: baseline and time-matched vehicle control (subtracted)}
+  split: [{words: during chronic drug exposure, field: treatment}]
+- field: measure
+  stated: drug-induced arrhythmias
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: arrhythmic beats, counted: replicate wells}
+  note: Table 1 marks a drug when arrhythmias occurred in at least 30% of wells; the drug is the treatment
+- field: measure
+  stated: arrhythmias or cessation of spontaneous beating
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: arrhythmias or cessation of spontaneous beating, counted: wells}
+  note: the paper counts wells with either outcome as one composite result
+- field: measure
+  stated: cessation of spontaneous beating
+  terms: [measure:beating_presence]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: relative hERG current block
+  terms: [measure:current_block]
+  qualifiers: {current: hERG (IKr)}
+- field: measure
+  stated: relative Cav1.2 or late Nav1.5 current block
+  flag: {kind: several measures, note: "block of two currents (Cav1.2 and late Nav1.5) in one item; each current is its own measure"}
+- field: measure
+  stated: hERG channel block at the drug concentration where arrhythmias first developed
+  terms: [measure:current_block]
+  qualifiers: {current: hERG (IKr)}
+  split: [{words: at the drug concentration where arrhythmias first developed, field: treatment}]
+- field: measure
+  stated: number of drugs with APDc prolongation
+  terms: [measure:screen_hit_count]
+  qualifiers: {criterion: APDc prolongation}
+- field: measure
+  stated: number of drugs with FPDc prolongation
+  terms: [measure:screen_hit_count]
+  qualifiers: {criterion: FPDc prolongation}
+- field: measure
+  stated: number of drugs with APDc or FPDc prolongation
+  terms: [measure:screen_hit_count]
+  qualifiers: {criterion: APDc or FPDc prolongation}
+- field: measure
+  stated: number of drugs inducing arrhythmias
+  terms: [measure:screen_hit_count]
+  qualifiers: {criterion: arrhythmias}
+- field: measure
+  stated: clinical QTc prolongation
+  terms: [measure:qt_interval]
+  qualifiers: {correction: QTc, expressed_as: normalised, normalised_to: "baseline and placebo (ΔΔQTc, subtracted)"}

@@ -1,0 +1,285 @@
+record: 2019_Noor
+vocabulary_version: 301
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- adopted fields
+- adopt_own:
+    field: cell_line
+    id: cell_line:noor_omentum_ipsc
+    label: omentum-derived hiPSC line of the Noor 2019 study (unnamed)
+    definition: A human iPSC line reprogrammed from omental tissue in the Noor 2019 study, used to make the CMs and ECs of personalized patches; no name or accession is printed.
+    scope: Only the Noor 2019 omentum-derived line; the Edri 2019 omentum lines have their own term (the papers do not say whether the donors are shared), and every named or other unnamed line has its own term.
+    lookup: "livinglit lookup cellosaurus 'omentum' and 'omentum iPS': no hit; the paper names no line or accession"
+- adopt:
+    field: supplements
+    id: CHEBI:31440
+    label: copper(II) sulfate pentahydrate
+    lookup: "livinglit lookup chebi 'copper(II) sulfate pentahydrate': exact"
+    synonyms:
+    - text: CuSO4 · 5H2O
+      anchor: 0.6 × 10−3 m CuSO4 · 5H2O
+- adopt:
+    field: supplements
+    id: CHEBI:32312
+    label: zinc sulfate heptahydrate
+    lookup: "livinglit lookup chebi 'zinc sulfate heptahydrate': exact"
+    synonyms:
+    - text: ZnSO4 · 7H2O
+      anchor: 0.5 × 10−3 m ZnSO4 · 7H2O
+- adopt_own:
+    field: treatment
+    id: treatment:alginate_lyase
+    label: alginate lyase
+    definition: An enzyme that cleaves alginate, added to the medium to dissolve an alginate support bath around a printed construct.
+    scope: An alginate-digesting enzyme exposure, used to release a construct from an alginate support bath; collagen-digesting enzymes are collagenase and nucleic-acid-cleaving ones endonuclease.
+    lookup: "livinglit lookup chebi 'alginate lyase' and 'lyase': only lyase inhibitors and lyase-modified residues; ChEBI holds no enzymes as such"
+- add_qualifier:
+    id: treatment:alginate_lyase
+    name: concentration
+    dimension: text
+- add_synonym:
+    id: CL:0000115
+    text: iPSC-derived ECs
+    anchor: iPSC-derived ECs or a combination of mature GFP-expressing human ECs with RFP-expressing fibroblasts
+# ---------------------------------------------------------------- platform
+- add_qualifier:
+    id: platform:bioprinted_tissue
+    name: size
+    dimension: text
+- add_term:
+    field: platform
+    id: platform:support_bath_bioprinted_tissue
+    label: construct bioprinted inside a support bath
+    parent: platform:bioprinted_tissue
+    definition: A construct extruded from a cell-laden bioink inside a granular or viscous support medium that holds it during printing, then released by melting or digesting the bath.
+    scope: A bioink construct printed freeform inside a support medium; a construct printed in air onto a surface stays on bioprinted tissue, a printed filament held on macropillars is bioprinted macrofilament, and preformed spheroids placed in a support gel are spheroids bioprinted into a support hydrogel and fused.
+    synonyms:
+    - text: printed in the support medium
+      anchor: 3D confocal image of a double layered construct, printed in the support medium.
+# ---------------------------------------------------------------- substrate
+- add_term:
+    field: substrate
+    id: substrate:alginate_microparticles
+    label: alginate microparticles
+    parent: substrate:alginate_hydrogel
+    definition: Crosslinked alginate microgel particles packed into a granular support medium in which a construct is printed.
+    scope: Alginate as a packed bed of microparticles (a printing support bath); a continuous alginate gel stays on alginate hydrogel, and chemically modified alginate gels are tyramine-conjugated or NHS-modified alginate hydrogel.
+- add_term:
+    field: substrate
+    id: substrate:xanthan_gum
+    label: xanthan gum
+    definition: A microbial polysaccharide dissolved in medium to thicken it, here as part of a printing support medium.
+    scope: Xanthan gum added to a medium or support bath to raise its viscosity; not a crosslinked hydrogel in which cells are embedded (hydrogel and its kinds) and not hyaluronic acid polymer.
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:printed_lumen_diameter
+    label: printed lumen diameter
+    parent: measure:vessel_diameter
+    definition: Diameter of an open lumen left in a printed construct where a sacrificial or vessel-forming ink was deposited, read from images.
+    scope: The calibre of a printed channel or lumen set by the print design; diameters of vessels that self-assemble or grow in a tissue or implant stay on vessel diameter.
+    dimension: length
+- add_term:
+    field: measure
+    id: measure:construct_handling_integrity
+    label: shape retention of a construct on handling
+    definition: Whether an engineered construct keeps its shape when it is picked up, moved out of the medium and returned, judged by eye.
+    scope: A construct surviving manipulation by hand; a scaffold collapsing under the tissue's own forces is structural collapse of a cell-seeded scaffold, fitness for cutting is tissue integrity for sectioning, and measured failure stress is ultimate tensile strength.
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:material_transparency
+    label: optical transparency of a material
+    definition: How clearly objects can be seen through a material or medium (such as a printing support bath), judged from images.
+    scope: Transparency of a material or medium; the open share of a device's sensing area is device transparency, and measured light transmission at stated wavelengths is optical absorption.
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:compartment_integrity
+    label: integrity of separate compartments of a construct
+    definition: Whether dyes or fluids injected into separate chambers of a printed or engineered organ stay apart, showing that the compartments are sealed from each other.
+    scope: Separation of a construct's own chambers judged from injected dye; a measured share of a tracer in a compartment is share of a tracer in a compartment, and flow through engineered vessels is perfusion of engineered vessels by supplied flow.
+    dimension: categorical
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:printed_lumen_diameter
+    value:
+      must_match: [platform@1, preparation]
+      may_vary: [species, cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast]
+      may_vary: [species, cell_line]
+- standing_key:
+    measure: measure:construct_handling_integrity
+    value:
+      must_match: [platform@1, substrate]
+      may_vary: [cell_line, species]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, species]
+- standing_key:
+    measure: measure:material_transparency
+    value:
+      must_match: [substrate]
+      may_vary: [platform]
+    direction:
+      must_match: [contrast]
+      may_vary: [platform]
+- standing_key:
+    measure: measure:compartment_integrity
+    value:
+      must_match: [platform@1, substrate]
+      may_vary: [cell_line, species]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, species]
+mappings:
+# ---------------------------------------------------------------- context
+- field: cell_line
+  stated: human omentum iPSCs
+  terms: [cell_line:noor_omentum_ipsc]
+  note: The paper's patient-specific line, unnamed; no synonym added because other papers' "omentum iPSCs" may be other donors.
+- field: stromal_cell
+  stated: human neonatal dermal fibroblast
+  terms: [CL:0002551]
+  split:
+  - words: neonatal
+    field: donor_age
+  note: CL has no neonatal dermal fibroblast; neonatal is the fibroblast donor's age. No synonym, so the age is not lost on later matches.
+- field: platform
+  stated: printed vascularized cardiac patch
+  terms: [platform:bioprinted_tissue]
+  qualifiers:
+    geometry: vascularized cardiac patch
+  note: Methods, Cardiac Patches Printing Process; patches were extruded onto glass slides, not into the support bath.
+- field: platform
+  stated: thick cellular constructs
+  terms: [platform:support_bath_bioprinted_tissue]
+  note: 'Fig. 6a–d constructs, printed with "the technology" of printing in a supporting medium (Results, p. 5: "we have utilized the technology to print blood vessels within thick tissues").'
+- field: platform
+  stated: printed heart
+  terms: [platform:support_bath_bioprinted_tissue]
+  qualifiers:
+    geometry: heart
+  note: '"The hearts (height: 20 mm; diameter: 14 mm) were printed within the support medium" (Results, p. 5).'
+- field: platform
+  stated: rat hearts
+  terms: [platform:decellularized_cardiac_matrix]
+  note: 'The paper''s words are "decellularized rat hearts" (Results, p. 5; group "DC Rat heart"); compared as acellular matrix.'
+- field: time_point
+  stated: one-day post printing
+  flag:
+    kind: not a context
+    note: A quantity printed in words with a hyphen ("one-day"); code cannot parse it and a quantity field takes no terms. Please write it as "1 day post printing" or "one day post printing".
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: ultrastructural morphology
+  terms: [measure:scaffold_fiber_morphology]
+  qualifiers:
+    feature: collagenous nanofibers
+- field: measure
+  stated: gel strength (storage modulus)
+  terms: [measure:storage_modulus]
+- field: measure
+  stated: OCT4 and Ki67 immunostaining
+  terms: [measure:pluripotency_marker_staining]
+  qualifiers:
+    markers: OCT4, Ki67
+- field: measure
+  stated: CD31 and vimentin immunostaining
+  terms: [measure:lineage_marker_panel_staining]
+  qualifiers:
+    markers: CD31, vimentin
+    lineage: endothelial
+- field: measure
+  stated: sarcomeric actinin, NKX2-5 and TNNT2 immunostaining
+  terms: [measure:lineage_marker_panel_staining]
+  qualifiers:
+    markers: sarcomeric actinin, NKX2-5, TNNT2
+    lineage: cardiac
+  note: A cardiac transcription factor with cytoskeletal markers; lineage panel rather than the cytoskeletal panel term.
+- field: measure
+  stated: patch thickness
+  terms: [measure:tissue_thickness]
+- field: measure
+  stated: lumen diameter
+  terms: [measure:printed_lumen_diameter]
+- field: measure
+  stated: endothelial layer at lumen edge
+  terms: [measure:lumen_formation]
+  qualifiers:
+    marker: GFP-expressing ECs
+- field: measure
+  stated: EC–fibroblast interaction in lumen
+  terms: [measure:mural_cell_vessel_investment]
+  qualifiers:
+    marker: RFP-expressing fibroblasts
+  note: Fibroblasts added "for lumen stabilization" around EC-lined lumens, read as supporting (mural-like) cells.
+- field: measure
+  stated: actinin and CD31 immunostaining
+  terms: [measure:cell_spatial_distribution]
+  qualifiers:
+    population: CMs (actinin) and ECs (CD31)
+  note: Fig. 4f legend says vessels are seen in between the cardiac tissue, an arrangement of two populations.
+- field: measure
+  stated: calcium signal propagation velocity
+  terms: [measure:conduction_velocity]
+- field: measure
+  stated: calcium signal propagation delay across lumen
+  terms: [measure:activation_delay]
+  qualifiers:
+    direction: across a 300 µm blood vessel
+- field: measure
+  stated: cardiomyocyte morphology (sarcomeric actinin)
+  terms: [measure:cell_morphology]
+  qualifiers:
+    feature: elongation, alignment and striation
+- field: measure
+  stated: printed lumen in explant
+  terms: [measure:lumen_formation]
+  qualifiers:
+    marker: fluorescent ECs
+- field: measure
+  stated: structural integrity on handling
+  terms: [measure:construct_handling_integrity]
+- field: measure
+  stated: lumen perfusion
+  terms: [measure:in_vitro_vessel_perfusion]
+  note: Liquid (Fig. S3) or dye (Fig. 6d) infused into printed lumens; tracer left out because it differs between the two items.
+- field: measure
+  stated: transparency
+  terms: [measure:material_transparency]
+- field: measure
+  stated: print fidelity
+  terms: [measure:printability]
+  note: Accuracy of printed structures judged by eye (Fig. 5e–h); not a pixel comparison with a template, so not fabrication fidelity.
+- field: measure
+  stated: triaxial lumen visualization
+  terms: [measure:lumen_formation]
+  qualifiers:
+    marker: fluorescently dyed nanoliposomes
+- field: measure
+  stated: printed heart height
+  terms: [measure:tissue_length]
+  note: The printed heart's long-axis extent (20 mm, design dimension).
+- field: measure
+  stated: printed heart diameter
+  terms: [measure:tissue_width]
+- field: measure
+  stated: chamber integrity (dye injection)
+  terms: [measure:compartment_integrity]
+- field: measure
+  stated: spatial organization of CMs and ECs
+  terms: [measure:cell_spatial_distribution]
+  qualifiers:
+    population: CMs and ECs
+- field: measure
+  stated: CM distribution (sarcomeric actinin)
+  terms: [measure:cell_spatial_distribution]
+  qualifiers:
+    population: CMs
+- field: measure
+  stated: compression elastic modulus
+  terms: [measure:compressive_modulus]

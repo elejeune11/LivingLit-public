@@ -1,0 +1,48 @@
+## Record reader
+
+- **Alignment as one field.** MFG vs control differ in surface topography (micro-ridged vs flat fibrin gel), and that topography is what aligns the cells. I recorded the difference only as `substrate` (with ridge height and interval as qualifiers). I left `maturation_strategy` as *not stated* so that every aligned/non-aligned pair is not flagged as a confound between substrate and a strategy. If "alignment" should be a maturation_strategy term, each pair will then differ in two aliased fields.
+- **Figure-only P values.** Every figure label (p=…) is a raster image in main.pdf, so these P values are anchored with `kind: unit` and were read from renders. The P values in Supplementary data 4 and 5 come from the text runs embedded in mmc1.docx's EMF figures. In Supp 5C, p=0.035 is on the left panel (individual X components) and p=0.034 on the right (sum); I assigned them by the x-position of the labels.
+- **P printed twice.** Where the text and the figure both print P (Fig. 2J, 3D–F, 4D, 6), the text P goes in `p` and the figure P in `p_values`. Fig. 6B's p=0.034 against the text's p = 0.03 is a difference of precision only.
+- **Day of qPCR samples.** The Fig. 5 legend and Methods 2.4 say day 44. The Fig. 5 axis labels say "day 43", and Methods 2.13 says "between days 29 and 43". I recorded day 44 with a `suspected_error` on the group context.
+- **Fig. 5 / Supp 4 n.** Fig. 5 says N = 6 and Supp data 4 says N=3, both for aligned vs non-aligned on the same day. I recorded each as printed.
+- **Genes not shown.** Table 1 lists 20 target genes. Fig. 5 (8 genes) and Supp 4 (10 genes) show 18; KCNA2 and KCNJ12 appear nowhere. The claim "gene expression profiles were not different" therefore rests on 18 genes.
+- **Tests not named per panel.** Most panels name no test. Following Methods 2.13, I wrote "Student's t-test (Methods)" for between-group items and "paired t-test (Methods)" for pre/post-isoproterenol and 75 vs 120 ppm. Fig. 3C's asterisks (12–48 h) carry "*P < 0.05 (Methods)". At 0 h and 6 h no asterisk is drawn, so those items have P *not stated*.
+- **Spread of ± values.** No legend says what ± is (SD is stated only for qPCR plots in Methods 2.10), so every ± value has spread *not stated*.
+- **"No significant differences" without P** (TTP/RT50 between groups in Fig. 3H and 4E) are items with `stated_direction: none` and P *not stated*.
+- **Fig. 4D / 4B delta measures** (post/pre ratios, axis unit "times") are recorded as pair items between the two post-isoproterenol groups. The schema has no way to say that the compared quantity is a within-group ratio; that is for the formula agent.
+- **Fig. 7B** is a single "Aligned to Non-aligned" relative-change bar with no P. I recorded the text's "more than twice" as `stated_direction: up`, not as a value.
+- **FFR (Fig. 4A).** There is no test, and the day is not stated (Methods mentions it after "on day 43" but does not put a day on it). I recorded one measurement item per tissue type over the four frequency groups. Frequencies come from the axis labels (figure-text anchor).
+- **Day of measurement not stated:** F6 motion capture (only the Fig. 2A timeline image says D43), S1 purity (day 29 follows from the protocol but is not stated with the flow cytometry), and F4A.
+- **number_of_lines** is *not stated*: only one line is named, and I did not count it as a stated number.
+- **Benchmark.** The wild-type rat heart orientation index (~1.6, ref. 24) is an `other study` group in F2J, with species rat and platform "native myocardium".
+- **Purity** is both a default context value and an S1 measurement item (Supp data 1, n=3). The flow-cytometry plots' 92.88 % is a single representative gate, so I did not record it.
+- **Year.** Biomaterials 281 (2022) is the printed citation and the paper went online 30 Dec 2021, so I wrote year 2022 with a `version_note`.
+- **Missing:** Supplementary Videos 1–4 (cited for alignment and motion capture) are not in the folder.
+
+## Vocabulary agent
+
+- **Platform of the tissue.** "cell sheet tissue on fibrin gel" is cardiomyocytes seeded on a fibrin gel sheet and hung by its two ends for force recording. Added `platform:cell_sheet_tissue_on_gel` under *3D engineered tissue*. I wasn't sure it is 3D rather than a 2D layer on a gel: its cross-sectional area is measured, but its thickness in cell layers is not stated. Split request: "fibrin gel" → substrate (the groups already hold it, so there is no contradiction).
+- **"culture dishes"** was mapped to *2D culture* without adding a synonym, so that the split request ("culture dishes" → substrate) is kept. S1's substrate is *not stated*.
+- **MFG vs control substrate** are both `substrate:fibrin_hydrogel`, told apart by a new text qualifier `surface` ("micro-processed, inverted V-shaped ridges" / "normal surface"). I also declared the reader's `ridge_height` and `ridge_interval` qualifiers on the term. I chose a qualifier over a new term because the topography is a second dimension. The paper's main contrast therefore rests on a text qualifier.
+- **"maximum contractile / relaxation velocity"** are printed in mN/s, so I mapped them to *maximal rate of force rise / decline*. I added no synonym, because other papers use these words for a µm/s velocity.
+- **Isoproterenol "change … (post/pre)"** items (Fig. 4B, 4D) were mapped as base measure + `expressed_as: fold`, `normalised_to: pre-isoproterenol`, following the reader's "post/pre". I could not check from the figure whether the deltas are ratios or differences. If they are differences, `expressed_as` should be *absolute*.
+- **qPCR**: 2^−ΔCT against GAPDH (no ΔΔCT) is mapped as `expressed_as: normalised`, `normalised_to: GAPDH`, even though the paper calls it "fold change".
+- **Glucose/lactate "(fold change)"**: `expressed_as: fold`. The reference is not stated, so `normalised_to` is left out.
+- **PIV items (S5)** have no printed unit, so they go to the parent *image-based contraction amplitude* with a `metric` qualifier rather than to *contraction displacement*.
+- **Flag (several measures)**: "cTnT and Cx43 localisation (confocal images)" names the staining of two proteins in one item. Protein staining is keyed on one protein.
+- **Cell line**: 201B7 → CVCL_A324. The cells used carry α-MHC and rex-1 promoter-driven drug-resistance transgenes, and Cellosaurus (per the lookup) has no derivative entry for that line. The reader may want to check whether the line is really the parental 201B7.
+- **Transgene**: two drug-resistance cassettes were mapped to one new term `transgene:drug_resistance_gene` with `promoter: α-myosin heavy chain; rex-1`. The second cassette's drug is not named.
+- **Possible record issues** (not fixed): S4's supplement says N=3 for gene expression, while the Fig. 5 items say N=6. The F5 day 43/44 discrepancy is already labelled by the reader.
+- **Standing key revised**: `measure:contraction_displacement` now requires `measure.component` and `measure.statistic` (X vs Y axis, maximum vs mean), so displacements along different axes are not compared.
+
+## Formula agent
+
+- **Group ids differ across units.** Force per CSA (F3D/E/G_fcsa, groups `mfg_spont` etc.) takes its area from F3F_csa, whose groups are `mfg`/`ctrl`. An `item` input resolves by the derivation's group, so A can never resolve. F3F prints no value, so nothing is lost here, but the spec has no way to say "group mfg of another unit". I put the group in the input's `note`.
+- **Pre-isoproterenol inputs.** F4D post/pre needs the pre value at 120 ppm. That value sits in the *other* group of F4C_force_mfg/ctrl (`*_pre_120`), and an `item` input cannot pick a group other than the derivation's. Fig. 3G (also 120 ppm, day 43, N = 10) may be the same measurement, but the legend says only TTP and RT50 are shared, so I left `pre` *not stated* rather than infer it.
+- **"Rate of increase" / "delta" / "times".** F4D is a stated named operation ("rate of increase", "Changes in …"), mapped to `ratio_def` post/pre, with relative change (post − pre)/pre as an alternative. F4B ("delta" spontaneous rate) has no text at all, so it is `no_formula` with both alternatives.
+- **2^−ΔCT mapped to `ddct_relative_expression`** with ddct := ΔCT (a calibrator ΔCT of zero, against GAPDH). Efficiency assumptions are *not stated* for all 26 qPCR items. The tests run on ΔCT while the plots show fold change ± SD, so aggregation is *not stated*.
+- **Glucose / lactate.** "Change in the concentration … during incubation for 48 h" is mapped to `difference_from_reference` (day 41 − day 43 for consumption, the reverse for production). The medium volume is not stated, so this is a concentration change rather than an amount. The "fold change" step has an unstated reference, so it is `no_formula`.
+- **Impulse per glucose.** I mapped e = I/G per group, then aligned/non-aligned, to `ratio_def`. How impulse was integrated over 48 h is not stated, and the library has no integral entry (it is out of scope). N = 4 for impulse/glucose vs N = 6 for glucose: subset.
+- **S5 sum of X components** is mapped as S = n·m (`mean_def`). This holds only if S5_x_ind is the per-tissue mean, which is not stated, and "around 4400 sites" is not a per-tissue count.
+- **F6_sync**: the SD divisor (n vs n − 1) is not stated, so it is an alternative. Each SD is taken per tissue over 5 points and then averaged over N = 6 tissues ("mean of per-sample").
+- **Not written as derivations:** maximum contractile/relaxation velocity (max dF/dt from the trace, no closed-form entry), TTP/RT50 (trace times), FFR, and the orientation index (FiberOri8single03, by citation [19], `no_formula`).

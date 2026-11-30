@@ -1,0 +1,281 @@
+record: 2018_Quach
+vocabulary_version: 177
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+  # ---------------------------------------------------------------- transgene
+  - add_term:
+      field: transgene
+      id: transgene:archt
+      label: ArchT
+      parent: transgene:optogenetic_actuator
+      definition: The light-gated outward proton pump ArchT, introduced so that light hyperpolarises the cells
+        and injects a controllable outward current.
+      scope: An archaerhodopsin-based hyperpolarising light-driven pump; not the depolarising cation channel
+        channelrhodopsin-2 and not the oChIEF-tdTomato construct.
+      synonyms:
+        - text: ArchT-GFP
+          anchor: the Addgene (Cambridge, MA) plasmid pAAV-CAG-ArchT-GFP, deposited by K. Deisseroth
+
+  # ---------------------------------------------------------------- synonyms on existing measures
+  - add_synonym:
+      id: measure:repolarisation_fraction
+      text: fraction of repolarization
+      anchor: measured as pre-stimulation potential, fraction of repolarization, and triangulation
+  - add_synonym:
+      id: measure:action_potential_peak_potential
+      text: overshoot
+      anchor: Control PSP EDC ODC Control Overshoot EDC ODC Control APD90 EDC ODC
+
+  # ---------------------------------------------------------------- new measures
+  - add_term:
+      field: measure
+      id: measure:optogenetic_photocurrent
+      label: optogenetic photocurrent
+      definition: The membrane current produced by an introduced light-driven opsin (qualifier opsin) under
+        illumination, measured under voltage clamp.
+      scope: A current carried by an optogenetic actuator in response to light; not a native ionic current's
+        peak amplitude or late component (peak current amplitude, late current), not a current normalised to
+        capacitance (current density), and not the irradiance needed to pace a preparation (optical pacing
+        threshold irradiance).
+      dimension: current
+      qualifiers:
+        opsin:
+          dimension: text
+  - add_term:
+      field: measure
+      id: measure:current_activation_time_constant
+      label: current activation time constant
+      definition: Time constant of an exponential fit to the rise (activation) of a stated current (qualifier
+        current) when its stimulus is applied.
+      scope: Activation kinetics of a current; not the decay of a current within a pulse (current inactivation
+        time constant), not the time constants of recovery from inactivation, and not the voltage dependence
+        of activation.
+      dimension: time
+      qualifiers:
+        current:
+          dimension: text
+  - add_term:
+      field: measure
+      id: measure:cells_meeting_criterion
+      label: cells meeting a stated criterion
+      definition: Number or share of recorded cells that meet a criterion the source states (qualifier
+        criterion).
+      scope: A count or share of cells selected by an explicitly stated numeric or qualitative criterion that
+        no other term names; not cells positive for a stain (marker-positive cells), not cells needing a
+        holding current (cells needing holding current for stable action potentials), not the share of cells
+        with a more negative resting potential (fraction of cells with more negative resting membrane
+        potential), not cells expressing a current (fraction of cells expressing an ionic current) and not
+        counts of constructs (constructs showing a feature).
+      dimension: dimensionless
+      qualifiers:
+        criterion:
+          dimension: text
+  - add_term:
+      field: measure
+      id: measure:pre_stimulation_potential
+      label: pre-stimulation potential
+      parent: measure:resting_membrane_potential
+      definition: The membrane potential reached immediately before the next stimulus of a paced recording.
+      scope: The diastolic voltage at a defined moment, just before the stimulus; not the most negative
+        potential reached between action potentials (maximum diastolic potential), which the parent term's
+        other child covers.
+      dimension: voltage
+  - add_term:
+      field: measure
+      id: measure:post_ap_undershoot
+      label: post-action potential voltage undershoot
+      parent: measure:action_potential
+      definition: The amount by which the membrane potential falls below its pre-stimulation level after the
+        action potential has repolarised.
+      scope: A transient hyperpolarisation below the pre-stimulation level after repolarisation; not the
+        diastolic or pre-stimulation potential itself, not the peak potential or overshoot (action potential
+        peak potential), not the amplitude from rest to peak (action potential peak amplitude), and not any
+        duration, repolarisation time, duration ratio, rise time, velocity, morphology description or
+        frequency of the waveform.
+      dimension: voltage
+  - add_term:
+      field: measure
+      id: measure:spontaneous_electrical_activity
+      label: spontaneous electrical activity
+      parent: measure:electrical_activity_presence
+      definition: Electrical events (qualifier event) arising in a recording without an applied stimulus.
+      scope: Unstimulated electrical events in a recording; the parent covers whether any electrical activation
+        is present at all.
+      dimension: categorical
+      qualifiers:
+        event:
+          dimension: text
+  - add_term:
+      field: measure
+      id: measure:spontaneous_event_count
+      label: number of spontaneous electrical events
+      parent: measure:spontaneous_electrical_activity
+      definition: Number of spontaneous electrical events counted per a stated recording window (qualifier
+        per).
+      scope: A count of spontaneous events; the parent term covers their presence without a count.
+      dimension: dimensionless
+      qualifiers:
+        per:
+          dimension: text
+
+  # ---------------------------------------------------------------- standing keys
+  - standing_key:
+      measure: measure:optogenetic_photocurrent
+      value:
+        must_match: [platform@1, preparation, temperature, transgene, measure.opsin, treatment, genotype,
+                     disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.opsin]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:current_activation_time_constant
+      value:
+        must_match: [platform@1, preparation, temperature, measure.current, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.current]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:cells_meeting_criterion
+      value:
+        must_match: [platform@1, preparation, measure.criterion, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.criterion]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:pre_stimulation_potential
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:post_ap_undershoot
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:spontaneous_electrical_activity
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, measure.event, treatment, genotype,
+                     disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing, measure.event]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:spontaneous_event_count
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, measure.per, treatment, genotype,
+                     disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing, measure.per]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  - field: measure
+    stated: ArchT current
+    terms: [measure:optogenetic_photocurrent]
+    qualifiers:
+      opsin: ArchT
+    note: the current output of ArchT measured under the calibration protocol's voltage-clamp steps and
+      light-intensity ramp.
+  - field: measure
+    stated: IArchT over time
+    terms: [measure:optogenetic_photocurrent]
+    qualifiers:
+      opsin: ArchT
+    note: the same photocurrent, recorded repeatedly to test rundown; the time course is the figure's
+      x-axis, not a separate measure.
+  - field: measure
+    stated: time constant of activation of ArchT
+    terms: [measure:current_activation_time_constant]
+    qualifiers:
+      current: ArchT photocurrent
+  - field: measure
+    stated: stimulated action potential
+    terms: [measure:action_potential]
+    note: the stimulated AP waveform shown for each condition; the paper's own wording is "stimulated APs".
+  - field: measure
+    stated: target current
+    terms: [measure:current_density]
+    qualifiers:
+      current: simulated IK1 injected by the dynamic clamp (Itarget)
+    note: printed in pA/pF, computed from the measured membrane potential with the IK1 equations of a
+      ventricular myocyte model.
+  - field: measure
+    stated: triangulation
+    terms: [measure:action_potential_repolarisation_time]
+    qualifiers:
+      level: APD90 - APD30
+    note: the paper prints the formula (APD90 - APD30), so by the scope of action potential triangulation a
+      stated interval between two repolarisation levels goes to the repolarisation time term.
+  - field: measure
+    stated: APD90
+    terms: [measure:action_potential_duration]
+    qualifiers:
+      level: APD90
+  - field: measure
+    stated: voltage undershoot after the action potential
+    terms: [measure:post_ap_undershoot]
+  - field: measure
+    stated: eGFP expression
+    terms: [measure:reporter_fluorescence_presence]
+    qualifiers:
+      reporter: eGFP
+    note: imaged to confirm expression; no intensity is stated.
+  - field: measure
+    stated: spontaneous inward current events during voltage clamp
+    terms: [measure:spontaneous_electrical_activity]
+    qualifiers:
+      event: inward current events under voltage clamp at -85 mV
+  - field: measure
+    stated: number of spontaneous events during a sequence of 10 stimulated APs
+    terms: [measure:spontaneous_event_count]
+    qualifiers:
+      per: a sequence of 10 stimulated APs
+      event: spontaneous events
+  - field: measure
+    stated: cells in which the pre-stimulation potential under EDC and ODC were within 5 mV of each other
+    terms: [measure:cells_meeting_criterion]
+    qualifiers:
+      criterion: pre-stimulation potential under EDC and ODC within 5 mV of each other
+  - field: measure
+    stated: cells in which the pre-stimulation potential of the ODC was depolarized more than 5 mV relative
+      to EDC
+    terms: [measure:cells_meeting_criterion]
+    qualifiers:
+      criterion: pre-stimulation potential under ODC depolarised more than 5 mV relative to EDC
+  - field: measure
+    stated: correlation between the EDC-ODC difference in pre-stimulation potential and the EDC-ODC
+      difference in fraction of repolarization
+    terms: [measure:between_measure_relation]
+    qualifiers:
+      measures: EDC-ODC difference in pre-stimulation potential against EDC-ODC difference in fraction of
+        repolarization
+    note: plotted against each other with no coefficient printed, so the relation term rather than the
+      correlation term.
+  - field: measure
+    stated: correlation between the EDC-ODC difference in pre-stimulation potential and the EDC-ODC
+      difference in triangulation
+    terms: [measure:between_measure_relation]
+    qualifiers:
+      measures: EDC-ODC difference in pre-stimulation potential against EDC-ODC difference in triangulation
+    note: plotted against each other with no coefficient printed.
+  - field: measure
+    stated: correlation between the amount of ArchT current decay and the EDC-ODC difference in
+      pre-stimulation potential
+    terms: [measure:between_measure_relation]
+    qualifiers:
+      measures: ArchT current decay against EDC-ODC difference in pre-stimulation potential
+    note: plotted against each other with no coefficient printed.

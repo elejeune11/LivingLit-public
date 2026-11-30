@@ -1,0 +1,184 @@
+record: 2020_Thomas
+vocabulary_version: 285
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: substrate
+    id: substrate:rtv_silicone_rubber
+    label: RTV silicone rubber
+    parent: null
+    definition: A room-temperature-vulcanizing silicone rubber (sealant grade) that cures in air, used as a scaffold material.
+    scope: Silicone named only as RTV silicone rubber; PDMS named as such is PDMS, a silicone sheet of unnamed polymer is silicone membrane, polymer not named, and other elastomers have their own terms.
+    synonyms:
+    - text: RTV silicone
+      anchor: 'KEYWORDS: 3D printing, RTV silicone, porous scaffold'
+    qualifiers:
+      infill_porosity:
+        dimension: dimensionless
+- add_term:
+    field: platform
+    id: platform:printed_porous_elastomer_scaffold
+    label: 3D-printed porous elastomer scaffold
+    parent: null
+    definition: A porous lattice of elastomer strands laid down layer by layer by extrusion 3D printing, characterised cell-free or seeded with cells.
+    scope: A printed elastomer strand lattice, cell-free or seeded (cells are in cell_types), whose strand design is a qualifier; not a hydrogel microfibre lattice from a bioprinter (bioprinted microfibrous scaffold), not an electrospun or pull-spun fibre scaffold, not a seeded scaffold whose format is not stated (cell-seeded biomaterial scaffold), not a sample of a construct's bulk material (cell-free material sample) and not a device part such as a valve (cell-free fabricated device structure).
+    qualifiers:
+      design:
+        dimension: text
+- add_synonym:
+    id: preparation:material_specimen
+    text: dog-bone samples
+    anchor: dog-bone samples conforming to the ASTM D638 standard
+- add_synonym:
+    id: preparation:intact_tissue
+    text: live cardiac tissue
+    anchor: indentation test on live cardiac tissue attached to the
+- add_synonym:
+    id: CL:0000746
+    field: cell_types
+    text: hiPSC-derived CMs
+    anchor: The detached hiPSC-derived CMs were
+- add_synonym:
+    id: measure:stress_strain_curve
+    text: stress vs strain
+    anchor: Stress vs strain behavior of 3D-printed single-strand
+- add_term:
+    field: measure
+    id: measure:pore_area
+    label: pore area
+    parent: null
+    dimension: area
+    definition: Area of the pores of a scaffold or membrane in the image plane, measured from microscopy images.
+    scope: An area of the gaps in a scaffold or membrane; a pore length or diameter is pore size, the area of cells is cell area, and the share of a surface covered is a coverage measure.
+    qualifiers:
+      statistic:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:indentation_load_displacement_curve
+    label: indentation load–displacement curve
+    parent: measure:force_displacement_curve
+    dimension: force
+    definition: Load on an indenter probe against its depth into a specimen over loading and unloading, as a curve.
+    scope: The indentation curve of a tissue or material probed locally; not the calibration curve of a structure such as a post (the parent), not one point of a curve (force at a stated displacement) and not a pillar's loading-unloading hysteresis.
+    qualifiers:
+      probe:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:indentation_depth
+    label: indentation depth
+    parent: measure:indentation_load_displacement_curve
+    dimension: length
+    definition: Depth to which an indenter probe penetrates a specimen in an indentation test.
+    scope: How deep the probe went; not the share of depth recovered on retraction (immediate recovery after indentation) and not the whole curve (the parent).
+    qualifiers:
+      statistic:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:indentation_immediate_recovery
+    label: immediate recovery after indentation
+    parent: measure:indentation_load_displacement_curve
+    dimension: dimensionless
+    definition: Share of the indentation depth recovered immediately as the indenter probe is retracted, read from the unloading branch of the curve.
+    scope: Elastic recovery on unloading as a share; not the depth reached (indentation depth), not fluorescence recovery after photobleaching and not cell recovery after cryopreservation.
+- standing_key:
+    measure: measure:pore_area
+    value:
+      must_match: [substrate, platform@1, measure.statistic]
+      may_vary: []
+    direction:
+      must_match: [contrast]
+      may_vary: [substrate]
+- standing_key:
+    measure: measure:indentation_load_displacement_curve
+    value:
+      must_match: [platform@1, preparation, substrate, cell_types, measure.probe, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:indentation_depth
+    value:
+      must_match: [platform@1, preparation, substrate, cell_types, measure.statistic, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:indentation_immediate_recovery
+    value:
+      must_match: [platform@1, preparation, substrate, cell_types, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: platform
+  stated: porous scaffold
+  terms: [platform:printed_porous_elastomer_scaffold]
+  note: The paper's scaffolds are extrusion-3D-printed RTV silicone strand lattices; 'porous scaffold' is too generic to be a synonym of this term.
+- field: preparation
+  stated: paraformaldehyde
+  terms: [preparation:fixed]
+  qualifiers:
+    fixative: paraformaldehyde
+- field: replating_coating
+  stated: human fibronectin
+  terms: [replating_coating:fibronectin]
+  qualifiers:
+    source: human
+- field: measure
+  stated: surface finish and pore morphology
+  flag:
+    kind: several measures
+    note: Two qualitative SEM readouts in one item (surface finish of the strands, and pore morphology); write them as two items.
+- field: measure
+  stated: strain at failure
+  terms: [measure:elongation_at_break]
+- field: measure
+  stated: onset of beating
+  terms: [measure:beating_onset_time]
+  qualifiers:
+    reference: seeding
+- field: measure
+  stated: CM network formation and attachment
+  flag:
+    kind: several measures
+    note: Two readouts in one item (cells forming a network between strands, and a dense CM layer adhering to the strands); write them as two items.
+- field: measure
+  stated: synchrony of contraction
+  terms: [measure:beating_synchrony]
+- field: measure
+  stated: cell distribution in scaffold
+  terms: [measure:cell_spatial_distribution]
+  qualifiers:
+    population: hiPSC-derived CMs
+- field: measure
+  stated: normalized fluorescence intensity
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers:
+    protein: sarcomeric α-actinin
+    expressed_as: normalised
+  note: Intensity of sarcomeric α-actinin immunostaining (item method); what it is normalised to is not stated. The paper reads it as cell confluence density.
+- field: measure
+  stated: local elastic modulus
+  terms: [measure:elastic_modulus]
+  qualifiers:
+    sampling: local (micro-indentation)
+    specimen: cardiomyocyte-infused scaffold
+  note: Hertz fit of micro-indentation loading curves; the paper says the response aggregates CMs and silicone strands.
+- field: measure
+  stated: indentation load vs displacement
+  terms: [measure:indentation_load_displacement_curve]
+  qualifiers:
+    probe: 50 μm conospherical
+- field: measure
+  stated: onset of spontaneous contraction
+  terms: [measure:beating_onset_time]
+  qualifiers:
+    reference: start of differentiation

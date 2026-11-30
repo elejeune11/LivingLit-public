@@ -1,0 +1,192 @@
+record: 2018_Lemoine
+vocabulary_version: 223
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+  # --- adopted: the IK1 blocker the paper names only as "barium" ---
+  - add_synonym:
+      id: CHEBI:37136
+      field: treatment
+      text: barium
+      anchor: "exposed to 1 µmol/L E-4031, low potassium, 1 µmol/L HMR-1556, 100 µmol/L barium, and 100 nmol/L isoprenaline (LV)"
+
+  # --- synonyms, so code matches these wordings next time ---
+  - add_synonym:
+      id: preparation:intact_tissue
+      text: intact EHTs
+      anchor: "standard sharp microelectrodes in intact EHTs (25–100 days old) or the endocardial site of LV tissue"
+  - add_synonym:
+      id: measure:early_afterdepolarisations
+      text: development of early afterdepolarizations
+      anchor: "Impaired repolarization of cardiac action potentials (APs) is a critical factor in the development of early afterdepolarizations (EADs) and life-threatening arrhythmias."
+
+  # --- one new measure: the APD at which EADs first appear ---
+  - add_term:
+      field: measure
+      id: measure:apd_at_first_ead
+      label: action potential duration at the onset of early afterdepolarisations
+      parent: measure:action_potential_duration
+      dimension: time
+      definition: >-
+        Duration of the action potential immediately preceding the first early afterdepolarisation of a recording,
+        at a stated level of repolarisation.
+      scope: >-
+        The duration of the beat at which EADs first appear, a measure of how long an AP must become before it
+        becomes unstable; not a steady-state duration (the parent), not a rate-corrected duration
+        (beat-rate corrected action potential duration), not the duration of the first beat after a pause
+        (post-rest action potential duration), and not whether EADs occur at all (early afterdepolarisations) or
+        how often they occur across preparations (arrhythmia incidence).
+      synonyms: []
+  - standing_key:
+      measure: measure:apd_at_first_ead
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, measure.level, measure.expressed_as,
+                     treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.level]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  # ---------------- context ----------------
+  - field: pacing
+    stated: field stimulated at 1 Hz
+    terms: [pacing:field_stimulation]
+    qualifiers: {frequency: 1 Hz}
+  - field: pacing
+    stated: 1 Hz
+    terms: [pacing:field_stimulation]
+    qualifiers: {frequency: 1 Hz}
+    note: >-
+      the rate-adaptation experiments use the same microelectrode setup, for which the Methods state field
+      stimulation ("which were field stimulated at 1 Hz at 50% above the stimulation threshold")
+  - field: pacing
+    stated: 0.5 Hz
+    terms: [pacing:field_stimulation]
+    qualifiers: {frequency: 0.5 Hz}
+    note: as for 1 Hz, the stimulus is the field stimulation the Methods describe for AP recordings
+  - field: pacing
+    stated: 0.33 Hz
+    terms: [pacing:field_stimulation]
+    qualifiers: {frequency: 0.33 Hz}
+    note: as for 1 Hz, the stimulus is the field stimulation the Methods describe for AP recordings
+  - field: preparation
+    stated: muscle preparation
+    terms: [preparation:intact_tissue]
+    note: >-
+      an intact LV muscle preparation impaled at the endocardial site; no synonym added because "muscle
+      preparation" alone is broader than intact tissue (a muscle preparation may be skinned or permeabilised)
+  - field: preparation
+    stated: snap-frozen
+    terms: [preparation:rna_extract]
+    qualifiers: {preservation: snap-frozen}
+    note: >-
+      the measured sample is the RNA extracted from the frozen tissue ("Total RNA was extracted from
+      snap-frozen LV and EHT"); the freezing is how it was preserved
+  - field: platform
+    stated: left ventricular tissue
+    terms: [platform:native_tissue]
+    qualifiers: {region: left ventricle}
+  - field: disease_model
+    stated: aortic valve disease or heart failure
+    flag:
+      kind: several conditions
+      note: >-
+        the LV group pools preparations from patients with two different diagnoses ("LV tissue was obtained from
+        patients with aortic valve disease or heart failure"); one value names several conditions, and the paper
+        does not say which preparation came from which, so no disease is mapped
+
+  # ---------------- measures ----------------
+  - field: measure
+    stated: AP duration at 20% repolarization
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD20}
+  - field: measure
+    stated: AP duration at 50% repolarization
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD50}
+  - field: measure
+    stated: AP duration at 90% repolarization
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD90}
+  - field: measure
+    stated: HCN4 transcript level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: HCN4}
+  - field: measure
+    stated: CACNA1G transcript level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: CACNA1G}
+  - field: measure
+    stated: CACNA1C transcript level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: CACNA1C}
+  - field: measure
+    stated: KCNH2 transcript level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNH2}
+  - field: measure
+    stated: SCN5A transcript level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: SCN5A}
+  - field: measure
+    stated: KCNQ1 transcript level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNQ1}
+  - field: measure
+    stated: KCNJ2 transcript level
+    terms: [measure:gene_expression]
+    qualifiers: {gene: KCNJ2}
+  - field: measure
+    stated: EHTs beating below 1 Hz
+    terms: [measure:construct_count]
+    qualifiers:
+      criterion: beating below 1 Hz, selected for AP comparison
+  - field: measure
+    stated: APD90 prolongation by 1 µmol/L E-4031
+    terms: [measure:apd_drug_response]
+    qualifiers:
+      compound: E-4031
+      level: APD90
+      aspect: maximum prolongation over the concentration series, at 1 µmol/L
+    note: >-
+      the values carry their own expressed_as (absolute ms in the Results sentence, % change for the relative
+      figures), so it is left out of the mapping
+  - field: measure
+    stated: APD90 prolongation by 1 µmol/L HMR-1556
+    terms: [measure:apd_drug_response]
+    qualifiers:
+      compound: HMR-1556
+      level: APD90
+      aspect: prolongation on IKs block in the presence of E-4031 and isoprenaline
+  - field: measure
+    stated: difference of APD90 prolongation between 1 and 0.5 Hz pacing
+    terms: [measure:apd_drug_response]
+    qualifiers:
+      compound: E-4031
+      level: APD90
+      aspect: difference of the prolongation between 1 and 0.5 Hz pacing (reverse use-dependence)
+  - field: measure
+    stated: half-effective concentration of E-4031 for APD90 prolongation
+    terms: [measure:ec50]
+    qualifiers:
+      compound: E-4031
+      response: APD90 prolongation
+  - field: measure
+    stated: occurrence of early afterdepolarizations and triggered activity
+    terms: [measure:arrhythmia_incidence]
+    qualifiers:
+      outcome: early afterdepolarizations and triggered activity
+      counted: preparations
+  - field: measure
+    stated: APD90 of the last AP before the first early afterdepolarization
+    terms: [measure:apd_at_first_ead]
+    qualifiers: {level: APD90}
+  - field: measure
+    stated: short-term variability of APD90
+    terms: [measure:beat_to_beat_variability]
+    qualifiers:
+      of_measure: APD90
+      statistic: short-term variability (STV)

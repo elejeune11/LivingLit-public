@@ -1,0 +1,2254 @@
+record: 2019_Birket
+formula_library_version: 35
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  TS2_cpwd90.rr_control:
+    item: TS2_cpwd90
+    group: control
+    measure: beat interval (derived by LivingLit as an intermediate)
+    formula: RR = 1/f
+    anchor: not stated
+    library:
+      formula: frequency_def
+      vars:
+        f: f
+        T: RR
+    inputs:
+      f:
+        value: TS2_cafreq.values.cafreq_control
+        kind: per sample
+    output_unit: s
+    note: 'Fridericia divides by the cube root of the beat interval; the paper prints the transient frequency, so the interval
+      is taken as its reciprocal (not stated). No printed output: an intermediate step.'
+  TS2_cpwd90.fridericia_control:
+    item: TS2_cpwd90
+    group: control
+    measure: corrected peak width duration 90%
+    formula: cpwd = pwd/RR**(1/3)
+    anchor: &id001
+      quote: calculated by Fridericia’s formula
+      where: Experimental Procedures
+    library:
+      formula: fridericia_rate_correction
+      vars:
+        dcf: cpwd
+        dur: pwd
+        RR: RR
+    inputs:
+      pwd:
+        value: TS2_pwd90.values.pwd90_control
+        kind: per sample
+      RR:
+        derived: TS2_cpwd90.rr_control
+        kind: per sample
+    output: TS2_cpwd90.values.cpwd90_control
+    aggregation: not stated
+    alternatives:
+    - label: interval in seconds (convention for Fridericia; units not stated)
+      note: RR in s, PWD and corrected PWD in ms
+    note: 'Per-well correction averaged, or the correction of the group means: not stated. No per-well data.'
+  TS2_cpwd90.rr_fabry:
+    item: TS2_cpwd90
+    group: fabry
+    measure: beat interval (derived by LivingLit as an intermediate)
+    formula: RR = 1/f
+    anchor: not stated
+    library:
+      formula: frequency_def
+      vars:
+        f: f
+        T: RR
+    inputs:
+      f:
+        value: TS2_cafreq.values.cafreq_fabry
+        kind: per sample
+    output_unit: s
+    note: 'Fridericia divides by the cube root of the beat interval; the paper prints the transient frequency, so the interval
+      is taken as its reciprocal (not stated). No printed output: an intermediate step.'
+  TS2_cpwd90.fridericia_fabry:
+    item: TS2_cpwd90
+    group: fabry
+    measure: corrected peak width duration 90%
+    formula: cpwd = pwd/RR**(1/3)
+    anchor: *id001
+    library:
+      formula: fridericia_rate_correction
+      vars:
+        dcf: cpwd
+        dur: pwd
+        RR: RR
+    inputs:
+      pwd:
+        value: TS2_pwd90.values.pwd90_fabry
+        kind: per sample
+      RR:
+        derived: TS2_cpwd90.rr_fabry
+        kind: per sample
+    output: TS2_cpwd90.values.cpwd90_fabry
+    aggregation: not stated
+    alternatives:
+    - label: interval in seconds (convention for Fridericia; units not stated)
+      note: RR in s, PWD and corrected PWD in ms
+    note: 'Per-well correction averaged, or the correction of the group means: not stated. No per-well data.'
+  TS1_ina.density_control:
+    item: TS1_ina
+    group: control
+    measure: peak sodium current density
+    formula: ina = I/C
+    anchor: &id002
+      quote: density was obtained by normalizing Na+-current maximal amplitude to the cell capacitance
+      where: Extended Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: ina
+        a: I
+        b: C
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+        note: peak Na+ current per cell is not printed
+      C:
+        value: TS1_cap.values.cap_control
+        kind: per sample
+    output: TS1_ina.values.ina_control
+    aggregation: not stated
+  TS1_ina.density_fabry:
+    item: TS1_ina
+    group: fabry
+    measure: peak sodium current density
+    formula: ina = I/C
+    anchor: *id002
+    library:
+      formula: ratio_def
+      vars:
+        r: ina
+        a: I
+        b: C
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+        note: peak Na+ current per cell is not printed
+      C:
+        value: TS1_cap.values.cap_fabry
+        kind: per sample
+    output: TS1_ina.values.ina_fabry
+    aggregation: not stated
+  TS2_amp.dff_control:
+    item: TS2_amp
+    group: control
+    measure: calcium transient amplitude (ΔF/F)
+    formula: amp = (Fp - F)/F
+    anchor: &id003
+      quote: basal fluorescence (F), amplitude (ΔF/F)
+      where: Extended Experimental Procedures
+      file: mmc1.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: amp
+        x: Fp
+        x0: F
+    inputs:
+      Fp:
+        not_stated: true
+        kind: per sample
+        note: peak fluorescence is not printed
+      F:
+        value: TS2_basef.values.basef_control
+        kind: per sample
+    output: TS2_amp.values.amp_control
+    aggregation: not stated
+    note: ΔF/F named as the amplitude; F is the basal fluorescence the same table prints.
+  TS2_caff.dff_control:
+    item: TS2_caff
+    group: control
+    measure: caffeine-induced amplitude (ΔF/F)
+    formula: amp = (Fp - F0)/F0
+    anchor: *id003
+    library:
+      formula: relative_change
+      vars:
+        d: amp
+        x: Fp
+        x0: F0
+    inputs:
+      Fp:
+        not_stated: true
+        kind: per sample
+        note: caffeine peak fluorescence is not printed
+      F0:
+        not_stated: true
+        kind: per sample
+        note: the baseline for the caffeine response is not stated (the basal F of spontaneous transients, or the fluorescence
+          just before caffeine injection)
+    output: TS2_caff.values.caff_control
+    aggregation: not stated
+  TS2_amp.dff_fabry:
+    item: TS2_amp
+    group: fabry
+    measure: calcium transient amplitude (ΔF/F)
+    formula: amp = (Fp - F)/F
+    anchor: *id003
+    library:
+      formula: relative_change
+      vars:
+        d: amp
+        x: Fp
+        x0: F
+    inputs:
+      Fp:
+        not_stated: true
+        kind: per sample
+        note: peak fluorescence is not printed
+      F:
+        value: TS2_basef.values.basef_fabry
+        kind: per sample
+    output: TS2_amp.values.amp_fabry
+    aggregation: not stated
+    note: ΔF/F named as the amplitude; F is the basal fluorescence the same table prints.
+  TS2_caff.dff_fabry:
+    item: TS2_caff
+    group: fabry
+    measure: caffeine-induced amplitude (ΔF/F)
+    formula: amp = (Fp - F0)/F0
+    anchor: *id003
+    library:
+      formula: relative_change
+      vars:
+        d: amp
+        x: Fp
+        x0: F0
+    inputs:
+      Fp:
+        not_stated: true
+        kind: per sample
+        note: caffeine peak fluorescence is not printed
+      F0:
+        not_stated: true
+        kind: per sample
+        note: the baseline for the caffeine response is not stated (the basal F of spontaneous transients, or the fluorescence
+          just before caffeine injection)
+    output: TS2_caff.values.caff_fabry
+    aggregation: not stated
+  F1B_gl3_levels.pc_normalised:
+    item: F1B_gl3_levels
+    measure: GL-3 level
+    formula: gl3 = G/PC
+    anchor:
+      quote: Levels of GL-3, normalized to phosphatidylcholine (PC) content
+      where: Fig. 1 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: gl3
+        a: G
+        b: PC
+    inputs:
+      G:
+        not_stated: true
+        kind: per sample
+      PC:
+        not_stated: true
+        kind: per sample
+    note: Measurement method by citation (Itier et al., 2014); no value printed for the normalised levels.
+  F1B_gl3_ratio.fold:
+    item: F1B_gl3_ratio
+    measure: GL-3 level
+    formula: fold = a/b
+    anchor:
+      quote: by day 28 GL-3 levels were ~5 times the control level
+      where: Results
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: a
+        b: b
+    inputs:
+      a:
+        item: F1B_gl3_levels
+        kind: not stated
+        note: Fabry day 28 bar of Fig. 1B; bars only, not read
+      b:
+        item: F1B_gl3_levels
+        kind: not stated
+        note: control day 28 bar of Fig. 1B; bars only, not read
+    output: F1B_gl3_ratio.values.gl3_fold
+    aggregation: not stated
+  TS5_glycosylceramide_catabolic_process.expected:
+    item: TS5_glycosylceramide_catabolic_process
+    measure: expected number of proteins in the category
+    formula: expected = nset*reflist/nref
+    anchor:
+      quote: (expected)
+      where: Table S5
+      file: mmc1.pdf
+    library:
+      formula: proportional_amount
+      vars:
+        q: expected
+        Q: nset
+        a: reflist
+        b: nref
+    inputs:
+      nset:
+        printed: '72'
+        unit: proteins
+        anchor: &id004
+          quote: The 72
+          where: Table S5 legend
+          file: mmc1.pdf
+        kind: constant
+      reflist:
+        value: TS5_glycosylceramide_catabolic_process.values.reflist
+        kind: constant
+      nref:
+        printed: '21042'
+        unit: genes
+        anchor:
+          quote: REFLIST (21042)
+          where: Table S5
+          file: mmc1.pdf
+        kind: constant
+    output: TS5_glycosylceramide_catabolic_process.values.expected
+    note: 'PANTHER expected count: the category share of the reference list applied to the 72 proteins.'
+  TS5_glycosylceramide_catabolic_process.fold_enrichment:
+    item: TS5_glycosylceramide_catabolic_process
+    measure: fold enrichment
+    formula: fold = observed/expected
+    anchor:
+      quote: Enrichment)
+      where: Table S5
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: observed
+        b: expected
+    inputs:
+      observed:
+        value: TS5_glycosylceramide_catabolic_process.values.observed
+        kind: constant
+      expected:
+        value: TS5_glycosylceramide_catabolic_process.values.expected
+        kind: constant
+    output: TS5_glycosylceramide_catabolic_process.values.fold_enrichment
+    note: 'Column headed "(fold Enrichment)": a named operation, observed over expected.'
+  TS5_metabolic_process.expected:
+    item: TS5_metabolic_process
+    measure: expected number of proteins in the category
+    formula: expected = nset*reflist/nref
+    anchor:
+      quote: (expected)
+      where: Table S5
+      file: mmc1.pdf
+    library:
+      formula: proportional_amount
+      vars:
+        q: expected
+        Q: nset
+        a: reflist
+        b: nref
+    inputs:
+      nset:
+        printed: '72'
+        unit: proteins
+        anchor: *id004
+        kind: constant
+      reflist:
+        value: TS5_metabolic_process.values.reflist
+        kind: constant
+      nref:
+        printed: '21042'
+        unit: genes
+        anchor:
+          quote: REFLIST (21042)
+          where: Table S5
+          file: mmc1.pdf
+        kind: constant
+    output: TS5_metabolic_process.values.expected
+    note: 'PANTHER expected count: the category share of the reference list applied to the 72 proteins.'
+  TS5_metabolic_process.fold_enrichment:
+    item: TS5_metabolic_process
+    measure: fold enrichment
+    formula: fold = observed/expected
+    anchor:
+      quote: Enrichment)
+      where: Table S5
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: observed
+        b: expected
+    inputs:
+      observed:
+        value: TS5_metabolic_process.values.observed
+        kind: constant
+      expected:
+        value: TS5_metabolic_process.values.expected
+        kind: constant
+    output: TS5_metabolic_process.values.fold_enrichment
+    note: 'Column headed "(fold Enrichment)": a named operation, observed over expected.'
+  TS5_unclassified.expected:
+    item: TS5_unclassified
+    measure: expected number of proteins in the category
+    formula: expected = nset*reflist/nref
+    anchor:
+      quote: (expected)
+      where: Table S5
+      file: mmc1.pdf
+    library:
+      formula: proportional_amount
+      vars:
+        q: expected
+        Q: nset
+        a: reflist
+        b: nref
+    inputs:
+      nset:
+        printed: '72'
+        unit: proteins
+        anchor: *id004
+        kind: constant
+      reflist:
+        value: TS5_unclassified.values.reflist
+        kind: constant
+      nref:
+        printed: '21042'
+        unit: genes
+        anchor:
+          quote: REFLIST (21042)
+          where: Table S5
+          file: mmc1.pdf
+        kind: constant
+    output: TS5_unclassified.values.expected
+    note: 'PANTHER expected count: the category share of the reference list applied to the 72 proteins.'
+  TS5_unclassified.fold_enrichment:
+    item: TS5_unclassified
+    measure: fold enrichment
+    formula: fold = observed/expected
+    anchor:
+      quote: Enrichment)
+      where: Table S5
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: observed
+        b: expected
+    inputs:
+      observed:
+        value: TS5_unclassified.values.observed
+        kind: constant
+      expected:
+        value: TS5_unclassified.values.expected
+        kind: constant
+    output: TS5_unclassified.values.fold_enrichment
+    note: 'Column headed "(fold Enrichment)": a named operation, observed over expected.'
+  TS6_lysosomal_lumen.expected:
+    item: TS6_lysosomal_lumen
+    measure: expected number of proteins in the category
+    formula: expected = nset*reflist/nref
+    anchor:
+      quote: (expected)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: proportional_amount
+      vars:
+        q: expected
+        Q: nset
+        a: reflist
+        b: nref
+    inputs:
+      nset:
+        printed: '72'
+        unit: proteins
+        anchor: *id004
+        kind: constant
+      reflist:
+        value: TS6_lysosomal_lumen.values.reflist
+        kind: constant
+      nref:
+        printed: '21042'
+        unit: genes
+        anchor:
+          quote: REFLIST (21042)
+          where: Table S6
+          file: mmc1.pdf
+        kind: constant
+    output: TS6_lysosomal_lumen.values.expected
+    note: 'PANTHER expected count: the category share of the reference list applied to the 72 proteins.'
+  TS6_lysosomal_lumen.fold_enrichment:
+    item: TS6_lysosomal_lumen
+    measure: fold enrichment
+    formula: fold = observed/expected
+    anchor:
+      quote: Enrichment)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: observed
+        b: expected
+    inputs:
+      observed:
+        value: TS6_lysosomal_lumen.values.observed
+        kind: constant
+      expected:
+        value: TS6_lysosomal_lumen.values.expected
+        kind: constant
+    output: TS6_lysosomal_lumen.values.fold_enrichment
+    note: 'Column headed "(fold Enrichment)": a named operation, observed over expected.'
+  TS6_mitochondrion.expected:
+    item: TS6_mitochondrion
+    measure: expected number of proteins in the category
+    formula: expected = nset*reflist/nref
+    anchor:
+      quote: (expected)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: proportional_amount
+      vars:
+        q: expected
+        Q: nset
+        a: reflist
+        b: nref
+    inputs:
+      nset:
+        printed: '72'
+        unit: proteins
+        anchor: *id004
+        kind: constant
+      reflist:
+        value: TS6_mitochondrion.values.reflist
+        kind: constant
+      nref:
+        printed: '21042'
+        unit: genes
+        anchor:
+          quote: REFLIST (21042)
+          where: Table S6
+          file: mmc1.pdf
+        kind: constant
+    output: TS6_mitochondrion.values.expected
+    note: 'PANTHER expected count: the category share of the reference list applied to the 72 proteins.'
+  TS6_mitochondrion.fold_enrichment:
+    item: TS6_mitochondrion
+    measure: fold enrichment
+    formula: fold = observed/expected
+    anchor:
+      quote: Enrichment)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: observed
+        b: expected
+    inputs:
+      observed:
+        value: TS6_mitochondrion.values.observed
+        kind: constant
+      expected:
+        value: TS6_mitochondrion.values.expected
+        kind: constant
+    output: TS6_mitochondrion.values.fold_enrichment
+    note: 'Column headed "(fold Enrichment)": a named operation, observed over expected.'
+  TS6_cytoplasm.expected:
+    item: TS6_cytoplasm
+    measure: expected number of proteins in the category
+    formula: expected = nset*reflist/nref
+    anchor:
+      quote: (expected)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: proportional_amount
+      vars:
+        q: expected
+        Q: nset
+        a: reflist
+        b: nref
+    inputs:
+      nset:
+        printed: '72'
+        unit: proteins
+        anchor: *id004
+        kind: constant
+      reflist:
+        value: TS6_cytoplasm.values.reflist
+        kind: constant
+      nref:
+        printed: '21042'
+        unit: genes
+        anchor:
+          quote: REFLIST (21042)
+          where: Table S6
+          file: mmc1.pdf
+        kind: constant
+    output: TS6_cytoplasm.values.expected
+    note: 'PANTHER expected count: the category share of the reference list applied to the 72 proteins.'
+  TS6_cytoplasm.fold_enrichment:
+    item: TS6_cytoplasm
+    measure: fold enrichment
+    formula: fold = observed/expected
+    anchor:
+      quote: Enrichment)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: observed
+        b: expected
+    inputs:
+      observed:
+        value: TS6_cytoplasm.values.observed
+        kind: constant
+      expected:
+        value: TS6_cytoplasm.values.expected
+        kind: constant
+    output: TS6_cytoplasm.values.fold_enrichment
+    note: 'Column headed "(fold Enrichment)": a named operation, observed over expected.'
+  TS6_intracellular_part.expected:
+    item: TS6_intracellular_part
+    measure: expected number of proteins in the category
+    formula: expected = nset*reflist/nref
+    anchor:
+      quote: (expected)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: proportional_amount
+      vars:
+        q: expected
+        Q: nset
+        a: reflist
+        b: nref
+    inputs:
+      nset:
+        printed: '72'
+        unit: proteins
+        anchor: *id004
+        kind: constant
+      reflist:
+        value: TS6_intracellular_part.values.reflist
+        kind: constant
+      nref:
+        printed: '21042'
+        unit: genes
+        anchor:
+          quote: REFLIST (21042)
+          where: Table S6
+          file: mmc1.pdf
+        kind: constant
+    output: TS6_intracellular_part.values.expected
+    note: 'PANTHER expected count: the category share of the reference list applied to the 72 proteins.'
+  TS6_intracellular_part.fold_enrichment:
+    item: TS6_intracellular_part
+    measure: fold enrichment
+    formula: fold = observed/expected
+    anchor:
+      quote: Enrichment)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: observed
+        b: expected
+    inputs:
+      observed:
+        value: TS6_intracellular_part.values.observed
+        kind: constant
+      expected:
+        value: TS6_intracellular_part.values.expected
+        kind: constant
+    output: TS6_intracellular_part.values.fold_enrichment
+    note: 'Column headed "(fold Enrichment)": a named operation, observed over expected.'
+  TS6_unclassified.expected:
+    item: TS6_unclassified
+    measure: expected number of proteins in the category
+    formula: expected = nset*reflist/nref
+    anchor:
+      quote: (expected)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: proportional_amount
+      vars:
+        q: expected
+        Q: nset
+        a: reflist
+        b: nref
+    inputs:
+      nset:
+        printed: '72'
+        unit: proteins
+        anchor: *id004
+        kind: constant
+      reflist:
+        value: TS6_unclassified.values.reflist
+        kind: constant
+      nref:
+        printed: '21042'
+        unit: genes
+        anchor:
+          quote: REFLIST (21042)
+          where: Table S6
+          file: mmc1.pdf
+        kind: constant
+    output: TS6_unclassified.values.expected
+    note: 'PANTHER expected count: the category share of the reference list applied to the 72 proteins.'
+  TS6_unclassified.fold_enrichment:
+    item: TS6_unclassified
+    measure: fold enrichment
+    formula: fold = observed/expected
+    anchor:
+      quote: Enrichment)
+      where: Table S6
+      file: mmc1.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: fold
+        a: observed
+        b: expected
+    inputs:
+      observed:
+        value: TS6_unclassified.values.observed
+        kind: constant
+      expected:
+        value: TS6_unclassified.values.expected
+        kind: constant
+    output: TS6_unclassified.values.fold_enrichment
+    note: 'Column headed "(fold Enrichment)": a named operation, observed over expected.'
+  F3C_SCARB2.log2fc:
+    item: F3C_SCARB2
+    measure: log2 fold-change
+    formula: l = x - x0
+    anchor: &id005
+      quote: Log2FC, log2 fold-change of Fabry samples compared with controls
+      where: Fig. 3 legend
+    library:
+      formula: difference_from_reference
+      vars:
+        d: l
+        x: x
+        x0: x0
+    inputs:
+      x:
+        data: F3C_SCARB2/fabry
+        kind: per sample
+      x0:
+        data: F3C_SCARB2/control
+        kind: per sample
+    output: F3C_SCARB2.values.log2fc
+    aggregation: of means
+    note: 'limma coefficient of a two-group model: the difference of the group means of the log2 values.'
+  F3C_SCARB2.avexp:
+    item: F3C_SCARB2
+    measure: average log2 expression
+    formula: m = a/2 + b/2
+    anchor: &id006
+      quote: AvExp, average expression across all samples as log2 value
+      where: Fig. 3 legend
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: a
+        b: b
+    inputs:
+      a:
+        data: F3C_SCARB2/fabry
+        kind: per sample
+      b:
+        data: F3C_SCARB2/control
+        kind: per sample
+    output: F3C_SCARB2.values.avexp
+    aggregation: of means
+    note: Average over all samples; with six samples per group (data rows) this is the mean of the two group means.
+  F3C_FAHD2A.log2fc:
+    item: F3C_FAHD2A
+    measure: log2 fold-change
+    formula: l = x - x0
+    anchor: *id005
+    library:
+      formula: difference_from_reference
+      vars:
+        d: l
+        x: x
+        x0: x0
+    inputs:
+      x:
+        data: F3C_FAHD2A/fabry
+        kind: per sample
+      x0:
+        data: F3C_FAHD2A/control
+        kind: per sample
+    output: F3C_FAHD2A.values.log2fc
+    aggregation: of means
+    note: 'limma coefficient of a two-group model: the difference of the group means of the log2 values.'
+  F3C_FAHD2A.avexp:
+    item: F3C_FAHD2A
+    measure: average log2 expression
+    formula: m = a/2 + b/2
+    anchor: *id006
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: a
+        b: b
+    inputs:
+      a:
+        data: F3C_FAHD2A/fabry
+        kind: per sample
+      b:
+        data: F3C_FAHD2A/control
+        kind: per sample
+    output: F3C_FAHD2A.values.avexp
+    aggregation: of means
+    note: Average over all samples; with six samples per group (data rows) this is the mean of the two group means.
+  F3C_GBA.log2fc:
+    item: F3C_GBA
+    measure: log2 fold-change
+    formula: l = x - x0
+    anchor: *id005
+    library:
+      formula: difference_from_reference
+      vars:
+        d: l
+        x: x
+        x0: x0
+    inputs:
+      x:
+        data: F3C_GBA/fabry
+        kind: per sample
+      x0:
+        data: F3C_GBA/control
+        kind: per sample
+    output: F3C_GBA.values.log2fc
+    aggregation: of means
+    note: 'limma coefficient of a two-group model: the difference of the group means of the log2 values.'
+  F3C_GBA.avexp:
+    item: F3C_GBA
+    measure: average log2 expression
+    formula: m = a/2 + b/2
+    anchor: *id006
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: a
+        b: b
+    inputs:
+      a:
+        data: F3C_GBA/fabry
+        kind: per sample
+      b:
+        data: F3C_GBA/control
+        kind: per sample
+    output: F3C_GBA.values.avexp
+    aggregation: of means
+    note: Average over all samples; with six samples per group (data rows) this is the mean of the two group means.
+  F3C_HSPA2.log2fc:
+    item: F3C_HSPA2
+    measure: log2 fold-change
+    formula: l = x - x0
+    anchor: *id005
+    library:
+      formula: difference_from_reference
+      vars:
+        d: l
+        x: x
+        x0: x0
+    inputs:
+      x:
+        data: F3C_HSPA2/fabry
+        kind: per sample
+      x0:
+        data: F3C_HSPA2/control
+        kind: per sample
+    output: F3C_HSPA2.values.log2fc
+    aggregation: of means
+    note: 'limma coefficient of a two-group model: the difference of the group means of the log2 values.'
+  F3C_HSPA2.avexp:
+    item: F3C_HSPA2
+    measure: average log2 expression
+    formula: m = a/2 + b/2
+    anchor: *id006
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: a
+        b: b
+    inputs:
+      a:
+        data: F3C_HSPA2/fabry
+        kind: per sample
+      b:
+        data: F3C_HSPA2/control
+        kind: per sample
+    output: F3C_HSPA2.values.avexp
+    aggregation: of means
+    note: Average over all samples; with six samples per group (data rows) this is the mean of the two group means.
+  F3C_LDLR.log2fc:
+    item: F3C_LDLR
+    measure: log2 fold-change
+    formula: l = x - x0
+    anchor: *id005
+    library:
+      formula: difference_from_reference
+      vars:
+        d: l
+        x: x
+        x0: x0
+    inputs:
+      x:
+        data: F3C_LDLR/fabry
+        kind: per sample
+      x0:
+        data: F3C_LDLR/control
+        kind: per sample
+    output: F3C_LDLR.values.log2fc
+    aggregation: of means
+    note: 'limma coefficient of a two-group model: the difference of the group means of the log2 values.'
+  F3C_LDLR.avexp:
+    item: F3C_LDLR
+    measure: average log2 expression
+    formula: m = a/2 + b/2
+    anchor: *id006
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: a
+        b: b
+    inputs:
+      a:
+        data: F3C_LDLR/fabry
+        kind: per sample
+      b:
+        data: F3C_LDLR/control
+        kind: per sample
+    output: F3C_LDLR.values.avexp
+    aggregation: of means
+    note: Average over all samples; with six samples per group (data rows) this is the mean of the two group means.
+  F3C_GALC.log2fc:
+    item: F3C_GALC
+    measure: log2 fold-change
+    formula: l = x - x0
+    anchor: *id005
+    library:
+      formula: difference_from_reference
+      vars:
+        d: l
+        x: x
+        x0: x0
+    inputs:
+      x:
+        data: F3C_GALC/fabry
+        kind: per sample
+      x0:
+        data: F3C_GALC/control
+        kind: per sample
+    output: F3C_GALC.values.log2fc
+    aggregation: of means
+    note: 'limma coefficient of a two-group model: the difference of the group means of the log2 values.'
+  F3C_GALC.avexp:
+    item: F3C_GALC
+    measure: average log2 expression
+    formula: m = a/2 + b/2
+    anchor: *id006
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: a
+        b: b
+    inputs:
+      a:
+        data: F3C_GALC/fabry
+        kind: per sample
+      b:
+        data: F3C_GALC/control
+        kind: per sample
+    output: F3C_GALC.values.avexp
+    aggregation: of means
+    note: Average over all samples; with six samples per group (data rows) this is the mean of the two group means.
+  F3C_ENDOG.log2fc:
+    item: F3C_ENDOG
+    measure: log2 fold-change
+    formula: l = x - x0
+    anchor: *id005
+    library:
+      formula: difference_from_reference
+      vars:
+        d: l
+        x: x
+        x0: x0
+    inputs:
+      x:
+        data: F3C_ENDOG/fabry
+        kind: per sample
+      x0:
+        data: F3C_ENDOG/control
+        kind: per sample
+    output: F3C_ENDOG.values.log2fc
+    aggregation: of means
+    note: 'limma coefficient of a two-group model: the difference of the group means of the log2 values.'
+  F3C_ENDOG.avexp:
+    item: F3C_ENDOG
+    measure: average log2 expression
+    formula: m = a/2 + b/2
+    anchor: *id006
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: a
+        b: b
+    inputs:
+      a:
+        data: F3C_ENDOG/fabry
+        kind: per sample
+      b:
+        data: F3C_ENDOG/control
+        kind: per sample
+    output: F3C_ENDOG.values.avexp
+    aggregation: of means
+    note: Average over all samples; with six samples per group (data rows) this is the mean of the two group means.
+  F3C_GMPR.log2fc:
+    item: F3C_GMPR
+    measure: log2 fold-change
+    formula: l = x - x0
+    anchor: *id005
+    library:
+      formula: difference_from_reference
+      vars:
+        d: l
+        x: x
+        x0: x0
+    inputs:
+      x:
+        data: F3C_GMPR/fabry
+        kind: per sample
+      x0:
+        data: F3C_GMPR/control
+        kind: per sample
+    output: F3C_GMPR.values.log2fc
+    aggregation: of means
+    note: 'limma coefficient of a two-group model: the difference of the group means of the log2 values.'
+  F3C_GMPR.avexp:
+    item: F3C_GMPR
+    measure: average log2 expression
+    formula: m = a/2 + b/2
+    anchor: *id006
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: a
+        b: b
+    inputs:
+      a:
+        data: F3C_GMPR/fabry
+        kind: per sample
+      b:
+        data: F3C_GMPR/control
+        kind: per sample
+    output: F3C_GMPR.values.avexp
+    aggregation: of means
+    note: Average over all samples; with six samples per group (data rows) this is the mean of the two group means.
+  F3C_DNMT3A.log2fc:
+    item: F3C_DNMT3A
+    measure: log2 fold-change
+    formula: l = x - x0
+    anchor: *id005
+    library:
+      formula: difference_from_reference
+      vars:
+        d: l
+        x: x
+        x0: x0
+    inputs:
+      x:
+        data: F3C_DNMT3A/fabry
+        kind: per sample
+      x0:
+        data: F3C_DNMT3A/control
+        kind: per sample
+    output: F3C_DNMT3A.values.log2fc
+    aggregation: of means
+    note: 'limma coefficient of a two-group model: the difference of the group means of the log2 values.'
+  F3C_DNMT3A.avexp:
+    item: F3C_DNMT3A
+    measure: average log2 expression
+    formula: m = a/2 + b/2
+    anchor: *id006
+    library:
+      formula: mean_of_two
+      vars:
+        m: m
+        a: a
+        b: b
+    inputs:
+      a:
+        data: F3C_DNMT3A/fabry
+        kind: per sample
+      b:
+        data: F3C_DNMT3A/control
+        kind: per sample
+    output: F3C_DNMT3A.values.avexp
+    aggregation: of means
+    note: Average over all samples; with six samples per group (data rows) this is the mean of the two group means.
+  TS4_GSTM1.mean_log2fc:
+    item: TS4_GSTM1
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: &id007
+      quote: changed up or down by average in both lines
+      where: Fig. 3 legend
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS4_GSTM1.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS4_GSTM1.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS4_GSTM1.fold:
+    item: TS4_GSTM1
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id007
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS4_GSTM1.mean_log2fc
+        kind: constant
+    output: TS4_GSTM1.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS4_GSTT2B.mean_log2fc:
+    item: TS4_GSTT2B
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id007
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS4_GSTT2B.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS4_GSTT2B.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS4_GSTT2B.fold:
+    item: TS4_GSTT2B
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id007
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS4_GSTT2B.mean_log2fc
+        kind: constant
+    output: TS4_GSTT2B.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS4_CASQ2.mean_log2fc:
+    item: TS4_CASQ2
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id007
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS4_CASQ2.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS4_CASQ2.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS4_CASQ2.fold:
+    item: TS4_CASQ2
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id007
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS4_CASQ2.mean_log2fc
+        kind: constant
+    output: TS4_CASQ2.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS4_CPT1B.mean_log2fc:
+    item: TS4_CPT1B
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id007
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS4_CPT1B.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS4_CPT1B.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS4_CPT1B.fold:
+    item: TS4_CPT1B
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id007
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS4_CPT1B.mean_log2fc
+        kind: constant
+    output: TS4_CPT1B.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS4_HSPA4L.mean_log2fc:
+    item: TS4_HSPA4L
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id007
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS4_HSPA4L.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS4_HSPA4L.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS4_HSPA4L.fold:
+    item: TS4_HSPA4L
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id007
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS4_HSPA4L.mean_log2fc
+        kind: constant
+    output: TS4_HSPA4L.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS4_HSPB3.mean_log2fc:
+    item: TS4_HSPB3
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id007
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS4_HSPB3.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS4_HSPB3.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS4_HSPB3.fold:
+    item: TS4_HSPB3
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id007
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS4_HSPB3.mean_log2fc
+        kind: constant
+    output: TS4_HSPB3.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS4_GSTM4.mean_log2fc:
+    item: TS4_GSTM4
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id007
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS4_GSTM4.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS4_GSTM4.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS4_GSTM4.fold:
+    item: TS4_GSTM4
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id007
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS4_GSTM4.mean_log2fc
+        kind: constant
+    output: TS4_GSTM4.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS4_HSPB2.mean_log2fc:
+    item: TS4_HSPB2
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id007
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS4_HSPB2.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS4_HSPB2.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS4_HSPB2.fold:
+    item: TS4_HSPB2
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id007
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS4_HSPB2.mean_log2fc
+        kind: constant
+    output: TS4_HSPB2.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS7_CTSF.mean_log2fc:
+    item: TS7_CTSF
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: &id008
+      quote: fold changed up or down in both lines by average
+      where: Fig. 5 legend
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS7_CTSF.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS7_CTSF.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS7_CTSF.fold:
+    item: TS7_CTSF
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id008
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS7_CTSF.mean_log2fc
+        kind: constant
+    output: TS7_CTSF.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS7_HSPB6.mean_log2fc:
+    item: TS7_HSPB6
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id008
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS7_HSPB6.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS7_HSPB6.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS7_HSPB6.fold:
+    item: TS7_HSPB6
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id008
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS7_HSPB6.mean_log2fc
+        kind: constant
+    output: TS7_HSPB6.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS7_HSPA2.mean_log2fc:
+    item: TS7_HSPA2
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id008
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS7_HSPA2.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS7_HSPA2.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS7_HSPA2.fold:
+    item: TS7_HSPA2
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id008
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS7_HSPA2.mean_log2fc
+        kind: constant
+    output: TS7_HSPA2.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  TS7_NPPA.mean_log2fc:
+    item: TS7_NPPA
+    measure: mean log2 fold-change of the two Fabry lines
+    formula: l = a/2 + b/2
+    anchor: *id008
+    library:
+      formula: mean_of_two
+      vars:
+        m: l
+        a: a
+        b: b
+    inputs:
+      a:
+        value: TS7_NPPA.values.log2fc_fabry1
+        kind: constant
+      b:
+        value: TS7_NPPA.values.log2fc_fabry2
+        kind: constant
+    output_unit: log2 fold-change
+    note: 'Intermediate: the average over both lines; no printed output.'
+  TS7_NPPA.fold:
+    item: TS7_NPPA
+    measure: fold change
+    formula: fold = 2**l
+    anchor: *id008
+    library:
+      formula: fold_change_from_log2_fold_change
+      vars:
+        r: fold
+        l: l
+    inputs:
+      l:
+        derived: TS7_NPPA.mean_log2fc
+        kind: constant
+    output: TS7_NPPA.values.fold_text
+    alternatives:
+    - label: mean of the two lines' fold changes
+      formula: fold = (2**a + 2**b)/2
+    note: Which average gives the text's fold (of the log2 values or of the folds) is not stated.
+  F4AB_limp2.gapdh_normalised:
+    item: F4AB_limp2
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: &id009
+      quote: calculated as relative band density normalized to GAPDH levels
+      where: Fig. 4 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_gba.gapdh_normalised:
+    item: F4AB_gba
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_lamp2.gapdh_normalised:
+    item: F4AB_lamp2
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_hsp702.gapdh_normalised:
+    item: F4AB_hsp702
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_casq2.gapdh_normalised:
+    item: F4AB_casq2
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_limp2_d45.gapdh_normalised:
+    item: F4AB_limp2_d45
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_limp2_d70.gapdh_normalised:
+    item: F4AB_limp2_d70
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_gba_d45.gapdh_normalised:
+    item: F4AB_gba_d45
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_gba_d70.gapdh_normalised:
+    item: F4AB_gba_d70
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_hsp702_d45.gapdh_normalised:
+    item: F4AB_hsp702_d45
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_hsp702_d70.gapdh_normalised:
+    item: F4AB_hsp702_d70
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_lamp2_d45.gapdh_normalised:
+    item: F4AB_lamp2_d45
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4AB_casq2_d70.gapdh_normalised:
+    item: F4AB_casq2_d70
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4CD_limp2_gba.gapdh_normalised:
+    item: F4CD_limp2_gba
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4CD_hsp702.gapdh_normalised:
+    item: F4CD_hsp702
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4CD_levels.gapdh_normalised:
+    item: F4CD_levels
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  S3A_hsp702.gapdh_normalised:
+    item: S3A_hsp702
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4E_hsp702.gapdh_normalised:
+    item: F4E_hsp702
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F4E_levels.gapdh_normalised:
+    item: F4E_levels
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F6AC_galA.gapdh_normalised:
+    item: F6AC_galA
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F6DE_galA.gapdh_normalised:
+    item: F6DE_galA
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F7AB_limp2.gapdh_normalised:
+    item: F7AB_limp2
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F7AB_hsp702.gapdh_normalised:
+    item: F7AB_hsp702
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F7AB_casq2.gapdh_normalised:
+    item: F7AB_casq2
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F7AB_gba.gapdh_normalised:
+    item: F7AB_gba
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F7AB_levels.gapdh_normalised:
+    item: F7AB_levels
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F7C_limp2.gapdh_normalised:
+    item: F7C_limp2
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F7C_markers.gapdh_normalised:
+    item: F7C_markers
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  S5C_limp2.gapdh_normalised:
+    item: S5C_limp2
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  F7EG_limp2.gapdh_normalised:
+    item: F7EG_limp2
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+  S5EF_markers.gapdh_normalised:
+    item: S5EF_markers
+    measure: relative band density
+    formula: rel = band/gapdh
+    anchor: *id009
+    library:
+      formula: ratio_def
+      vars:
+        r: rel
+        a: band
+        b: gapdh
+    inputs:
+      band:
+        not_stated: true
+        kind: per sample
+      gapdh:
+        not_stated: true
+        kind: per sample
+    note: Band densities are not printed; the reference lane the ratio is expressed against is not stated (one Fabry2 point
+      sits at 1 in Fig. 7B).
+assumptions: {}
+bounds:
+- item: F1A_sirpa_facs
+  value: F1A_sirpa_facs.values.facs_unlabelled
+  formula: fraction_bounds
+- item: F1A_sirpa_facs
+  value: F1A_sirpa_facs.values.facs_day11
+  formula: fraction_bounds
+- item: F1A_sirpa_facs
+  value: F1A_sirpa_facs.values.facs_spheres
+  formula: fraction_bounds
+- item: F1A_sirpa_facs
+  value: F1A_sirpa_facs.values.facs_purified
+  formula: fraction_bounds
+- item: F5B_unique
+  value: F5B_unique.values.unique_signal_peptide
+  formula: fraction_bounds
+- item: F5B_plasma
+  value: F5B_plasma.values.plasma_secretome
+  formula: fraction_bounds
+- item: F5B_plasma
+  value: F5B_plasma.values.plasma_proteome
+  formula: fraction_bounds
+- item: F5B_signal
+  value: F5B_signal.values.signal_secretome
+  formula: fraction_bounds
+- item: F5B_signal
+  value: F5B_signal.values.signal_proteome
+  formula: fraction_bounds
+- item: F6DE_indel
+  value: F6DE_indel.values.indel_efficiency_low
+  formula: fraction_bounds
+- item: F6DE_indel
+  value: F6DE_indel.values.indel_efficiency_high
+  formula: fraction_bounds
+proposals: []

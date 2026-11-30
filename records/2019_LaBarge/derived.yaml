@@ -1,0 +1,210 @@
+record: 2019_LaBarge
+formula_library_version: 116
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # the RT-qPCR derivations share this method (YAML merge keys, resolved on load)
+  F3ab_cTnI.rel_expr: &qpcr
+    item: F3ab_cTnI
+    formula: r = 2**(-(ct - cr))/2**(-(c0t - c0r))
+    anchor:
+      quote: using the Ct values to calculate the 2-ΔCt values by using GAPDH transcript levels as the housekeeping gene and calculating the relative expression to the control
+      where: Methods, Quantitative RT-PCR
+    library:
+      formula: fold_change_from_ct
+      vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: target Ct of each spheroid; Ct values not given}
+      cr: {not_stated: true, kind: per sample, note: GAPDH Ct of the same spheroid}
+      c0t: {not_stated: true, kind: not stated, note: control-group target Ct (calibrator); how the control group is summarised is not stated}
+      c0r: {not_stated: true, kind: not stated, note: control-group GAPDH Ct (calibrator)}
+    alternatives:
+    - label: calibrator = mean of control 2^-ΔCt
+      formula: r = 2**(-(ct - cr))/m0
+      note: relative expression to the control group read as division by the control group's mean 2^-ΔCt
+    - label: calibrator = 2^-(mean control ΔCt)
+      formula: r = 2**(-((ct - cr) - (c0t - c0r)))
+      note: c0t - c0r taken as the mean control ΔCt
+    aggregation: not stated
+    note: no relative-expression values are in the record (no data.yaml); the method is recorded for the chain and completeness
+  F3ab_cTnT.rel_expr: {<<: *qpcr, item: F3ab_cTnT}
+  F3ab_MLC2v.rel_expr: {<<: *qpcr, item: F3ab_MLC2v}
+  F3ab_MLC2a.rel_expr: {<<: *qpcr, item: F3ab_MLC2a}
+  F3ab_CX43.rel_expr: {<<: *qpcr, item: F3ab_CX43}
+  F3ab_NCad.rel_expr: {<<: *qpcr, item: F3ab_NCad}
+  F3ab_SERCA2a.rel_expr: {<<: *qpcr, item: F3ab_SERCA2a}
+  F3ab_RYR2.rel_expr: {<<: *qpcr, item: F3ab_RYR2}
+  F4ab_CASQ2.rel_expr: {<<: *qpcr, item: F4ab_CASQ2}
+  F4ab_SERCA2a.rel_expr: {<<: *qpcr, item: F4ab_SERCA2a}
+  F4ab_RYR2.rel_expr: {<<: *qpcr, item: F4ab_RYR2}
+  F4ab_cTnI.rel_expr: {<<: *qpcr, item: F4ab_cTnI}
+  F4ab_cTnT.rel_expr: {<<: *qpcr, item: F4ab_cTnT}
+  F4ab_MLC2v.rel_expr: {<<: *qpcr, item: F4ab_MLC2v}
+  F4ab_MLC2a.rel_expr: {<<: *qpcr, item: F4ab_MLC2a}
+  F4ab_aMHC.rel_expr: {<<: *qpcr, item: F4ab_aMHC}
+  F4ab_bMHC.rel_expr: {<<: *qpcr, item: F4ab_bMHC}
+  F4ab_MHCratio.ratio:
+    item: F4ab_MHCratio
+    formula: q = b/a
+    anchor:
+      quote: the ratio of βMHC to αMHC transcript expression
+      where: Results, Cyclic uniaxial stretching
+    library:
+      formula: ratio_def
+      vars: {r: q, a: b, b: a}
+    inputs:
+      b: {derived: F4ab_bMHC.rel_expr, kind: per sample}
+      a: {derived: F4ab_aMHC.rel_expr, kind: per sample}
+    aggregation: not stated
+    note: whether the ratio is taken per spheroid or of group means is not stated
+  F6f_mincl_abs.freq_es_results:
+    item: F6f_mincl_abs
+    group: es
+    formula: f = 1/T
+    anchor: &freq_anchor
+      quote: cycle length varying between 1000 ms (1 Hz) to 200 ms (5 Hz)
+      where: Results, Electrical stimulation enhanced
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {value: F6f_mincl_abs.values.es_results, part: mean, kind: per sample}
+    output: F6f_mincl_abs.values.es_hz_results
+    output_unit: Hz
+    aggregation: not stated
+  F6f_mincl_abs.freq_ctrl_results:
+    item: F6f_mincl_abs
+    group: ctrl
+    formula: f = 1/T
+    anchor: *freq_anchor
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {value: F6f_mincl_abs.values.ctrl_results, part: mean, kind: per sample}
+    output: F6f_mincl_abs.values.ctrl_hz_results
+    output_unit: Hz
+    aggregation: not stated
+  F6f_mincl_abs.freq_es_discussion:
+    item: F6f_mincl_abs
+    group: es
+    formula: f = 1/T
+    anchor: *freq_anchor
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {value: F6f_mincl_abs.values.es_discussion, part: mean, kind: per sample}
+    output: F6f_mincl_abs.values.es_hz_discussion
+    output_unit: Hz
+    aggregation: not stated
+  F6f_mincl_abs.freq_ctrl_discussion:
+    item: F6f_mincl_abs
+    group: ctrl
+    formula: f = 1/T
+    anchor: *freq_anchor
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {value: F6f_mincl_abs.values.ctrl_discussion, part: mean, kind: per sample}
+    output: F6f_mincl_abs.values.ctrl_hz_discussion
+    output_unit: Hz
+    aggregation: not stated
+  F6ac_mincl.freq_label:
+    item: F6ac_mincl
+    group: es
+    formula: f = 1/T
+    anchor: *freq_anchor
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {value: F6ac_mincl.values.mincl_legend, part: mean, kind: constant}
+    output: F6ac_mincl.values.freq_label
+    output_unit: Hz
+    note: one example spheroid; '2.9 Hz' is figure text over Fig 6C
+  F6f_mincl_norm.norm:
+    item: F6f_mincl_norm
+    formula: y = x/x0
+    anchor:
+      quote: the minimum CL values normalized by the control batch average value
+      where: Results, Electrical stimulation enhanced
+    library:
+      formula: ratio_def
+      vars: {r: y, a: x, b: x0}
+    inputs:
+      x: {item: F6f_mincl_abs, kind: per sample, note: each spheroid's minimum cycle length}
+      x0:
+        not_stated: true
+        kind: not stated
+        note: the control average of the spheroid's own differentiation batch, one value per batch (4 batches), not one constant; batch averages not given
+    aggregation: not stated
+    note: S1 Dataset notes 'Values compared by spheroid batch averages'; normalised values are not in the record
+  F5_zcount_es.density: &zcount
+    item: F5_zcount_es
+    formula: z = N/A
+    anchor:
+      quote: Z-bands and groups of Z-bodies formed per area (100 μm2) was quantified
+      where: Results, ultrastructural development
+    library:
+      formula: ratio_def
+      vars: {r: z, a: N, b: A}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: count of Z-bands and groups of Z-bodies in the imaged area}
+      A: {not_stated: true, kind: not stated, note: imaged area in units of 100 μm²; areas and number of fields per spheroid not given}
+    aggregation: not stated
+  F5_zcount_str.density: {<<: *zcount, item: F5_zcount_str}
+  F2ae_example.strain_3mm:
+    item: F2ae_example
+    group: chan
+    formula: eps = (L - L0)/L0
+    anchor:
+      quote: the change in distance between the spheres was divided by the original distance and converted to a percentage
+      where: Results, Strain achieved
+    library:
+      formula: relative_change
+      vars: {d: eps, x: L, x0: L0}
+    inputs:
+      L: {value: F2ae_example.values.dist_3mm, part: mean, kind: per sample}
+      L0: {value: F2ae_example.values.dist_base, part: mean, kind: per sample}
+    output_unit: '%'
+    note: the example microsphere pair of Fig 2D at 3 mm stretch; no strain is printed for it, so nothing is judged (Fig 2E's slope of 5.3606 %/mm gives about 16 % at 3 mm)
+  F2ae_strain.slope:
+    item: F2ae_strain
+    group: chan
+    formula: not stated
+    anchor:
+      quote: A standard curve was generated from the data and compared to the grip-to-grip strain
+      where: Results, Strain achieved
+    no_formula: a least-squares line (y = 5.3606x, through the origin) fitted to measured strain against stretch distance; regression fits are not in the library, and the per-increment strains (S1 Dataset) are not in data.yaml
+    inputs:
+      eps: {derived: F2ae_example.strain_3mm, kind: per sample, note: strain per microsphere pair and stretch increment; only the example pair is in the record}
+  F6de_CV.cv:
+    item: F6de_CV
+    formula: not stated
+    anchor:
+      quote: Conduction velocity was calculated at each recording site from local activation times and averaged across the whole mapping area
+      where: Methods, Optical mapping
+    no_formula: local conduction velocity from activation times at neighbouring sites (how the local velocity is computed is not stated), then a mean over sites; the local step has no closed-form library entry and no activation times are given
+    inputs:
+      dx:
+        printed: '110'
+        unit: μm
+        anchor: {quote: at a spatial resolution of 110 μm per diode, where: "Methods, Optical mapping"}
+        kind: constant
+      t: {not_stated: true, kind: per sample, note: local activation times taken at 50% of the maximum action potential amplitude}
+assumptions:
+  F3ab_cTnI.rel_expr: &qpcr_assumptions
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F3ab_cTnT.rel_expr: *qpcr_assumptions
+  F3ab_MLC2v.rel_expr: *qpcr_assumptions
+  F3ab_MLC2a.rel_expr: *qpcr_assumptions
+  F3ab_CX43.rel_expr: *qpcr_assumptions
+  F3ab_NCad.rel_expr: *qpcr_assumptions
+  F3ab_SERCA2a.rel_expr: *qpcr_assumptions
+  F3ab_RYR2.rel_expr: *qpcr_assumptions
+  F4ab_CASQ2.rel_expr: *qpcr_assumptions
+  F4ab_SERCA2a.rel_expr: *qpcr_assumptions
+  F4ab_RYR2.rel_expr: *qpcr_assumptions
+  F4ab_cTnI.rel_expr: *qpcr_assumptions
+  F4ab_cTnT.rel_expr: *qpcr_assumptions
+  F4ab_MLC2v.rel_expr: *qpcr_assumptions
+  F4ab_MLC2a.rel_expr: *qpcr_assumptions
+  F4ab_aMHC.rel_expr: *qpcr_assumptions
+  F4ab_bMHC.rel_expr: *qpcr_assumptions
+  F4ab_MHCratio.ratio: *qpcr_assumptions

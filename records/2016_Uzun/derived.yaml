@@ -1,0 +1,994 @@
+record: 2016_Uzun
+formula_library_version: 98
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F1_ICa_present_ML.pct_with_ica:
+    item: F1_ICa_present_ML
+    group: ML
+    measure: fraction of cells with ICa
+    formula: p = 1 - k/n
+    anchor:
+      quote: Only 88% of ML cells showed ICa , but all EHT.
+      where: Abstract
+    library:
+      formula: complement_of_ratio
+      vars:
+        c: p
+        a: k
+        b: n
+    inputs:
+      k:
+        value: F1_noICa_ML.values.count_text
+        kind: constant
+      n:
+        value: F1_noICa_ML.values.n_text
+        kind: constant
+    output: F1_ICa_present_ML.values.pct_abstract
+    note: the Abstract's 88% read as the share of the 289 ML cells of the Results (35 without ICa); the Abstract does not name the count
+  F1_noICa_ML.pct_without_ica:
+    item: F1_noICa_ML
+    group: ML
+    measure: cells without ICa
+    formula: p = k/n
+    anchor:
+      quote: was undetectable in 10% of cells isolated from conventional
+      where: Discussion
+    library:
+      formula: ratio_def
+      vars:
+        r: p
+        a: k
+        b: n
+    inputs:
+      k:
+        value: F1_noICa_ML.values.count_text
+        kind: constant
+      n:
+        value: F1_noICa_ML.values.n_text
+        kind: constant
+    output: F1_noICa_ML.values.pct_undetectable_discussion
+    note: the Discussion's 10% read against the Results' 35 out of 289 ML cells
+  F1B_scatter.amplitude:
+    item: F1B_scatter
+    measure: ICa amplitude
+    formula: I = Ip - Ie
+    anchor:
+      quote: Current amplitude was determined as the difference between peak inward current and current at the end of the depolarizing step.
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: difference_from_reference
+      vars:
+        d: I
+        x: Ip
+        x0: Ie
+    inputs:
+      Ip:
+        not_stated: true
+        kind: per sample
+        note: peak inward current at the test potential, per cell
+      Ie:
+        not_stated: true
+        kind: per sample
+        note: current at the end of the depolarizing step, per cell
+    note: no amplitude is printed (Fig. 1B, 1D unread); this step feeds the current densities
+  ST2_cap_ML.capacitance_ML:
+    item: ST2_cap_ML
+    group: ML
+    measure: cell capacitance
+    formula: C = I/s
+    anchor:
+      quote: Cell capacitance (Cm ) was calculated from steady-state current during depolarizing ramp pulses (1V/1s) from −40 to −35 mV.
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: ratio_def
+      vars:
+        r: C
+        a: I
+        b: s
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+        note: steady-state current during the ramp, per cell; not printed
+      s:
+        printed: '1'
+        unit: V/s
+        kind: constant
+        anchor:
+          quote: ramp pulses (1V/1s) from −40 to −35 mV
+          where: Methods, Patch-Clamp Experiments
+    output: ST2_cap_ML.values.mean_table
+    aggregation: mean of per-sample
+    note: capacitive current = C dV/dt; the ramp current taken as purely capacitive (ionic current over −40 to −35 mV neglected), not stated
+  ST4_dens_ML.density_ML:
+    item: ST4_dens_ML
+    group: ML
+    measure: ICa density
+    formula: j = I/C
+    anchor:
+      quote: Ca2+ -currents were normalized to cell capacitance and expressed as “current density”
+      where: Results, Cell Size and Current Density
+    library:
+      formula: ratio_def
+      vars:
+        r: j
+        a: I
+        b: C
+    inputs:
+      I:
+        derived: F1B_scatter.amplitude
+        kind: per sample
+      C:
+        value: ST2_cap_ML.values.mean_table
+        part: mean
+        kind: per sample
+        note: Table S2 means cover every cell, Table S4 only cells with ICa (n differs for ML and EHT)
+    output: ST4_dens_ML.values.mean_table
+    aggregation: mean of per-sample
+    note: Fig. 1C gives the per-cell density distribution, so the mean is of per-cell densities
+  ST2_cap_EHT.capacitance_EHT:
+    item: ST2_cap_EHT
+    group: EHT
+    measure: cell capacitance
+    formula: C = I/s
+    anchor:
+      quote: Cell capacitance (Cm ) was calculated from steady-state current during depolarizing ramp pulses (1V/1s) from −40 to −35 mV.
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: ratio_def
+      vars:
+        r: C
+        a: I
+        b: s
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+        note: steady-state current during the ramp, per cell; not printed
+      s:
+        printed: '1'
+        unit: V/s
+        kind: constant
+        anchor:
+          quote: ramp pulses (1V/1s) from −40 to −35 mV
+          where: Methods, Patch-Clamp Experiments
+    output: ST2_cap_EHT.values.mean_table
+    aggregation: mean of per-sample
+    note: capacitive current = C dV/dt; the ramp current taken as purely capacitive (ionic current over −40 to −35 mV neglected), not stated
+  ST4_dens_EHT.density_EHT:
+    item: ST4_dens_EHT
+    group: EHT
+    measure: ICa density
+    formula: j = I/C
+    anchor:
+      quote: Ca2+ -currents were normalized to cell capacitance and expressed as “current density”
+      where: Results, Cell Size and Current Density
+    library:
+      formula: ratio_def
+      vars:
+        r: j
+        a: I
+        b: C
+    inputs:
+      I:
+        derived: F1B_scatter.amplitude
+        kind: per sample
+      C:
+        value: ST2_cap_EHT.values.mean_table
+        part: mean
+        kind: per sample
+        note: Table S2 means cover every cell, Table S4 only cells with ICa (n differs for ML and EHT)
+    output: ST4_dens_EHT.values.mean_table
+    aggregation: mean of per-sample
+    note: Fig. 1C gives the per-cell density distribution, so the mean is of per-cell densities
+  ST2_cap_atrial.capacitance_atrial:
+    item: ST2_cap_atrial
+    group: atrial
+    measure: cell capacitance
+    formula: C = I/s
+    anchor:
+      quote: Cell capacitance (Cm ) was calculated from steady-state current during depolarizing ramp pulses (1V/1s) from −40 to −35 mV.
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: ratio_def
+      vars:
+        r: C
+        a: I
+        b: s
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+        note: steady-state current during the ramp, per cell; not printed
+      s:
+        printed: '1'
+        unit: V/s
+        kind: constant
+        anchor:
+          quote: ramp pulses (1V/1s) from −40 to −35 mV
+          where: Methods, Patch-Clamp Experiments
+    output: ST2_cap_atrial.values.mean_table
+    aggregation: mean of per-sample
+    note: capacitive current = C dV/dt; the ramp current taken as purely capacitive (ionic current over −40 to −35 mV neglected), not stated
+  ST4_dens_atrial.density_atrial:
+    item: ST4_dens_atrial
+    group: atrial
+    measure: ICa density
+    formula: j = I/C
+    anchor:
+      quote: Ca2+ -currents were normalized to cell capacitance and expressed as “current density”
+      where: Results, Cell Size and Current Density
+    library:
+      formula: ratio_def
+      vars:
+        r: j
+        a: I
+        b: C
+    inputs:
+      I:
+        derived: F1B_scatter.amplitude
+        kind: per sample
+      C:
+        value: ST2_cap_atrial.values.mean_table
+        part: mean
+        kind: per sample
+        note: Table S2 means cover every cell, Table S4 only cells with ICa (n differs for ML and EHT)
+    output: ST4_dens_atrial.values.mean_table
+    aggregation: mean of per-sample
+    note: Fig. 1C gives the per-cell density distribution, so the mean is of per-cell densities
+  ST2_cap_ventricular.capacitance_ventricular:
+    item: ST2_cap_ventricular
+    group: ventricular
+    measure: cell capacitance
+    formula: C = I/s
+    anchor:
+      quote: Cell capacitance (Cm ) was calculated from steady-state current during depolarizing ramp pulses (1V/1s) from −40 to −35 mV.
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: ratio_def
+      vars:
+        r: C
+        a: I
+        b: s
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+        note: steady-state current during the ramp, per cell; not printed
+      s:
+        printed: '1'
+        unit: V/s
+        kind: constant
+        anchor:
+          quote: ramp pulses (1V/1s) from −40 to −35 mV
+          where: Methods, Patch-Clamp Experiments
+    output: ST2_cap_ventricular.values.mean_table
+    aggregation: mean of per-sample
+    note: capacitive current = C dV/dt; the ramp current taken as purely capacitive (ionic current over −40 to −35 mV neglected), not stated
+  ST4_dens_ventricular.density_ventricular:
+    item: ST4_dens_ventricular
+    group: ventricular
+    measure: ICa density
+    formula: j = I/C
+    anchor:
+      quote: Ca2+ -currents were normalized to cell capacitance and expressed as “current density”
+      where: Results, Cell Size and Current Density
+    library:
+      formula: ratio_def
+      vars:
+        r: j
+        a: I
+        b: C
+    inputs:
+      I:
+        derived: F1B_scatter.amplitude
+        kind: per sample
+      C:
+        value: ST2_cap_ventricular.values.mean_table
+        part: mean
+        kind: per sample
+        note: Table S2 means cover every cell, Table S4 only cells with ICa (n differs for ML and EHT)
+    output: ST4_dens_ventricular.values.mean_table
+    aggregation: mean of per-sample
+    note: Fig. 1C gives the per-cell density distribution, so the mean is of per-cell densities
+  F2B_activation.conductance:
+    item: F2B_activation
+    measure: Ca2+ conductance
+    formula: G = I/(Vm - Erev)
+    anchor:
+      quote: using the equation G = I/(Vm − Erev ), where
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: ratio_to_difference
+      vars:
+        r: G
+        a: I
+        x: Vm
+        x0: Erev
+    inputs:
+      I:
+        not_stated: true
+        kind: per sample
+        note: peak current at each test potential, per cell
+      Vm:
+        not_stated: true
+        kind: constant
+        note: test potential (curve x)
+      Erev:
+        not_stated: true
+        kind: per sample
+        note: apparent reversal potential from a linear regression of four points near it, per cell
+    note: no conductance printed; feeds the activation fits (Table S5)
+  F2B_activation.fit_ML:
+    item: F2B_activation
+    group: ML
+    measure: activation curve (G/Gmax vs Vm)
+    formula: Y = A/(1 + exp((VhA - Vm)/kA)) + B/(1 + exp((VhB - Vm)/kB))
+    anchor:
+      quote: could be described by a bi-exponential Boltzmann equation
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: double_boltzmann_activation
+      vars:
+        Y: Y
+        A: A
+        B: B
+        V: Vm
+        VhA: VhA
+        VhB: VhB
+        kA: kA
+        kB: kB
+    inputs:
+      Vm:
+        not_stated: true
+        kind: constant
+        note: test potential (curve x)
+      A:
+        not_stated: true
+        kind: per sample
+        note: amplitude of the T component; Table S5 prints it only as % of total (ST5_ampT)
+      B:
+        not_stated: true
+        kind: per sample
+        note: amplitude of the L component
+      VhA:
+        value: ST5_V05act_T.values.ML_mean_table
+        part: mean
+        kind: per sample
+      kA:
+        value: ST5_slope_act_T.values.ML_mean_table
+        part: mean
+        kind: per sample
+      VhB:
+        value: ST5_V05act_L.values.ML_mean_table
+        part: mean
+        kind: per sample
+      kB:
+        value: ST5_slope_act_L.values.ML_mean_table
+        part: mean
+        kind: per sample
+    aggregation: not stated
+    note: the printed fit parameters (Table S5) are inputs; the curve (Fig. 2B) is unread, so no output; component A taken as ICa,T, B as ICa,L
+      (Table S5 row names)
+  F2B_activation.fit_EHT:
+    item: F2B_activation
+    group: EHT
+    measure: activation curve (G/Gmax vs Vm)
+    formula: Y = A/(1 + exp((VhA - Vm)/kA)) + B/(1 + exp((VhB - Vm)/kB))
+    anchor:
+      quote: could be described by a bi-exponential Boltzmann equation
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: double_boltzmann_activation
+      vars:
+        Y: Y
+        A: A
+        B: B
+        V: Vm
+        VhA: VhA
+        VhB: VhB
+        kA: kA
+        kB: kB
+    inputs:
+      Vm:
+        not_stated: true
+        kind: constant
+        note: test potential (curve x)
+      A:
+        not_stated: true
+        kind: per sample
+        note: amplitude of the T component; Table S5 prints it only as % of total (ST5_ampT)
+      B:
+        not_stated: true
+        kind: per sample
+        note: amplitude of the L component
+      VhA:
+        value: ST5_V05act_T.values.EHT_mean_table
+        part: mean
+        kind: per sample
+      kA:
+        value: ST5_slope_act_T.values.EHT_mean_table
+        part: mean
+        kind: per sample
+      VhB:
+        value: ST5_V05act_L.values.EHT_mean_table
+        part: mean
+        kind: per sample
+      kB:
+        value: ST5_slope_act_L.values.EHT_mean_table
+        part: mean
+        kind: per sample
+    aggregation: not stated
+    note: the printed fit parameters (Table S5) are inputs; the curve (Fig. 2B) is unread, so no output; component A taken as ICa,T, B as ICa,L
+      (Table S5 row names)
+  ST5_ampT.fraction_ML:
+    item: ST5_ampT
+    group: ML
+    measure: fraction of total Ca2+ conductance carried by ICa,T
+    formula: f = A/(A + B)
+    anchor:
+      quote: of total Ca2+ -conductivity consisted of T-type Ca2+ -current
+      where: Results
+    library:
+      formula: part_of_whole
+      vars:
+        f: f
+        a: A
+        b: B
+    inputs:
+      A:
+        not_stated: true
+        kind: per sample
+        note: amplitude of the low-voltage (T) Boltzmann component
+      B:
+        not_stated: true
+        kind: per sample
+        note: amplitude of the high-voltage (L) Boltzmann component
+    output: ST5_ampT.values.ML_mean_table
+    aggregation: not stated
+    alternatives:
+    - label: A as printed
+      formula: f = A
+      note: the fit is to G/Gmax, so A + B may be 1 and the printed % is A itself
+  ST5_ampT.fraction_EHT:
+    item: ST5_ampT
+    group: EHT
+    measure: fraction of total Ca2+ conductance carried by ICa,T
+    formula: f = A/(A + B)
+    anchor:
+      quote: of total Ca2+ -conductivity consisted of T-type Ca2+ -current
+      where: Results
+    library:
+      formula: part_of_whole
+      vars:
+        f: f
+        a: A
+        b: B
+    inputs:
+      A:
+        not_stated: true
+        kind: per sample
+        note: amplitude of the low-voltage (T) Boltzmann component
+      B:
+        not_stated: true
+        kind: per sample
+        note: amplitude of the high-voltage (L) Boltzmann component
+    output: ST5_ampT.values.EHT_mean_table
+    aggregation: not stated
+    alternatives:
+    - label: A as printed
+      formula: f = A
+      note: the fit is to G/Gmax, so A + B may be 1 and the printed % is A itself
+  F2C_ss_inactivation.fit_T_ML:
+    item: F2C_ss_inactivation
+    group: ML
+    measure: steady-state inactivation curve of ICa,T (test potential −30 mV)
+    formula: h = 1/(1 + exp((Vm - Vh)/k))
+    anchor:
+      quote: A Boltzmann function was fitted to the normalized values
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: h
+        V: Vm
+        Vh: Vh
+        k: k
+    inputs:
+      Vm:
+        not_stated: true
+        kind: constant
+        note: conditioning potential (curve x)
+      Vh:
+        value: ST5_V05inact_T.values.ML_mean_table
+        part: mean
+        kind: per sample
+      k:
+        value: ST5_kinact_T.values.ML_mean_table
+        part: mean
+        kind: per sample
+    aggregation: not stated
+    note: printed fit parameters (Table S5) are inputs; the curve (Fig. 2C) is unread, so no output. The printed slope factors are negative, which
+      in this stated form gives a curve rising with Vm
+  F2C_ss_inactivation.fit_T_EHT:
+    item: F2C_ss_inactivation
+    group: EHT
+    measure: steady-state inactivation curve of ICa,T (test potential −30 mV)
+    formula: h = 1/(1 + exp((Vm - Vh)/k))
+    anchor:
+      quote: A Boltzmann function was fitted to the normalized values
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: h
+        V: Vm
+        Vh: Vh
+        k: k
+    inputs:
+      Vm:
+        not_stated: true
+        kind: constant
+        note: conditioning potential (curve x)
+      Vh:
+        value: ST5_V05inact_T.values.EHT_mean_table
+        part: mean
+        kind: per sample
+      k:
+        value: ST5_kinact_T.values.EHT_mean_table
+        part: mean
+        kind: per sample
+    aggregation: not stated
+    note: printed fit parameters (Table S5) are inputs; the curve (Fig. 2C) is unread, so no output. The printed slope factors are negative, which
+      in this stated form gives a curve rising with Vm
+  F2C_ss_inactivation.fit_L_ML:
+    item: F2C_ss_inactivation
+    group: ML
+    measure: steady-state inactivation curve of ICa,L (test potential +10 mV)
+    formula: h = 1/(1 + exp((Vm - Vh)/k))
+    anchor:
+      quote: A Boltzmann function was fitted to the normalized values
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: h
+        V: Vm
+        Vh: Vh
+        k: k
+    inputs:
+      Vm:
+        not_stated: true
+        kind: constant
+        note: conditioning potential (curve x)
+      Vh:
+        value: ST5_V05inact_L.values.ML_mean_table
+        part: mean
+        kind: per sample
+      k:
+        value: ST5_kinact_L.values.ML_mean_table
+        part: mean
+        kind: per sample
+    aggregation: not stated
+    note: printed fit parameters (Table S5) are inputs; the curve (Fig. 2C) is unread, so no output. The printed slope factors are negative, which
+      in this stated form gives a curve rising with Vm
+  F2C_ss_inactivation.fit_L_EHT:
+    item: F2C_ss_inactivation
+    group: EHT
+    measure: steady-state inactivation curve of ICa,L (test potential +10 mV)
+    formula: h = 1/(1 + exp((Vm - Vh)/k))
+    anchor:
+      quote: A Boltzmann function was fitted to the normalized values
+      where: Methods, Patch-Clamp Experiments
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: h
+        V: Vm
+        Vh: Vh
+        k: k
+    inputs:
+      Vm:
+        not_stated: true
+        kind: constant
+        note: conditioning potential (curve x)
+      Vh:
+        value: ST5_V05inact_L.values.EHT_mean_table
+        part: mean
+        kind: per sample
+      k:
+        value: ST5_kinact_L.values.EHT_mean_table
+        part: mean
+        kind: per sample
+    aggregation: not stated
+    note: printed fit parameters (Table S5) are inputs; the curve (Fig. 2C) is unread, so no output. The printed slope factors are negative, which
+      in this stated form gives a curve rising with Vm
+  F4D_bayk_ML.pct_increase:
+    item: F4D_bayk_ML
+    measure: ICa,L density
+    formula: p = (x - x0)/x0
+    anchor:
+      quote: increased Ca2+ -currents in ML, EHT and adult atrial CM by 57.0, 29.9, and 91.1%, respectively
+      where: Results, Run-Down and Activation of ICa,L
+    library:
+      formula: relative_change
+      vars:
+        d: p
+        x: x
+        x0: x0
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+        note: ICa,L density with (−)-Bay K 8644, ML (Fig. 4D bars, unread)
+      x0:
+        not_stated: true
+        kind: per sample
+        note: basal ICa,L density, ML (Fig. 4D bars, unread)
+    output: F4D_bayk_ML.values.increase_pct_text
+    aggregation: not stated
+  F4D_bayk_EHT.pct_increase:
+    item: F4D_bayk_EHT
+    measure: ICa,L density
+    formula: p = (x - x0)/x0
+    anchor:
+      quote: increased Ca2+ -currents in ML, EHT and adult atrial CM by 57.0, 29.9, and 91.1%, respectively
+      where: Results, Run-Down and Activation of ICa,L
+    library:
+      formula: relative_change
+      vars:
+        d: p
+        x: x
+        x0: x0
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+        note: ICa,L density with (−)-Bay K 8644, EHT (Fig. 4D bars, unread)
+      x0:
+        not_stated: true
+        kind: per sample
+        note: basal ICa,L density, EHT (Fig. 4D bars, unread)
+    output: F4D_bayk_EHT.values.increase_pct_text
+    aggregation: not stated
+  F4D_bayk_atrial.pct_increase:
+    item: F4D_bayk_atrial
+    measure: ICa,L density
+    formula: p = (x - x0)/x0
+    anchor:
+      quote: increased Ca2+ -currents in ML, EHT and adult atrial CM by 57.0, 29.9, and 91.1%, respectively
+      where: Results, Run-Down and Activation of ICa,L
+    library:
+      formula: relative_change
+      vars:
+        d: p
+        x: x
+        x0: x0
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+        note: ICa,L density with (−)-Bay K 8644, atrial (Fig. 4D bars, unread)
+      x0:
+        not_stated: true
+        kind: per sample
+        note: basal ICa,L density, atrial (Fig. 4D bars, unread)
+    output: F4D_bayk_atrial.values.increase_pct_text
+    aggregation: not stated
+  F4D_delta_EHT_vs_ML.delta_ML:
+    item: F4D_delta_EHT_vs_ML
+    measure: increase in ICa,L density with (−)-Bay K 8644 (Δ)
+    formula: dI = x - x0
+    anchor:
+      quote: The effect size did not differ between ML and EHT when expressed as delta values
+      where: Results, Run-Down and Activation of ICa,L
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dI
+        x: x
+        x0: x0
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+        note: ICa,L density with (−)-Bay K 8644, ML (Fig. 4D, unread)
+      x0:
+        not_stated: true
+        kind: per sample
+        note: basal ICa,L density, ML (Fig. 4D, unread)
+    output: F4D_delta_EHT_vs_ML.values.ML_delta_text
+    aggregation: not stated
+  F4D_delta_EHT_vs_ML.delta_EHT:
+    item: F4D_delta_EHT_vs_ML
+    measure: increase in ICa,L density with (−)-Bay K 8644 (Δ)
+    formula: dI = x - x0
+    anchor:
+      quote: The effect size did not differ between ML and EHT when expressed as delta values
+      where: Results, Run-Down and Activation of ICa,L
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dI
+        x: x
+        x0: x0
+    inputs:
+      x:
+        not_stated: true
+        kind: per sample
+        note: ICa,L density with (−)-Bay K 8644, EHT (Fig. 4D, unread)
+      x0:
+        not_stated: true
+        kind: per sample
+        note: basal ICa,L density, EHT (Fig. 4D, unread)
+    output: F4D_delta_EHT_vs_ML.values.EHT_delta_text
+    aggregation: not stated
+  F8D_EHT_vs_ML.pct_of_bayk_ML:
+    item: F8D_EHT_vs_ML
+    group: ML
+    measure: 5-HT increase in ICa,L as % of (−)-Bay K 8644 response
+    formula: p = a/b
+    anchor:
+      quote: expressed as percentage of response to (−)-Bay K 8644 (calculated from Figure 5)
+      where: Fig. 8 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: p
+        a: a
+        b: b
+    inputs:
+      a:
+        item: F8C_delta
+        kind: per sample
+        note: 5-HT ΔICa,L for this group (Fig. 8C, unread)
+      b:
+        value: F4D_delta_EHT_vs_ML.values.ML_delta_text
+        kind: constant
+        note: Bay K Δ shown in Fig. 5, taken from Fig. 4; another set of cells
+    output: F8D_EHT_vs_ML.values.ML_text
+    aggregation: not stated
+  F8D_EHT_vs_ML.pct_of_bayk_EHT:
+    item: F8D_EHT_vs_ML
+    group: EHT
+    measure: 5-HT increase in ICa,L as % of (−)-Bay K 8644 response
+    formula: p = a/b
+    anchor:
+      quote: expressed as percentage of response to (−)-Bay K 8644 (calculated from Figure 5)
+      where: Fig. 8 legend
+    library:
+      formula: ratio_def
+      vars:
+        r: p
+        a: a
+        b: b
+    inputs:
+      a:
+        item: F8C_delta
+        kind: per sample
+        note: 5-HT ΔICa,L for this group (Fig. 8C, unread)
+      b:
+        value: F4D_delta_EHT_vs_ML.values.EHT_delta_text
+        kind: constant
+        note: Bay K Δ shown in Fig. 5, taken from Fig. 4; another set of cells
+    output: F8D_EHT_vs_ML.values.EHT_text
+    aggregation: not stated
+  F3_nif_reduction_discussion.reduction:
+    item: F3_nif_reduction_discussion
+    measure: reduction of total ICa by nifedipine
+    formula: s = (x0 - x)/x0
+    anchor:
+      quote: nifedipine reduced total ICa only by ∼80%
+      where: Discussion, Low-Voltage Activated ICa
+    library:
+      formula: relative_decrease
+      vars:
+        s: s
+        x: x
+        x0: x0
+    inputs:
+      x0:
+        not_stated: true
+        kind: per sample
+        note: basal ICa density in hiPSC-CM (Fig. 3E–F, unread; ML or EHT not named)
+      x:
+        not_stated: true
+        kind: per sample
+        note: ICa density with 10 µM nifedipine (Fig. 3E–F, unread)
+    output: F3_nif_reduction_discussion.values.reduction_discussion
+    aggregation: not stated
+  F7_vs_atrial_lit.ratio:
+    item: F7_vs_atrial_lit
+    measure: −logEC50 of Rp-8-Br-cAMPS inhibition
+    formula: not stated
+    anchor:
+      quote: −logEC50 values were 20 times lower in EHT
+      where: Results, CAMP-Dependency
+    no_formula: a 'times lower' comparison of −logEC50 values whose formula is not stated; the adult atrial value is only by reference (Christ
+      et al., 2014)
+    inputs:
+      pEHT:
+        value: F7_CRC_NE.values.logEC50_text
+        kind: constant
+      patrial:
+        by_reference:
+          citation: Christ2014
+          anchor:
+            quote: Compared to previous data from human adult atrial CM (Christ et al., 2014)
+            where: Results, CAMP-Dependency
+        kind: constant
+    output: F7_vs_atrial_lit.values.ratio_text
+assumptions:
+  F2B_activation.fit_ML:
+    model: double_boltzmann_activation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: could be described by a bi-exponential Boltzmann equation
+      steady state at each voltage:
+        reported: not stated
+  F2B_activation.fit_EHT:
+    model: double_boltzmann_activation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: could be described by a bi-exponential Boltzmann equation
+      steady state at each voltage:
+        reported: not stated
+  F2C_ss_inactivation.fit_T_ML:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the normalized values
+      steady state at each voltage:
+        reported:
+          protocol: Steady-state inactivation curves for ICa were obtained by plotting the normalized current amplitude
+  F2C_ss_inactivation.fit_T_EHT:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the normalized values
+      steady state at each voltage:
+        reported:
+          protocol: Steady-state inactivation curves for ICa were obtained by plotting the normalized current amplitude
+  F2C_ss_inactivation.fit_L_ML:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the normalized values
+      steady state at each voltage:
+        reported:
+          protocol: Steady-state inactivation curves for ICa were obtained by plotting the normalized current amplitude
+  F2C_ss_inactivation.fit_L_EHT:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the normalized values
+      steady state at each voltage:
+        reported:
+          protocol: Steady-state inactivation curves for ICa were obtained by plotting the normalized current amplitude
+bounds:
+- item: F1_ICa_present_ML
+  value: F1_ICa_present_ML.values.pct_abstract
+  formula: fraction_bounds
+- item: F1_noICa_ML
+  value: F1_noICa_ML.values.pct_undetectable_discussion
+  formula: fraction_bounds
+- item: ST5_ampT
+  value: ST5_ampT.values.ML_mean_table
+  formula: fraction_bounds
+- item: ST5_ampT
+  value: ST5_ampT.values.EHT_mean_table
+  formula: fraction_bounds
+proposals:
+- formula: double_boltzmann_activation
+  kind: derived
+  statement: A normalised activation curve made of two independent channel populations, each with Boltzmann activation, is the amplitude-weighted
+    sum of two Boltzmann functions, Y = A/(1 + exp((VhA - V)/kA)) + B/(1 + exp((VhB - V)/kB)).
+  equations:
+  - Y = A/(1 + exp((VhA - V)/kA)) + B/(1 + exp((VhB - V)/kB))
+  variables:
+    Y: dimensionless
+    A: dimensionless
+    B: dimensionless
+    mA: dimensionless
+    mB: dimensionless
+    V: voltage
+    VhA: voltage
+    VhB: voltage
+    kA: voltage
+    kB: voltage
+  assumes:
+  - Y = A*mA + B*mB
+  uses:
+  - formula: boltzmann_activation
+    subs:
+      m: mA
+      V: V
+      Vh: VhA
+      k: kA
+  - formula: boltzmann_activation
+    subs:
+      m: mB
+      V: V
+      Vh: VhB
+      k: kB
+  does_not_apply: a single channel population (one Boltzmann), components that are not additive, or a product of activation and inactivation
+  tests:
+  - given:
+      A: 0.2
+      B: 0.8
+      V: -30.0
+      VhA: -30.0
+      kA: 6.0
+      VhB: 0.0
+      kB: 6.0
+    expect:
+      Y: 0.10535428073942789
+  - given:
+      A: 0.12
+      B: 0.88
+      V: -10.0
+      VhA: -33.0
+      kA: 5.0
+      VhB: -5.0
+      kB: 5.0
+    expect:
+      Y: 0.3554742345815672
+  - given:
+      A: 0.12
+      B: 0.88
+      V: -10.0
+      VhA: -33.0
+      kA: 5.0
+      VhB: -5.0
+      kB: 5.0
+    does_not_apply: 'one Boltzmann of amplitude A + B at VhA: 0.990, not 0.355'
+- formula: ratio_to_difference
+  kind: derived
+  statement: A quantity divided by the difference of two others, r = a/(x - x0) (e.g. a chord conductance, current over driving force), is a ratio
+    whose denominator is a difference from a reference.
+  equations:
+  - r = a/(x - x0)
+  variables:
+    r: D/D2
+    a: D
+    x: D2
+    x0: D2
+    dx: D2
+  uses:
+  - formula: ratio_def
+    subs:
+      r: r
+      a: a
+      b: dx
+  - formula: difference_from_reference
+    subs:
+      d: dx
+      x: x
+      x0: x0
+  does_not_apply: a ratio to x itself (reference taken as zero), or a slope conductance dI/dV
+  tests:
+  - given:
+      a: 5.0
+      x: 10.0
+      x0: -40.0
+    expect:
+      r: 0.1
+  - given:
+      a: 3.0
+      x: 2.0
+      x0: -2.0
+    expect:
+      r: 0.75
+  - given:
+      a: 5.0
+      x: 10.0
+      x0: -40.0
+    does_not_apply: 'reference taken as zero: 0.5, not 0.1'

@@ -1,0 +1,42 @@
+# Written by code from changes.yaml (version 65); never edited.
+formula: quinones_ejection_fraction
+kind: model
+statement: 'Quinones method: with fd = (dd^2 - ds^2)/dd^2 the fractional shortening of the squared minor-axis dimension and
+  l the fractional long-axis (apical) shortening, the ejection fraction is EF = fd + (1 - fd)*l.'
+equations:
+- EF = fd + (1 - fd)*l
+- fd = (dd**2 - ds**2)/dd**2
+variables:
+  EF: dimensionless
+  fd: dimensionless
+  l: dimensionless
+  dd: length
+  ds: length
+assumes:
+- left-ventricular volume change represented by the squared minor-axis dimension plus a long-axis (apical) shortening
+- the minor-axis dimension represents the whole ventricle (no regional wall-motion abnormality at the base)
+does_not_apply: the cube or Teichholz volume methods, or volumes from Simpson's biplane method
+tests:
+- given:
+    dd: 4.0
+    ds: 3.0
+    l: 0.15
+  expect:
+    fd: 0.4375
+    EF: 0.521875
+- given:
+    dd: 4.0
+    ds: 3.0
+    l: 0.0
+  expect:
+    fd: 0.4375
+    EF: 0.4375
+- given:
+    dd: 4.0
+    ds: 3.0
+    l: 0.0
+  does_not_apply: cube method 1 - 27/64 = 0.578, not 0.4375
+cites:
+  text: Quinones MA, Waggoner AD, Reduto LA, et al. (1981). A new, simplified and accurate method for determining ejection
+    fraction with two-dimensional echocardiography. Circulation 64:744-753
+  url: https://doi.org/10.1161/01.CIR.64.4.744

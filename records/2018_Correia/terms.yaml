@@ -1,0 +1,1311 @@
+record: 2018_Correia
+vocabulary_version: 130
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: preparation:collected_medium
+    text: cell culture supernatants
+    anchor: in cell culture supernatants were measured using YSI 7100 Multiparameter Bioanalytical System
+- add_synonym:
+    id: CL:0002248
+    text: hiPSC
+    anchor: day 0 (hiPSC); day 1 (mesoderm); day 3 (cardiac mesoderm); day 6 (cardiac progenitors); day 15 (hiPSC-CMs)
+- add_synonym:
+    id: CL:0002664
+    text: cardiac progenitors
+    anchor: day 0 (hiPSC); day 1 (mesoderm); day 3 (cardiac mesoderm); day 6 (cardiac progenitors); day 15 (hiPSC-CMs)
+- add_synonym:
+    id: platform:cell_aggregate
+    text: 3D aggregate
+    anchor: in both 2D monolayer and 3D aggregate culture formats
+- add_synonym:
+    id: preparation:dissociated_cells
+    text: dissociated to single cells
+    anchor: 2D monolayers and 3D aggregates were dissociated to single cells
+- adopt:
+    field: cell_line
+    id: CVCL_9S59
+    label: UKKi006-A
+    lookup: 'livinglit lookup cellosaurus ''UKKi006-A'': exact label match'
+- add_synonym:
+    id: CVCL_A8JS
+    text: H3-NKX2-5(eGFP/w)
+    anchor: derived from H3-NKX2-5(eGFP/w) HESC line
+- add_synonym:
+    id: transgene:nkx2_5_egfp_knock_in
+    text: NKX2-5(eGFP/w)
+    anchor: H3 reporter line NKX2-5(eGFP/w) (Elliott et al., 2011)
+- add_qualifier:
+    id: measurement_medium:culture_medium
+    name: tracer
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:specific_metabolite_rate
+    label: cell-specific metabolite exchange rate
+    parent: measure:net_metabolite_exchange
+    dimension: amount_rate
+    definition: Amount of a stated metabolite (qualifier metabolite) taken up from or released into the medium per cell and per unit time, computed
+      from medium concentrations and viable cell counts.
+    scope: A per-cell rate of exchange with the medium, its sense (net signed, consumption or production) in qualifier sense; a net amount over
+      a culture interval stays on the parent, and intracellular reaction rates are intracellular metabolic flux.
+    qualifiers:
+      sense:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:metabolic_flux
+    label: intracellular metabolic flux
+    dimension: amount_rate
+    definition: Rate of a stated reaction or pathway (qualifier reaction) of the metabolic network, estimated by fitting isotope labelling and
+      exchange data to a network model.
+    scope: A model-estimated reaction rate; not a measured exchange with the medium (net release or uptake of a metabolite), not a substrate contribution
+      to a labelled pool or an isotopologue fraction, and not ATP production computed from fluxes.
+    qualifiers:
+      reaction:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:aggregate_diameter
+    label: cell aggregate diameter
+    dimension: length
+    synonyms:
+    - text: aggregate size
+      anchor: Aggregate size of hiPSC-CMs at days 15 and 35
+    definition: Diameter of scaffold-free aggregates of many cells cultured in suspension.
+    scope: Size of a multicellular aggregate or spheroid; not an embryoid body during differentiation (embryoid body diameter), not a cluster
+      of a few cells (cell cluster diameter) and not a single cell (cell diameter).
+- add_term:
+    field: measure
+    id: measure:activation_z_score
+    label: predicted activation z-score
+    parent: measure:pathway_regulation
+    dimension: dimensionless
+    definition: Signed z-score predicting activation (positive) or inhibition (negative) of a pathway, biological function or upstream regulator
+      from the directions of change of its target genes.
+    scope: A numeric activation prediction, the kind of entity in qualifier analysis and a named regulator in qualifier regulator; a categorical
+      up or down call of a pathway stays on pathway regulation.
+    qualifiers:
+      analysis:
+        dimension: text
+      regulator:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:cell_population_area
+    label: area occupied by a cell population
+    dimension: area
+    definition: Area of a culture covered by cells of a stated population (qualifier population), such as niches of fibroblast-like cells.
+    scope: Area covered by a population within a culture; not the area of single cells (cell area), not a fraction of a tissue section (tissue
+      area fraction) and not a stained area ratio.
+    qualifiers:
+      population:
+        dimension: text
+- standing_key:
+    measure: measure:specific_metabolite_rate
+    value:
+      must_match:
+      - platform@1
+      - cm_medium
+      - measure.metabolite
+      - measure.sense
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.metabolite
+      - measure.sense
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:metabolic_flux
+    value:
+      must_match:
+      - platform@1
+      - cm_medium
+      - measure.reaction
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.reaction
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:aggregate_diameter
+    value:
+      must_match:
+      - platform@1
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+      - day_of_measurement
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:activation_z_score
+    value:
+      must_match:
+      - platform@1
+      - contrast
+      - measure.analysis
+      - measure.regulator
+      - measure.pathway
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.analysis
+      - measure.regulator
+      - measure.pathway
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:cell_population_area
+    value:
+      must_match:
+      - platform@1
+      - measure.population
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.population
+      may_vary:
+      - cell_line
+      - day_of_measurement
+mappings:
+- field: supplements
+  stated: B27 without insulin
+  terms:
+  - supplements:b27
+  qualifiers:
+    insulin: without insulin
+- field: supplements
+  stated: B27 (with insulin)
+  terms:
+  - supplements:b27
+  qualifiers:
+    insulin: with insulin
+- field: cell_types
+  stated: immature hiPSC-CMs
+  terms:
+  - CL:0000746
+  note: an other-study group (Gherghiceanu et al., 2011); 'immature' is the cited study's description, kept here, not a term
+- field: cell_types
+  stated: cardiac mesoderm
+  terms:
+  - CL:0000222
+  no_ontology_term: cardiac mesoderm cell (CL has mesodermal cell and lateral mesodermal cell, none for cardiac mesoderm)
+  note: day-3 population named by stage; mapped to the nearest broader CL class
+- field: preparation
+  stated: plated aggregates
+  terms:
+  - preparation:intact_tissue
+  qualifiers:
+    mounting: aggregates plated on Matrigel-coated PDMS substrates
+  note: whole aggregates plated for video and voltage-dye recordings, not dissociated
+- field: measurement_medium
+  stated: glucose depleted RPMI medium
+  terms:
+  - measurement_medium:culture_medium
+  qualifiers:
+    medium: glucose depleted RPMI
+  note: labelling culture medium of the 13C-MFA experiments; the tracer is the record qualifier tracer
+- field: hipsc_medium
+  stated: DMEM/F12 + KnockOut serum replacement
+  terms:
+  - hipsc_medium:ksr_medium
+  note: 20% (v/v) KnockOut serum replacement in DMEM/F12, for the H3 hESC line
+- field: measure
+  stated: OCT4-positive cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: OCT4
+- field: measure
+  stated: T-positive cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: T
+- field: measure
+  stated: KDR-positive cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: KDR
+- field: measure
+  stated: cTnT-positive cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: cTnT
+- field: measure
+  stated: SIRPA-positive cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: SIRPA
+- field: measure
+  stated: VCAM-1-positive cells
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: VCAM-1
+- field: measure
+  stated: cells positive for CM markers
+  terms:
+  - measure:marker_positive_cells
+  qualifiers:
+    marker: CM markers
+  note: the paper pools the CM markers of Fig. S2 in one statement (more than 70%); that sentence names no marker
+- field: measure
+  stated: MYH7 relative gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH7
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt against GAPDH and RPLP0; the calibrator sample is not stated, so normalised_to is left out
+- field: measure
+  stated: MYH6 relative gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH6
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt against GAPDH and RPLP0; the calibrator sample is not stated, so normalised_to is left out
+- field: measure
+  stated: ATP2A relative gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: ATP2A
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt against GAPDH and RPLP0; the calibrator sample is not stated, so normalised_to is left out
+- field: measure
+  stated: CACNA1C relative gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CACNA1C
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt against GAPDH and RPLP0; the calibrator sample is not stated, so normalised_to is left out
+- field: measure
+  stated: KCND3 relative gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KCND3
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt against GAPDH and RPLP0; the calibrator sample is not stated, so normalised_to is left out
+- field: measure
+  stated: SCN5A relative gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SCN5A
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt against GAPDH and RPLP0; the calibrator sample is not stated, so normalised_to is left out
+- field: measure
+  stated: MYL7 relative gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL7
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt against GAPDH and RPLP0; the calibrator sample is not stated, so normalised_to is left out
+- field: measure
+  stated: MYL2 relative gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYL2
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt against GAPDH and RPLP0; the calibrator sample is not stated, so normalised_to is left out
+- field: measure
+  stated: HCN4 relative gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: HCN4
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt against GAPDH and RPLP0; the calibrator sample is not stated, so normalised_to is left out
+- field: measure
+  stated: GATA4 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: GATA4
+    expressed_as: fold
+  note: qRT-PCR 2-ΔΔCt; calibrator not stated
+- field: measure
+  stated: VCAM-1 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: VCAM-1
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D
+- field: measure
+  stated: NPPB gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: NPPB
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D
+- field: measure
+  stated: UCP2 gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: UCP2
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D
+- field: measure
+  stated: MLYCD gene expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MLYCD
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D
+- field: measure
+  stated: CM specification and maturation genes (MYL2, MYOZ2, TCAP, MYL3, MYOM2, MYLK3, MYH7B, TNNI3)
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: CM specification and maturation genes (MYL2, MYOZ2, TCAP, MYL3, MYOM2, MYLK3, MYH7B, TNNI3)
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: atrial-like CM markers (NPPA, SLN)
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: atrial-like CM markers (NPPA, SLN)
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: ventricular-like CM markers (MLC2V, IRX4)
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: ventricular-like CM markers (MLC2V, IRX4)
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: marker genes of mesoderm, cardiac mesoderm, smooth muscle cells and fibroblasts
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: marker genes of mesoderm, cardiac mesoderm, smooth muscle cells and fibroblasts
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: ECM protein, TIMP1 and integrin genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: ECM protein, TIMP1 and integrin genes
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: glycolytic genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: glycolytic genes
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: OXPHOS and mitochondrial ribosomal protein genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: OXPHOS and mitochondrial ribosomal protein genes
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: ROS defense, energy sensing and mitochondria biogenesis genes
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: ROS defense, energy sensing and mitochondria biogenesis genes
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: lipid biosynthesis genes (SLC25A1, SREBF1, FASN, ACACA)
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: lipid biosynthesis genes (SLC25A1, SREBF1, FASN, ACACA)
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: fatty acid oxidation genes (CD36, CPT1B)
+  terms:
+  - measure:gene_set_expression
+  qualifiers:
+    gene_set: fatty acid oxidation genes (CD36, CPT1B)
+    expressed_as: fold
+    normalised_to: hiPSC-CM-2D
+  note: microarray heat map of fold change 3D vs 2D; the gene set is as the paper groups it
+- field: measure
+  stated: Glc specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Glc
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Lac specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Lac
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Gln specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Gln
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Glu specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Glu
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Ala specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Ala
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Gly specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Gly
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Cys specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Cys
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Arg specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Arg
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Ser specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Ser
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Leu specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Leu
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Ile specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Ile
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Pro specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Pro
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Tyr specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Tyr
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Asp specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Asp
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: His specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: His
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Asn specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Asn
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Phe specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Phe
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Met specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Met
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Lys specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Lys
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: Val specific rate (qMET)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: Val
+    sense: 'net: production and consumption on one signed scale'
+  note: Fig. 2a heat map of production (red) and consumption (blue)
+- field: measure
+  stated: glucose consumption rate (qGlc)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: glucose
+    sense: consumption
+- field: measure
+  stated: lactate production rate (qLac)
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: lactate
+    sense: production
+- field: measure
+  stated: sum of specific consumption rates of essential amino acids
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: essential amino acids (sum)
+    sense: consumption
+- field: measure
+  stated: sum of specific consumption rates of non-essential amino acids
+  terms:
+  - measure:specific_metabolite_rate
+  qualifiers:
+    metabolite: non-essential amino acids (sum)
+    sense: consumption
+- field: measure
+  stated: qLac/qGlc ratio
+  terms:
+  - measure:lactate_glucose_yield
+  note: ratio of the specific lactate production and glucose consumption rates
+- field: measure
+  stated: cell viability (FDA/PI staining)
+  terms:
+  - measure:cell_viability
+  note: FDA/PI is the method, kept out of the measure
+- field: measure
+  stated: average shortening velocity
+  terms:
+  - measure:contractile_velocity
+  qualifiers:
+    statistic: average
+- field: measure
+  stated: average relengthening velocity
+  terms:
+  - measure:relaxation_velocity
+  qualifiers:
+    statistic: average
+- field: measure
+  stated: action potential duration at 50% repolarization (APD50)
+  terms:
+  - measure:action_potential_duration
+  qualifiers:
+    level: APD50
+- field: measure
+  stated: action potential duration at 90% repolarization (APD90)
+  terms:
+  - measure:action_potential_duration
+  qualifiers:
+    level: APD90
+- field: measure
+  stated: action potential upstroke velocity (Vmax)
+  terms:
+  - measure:upstroke_velocity
+- field: measure
+  stated: KEGG pathway enrichment in down-regulated genes
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: KEGG pathway
+    gene_set: genes down-regulated in hiPSC-CM-3D vs hiPSC-CM-2D
+- field: measure
+  stated: IPA canonical pathway activation z-score
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: canonical pathway
+- field: measure
+  stated: IPA biological function activation z-score
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: biological function
+- field: measure
+  stated: 'IPA upstream regulator activation z-score: insulin'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: insulin
+- field: measure
+  stated: 'IPA upstream regulator activation z-score: PI3K'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: PI3K
+- field: measure
+  stated: 'IPA upstream regulator activation z-score: AKT1'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: AKT1
+- field: measure
+  stated: 'IPA upstream regulator activation z-score: MTOR'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: MTOR
+- field: measure
+  stated: 'IPA upstream regulator activation z-score: HIF1A'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: HIF1A
+- field: measure
+  stated: 'IPA upstream regulator activation z-score: let-7'
+  terms:
+  - measure:activation_z_score
+  qualifiers:
+    analysis: upstream regulator
+    regulator: let-7
+- field: measure
+  stated: glycolysis flux
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: glycolysis
+- field: measure
+  stated: pyruvate shuttle to the mitochondria flux
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: pyruvate shuttle to the mitochondria
+- field: measure
+  stated: TCA cycle flux
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: TCA cycle
+- field: measure
+  stated: lipid biosynthesis flux
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: lipid biosynthesis
+- field: measure
+  stated: glucose uptake flux
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: glucose uptake
+- field: measure
+  stated: lactate production flux
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: lactate production
+- field: measure
+  stated: pentose phosphate pathway flux
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: pentose phosphate pathway
+- field: measure
+  stated: oxidative decarboxylation of pyruvate to acetyl-CoA flux
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: oxidative decarboxylation of pyruvate to acetyl-CoA
+- field: measure
+  stated: anaplerotic fluxes (malic enzyme, pyruvate carboxylation, amino acid catabolism)
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: anaplerotic reactions (malic enzyme, pyruvate carboxylation, amino acid catabolism)
+- field: measure
+  stated: flux G6P <-> F6P
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: G6P <-> F6P
+- field: measure
+  stated: flux F6P -> FBP
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: F6P -> FBP
+- field: measure
+  stated: flux FBP <-> DHAP + GAP
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: FBP <-> DHAP + GAP
+- field: measure
+  stated: flux DHAP <-> GAP
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: DHAP <-> GAP
+- field: measure
+  stated: flux GAP <-> 3PG
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: GAP <-> 3PG
+- field: measure
+  stated: flux 3PG <-> PEP
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: 3PG <-> PEP
+- field: measure
+  stated: flux PEP -> Pyr.c
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: PEP -> Pyr.c
+- field: measure
+  stated: flux Pyr.c <-> Pyr.m
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Pyr.c <-> Pyr.m
+- field: measure
+  stated: flux G6P -> P5P + CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: G6P -> P5P + CO2
+- field: measure
+  stated: flux P5P + P5P <-> GAP + S7P
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: P5P + P5P <-> GAP + S7P
+- field: measure
+  stated: flux S7P + GAP <-> E4P + F6P
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: S7P + GAP <-> E4P + F6P
+- field: measure
+  stated: flux E4P + P5P <-> GAP + F6P
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: E4P + P5P <-> GAP + F6P
+- field: measure
+  stated: flux Pyr.c <-> Lac
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Pyr.c <-> Lac
+- field: measure
+  stated: flux Pyr.c <-> Ala
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Pyr.c <-> Ala
+- field: measure
+  stated: flux Pyr.m -> AcCoA.m + CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Pyr.m -> AcCoA.m + CO2
+- field: measure
+  stated: flux OAA.m + AcCoA.m -> Cit.m
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: OAA.m + AcCoA.m -> Cit.m
+- field: measure
+  stated: flux Cit.m <-> AKG + CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Cit.m <-> AKG + CO2
+- field: measure
+  stated: flux AKG -> SucCoA + CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: AKG -> SucCoA + CO2
+- field: measure
+  stated: flux SucCoA <-> Suc
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: SucCoA <-> Suc
+- field: measure
+  stated: flux Suc <-> Fum.m
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Suc <-> Fum.m
+- field: measure
+  stated: flux Fum.m <-> Mal.m
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Fum.m <-> Mal.m
+- field: measure
+  stated: flux Mal.m <-> OAA.m
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Mal.m <-> OAA.m
+- field: measure
+  stated: flux Mal.c -> Pyr.c + CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Mal.c -> Pyr.c + CO2
+- field: measure
+  stated: flux Pyr.m + CO2 -> OAA.m
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Pyr.m + CO2 -> OAA.m
+- field: measure
+  stated: flux Gln <-> Glu
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Gln <-> Glu
+- field: measure
+  stated: flux AKG <-> Glu
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: AKG <-> Glu
+- field: measure
+  stated: flux Asn <-> Asp
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Asn <-> Asp
+- field: measure
+  stated: flux 3PG -> Ser
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: 3PG -> Ser
+- field: measure
+  stated: flux Ser -> Pyr.c
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Ser -> Pyr.c
+- field: measure
+  stated: flux Ser <-> Gly + C1
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Ser <-> Gly + C1
+- field: measure
+  stated: flux Glu <-> Pro
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Glu <-> Pro
+- field: measure
+  stated: flux Val + CO2 -> Suc + CO2 + CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Val + CO2 -> Suc + CO2 + CO2
+- field: measure
+  stated: flux Ile + CO2 -> Suc + AcCoA.m + CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Ile + CO2 -> Suc + AcCoA.m + CO2
+- field: measure
+  stated: flux Leu + CO2 -> AcCoA.m + AcCoA.m + AcCoA.m + CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Leu + CO2 -> AcCoA.m + AcCoA.m + AcCoA.m + CO2
+- field: measure
+  stated: flux Thr -> AcCoA.m + Gly
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Thr -> AcCoA.m + Gly
+- field: measure
+  stated: flux Phe -> Tyr
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Phe -> Tyr
+- field: measure
+  stated: flux Tyr -> Fum.m + AcCoA.m + AcCoA.m + CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Tyr -> Fum.m + AcCoA.m + AcCoA.m + CO2
+- field: measure
+  stated: flux Met + Ser + CO2 -> Suc + Cys.snk + CO2 + C1
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Met + Ser + CO2 -> Suc + Cys.snk + CO2 + C1
+- field: measure
+  stated: flux Lys -> CO2 + CO2 + AcCoA.m + AcCoA.m
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Lys -> CO2 + CO2 + AcCoA.m + AcCoA.m
+- field: measure
+  stated: flux His -> Glu + C1
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: His -> Glu + C1
+- field: measure
+  stated: flux Arg -> Glu + Urea.snk
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Arg -> Glu + Urea.snk
+- field: measure
+  stated: flux Glu + CO2 -> Arg
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Glu + CO2 -> Arg
+- field: measure
+  stated: flux Glc.ext -> G6P
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Glc.ext -> G6P
+- field: measure
+  stated: flux Lac.ext <-> Lac
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Lac.ext <-> Lac
+- field: measure
+  stated: flux Ala.ext <-> Ala
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Ala.ext <-> Ala
+- field: measure
+  stated: flux Gln.ext -> Gln
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Gln.ext -> Gln
+- field: measure
+  stated: flux Glu.ext <-> Glu
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Glu.ext <-> Glu
+- field: measure
+  stated: flux Ser.ext <-> Ser
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Ser.ext <-> Ser
+- field: measure
+  stated: flux Gly.ext <-> Gly
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Gly.ext <-> Gly
+- field: measure
+  stated: flux Pro.ext <-> Pro
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Pro.ext <-> Pro
+- field: measure
+  stated: flux Val.ext -> Val
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Val.ext -> Val
+- field: measure
+  stated: flux Ile.ext -> Ile
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Ile.ext -> Ile
+- field: measure
+  stated: flux Leu.ext -> Leu
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Leu.ext -> Leu
+- field: measure
+  stated: flux Thr.ext -> Thr
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Thr.ext -> Thr
+- field: measure
+  stated: flux Phe.ext -> Phe
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Phe.ext -> Phe
+- field: measure
+  stated: flux Tyr.ext -> Tyr
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Tyr.ext -> Tyr
+- field: measure
+  stated: flux Met.ext -> Met
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Met.ext -> Met
+- field: measure
+  stated: flux Lys.ext -> Lys
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Lys.ext -> Lys
+- field: measure
+  stated: flux His.ext -> His
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: His.ext -> His
+- field: measure
+  stated: flux Arg.ext <-> Arg
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Arg.ext <-> Arg
+- field: measure
+  stated: flux Asp <-> OAA.c
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Asp <-> OAA.c
+- field: measure
+  stated: flux Cit.c -> OAA.c + AcCoA.c
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Cit.c -> OAA.c + AcCoA.c
+- field: measure
+  stated: flux CO2.ext <-> CO2
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: CO2.ext <-> CO2
+- field: measure
+  stated: flux AcCoA.c -> FA.ext
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: AcCoA.c -> FA.ext
+- field: measure
+  stated: flux Mal.m <-> Mal.c
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Mal.m <-> Mal.c
+- field: measure
+  stated: flux Mal.c <-> Fum.c
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Mal.c <-> Fum.c
+- field: measure
+  stated: flux OAA.c <-> Mal.c
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: OAA.c <-> Mal.c
+- field: measure
+  stated: flux Asp.ext <-> Asp
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Asp.ext <-> Asp
+- field: measure
+  stated: flux Cit.c <-> Cit.m
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Cit.c <-> Cit.m
+- field: measure
+  stated: flux Asn.ext -> Asn
+  terms:
+  - measure:metabolic_flux
+  qualifiers:
+    reaction: Asn.ext -> Asn
+- field: measure
+  stated: total ATP production
+  terms:
+  - measure:atp_production
+  qualifiers:
+    pathway: total (anaerobic glycolysis and glucose oxidation)
+- field: measure
+  stated: fraction of ATP produced from glucose oxidation
+  terms:
+  - measure:atp_production_share
+  qualifiers:
+    pathway: glucose oxidation
+- field: measure
+  stated: fraction of ATP produced from anaerobic glycolysis
+  terms:
+  - measure:atp_production_share
+  qualifiers:
+    pathway: anaerobic glycolysis
+- field: measure
+  stated: fold change in oxygen consumption rate (OCR)
+  terms:
+  - measure:oxygen_consumption_rate
+  qualifiers:
+    expressed_as: fold
+  note: the reference of the fold change is not stated in the Fig. 7d legend, so normalised_to is left out
+- field: measure
+  stated: proteins identified by proteome analysis
+  terms:
+  - measure:identified_protein_count
+  note: Venn diagram of proteins identified at days 0, 6 and 15
+- field: measure
+  stated: IPA biological function enrichment of identified proteins
+  terms:
+  - measure:enrichment_p_value
+  qualifiers:
+    annotation: IPA biological function
+    gene_set: proteins identified at day 6
+- field: measure
+  stated: gene expression profile similarity (scatter plot)
+  terms:
+  - measure:transcriptional_similarity
+  qualifiers:
+    reference: hiPSC-CM-2D
+- field: measure
+  stated: area of fibroblast-like cell niches
+  terms:
+  - measure:cell_population_area
+  qualifiers:
+    population: fibroblast-like cells
+- field: measure
+  stated: spontaneously contracting aggregates
+  terms:
+  - measure:beating_construct_fraction
+  qualifiers:
+    mode: spontaneous

@@ -1,0 +1,42 @@
+# Written by code from changes.yaml (version 50); never edited.
+formula: boltzmann_activation
+kind: model
+statement: The steady-state open (activation) probability of a two-state voltage-gated channel follows a Boltzmann function
+  of membrane potential, m = 1/(1 + exp((Vh - V)/k)), with half-maximal voltage Vh and slope factor k.
+equations:
+- m = 1/(1 + exp((Vh - V)/k))
+variables:
+  m: dimensionless
+  V: voltage
+  Vh: voltage
+  k: voltage
+assumes:
+- single Boltzmann (two-state) voltage dependence
+- steady state at each voltage
+does_not_apply: gating with more than one voltage-dependent transition (a double Boltzmann or Hodgkin-Huxley m^3 form), or
+  values read before gating reaches steady state
+tests:
+- given:
+    V: -30.0
+    Vh: -30.0
+    k: 6.0
+  expect:
+    m: 0.5
+- given:
+    V: -20.0
+    Vh: -35.0
+    k: 6.0
+  expect:
+    m: 0.924141819978757
+- given:
+    V: -20.0
+    Vh: -35.0
+    k: 6.0
+  does_not_apply: 'Hodgkin-Huxley m^3 with the same m: 0.789, not 0.924'
+cites:
+  text: Hille B. Ion Channels of Excitable Membranes, 3rd ed. (Sinauer, 2001), ch. 2 (Boltzmann distribution of a two-state
+    gate); the form used here is stated in this paper's Supplementary Methods
+  anchor:
+    quote: G/Gmax=1/(1+exp((V0.5act−Vm)/kact))
+    where: Supplementary Methods, Patch clamp
+    file: 41598_2017_5600_MOESM1_ESM.pdf

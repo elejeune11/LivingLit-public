@@ -1,0 +1,142 @@
+record: 2020_Wei
+vocabulary_version: 282
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- adopt:
+    field: cell_line
+    id: CVCL_5I44
+    label: NaV 1.3 KIR 2.1
+    lookup: "cellosaurus 'Spiking HEK' -> CVCL_5I44 'NaV 1.3 KIR 2.1' (synonym 'Spiking HEK cells'), the HEK293 line engineered to express NaV1.3 and Kir2.1; checked with check-id (release 57.0, not obsolete)"
+    synonyms:
+    - text: Spiking HEK
+      anchor: A genetically-engineered excitable HEK cell line (“Spiking” HEK20), capable of generating action potentials
+- add_synonym:
+    id: preparation:live_cells
+    text: confluent monolayers
+    anchor: cells were plated to form confluent monolayers in an incubator at 37°C, 5% CO2.
+- add_synonym:
+    id: cm_medium:dmem_f12
+    text: DMEM/Ham's F-12
+    anchor: These cells were grown in DMEM/ Ham’s F-12 cell culture medium
+- add_synonym:
+    id: measurement_medium:dye_solution
+    text: artificial food dye solution
+    anchor: Then an artificial food dye solution was introduced and used to determine the flow
+- add_synonym:
+    id: measurement_medium:culture_medium
+    text: cell culture medium
+    anchor: performed directly in cell culture medium using the optogenetic
+- add_synonym:
+    id: measure:calcium_transient_trace
+    text: intracellular calcium transient
+    anchor: responses to 0.8Hz pacing shown in Fig. 4d. Intracellular calcium transients were measured using Rhod-4
+- add_synonym:
+    id: measure:calcium_transient_amplitude
+    text: calcium peak height
+    anchor: 'quantified, namely: transient maximum rise rate, calcium peak height, calcium transient duration (CTD90)'
+- add_term:
+    field: transgene
+    id: transgene:r_geco1_2
+    label: R-GECO1.2
+    parent: transgene:r_geco1
+    definition: The red-fluorescent genetically encoded calcium indicator R-GECO1.2, a variant derived from R-GECO1.
+    scope: The R-GECO1.2 variant; plain R-GECO1 stays on the parent, and the green GCaMP indicators are their own terms.
+    synonyms:
+    - text: R-GECO1.2
+      anchor: CMV-R-GECO1.2-mCherry (Addgene, Watertown, MA, courtesy of Robert Campbell)
+mappings:
+- field: platform
+  stated: 96-well plate + HT-μUPS perfusion
+  terms: [platform:culture_2d]
+  split:
+  - words: HT-μUPS perfusion
+    field: mechanical_load
+  note: >-
+    The plate is the platform (2D culture in glass-bottom 96-well plates). Continuous medium flow from the
+    perfusion cover is a culture condition, which the vocabulary puts in mechanical_load (scope of
+    platform:chip_chamber_culture and mechanical_load:fluid_shear_stress), not a platform; mechanical_load is
+    'not stated' in these units, so this is a split request, not a contradiction. Until the re-read the
+    perfused vs non-perfused contrast is invisible to code (both arms are 2D culture).
+- field: cm_medium
+  stated: CDI cell culture medium
+  terms: [cm_medium:supplier_maintenance_medium]
+  qualifiers:
+    supplier: CDI
+  note: The paper says the iCell2 cells were grown in the supplier's (CDI) medium per the manufacturer's instructions,
+    without naming the product (plating or maintenance).
+- field: transgene
+  stated: Ad-CMV-hChR2(H134R)-EYFP
+  terms: [transgene:chr2]
+  qualifiers:
+    variant: H134R
+    vector: adenovirus
+    promoter: CMV
+  note: EYFP-tagged ChR2(H134R) in an adenoviral vector; the MOI (50) is on the value.
+- field: transgene
+  stated: ChR2 + R-GECO
+  terms: [transgene:chr2, transgene:r_geco1_2]
+  note: The methods name the sensor construct CMV-R-GECO1.2-mCherry (Lipofectamine transfection); 'R-GECO' in the
+    legend is that construct.
+- field: cell_types
+  stated: HEK cells
+  terms: [CL:1000497]
+  no_ontology_term: human embryonic kidney (HEK293-derived) cell line cell
+  note: "cl 'HEK', 'embryonic kidney' gave nothing; nearest broader class already in the vocabulary is CL:1000497 kidney cell (CL:0002518 kidney epithelial cell would assume the cells' epithelial origin)."
+- field: genotype
+  stated: Nav1.3 + Kir2.1
+  flag:
+    kind: two fields in one
+    note: >-
+      NaV1.3 and Kir2.1 are channels heterologously expressed in the engineered HEK line, i.e. introduced genes
+      (transgene scope; Kir2.1 is already transgene:kcnj2_overexpression), not the line's own variant. The units'
+      transgene field is filled ('ChR2', 'ChR2 + R-GECO') and omits them, so genotype and transgene disagree on what
+      was introduced. The cell line itself (CVCL_5I44 'NaV 1.3 KIR 2.1') already names them. Re-read both fields.
+  split:
+  - words: Nav1.3 + Kir2.1
+    field: transgene
+- field: measure
+  stated: time to perfuse eight wells in series
+  terms: [measure:medium_exchange_time]
+  note: Dye wash-in of 8 wells in series; flow_rate left out because the record labels the flow rate a suspected error
+    (0.2 vs 0.4 mL/min in one paragraph).
+- field: measure
+  stated: membrane voltage
+  terms: [measure:action_potential]
+  note: Optical voltage (BeRST1) traces of paced or spontaneous beats; no synonym, as 'membrane voltage' is broader than
+    an action-potential waveform (it includes resting potential).
+- field: measure
+  stated: cell morphology (brightfield)
+  terms: [measure:cell_morphology]
+  qualifiers:
+    feature: aggregation into subgroups and monolayer disruption
+- field: measure
+  stated: response to optical pacing
+  terms: [measure:pacing_entrainment]
+  note: '"Both groups remained responsive to optical pacing": one-to-one following of the optical stimulus.'
+- field: measure
+  stated: PI signal count
+  terms: [measure:dead_cells_per_area]
+  note: Count of propidium-iodide-positive (dead) cells in images of a fixed field; the per-area denominator is implicit.
+- field: measure
+  stated: proliferation to confluent layers
+  terms: [measure:cell_proliferation]
+  note: Judged from brightfield images; no proliferation assay or marker.
+- field: measure
+  stated: maximum rise rate
+  terms: [measure:calcium_transient_rise_rate]
+  qualifiers:
+    statistic: maximum
+  note: R-GECO calcium transient; no synonym, as the wording alone could be a force or voltage rise rate.
+- field: measure
+  stated: maximum fall rate
+  terms: [measure:calcium_transient_decay_rate]
+  qualifiers:
+    statistic: maximum
+  note: R-GECO calcium transient; no synonym (generic wording).
+- field: measure
+  stated: calcium transient duration (CTD90)
+  terms: [measure:calcium_transient_duration]
+  qualifiers:
+    level: CTD90

@@ -1,0 +1,126 @@
+record: 2018_Arai
+vocabulary_version: 295
+agent: {model: llm, instructions: terms_v4}
+edits:
+  - add_synonym:
+      id: cm_medium:icell_maintenance_medium
+      text: iCell maintenance medium
+      anchor: the medium was changed from iCell plating medium to iCell maintenance medium
+  - add_term:
+      field: measure
+      id: measure:aggregate_formation_time
+      label: time to formation of a cell aggregate
+      parent: measure:tissue_formation_time
+      definition: Culture time after cells are seeded without a matrix at which they aggregate into a spheroid that meets a stated criterion (qualifier criterion, on the ancestor), such as beginning to aggregate, a formed spheroid or a stable roundness.
+      scope: Formation time of a scaffold-free aggregate or spheroid; a cell-matrix mixture remodelling into a cast tissue stays on time to formation of an engineered tissue, and the aggregate's size or shape are their own measures.
+      dimension: time
+  - standing_key:
+      measure: measure:aggregate_formation_time
+      value:
+        must_match: [platform@1, measure.criterion, treatment, genotype, disease_model]
+        may_vary: [cell_line, seeding_density]
+      direction:
+        must_match: [contrast, measure.criterion]
+        may_vary: [cell_line, seeding_density]
+mappings:
+  - field: platform
+    stated: tubular cardiac construct
+    terms: [platform:needle_array_spheroid_patch]
+    qualifiers: {geometry: tubular}
+    note: "Spheroids placed by the Bio-3D printer on a needle array, fused there, then removed (Kenzan method). No synonym: 'tubular cardiac construct' also names cell-sheet tubes of other groups, so it would be broader than this term."
+  - field: time_point
+    stated: immediately
+    flag: {kind: not a context, note: "A word in a quantity field. Fig 9E labels this group '0days'; the reader may write '0 days' with qualifier after: removal from the needle array."}
+  - field: time_point
+    stated: prior to stimulation
+    flag: {kind: not a context, note: "A word in a quantity field; the stimulation state is already in pacing (none). The paper does not say 'baseline', so the state cannot be assumed; reader to write a number or leave not stated."}
+  - field: time_point
+    stated: during electrical stimulation
+    flag: {kind: not a context, note: "A word in a quantity field that restates pacing (electrical stimulation); no time is printed. Reader to leave time_point not stated or give a printed time."}
+  - field: time_point
+    stated: upon cessation of stimulation
+    flag: {kind: not a context, note: "A word in a quantity field; no time is printed ('temporarily decreased'). It separates the 'after' group from 'before' (both pacing none), so the reader should find a printed time (e.g. seconds after stimulation in Fig 10C) or keep it in a note."}
+  - field: time_point
+    stated: resting conditions
+    flag: {kind: not a context, note: "Not a time: 'resting conditions' of the human heart (ref 35) is a rhythm or activity state. Reader to consider the rhythm field and leave time_point not stated."}
+  - field: measure
+    stated: spheroid formation
+    terms: [measure:aggregate_formation_time]
+    qualifiers: {criterion: formed spheroids}
+    note: "Value is a time (7 days) for 100% iCells to form spheroids."
+  - field: measure
+    stated: spheroid aggregation
+    terms: [measure:aggregate_formation_time]
+    qualifiers: {criterion: began to aggregate}
+    note: "Value is a time (3 days) at which the mixtures began to aggregate."
+  - field: measure
+    stated: spheroid roundness stabilisation
+    terms: [measure:aggregate_formation_time]
+    qualifiers: {criterion: stable roundness}
+    note: "Value is a time (5 days) to stable roundness."
+  - field: measure
+    stated: spheroid roundness
+    terms: [measure:construct_outline_roundness]
+    qualifiers: {index: circle rate}
+    note: "Circle rate (%) = 100-(R-r)/R x 100 (Fig 5 legend). No synonym, so that the index qualifier travels with every value."
+  - field: measure
+    stated: uniformity of spheroid size and roundness
+    flag: {kind: several measures, note: "Uniformity of two measures (size and roundness) in one value; uniformity is not defined. Reader to split into two items (e.g. variability of aggregate diameter, of roundness) or keep as a claim."}
+  - field: measure
+    stated: spheroid diameter distribution
+    terms: [measure:aggregate_diameter]
+    qualifiers: {statistic: distribution (histogram)}
+  - field: measure
+    stated: contraction
+    terms: [measure:fractional_area_change]
+    qualifiers: {expressed_as: fold, normalised_to: minimum area}
+    note: "Defined in the record as contracted area/minimum area (fold change compared to minimum area)."
+  - field: measure
+    stated: cell density (hematoxylin and eosin)
+    terms: [measure:qualitative_cell_packing]
+    note: "Judged by eye from H&E sections ('high cell densities', 'low cell density' inner vs outer); no counts. The stain is the method, not part of the measure."
+  - field: measure
+    stated: troponin T distribution
+    terms: [measure:cell_spatial_distribution]
+    qualifiers: {population: troponin T-positive cells}
+    note: "The paper uses troponin T as the marker of iCells; the finding is where they lie (outer rim vs homogeneous)."
+  - field: measure
+    stated: endothelial cell aggregation (CD31)
+    terms: [measure:cell_aggregation]
+    qualifiers: {feature: CD31-positive endothelial cell aggregates}
+  - field: measure
+    stated: CD90 distribution
+    terms: [measure:cell_spatial_distribution]
+    qualifiers: {population: CD90-positive cells}
+  - field: measure
+    stated: CD31 distribution
+    terms: [measure:cell_spatial_distribution]
+    qualifiers: {population: CD31-positive cells}
+  - field: measure
+    stated: dead cells (TUNEL)
+    terms: [measure:apoptotic_cell_fraction]
+    note: "TUNEL is the paper's death assay; same term as 'TUNEL-positive cells' in this paper."
+  - field: measure
+    stated: apoptotic cells (TUNEL)
+    terms: [measure:apoptotic_cell_fraction]
+  - field: measure
+    stated: TUNEL staining signal
+    terms: [measure:apoptotic_cell_fraction]
+    note: "Qualitative TUNEL signal (weaker in construct than spheroid); mapped to the TUNEL term rather than a new signal-intensity measure."
+  - field: measure
+    stated: construct appearance on the needle array
+    terms: [measure:tissue_morphology]
+    qualifiers: {feature: appearance on the needle array}
+  - field: measure
+    stated: spheroid fusion and contraction
+    flag: {kind: several measures, note: "Fusion and contraction (beating) observed in one value. Reader to write two items (spheroid fusion; presence of beating)."}
+  - field: measure
+    stated: area of tubular construct
+    terms: [measure:tissue_projected_area]
+    qualifiers: {expressed_as: "% of baseline"}
+    note: "The two values carry different normalised_to wordings (their size immediately after removal; their original size), so normalised_to is left to the values."
+  - field: measure
+    stated: overall structure and nuclear distribution (hematoxylin and eosin)
+    terms: [measure:histological_organisation]
+    qualifiers: {feature: overall structure and distribution of nuclei}
+    note: "One qualitative H&E reading that names two features; kept as one histological organisation item."

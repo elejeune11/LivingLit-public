@@ -1,0 +1,183 @@
+record: 2015_Pasqualini
+vocabulary_version: 262
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms on existing terms
+- add_synonym:
+    id: CL:0000746
+    text: primary cardiomyocytes
+    anchor: using primary cardiomyocytes from neonate rats (rpCMs)
+- add_synonym:
+    id: CL:0000746
+    text: induced pluripotent stem cell-derived cardiomyocytes
+    anchor: the ability of human and murine-induced pluripotent stem cell-derived cardiomyocytes
+- add_synonym:
+    id: cm_medium:supplier_plating_medium
+    text: vendor-provided plating medium
+    anchor: hiCMs were seeded in the presence of vendor-provided plating medium
+- add_synonym:
+    id: purification:purified_method_not_stated
+    text: positively selected
+    anchor: miCMs were positively selected after plating onto 10 mg/ml fibronectin coated flasks
+- add_synonym:
+    id: measure:sarcomere_packing_density
+    text: sarcomeric packing density
+    anchor: evidence.S2C_SPD.anchor
+- add_synonym:
+    id: measure:sarcomere_organisation
+    text: myofibrillar architecture
+    anchor: evidence.F2_wOOP_all.anchor
+# ---------------------------------------------------------------- new measure terms
+- add_term:
+    field: measure
+    id: measure:weighted_sarcomere_order_parameter
+    label: weighted sarcomeric orientational order parameter
+    parent: measure:sarcomere_order_parameter
+    definition: The orientational order parameter of Z-disk orientations multiplied by the fraction of oriented foreground elements recognised
+      as Z-disks, so that it scores both the presence and the alignment of Z-disks.
+    scope: A Z-disk order parameter weighted by Z-disk abundance (wOOP); an unweighted order parameter of sarcomeres or of all α-actinin elements
+      stays on the parent.
+    synonyms:
+    - text: weighted OOP
+      anchor: evidence.F2_wOOP_time.anchor
+    - text: wOOP
+      anchor: evidence.F2_wOOP_time.anchor
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:sarcomeric_energy
+    label: sarcomeric energy
+    parent: measure:sarcomere_power_score
+    definition: The amount of sarcomeric immunosignal with a spatial periodicity at the sarcomere length, the area under the fitted periodic component
+      of the image's Fourier power spectrum, not normalised by the total.
+    scope: The unnormalised periodic signal of a sarcomere image; its ratio to the total signal is sarcomere packing density, the normalised first-peak
+      area is sarcomere periodic-component peak area, the normalised peak height is sarcomere FFT peak index, and a score whose formula is only
+      cited stays on the parent.
+    synonyms:
+    - text: sarcomeric energy
+      anchor: evidence.S2B_SE_M_vs_D.anchor
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:nuclear_eccentricity
+    label: nuclear eccentricity
+    definition: Eccentricity of the ellipse fitted to a cell nucleus in images, 0 for a circle and approaching 1 as the nucleus elongates.
+    scope: Ellipse eccentricity of nuclei; not the minor-over-major axis ratio (nuclear aspect ratio), not the major-over-minor ratio (nuclear
+      elongation ratio), not nuclear area or volume and not the alignment of nuclei.
+    synonyms:
+    - text: nuclear eccentricity
+      anchor: the nuclear eccentricity (Bray et al., 2010) (e)
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:classifier_error_rate
+    label: classifier error rate
+    definition: Share of samples (images, cells) that a trained classifier assigns to the wrong class, on a stated data set (qualifier dataset,
+      e.g. training or cross-validation).
+    scope: The overall misclassification share of a classifier; not the share of one actual class assigned correctly (classifier accuracy), not
+      counts in a confusion matrix (classifier class count), not prediction probabilities and not the share of samples assigned to a class.
+    qualifiers:
+      dataset:
+        dimension: text
+    dimension: dimensionless
+# ---------------------------------------------------------------- standing keys for the new measures
+- standing_key:
+    measure: measure:weighted_sarcomere_order_parameter
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line, method]
+    direction:
+      must_match: [contrast]
+      may_vary: [platform, cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:sarcomeric_energy
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line, method]
+    direction:
+      must_match: [contrast]
+      may_vary: [platform, cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:nuclear_eccentricity
+    value:
+      must_match: [platform@1, preparation, cell_types, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:classifier_error_rate
+    value:
+      must_match: [method, measure.dataset]
+      may_vary: [cell_line, platform]
+    direction:
+      must_match: [contrast, measure.dataset]
+      may_vary: [cell_line, platform]
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: square fibronectin islands
+  terms: [platform:micropatterned_single_cell]
+  qualifiers:
+    island: square fibronectin
+  note: One cell per island per the Results heading 'Quantitative Analysis of the Contractile Cytoskeleton in Murine Primary and Stem Cell-Derived
+    Single Cardiomyocytes'; no synonym, since 'islands' alone does not say one cell per island.
+- field: preparation
+  stated: 4% paraformaldehyde
+  terms: [preparation:fixed]
+  qualifiers:
+    fixative: 4% paraformaldehyde
+  note: The fixative names the preparation; no synonym because the wording carries a concentration.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: orientational order parameter
+  terms: [measure:sarcomere_order_parameter]
+  note: Table 1 metric 5, the alignment of all α-actinin foreground elements (the 'traditional' OOP, Sheehy 2012); mapped to the sarcomere
+    order parameter without a synonym, because the bare wording would also match actin and other order parameters.
+- field: measure
+  stated: sarcomeric α-actinin positive
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: sarcomeric α-actinin
+- field: measure
+  stated: hiCM images classified as differentiated
+  terms: [measure:sarcomere_organisation_level_fraction]
+  qualifiers:
+    level: differentiated
+  note: Share of hiCM images a classifier trained on rpCM time points assigns to the class 'differentiated'; the cell population is the group.
+- field: measure
+  stated: hiCM images classified as immature
+  terms: [measure:sarcomere_organisation_level_fraction]
+  qualifiers:
+    level: immature
+- field: measure
+  stated: hiCM images classified as mature
+  terms: [measure:sarcomere_organisation_level_fraction]
+  qualifiers:
+    level: mature
+- field: measure
+  stated: hiCM images not classified as mature
+  terms: [measure:sarcomere_organisation_level_fraction]
+  qualifiers:
+    level: not mature
+- field: measure
+  stated: images classified by structural phenotype
+  terms: [measure:sarcomere_organisation_level_fraction]
+  note: One plotted distribution over the classes D, I and M per group; no single level, so no level qualifier.
+- field: measure
+  stated: training error rate
+  terms: [measure:classifier_error_rate]
+  qualifiers:
+    dataset: training
+- field: measure
+  stated: sarcomeric energy and orientational order parameter
+  flag:
+    kind: several measures
+    note: Fig. S2B-i scatter plots sarcomeric energy against the orientational order parameter per image; two measures in one item.
+- field: measure
+  stated: change in the numerical score versus default
+  flag:
+    kind: several measures
+    note: The legend's 'greater than 20% change' bound is printed across OOP, SPD and SL at once; the item covers three measures.

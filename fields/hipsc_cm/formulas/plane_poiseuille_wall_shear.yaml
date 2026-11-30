@@ -1,0 +1,46 @@
+# Written by code from changes.yaml (version 52); never edited.
+formula: plane_poiseuille_wall_shear
+kind: model
+statement: For steady, fully developed laminar flow of a Newtonian fluid of viscosity mu between two parallel plates a distance
+  h apart, the parabolic profile gives a wall shear stress tau = 4*mu*v/h, with v the maximum (centre-line) velocity.
+equations:
+- tau = 4*mu*v/h
+variables:
+  tau: stress
+  mu: pressure*time
+  v: velocity
+  h: length
+assumes:
+- steady flow
+- fully developed laminar flow
+- Newtonian fluid of the stated viscosity
+- width much larger than height (parallel plates)
+- no slip at the walls
+does_not_apply: v taken as the mean velocity (then tau = 6*mu*v/h); h taken as the half-gap; a circular pipe (tau = 4*mu*v/R
+  with R the radius, i.e. 8*mu*v/D); channels of comparable width and height, pulsatile flow at high Womersley number, or
+  non-Newtonian fluids
+tests:
+- given:
+    mu: 2.0
+    v: 3.0
+    h: 4.0
+  expect:
+    tau: 6.0
+- given:
+    mu: 1.0
+    v: 13.3
+    h: 0.75
+  expect:
+    tau: 70.93333333333334
+- given:
+    mu: 2.0
+    v: 3.0
+    h: 4.0
+  does_not_apply: 'v taken as the mean velocity: 6*mu*v/h = 9.0, not 6.0'
+cites:
+  text: White FM. Viscous Fluid Flow, 3rd ed., McGraw-Hill 2006, section 3-3.2 (Couette and Poiseuille flows between parallel
+    plates); equivalently Bruus H. Theoretical Microfluidics, Oxford University Press 2008, ch. 4 (Poiseuille flow in an infinite
+    parallel-plate channel)
+  quote: 'plane Poiseuille flow: u = umax (1 - y^2/h^2), wall shear stress tau_w = 2 mu umax / h, with h the half-width of
+    the channel'
+  url: https://en.wikipedia.org/wiki/Hagen%E2%80%93Poiseuille_equation#Plane_Poiseuille_flow

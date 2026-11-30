@@ -1,0 +1,254 @@
+record: 2019_Roshanbinfar
+vocabulary_version: 200
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- species
+- add_term:
+    field: species
+    id: species:sheep
+    label: sheep
+    parent: null
+    definition: Ovis aries.
+    scope: Sheep (ovine) cells or tissue; not human, rat, mouse, rabbit, pig, cattle, dog, guinea pig or other species.
+    xref: [NCBITaxon:9940]
+# ---------------------------------------------------------------- substrate
+- add_term:
+    field: substrate
+    id: substrate:pericardial_matrix_hydrogel
+    label: pericardial matrix hydrogel
+    parent: substrate:cardiac_ecm_hydrogel
+    definition: A hydrogel made by solubilizing the extracellular matrix of decellularized pericardium, in which cells are embedded or on which they are cultured.
+    scope: A gel from solubilized decellularized pericardium; a gel from solubilized decellularized heart muscle is myocardial matrix hydrogel, and an intact decellularized pericardium used as a scaffold is decellularized pericardium.
+    synonyms:
+    - text: PM-gel
+      anchor: (from now on termed as PM-gel)
+    - text: pericardial matrix hydrogel
+      anchor: increased the conductivity of pericardial matrix hydrogel
+- add_term:
+    field: substrate
+    id: substrate:myocardial_matrix_hydrogel
+    label: myocardial matrix hydrogel
+    parent: substrate:cardiac_ecm_hydrogel
+    definition: A hydrogel made by solubilizing the extracellular matrix of decellularized heart muscle (myocardium).
+    scope: A gel from solubilized decellularized myocardium; a gel from decellularized pericardium is pericardial matrix hydrogel, and a cardiac ECM gel whose tissue of origin is not stated stays on the parent.
+- add_term:
+    field: substrate
+    id: substrate:carbon_nanotubes
+    label: carbon nanotubes
+    parent: null
+    definition: Cylindrical carbon nanomaterial (single- or multi-walled tubes), used as a conductive filler or coating of a substrate; the type and chemical modification are qualifiers.
+    scope: Carbon nanotubes mixed into or coating a substrate, mapped in a set with the material they are mixed into; graphene sheets and their oxides are graphene material, and the hydrogel or polymer itself takes its own term.
+    synonyms:
+    - text: carbon nanotube
+      anchor: Carbon nanotube doped pericardial matrix derived
+    xref: [CHEBI:50594]
+    qualifiers:
+      modification: {dimension: text}
+      type: {dimension: text}
+# ---------------------------------------------------------------- platform / preparation synonyms
+- add_synonym:
+    id: platform:culture_2d
+    text: 2D films
+    anchor: cultured on 2D films after 7 days based on live and dead staining
+- add_synonym:
+    id: platform:engineered_3d
+    text: 3D cell-laden tissues
+    anchor: For 3D cell-laden tissues, cardiomyocytes were detached from culture plates using Accutase
+# ---------------------------------------------------------------- cell line
+- adopt:
+    field: cell_line
+    id: CVCL_QX63
+    label: MPIMBMi011-A
+    lookup: "lookup cellosaurus 'F1': three exact hits; CVCL_QX63 (MPIMBMi011-A, synonym F1) is from the Max Planck Institute for Molecular Biomedicine, Munster, PubMed 28677534, which is the paper's ref. 59 (Marczenke et al., Front. Physiol. 2017, 8, 469)"
+# ---------------------------------------------------------------- treatment (hMSC differentiation kits)
+- adopt_own:
+    field: treatment
+    id: treatment:stempro_adipogenesis_kit
+    label: StemPro Adipogenesis Differentiation Kit
+    definition: A commercial medium kit (Thermo Fisher StemPro) that induces adipogenic differentiation of mesenchymal stem cells.
+    scope: The StemPro adipogenic induction medium given to mesenchymal stem cells; the osteogenic kit is its own term, and single named factors or compounds take their own ids.
+    lookup: "lookup chebi 'StemPro', 'adipogenesis', 'adipogenesis differentiation kit': no entry (a proprietary medium kit, not a chemical entity)"
+- adopt_own:
+    field: treatment
+    id: treatment:stempro_osteogenesis_kit
+    label: StemPro Osteogenesis Differentiation Kit
+    definition: A commercial medium kit (Thermo Fisher StemPro) that induces osteogenic differentiation of mesenchymal stem cells.
+    scope: The StemPro osteogenic induction medium given to mesenchymal stem cells; the adipogenic kit is its own term, and single named factors or compounds take their own ids.
+    lookup: "lookup chebi 'StemPro', 'osteogenesis', 'osteogenesis differentiation kit': no entry (only 'osteogenesis regulator', a role; the kit is a proprietary medium)"
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:loss_tangent
+    label: loss tangent
+    parent: null
+    dimension: dimensionless
+    definition: Ratio of the loss modulus to the storage modulus (tan δ = G″/G′) of a material in oscillatory rheology, a measure of its damping.
+    scope: The ratio G″/G′; the storage modulus and loss modulus themselves are their own terms, and an elastic modulus from a stress-strain slope is elastic modulus.
+- add_term:
+    field: measure
+    id: measure:particle_size
+    label: particle size
+    parent: null
+    dimension: length
+    definition: Size of particles or aggregates dispersed in a liquid, such as the hydrodynamic diameter by dynamic light scattering.
+    scope: Size of dispersed particles (nanotubes, nanoparticles, aggregates); not the pore size of a material, not the diameter of a fibre or microsphere construct, and not a cell size.
+- add_term:
+    field: measure
+    id: measure:dispersion_stability
+    label: dispersion stability
+    parent: null
+    dimension: categorical
+    definition: Whether particles dispersed in a liquid (qualifier dispersant) stay dispersed or settle over a stated time, judged by eye or from photographs.
+    scope: Settling or aggregation of a particle dispersion over time; the size of the particles is particle size, and gel formation of a material solution is hydrogel gelation.
+    qualifiers:
+      dispersant: {dimension: text}
+- add_synonym:
+    id: measure:sarcomere_organisation
+    text: sarcomeric apparatus
+    anchor: spread through PM- and PMCNT-gels exhibiting a well-established sarcomeric apparatus
+- add_synonym:
+    id: measure:contraction_amplitude
+    text: contraction intensity
+    anchor: an increased beating frequency accompanied by an increased contraction intensity
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:loss_tangent
+    value: {must_match: [platform@1, preparation, substrate, temperature], may_vary: []}
+    direction: {must_match: [contrast, platform@1], may_vary: [substrate]}
+- standing_key:
+    measure: measure:particle_size
+    value: {must_match: [preparation, substrate, temperature, method], may_vary: []}
+    direction: {must_match: [contrast], may_vary: [substrate]}
+- standing_key:
+    measure: measure:dispersion_stability
+    value: {must_match: [substrate, measure.dispersant], may_vary: []}
+    direction: {must_match: [contrast, measure.dispersant], may_vary: [substrate]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: fresh tissue
+  terms: [platform:native_tissue]
+  qualifiers: {region: pericardium}
+  note: Fresh (not decellularized) adult sheep pericardium, the control of the decellularization. "fresh tissue" is not added as a synonym because it would name any native tissue.
+- field: substrate
+  stated: PMCNT-gel
+  terms: [substrate:pericardial_matrix_hydrogel, substrate:carbon_nanotubes]
+  qualifiers: {modification: carbodihydrazide (hydrazide-functionalized), type: multi-walled}
+  note: Pericardial matrix hydrogel doped with hydrazide-functionalized multi-walled carbon nanotubes (MWCNT-CDH); the record carries nanotubes 0.5% as its own qualifier.
+- field: substrate
+  stated: human myocardial matrix-derived gel
+  terms: [substrate:myocardial_matrix_hydrogel]
+  qualifiers: {source: human myocardium}
+  note: Cited comparison group (ref. 54); species human is in the group's species field.
+- field: substrate
+  stated: porcine myocardial matrix-derived gel
+  terms: [substrate:myocardial_matrix_hydrogel]
+  qualifiers: {source: porcine myocardium}
+  note: Cited comparison group (ref. 54); species porcine is in the group's species field.
+- field: preparation
+  stated: critically point dried
+  terms: [preparation:dried_material_sample]
+  qualifiers: {method: critical point drying}
+  note: Gels critically point dried and gold-sputtered for SEM pore imaging.
+- field: cell_line
+  stated: F1
+  terms: [CVCL_QX63]
+  note: "F1 hiPSCs59: ref. 59 is the Cellosaurus source (PubMed 28677534) of MPIMBMi011-A. 'F1' is not added as a synonym: Cellosaurus gives the same synonym to two other lines."
+- field: supplements
+  stated: B27-minus insulin + B27
+  terms: [supplements:b27]
+  qualifiers: {insulin: "B27 minus insulin, then B27 (with insulin)"}
+  note: B27 without insulin during differentiation, then B27; one supplement whose insulin variant is the qualifier.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: hydrazide functional groups
+  terms: [measure:functionalization_degree]
+  qualifiers: {group: hydrazide}
+  note: Degree of hydrazide conjugation of the nanotubes by XPS, printed as mol%.
+- field: measure
+  stated: dispersion stability in water
+  terms: [measure:dispersion_stability]
+  qualifiers: {dispersant: water}
+- field: measure
+  stated: DNA content (DAPI intensity)
+  terms: [measure:dna_staining_intensity]
+  note: DAPI fluorescence of fresh vs decellularized pericardium on a plate reader; read as a stain intensity, not a DNA mass per tissue mass.
+- field: measure
+  stated: sGAG content
+  terms: [measure:ecm_component_content]
+  qualifiers: {component: sulphated glycosaminoglycans}
+  note: DMMB assay.
+- field: measure
+  stated: molecular weight of protein content
+  terms: [measure:protein_band_apparent_mass]
+  qualifiers: {protein: total protein (Coomassie)}
+  note: PAGE band pattern of total protein; the paper compares bands near the collagen mass.
+- field: measure
+  stated: electrical conductivity
+  terms: [measure:material_conductivity]
+  note: Four-point-probe conductivity of the hydrogels; not added as a synonym, since the words also fit medium or tissue conductivity.
+- field: measure
+  stated: loss modulus (G″)
+  terms: [measure:loss_modulus]
+- field: measure
+  stated: relative proliferation
+  terms: [measure:metabolic_activity]
+  qualifiers: {expressed_as: normalised}
+  note: alamarBlue (resazurin) reduction, which the paper calls relative proliferation; normalisation reference not stated.
+- field: measure
+  stated: adipogenic differentiation (LipidTox staining)
+  terms: [measure:histochemical_staining]
+  qualifiers: {stain: LipidTox}
+- field: measure
+  stated: osteogenic differentiation (Alizarin Red S staining)
+  terms: [measure:histochemical_staining]
+  qualifiers: {stain: Alizarin Red S}
+- field: measure
+  stated: arrhythmia
+  terms: [measure:arrhythmic_event]
+  qualifiers: {event: arrhythmia}
+  note: Arrhythmias seen in kymographs of 2D cultures, per group.
+- field: measure
+  stated: normalized speed of contraction
+  terms: [measure:contractile_velocity]
+  qualifiers: {expressed_as: normalised}
+  note: MUSCLEMOTION speed of contraction in a.u.; normalisation reference not stated.
+- field: measure
+  stated: troponin I surface coverage
+  terms: [measure:stained_area_coverage]
+  qualifiers: {protein: troponin I}
+- field: measure
+  stated: connexin 43 surface coverage normalized to troponin I
+  terms: [measure:stained_area_ratio]
+  qualifiers: {protein: connexin 43, normalised_to: troponin I}
+- field: measure
+  stated: calcium release and recovery patterns
+  terms: [measure:calcium_transient_shape]
+  qualifiers: {feature: release and recovery pattern}
+- field: measure
+  stated: calcium flux peak
+  terms: [measure:peak_calcium_signal]
+  qualifiers: {indicator: Fluo-4}
+  note: Fig. 6b gives maximum calcium level from Fluo-4; read as the level at the peak, not a stated ΔF/F0.
+- field: measure
+  stated: time to peak
+  terms: [measure:calcium_transient_rise_time]
+  note: Time to peak of the Fluo-4 calcium signal (Fig. 6e-f); not added as a synonym, since the words also name contraction time to peak.
+- field: measure
+  stated: intermediate peaks of lower intensity
+  terms: [measure:beating_synchrony]
+  note: The paper reads fewer intermediate peaks of lower intensity as more synchronous contraction (MUSCLEMOTION traces).
+- field: measure
+  stated: spontaneous contraction
+  terms: [measure:beating_presence]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: sarcomere striation
+  terms: [measure:sarcomere_organisation]
+  qualifiers: {aspect: striation}
+- field: measure
+  stated: contraction
+  terms: [measure:beating_presence]
+  note: Stop of contraction 5 min after nifedipine; whether contraction is present.

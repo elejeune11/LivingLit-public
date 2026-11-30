@@ -1,0 +1,54 @@
+# Written by code from changes.yaml (version 60); never edited.
+formula: log_fold_change_common_reference
+kind: derived
+statement: The log fold change of a over b equals the log fold change of a over a common reference c minus that of b over
+  c.
+equations:
+- l = l1 - l2
+variables:
+  l: dimensionless
+  l1: dimensionless
+  l2: dimensionless
+  r: dimensionless
+  r1: dimensionless
+  r2: dimensionless
+  a: D
+  b: D
+  c: D
+assumes:
+- 10**l = r
+- 10**l1 = r1
+- 10**l2 = r2
+uses:
+- formula: ratio_def
+  subs:
+    r: r
+    a: a
+    b: b
+- formula: ratio_def
+  subs:
+    r: r1
+    a: a
+    b: c
+- formula: ratio_def
+  subs:
+    r: r2
+    a: b
+    b: c
+does_not_apply: fold changes taken of different summaries (a median in one, a mean in another) or estimated per comparison
+  (e.g. a Hodges-Lehmann shift), or on different log bases
+tests:
+- given:
+    l1: -0.004
+    l2: -0.083
+  expect:
+    l: 0.079
+- given:
+    l1: 0.5
+    l2: 0.2
+  expect:
+    l: 0.3
+- given:
+    l1: 0.5
+    l2: 0.2
+  does_not_apply: ratio of logs 2.5 is not the log fold change 0.3

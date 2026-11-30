@@ -1,0 +1,313 @@
+record: 2021_Williams
+vocabulary_version: 161
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+  # ---- treatment: the compounds this paper used ----
+  - adopt:
+      field: treatment
+      id: CHEBI:133151
+      label: methyl beta-cyclodextrin
+      lookup: >-
+        livinglit lookup chebi 'methyl-beta-cyclodextrin': exact CHEBI:133151 (methyl beta-cyclodextrin); the paper's
+        arrhythmogenic agent, abbreviated MBCD
+      synonyms:
+        - text: MBCD
+          anchor: control medias were supplemented with glucose (5mM) and either a low dose of MBCD (0.5mM) or no MBCD (to confirm MBCD was the arrhythmogenic agent)
+        - text: methyl-beta cyclodextrin
+          anchor: Cell-cell signaling was disrupted using methyl-beta cyclodextrin (MBCD), previously shown
+  - adopt:
+      field: treatment
+      id: CHEBI:50512
+      label: lidocaine hydrochloride
+      lookup: >-
+        livinglit lookup chebi 'lidocaine hydrochloride': exact CHEBI:50512; the paper names the salt (Lidocaine HCl),
+        not the free base
+      synonyms:
+        - text: Lidocaine HCl
+          anchor: treated with a Class IB (Lidocaine HCl, 17.5μg/mL, Teligent), IC (Flecainide, 10μM, Sigma-Aldrich), II (Propranolol, 4μg/mL, Sandoz), or III (Amiodarone, 30μg/mL, Fresenius Kabi) anti-arrhythmic agents for 30 mins.
+  - adopt:
+      field: treatment
+      id: CHEBI:2663
+      label: amiodarone
+      lookup: >-
+        livinglit lookup chebi 'amiodarone': exact CHEBI:2663; the paper states the agent, not a salt
+  - add_synonym:
+      id: CHEBI:35366
+      field: treatment
+      text: BSA-ligated fatty acids
+      anchor: We further confirmed that MBCD was the arrhythmia inducing agent by attempting to induce arrhythmogenesis with BSA-ligated fatty acids to no effect (Supplemental Video 11).
+  # ---- context ----
+  - add_synonym:
+      id: MONDO:0007263
+      field: disease_model
+      text: acquired cardiac arrhythmia
+      anchor: advances in heart-on-a-chip technology [16] to model acquired cardiac arrhythmias in a human-relevant system
+  - add_synonym:
+      id: mechanical_load:auxotonic
+      field: mechanical_load
+      text: deflectable polymeric rods
+      anchor: combined in a biocompatible fibrin hydrogel and seeded between two deflectable polymeric rods
+  # ---- measures ----
+  - add_term:
+      field: measure
+      id: measure:wavefront_count
+      label: number of activation wavefronts
+      parent: null
+      dimension: dimensionless
+      definition: >-
+        Number of distinct activation wavefronts present in a tissue at one instant, counted on optical activation or
+        phase maps and summarised over the recording.
+      scope: >-
+        A count of wavefronts travelling at the same time, a measure of how complex an activation pattern is; not the
+        speed of propagation (conduction velocity), not the spacing between successive wavefronts (spatial period of
+        excitation waves), not the qualitative pattern of spread (activation pattern) and not how often arrhythmias
+        occur (arrhythmia incidence).
+      synonyms:
+        - text: Mean wavefronts per frame
+          anchor: G) Mean wavefronts per frame, (H) conduction velocity (cm/s), and (I) cycle length (ms) of day 5 arrhythmic tissues, age matched controls, arrhythmia reversed tissues at endpoint (N=3, n=3).
+  - add_term:
+      field: measure
+      id: measure:wavefront_travel_distance
+      label: distance travelled by an excitation wavefront
+      parent: null
+      dimension: length
+      definition: >-
+        Distance a wavefront started by a point stimulus travels through the tissue, from the stimulating electrode to
+        the position at which the tissue no longer follows the stimulus.
+      scope: >-
+        How far one wavefront gets, a length; not its speed (conduction velocity), not the spacing between successive
+        wavefronts (spatial period of excitation waves), not the number of wavefronts present (number of activation
+        wavefronts) and not the fastest rate the tissue follows (maximum capture rate).
+      synonyms:
+        - text: Total length travelled by wavefront
+          anchor: (I) Total length travelled by wavefront following electrical stimulation. The solid line indicated arrhythmic tissues over the 5 days of treatment
+  - add_term:
+      field: measure
+      id: measure:gene_set_enrichment_call
+      label: gene set enrichment call
+      parent: null
+      dimension: categorical
+      definition: >-
+        Whether a stated gene set (qualifier gene_set) comes out enriched in one condition against another in a gene set
+        enrichment analysis, reported as a call rather than as a number.
+      scope: >-
+        A reported enrichment call for named gene sets; not the numeric score of a ranked list (normalized enrichment
+        score), not the over-representation p-value of an annotation in a gene set (functional enrichment p-value), not
+        the expression of the set's genes shown together (expression of a gene set) and not an up or down call of a
+        whole pathway from a pathway impact analysis (pathway regulation).
+      qualifiers:
+        gene_set:
+          dimension: text
+  - add_term:
+      field: measure
+      id: measure:colocalised_pixel_count
+      label: overlapping pixels of two stained proteins
+      parent: measure:staining_colocalisation
+      dimension: dimensionless
+      definition: >-
+        Number of image pixels in which the immunostaining signals of two stated proteins (qualifier proteins) overlap.
+      scope: >-
+        A count of overlapping pixels; overlap judged by eye stays on the parent (co-localisation of two immunostained
+        proteins) and a fraction of one protein's signal that overlaps the other's is co-localisation coefficient of two
+        stained proteins.
+      qualifiers:
+        proteins:
+          dimension: text
+  # ---- standing keys for the measures this paper adds ----
+  - standing_key:
+      measure: measure:wavefront_count
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:wavefront_travel_distance
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:gene_set_enrichment_call
+      value:
+        must_match: [platform@1, preparation, measure.gene_set, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.gene_set]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:colocalised_pixel_count
+      value:
+        must_match: [platform@1, preparation, measure.proteins, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.proteins]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  # ---- context ----
+  - field: platform
+    stated: heart-on-a-chip
+    terms: [platform:pdms_rod_microwell_chip]
+    note: >-
+      the paper's device is the one of Mastikhina et al. (2019): microwells each holding two deflectable 1:30 PDMS rods
+      that the tissue attaches to. "heart-on-a-chip" is not added as a synonym because other papers use it for quite
+      different devices.
+  - field: supplements
+    stated: L-glutamine + L-ascorbic acid + transferrin + 1-thioglycerol + antibiotic-antimycotic + B-27 minus insulin + HEPES + L-carnitine + creatine + taurine + MEM non-essential amino acids + insulin-transferrin-selenium
+    terms:
+      - CHEBI:18050
+      - CHEBI:29073
+      - supplements:transferrin
+      - CHEBI:74537
+      - supplements:antibiotic_antimycotic
+      - supplements:b27
+      - CHEBI:46756
+      - CHEBI:16347
+      - CHEBI:16919
+      - CHEBI:15891
+      - supplements:nonessential_amino_acids
+      - supplements:insulin_transferrin_selenium
+    qualifiers: {insulin: minus insulin}
+    note: >-
+      every part is matched except "minus", which belongs to the B-27 formulation and is carried as the qualifier
+      insulin on B27
+  - field: time_point
+    stated: endpoint
+    flag:
+      kind: placeholder
+      note: >-
+        "at endpoint" stands for the end of the reversal protocol without printing a time; the record's own
+        day_of_measurement is "not stated" for those groups, so no time can be read from the paper
+  - field: treatment
+    stated: MBCD + linoleic acid + oleic acid + palmitic acid + galactose for 5 days, then MBCD + glucose for 5 days
+    terms: [CHEBI:133151, CHEBI:17351, CHEBI:16196, CHEBI:7896, CHEBI:28260, CHEBI:17234]
+    note: >-
+      one group with a sequential exposure: the arrhythmogenic medium for days 0-5, then the control medium (0.5mM
+      MBCD + 5mM glucose) for 5 more days; the terms are the union of both media and the order is not carried by terms
+  - field: treatment
+    stated: MBCD + linoleic acid + oleic acid + palmitic acid + galactose + anti-arrhythmic drugs
+    flag:
+      kind: several conditions
+      note: >-
+        "anti-arrhythmic drugs" pools the four agents (lidocaine HCl, flecainide, propranolol, amiodarone); the record
+        notes that which drug each point comes from is not stated, so this one value stands for several drug conditions
+  # ---- measures ----
+  - field: measure
+    stated: fraction of tissues with a difference in wave propagation signal between top and bottom surfaces
+    terms: [measure:arrhythmia_incidence]
+    qualifiers:
+      outcome: a difference in wave propagation signal between the top and bottom surfaces
+      counted: tissues imaged on both surfaces
+  - field: measure
+    stated: response to a single 2J electrical discharge
+    terms: [measure:arrhythmia_termination]
+    note: >-
+      whether a defibrillating discharge ends the arrhythmia; the 2J energy and the defibrillator are the method, not
+      part of the measure
+  - field: measure
+    stated: gene set enrichment of apoptosis, cellular stress, fibrosis, ion transport and cell-cell junction assembly gene sets
+    terms: [measure:gene_set_enrichment_call]
+    qualifiers:
+      gene_set: apoptosis, cellular stress, fibrosis, ion transport, cell-cell junction assembly
+  - field: measure
+    stated: gene set enrichment of cardiac muscle contraction and electron transport chain gene sets
+    terms: [measure:gene_set_enrichment_call]
+    qualifiers:
+      gene_set: cardiac muscle contraction, electron transport chain
+  - field: measure
+    stated: gene set enrichment of endoplasmic reticulum stress, apoptosis, autophagy and necrosis gene sets
+    terms: [measure:gene_set_enrichment_call]
+    qualifiers:
+      gene_set: endoplasmic reticulum (ER) stress, apoptosis, autophagy, necrosis
+  - field: measure
+    stated: gene set enrichment of mitotic cell cycle checkpoint and nuclear division gene sets
+    terms: [measure:gene_set_enrichment_call]
+    qualifiers:
+      gene_set: mitotic cell cycle checkpoints, nuclear division
+  - field: measure
+    stated: KEGG pathway enrichment of differentially expressed genes
+    terms: [measure:enrichment_p_value]
+    qualifiers:
+      annotation: KEGG pathways
+      gene_set: significantly differentially expressed genes (p-value < 0.05)
+  - field: measure
+    stated: Collagen I relative expression
+    terms: [measure:protein_fluorescence_intensity]
+    qualifiers:
+      protein: Collagen I
+      region: whole tissue
+      expressed_as: normalised
+    note: the axis is printed as relative expression; what it is divided by is not stated, so normalised_to is left out
+  - field: measure
+    stated: Collagen III relative expression
+    terms: [measure:protein_fluorescence_intensity]
+    qualifiers:
+      protein: Collagen III
+      region: whole tissue
+      expressed_as: normalised
+  - field: measure
+    stated: Connexin 43 relative expression
+    terms: [measure:protein_fluorescence_intensity]
+    qualifiers:
+      protein: Connexin 43 (Cx43)
+      region: whole tissue
+      expressed_as: normalised
+  - field: measure
+    stated: N-Cadherin relative expression
+    terms: [measure:protein_fluorescence_intensity]
+    qualifiers:
+      protein: N-Cadherin (N-Cad)
+      region: whole tissue
+      expressed_as: normalised
+  - field: measure
+    stated: ratio of Collagen I to Collagen III
+    terms: [measure:protein_fluorescence_intensity_ratio]
+    qualifiers:
+      protein: "Collagen I : Collagen III"
+      region: whole tissue
+  - field: measure
+    stated: colocalization of Cx43 and N-Cad
+    terms: [measure:colocalised_pixel_count]
+    qualifiers:
+      proteins: Cx43 and N-Cad
+    note: the method is the number of overlapping pixels of the two channels, not a coefficient and not a judgement by eye
+  - field: measure
+    stated: cTnT-positive cells normalized by control
+    terms: [measure:cells_per_tissue_area]
+    qualifiers:
+      cell_type: cTnT-positive cells
+      expressed_as: normalised
+      normalised_to: control tissues
+    note: the method counts cTnT-positive cells per μm2 of the imaged tissue, then divides by the control
+  - field: measure
+    stated: dose-response of the anti-arrhythmic drugs
+    flag:
+      kind: several measures
+      note: >-
+        the panels pool four drugs and two readouts (visual assessment of synchronicity and contractile force); no one
+        measure, dose axis or response is stated, and the supplementary figure is not in the paper's folder
+  - field: measure
+    stated: apoptosis
+    terms: [measure:marker_positive_cells]
+    qualifiers:
+      marker: TUNEL
+      region: whole tissue
+    note: measured with the DeadEnd Fluorometric TUNEL System on whole tissues; no number is printed in the main text
+  - field: measure
+    stated: BNP secretion
+    terms: [measure:secreted_protein_level]
+    qualifiers:
+      protein: brain natriuretic peptide (BNP)
+  - field: measure
+    stated: presence of an arrhythmic phenotype (dyssynchronous contractions)
+    terms: [measure:arrhythmia_incidence]
+    qualifiers:
+      outcome: an arrhythmic phenotype (dyssynchronous contractions)
+      counted: EHTs treated with each medium

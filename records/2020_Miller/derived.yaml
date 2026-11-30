@@ -1,0 +1,94 @@
+record: 2020_Miller
+formula_library_version: 55
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---------------------------------------------------------------- Fig. 3b: calcium transient amplitude, F/F0
+  F3_ca_dox100.f_over_f0:
+    item: F3_ca_dox100
+    measure: measure:calcium_transient_amplitude
+    formula: "r = F/F0"
+    anchor:
+      quote: "Calcium transients and amplitude was assessed following normalization to the basal florescence of each cell and represented as F/F0"
+      where: "Methods 2.7"
+    library: {formula: ratio_def, vars: {r: r, a: F, b: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: "peak Fluo-4 fluorescence of a beat in one cell; no value printed"}
+      F0: {not_stated: true, kind: per sample, note: "basal fluorescence of the same cell ('of each cell')"}
+    note: >-
+      Both groups (dox100, ctrl) use the same formula and inputs, so one derivation. No amplitude value is printed and
+      Fig. 3b is not read (pie charts / scoring), so there is no output to rebuild.
+  F3_ca_dox100.beat_mean:
+    item: F3_ca_dox100
+    measure: measure:calcium_transient_amplitude
+    formula: "A = S/n"
+    anchor:
+      quote: "amplitude was assessed as the average of 10 consecutive beats from each cell"
+      where: "Methods 2.7"
+    library: {formula: mean_def, vars: {m: A, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: "sum of the 10 per-beat F/F0 amplitudes of one cell (derivation F3_ca_dox100.f_over_f0, per beat)"}
+      n:
+        printed: "10"
+        unit: "beats"
+        anchor: {quote: "amplitude was assessed as the average of 10 consecutive beats from each cell", where: "Methods 2.7"}
+        kind: constant
+    note: "each cell's amplitude is the mean of 10 per-beat F/F0 values; the group value then rests on n = 36 cells"
+
+  # ---------------------------------------------------------------- Fig. 2a: MTT viability
+  F2_mtt.od_per_mg:
+    item: F2_mtt
+    measure: measure:metabolic_viability
+    formula: "r = OD/w"
+    anchor:
+      quote: "The readings were normalized to the weight of each heart tissue section and converted into OD/mg tissue"
+      where: "Methods 2.5"
+    library: {formula: ratio_def, vars: {r: r, a: OD, b: w}}
+    inputs:
+      OD: {not_stated: true, kind: per sample, note: "570 nm absorbance of the extracted formazan, averaged over triplicates at 3 dilutions and normalized to the dilution factor (Methods 2.5); no value printed"}
+      w: {not_stated: true, kind: per sample, note: "weight of each heart tissue section, mg; not printed"}
+    output_unit: "OD/mg tissue"
+    note: >-
+      No bar value of Fig. 2a is printed or read. The dilution correction ('the average of all readings was normalized to
+      their dilution factor') states no direction (multiply or divide by the factor), so it is left in the note, not a
+      derivation.
+  F2_mtt.percent:
+    item: F2_mtt
+    measure: measure:metabolic_viability
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: >-
+      the methods say only OD/mg tissue; how the plotted percent was built from it is not stated in the text (the axis
+      label '% change in MTT viability' is raster text inside Fig. 2a, and the record labels a suspected error: the
+      control is plotted at about 100)
+    inputs:
+      x: {derived: F2_mtt.od_per_mg, kind: per sample}
+      x0: {not_stated: true, kind: not stated, note: "control OD/mg tissue (group ctrl); whether one control mean or per-experiment controls is not stated"}
+    alternatives:
+      - {label: "percent of control (fits a control bar at 100)", formula: "p = 100*x/x0"}
+      - {label: "percent change from control (the axis label's wording; control would be 0)", formula: "p = 100*(x - x0)/x0"}
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- Fig. 7c: transverse conduction velocity
+  F7_cv.cv:
+    item: F7_cv
+    measure: measure:conduction_velocity
+    formula: "v = d/(t2 - t1)"
+    anchor:
+      quote: "Conduction velocity was determined in the transverse direction of propagation using activation times and known interpixel resolution."
+      where: "Methods 2.10"
+    library: {formula: conduction_velocity_def, vars: {v: v, d: d, t1: t1, t2: t2}}
+    inputs:
+      d: {not_stated: true, kind: constant, note: "distance from the 'known interpixel resolution'; its value and how many pixels apart the sites were are not printed"}
+      t1: {not_stated: true, kind: per sample, note: "activation time, defined as the time of maximum first derivative of the upstroke"}
+      t2: {not_stated: true, kind: per sample}
+    alternatives:
+      - {label: "fit of an activation-time gradient over the map (v = 1/|grad t|), a common optical-mapping method; the text names no method", formula: null}
+    note: >-
+      No CV value is printed; Fig. 7c box-plot lines are read (F7c/Control, F7c/DOX in readings.yaml), but they are the
+      output, not inputs, and the inputs are not stated, so code cannot rebuild it. The legend says 'Average transverse
+      conduction velocity'; how a slice's value was aggregated over the map is not stated.
+
+assumptions: {}
+bounds: []
+proposals: []

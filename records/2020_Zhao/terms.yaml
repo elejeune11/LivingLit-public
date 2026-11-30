@@ -1,0 +1,155 @@
+record: 2020_Zhao
+vocabulary_version: 103
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: platform
+    id: platform:differentiation_culture
+    label: differentiation culture, format not stated
+    parent: null
+    definition: Cells sampled in the vessel in which they were differentiated, before being seeded into any platform, when
+      the paper does not state the culture format.
+    scope: The differentiation vessel itself, format unstated; a stated monolayer or embryoid body takes that term, and cells
+      after seeding into a construct take the construct's platform.
+    synonyms:
+    - text: differentiation cultures
+      anchor: Cells were obtained by dissociating differentiation cultures with collagenase
+- add_term:
+    field: transgene
+    id: transgene:nkx2_5_egfp_knock_in
+    label: NKX2-5-eGFP knock-in reporter
+    parent: transgene:fluorescent_reporter
+    definition: eGFP knocked into one endogenous NKX2-5 allele so that green fluorescence follows NKX2-5 expression.
+    scope: eGFP driven from the NKX2-5 locus; not the NKX2-5-TagRFP or TBX5-Clover2 knock-ins, not GFP or RFP expressed from
+      a vector, and not a fluorescent fusion protein.
+    synonyms:
+    - text: NKX2-5 eGFP
+      anchor: facilitated through the use of HES3-NKX2-5 eGFP/w
+- add_synonym:
+    id: CL:0002129
+    field: cell_types
+    text: atrial cardiomyocytes
+    anchor: Predominantly atrial cardiomyocytes were derived
+- add_synonym:
+    id: CL:0000134
+    field: stromal_cell
+    text: mesenchymal stem cells
+    anchor: Comparison of non-myocyte populations, mesenchymal stem cells (MSC) and cardiac fibroblasts (cFB)
+- add_synonym:
+    id: mechanical_load:auxotonic
+    text: flexible polymer wires
+    anchor: the described chip is constructed of tissue culture polystyrene and flexible polymer wires
+- add_synonym:
+    id: preparation:paraffin_section
+    text: Paraffin-embedded tissues
+    anchor: Paraffin-embedded tissues were sectioned at 5 μm thickness
+- add_term:
+    field: measure
+    id: measure:positive_ffr_tissue_fraction
+    label: fraction of tissues reaching a positive force-frequency relationship
+    parent: measure:force_frequency_relationship
+    dimension: dimensionless
+    definition: Share of the tissues of a group whose twitch force rises with pacing frequency at a stated time.
+    scope: A share of tissues meeting the positive-FFR criterion; the parent is the force-frequency shape of one tissue or
+      group itself.
+- standing_key:
+    measure: measure:positive_ffr_tissue_fraction
+    value:
+      must_match: [platform@1, pacing, temperature, measurement_calcium_mM, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: maturation_strategy
+  stated: electrical conditioning
+  terms: [maturation_strategy:intensity_training]
+  note: Every protocol the paper calls electrical conditioning raises the frequency stepwise (1 Hz weekly 2 to 6 Hz, 0.2 Hz
+    daily, 0.4 Hz daily); no synonym added, because other papers' "electrical conditioning" may be at a fixed frequency.
+- field: substrate
+  stated: Collagen/Fibrin hydrogel
+  terms: [substrate:collagen_type_not_stated, substrate:fibrin_hydrogel]
+  note: Collagen hydrogel combined with fibrinogen; the collagen keeps the term code gives this paper's "Collagen hydrogel".
+- field: preparation
+  stated: tissues
+  terms: [preparation:intact_tissue]
+  note: Whole live tissues in the Biowire II wells; no synonym, the bare word "tissues" is too generic for code to match.
+- field: preparation
+  stated: Paraffin-embedded tissues
+  terms: [preparation:paraffin_section]
+  qualifiers: {thickness: 5 μm}
+- field: time_point
+  stated: before electrical conditioning
+  flag:
+    kind: not a context
+    note: time_point is a quantity; an event-relative phrase is neither a number nor a declared state. Per Methods this is
+      after 7 days of compaction; the reader should give the day in day_of_measurement.
+- field: time_point
+  stated: after electrical conditioning
+  flag:
+    kind: not a context
+    note: time_point is a quantity; an event-relative phrase is neither a number nor a declared state. The reader should give
+      the day of measurement in day_of_measurement.
+- field: time_point
+  stated: end of cultivation
+  flag:
+    kind: not a context
+    note: time_point is a quantity; "end of cultivation" is a culture day, which belongs in day_of_measurement as a number.
+- field: time_point
+  stated: end of culture after electrical conditioning
+  flag:
+    kind: not a context
+    note: time_point is a quantity; "end of culture" is a culture day, which belongs in day_of_measurement as a number.
+- field: measure
+  stated: cardiomyocyte fraction
+  terms: [measure:marker_positive_cells]
+  note: Marker differs by line (cTnT, GFP+, NKX2.5+/cTNT+/MLC2v−); left to each item's method, not fixed in the mapping.
+- field: measure
+  stated: CM alignment ratio
+  terms: [measure:orientation_index]
+  qualifiers: {structure: cardiomyocytes (NKX2.5-GFP)}
+  note: OrientationJ distribution analysis; the paper does not define the ratio further, so no synonym.
+- field: measure
+  stated: myofiber alignment ratio (cTNT)
+  terms: [measure:orientation_index]
+  qualifiers: {structure: myofibers (cTNT)}
+- field: measure
+  stated: collagen area
+  terms: [measure:tissue_area_fraction]
+  qualifiers: {component: collagen (Masson's trichrome)}
+- field: measure
+  stated: cell yield (cell number in tissue / seeded cell number)
+  terms: [measure:seeded_cell_survival]
+- field: measure
+  stated: force normalized to 1 Hz
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: normalised, normalised_to: active force at 1 Hz}
+- field: measure
+  stated: active force normalized to 1 Hz
+  terms: [measure:twitch_force]
+  qualifiers: {expressed_as: normalised, normalised_to: active force at 1 Hz}
+- field: measure
+  stated: post-rest potentiation (active force normalized to 6 Hz)
+  terms: [measure:post_rest_potentiation]
+  qualifiers: {expressed_as: normalised, normalised_to: active force at 6 Hz}
+- field: measure
+  stated: APD30
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD30}
+- field: measure
+  stated: APD50
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: APD90
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: percent of tissues reaching a positive FFR
+  terms: [measure:positive_ffr_tissue_fraction]
+- field: measure
+  stated: tissue formation (brightfield appearance)
+  terms: [measure:tissue_formation]
+  qualifiers: {criterion: brightfield appearance}

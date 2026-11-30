@@ -1,0 +1,267 @@
+record: 2018_Chopra
+vocabulary_version: 123
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+  # --- synonyms on existing terms, so code matches these wordings next time
+  - add_synonym:
+      id: purity_method:flow_cytometry
+      text: FACS analysis
+      anchor: "(ThermoFisher) for two days and CM purity was determined by FACS analysis (>90%"
+  - add_synonym:
+      id: platform:micropatterned_culture
+      text: micropatterned substrate
+      anchor: "coated micropatterned substrate and polyacrylamide gels expressing tagged"
+  - add_synonym:
+      id: measurement_medium:culture_medium
+      text: growth media
+      anchor: "micropatterned substrates in growth media containing OxyFluor (Oxyrase)."
+  - add_synonym:
+      id: transgene:actinin_fusion_isoform_not_stated
+      text: fluorescently labelled actinin
+      anchor: "cardiomyocytes that stably express fluorescently labelled actinin to monitor assembly"
+  - add_synonym:
+      id: transgene:actinin_fusion_isoform_not_stated
+      text: tagged actinin
+      anchor: "expressing tagged actinin were fixed during assembly and stained for paxillin."
+  - add_synonym:
+      id: transgene:actinin2_fusion
+      text: mApple-actinin
+      anchor: "Representative image of wild type cells stably expressing mApple-actinin treated with"
+
+  # --- the patient line, absent from Cellosaurus
+  - adopt_own:
+      field: cell_line
+      id: cell_line:mek_111
+      label: MEK-111 patient hiPSC line (A-band TTNtv)
+      definition: The hiPSC line reprogrammed from T cells of patient MEK-111, a male of 15 years carrying a heterozygous
+        A-band titin truncating variant.
+      scope: The A-band TTNtv patient line of this source only; not its PGP1 wild-type line, not the unnamed pWT and
+        pP22582fs lines of the Hinson 2015 study and not other studies' patient or control lines.
+      lookup: 'lookup cellosaurus "MEK-111" and "MEK111": no hit in the pinned release; the source names the line only by
+        its patient I.D., with no accession'
+      synonyms:
+        - text: MEK-111
+          anchor: "taken from patient I.D. MEK-111,"
+
+  # --- new own terms
+  - add_term:
+      field: transgene
+      id: transgene:crispr_knockout_vector
+      label: CRISPR/Cas9 knockout vector
+      definition: An introduced vector carrying Cas9 and a guide RNA that knocks out a stated gene (qualifier target).
+      scope: A vector given to edit the cells' own genome; not an shRNA or siRNA knockdown construct, not a reporter,
+        indicator, overexpressed gene, recombinase or empty vector.
+      qualifiers:
+        target:
+          dimension: text
+        vector:
+          dimension: text
+      synonyms:
+        - text: lentiCRISPRv2
+          anchor: "knockouts, stable CRISPR knockout cell lines were generated using the lentiCRISPRv2"
+  - add_term:
+      field: genotype
+      id: genotype:scramble_control
+      label: scramble guide RNA control
+      definition: Cells given a non-targeting (scramble) guide RNA, the unedited control arm of a CRISPR knockout experiment.
+      scope: The control of a CRISPR knockout; not a line whose disease variant was corrected by editing (gene-corrected
+        isogenic line) and not an untransduced healthy line.
+      parent: genotype:wild_type
+      synonyms:
+        - text: scramble control
+          anchor: "For scramble control, MYH9, MYH10, VCL, and ACTN2 C-terminal"
+  - add_term:
+      field: measure
+      id: measure:angular_displacement
+      label: angular displacement of a tracked structure
+      definition: Change in the angular coordinate of each tracked point of a labelled structure about the cell centroid,
+        averaged over the structure.
+      scope: The angular (rotational, centripetal) part of tracked motion; not the net translation (net displacement),
+        the per-frame displacement, or the random part (ramble).
+      parent: measure:structure_motion
+      dimension: angle
+      synonyms:
+        - text: angular displacement
+          anchor: "angular displacement, the Cartesian coordinates of each puncta were converted to polar"
+  - add_term:
+      field: measure
+      id: measure:adhesion_area
+      label: cell-matrix adhesion area
+      definition: Image area covered by immunostaining of a stated cell-matrix adhesion protein (qualifier protein),
+        summed per cell after thresholding.
+      scope: Area of cell-matrix adhesions per cell; not the area of the whole cell (cell area), not stained area divided
+        by nuclei (stained area per nucleus) and not a ratio of two labelled areas (stained area ratio).
+      dimension: area
+      qualifiers:
+        protein:
+          dimension: text
+      synonyms:
+        - text: protocostamere area
+          anchor: "showed a reduction in total protocostamere area (Figure 4A-C, Figure S2D), commensurate"
+
+  # --- standing keys for the measures this paper adds
+  - standing_key:
+      measure: measure:angular_displacement
+      value:
+        must_match: [platform@1, preparation, measure.structure, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.structure]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:adhesion_area
+      value:
+        must_match: [platform@1, preparation, measure.protein, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.protein]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  # --- culture
+  - field: purification
+    stated: DL-lactate metabolic selection
+    terms: [purification:metabolic_selection]
+    qualifiers:
+      substrate: DL-lactate
+      concentration: 4mM
+    note: the paper's enrichment step; the substrate is DL-lactate in glucose-free medium for two days
+
+  - field: wnt_activation_days
+    stated: Day1
+    flag:
+      kind: not a context
+      note: a quantity field; "Day1" is written without a space and code cannot read it as a day. The paper states
+        "activating WNT pathway using 12 micromolar of CHIR99021 (Tocris) in Day1"; re-read as a day number.
+  - field: wnt_inhibition_days
+    stated: Day3 and Day4
+    flag:
+      kind: not a context
+      note: a quantity field holding two days of one protocol step; code cannot read it as a quantity. The paper states
+        "inhibiting WNT pathway using 5 micromolar of IWP4 (Tocris) in Day3 and Day4".
+
+  # --- measurement bath
+  - field: measurement_medium
+    stated: growth media containing OxyFluor
+    terms: [measurement_medium:culture_medium]
+    qualifiers:
+      additive: OxyFluor
+
+  # --- genotypes
+  - field: genotype
+    stated: heterozygous A-band TTNtv
+    terms: [genotype:ttn_variant]
+    qualifiers:
+      gene: TTN
+      variant: A-band TTNtv
+      consequence: truncating
+      zygosity: heterozygous
+  - field: genotype
+    stated: homozygous TTNtv
+    terms: [genotype:ttn_variant]
+    qualifiers:
+      gene: TTN
+      variant: A-band TTNtv
+      consequence: truncating
+      zygosity: homozygous
+    note: the paper states the homozygous cells carry the A-band TTNtv knocked in by CRISPR
+  - field: genotype
+    stated: NMM IIA/B dual-knockout
+    terms: [genotype:gene_knockout]
+    qualifiers:
+      gene: MYH9 and MYH10 (non-muscle myosin IIA and IIB)
+      zygosity: homozygous
+  - field: genotype
+    stated: NMM IIA KO
+    terms: [genotype:gene_knockout]
+    qualifiers:
+      gene: MYH9 (non-muscle myosin IIA)
+      zygosity: homozygous
+  - field: genotype
+    stated: NMM IIB KO
+    terms: [genotype:gene_knockout]
+    qualifiers:
+      gene: MYH10 (non-muscle myosin IIB)
+      zygosity: homozygous
+  - field: genotype
+    stated: "MHC-α KO"
+    terms: [genotype:gene_knockout]
+    qualifiers:
+      gene: MYH6 (alpha-cardiac myosin heavy chain)
+      zygosity: homozygous
+  - field: genotype
+    stated: "MHC-β KO"
+    terms: [genotype:gene_knockout]
+    qualifiers:
+      gene: MYH7 (beta-cardiac myosin heavy chain)
+      zygosity: homozygous
+  - field: genotype
+    stated: vinculin KO
+    terms: [genotype:gene_knockout]
+    qualifiers:
+      gene: VCL (vinculin)
+      zygosity: homozygous
+  - field: genotype
+    stated: ACTN2-C KO
+    terms: [genotype:gene_knockout]
+    qualifiers:
+      gene: ACTN2 (alpha-actinin-2)
+      variant: C-terminal truncation
+      zygosity: homozygous
+    note: the paper calls it an "ACTN2 C-terminal knockout"; the editing truncates actinin at its C-terminus rather than
+      removing the protein
+
+  # --- time points that name a treatment phase
+  - field: time_point
+    stated: pre-blebbistatin
+    flag:
+      kind: not a context
+      note: a quantity field; "pre-blebbistatin" names a treatment phase, not a time. The two arms already differ in
+        treatment (none against blebbistatin), so no time is stated.
+  - field: time_point
+    stated: post-blebbistatin
+    flag:
+      kind: not a context
+      note: a quantity field; "post-blebbistatin" names a treatment phase, not a time. The paper gives no interval
+        between the drug and the measurement.
+
+  # --- measures
+  - field: measure
+    stated: sarcomere content
+    terms: [measure:sarcomere_alignment_index]
+    qualifiers:
+      expressed_as: normalised
+    note: the normalised area under the first non-zero peak of the periodic component of the 1D Fourier spectrum of
+      alpha-actinin-2 images, the same quantity as the sarcomere alignment index
+  - field: measure
+    stated: sarcomere assembly or content
+    flag:
+      kind: several measures
+      note: the sentence reports "no defects in sarcomere assembly or content" without saying which was measured;
+        assembly (the dynamics of actinin flow) and content (the Fourier index) are two measures.
+  - field: measure
+    stated: angular centripetal displacement of actinin puncta
+    terms: [measure:angular_displacement]
+    qualifiers:
+      structure: alpha-actinin puncta
+  - field: measure
+    stated: RMS diastolic traction stress
+    terms: [measure:traction_stress]
+    qualifiers:
+      statistic: root mean square
+      phase: diastolic
+  - field: measure
+    stated: average total actinin puncta displacement
+    terms: [measure:structure_motion]
+    qualifiers:
+      structure: alpha-actinin puncta
+    note: the paper says "average total displacement" without saying whether it is the net (first to last frame)
+      displacement or the summed path, so the parent term is used
+  - field: measure
+    stated: total protocostamere (PC) area
+    terms: [measure:adhesion_area]
+    qualifiers:
+      protein: paxillin

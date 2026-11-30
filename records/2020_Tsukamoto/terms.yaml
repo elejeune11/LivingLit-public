@@ -1,0 +1,191 @@
+record: 2020_Tsukamoto
+vocabulary_version: 205
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- substrate
+- add_term:
+    field: substrate
+    id: substrate:hydroxybutyl_chitosan_gel
+    label: hydroxybutyl chitosan gel
+    parent: substrate:hydrogel
+    definition: A thermoresponsive gel of hydroxybutyl chitosan that turns from sol to gel on warming, used as a printable ink.
+    scope: A hydroxybutyl chitosan gel; other gel materials (fibrin, collagen, gelatin, alginate, agarose, PEG, Matrigel and the rest) are their own sibling terms.
+    synonyms:
+    - text: HBC gel
+      anchor: We used HBC gel that has a thermoresponsive function as an ink material for the 3D printer.
+    - text: hydroxybutyl chitosan
+      anchor: shaping ability of hydroxybutyl chitosan (HBC), a thermoresponsive polymer
+    qualifiers:
+      concentration: {dimension: text}
+- add_term:
+    field: substrate
+    id: substrate:fn_gelatin_nanofilm
+    label: fibronectin-gelatin nanofilm coating on cells
+    definition: A nanometre-thick film of alternating fibronectin and gelatin layers assembled layer-by-layer on the membrane of each cell, which forms the matrix between cells when they are accumulated into a tissue.
+    scope: An extracellular matrix film coated onto single cells before tissue formation; a surface coated with fibronectin is fibronectin, gelatin on a surface is gelatin coating, and cells embedded in a gel go under hydrogel.
+    synonyms:
+    - text: FN-G nanofilms
+      anchor: Isolated hiPSC-CM and NHCF were coated with FN-G nanofilms by filtration LbL method
+# ---- platform
+- add_term:
+    field: platform
+    id: platform:cell_accumulation_tissue
+    label: cell-accumulation tissue in a culture insert
+    parent: platform:engineered_3d
+    definition: A multilayer 3D tissue formed by seeding cells coated with extracellular matrix nanofilms at high density onto the porous membrane of a culture insert, where they settle and accumulate.
+    scope: Cells coated layer-by-layer and accumulated on an insert membrane, without a gel or posts; a tissue held between pillars, wires or anchors, cast in a mould, or stacked from detached cell sheets is that sibling term.
+    synonyms:
+    - text: cell accumulation technique
+      anchor: Fabrication of orientation-controlled 3D cardiac tissues using a cell accumulation technique.
+    qualifiers:
+      insert: {dimension: text}
+- add_term:
+    field: platform
+    id: platform:gel_frame_accumulation_tissue
+    label: cell-accumulation tissue shaped by a printed gel frame
+    parent: platform:cell_accumulation_tissue
+    definition: A cell-accumulation tissue grown inside a frame of thermoresponsive gel printed onto the insert membrane, which sets the tissue's shape and the cells' orientation.
+    scope: Accumulation confined by a printed gel frame (frame size as a qualifier); accumulation over the whole insert membrane without a frame is cell-accumulation tissue filling the insert.
+    synonyms:
+    - text: HBC gel frame
+      anchor: printed HBC gel frame with a 1.5 × 15 mm rectangle
+    qualifiers:
+      size: {dimension: text}
+      insert: {dimension: text}
+- add_term:
+    field: platform
+    id: platform:unframed_accumulation_tissue
+    label: cell-accumulation tissue filling the insert, no frame
+    parent: platform:cell_accumulation_tissue
+    definition: A cell-accumulation tissue that covers the whole membrane of a culture insert, with no frame to shape it.
+    scope: Accumulation over the whole insert, unshaped; a tissue confined by a printed gel frame is cell-accumulation tissue shaped by a printed gel frame.
+    qualifiers:
+      insert: {dimension: text}
+# ---- stromal cell
+- add_synonym:
+    id: CL:0002548
+    text: NHCF
+    anchor: fibroblasts (NHCF) coated with extracellular matrix (ECM) nanofilms by layer-by-layer technique
+# ---- measures
+- add_term:
+    field: measure
+    id: measure:max_laminated_layer_count
+    label: maximum number of printed layers that can be stacked
+    definition: The largest number of layers of a printed material that can be laminated on one another before the structure fails (melts, collapses or spreads).
+    scope: A limit of a printing process for a material; the thickness of one printed layer is printed layer thickness, a printed line's width is printed filament width, and the size of a printed wall is device wall or shell dimension.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:contracting_area
+    label: contracting area
+    parent: measure:beating_presence
+    definition: Area of a culture or tissue that moves with contraction, from image-based motion analysis.
+    scope: An area that contracts; its share of the imaged area is fraction of area beating, a graded extent of beating is beating uniformity, and shares of constructs, cells or differentiations that beat are those siblings.
+    dimension: area
+    synonyms:
+    - text: contracting area
+      anchor: the contracting area was smaller than in the orientation-controlled 3D cardiac tissue
+- standing_key:
+    measure: measure:max_laminated_layer_count
+    value: {must_match: [substrate, platform@1], may_vary: []}
+    direction: {must_match: [contrast], may_vary: []}
+- standing_key:
+    measure: measure:contracting_area
+    value: {must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---- context
+- field: platform
+  stated: glass plate
+  terms: [platform:cell_free_material_sample]
+  split:
+  - {words: glass plate, field: substrate}
+  note: Fig. 3 is an acellular HBC gel wall printed onto a heated glass plate; the platform is a cell-free material sample. The glass plate is what the gel sits on (substrate), not a platform; no synonym added.
+- field: platform
+  stated: 24-well culture insert
+  terms: [platform:unframed_accumulation_tissue]
+  qualifiers: {insert: 24-well culture insert}
+  note: The uncontrolled tissue, accumulated over a whole 24-well insert without a gel frame. No synonym, since '24-well culture insert' would also name 2D insert cultures.
+- field: hipsc_medium
+  stated: KSR-based medium
+  terms: [hipsc_medium:ksr_medium]
+  qualifiers: {bFGF: 4 ng/ml}
+  note: The Methods define it as knockout-DMEM/F12 with 20% KSR. No synonym, since 'KSR-based medium' could also name a KnockOut DMEM-based medium.
+- field: purity_method
+  stated: cTnT positive rate
+  terms: [purity_method:marker_staining_readout_not_stated]
+  qualifiers: {marker: cTnT}
+  note: The paper gives the cTnT positive rate but does not say whether cells were imaged or counted by flow cytometry.
+- field: endothelial_cell
+  stated: HMVEC
+  terms: [CL:0010008]
+  qualifiers: {origin: microvascular}
+  no_ontology_term: cardiac microvascular endothelial cell (CL 2026 has cardiac endothelial cell CL:0010008 and microvascular endothelial cell CL:2000008, nothing for both)
+  note: The paper says 'human cardiac microvascular endothelial cells (HMVEC)'. No synonym, because HMVEC also names dermal microvascular cells elsewhere.
+- field: preparation
+  stated: 3D cardiac tissue
+  terms: [preparation:intact_tissue]
+  note: Fig. 5 PIV on phase-contrast videos of the live, whole tissue. No synonym, since the words name the construct, not how it was prepared.
+# ---- measures
+- field: measure
+  stated: HBC gel wall height
+  terms: [measure:device_wall_dimension]
+  qualifiers: {feature: height of a printed HBC gel wall}
+- field: measure
+  stated: HBC gel wall width
+  terms: [measure:device_wall_dimension]
+  qualifiers: {feature: width of a printed HBC gel wall}
+- field: measure
+  stated: HBC line width
+  terms: [measure:printed_filament_width]
+  qualifiers: {feature: printed HBC line}
+- field: measure
+  stated: maximum number of laminated layers
+  terms: [measure:max_laminated_layer_count]
+- field: measure
+  stated: number of cells oriented in the same direction
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers: {structure: F-actin of NHCF and cardiomyocytes}
+  note: Read from the angle histograms (Fig. 4i,j); no count, share or index is computed.
+- field: measure
+  stated: local alignment angle distribution of F-actin fibers
+  terms: [measure:orientation_distribution]
+  qualifiers: {structure: F-actin fibers}
+- field: measure
+  stated: 3D cardiac tissue width
+  terms: [measure:tissue_width]
+- field: measure
+  stated: cell orientation
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers: {structure: cells}
+  note: Judged from a fluorescence image (Supplementary Fig. 1).
+- field: measure
+  stated: average contraction velocity
+  terms: [measure:contractile_velocity]
+  qualifiers: {statistic: average}
+- field: measure
+  stated: uniformity of contraction direction
+  terms: [measure:contraction_direction]
+- field: measure
+  stated: orientation of vascular network
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers: {structure: vascular network (CD31)}
+  note: Read from the CD31 angle histograms (Fig. 6g,h); no index is computed.
+- field: measure
+  stated: local alignment angle distribution of vascular network (CD31)
+  terms: [measure:orientation_distribution]
+  qualifiers: {structure: vascular network (CD31)}
+- field: measure
+  stated: vascular network formation
+  terms: [measure:endothelial_network_formation]
+  qualifiers: {marker: CD31}
+- field: measure
+  stated: orientation of hiPSC-CM
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers: {structure: hiPSC-CM (cTnT)}
+- field: measure
+  stated: cell density
+  terms: [measure:cells_per_tissue_volume]
+  note: cells/cm3 of the tissue. No synonym, since 'cell density' also names cells per area.

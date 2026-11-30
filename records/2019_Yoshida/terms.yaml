@@ -1,0 +1,187 @@
+record: 2019_Yoshida
+vocabulary_version: 298
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- adopted fields
+- adopt_own:
+    field: cell_line
+    id: cell_line:reprocardio_2
+    label: ReproCardio 2
+    definition: Commercial hiPSC-derived cardiomyocytes sold by ReproCELL under the name ReproCardio 2; the parent hiPSC line is not printed.
+    scope: Use for cells bought as ReproCardio 2; other commercial products take their own terms (iCell, Pluricyte, Cellartis, Axol, MyCell cardiomyocytes), and lab-made lines take their line.
+    lookup: Searched the pinned Cellosaurus for "ReproCardio", "ReproCardio 2", "ReproCELL" and "Repro"; no accession for this product (only an unrelated line, CCRM8).
+# ---------------------------------------------------------------- own context fields
+- add_term:
+    field: cm_medium
+    id: cm_medium:reprocardio_2_culture_medium
+    label: ReproCardio 2 Culture Medium
+    definition: The culture medium sold by ReproCELL for its ReproCardio 2 hiPSC-derived cardiomyocytes.
+    scope: A named supplier product for ReproCardio 2 cells; another supplier's named medium takes its own term (iCell Cardiomyocytes Maintenance Medium, Cor.4U culture medium), and an unnamed supplier medium is hiPSC-CM supplier's maintenance medium, product not named.
+- add_term:
+    field: platform
+    id: platform:sealed_microchamber_aggregate
+    label: aggregate enclosed in a sealed microchamber
+    parent: platform:cell_aggregate
+    definition: A preformed scaffold-free cell aggregate cultured inside a millimetre-scale chamber that is closed by a cover, so that nutrients reach it only through the chamber walls.
+    scope: One aggregate held in a closed chamber (the chamber's material is the substrate); aggregates in open wells stay on cell aggregate, several fused aggregates are organoid aggregate macrotissue, stem-cell aggregates for differentiation are embryoid body, and agitated suspension is aggregates in stirred suspension culture.
+- add_term:
+    field: substrate
+    id: substrate:pva_hydrogel
+    label: poly(vinyl alcohol) hydrogel
+    parent: substrate:hydrogel
+    definition: A hydrogel of cross-linked poly(vinyl alcohol), used as a culture material or device body.
+    scope: Poly(vinyl alcohol) as the gel network, whether cells are embedded in it or enclosed by it; protein gels (fibrin, collagen, Matrigel), polysaccharide gels (alginate, agarose) and PEG gels take their own terms.
+    synonyms:
+    - text: PVA hydrogel
+      anchor: The PVA hydrogel was highly transparent
+- add_synonym:
+    id: maturation_strategy:electrical_stimulation
+    text: electrical maturation
+    anchor: the hydrogel microchamber can be used for electrical maturation of hiPSC-CMs
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:contraction_displacement
+    text: contraction distance
+    anchor: In the current study, change in contraction distance
+- add_synonym:
+    id: measure:pacing_entrainment
+    text: synchronized beating
+    anchor: 1 or 2 Hz electrical stimulation showed synchronized beating
+- add_synonym:
+    id: measure:sarcomere_organisation
+    text: sarcomere-like structures
+    anchor: indicating sarcomere-like structures (pointed by arrows)
+- add_term:
+    field: measure
+    id: measure:cyclic_voltammogram_current
+    label: cyclic voltammogram current
+    dimension: current
+    definition: Current through an electrode recorded while its potential is swept back and forth at a stated scan rate in an electrolyte.
+    scope: The current–potential curve of a cell-free electrode; the double-layer capacitance calculated from it is electrode double-layer capacitance, and an impedance spectrum is electrode impedance magnitude.
+    qualifiers:
+      scan_rate:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:electrode_double_layer_capacitance
+    label: electrode double-layer capacitance
+    dimension: capacitance
+    definition: Capacitance of the electrical double layer at an electrode–electrolyte interface, calculated from cyclic voltammetry or impedance data.
+    scope: Interfacial capacitance of a stimulating or recording electrode; stray capacitance of traces and leads is capacitance of electrode traces and leads, a cell's membrane capacitance is cell capacitance, and a cell layer's capacitance is capacitance of cells on electrodes.
+    synonyms:
+    - text: double-layer capacitance
+      anchor: evidence.F3_cap_cfp_au.anchor
+- add_term:
+    field: measure
+    id: measure:electrical_conductivity
+    label: electrical conductivity
+    dimension: conductivity
+    definition: Electrical conductivity of a stated sample, measured at a stated frequency, when one item compares samples of different kinds.
+    scope: Use when one item reports conductivity of different kinds of sample side by side (a liquid medium and a gel holding it); conductivity of a liquid medium alone is culture medium electrical conductivity, and of a cured device material alone is material electrical conductivity.
+    qualifiers:
+      sample:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:excitation_threshold_charge
+    label: excitation threshold charge
+    dimension: charge
+    definition: The smallest electric charge per stimulus pulse (current times pulse duration) that makes cells or a construct beat in step with an electrical stimulus at a stated rate.
+    scope: Threshold stimulus as a charge; the threshold voltage is excitation threshold, the threshold current is excitation threshold current, the threshold pulse length is excitation threshold pulse duration, and the charge a stimulator injects regardless of threshold is injected stimulation charge.
+- add_term:
+    field: measure
+    id: measure:excitation_threshold_current
+    label: excitation threshold current
+    dimension: current
+    definition: The smallest stimulus current that makes cells or a construct beat in step with an electrical stimulus at a stated rate.
+    scope: Threshold stimulus as a current; the threshold voltage is excitation threshold, the threshold charge is excitation threshold charge, the threshold pulse length is excitation threshold pulse duration, and the current per electrolyte volume a stimulator delivers is stimulation current per electrolyte volume.
+- add_term:
+    field: measure
+    id: measure:excitation_threshold_pulse_duration
+    label: excitation threshold pulse duration
+    dimension: time
+    definition: The shortest electrical stimulus pulse that makes cells or a construct beat in step with an electrical stimulus at a stated rate.
+    scope: Threshold pulse length of an electrical stimulus; the threshold for a light pulse is optical pacing threshold pulse duration, and threshold voltage, current and charge are excitation threshold, excitation threshold current and excitation threshold charge.
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:cyclic_voltammogram_current
+    value: {must_match: [measurement_medium, method], may_vary: []}
+    direction: {must_match: [contrast], may_vary: [method]}
+- standing_key:
+    measure: measure:electrode_double_layer_capacitance
+    value: {must_match: [measurement_medium, measure.level, measure.expressed_as], may_vary: [method]}
+    direction: {must_match: [contrast, measure.level], may_vary: [method]}
+- standing_key:
+    measure: measure:electrical_conductivity
+    value: {must_match: [substrate, measurement_medium, temperature, measure.sample, measure.level, measure.expressed_as], may_vary: [method]}
+    direction: {must_match: [contrast, measure.level], may_vary: [method]}
+- standing_key:
+    measure: measure:excitation_threshold_charge
+    value: {must_match: [platform@1, substrate, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:excitation_threshold_current
+    value: {must_match: [platform@1, substrate, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:excitation_threshold_pulse_duration
+    value: {must_match: [platform@1, substrate, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+mappings:
+- field: preparation
+  stated: spheroids put out
+  terms: [preparation:intact_tissue]
+  qualifiers:
+    mounting: taken out of the culture well or microchamber before staining
+  note: Whole live spheroids taken out and stained with calcein-AM/PI/DAPI, not fixed or dissociated (Experimental Section).
+- field: platform
+  stated: spheroid + U-bottom 96 well plate
+  terms: [platform:cell_aggregate]
+  qualifiers:
+    mold: U-bottom 96 well plate
+  split:
+  - words: U-bottom 96 well plate
+    field: substrate
+  note: The plate is the paper's open-well control; the vessel (cell-repulsive U-bottom plate) belongs in substrate, which is not stated for this group.
+- field: platform
+  stated: spheroid + hydrogel microchamber
+  terms: [platform:sealed_microchamber_aggregate]
+  split:
+  - words: hydrogel
+    field: substrate
+  note: Chamber material already recorded in substrate (PVA hydrogel); the split asks the reader to keep it there only.
+- field: platform
+  stated: spheroid + PDMS microchamber
+  terms: [platform:sealed_microchamber_aggregate]
+  split:
+  - words: PDMS
+    field: substrate
+  note: Chamber material already recorded in substrate (PDMS).
+- field: measure
+  stated: synchronized beating to stimulation
+  terms: [measure:pacing_entrainment]
+- field: measure
+  stated: change in contraction distance between day 0 and day 7
+  terms: [measure:contraction_displacement]
+  note: The day 0 vs day 7 change is the contrast, computed from the groups' day_of_measurement; no values printed, so expressed_as is left out.
+- field: measure
+  stated: minimum electrical charge to synchronize beating
+  terms: [measure:excitation_threshold_charge]
+- field: measure
+  stated: minimum electric current to synchronize beating
+  terms: [measure:excitation_threshold_current]
+- field: measure
+  stated: minimum pulse duration to synchronize beating
+  terms: [measure:excitation_threshold_pulse_duration]
+- field: measure
+  stated: troponin T area per nucleus
+  terms: [measure:stained_area_per_nucleus]
+  qualifiers:
+    protein: troponin T
+  note: Values in F7 sub-items are folds against different controls (day 0 control, day 7 control); normalised_to is left to the values.
+- field: measure
+  stated: dead cells (PI staining)
+  terms: [measure:cell_death]
+  note: PI staining is the method, not part of the measure.

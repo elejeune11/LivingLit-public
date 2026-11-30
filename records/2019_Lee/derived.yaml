@@ -1,0 +1,230 @@
+# Derivations for 2019_Lee, written by the formula agent (formulas_v3).
+record: 2019_Lee
+formula_library_version: 82
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  # --- Fig. 2c: impedance and phase "variations" read as coefficient of variation (spread / mean)
+  F2c_impedance.variation_nostretch:
+    item: F2c_impedance
+    group: nostretch
+    formula: "v = s/m"
+    anchor: {quote: "were 3.61 ± 0.51 kΩ and −77.6 ± 2.5°, respectively, with variations of 14% and 3%", where: 'p. 158, text'}
+    library: {formula: cv_def, vars: {cv: v, sd: s, m: m}}
+    inputs:
+      s: {value: F2c_impedance.values.z_nostretch_text, part: spread, kind: per sample}
+      m: {value: F2c_impedance.values.z_nostretch_text, part: mean, kind: per sample}
+    output: F2c_impedance.values.zvar_nostretch_text
+    alternatives:
+    - {label: "spread printed is an SEM (n = 7)", formula: "v = s*sqrt(7)/m"}
+    note: '"Variation" is not defined; read as the coefficient of variation of the printed mean ± spread. Whether ± is SD or SEM is not stated.'
+  F2c_impedance.variation_stretch:
+    item: F2c_impedance
+    group: stretch
+    formula: "v = s/m"
+    anchor: {quote: "and −75.8 ± 2.1°, respectively, with variations of 28% and 2%, respectively", where: 'p. 158, text'}
+    library: {formula: cv_def, vars: {cv: v, sd: s, m: m}}
+    inputs:
+      s: {value: F2c_impedance.values.z_stretch_text, part: spread, kind: per sample}
+      m: {value: F2c_impedance.values.z_stretch_text, part: mean, kind: per sample}
+    output: F2c_impedance.values.zvar_stretch_text
+    alternatives:
+    - {label: "spread printed is an SEM (n = 7)", formula: "v = s*sqrt(7)/m"}
+  F2c_phase.variation_nostretch:
+    item: F2c_phase
+    group: nostretch
+    formula: "v = s/Abs(m)"
+    anchor: {quote: "were 3.61 ± 0.51 kΩ and −77.6 ± 2.5°, respectively, with variations of 14% and 3%", where: 'p. 158, text'}
+    library: {formula: cv_def, vars: {cv: v, sd: s, m: m}}
+    inputs:
+      s: {value: F2c_phase.values.ph_nostretch_text, part: spread, kind: per sample}
+      m: {value: F2c_phase.values.ph_nostretch_text, part: mean, kind: per sample}
+    output: F2c_phase.values.phvar_nostretch_text
+    alternatives:
+    - {label: "spread printed is an SEM (n = 7)", formula: "v = s*sqrt(7)/Abs(m)"}
+    note: The mean phase is negative and the printed variation positive, so the magnitude of the mean is taken.
+  F2c_phase.variation_stretch:
+    item: F2c_phase
+    group: stretch
+    formula: "v = s/Abs(m)"
+    anchor: {quote: "and −75.8 ± 2.1°, respectively, with variations of 28% and 2%, respectively", where: 'p. 158, text'}
+    library: {formula: cv_def, vars: {cv: v, sd: s, m: m}}
+    inputs:
+      s: {value: F2c_phase.values.ph_stretch_text, part: spread, kind: per sample}
+      m: {value: F2c_phase.values.ph_stretch_text, part: mean, kind: per sample}
+    output: F2c_phase.values.phvar_stretch_text
+    alternatives:
+    - {label: "spread printed is an SEM (n = 7)", formula: "v = s*sqrt(7)/Abs(m)"}
+  # --- Fig. 4b: variation of the three peak-to-peak voltages
+  F4b_ptp.variation:
+    item: F4b_ptp
+    formula: "v = sqrt(((2*a - b - c)**2 + (2*b - a - c)**2 + (2*c - a - b)**2)/2)/(a + b + c)"
+    anchor: {quote: "B and C, respectively. The variation was 39%", where: 'p. 159, text'}
+    library: {formula: cv_of_three, vars: {cv: v, a: a, b: b, c: c}}
+    inputs:
+      a: {value: F4b_ptp.values.ptp_a_text, kind: per sample}
+      b: {value: F4b_ptp.values.ptp_b_text, kind: per sample}
+      c: {value: F4b_ptp.values.ptp_c_text, kind: per sample}
+    output: F4b_ptp.values.ptp_var_text
+    alternatives:
+    - {label: "population SD (divisor n = 3)", formula: "v = sqrt(((2*a - b - c)**2 + (2*b - a - c)**2 + (2*c - a - b)**2)/3)/(a + b + c)"}
+    note: '"Variation" is not defined; read as the coefficient of variation of the three positions with the sample SD (divisor n - 1). The population-SD alternative gives 39.4 %, the sample SD 48.2 %.'
+  # --- Fig. 2b: normalized resistance
+  F2b_RR0.normalized_resistance:
+    item: F2b_RR0
+    group: cyc
+    formula: "rr = R/R0"
+    anchor: {quote: "the normalized resistance (R/R0) exhibited", where: 'p. 157, text'}
+    library: {formula: ratio_def, vars: {r: rr, a: R, b: R0}}
+    inputs:
+      R: {not_stated: true, kind: per sample}
+      R0: {not_stated: true, kind: per sample, note: "R0 presumably the resistance before cycling (after the initial 22% strain); not stated"}
+    output: F2b_RR0.values.rr0_text
+    note: R and R0 are not printed and Fig. 2b has no readings.
+  # --- Fig. 3a: local strain as defined
+  F3a_max_strain.local_strain:
+    item: F3a_max_strain
+    formula: "e = L0/L"
+    anchor: {quote: "The local strain is defined as the ratio between the total initial distance (relaxed state) and the new total distance (contracted state)", where: 'p. 158, text'}
+    library: {formula: ratio_def, vars: {r: e, a: L0, b: L}}
+    inputs:
+      L0: {not_stated: true, kind: per sample, note: 'total distance to points within 120 µm, relaxed state'}
+      L: {not_stated: true, kind: per sample, note: 'total distance to the same points, contracted state'}
+    alternatives:
+    - {label: "ratio minus one (printed as a percent)", formula: "e = L0/L - 1"}
+    - {label: "relative shortening", formula: "e = (L0 - L)/L0"}
+    note: As defined the ratio is near 1, but the values are printed as 1.6–5.2 %. The maximum over the 96 tracked points (and how the three repeats are combined) is a further reduction not stated. No output named because no input is available per group.
+  # --- Supplementary Fig. 15b: propagation speed from distance and delay
+  S15b_speed.speed_ab:
+    item: S15b_speed
+    group: ab
+    formula: "v = d/dt"
+    anchor: {quote: "Average delay time and corresponding speed at different position", where: Supplementary Fig. 15 legend, file: 41565_2018_331_MOESM1_ESM.pdf}
+    library: {formula: ratio_def, vars: {r: v, a: d, b: dt}}
+    inputs:
+      d: {printed: "3", unit: mm, kind: constant, anchor: {quote: "The distances of A-B, B-C, and A-C are 3, 3, and 6", where: Supplementary Fig. 15 legend, file: 41565_2018_331_MOESM1_ESM.pdf}}
+      dt: {value: S15b_delay.values.delay_3mm_text, part: mean, kind: per sample}
+    output_unit: cm/s
+    aggregation: not stated
+    note: No speed is printed (plotted only; no readings). The 3-mm delay is printed once for A-B and B-C.
+  S15b_speed.speed_bc:
+    item: S15b_speed
+    group: bc
+    formula: "v = d/dt"
+    anchor: {quote: "Average delay time and corresponding speed at different position", where: Supplementary Fig. 15 legend, file: 41565_2018_331_MOESM1_ESM.pdf}
+    library: {formula: ratio_def, vars: {r: v, a: d, b: dt}}
+    inputs:
+      d: {printed: "3", unit: mm, kind: constant, anchor: {quote: "The distances of A-B, B-C, and A-C are 3, 3, and 6", where: Supplementary Fig. 15 legend, file: 41565_2018_331_MOESM1_ESM.pdf}}
+      dt: {value: S15b_delay.values.delay_3mm_text, part: mean, kind: per sample}
+    output_unit: cm/s
+    aggregation: not stated
+  S15b_speed.speed_ac:
+    item: S15b_speed
+    group: ac
+    formula: "v = d/dt"
+    anchor: {quote: "Average delay time and corresponding speed at different position", where: Supplementary Fig. 15 legend, file: 41565_2018_331_MOESM1_ESM.pdf}
+    library: {formula: ratio_def, vars: {r: v, a: d, b: dt}}
+    inputs:
+      d: {printed: "6", unit: mm, kind: constant, anchor: {quote: "The distances of A-B, B-C, and A-C are 3, 3, and 6", where: Supplementary Fig. 15 legend, file: 41565_2018_331_MOESM1_ESM.pdf}}
+      dt: {value: S15b_delay.values.delay_ac_text, part: mean, kind: per sample}
+    output_unit: cm/s
+    aggregation: not stated
+  # --- Fig. 2d: effective Young's modulus from tensile force
+  F2d_modulus.modulus_p100:
+    item: F2d_modulus
+    group: p100
+    formula: not stated
+    anchor: {quote: "Assuming that fibres have a uniform thickness and diameter, the effective Young’s modulus of the fibre sheets", where: 'p. 158, text'}
+    library: {formula: force_from_strain_modulus_area, vars: {F: F, E: E, A: A, eps: eps}}
+    inputs:
+      F: {item: F2d_force, kind: per sample}
+      A: {not_stated: true, kind: not stated, note: 'effective cross-section of fibres of uniform thickness and diameter; not printed'}
+      eps: {not_stated: true, kind: not stated, note: the strain at which 0.62 mN holds is not stated}
+    output: F2d_modulus.values.ym_p100_text
+    alternatives:
+    - {label: "slope of force against strain over area (modulus_from_force_strain_slope)"}
+  F2d_modulus.modulus_p400:
+    item: F2d_modulus
+    group: p400
+    formula: not stated
+    anchor: {quote: "Assuming that fibres have a uniform thickness and diameter, the effective Young’s modulus of the fibre sheets", where: 'p. 158, text'}
+    library: {formula: force_from_strain_modulus_area, vars: {F: F, E: E, A: A, eps: eps}}
+    inputs:
+      F: {item: F2d_force, kind: per sample}
+      A: {not_stated: true, kind: not stated, note: 'effective cross-section of fibres of uniform thickness and diameter; not printed'}
+      eps: {not_stated: true, kind: not stated, note: the strain at which 7.56 mN holds is not stated}
+    output: F2d_modulus.values.ym_p400_text
+    alternatives:
+    - {label: "slope of force against strain over area (modulus_from_force_strain_slope)"}
+  F2d_modulus.modulus_pu:
+    item: F2d_modulus
+    group: pu
+    formula: not stated
+    anchor: {quote: "The effective Young’s modulus of the polyurethane nanosubstrate was estimated", where: 'p. 158, text'}
+    library: {formula: force_from_strain_modulus_area, vars: {F: F, E: E, A: A, eps: eps}}
+    inputs:
+      F: {value: F2d_force_pu.values.force_pu_results, kind: per sample, note: printed as an upper bound ('less than 0.4')}
+      A: {not_stated: true, kind: not stated, note: 'effective cross-section of fibres of uniform thickness and diameter; not printed'}
+      eps: {printed: "10", unit: '%', kind: constant, anchor: {quote: "was less than 0.4 mN at a strain of 10%", where: 'p. 158, text'}}
+    output: F2d_modulus.values.ym_pu_text
+    alternatives:
+    - {label: "slope of force against strain over area (modulus_from_force_strain_slope)"}
+  # --- Fig. 4d: signal-to-noise ratio in dB
+  F4d_snr.snr_before:
+    item: F4d_snr
+    group: before
+    formula: not stated
+    anchor: not stated
+    no_formula: 'SNR printed in dB; whether amplitude (20 log10) or power (10 log10), and how signal and noise were measured, is not stated; neither is printed. No decibel entry in the library.'
+    inputs:
+      signal: {not_stated: true, kind: per sample}
+      noise: {not_stated: true, kind: per sample}
+    output: F4d_snr.values.snr_before_text
+  F4d_snr.snr_iso:
+    item: F4d_snr
+    group: iso
+    formula: not stated
+    anchor: not stated
+    no_formula: 'SNR printed in dB; whether amplitude (20 log10) or power (10 log10), and how signal and noise were measured, is not stated; neither is printed. No decibel entry in the library.'
+    inputs:
+      signal: {not_stated: true, kind: per sample}
+      noise: {not_stated: true, kind: per sample}
+    output: F4d_snr.values.snr_iso_text
+assumptions:
+  F2d_modulus.modulus_p100:
+    model: force_from_strain_modulus_area
+    assumptions:
+      linear elastic material: {reported: not stated}
+      small strain: {reported: not stated}
+  F2d_modulus.modulus_p400:
+    model: force_from_strain_modulus_area
+    assumptions:
+      linear elastic material: {reported: not stated}
+      small strain: {reported: not stated}
+  F2d_modulus.modulus_pu:
+    model: force_from_strain_modulus_area
+    assumptions:
+      linear elastic material: {reported: not stated}
+      small strain: {reported: {strain: "at a strain of 10%"}}
+bounds:
+- {item: S2_coverage, value: S2_coverage.values.coverage_lo_text, formula: fraction_bounds}
+- {item: S2_coverage, value: S2_coverage.values.coverage_hi_text, formula: fraction_bounds}
+proposals:
+- formula: cv_of_three
+  kind: derived
+  statement: The coefficient of variation of three values a, b, c (sample SD with divisor n - 1, over their mean) is sqrt(((2a-b-c)^2 + (2b-a-c)^2 + (2c-a-b)^2)/2)/(a + b + c).
+  equations:
+  - cv = sqrt(((2*a - b - c)**2 + (2*b - a - c)**2 + (2*c - a - b)**2)/2)/(a + b + c)
+  variables: {cv: dimensionless, a: D, b: D, c: D, m: D, sd: D, S: D, Q: D**2, n: count}
+  assumes:
+  - n = 3
+  - S = a + b + c
+  - Q = a**2 + b**2 + c**2
+  uses:
+  - {formula: mean_def, subs: {m: m, S: S, n: n}}
+  - {formula: sd_def, subs: {sd: sd, Q: Q, m: m, n: n}}
+  - {formula: cv_def, subs: {cv: cv, sd: sd, m: m}}
+  does_not_apply: a population SD (divisor n), a range over the mean, or a different number of values
+  tests:
+  - {given: {a: 1.0, b: 2.0, c: 3.0}, expect: {cv: 0.5}}
+  - {given: {a: 70.0, b: 30.0, c: 20.0}, expect: {cv: 0.6614378277661476}}
+  - {given: {a: 1.0, b: 2.0, c: 3.0}, does_not_apply: "population SD over the mean: 0.408, not 0.5"}

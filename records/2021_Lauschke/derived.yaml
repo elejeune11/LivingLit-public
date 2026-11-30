@@ -1,0 +1,172 @@
+record: 2021_Lauschke
+formula_library_version: 91
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # --- beat score: mean over the EBs of one experiment
+  F2a_beat.mean: &beat
+    item: F2a_beat
+    formula: "m = S/n"
+    anchor: &beat_anchor {quote: "The beat score was calculated as the average of 32 EBs in each experiment", where: "Methods, Data processing"}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs: &beat_inputs
+      S: {not_stated: true, kind: per sample, note: "sum of the 0/1/2 scores of the EBs of one experiment; not printed"}
+      n: {printed: "32", anchor: *beat_anchor, kind: constant}
+    output: F2a_beat.values.beat_score_text
+    aggregation: not stated
+    note: "the average is stated within one experiment; how the three experiments are combined is not stated"
+  F3a_beat_wt.mean: &beat2
+    item: F3a_beat_wt
+    formula: "m = S/n"
+    anchor: *beat_anchor
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs: *beat_inputs
+    aggregation: not stated
+  F3a_beat_c44.mean: {<<: *beat2, item: F3a_beat_c44}
+  F3c_beat_wt.mean: {<<: *beat2, item: F3c_beat_wt}
+  F3c_beat_c44.mean: {<<: *beat2, item: F3c_beat_c44}
+  F4a_beat_wt.mean: {<<: *beat2, item: F4a_beat_wt}
+  F4b_beat_c44.mean: {<<: *beat2, item: F4b_beat_c44}
+  F4c_beat_c73.mean: {<<: *beat2, item: F4c_beat_c73}
+  S1_beat.mean: {<<: *beat2, item: S1_beat}
+
+  # --- luminescence time course: mean over 32 wells of one experiment
+  F2c_lum_c44.mean: &lum
+    item: F2c_lum_c44
+    formula: "m = S/n"
+    anchor: &lum_anchor {quote: "the average luminescence intensity of 32 wells was calculated", where: "Methods, Data processing"}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: "sum over the wells of one experiment; not printed"}
+      n: {printed: "32", anchor: *lum_anchor, kind: constant}
+    aggregation: not stated
+    note: "the averages of three biological experiments are then analysed"
+  F2c_lum_c73.mean: {<<: *lum, item: F2c_lum_c73}
+
+  # --- qRT-PCR
+  F2b_tnnt2.reference_ct: &ref
+    item: F2b_tnnt2
+    formula: "cr = (cg + ca)/2"
+    anchor: {quote: "relative to the average of the house-keeping genes GAPDH", where: "Methods, qRT-PCR analysis"}
+    library: {formula: mean_of_two, vars: {m: cr, a: cg, b: ca}}
+    inputs:
+      cg: {not_stated: true, kind: per sample, note: "Ct of GAPDH"}
+      ca: {not_stated: true, kind: per sample, note: "Ct of ACTB"}
+    alternatives:
+      - {label: average of Ct values}
+      - {label: average of relative quantities, formula: "cr = -log((2**(-cg) + 2**(-ca))/2)/log(2)"}
+  F2b_tnnt2.fold: &fold
+    item: F2b_tnnt2
+    formula: "r = 2**(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "calculated with the 2−ΔΔCT method relative to the average", where: "Methods, qRT-PCR analysis"}
+    library: {formula: fold_change_from_ct, vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs: &fold_inputs
+      ct: {not_stated: true, kind: per sample, note: "Ct of the target gene"}
+      cr: {derived: F2b_tnnt2.reference_ct, kind: per sample}
+      c0t: {not_stated: true, note: "Ct of the target gene in the calibrator; the calibrator is not stated"}
+      c0r: {not_stated: true, note: "reference Ct in the calibrator"}
+    aggregation: not stated
+  F2b_myh7.reference_ct: {<<: *ref, item: F2b_myh7}
+  F2b_myh7.fold:
+    <<: *fold
+    item: F2b_myh7
+    inputs: {<<: *fold_inputs, cr: {derived: F2b_myh7.reference_ct, kind: per sample}}
+  F2d_nkx25.reference_ct: {<<: *ref, item: F2d_nkx25}
+  F2d_nkx25.fold:
+    <<: *fold
+    item: F2d_nkx25
+    inputs: {<<: *fold_inputs, cr: {derived: F2d_nkx25.reference_ct, kind: per sample}}
+  F2b_line_effect.fold:
+    <<: *fold
+    item: F2b_line_effect
+    note: "the two-way ANOVA is run on the TNNT2 and MYH7 expression values of Fig. 2b"
+    inputs: {<<: *fold_inputs, cr: {not_stated: true, kind: per sample, note: "reference Ct, as in F2b_tnnt2 and F2b_myh7"}}
+  F2d_line_effect.fold:
+    <<: *fold
+    item: F2d_line_effect
+    inputs: {<<: *fold_inputs, cr: {derived: F2d_nkx25.reference_ct, kind: per sample}}
+
+  # --- luminescence normalised to the mean of the controls
+  F3b_lum_c44_25.norm: &norm
+    item: F3b_lum_c44_25
+    group: c44_25
+    formula: "r = a/b"
+    anchor: {quote: "the average of the controls was calculated and the average of each concentration normalized to that average", where: "Methods, Data processing"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: "average luminescence of the concentration; not printed"}
+      b: {not_stated: true, kind: not stated, note: "average luminescence of the controls; per experiment or pooled not stated"}
+    aggregation: of means
+  F3b_lum_c44_50.norm: {<<: *norm, item: F3b_lum_c44_50, group: c44_50}
+  F3b_lum_c44_100.norm: {<<: *norm, item: F3b_lum_c44_100, group: c44_100}
+  F3b_lum_c44_200.norm: {<<: *norm, item: F3b_lum_c44_200, group: c44_200}
+  F3b_lum_c44_300.norm: {<<: *norm, item: F3b_lum_c44_300, group: c44_300}
+  F3d_lum_c44.norm: {<<: *norm, item: F3d_lum_c44, group: c44_thal}
+  F4b_lum_c44_trend.norm: {<<: *norm, item: F4b_lum_c44_trend, group: c44_low}
+  F4b_lum_c44_loec.norm: {<<: *norm, item: F4b_lum_c44_loec, group: c44_0_3}
+  F4c_lum_c73_loec.norm: {<<: *norm, item: F4c_lum_c73_loec, group: c73_0_1}
+
+  # --- absolute IC50 and LOEC
+  T1_ic50.fit_c44: &fit
+    item: T1_ic50
+    group: c44
+    formula: "y = lo + (hi - lo)/(1 + (x/c)**h)"
+    anchor: {quote: "four-parameter logistic curve fit with the", where: "Methods, Data processing"}
+    library: {formula: four_parameter_logistic_inhibition, vars: {y: y, lo: lo, hi: hi, x: x, c: c, h: h}}
+    inputs: &fit_inputs
+      lo: {printed: "0", anchor: {quote: "lower limit set to 0 and the upper limit to 1", where: "Methods, Data processing"}, kind: constant}
+      hi: {printed: "1", anchor: {quote: "lower limit set to 0 and the upper limit to 1", where: "Methods, Data processing"}, kind: constant}
+      x: {not_stated: true, kind: per sample, note: "thalidomide concentration of a point"}
+      h: {not_stated: true, kind: constant, note: "fitted Hill slope; not printed"}
+      c: {value: T1_ic50.values.ic50_c44_table, kind: constant, note: "the fitted parameter"}
+    note: "the IC50 is a fitted parameter, so it is an input here, not an output; the parameter F is set to 50, and with limits 0 and 1 the 50 % point is c itself"
+  T1_ic50.fit_c73:
+    <<: *fit
+    group: c73
+    inputs: {<<: *fit_inputs, c: {value: T1_ic50.values.ic50_c73_table, kind: constant, note: "the fitted parameter"}}
+  T1_loec.rule:
+    item: T1_loec
+    formula: not stated
+    anchor: {quote: "where each compound concentration was compared to the control", where: "Methods, Data processing"}
+    no_formula: "the lowest tested concentration with a significant Dunnett comparison: a selection rule, not closed-form algebra, and Dunnett's test is not in the library"
+
+assumptions:
+  F2b_tnnt2.fold: &pcr
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2b_myh7.fold: *pcr
+  F2d_nkx25.fold: *pcr
+  F2b_line_effect.fold: *pcr
+  F2d_line_effect.fold: *pcr
+  T1_ic50.fit_c44: &hill
+    model: four_parameter_logistic_inhibition
+    assumptions:
+      monotonic sigmoidal concentration-response: {reported: not stated}
+      the limits are the true plateaus of the response: {reported: not stated}
+  T1_ic50.fit_c73: *hill
+
+bounds:
+  - {item: F1ae_sox2_oct4, value: F1ae_sox2_oct4.values.sox2_oct4, formula: fraction_bounds}
+  - {item: F1ae_ssea4, value: F1ae_ssea4.values.ssea4, formula: fraction_bounds}
+  - {item: F1ae_ssea1, value: F1ae_ssea1.values.ssea1, formula: fraction_bounds}
+  - {item: F1ae_tra181, value: F1ae_tra181.values.tra181, formula: fraction_bounds}
+
+proposals:
+  - formula: four_parameter_logistic_inhibition
+    kind: model
+    statement: A decreasing concentration-response follows a four-parameter logistic (Hill) curve between an upper limit hi and a lower limit lo, half-way between them at concentration c, with Hill slope h.
+    equations: ["y = lo + (hi - lo)/(1 + (x/c)**h)"]
+    variables: {y: D, lo: D, hi: D, x: concentration, c: concentration, h: dimensionless}
+    assumes:
+      - monotonic sigmoidal concentration-response
+      - the limits are the true plateaus of the response
+    does_not_apply: a biphasic or bell-shaped response; an absolute IC50 read at a fixed response when the limits are not 0 and 1 (then c is the relative IC50 only)
+    tests:
+      - {given: {lo: 0, hi: 1, x: 2, c: 2, h: 1.5}, expect: {y: 0.5}}
+      - {given: {lo: 0, hi: 1, x: 6, c: 2, h: 1}, expect: {y: 0.25}}
+      - {given: {lo: 0.2, hi: 1, x: 2, c: 2, h: 1}, does_not_apply: "absolute 50 % point with a lower limit of 0.2: the response at c is 0.6, not 0.5"}
+    cites:
+      text: "Neubig RR, Spedding M, Kenakin T, Christopoulos A. IUPHAR Committee on Receptor Nomenclature and Drug Classification XXXVIII. Update on terms and symbols in quantitative pharmacology. Pharmacol Rev 55, 597-606 (2003) (Hill/logistic equation)"
+      url: https://doi.org/10.1124/pr.55.4.4

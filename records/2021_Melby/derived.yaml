@@ -1,0 +1,568 @@
+record: 2021_Melby
+formula_library_version: 85
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F3B_mass_pTpm.mass_error:
+    item: F3B_mass_pTpm
+    group: d23
+    measure: mass error (ppm)
+    formula: e = 10^6*Abs(Em - Cm)/Cm
+    anchor: not stated
+    library:
+      formula: relative_error_ppm
+      vars:
+        e: e
+        a: Em
+        b: Cm
+        m: Cm
+    inputs:
+      Em:
+        value: F3B_mass_pTpm.values.experimental
+        kind: constant
+      Cm:
+        value: F3B_mass_pTpm.values.calculated
+        kind: constant
+    output: F3B_mass_pTpm.values.mass_error
+    alternatives:
+    - label: signed mass error
+      formula: e = 10^6*(Em - Cm)/Cm
+      note: the usual signed definition; gives a negative value for all three insets, where the figure prints a positive one
+    note: the inset prints C (calculated) and E (experimental) monoisotopic masses with a ppm value; no formula is printed,
+      and ppm mass error is the operation the label names. Magnitude form chosen because the printed values are positive while
+      E < C.
+  F3B_mass_pcTnT6.mass_error:
+    item: F3B_mass_pcTnT6
+    group: d23
+    measure: mass error (ppm)
+    formula: e = 10^6*Abs(Em - Cm)/Cm
+    anchor: not stated
+    library:
+      formula: relative_error_ppm
+      vars:
+        e: e
+        a: Em
+        b: Cm
+        m: Cm
+    inputs:
+      Em:
+        value: F3B_mass_pcTnT6.values.experimental
+        kind: constant
+      Cm:
+        value: F3B_mass_pcTnT6.values.calculated
+        kind: constant
+    output: F3B_mass_pcTnT6.values.mass_error
+    alternatives:
+    - label: signed mass error
+      formula: e = 10^6*(Em - Cm)/Cm
+    note: as F3B_mass_pTpm.mass_error
+  F3B_mass_pcTnI.mass_error:
+    item: F3B_mass_pcTnI
+    group: d23
+    measure: mass error (ppm)
+    formula: e = 10^6*Abs(Em - Cm)/Cm
+    anchor: not stated
+    library:
+      formula: relative_error_ppm
+      vars:
+        e: e
+        a: Em
+        b: Cm
+        m: Cm
+    inputs:
+      Em:
+        value: F3B_mass_pcTnI.values.experimental
+        kind: constant
+      Cm:
+        value: F3B_mass_pcTnI.values.calculated
+        kind: constant
+    output: F3B_mass_pcTnI.values.mass_error
+    alternatives:
+    - label: signed mass error
+      formula: e = 10^6*(Em - Cm)/Cm
+    note: as F3B_mass_pTpm.mass_error
+  F3B_pTpm.ptotal:
+    item: F3B_pTpm
+    measure: relative phosphorylation (Ptotal)
+    formula: P = Pi/Pp
+    anchor:
+      quote: the relative abundance of a particular proteoform (Ptotal) is reported as the ratio of the peak intensity of
+        the proteoform (mol Pi) to the summed peak intensities
+      where: Methods, Top-Down LC-MS/MS Analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: P
+        a: Pi
+        b: Pp
+    inputs:
+      Pi:
+        not_stated: true
+        kind: per sample
+        note: peak intensity of the phosphorylated proteoform in each hiPSC-ECT's deconvoluted spectrum
+      Pp:
+        not_stated: true
+        kind: per sample
+        note: summed peak intensities of all proteoforms of the protein
+    note: no printed value to rebuild (box plots only, read in readings.yaml as F3 pTpm d23/d51); the spectra intensities
+      are not printed and the MS dataset is not in the record
+  F3B_pcTnT6.ptotal:
+    item: F3B_pcTnT6
+    measure: relative phosphorylation (Ptotal)
+    formula: P = Pi/Pp
+    anchor:
+      quote: the relative abundance of a particular proteoform (Ptotal) is reported as the ratio of the peak intensity of
+        the proteoform (mol Pi) to the summed peak intensities
+      where: Methods, Top-Down LC-MS/MS Analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: P
+        a: Pi
+        b: Pp
+    inputs:
+      Pi:
+        not_stated: true
+        kind: per sample
+      Pp:
+        not_stated: true
+        kind: per sample
+    note: as F3B_pTpm.ptotal
+  F3B_pcTnI.ptotal:
+    item: F3B_pcTnI
+    measure: relative phosphorylation (Ptotal)
+    formula: P = Pi/Pp
+    anchor:
+      quote: the relative abundance of a particular proteoform (Ptotal) is reported as the ratio of the peak intensity of
+        the proteoform (mol Pi) to the summed peak intensities
+      where: Methods, Top-Down LC-MS/MS Analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: P
+        a: Pi
+        b: Pp
+    inputs:
+      Pi:
+        not_stated: true
+        kind: per sample
+      Pp:
+        not_stated: true
+        kind: per sample
+    note: as F3B_pTpm.ptotal
+  S7D_MLC1v_MLC1a.isoform_ratio:
+    item: S7D_MLC1v_MLC1a
+    measure: MLC-1v to MLC-1a ratio
+    formula: R = A1/A2
+    anchor:
+      quote: Relative abundance of the selected protein isoforms was measured by the ratio of their area under the curve (AUC)
+        from their respective EICs
+      where: Methods, Top-Down LC-MS/MS Analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: R
+        a: A1
+        b: A2
+    inputs:
+      A1:
+        not_stated: true
+        kind: per sample
+        note: AUC of the MLC-1v EIC
+      A2:
+        not_stated: true
+        kind: per sample
+        note: AUC of the MLC-1a EIC
+    note: no printed value to rebuild (box plot read as S7 d23/d51); EIC areas not printed
+  S10D_cTnI_ssTnI.isoform_ratio:
+    item: S10D_cTnI_ssTnI
+    measure: cTnI to ssTnI ratio
+    formula: R = A1/A2
+    anchor:
+      quote: Relative abundance of the selected protein isoforms was measured by the ratio of their area under the curve (AUC)
+        from their respective EICs
+      where: Methods, Top-Down LC-MS/MS Analysis
+    library:
+      formula: ratio_def
+      vars:
+        r: R
+        a: A1
+        b: A2
+    inputs:
+      A1:
+        not_stated: true
+        kind: per sample
+        note: AUC of the cTnI EIC
+      A2:
+        not_stated: true
+        kind: per sample
+        note: AUC of the ssTnI EIC
+    note: no printed value to rebuild (box plot read as S10 d23/d51); EIC areas not printed
+  F2_twitch_force.force_per_area:
+    item: F2_twitch_force
+    measure: twitch force magnitude (mN/mm2)
+    formula: not stated
+    anchor: not stated
+    no_formula: TF is printed in mN/mm2 (force per area) but neither the normalising area (cross-section, how measured) nor
+      the normalisation is stated; the force method is given by citation (refs 11, 24, 27, 28)
+    inputs:
+      F:
+        by_reference:
+          citation: ref11
+          anchor:
+            quote: Isometric twitch force was measured in hiPSC-ECT using procedures similar to those previously reported.
+            where: Methods, Twitch Force Measurements
+        kind: per sample
+      A:
+        not_stated: true
+        kind: not stated
+  F4A.r2:
+    item: F4A
+    measure: R2 of standard linear regression
+    formula: not stated
+    anchor:
+      quote: All associations were obtained using a standard linear regression model, and R2 and p-values are indicated in
+        each panel.
+      where: Fig. 4 legend
+    no_formula: no library entry for the coefficient of determination of a linear regression; the per-sample pairs (CT100,
+      Ptotal) of each hiPSC-ECT are not recorded (Fig. 4 not read; Fig. 2 and 3 points cannot be paired)
+    inputs:
+      x:
+        item: F2_CT100
+        kind: per sample
+      y:
+        item: F3B_pTpm
+        kind: per sample
+    output: F4A.values.R2_figure
+  F4B.r2:
+    item: F4B
+    measure: R2 of standard linear regression
+    formula: not stated
+    anchor:
+      quote: All associations were obtained using a standard linear regression model, and R2 and p-values are indicated in
+        each panel.
+      where: Fig. 4 legend
+    no_formula: no library entry for the coefficient of determination of a linear regression; per-sample pairs not recorded
+    inputs:
+      x:
+        item: F2_twitch_force
+        kind: per sample
+      y:
+        item: F3B_pTpm
+        kind: per sample
+    output: F4B.values.R2_figure
+  F4C.r2:
+    item: F4C
+    measure: R2 of standard linear regression
+    formula: not stated
+    anchor:
+      quote: All associations were obtained using a standard linear regression model, and R2 and p-values are indicated in
+        each panel.
+      where: Fig. 4 legend
+    no_formula: no library entry for the coefficient of determination of a linear regression; per-sample pairs not recorded
+    inputs:
+      x:
+        item: F2_RT50
+        kind: per sample
+      y:
+        item: F3B_pTpm
+        kind: per sample
+    output: F4C.values.R2_figure
+  S11A.r2:
+    item: S11A
+    measure: R2 of standard linear regression
+    formula: not stated
+    anchor: not stated
+    no_formula: regression R2 (Supplementary Figure S11, legend anchored on the item); no library entry; per-sample pairs
+      not recorded
+    inputs:
+      x:
+        item: F2_CT100
+        kind: per sample
+      y:
+        item: F3B_pcTnT6
+        kind: per sample
+    output: S11A.values.R2_figure
+  S11B.r2:
+    item: S11B
+    measure: R2 of standard linear regression
+    formula: not stated
+    anchor: not stated
+    no_formula: regression R2 (Supplementary Figure S11); no library entry; per-sample pairs not recorded
+    inputs:
+      x:
+        item: F2_twitch_force
+        kind: per sample
+      y:
+        item: F3B_pcTnT6
+        kind: per sample
+    output: S11B.values.R2_figure
+  S11C.r2:
+    item: S11C
+    measure: R2 of standard linear regression
+    formula: not stated
+    anchor: not stated
+    no_formula: regression R2 (Supplementary Figure S11); no library entry; per-sample pairs not recorded
+    inputs:
+      x:
+        item: F2_RT50
+        kind: per sample
+      y:
+        item: F3B_pcTnT6
+        kind: per sample
+    output: S11C.values.R2_figure
+  S11D.r2:
+    item: S11D
+    measure: R2 of standard linear regression
+    formula: not stated
+    anchor: not stated
+    no_formula: regression R2 (Supplementary Figure S11); no library entry; per-sample pairs not recorded
+    inputs:
+      x:
+        item: F2_CT100
+        kind: per sample
+      y:
+        item: F3B_pcTnI
+        kind: per sample
+    output: S11D.values.R2_figure
+  S11E.r2:
+    item: S11E
+    measure: R2 of standard linear regression
+    formula: not stated
+    anchor: not stated
+    no_formula: regression R2 (Supplementary Figure S11); no library entry; per-sample pairs not recorded
+    inputs:
+      x:
+        item: F2_twitch_force
+        kind: per sample
+      y:
+        item: F3B_pcTnI
+        kind: per sample
+    output: S11E.values.R2_figure
+  S11F.r2:
+    item: S11F
+    measure: R2 of standard linear regression
+    formula: not stated
+    anchor: not stated
+    no_formula: regression R2 (Supplementary Figure S11); no library entry; per-sample pairs not recorded
+    inputs:
+      x:
+        item: F2_RT50
+        kind: per sample
+      y:
+        item: F3B_pcTnI
+        kind: per sample
+    output: S11F.values.R2_figure
+  S12A.r2:
+    item: S12A
+    measure: R2 of regression on time-normalised values
+    formula: not stated
+    anchor: &id001
+      quote: the normalized contractile parameter and phosphorylation values were obtained using the model's residuals and
+        the estimated respective age coefficients
+      where: Methods, Statistical Analysis
+    no_formula: the normalisation is a fitted multivariate linear model with age as the independent variable, and how residuals
+      and age coefficients are combined is not stated; beyond closed-form algebra in the library
+    inputs:
+      x:
+        item: F2_CT100
+        kind: per sample
+        note: normalised for time in culture by the age model
+      y:
+        item: F3B_pTpm
+        kind: per sample
+        note: normalised for time in culture by the age model
+      age: &id002
+        not_stated: true
+        kind: per sample
+        note: day 23 or day 51 as the model's independent variable
+    output: S12A.values.R2_figure
+  S12B.r2:
+    item: S12B
+    measure: R2 of regression on time-normalised values
+    formula: not stated
+    anchor: *id001
+    no_formula: the normalisation is a fitted multivariate linear model with age as the independent variable, and how residuals
+      and age coefficients are combined is not stated; beyond closed-form algebra in the library
+    inputs:
+      x:
+        item: F2_twitch_force
+        kind: per sample
+        note: normalised for time in culture by the age model
+      y:
+        item: F3B_pTpm
+        kind: per sample
+        note: normalised for time in culture by the age model
+      age: *id002
+    output: S12B.values.R2_figure
+  S12C.r2:
+    item: S12C
+    measure: R2 of regression on time-normalised values
+    formula: not stated
+    anchor: *id001
+    no_formula: the normalisation is a fitted multivariate linear model with age as the independent variable, and how residuals
+      and age coefficients are combined is not stated; beyond closed-form algebra in the library
+    inputs:
+      x:
+        item: F2_RT50
+        kind: per sample
+        note: normalised for time in culture by the age model
+      y:
+        item: F3B_pTpm
+        kind: per sample
+        note: normalised for time in culture by the age model
+      age: *id002
+    output: S12C.values.R2_figure
+  S12D.r2:
+    item: S12D
+    measure: R2 of regression on time-normalised values
+    formula: not stated
+    anchor: *id001
+    no_formula: the normalisation is a fitted multivariate linear model with age as the independent variable, and how residuals
+      and age coefficients are combined is not stated; beyond closed-form algebra in the library
+    inputs:
+      x:
+        item: F2_CT100
+        kind: per sample
+        note: normalised for time in culture by the age model
+      y:
+        item: F3B_pcTnT6
+        kind: per sample
+        note: normalised for time in culture by the age model
+      age: *id002
+    output: S12D.values.R2_figure
+  S12E.r2:
+    item: S12E
+    measure: R2 of regression on time-normalised values
+    formula: not stated
+    anchor: *id001
+    no_formula: the normalisation is a fitted multivariate linear model with age as the independent variable, and how residuals
+      and age coefficients are combined is not stated; beyond closed-form algebra in the library
+    inputs:
+      x:
+        item: F2_twitch_force
+        kind: per sample
+        note: normalised for time in culture by the age model
+      y:
+        item: F3B_pcTnT6
+        kind: per sample
+        note: normalised for time in culture by the age model
+      age: *id002
+    output: S12E.values.R2_figure
+  S12F.r2:
+    item: S12F
+    measure: R2 of regression on time-normalised values
+    formula: not stated
+    anchor: *id001
+    no_formula: the normalisation is a fitted multivariate linear model with age as the independent variable, and how residuals
+      and age coefficients are combined is not stated; beyond closed-form algebra in the library
+    inputs:
+      x:
+        item: F2_RT50
+        kind: per sample
+        note: normalised for time in culture by the age model
+      y:
+        item: F3B_pcTnT6
+        kind: per sample
+        note: normalised for time in culture by the age model
+      age: *id002
+    output: S12F.values.R2_figure
+  S12G.r2:
+    item: S12G
+    measure: R2 of regression on time-normalised values
+    formula: not stated
+    anchor: *id001
+    no_formula: the normalisation is a fitted multivariate linear model with age as the independent variable, and how residuals
+      and age coefficients are combined is not stated; beyond closed-form algebra in the library
+    inputs:
+      x:
+        item: F2_CT100
+        kind: per sample
+        note: normalised for time in culture by the age model
+      y:
+        item: F3B_pcTnI
+        kind: per sample
+        note: normalised for time in culture by the age model
+      age: *id002
+    output: S12G.values.R2_figure
+  S12H.r2:
+    item: S12H
+    measure: R2 of regression on time-normalised values
+    formula: not stated
+    anchor: *id001
+    no_formula: the normalisation is a fitted multivariate linear model with age as the independent variable, and how residuals
+      and age coefficients are combined is not stated; beyond closed-form algebra in the library
+    inputs:
+      x:
+        item: F2_twitch_force
+        kind: per sample
+        note: normalised for time in culture by the age model
+      y:
+        item: F3B_pcTnI
+        kind: per sample
+        note: normalised for time in culture by the age model
+      age: *id002
+    output: S12H.values.R2_figure
+  S12I.r2:
+    item: S12I
+    measure: R2 of regression on time-normalised values
+    formula: not stated
+    anchor: *id001
+    no_formula: the normalisation is a fitted multivariate linear model with age as the independent variable, and how residuals
+      and age coefficients are combined is not stated; beyond closed-form algebra in the library
+    inputs:
+      x:
+        item: F2_RT50
+        kind: per sample
+        note: normalised for time in culture by the age model
+      y:
+        item: F3B_pcTnI
+        kind: per sample
+        note: normalised for time in culture by the age model
+      age: *id002
+    output: S12I.values.R2_figure
+assumptions: {}
+bounds: []
+proposals:
+- formula: relative_error_ppm
+  kind: derived
+  statement: The magnitude of the difference between a measured and a reference value of the same kind, relative to the reference,
+    in parts per million (e.g. a mass error in ppm), is 10^6*|a - b|/m.
+  equations:
+  - e = 10^6*Abs(a - b)/m
+  variables:
+    e: dimensionless
+    r: dimensionless
+    a: D
+    b: D
+    m: D
+  assumes:
+  - e = 10^6*r
+  uses:
+  - formula: absolute_difference_over_reference
+    subs:
+      r: r
+      a: a
+      b: b
+      m: m
+  does_not_apply: a signed error (a - b)/m in ppm, an error in parts per hundred (%) or per billion, or an error relative
+    to the measured rather than the reference value
+  tests:
+  - given:
+      a: 999999
+      b: 1000000
+      m: 1000000
+    expect:
+      e: 1
+  - given:
+      a: 32749.6
+      b: 32749.81
+      m: 32749.81
+    expect:
+      e: 6.41225
+  - given:
+      a: 999999
+      b: 1000000
+      m: 1000000
+    does_not_apply: the signed form gives -1

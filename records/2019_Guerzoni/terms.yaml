@@ -1,0 +1,183 @@
+record: 2019_Guerzoni
+vocabulary_version: 297
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- platform
+- add_term:
+    field: platform
+    id: platform:bulk_hydrogel
+    label: bulk hydrogel
+    parent: null
+    definition: A macroscopic volume of hydrogel, with or without encapsulated cells, formed as one piece (a drop gelled in a culture well, or a sample gelled on an instrument) rather than as micrometre-scale particles.
+    scope: Use when a source names a bulk or macroscopic gel without a holding format; a gel cast and kept in a named mould is hydrogel cast in a mould, a free-floating slab of cell-laden gel is hydrogel macrotissue (under 3D engineered tissue), cell-laden hydrogel spheres are hydrogel microsphere, and a sample stated only as cell-free is cell-free material sample.
+# ---- preparation
+- add_synonym:
+    id: preparation:fixed
+    text: fixing
+    anchor: pipetted on a glass-bottomed Petri dish for fixing and staining with DAPI
+- add_synonym:
+    id: preparation:fixed
+    text: cell fixation
+    anchor: paraformaldehyde solution in PBS (Nakalai Tesque, Japan) for cell fixation
+# ---- cell types (CL:2000066 already serves cell_types and stromal_cell)
+- add_synonym:
+    id: CL:2000066
+    text: NHCF-V
+    anchor: a coculture of hiPSC-CM/ NHCF-V (75:25)
+# ---- treatment: the layer-by-layer fibronectin/gelatin coating
+- adopt:
+    field: treatment
+    id: CHEBI:5058
+    label: Fibronectin
+    lookup: searched chebi 'fibronectin' (exact label match); the FN of the FN-G layer-by-layer cell coating
+- adopt:
+    field: treatment
+    id: CHEBI:5291
+    label: gelatin
+    lookup: searched chebi 'gelatin' (exact label match); the G of the FN-G layer-by-layer cell coating
+- add_qualifier:
+    id: CHEBI:5058
+    name: form
+    dimension: text
+- add_qualifier:
+    id: CHEBI:5291
+    name: form
+    dimension: text
+# ---- measures
+- add_synonym:
+    id: measure:storage_modulus
+    text: storage modulus (G′)
+    anchor: rheology and expressed as the shear storage modulus (G′)
+- add_qualifier:
+    id: measure:storage_modulus
+    name: sampling
+    dimension: text
+- add_synonym:
+    id: measure:contraction_amplitude
+    text: beating amplitude
+    anchor: a higher beating amplitude is observed for LbL+ cells
+- add_synonym:
+    id: measure:cell_number
+    text: encapsulated cells per microgel
+    anchor: the number of encapsulated cells per microgel resembles a Poisson-like distribution
+- add_term:
+    field: measure
+    id: measure:cell_body_extension
+    label: cell body extension
+    parent: null
+    dimension: length
+    definition: Distance from the centre of a cell's body to the tip of its most protruded arm, measured on images of cells spreading in a 3D matrix.
+    scope: A centre-to-arm-tip distance of one cell; the long-axis length of a cell is cell length, its projected area is cell area, and a qualitative description of spreading is cell morphology.
+- add_term:
+    field: measure
+    id: measure:cell_growth
+    label: cell growth
+    parent: null
+    dimension: categorical
+    definition: Whether and how well cells grow in a culture or construct (spreading, multiplying or both, not separated by the source), judged from images.
+    scope: Use when a source says cells grow without saying whether it means their number or their spreading; proliferation stated as such is cell proliferation, assay not stated, a counted rise in cells is increase in cell number over culture time, and cell shape or spreading is cell morphology.
+- add_term:
+    field: measure
+    id: measure:hydrogel_network_density_imaged
+    label: hydrogel network density by imaging
+    parent: null
+    dimension: categorical
+    definition: How dense the polymer network of a hydrogel appears in fluorescence images of the labelled network (confocal or STED), judged by eye.
+    scope: An image-based, qualitative density of a gel's polymer network; a mesh size computed from swelling is hydrogel mesh size, crosslinks per volume computed from modulus or swelling are crosslink density, and the open-space fraction of a scaffold is porosity.
+- add_term:
+    field: measure
+    id: measure:indentation_elastic_modulus
+    label: indentation elastic modulus of a material
+    parent: measure:elastic_modulus
+    dimension: stress
+    definition: Young's modulus of a cell-free material specimen (a gel, a microgel, a film) from force-indentation curves of an AFM tip or colloidal probe fitted with a contact model such as Hertz.
+    scope: Local stiffness of a material by indentation; single living cells by indentation are cell elastic modulus, bulk compression is compressive modulus, a modulus from an assumed fibre geometry is effective elastic modulus, and a stress-strain slope of a whole specimen stays on the parent.
+- add_term:
+    field: measure
+    id: measure:beating_cell_count
+    label: number of beating cells
+    parent: measure:beating_presence
+    dimension: dimensionless
+    definition: Count of single cells seen beating in a culture or construct at a stated time, judged from microscopy or videos.
+    scope: A count of beating single cells, not a share; a share of cells is fraction of cells beating (and not beating), a count of aggregates is number of beating aggregates, a count of regions is number of contracting regions observed, shares of constructs, differentiations or area are their own fractions, and a graded extent is beating uniformity.
+- add_term:
+    field: measure
+    id: measure:cell_cluster_size_in_matrix
+    label: size of cell clusters within a matrix
+    parent: null
+    dimension: length
+    definition: Size, as a length, of multicellular clusters that cells form by growing together inside a hydrogel or other matrix, measured on images.
+    scope: Clusters formed inside a matrix during culture; clusters of a few cells made by partial dissociation are cell cluster diameter, scaffold-free aggregates in suspension are cell aggregate diameter, and a single cell is cell diameter.
+# ---- standing keys for the measures this paper adds
+- standing_key:
+    measure: measure:cell_body_extension
+    value: {must_match: [platform@1, substrate, cell_types, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement, platform@1]}
+- standing_key:
+    measure: measure:cell_growth
+    value: {must_match: [platform@1, substrate, cell_types, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement, platform@1]}
+- standing_key:
+    measure: measure:hydrogel_network_density_imaged
+    value: {must_match: [platform@1, substrate, method], may_vary: []}
+    direction: {must_match: [contrast], may_vary: [platform@1, substrate]}
+- standing_key:
+    measure: measure:indentation_elastic_modulus
+    value: {must_match: [platform@1, substrate, cell_types, measurement_medium, temperature], may_vary: []}
+    direction: {must_match: [contrast, platform@1], may_vary: [substrate]}
+- standing_key:
+    measure: measure:beating_cell_count
+    value: {must_match: [platform@1, cell_types, pacing, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:cell_cluster_size_in_matrix
+    value: {must_match: [platform@1, substrate, cell_types, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+mappings:
+- field: platform
+  stated: microgel
+  terms: [platform:hydrogel_microsphere]
+  note: PEG microgels made as monodisperse droplets in a flow-focusing chip and cultured free in medium; no synonym added because 'microgel' also names rod-shaped and other non-spherical microgels. Units F2A and F2B (STED, AFM) use cell-free microgels; their cell_types 'not applicable' carries that.
+- field: treatment
+  stated: FN-G nanofilm
+  terms: [CHEBI:5058, CHEBI:5291]
+  qualifiers:
+    form: layer-by-layer (FN/G)4FN nanofilm deposited on the cell membranes before encapsulation
+  note: the LbL+ vs LbL- contrast; an earlier paper put the same coating in substrate (substrate:fn_gelatin_nanofilm), logged for the re-map checkpoint.
+- field: measure
+  stated: storage modulus (G′) over time
+  terms: [measure:storage_modulus]
+  qualifiers:
+    sampling: time sweep during gelation (G′ against time)
+- field: measure
+  stated: porous network density
+  terms: [measure:hydrogel_network_density_imaged]
+- field: measure
+  stated: nanoscale elastic modulus (E)
+  terms: [measure:indentation_elastic_modulus]
+  qualifiers:
+    specimen: PEG microgel
+    sampling: colloidal probe AFM nanoindentation, Hertz fit
+- field: measure
+  stated: proliferation and spreading
+  flag:
+    kind: several measures
+    note: two measures in one wording (proliferation and spreading of NHDFs, judged from LIVE/DEAD and DAPI images); the reader should write them as two items or name the one the finding is about.
+- field: measure
+  stated: cell network formation
+  terms: [measure:cell_network_formation]
+- field: measure
+  stated: tissue density
+  terms: [measure:tissue_morphology]
+  qualifiers:
+    feature: density (well-defined, denser mini tissues)
+- field: measure
+  stated: cell spreading
+  terms: [measure:cell_morphology]
+  qualifiers:
+    feature: spreading
+- field: measure
+  stated: cluster size
+  terms: [measure:cell_cluster_size_in_matrix]

@@ -1,0 +1,224 @@
+record: 2016_Jung
+vocabulary_version: 237
+agent: {model: llm, instructions: terms_v4}
+edits:
+- add_synonym: {id: 'differentiation_factors:iwr_1', text: Inhibitor of Wnt response-1, anchor: Inhibitor of Wnt response-1}
+- add_synonym: {id: 'platform:fetal_heart_tissue', text: fetal heart tissue, anchor: Fetal heart tissue (10.5 and 12 wk)}
+- add_synonym: {id: 'maturation_strategy:topographic_cues', text: topographic alignment, anchor: 2D-culture technique (topographic alignment)}
+- add_synonym: {id: 'CHEBI:73289', text: ICI, anchor: 'ICI118,551 (ICI)'}
+- add_synonym: {id: 'CHEBI:133151', text: MβCD, anchor: MβCD (2 mM for 30 min)}
+- adopt:
+    field: treatment
+    id: 'CHEBI:75404'
+    label: tyrphostin AG 1478
+    lookup: "livinglit lookup chebi 'AG1478': one hit, CHEBI:75404; check-id: current in chebi/257"
+    synonyms: [{text: AG1478, anchor: AG1478 (EGFR kinase inhibitor)}]
+- adopt:
+    field: treatment
+    id: 'CHEBI:35522'
+    label: beta-adrenergic agonist
+    lookup: "livinglit lookup chebi 'beta-adrenergic agonist': exact; role class used because the abstract names no compound"
+    qualifiers: {timing: {dimension: text}}
+- adopt_own:
+    field: treatment
+    id: 'treatment:pp1'
+    label: PP1
+    definition: The Src-family kinase inhibitor the source names PP1.
+    scope: The Src inhibitor PP1 itself; not its analogues 1-NM-PP1, 2NM-PP1 or 1-NA-PP1, and not the EGFR kinase inhibitor AG 1478.
+    lookup: "livinglit lookup chebi 'PP1' and its pyrazolopyrimidine name: only the analogues 1-NM-PP1, 2NM-PP1, 1-NA-PP1 and 3-BrB-PP1, no PP1"
+    synonyms: [{text: PP1, anchor: PP1 (Src inhibitor)}]
+- adopt_own:
+    field: treatment
+    id: 'treatment:epac_activator_8ctp_2me_camp'
+    label: 8CTP-2Me-cAMP
+    definition: The cyclic AMP analogue the source names 8CTP-2Me-cAMP, a selective activator of Epac.
+    scope: This selective Epac activator as named by its source; not an adenylyl cyclase activator (forskolin) and not a β-adrenergic agonist.
+    lookup: "livinglit lookup chebi '8-CPT-2''-O-Me-cAMP', '8-CPT', 'Epac' and '2''-O-methyl': no entry for the compound"
+- adopt_own:
+    field: cell_line
+    id: 'cell_line:jung_line_1'
+    label: additional control hiPSC line 1 of the Jung 2016 study (unnamed)
+    definition: The first of two additional control hiPSC lines, from different individuals, that the source calls only Line 1.
+    scope: Line 1 of this study only; not its Line 2, its main control line or any other study's line 1.
+    lookup: the source gives no name, accession or provider, so there is nothing to search in Cellosaurus
+- adopt_own:
+    field: cell_line
+    id: 'cell_line:jung_line_2'
+    label: additional control hiPSC line 2 of the Jung 2016 study (unnamed)
+    definition: The second of two additional control hiPSC lines, from different individuals, that the source calls only Line 2.
+    scope: Line 2 of this study only; not its Line 1, its main control line or any other study's line 2.
+    lookup: the source gives no name, accession or provider, so there is nothing to search in Cellosaurus
+- add_term:
+    field: transgene
+    id: 'transgene:flag_adrb1'
+    label: Flag-tagged β1-adrenergic receptor expression
+    parent: 'transgene:overexpressed_gene'
+    definition: An introduced ADRB1 gene expressing the β1-adrenergic receptor with a Flag tag.
+    scope: Introduced Flag-tagged β1-adrenergic receptor; not the β2 receptor, hERG, Kir2.1, caveolin-3, connexin-43, β-catenin or YAP1.
+    synonyms: [{text: Flag-tagged human β1-AR, anchor: 'Flag-tagged human β1-AR (plasmid #14698)'}]
+- add_term:
+    field: transgene
+    id: 'transgene:flag_adrb2'
+    label: Flag-tagged β2-adrenergic receptor expression
+    parent: 'transgene:overexpressed_gene'
+    definition: An introduced ADRB2 gene expressing the β2-adrenergic receptor with a Flag tag.
+    scope: Introduced Flag-tagged β2-adrenergic receptor; not the β1 receptor, hERG, Kir2.1, caveolin-3, connexin-43, β-catenin or YAP1.
+- add_term:
+    field: measure
+    id: 'measure:receptor_share_of_signalling_response'
+    label: share of a signalling response mediated by one receptor
+    definition: Fraction of an agonist-induced biochemical response (qualifier response) attributed to one stated receptor (qualifier receptor) by blocking it.
+    scope: The receptor's share of a second-messenger or phosphorylation response; not its share of a force response (share of an inotropic response mediated by one receptor) and not the response itself (cytosolic cAMP level, protein level).
+    dimension: dimensionless
+    qualifiers: {receptor: {dimension: text}, response: {dimension: text}}
+- add_term:
+    field: measure
+    id: 'measure:internalised_receptor_cell_fraction'
+    label: fraction of cells with internalised receptor
+    definition: Share of cells in which a stated receptor (qualifier receptor) is seen inside the cell, such as in endosome-like vesicles, judged from staining.
+    scope: A share of cells scored for receptor internalisation; not where a protein is seen without a count (protein subcellular localisation) and not cells positive for a lineage marker (marker-positive cells).
+    dimension: dimensionless
+    qualifiers: {receptor: {dimension: text}}
+- standing_key:
+    measure: 'measure:receptor_share_of_signalling_response'
+    value:
+      must_match: [platform@1, preparation, measure.receptor, measure.response, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.receptor, measure.response]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: 'measure:internalised_receptor_cell_fraction'
+    value:
+      must_match: [platform@1, preparation, measure.receptor, transgene, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.receptor]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- {field: platform, stated: left ventricular tissues, terms: ['platform:native_tissue'], qualifiers: {region: left ventricle}, note: the value does not say adult; donor_age does}
+- {field: platform, stated: atrial tissues, terms: ['platform:native_tissue'], qualifiers: {region: atrium}, note: the value does not say adult; donor_age does}
+- field: cell_types
+  stated: adult murine CMs
+  terms: ['CL:0000746']
+  split: [{words: adult, field: donor_age}]
+- field: cell_types
+  stated: human embryonic kidney 293 cells
+  terms: ['CL:1000497']
+  split: [{words: human embryonic kidney 293, field: cell_line}]
+  no_ontology_term: CL has no class for the HEK293 line; kidney cell is the nearest broader class
+- {field: transgene, stated: Flag-tagged human β2-AR, terms: ['transgene:flag_adrb2']}
+- {field: treatment, stated: chronic β-AR stimulation, terms: ['CHEBI:35522'], qualifiers: {timing: chronic}, note: 'the abstract names no compound; isoproterenol is not inferred'}
+- {field: cell_line, stated: Line 1, terms: ['cell_line:jung_line_1']}
+- {field: cell_line, stated: Line 2, terms: ['cell_line:jung_line_2']}
+- {field: measure, stated: ADRB1 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: ADRB1}}
+- {field: measure, stated: ADRB2 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: ADRB2}}
+- {field: measure, stated: ADRB3 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: ADRB3}}
+- {field: measure, stated: Cav3 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: CAV3}}
+- {field: measure, stated: MURC/Cavin4 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: CAVIN4}}
+- {field: measure, stated: CASQ2 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: CASQ2}}
+- {field: measure, stated: ADCY5 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: ADCY5}}
+- {field: measure, stated: ADCY6 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: ADCY6}}
+- {field: measure, stated: EPAC1 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: EPAC1}}
+- {field: measure, stated: EPAC2 gene expression, terms: ['measure:gene_expression'], qualifiers: {gene: EPAC2}}
+- {field: measure, stated: GPCR mRNA expression, terms: ['measure:gene_set_expression'], qualifiers: {gene_set: GPCRs}}
+- {field: measure, stated: proportion of β1-ARs (% of total β-ARs), terms: ['measure:transcript_isoform_fraction'], qualifiers: {isoform: ADRB1, total: total β-ARs}}
+- {field: measure, stated: proportion of β2-ARs (% of total β-ARs), terms: ['measure:transcript_isoform_fraction'], qualifiers: {isoform: ADRB2, total: total β-ARs}}
+- {field: measure, stated: cAMP generation, terms: ['measure:camp_level'], qualifiers: {sensor: enzyme-linked immunoassay}, note: 'absolute in Fig. 2A, relative to ISO in Fig. 3A; the values carry their own'}
+- {field: measure, stated: p-TnI, terms: ['measure:protein_level'], qualifiers: {protein: phospho-TnI}}
+- {field: measure, stated: phospho-TnI, terms: ['measure:protein_level'], qualifiers: {protein: phospho-TnI}}
+- {field: measure, stated: 'p-TnI (S23,24) relative amount', terms: ['measure:protein_level'], qualifiers: {protein: phospho-TnI, epitope: 'S23,24'}}
+- {field: measure, stated: p-PLN (S16), terms: ['measure:protein_level'], qualifiers: {protein: phospho-PLN, epitope: S16}}
+- {field: measure, stated: pPLN, terms: ['measure:protein_level'], qualifiers: {protein: phospho-PLN}}
+- {field: measure, stated: phospho-PLN, terms: ['measure:protein_level'], qualifiers: {protein: phospho-PLN}}
+- {field: measure, stated: p-PLN (S16) relative amount, terms: ['measure:protein_level'], qualifiers: {protein: phospho-PLN, epitope: S16}}
+- {field: measure, stated: p-ERK, terms: ['measure:protein_level'], qualifiers: {protein: phospho-ERK}}
+- {field: measure, stated: p-AKT (S473), terms: ['measure:protein_level'], qualifiers: {protein: phospho-AKT, epitope: S473}}
+- {field: measure, stated: p-CaMKII (S287), terms: ['measure:protein_level'], qualifiers: {protein: phospho-CaMKII, epitope: S287}}
+- {field: measure, stated: p-CaMKII (T287), terms: ['measure:protein_level'], qualifiers: {protein: phospho-CaMKII, epitope: T287}}
+- {field: measure, stated: pTnI/total TnI, terms: ['measure:phosphorylated_protein_fraction'], qualifiers: {protein: TnI}}
+- {field: measure, stated: pPLN/total PLN, terms: ['measure:phosphorylated_protein_fraction'], qualifiers: {protein: PLN}}
+- {field: measure, stated: pERK/total ERK, terms: ['measure:phosphorylated_protein_fraction'], qualifiers: {protein: ERK}}
+- {field: measure, stated: pAKT/total AKT, terms: ['measure:phosphorylated_protein_fraction'], qualifiers: {protein: AKT}}
+- {field: measure, stated: pCaMKII/total CaMKII, terms: ['measure:phosphorylated_protein_fraction'], qualifiers: {protein: CaMKII}}
+- {field: measure, stated: total TnI, terms: ['measure:protein_level'], qualifiers: {protein: TnI}}
+- {field: measure, stated: total PLN, terms: ['measure:protein_level'], qualifiers: {protein: PLN}}
+- {field: measure, stated: PLN protein expression, terms: ['measure:protein_level'], qualifiers: {protein: PLN}}
+- {field: measure, stated: TnI protein expression, terms: ['measure:protein_level'], qualifiers: {protein: TnI}}
+- {field: measure, stated: Cav3 protein expression, terms: ['measure:protein_level'], qualifiers: {protein: Cav3}}
+- {field: measure, stated: CaMKIIδ protein expression, terms: ['measure:protein_level'], qualifiers: {protein: CaMKIIδ}}
+- {field: measure, stated: CASQ2 protein expression, terms: ['measure:protein_level'], qualifiers: {protein: CASQ2}}
+- {field: measure, stated: SERCA2A protein expression, terms: ['measure:protein_level'], qualifiers: {protein: SERCA2A}}
+- {field: measure, stated: NCX1 protein expression, terms: ['measure:protein_level'], qualifiers: {protein: NCX1}}
+- {field: measure, stated: β1-AR protein expression, terms: ['measure:protein_level'], qualifiers: {protein: β1-AR}}
+- {field: measure, stated: β2-AR protein expression, terms: ['measure:protein_level'], qualifiers: {protein: β2-AR}}
+- {field: measure, stated: MLC-2v protein expression, terms: ['measure:protein_level'], qualifiers: {protein: MLC-2v}}
+- {field: measure, stated: MLC-2a protein expression, terms: ['measure:protein_level'], qualifiers: {protein: MLC-2a}}
+- {field: measure, stated: PDE4Ds protein expression, terms: ['measure:protein_level'], qualifiers: {protein: PDE4Ds}}
+- {field: measure, stated: phospho-TnI staining, terms: ['measure:protein_staining'], qualifiers: {protein: phospho-TnI}}
+- {field: measure, stated: phospho-PLN staining, terms: ['measure:protein_staining'], qualifiers: {protein: phospho-PLN}}
+- {field: measure, stated: Cav3 clusters, terms: ['measure:protein_staining'], qualifiers: {protein: Cav3, region: cell membrane}}
+- {field: measure, stated: TnI localization, terms: ['measure:protein_subcellular_localisation'], qualifiers: {protein: TnI, compartment: sarcomere}}
+- {field: measure, stated: PLN localization, terms: ['measure:protein_subcellular_localisation'], qualifiers: {protein: PLN, compartment: perinuclear region}}
+- {field: measure, stated: alignment of PLN and SERCA2 with sarcomeres, terms: ['measure:staining_colocalisation'], qualifiers: {protein: PLN and SERCA2 with sarcomeres}}
+- {field: measure, stated: receptor internalization, terms: ['measure:protein_subcellular_localisation'], qualifiers: {protein: Flag-tagged β-AR, compartment: endosome-like vesicles}}
+- {field: measure, stated: cells with internalized receptor, terms: ['measure:internalised_receptor_cell_fraction'], note: the receptor differs by group and is in transgene}
+- {field: measure, stated: cells with internalized receptor (%), terms: ['measure:internalised_receptor_cell_fraction'], note: the receptor differs by group and is in transgene}
+- {field: measure, stated: β1-AR signaling share of cAMP generation (CGP-dependent inhibition), terms: ['measure:receptor_share_of_signalling_response'], qualifiers: {receptor: β1-AR, response: cAMP generation}}
+- {field: measure, stated: β1-AR signaling share of PKA-dependent PLN phosphorylation (CGP-dependent inhibition), terms: ['measure:receptor_share_of_signalling_response'], qualifiers: {receptor: β1-AR, response: PLN phosphorylation}}
+- {field: measure, stated: change of beating rate, terms: ['measure:contraction_frequency'], qualifiers: {expressed_as: '% change'}, note: 'printed as a change; the figures plot control at 100 (record: suspected error)'}
+- {field: measure, stated: cell viability (MTS assay), terms: ['measure:metabolic_viability'], qualifiers: {assay: MTS}}
+- {field: measure, stated: cell viability (MTT assay), terms: ['measure:metabolic_viability'], qualifiers: {assay: MTT}}
+- {field: measure, stated: GABBR1 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: GABBR1, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: GABBR1 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: GABBR1, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: EDNRA ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: EDNRA, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: EDNRA expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: EDNRA, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: CHRM2 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: CHRM2, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: CHRM2 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: CHRM2, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: NPY6R ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: NPY6R, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: NPY6R expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: NPY6R, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: GPR22 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: GPR22, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: GPR22 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: GPR22, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: VIPR2 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: VIPR2, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: VIPR2 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: VIPR2, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: S1PR1 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: S1PR1, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: S1PR1 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: S1PR1, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: ADORA1 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: ADORA1, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: ADORA1 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: ADORA1, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: ADRB2 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: ADRB2, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: ADRB2 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: ADRB2, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: HRH2 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: HRH2, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: HRH2 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: HRH2, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: FZD6 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: FZD6, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: FZD6 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: FZD6, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: FZD1 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: FZD1, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: FZD1 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: FZD1, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: LPHN2 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: LPHN2, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: LPHN2 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: LPHN2, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: LGR4 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: LGR4, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: LGR4 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: LGR4, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: GPR125 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: GPR125, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: GPR125 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: GPR125, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: BAI2 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: BAI2, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: BAI2 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: BAI2, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: GPR137 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: GPR137, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: GPR137 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: GPR137, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: GLP1R ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: GLP1R, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: GLP1R expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: GLP1R, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: GRM1 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: GRM1, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: GRM1 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: GRM1, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: ADRB1 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: ADRB1, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: ADRB1 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: ADRB1, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: ADRA1A ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: ADRA1A, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: ADRA1A expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: ADRA1A, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: ADRA1B ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: ADRA1B, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: ADRA1B expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: ADRA1B, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: ADRA1D ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: ADRA1D, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: ADRA2A ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: ADRA2A, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: ADRA2A expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: ADRA2A, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: ADRA2B ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: ADRA2B, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: ADRA2B expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: ADRA2B, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: AGTR1 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: AGTR1, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: AGTR1 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: AGTR1, scale: FPKM, expressed_as: absolute}}
+- {field: measure, stated: AGTR2 ΔCt vs GAPDH, terms: ['measure:gene_expression'], qualifiers: {gene: AGTR2, scale: ΔCt, expressed_as: normalised, normalised_to: GAPDH}}
+- {field: measure, stated: AGTR2 expression (FPKM), terms: ['measure:gene_expression'], qualifiers: {gene: AGTR2, scale: FPKM, expressed_as: absolute}}

@@ -1,0 +1,89 @@
+record: 2019_Schulz
+formula_library_version: 90
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  F2D_NHS_ALG.modulus_NHS: &modulus
+    item: F2D_NHS_ALG
+    group: NHS
+    measure: elastic modulus
+    formula: E = ds/de
+    anchor: {quote: "calculated as the slope of the stress–strain curve (10–30% of strain)", where: "Methods, Compression tests"}
+    library: {formula: linear_elastic_stress_strain, vars: {E: E, sigma: ds, eps: de}}
+    inputs:
+      ds: {not_stated: true, kind: per sample, note: "stress rise over the fitted window; no stress or force is printed or released"}
+      de: {not_stated: true, kind: constant, note: "the window 10–30% is printed; a fitted line or an end-to-end increment is not stated"}
+    output: F2D_NHS_ALG.values.E_NHS
+    aggregation: not stated
+    note: slope written as a stress increment over a strain increment; the window starts at 10% strain, so it is not the secant from zero
+  F2D_NHS_ALG.modulus_ALG: {<<: *modulus, group: ALG, output: F2D_NHS_ALG.values.E_ALG}
+  F2D_TYR2_5_ALG.modulus_TYR2_5: {<<: *modulus, item: F2D_TYR2_5_ALG, group: TYR2_5, output: F2D_TYR2_5_ALG.values.E_TYR2_5}
+  F2D_TYR2_5_ALG.modulus_ALG: {<<: *modulus, item: F2D_TYR2_5_ALG, group: ALG, output: F2D_TYR2_5_ALG.values.E_ALG}
+  F2D_TYR7_5_ALG.modulus_TYR7_5: {<<: *modulus, item: F2D_TYR7_5_ALG, group: TYR7_5, output: F2D_TYR7_5_ALG.values.E_TYR7_5}
+  F2D_TYR7_5_ALG.modulus_ALG: {<<: *modulus, item: F2D_TYR7_5_ALG, group: ALG, output: F2D_TYR7_5_ALG.values.E_ALG}
+  F2D_TYR12_5_ALG.modulus_TYR12_5: {<<: *modulus, item: F2D_TYR12_5_ALG, group: TYR12_5, output: F2D_TYR12_5_ALG.values.E_TYR12_5}
+  F2D_TYR12_5_ALG.modulus_ALG: {<<: *modulus, item: F2D_TYR12_5_ALG, group: ALG, output: F2D_TYR12_5_ALG.values.E_ALG}
+  F2D_TYR2_5_NHS.modulus_TYR2_5: {<<: *modulus, item: F2D_TYR2_5_NHS, group: TYR2_5, output: F2D_TYR2_5_NHS.values.E_TYR2_5}
+  F2D_TYR2_5_NHS.modulus_NHS: {<<: *modulus, item: F2D_TYR2_5_NHS, group: NHS, output: F2D_TYR2_5_NHS.values.E_NHS}
+  F2D_TYR7_5_NHS.modulus_TYR7_5: {<<: *modulus, item: F2D_TYR7_5_NHS, group: TYR7_5, output: F2D_TYR7_5_NHS.values.E_TYR7_5}
+  F2D_TYR7_5_NHS.modulus_NHS: {<<: *modulus, item: F2D_TYR7_5_NHS, group: NHS, output: F2D_TYR7_5_NHS.values.E_NHS}
+  F2D_TYR12_5_NHS.modulus_TYR12_5: {<<: *modulus, item: F2D_TYR12_5_NHS, group: TYR12_5, output: F2D_TYR12_5_NHS.values.E_TYR12_5}
+  F2D_TYR12_5_NHS.modulus_NHS: {<<: *modulus, item: F2D_TYR12_5_NHS, group: NHS, output: F2D_TYR12_5_NHS.values.E_NHS}
+  F2D_protein.modulus_TYR12_5: {<<: *modulus, item: F2D_protein, group: TYR12_5, output: F2D_protein.values.E_TYR12_5}
+  F2D_protein.modulus_TYR12_5_protein: {<<: *modulus, item: F2D_protein, group: TYR12_5_protein, output: null}
+  F3A_TYR12_5_PS.fold:
+    item: F3A_TYR12_5_PS
+    measure: protein adsorption
+    formula: r = a/b
+    anchor: {quote: "proteins adsorbed up to five times more on ALGTYR", where: "Results, Protein adsorption"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, note: "absorbance at 12.5 mg/cm2 is drawn as a bar only (Fig. 3A); no printed value or reading"}
+      b: {not_stated: true, note: "absorbance on PS is drawn as a bar only (Fig. 3A); no printed value or reading"}
+    output: F3A_TYR12_5_PS.values.ratio
+    aggregation: not stated
+    alternatives:
+    - {label: "five times more read as an increase over PS", formula: "r = (a - b)/b"}
+    note: “up to” may mean the largest sample rather than the mean; blank subtraction is not stated
+  F4D_ALG.adherent_percent: &adherent
+    item: F4D_ALG
+    measure: adherent cells
+    formula: not stated
+    anchor: {quote: "adherent cells) was quantified manually after 6 and 12 h", where: "Methods, Cell adhesion"}
+    no_formula: plotted in % from a counted number of adherent cells; what it is a percentage of is not stated
+    inputs:
+      adherent: {not_stated: true, kind: per sample}
+      whole: {not_stated: true}
+  F4D_ALGTYR_PS_6h.adherent_percent: {<<: *adherent, item: F4D_ALGTYR_PS_6h}
+  F4D_ALGTYR_PS_12h.adherent_percent: {<<: *adherent, item: F4D_ALGTYR_PS_12h}
+  F4G_beating.beat_rate:
+    item: F4G_beating
+    measure: beating frequency
+    formula: not stated
+    anchor: {quote: "respective beat frequencies were determined manually analyzing the image sequences", where: "Methods, Cell adhesion"}
+    no_formula: beats per minute from image sequences; counting window or beat period is not stated
+    inputs:
+      beats: {not_stated: true, kind: per sample}
+      window: {not_stated: true}
+assumptions:
+  F2D_NHS_ALG.modulus_NHS: &report
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material: {reported: not stated}
+      small strain: {reported: {window: "slope of the stress–strain curve (10–30% of strain)", reached: "compressed until 35% of strain"}}
+  F2D_NHS_ALG.modulus_ALG: *report
+  F2D_TYR2_5_ALG.modulus_TYR2_5: *report
+  F2D_TYR2_5_ALG.modulus_ALG: *report
+  F2D_TYR7_5_ALG.modulus_TYR7_5: *report
+  F2D_TYR7_5_ALG.modulus_ALG: *report
+  F2D_TYR12_5_ALG.modulus_TYR12_5: *report
+  F2D_TYR12_5_ALG.modulus_ALG: *report
+  F2D_TYR2_5_NHS.modulus_TYR2_5: *report
+  F2D_TYR2_5_NHS.modulus_NHS: *report
+  F2D_TYR7_5_NHS.modulus_TYR7_5: *report
+  F2D_TYR7_5_NHS.modulus_NHS: *report
+  F2D_TYR12_5_NHS.modulus_TYR12_5: *report
+  F2D_TYR12_5_NHS.modulus_NHS: *report
+  F2D_protein.modulus_TYR12_5: *report
+  F2D_protein.modulus_TYR12_5_protein: *report
+bounds: []
+proposals: []

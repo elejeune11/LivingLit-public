@@ -1,0 +1,41 @@
+# Written by code from changes.yaml (version 59); never edited.
+formula: weighted_sum_of_two
+kind: derived
+statement: A total built from two quantities each multiplied by its yield (e.g. ATP from two pathway fluxes times ATP per
+  molecule), t = n1*a + n2*b, is the sum of the two products.
+equations:
+- t = n1*a + n2*b
+variables:
+  t: D
+  n1: dimensionless
+  a: D
+  n2: dimensionless
+  b: D
+  p1: D
+  p2: D
+assumes:
+- p1 = n1*a
+- p2 = n2*b
+uses:
+- formula: sum_of_parts
+  subs:
+    t: t
+    a: p1
+    b: p2
+does_not_apply: parts that overlap (a flux counted in both terms), or a yield that changes with the rate
+tests:
+- given:
+    n1: 2.0
+    a: 100.0
+    n2: 30.0
+    b: 5.0
+  expect:
+    t: 350.0
+    p1: 200.0
+    p2: 150.0
+- given:
+    n1: 2.0
+    a: 100.0
+    n2: 30.0
+    b: 5.0
+  does_not_apply: 'yields left out (a + b): 105, not 350'

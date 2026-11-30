@@ -1,0 +1,268 @@
+record: 2017_Lee
+vocabulary_version: 72
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- context fields
+- add_synonym:
+    id: platform:native_tissue
+    text: native cardiac tissue
+    anchor: match the hydrogel stiffness to that of native cardiac tissue
+- add_synonym:
+    id: platform:native_tissue
+    text: intact heart muscle
+    anchor: still much lower than that of intact heart muscle
+- add_synonym:
+    id: platform:culture_2d
+    text: 2D
+    anchor: from that of the 2D control group at day 1
+- add_qualifier:
+    id: platform:cast_patch
+    name: volume
+    dimension: volume
+- add_qualifier:
+    id: platform:cast_patch
+    name: spacer
+    dimension: length
+- add_qualifier:
+    id: substrate:gelatin_hydrogel
+    name: stiffness
+    dimension: stress
+- add_qualifier:
+    id: substrate:gelatin_hydrogel
+    name: degradation
+    dimension: text
+- add_synonym:
+    id: purification:metabolic_selection
+    text: glucose starvation
+    anchor: cells underwent glucose starvation by culturing in CDM3 media without glucose
+- add_term:
+    field: cm_medium
+    id: cm_medium:cdm3
+    label: CDM3
+    parent: cm_medium:rpmi_1640
+    definition: Chemically defined medium of RPMI 1640 with recombinant human albumin and ascorbic acid.
+    scope: The three-component chemically defined RPMI 1640 medium named CDM3; other RPMI 1640 media (e.g. with B27) stay on RPMI 1640 with a formulation qualifier.
+    synonyms:
+    - text: CDM3
+      anchor: by using CDM3 culture media
+- add_synonym:
+    id: measurement_medium:pbs
+    text: PBS solution
+    anchor: All tests were conducted in PBS solution at room temperature
+- add_qualifier:
+    id: measurement_medium:pbs
+    name: additive
+    dimension: text
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:enzyme_solution
+    label: enzyme digestion solution
+    parent: null
+    definition: A buffered solution of a matrix-degrading enzyme (qualifier enzyme) in which a material is immersed to measure its degradation.
+    scope: A bath of a digesting enzyme for a degradation assay; not plain phosphate-buffered saline, not a physiological solution (Tyrode's, Krebs) and not culture medium.
+    qualifiers:
+      enzyme:
+        dimension: text
+      concentration:
+        dimension: text
+- add_synonym:
+    id: mechanical_load:load_regime_not_stated
+    text: mechanical stimulation
+    anchor: 80 Pa (with mechanical stimulation)
+- add_synonym:
+    id: substrate:collagen_type_not_stated
+    text: collagen hydrogel
+    anchor: hiPSC-CMs encapsulated in collagen hydrogel
+# ---- measures
+- add_synonym:
+    id: measure:contractile_velocity
+    text: max contraction velocity
+    anchor: showed significantly higher max contraction velocity in comparison to 16kPa group
+- add_synonym:
+    id: measure:relaxation_velocity
+    text: max relaxation velocity
+    anchor: evidence.S1a_relaxvel_2v16.anchor
+- add_synonym:
+    id: measure:twitch_stress
+    text: max contractile stress
+    anchor: Measurement of max contractile stress
+- add_term:
+    field: measure
+    id: measure:relaxation_stress
+    label: relaxation stress
+    parent: null
+    definition: Peak stress of a tissue during the relaxation phase of a beat, estimated from its displacement and stiffness.
+    scope: Stress in the relaxation phase; not the peak stress of contraction (twitch stress), not passive diastolic stress, and not relaxation velocity.
+    dimension: stress
+    synonyms:
+    - text: max relaxation stress
+      anchor: evidence.S1b_relaxstress_9v2.anchor
+- add_term:
+    field: measure
+    id: measure:functionalization_degree
+    label: degree of polymer functionalization
+    parent: null
+    definition: Extent to which a polymer's chains carry an added chemical group (qualifier group), as measured by NMR or a similar assay.
+    scope: Chemistry of a material before use; not its stiffness (elastic modulus), not its degradation (remaining mass fraction) and not any measure of cells.
+    dimension: dimensionless
+    qualifiers:
+      group:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:remaining_mass_fraction
+    label: remaining mass fraction during degradation
+    parent: null
+    definition: Mass of a material sample at a time during degradation divided by its initial mass (Mt/M0).
+    scope: Mass kept by a degrading material over time; not the chemistry of the material (degree of functionalization), not its stiffness, and not cell or tissue mass.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:cell_network_formation
+    label: intercellular network formation
+    parent: null
+    definition: Whether and how cells within a construct join into an interconnected network, judged from images.
+    scope: Connection of cells into a network; not vascular networks of endothelial cells (endothelial network formation), not the outline of a whole construct (tissue morphology) and not the shape of single cells (cell morphology).
+    dimension: categorical
+    synonyms:
+    - text: intercellular network formation
+      anchor: increased intercellular network formation
+- add_qualifier:
+    id: measure:cell_viability
+    name: region
+    dimension: text
+# ---- standing keys
+- standing_key:
+    measure: measure:relaxation_stress
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:functionalization_degree
+    value:
+      must_match: [measure.group, substrate]
+      may_vary: []
+    direction:
+      must_match: [contrast, measure.group]
+      may_vary: []
+- standing_key:
+    measure: measure:remaining_mass_fraction
+    value:
+      must_match: [substrate, measurement_medium]
+      may_vary: []
+    direction:
+      must_match: [contrast]
+      may_vary: [measurement_medium]
+- standing_key:
+    measure: measure:cell_network_formation
+    value:
+      must_match: [platform@1, day_of_measurement, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---- context
+- field: platform
+  stated: acellular gelatin hydrogel
+  terms: [platform:cell_free_material_sample]
+  split:
+  - words: gelatin hydrogel
+    field: substrate
+  note: Hydrogels characterised without cells (degradation, compression); the gel material belongs to substrate, which the groups already carry.
+- field: platform
+  stated: microtissue
+  terms: [platform:cast_patch]
+  note: 4 µL of cell-laden gelatin–PEG precursor flattened between a Teflon plate and a glass slide with a ~200 µm spacer, then cultured in medium; no anchors, posts or frame stated, and whether the disc stays bonded to the glass is not stated, so neither hydrogel microisland nor hydrogel macrotissue.
+- field: measurement_medium
+  stated: live/dead dye-containing PBS
+  terms: [measurement_medium:pbs]
+  qualifiers:
+    additive: live/dead dyes (calcein-AM, ethidium homodimer-1)
+- field: measurement_medium
+  stated: collagenase IV solution
+  terms: [measurement_medium:enzyme_solution]
+  qualifiers:
+    enzyme: collagenase IV
+- field: mechanical_load
+  stated: without any mechanical stimulation
+  terms: [mechanical_load:static_culture]
+  note: Only the absence of applied mechanical stimulation is stated; the load the gel disc bears is not.
+- field: mechanical_load
+  stated: without mechanical stimulation
+  terms: [mechanical_load:static_culture]
+  note: Cited collagen-hydrogel study [15]; only the absence of stimulation is stated here.
+- field: measure
+  stated: degree of VS functionalization
+  terms: [measure:functionalization_degree]
+  qualifiers:
+    group: vinyl sulfone
+- field: measure
+  stated: mass loss (Mt/M0)
+  terms: [measure:remaining_mass_fraction]
+  note: Mt/M0 is the fraction of mass remaining; the paper's axis label calls it mass loss.
+- field: measure
+  stated: stiffness
+  terms: [measure:elastic_modulus]
+  qualifiers:
+    specimen: native cardiac tissue
+  note: Cited native-tissue stiffness in kPa; no synonym added, since "stiffness" is broader than elastic modulus (post or spring stiffness).
+- field: measure
+  stated: metabolic activity (AlamarBlue fluorescent intensity)
+  terms: [measure:metabolic_activity]
+- field: measure
+  stated: sarcomeric α-actinin organization
+  terms: [measure:sarcomere_organisation]
+  qualifiers:
+    aspect: organised sarcomeric α-actinin structure
+- field: measure
+  stated: α-actinin signal
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers:
+    protein: α-actinin
+- field: measure
+  stated: connexin 43 signal
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers:
+    protein: connexin 43
+- field: measure
+  stated: elastin signal
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers:
+    protein: elastin
+- field: measure
+  stated: macroscopic construct integrity
+  terms: [measure:tissue_morphology]
+  qualifiers:
+    feature: macroscopic integrity
+- field: measure
+  stated: cell viability (central portion)
+  terms: [measure:cell_viability]
+  qualifiers:
+    region: central portion of the construct
+- field: measure
+  stated: TNNI3 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: TNNI3
+    expressed_as: fold
+    normalised_to: GAPDH, then the 2 kPa group
+- field: measure
+  stated: TNNI3/TNNI1 mRNA ratio
+  terms: [measure:gene_expression_ratio]
+  qualifiers:
+    gene: TNNI3/TNNI1
+    expressed_as: fold
+    normalised_to: GAPDH, then the 2 kPa group
+- field: measure
+  stated: GJA1 mRNA level
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: GJA1
+    expressed_as: fold
+    normalised_to: GAPDH, then the 2 kPa group

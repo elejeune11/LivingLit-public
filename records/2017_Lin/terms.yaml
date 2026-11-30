@@ -1,0 +1,209 @@
+record: 2017_Lin
+vocabulary_version: 128
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: cm_medium:rpmi_1640
+    text: RPMI 1640 Medium
+    anchor: RPMI 1640 Medium supplemented with 3% KnockOut Serum Replacement
+- add_synonym:
+    id: CHEBI:24996
+    field: treatment
+    text: sodium DL-lactate
+    anchor: Sodium DL-lactate (Sigma, L4263, final concentration 4 mM)
+- adopt_own:
+    field: supplements
+    id: supplements:bovine_serum_albumin
+    label: bovine serum albumin
+    definition: Serum albumin purified from bovine serum, added to a culture medium as a protein supplement or fatty-acid carrier.
+    scope: Bovine albumin added as a routine medium supplement; not human or recombinant albumin (their ChEBI ids), not AlbuMAX, and not fetal bovine serum or other whole sera.
+    lookup: "searched ChEBI for 'bovine serum albumin', 'serum albumin' and 'albumin': only human, recombinant and radiolabelled albumins (CHEBI:749447, CHEBI:760525 and others), no bovine serum albumin"
+    synonyms:
+    - text: BSA
+      anchor: 0.1% bovine serum albumin (BSA)
+- adopt_own:
+    field: cell_line
+    id: cell_line:hl_1
+    label: HL-1
+    definition: The mouse cardiac muscle cell line HL-1.
+    scope: A mouse cardiomyocyte cell line used as a comparison cell; not an hiPSC or hESC line, not primary neonatal cardiomyocytes and not the mouse pre-osteoblast line MC3T3.
+    lookup: "searched the pinned Cellosaurus for 'HL-1', 'HL1' and 'HL-1 mouse cardiac'; check-id CVCL_0303 is not in the pinned release; nothing matches"
+- add_synonym:
+    id: CL:0002322
+    field: cell_types
+    text: ES cells
+    anchor: Human iPS cells, human ES cells, murine ES cells
+- add_synonym:
+    id: preparation:dissociated_cells
+    text: trypsinized cells
+    anchor: the trypsinized cells were centrifuged for 4 min at 1,000 rpm
+- add_synonym:
+    id: measure:upstroke_velocity
+    text: dV/dtmax
+    anchor: but had no significant (NS) effect on dV/dtmax or APA
+- add_synonym:
+    id: measure:maximum_diastolic_potential
+    text: maximum negative potential
+    anchor: could also make the maximum negative potential more hyperpolarized
+mappings:
+# context
+- field: cm_medium
+  stated: DMEM Medium (No Glucose)
+  terms: [cm_medium:dmem]
+  qualifiers: {glucose: no glucose}
+- field: treatment
+  stated: Linoleic Acid-Oleic Acid-Albumin
+  terms: [CHEBI:17351, CHEBI:16196]
+  note: Sigma L9655, linoleic and oleic acid bound to albumin; the albumin carrier is not mapped as a treatment (the medium's BSA is in supplements).
+- field: treatment
+  stated: Linoleic Acid-Oleic Acid-Albumin + T3
+  terms: [CHEBI:17351, CHEBI:16196, CHEBI:18258]
+  note: Sigma L9655 (linoleic and oleic acid on an albumin carrier) plus T3; the albumin carrier is not mapped as a treatment.
+- field: time_point
+  stated: before caffeine administration
+  flag:
+    kind: not a context
+    note: time_point is a quantity; 'before caffeine administration' has no time and no declared state. If it is the pre-drug reading, the declared state is 'baseline'; caffeine (10 mM) itself belongs in treatment or other_conditions, not in time_point.
+- field: time_point
+  stated: after caffeine administration
+  flag:
+    kind: not a context
+    note: time_point is a quantity; 'after caffeine administration' states no time after the drug. Caffeine (10 mM) belongs in treatment or other_conditions; time_point should hold a printed time, or 'not stated'.
+- field: cell_types
+  stated: neonatal cardiomyocytes
+  terms: [CL:0000746]
+  note: CL has no neonatal cardiomyocyte class; 'neonatal' is already recorded in donor_age (neonatal) for these groups, so no split is needed. No synonym added, so 'neonatal cardiomyocytes' elsewhere is not silently matched without its age.
+# measures
+- field: measure
+  stated: cardiac Troponin T positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cardiac Troponin T}
+- field: measure
+  stated: percentage of cardiac Troponin T positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cardiac Troponin T}
+- field: measure
+  stated: APD50
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: cAPD90
+  terms: [measure:rate_corrected_apd]
+  qualifiers: {level: APD90}
+  note: corrected by APD/square root of the RR interval between spontaneous APs (Bazett-type), as the record's definition states.
+- field: measure
+  stated: calcium transient peak amplitude
+  flag:
+    kind: several measures
+    note: one wording covers two measures in Fig. 3B. Before caffeine (grey boxes) it is the electrically evoked transient amplitude (F/F0); after caffeine (black boxes) it is the caffeine-evoked release (SR load), a different measure. Name the after-caffeine items apart (e.g. caffeine-induced calcium transient peak amplitude).
+- field: measure
+  stated: calcium transient decay time constant (tau)
+  flag:
+    kind: several measures
+    note: one wording covers two measures in Fig. 3C. Before caffeine it is the decay tau of electrically evoked transients; after caffeine it is the decay tau of the caffeine-evoked transient (non-SERCA removal), a different measure. Name the after-caffeine items apart.
+- field: measure
+  stated: ratio of calcium transient peak amplitude after to before isoproterenol
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {expressed_as: fold, normalised_to: before isoproterenol}
+  note: isoproterenol 100 nM, recorded in the unit's other_conditions.
+- field: measure
+  stated: ratio of beating rate after to before isoproterenol
+  terms: [measure:chronotropic_response]
+  qualifiers: {agonist: isoproterenol, expressed_as: fold, normalised_to: before isoproterenol}
+  note: isoproterenol 100 nM, recorded in the unit's other_conditions.
+- field: measure
+  stated: KCNA4 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNA4, expressed_as: fold}
+- field: measure
+  stated: KCND3 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCND3, expressed_as: fold}
+- field: measure
+  stated: KCNQ1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNQ1, expressed_as: fold}
+- field: measure
+  stated: KCNJ2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNJ2, expressed_as: fold}
+- field: measure
+  stated: KCNH2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNH2, expressed_as: fold}
+- field: measure
+  stated: KCNN4 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KCNN4, expressed_as: fold}
+- field: measure
+  stated: CACNA1C mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CACNA1C, expressed_as: fold}
+- field: measure
+  stated: SCN5A mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SCN5A, expressed_as: fold}
+- field: measure
+  stated: TNNI3 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNI3, expressed_as: fold}
+- field: measure
+  stated: ATP2A2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ATP2A2, expressed_as: fold}
+- field: measure
+  stated: MYH6 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH6, expressed_as: fold}
+- field: measure
+  stated: MYH7 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold}
+- field: measure
+  stated: CPT1A mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CPT1A, expressed_as: fold}
+- field: measure
+  stated: CPT1B mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CPT1B, expressed_as: fold}
+- field: measure
+  stated: ACOX1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACOX1, expressed_as: fold}
+- field: measure
+  stated: PPARGC1A mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PPARGC1A, expressed_as: fold}
+- field: measure
+  stated: NRF1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NRF1, expressed_as: fold}
+- field: measure
+  stated: proportion of cardiomyocytes with organized sarcomeres
+  terms: [measure:sarcomere_organisation_level_fraction]
+  qualifiers: {level: organized sarcomeres}
+  note: share of cardiomyocytes classed as having organized sarcomeres by criteria from the paper's refs 33 and 34 (cTnT immunostaining).
+- field: measure
+  stated: proportion of BrdU positive cardiomyocytes
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: BrdU, population: cardiomyocytes (cardiac Troponin I-positive)}
+- field: measure
+  stated: IK1 FITC fluorescence intensity per nucleus
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers: {protein: IK1, expressed_as: normalised, normalised_to: number of cardiomyocytes (Troponin I-positive cells)}
+- field: measure
+  stated: SERCA2 FITC fluorescence intensity per nucleus
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers: {protein: SERCA2, expressed_as: normalised, normalised_to: number of cardiomyocytes (Troponin I-positive cells)}
+- field: measure
+  stated: CPTI FITC fluorescence intensity per nucleus
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers: {protein: CPTI, expressed_as: normalised, normalised_to: number of cardiomyocytes (Troponin I-positive cells)}
+- field: measure
+  stated: survival rate of cardiomyocytes
+  terms: [measure:cell_viability]
+  qualifiers: {cell_type: cardiomyocytes}
+  note: survival after 8-day metabolic selection, data not shown; no synonym added because 'survival rate' may mean a seeded-cell count elsewhere.

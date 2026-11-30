@@ -1,0 +1,86 @@
+record: 2021_Zhang-F
+formula_library_version: 87
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  F4c_contraction_1wk.speed_stim_1wk: &speed
+    item: F4c_contraction_1wk
+    group: stim_1wk
+    measure: measure:contractile_velocity
+    formula: v = d/T
+    anchor: {quote: could be determined based on the known time between frames, where: Section 2.5}
+    library: {formula: velocity_from_frame_interval, vars: {v: v, d: d, T: T}}
+    inputs:
+      d: {not_stated: true, kind: per sample, note: motion vector of a matched pixel block between neighbouring frames; no displacement printed}
+      T: {not_stated: true, kind: constant, note: time between frames (frame rate) not printed}
+    output: F4c_contraction_1wk.values.mean_stim_1wk
+    aggregation: mean of per-sample
+    note: The printed value is the peak of each velocity trace (maximum contraction or relaxation speed), averaged over
+      the statistical n = 50; the pooling is inferred from the printed SD, not stated.
+  F4c_contraction_1wk.speed_ctrl_1wk:
+    <<: *speed
+    group: ctrl_1wk
+    output: F4c_contraction_1wk.values.mean_ctrl_1wk
+  F4c_contraction_4wk.speed_stim_4wk:
+    <<: *speed
+    item: F4c_contraction_4wk
+    group: stim_4wk
+    output: F4c_contraction_4wk.values.mean_stim_4wk
+  F4c_contraction_4wk.speed_ctrl_4wk:
+    <<: *speed
+    item: F4c_contraction_4wk
+    group: ctrl_4wk
+    output: F4c_contraction_4wk.values.mean_ctrl_4wk
+  F4d_relaxation_1wk.speed_stim_1wk:
+    <<: *speed
+    item: F4d_relaxation_1wk
+    measure: measure:relaxation_velocity
+    output: F4d_relaxation_1wk.values.mean_stim_1wk
+  F4d_relaxation_1wk.speed_ctrl_1wk:
+    <<: *speed
+    item: F4d_relaxation_1wk
+    group: ctrl_1wk
+    measure: measure:relaxation_velocity
+    output: F4d_relaxation_1wk.values.mean_ctrl_1wk
+  F4d_relaxation_4wk.speed_stim_4wk:
+    <<: *speed
+    item: F4d_relaxation_4wk
+    group: stim_4wk
+    measure: measure:relaxation_velocity
+    output: F4d_relaxation_4wk.values.mean_stim_4wk
+  F4d_relaxation_4wk.speed_ctrl_4wk:
+    <<: *speed
+    item: F4d_relaxation_4wk
+    group: ctrl_4wk
+    measure: measure:relaxation_velocity
+    output: F4d_relaxation_4wk.values.mean_ctrl_4wk
+  F6ab_traces.ca_ratio:
+    item: F6ab_traces
+    measure: measure:calcium_transient_trace
+    formula: r = F/F0
+    anchor: {quote: determined as the ratio of activated fluorescence (F) over the initial background fluorescence intensity
+        (F0), where: Section 2.7}
+    library: {formula: ratio_def, vars: {r: r, a: F, b: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample}
+      F0: {not_stated: true, kind: per sample}
+    note: Only representative traces are shown; no F/F0 value is printed, so there is no output to check.
+assumptions: {}
+bounds: []
+proposals:
+- formula: velocity_from_frame_interval
+  kind: derived
+  statement: The mean velocity over one frame interval of a video is the displacement between the two frames divided by
+    the time between frames.
+  equations: [v = d/T]
+  variables: {v: velocity, d: length, T: time}
+  uses:
+  - {formula: ratio_def, subs: {r: v, a: d, b: T}}
+  does_not_apply: a displacement accumulated over several frame intervals, or a time other than the interval between the
+    two frames compared
+  tests:
+  - given: {d: 2.0, T: 0.05}
+    expect: {v: 40.0}
+  - given: {d: 0.5, T: 0.02}
+    expect: {v: 25.0}
+  - given: {d: 2.0, T: 0.05}
+    does_not_apply: 'displacement over two frame intervals divided by one interval: 40, not the true 20'

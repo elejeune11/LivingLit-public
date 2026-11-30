@@ -1,0 +1,220 @@
+record: 2020_Fukushima
+vocabulary_version: 137
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- adopt:
+    field: cell_line
+    id: CVCL_LJ37
+    label: 1201C1
+    lookup: "cellosaurus '1201C1': CVCL_LJ37 (exact; synonym HPS0379)"
+- add_term:
+    field: replating_coating
+    id: replating_coating:poly_l_lysine
+    label: poly-L-lysine
+    definition: The synthetic cationic polymer poly-L-lysine coated on a surface, usually as a first layer, before cells are plated.
+    scope: A synthetic polymer coating that improves attachment; not a matrix protein (fibronectin, laminin, collagen), gelatin or a basement-membrane extract (Matrigel, Geltrex); a protein coat laid over it is mapped as a second term.
+    synonyms:
+    - text: Poly-L-lysine
+      anchor: dishes were prepared by pre-coating them with Poly-L-lysine (5 μg/mL, Sigma P1399)
+- add_synonym:
+    id: platform:microelectrode_array
+    text: MED64 probe
+    anchor: 'electrode probes (MED64 probe: MED-P515A; Alpha Med Scientific, Osaka, Japan)'
+- add_synonym:
+    id: measurement_medium:extracellular_solution
+    text: physiological bathing solution
+    anchor: The physiological bathing solution contained 2.0 mM CaCl2
+- add_synonym:
+    id: measurement_medium:culture_medium
+    text: fresh medium
+    anchor: samples were equilibrated for at least 30 min in a CO2 incubator in 2 mL of fresh medium
+- add_term:
+    field: measure
+    id: measure:cells_per_culture_area
+    label: cells per culture area
+    definition: Number of cells of a stated type (qualifier cell_type) obtained per unit area of a 2D culture surface at the end of a culture step.
+    scope: Cells produced or harvested per area of a culture dish; not cells that stay attached after seeding (adherent cells per substrate area), not cells per area of a tissue section (cells per tissue area), not output per input hiPSC (cardiomyocyte yield per input hiPSC) and not a marker-positive fraction.
+    qualifiers:
+      cell_type:
+        dimension: text
+    dimension: number_per_area
+- add_term:
+    field: measure
+    id: measure:cumulative_cell_expansion
+    label: cumulative cell expansion
+    definition: Number of cells of a stated type (qualifier cell_type) accumulated over serial passages, relative to the cells present at a starting day, calculated from counts at each passage.
+    scope: Expansion summed over passages as cells per starting cell; not the cell number in one construct, well or batch (cell number per construct), not cells per culture area and not a proliferation-marker fraction (marker-positive cells).
+    synonyms:
+    - text: accumulated cell number
+      anchor: the accumulated cell number was calculated from counting viable CM numbers at each
+    qualifiers:
+      cell_type:
+        dimension: text
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:ap_early_late_repolarisation_ratio
+    label: ratio of early to late repolarisation duration
+    parent: measure:action_potential
+    definition: The duration of an early repolarisation interval divided by that of a late one, such as (APD40−APD30)/(APD80−APD70), a shape index used to class cardiomyocyte subtypes.
+    scope: Early over late interval, the inverse of the ratio of late to early repolarisation duration; not one duration divided by another (ratio of action potential durations), and not a duration, an amplitude, a peak potential or an upstroke velocity.
+    synonyms:
+    - text: APD30-40/APD70-80
+      anchor: APD30-40/APD70-80 ratio and dV/dt max on d21 and d91 CMs
+    dimension: dimensionless
+- set_scope:
+    id: measure:ap_repolarisation_phase_ratio
+    scope: A ratio of two differences between action potential durations, late over early; not early over late (ratio of early to late repolarisation duration), not one duration divided by another (ratio of action potential durations), not a duration, an amplitude, a peak potential, a rise time, a velocity, a frequency or a repolarisation time.
+- standing_key:
+    measure: measure:cells_per_culture_area
+    value:
+      must_match: [platform@1, measure.cell_type, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, measure.cell_type]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cumulative_cell_expansion
+    value:
+      must_match: [platform@1, measure.cell_type, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.cell_type]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:ap_early_late_repolarisation_ratio
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---- context
+- field: day_of_measurement
+  stated: d5
+  flag:
+    kind: not a context
+    note: "Not a wrong value: code's quantity parser does not read 'd5' (a digit right after a letter; 'd21' parses only through its second digit). Please write it as the paper's 'day 5' ('differentiation day 5 (d5)')."
+- field: replating_coating
+  stated: gelatin or matrigel
+  flag:
+    kind: alternatives
+    note: "Methods give 'gelatin or matrigel-coated plates' for the d5 replating; which coating this unit used is not stated per experiment."
+- field: replating_coating
+  stated: Poly-L-lysine + gelatin or matrigel
+  flag:
+    kind: alternatives
+    note: "Poly-L-lysine then '0.5% gelatin (Sigma) or matrigel'; the second coat is one of two alternatives, not stated per experiment."
+- field: cell_types
+  stated: PDGFRα+ cells
+  terms: [CL:0000222]
+  no_ontology_term: "PDGFRα+ (cardiac) mesoderm progenitor; CL has no PDGFRA-defined mesoderm class (searched 'PDGFRA', 'cardiac mesoderm', 'lateral mesodermal cell')"
+  note: "Day-5 mesoderm population sorted for PDGFRα; no synonym, since 'PDGFRα+ cells' in other sources often means fibroblasts."
+# ---- measures
+- field: measure
+  stated: cTnT+ percentage (representative flow cytometry plot)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+  note: "Items F2A/F2E/F2G/F2H also carry the complementary cTnT− percentages as values (record note); see ambiguity log."
+- field: measure
+  stated: cTnT+ CM percentage
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: CM yield
+  terms: [measure:cells_per_culture_area]
+  qualifiers: {cell_type: CM}
+- field: measure
+  stated: accumulated cell number
+  terms: [measure:cumulative_cell_expansion]
+  qualifiers: {cell_type: CM}
+- field: measure
+  stated: cTnT/Ki67 quadrant percentages (representative flow cytometry plot)
+  flag:
+    kind: several measures
+    note: "One item holds the four cTnT/Ki67 quadrant shares (cTnT+Ki67+, cTnT+Ki67−, …); each quadrant is its own marker-positive fraction."
+- field: measure
+  stated: Ki67+/cTnT+ CM percentage
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: Ki67, population: cTnT+ CMs}
+- field: measure
+  stated: Ki67+ cTnT+ cells (immunostaining)
+  terms: [measure:protein_staining]
+  qualifiers: {protein: Ki67}
+  note: "Representative images only, no quantification; Ki67 staining in cTnT+ cells."
+- field: measure
+  stated: percentage of Alow+ Vhigh+ cells (MLC-2a low, MLC-2v high)
+  terms: [measure:marker_intensity_class_fraction]
+  qualifiers: {marker: MLC-2a and MLC-2v, intensity_class: MLC-2a low and MLC-2v high}
+- field: measure
+  stated: percentage of Ahigh+ Vlow+ cells (MLC-2a high, MLC-2v low)
+  terms: [measure:marker_intensity_class_fraction]
+  qualifiers: {marker: MLC-2a and MLC-2v, intensity_class: MLC-2a high and MLC-2v low}
+- field: measure
+  stated: percentage of A+ V- cells (MLC-2a positive, MLC-2v negative; atrial)
+  terms: [measure:marker_intensity_class_fraction]
+  qualifiers: {marker: MLC-2a and MLC-2v, intensity_class: MLC-2a positive and MLC-2v negative}
+- field: measure
+  stated: Mlc2a mRNA relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Mlc2a, expressed_as: fold, normalised_to: RPS18 and mean of d21}
+- field: measure
+  stated: Mlc2v mRNA relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Mlc2v, expressed_as: fold, normalised_to: RPS18 and mean of d21}
+- field: measure
+  stated: myofiber alignment and cell shape (cTnT/α-actinin staining)
+  flag:
+    kind: several measures
+    note: "Myofibre alignment (sarcomere organisation) and cell shape are two qualitative readouts in one item."
+- field: measure
+  stated: sarcomere ultrastructure (TEM)
+  terms: [measure:ultrastructure]
+  qualifiers: {feature: sarcomere}
+- field: measure
+  stated: T-tubule-like structures (TEM)
+  terms: [measure:t_tubules]
+  qualifiers: {aspect: presence}
+- field: measure
+  stated: fraction of ventricular-like CMs
+  terms: [measure:cardiomyocyte_subtype_proportion]
+  qualifiers: {subtype: ventricular-like}
+- field: measure
+  stated: fraction of late ventricular-like CMs
+  terms: [measure:cardiomyocyte_subtype_proportion]
+  qualifiers: {subtype: late ventricular-like}
+- field: measure
+  stated: fraction of nodal-like CMs
+  terms: [measure:cardiomyocyte_subtype_proportion]
+  qualifiers: {subtype: nodal-like}
+- field: measure
+  stated: number of atrial-like CMs
+  terms: [measure:cardiomyocyte_subtype_proportion]
+  qualifiers: {subtype: atrial-like}
+  note: "A count (one of 54 cells) mapped to the broader subtype share; values carry unit 'cells', so code will not compare it with percentages."
+- field: measure
+  stated: distribution of AP subtypes (pie chart)
+  flag:
+    kind: several measures
+    note: "One item holds the shares of several subtypes (early ventricular-like, atrial-like) without a per-value subtype; each subtype share is its own measure."
+- field: measure
+  stated: dV/dt max threshold between early and late ventricular-like CMs
+  flag:
+    kind: not a context
+    note: "A classification cut-off the authors set (30 mV/ms, rounded up from mean + 2SD of d21 dV/dt max), not a measurement of the cells."
+- field: measure
+  stated: '% change of FPDcF'
+  terms: [measure:field_potential_duration]
+  qualifiers: {correction: FPDcF, expressed_as: '% change'}
+- field: measure
+  stated: '% change of FPD'
+  terms: [measure:field_potential_duration]
+  qualifiers: {expressed_as: '% change'}
+  note: "The text says FPD; the values it summarises (S4 Table) are FPDcF. Correction left out because this wording does not state it."
+- field: measure
+  stated: PDGFRα+ purity after MACS
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: PDGFRα, population: after MACS}

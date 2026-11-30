@@ -1,0 +1,266 @@
+record: 2019_Hookway
+formula_library_version: 42
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  F7_amp_all.amplitude:
+    item: F7_amp_all
+    measure: calcium transient amplitude
+    formula: "amp = F/F0"
+    anchor: {quote: "Calcium handling properties were assessed by quantifying amplitude (F/F0)", where: Fig. 7 legend, file: ten.tea.2018.0362.pdf}
+    library: {formula: ratio_def, vars: {r: amp, a: F, b: F0}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: "GCaMP6f mean fluorescence of the 120-pixel ROI at the transient's peak (which frame is F is not stated)"}
+      F0: {not_stated: true, kind: per sample, note: "baseline (diastolic) fluorescence of the same ROI; how F0 was chosen is not stated"}
+    alternatives:
+      - {label: "amplitude as dF/F0 (peak minus baseline over baseline)", formula: "amp = (F - F0)/F0", note: "the printed label says F/F0; the read amplitudes (about 1.3 to 2.3) are compatible with either"}
+    note: >-
+      No amplitude value is printed; per-microtissue amplitudes are read from Fig. 7B (readings fig7b/amp_*), which are
+      this derivation's outputs, so there is no printed output to rebuild. fig7b gives the read groups unit_of_value
+      'RFU' while the axis label is 'Amplitude (F/F0)', a dimensionless ratio.
+  F6_clustering.fold_change:
+    item: F6_clustering
+    measure: cardiac gene expression profile
+    formula: "fc = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "normalized to reference gene 18s rRNA, and fold changes were calculated using the ΔΔCt method39 compared with expression in 3D microtissues composed of CMs alone", where: "Methods, Gene expression analysis", file: ten.tea.2018.0362.pdf}
+    library: {formula: fold_change_from_ct, vars: {r: fc, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "Ct of the target gene in the heterotypic microtissue sample"}
+      cr: {not_stated: true, kind: per sample, note: "Ct of the reference gene 18s rRNA in the same sample"}
+      c0t: {not_stated: true, kind: not stated, note: "Ct of the target gene in 3D microtissues of CMs alone (calibrator); whether per sample or a calibrator mean is not stated"}
+      c0r: {not_stated: true, kind: not stated, note: "Ct of 18s rRNA in 3D microtissues of CMs alone (calibrator)"}
+    note: >-
+      The ΔΔCt method is named and cited (ref39, Livak and Schmittgen 2001). The heat map plots log2 fold change
+      (= -ΔΔCt), one summary cell per gene and group; no value is printed or read, so there is no output. The same
+      derivation underlies every per-gene F6_<gene>_<group>_<group> comparison item (written once here, not per item).
+  S6_cardiac_genes.fold_change:
+    item: S6_cardiac_genes
+    measure: cardiac gene expression
+    formula: "fc = 2^(-((ct - cr) - (c0t - c0r)))"
+    anchor: {quote: "normalized to reference gene 18s rRNA, and fold changes were calculated using the ΔΔCt method39 compared with expression in 3D microtissues composed of CMs alone", where: "Methods, Gene expression analysis", file: ten.tea.2018.0362.pdf}
+    library: {formula: fold_change_from_ct, vars: {r: fc, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      ct: {not_stated: true, kind: per sample, note: "Ct of the target gene in the 2D stromal cell sample"}
+      cr: {not_stated: true, kind: per sample, note: "Ct of 18s rRNA in the same sample"}
+      c0t: {not_stated: true, kind: not stated, note: "Ct of the target gene in 3D microtissues of CMs alone (calibrator)"}
+      c0r: {not_stated: true, kind: not stated, note: "Ct of 18s rRNA in 3D microtissues of CMs alone (calibrator)"}
+    note: >-
+      2D stromal cells against a 3D CM-only microtissue calibrator (different cell type and culture format). The
+      heat map plots log2 fold change; no value is printed or read, so there is no output.
+  S2_align1_all.fiber_alignment_1:
+    item: S2_align1_all
+    measure: fiber alignment 1
+    formula: "a1 = sqrt((Q - n*m^2)/(n - 1))"
+    anchor: {quote: "Fiber alignment 1 corresponds to the standard deviation of each fiber measurement with the axis of the image", where: Methods, file: ten.tea.2018.0362.pdf}
+    library: {formula: sd_def, vars: {sd: a1, Q: Q, n: n, m: m}}
+    inputs:
+      Q: {not_stated: true, kind: per sample, note: "sum of squared fiber angles to the image axis within one cell"}
+      n: {not_stated: true, kind: per sample, note: "number of fibers measured in the cell"}
+      m: {not_stated: true, kind: per sample, note: "mean fiber angle to the image axis in the cell"}
+    alternatives:
+      - {label: "population SD (divisor n)", formula: "a1 = sqrt((Q - n*m^2)/n)", note: "the divisor is computed inside HCS Studio and not stated"}
+    note: "A named operation (standard deviation) computed by HCS Studio Morphology Assay; only violin plots are shown, so no output."
+  S2_align2_all.fiber_alignment_2:
+    item: S2_align2_all
+    measure: fiber alignment 2
+    formula: "a2 = I1/I2"
+    anchor: {quote: "Fiber alignment 2 is related to the anisotropy of a cell that corresponds to the ratio of second moments of the principle axes", where: Methods, file: ten.tea.2018.0362.pdf}
+    library: {formula: ratio_def, vars: {r: a2, a: I1, b: I2}}
+    inputs:
+      I1: {not_stated: true, kind: per sample, note: "second moment along one principal axis (which axis is the numerator is not stated)"}
+      I2: {not_stated: true, kind: per sample, note: "second moment along the other principal axis"}
+    alternatives:
+      - {label: "minor over major axis", formula: "a2 = I2/I1", note: "numerator not stated"}
+    note: "'is related to' the anisotropy: the exact HCS Studio formula is not given. Only violin plots are shown, so no output."
+assumptions:
+  F6_clustering.fold_change:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  S6_cardiac_genes.fold_change:
+    model: fold_change_from_ct
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+bounds:
+- item: ST4_CD166
+  value: ST4_CD166.values.aCF_table
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.aCF_figure
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.fCF_table
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.fCF_figure
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.DF_table
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.DF_figure
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.MSC_table
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.MSC_figure
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.iPS_Ftera_table
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.iPS_Ftera_figure
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.iPS_FEB_table
+  formula: fraction_bounds
+- item: ST4_CD166
+  value: ST4_CD166.values.iPS_FEB_figure
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.aCF_table
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.aCF_figure
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.fCF_table
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.fCF_figure
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.DF_table
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.DF_figure
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.MSC_table
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.MSC_figure
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.iPS_Ftera_table
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.iPS_Ftera_figure
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.iPS_FEB_table
+  formula: fraction_bounds
+- item: ST4_CD90
+  value: ST4_CD90.values.iPS_FEB_figure
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.aCF_table
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.aCF_figure
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.fCF_table
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.fCF_figure
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.DF_table
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.DF_figure
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.MSC_table
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.MSC_figure
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.iPS_Ftera_table
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.iPS_Ftera_figure
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.iPS_FEB_table
+  formula: fraction_bounds
+- item: ST4_CD73
+  value: ST4_CD73.values.iPS_FEB_figure
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.aCF_table
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.aCF_figure
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.fCF_table
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.fCF_figure
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.DF_table
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.DF_figure
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.MSC_table
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.MSC_figure
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.iPS_Ftera_table
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.iPS_Ftera_figure
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.iPS_FEB_table
+  formula: fraction_bounds
+- item: ST4_CD45
+  value: ST4_CD45.values.iPS_FEB_figure
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.aCF_table
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.aCF_figure
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.fCF_table
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.fCF_figure
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.DF_table
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.DF_figure
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.MSC_table
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.MSC_figure
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.iPS_Ftera_table
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.iPS_Ftera_figure
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.iPS_FEB_table
+  formula: fraction_bounds
+- item: ST4_CD34
+  value: ST4_CD34.values.iPS_FEB_figure
+  formula: fraction_bounds
+

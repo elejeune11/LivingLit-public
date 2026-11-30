@@ -1,0 +1,239 @@
+record: 2012_Lian
+formula_library_version: 90
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  # Fig. 1D: ratio of T expression, scramble over shcat-2
+  F1D_T_0.ratio: &ratio_T
+    item: F1D_T_0
+    formula: "R = Ts / Tk"
+    anchor:
+      quote: "scramble relative to its expression in the shcat-2 line"
+      where: Fig. 1 legend
+      file: pnas.201200250.pdf
+    library: {formula: ratio_def, vars: {r: R, a: Ts, b: Tk}}
+    inputs:
+      Ts: {not_stated: true, kind: per sample, note: T expression in scramble; not printed}
+      Tk: {not_stated: true, kind: per sample, note: T expression in shcat-2; not printed}
+    aggregation: not stated
+    note: ACTB is named as the endogenous control (Methods); no Ct formula is stated.
+  F1D_T_6.ratio: {<<: *ratio_T, item: F1D_T_6}
+  F1D_T_12.ratio: {<<: *ratio_T, item: F1D_T_12}
+  F1D_T_15.ratio: {<<: *ratio_T, item: F1D_T_15}
+  # quantitative RT-PCR of beta-catenin: the operation is not stated
+  S2C_H9_sh1.relative: &rel_S2C
+    item: S2C_H9_sh1
+    formula: not stated
+    anchor: not stated
+    no_formula: relative expression is plotted; ACTB is named as the endogenous control (Methods) but no quantification (Ct) formula is stated
+  S2C_H9_sh2.relative: {<<: *rel_S2C, item: S2C_H9_sh2}
+  S2C_i19_sh1.relative: {<<: *rel_S2C, item: S2C_i19_sh1}
+  S2C_i19_sh2.relative: {<<: *rel_S2C, item: S2C_i19_sh2}
+  F2E_ish1.relative: &rel_F2E
+    item: F2E_ish1
+    formula: not stated
+    anchor: not stated
+    no_formula: relative expression by quantitative PCR; ACTB is named as the endogenous control (Methods) but no quantification (Ct) formula is stated
+  F2E_ish2.relative: {<<: *rel_F2E, item: F2E_ish2}
+  # Fig. S2D: cell numbers normalised to input
+  S2D_survival.index:
+    item: S2D_survival
+    formula: "s = N / N0"
+    anchor: &a_input
+      quote: "normalized to the number of input cells"
+      where: Fig. S2 legend
+      file: 1200250109_pnas.201200250SI.pdf
+    library: {formula: ratio_def, vars: {r: s, a: N, b: N0}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: cell number at 24 h; plotted only as the index}
+      N0: &input_cells
+        printed: '300000'
+        unit: cells
+        kind: constant
+        anchor:
+          quote: "Three hundred thousand H9 scramble, shcat-1, and shcat-2 cells were seeded"
+          where: Fig. S2 legend
+          file: 1200250109_pnas.201200250SI.pdf
+        note: printed in words
+  S2D_proliferation.index:
+    item: S2D_proliferation
+    formula: "s = N / N0"
+    anchor: *a_input
+    library: {formula: ratio_def, vars: {r: s, a: N, b: N0}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: cell number at 120 h; plotted only as the index}
+      N0: *input_cells
+  # yields: cTnT+ cells per input cell
+  F2F_yield_d0.yield: &yld
+    item: F2F_yield_d0
+    formula: "y = Nc / N0"
+    anchor:
+      quote: "cells per input iPSC"
+      where: p. E1850, Results
+      file: pnas.201200250.pdf
+    library: {formula: ratio_def, vars: {r: y, a: Nc, b: N0}}
+    inputs:
+      Nc: {not_stated: true, kind: per sample, note: number of cTnT+ cells}
+      N0: {not_stated: true, note: number of input hPSCs}
+    alternatives:
+    - label: cTnT+ number as total cell count times purity
+      note: the methods count cells and measure the cTnT+ fraction; how the two are combined is not stated
+    note: No formula is written for the yield; its printed unit (cTnT+ cells per input iPSC; axis "# CMs/hPSC") names the operation.
+  F2F_yield_d1.yield: {<<: *yld, item: F2F_yield_d1}
+  F2F_yield_d2.yield: {<<: *yld, item: F2F_yield_d2}
+  F2F_yield_d3.yield: {<<: *yld, item: F2F_yield_d3}
+  F2F_yield_d4.yield: {<<: *yld, item: F2F_yield_d4}
+  S3B_yield_dm1.yield: {<<: *yld, item: S3B_yield_dm1}
+  S3B_yield_d0.yield: {<<: *yld, item: S3B_yield_d0}
+  S3B_yield_d1.yield: {<<: *yld, item: S3B_yield_d1}
+  S3B_yield_d2.yield: {<<: *yld, item: S3B_yield_d2}
+  S3B_yield_d3.yield: {<<: *yld, item: S3B_yield_d3}
+  S3B_yield_d4.yield: {<<: *yld, item: S3B_yield_d4}
+  S3B_yield_d5.yield: {<<: *yld, item: S3B_yield_d5}
+  S4B_yield.yield: {<<: *yld, item: S4B_yield, group: h36, output: S4B_yield.values.y36}
+  # Fig. 4C: fractions among cTnT+ cells
+  F4C_MLC2v_d40_d20.fraction: &frac_v
+    item: F4C_MLC2v_d40_d20
+    formula: "f = Nm / Nc"
+    anchor: {quote: "50% of the cTnT+ cells expressed MLC2v", where: "p. E1850, Results", file: pnas.201200250.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: Nm, b: Nc}}
+    inputs:
+      Nm: {not_stated: true, kind: per sample, note: cTnT+ cells that are MLC2v+}
+      Nc: {not_stated: true, kind: per sample, note: cTnT+ cells}
+  F4C_MLC2v_d60_d20.fraction: {<<: *frac_v, item: F4C_MLC2v_d60_d20}
+  F4C_MLC2v_d60_d40.fraction: {<<: *frac_v, item: F4C_MLC2v_d60_d40}
+  F4C_MLC2a_d40_d20.fraction: &frac_a
+    item: F4C_MLC2a_d40_d20
+    formula: "f = Nm / Nc"
+    anchor: {quote: "percentage of cTnT+ cells expressing MLC2a decreased", where: "p. E1850, Results", file: pnas.201200250.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: Nm, b: Nc}}
+    inputs:
+      Nm: {not_stated: true, kind: per sample, note: cTnT+ cells that are MLC2a+}
+      Nc: {not_stated: true, kind: per sample, note: cTnT+ cells}
+  F4C_MLC2a_d60_d20.fraction: {<<: *frac_a, item: F4C_MLC2a_d60_d20}
+  F4C_MLC2a_d60_d40.fraction: {<<: *frac_a, item: F4C_MLC2a_d60_d40}
+  # action potential duration normalised to 1 Hz
+  F4E_APD90.normalized: &apd
+    item: F4E_APD90
+    formula: "n = A / A1"
+    anchor: {quote: "normalizing to the values observed in response to 1-Hz stimulation", where: Fig. 4 legend, file: pnas.201200250.pdf}
+    library: {formula: ratio_def, vars: {r: n, a: A, b: A1}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: duration at the stimulation rate}
+      A1: {not_stated: true, kind: per sample, note: the same duration at 1 Hz}
+    aggregation: not stated
+    alternatives:
+    - label: fractional change as a relative change
+      formula: "n = (A - A1) / A1"
+      note: the legend says "fractional changes ... obtained by normalizing"; the axis says "Normalized APD", so the ratio is written
+  F4E_APD50.normalized: {<<: *apd, item: F4E_APD50}
+  F6F_APD90_hz3.normalized: &apd6
+    <<: *apd
+    item: F6F_APD90_hz3
+    anchor: {quote: "normalizing to the values observed in response to 1 Hz stimulation", where: Fig. 6 legend, file: pnas.201200250.pdf}
+  F6F_APD90_all.normalized: {<<: *apd6, item: F6F_APD90_all}
+  F6F_APD50_hz3.normalized: {<<: *apd6, item: F6F_APD50_hz3}
+  F6F_APD50_all.normalized: {<<: *apd6, item: F6F_APD50_all}
+  # Fig. 6E: cells by action potential type
+  F6E_ventricular.fraction: &ap_type
+    item: F6E_ventricular
+    group: cm
+    formula: "f = k1 / (k1 + k2 + k3)"
+    anchor: {quote: "(32/35, 91.5%)", where: "p. E1853, Results", file: pnas.201200250.pdf}
+    library: {formula: part_of_whole_three, vars: {f: f, k1: k1, k2: k2, k3: k3}}
+    inputs:
+      k1: {value: F6E_ventricular.values.count, kind: constant}
+      k2: {value: F6E_atrial.values.count, kind: constant}
+      k3: {value: F6E_nodal.values.count, kind: constant}
+    output: F6E_ventricular.values.pct
+    note: The text prints count/35; 35 is the sum of the three printed counts.
+  F6E_atrial.fraction:
+    <<: *ap_type
+    item: F6E_atrial
+    anchor: {quote: "(3/35, 8.5%)", where: "p. E1853, Results", file: pnas.201200250.pdf}
+    inputs:
+      k1: {value: F6E_atrial.values.count, kind: constant}
+      k2: {value: F6E_ventricular.values.count, kind: constant}
+      k3: {value: F6E_nodal.values.count, kind: constant}
+    output: F6E_atrial.values.pct
+  F6E_nodal.fraction:
+    <<: *ap_type
+    item: F6E_nodal
+    anchor: {quote: "(0/35, 0%)", where: "p. E1853, Results", file: pnas.201200250.pdf}
+    inputs:
+      k1: {value: F6E_nodal.values.count, kind: constant}
+      k2: {value: F6E_ventricular.values.count, kind: constant}
+      k3: {value: F6E_atrial.values.count, kind: constant}
+    output: F6E_nodal.values.pct
+  # Fig. S5: densitometry
+  S5_pSmad15_all.relative: &smad15
+    item: S5_pSmad15_all
+    formula: "r = P / T"
+    anchor:
+      quote: "pSmad1/5 protein bands relative to total Smad1"
+      where: Fig. S5 legend
+      file: 1200250109_pnas.201200250SI.pdf
+    library: {formula: ratio_def, vars: {r: r, a: P, b: T}}
+    inputs:
+      P: {not_stated: true, kind: per sample, note: pSmad1/5 band density}
+      T: {not_stated: true, kind: per sample, note: total Smad1 band density}
+  S5_pSmad15_dmh.relative: {<<: *smad15, item: S5_pSmad15_dmh}
+  S5_pSmad2_all.relative: &smad2
+    item: S5_pSmad2_all
+    formula: "r = P / T"
+    anchor:
+      quote: "pSmad2 protein bands relative to total Smad2"
+      where: Fig. S5 legend
+      file: 1200250109_pnas.201200250SI.pdf
+    library: {formula: ratio_def, vars: {r: r, a: P, b: T}}
+    inputs:
+      P: {not_stated: true, kind: per sample, note: pSmad2 band density}
+      T: {not_stated: true, kind: per sample, note: total Smad2 band density}
+  S5_pSmad2_sb.relative: {<<: *smad2, item: S5_pSmad2_sb}
+assumptions: {}
+bounds:
+- {item: F1C_Oct4, value: F1C_Oct4.values.oct4_scr_text, formula: fraction_bounds}
+- {item: F1C_Oct4, value: F1C_Oct4.values.oct4_sh_text, formula: fraction_bounds}
+- {item: F1C_Oct4, value: F1C_Oct4.values.oct4_scr_legend, formula: fraction_bounds}
+- {item: F1C_Oct4, value: F1C_Oct4.values.oct4_sh_legend, formula: fraction_bounds}
+- {item: F1E_brachyury, value: F1E_brachyury.values.scr_15, formula: fraction_bounds}
+- {item: S2E_Oct4, value: S2E_Oct4.values.scr, formula: fraction_bounds}
+- {item: S2E_Oct4, value: S2E_Oct4.values.sh, formula: fraction_bounds}
+- {item: S2E_SSEA4, value: S2E_SSEA4.values.scr, formula: fraction_bounds}
+- {item: S2E_SSEA4, value: S2E_SSEA4.values.sh, formula: fraction_bounds}
+- {item: F2B_average, value: F2B_average.values.avg, formula: fraction_bounds}
+- {item: F3B_cTnT, value: F3B_cTnT.values.ctnt_text, formula: fraction_bounds}
+- {item: F3B_cTnT, value: F3B_cTnT.values.ctnt_legend, formula: fraction_bounds}
+- {item: S4C_cTnT, value: S4C_cTnT.values.c699, formula: fraction_bounds}
+- {item: S4C_cTnT, value: S4C_cTnT.values.cimr, formula: fraction_bounds}
+- {item: S4C_cTnT, value: S4C_cTnT.values.ch9, formula: fraction_bounds}
+- {item: F6A_MF20_text, value: F6A_MF20_text.values.ch_alone, formula: fraction_bounds}
+- {item: F6A_MF20_text, value: F6A_MF20_text.values.iwp, formula: fraction_bounds}
+- {item: F6A_cTnT_text, value: F6A_cTnT_text.values.ch_alone, formula: fraction_bounds}
+- {item: F6A_cTnT_text, value: F6A_cTnT_text.values.iwp, formula: fraction_bounds}
+- {item: F6C_MF20, value: F6C_MF20.values.chiwp, formula: fraction_bounds}
+- {item: F6C_cTnT, value: F6C_cTnT.values.chiwp, formula: fraction_bounds}
+- {item: F6E_ventricular, value: F6E_ventricular.values.pct, formula: fraction_bounds}
+- {item: F6E_atrial, value: F6E_atrial.values.pct, formula: fraction_bounds}
+- {item: F6E_nodal, value: F6E_nodal.values.pct, formula: fraction_bounds}
+- {item: S6B_cTnT, value: S6B_cTnT.values.bio05, formula: fraction_bounds}
+- {item: S6B_cTnT, value: S6B_cTnT.values.bio1, formula: fraction_bounds}
+- {item: S6B_cTnT, value: S6B_cTnT.values.ch05, formula: fraction_bounds}
+- {item: S6B_cTnT, value: S6B_cTnT.values.ch1, formula: fraction_bounds}
+- {item: S6C_MF20, value: S6C_MF20.values.c699, formula: fraction_bounds}
+- {item: S6C_MF20, value: S6C_MF20.values.ch9, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.eb_H9_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.sh_H9_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.iwp_H9_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.iwp_H13_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.iwp_H14_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.eb_19911_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.sh_19911_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.iwp_19911_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.eb_699_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.sh_699_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.iwp_699_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.eb_IMR90C4_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.sh_IMR90C4_mean, formula: fraction_bounds}
+- {item: ST1_cTnT, value: ST1_cTnT.values.iwp_IMR90C4_mean, formula: fraction_bounds}
+- {item: TXT2_oct4_bra, value: TXT2_oct4_bra.values.p, formula: fraction_bounds}
+proposals: []

@@ -1,0 +1,322 @@
+record: 2017_Gao
+vocabulary_version: 102
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms on existing terms
+- add_synonym:
+    id: substrate:gelma_hydrogel
+    text: gelatin methacrylate
+    anchor: The simulated template was used to determine the position of crosslinks in a solution of gelatin methacrylate, thereby producing a native-like ECM scaffold
+- add_synonym:
+    id: hipsc_medium:growth_medium_not_named
+    text: human iPSC growth medium
+    anchor: cultured in Matrigel-coated plate with human iPSC growth medium, and regularly passaged every 6-7 days
+- add_synonym:
+    id: CL:0000746
+    text: hciPSC-CMs
+    anchor: 3D-MPE–fabricated scaffold with a 2:1:1 ratio of hciPSC-CMs, hciPSC-ECs, and hciPSC-SMCs
+- add_synonym:
+    id: CL:0000115
+    text: hciPSC-ECs
+    anchor: 3D-MPE–fabricated scaffold with a 2:1:1 ratio of hciPSC-CMs, hciPSC-ECs, and hciPSC-SMCs
+- add_synonym:
+    id: CL:0000192
+    text: hciPSC-SMCs
+    anchor: 3D-MPE–fabricated scaffold with a 2:1:1 ratio of hciPSC-CMs, hciPSC-ECs, and hciPSC-SMCs
+- add_synonym:
+    id: substrate:peg_hydrogel
+    text: chemoselectively cross-linked polyethylene glycol (PEG) gel
+    anchor: control patches were created by combining the same density and ratio of hciPSC-CMs, -ECs, and -SMCs with a chemoselectively cross-linked polyethylene glycol (PEG) gel
+- add_synonym:
+    id: treatment:ect_implantation
+    text: hCMP transplantation
+    anchor: hCMP transplantation improves cardiac function and reduces infarct size after MI
+- add_synonym:
+    id: treatment:cell_free_patch_implantation
+    text: cell-free scaffold
+    anchor: animals in the MI group received neither the hCMP nor the cell-free scaffold
+# ---------------------------------------------------------------- adopted ids
+- adopt:
+    field: differentiation_factors
+    id: CHEBI:91092
+    label: EC 2.7.11.26 (tau-protein kinase) inhibitor
+    lookup: "chebi 'GSK-3 inhibitor', 'GSK-3', 'glycogen synthase kinase', 'EC 2.7.11.26': GSK-3 is EC 2.7.11.26; the source names only the class, not the compound"
+    synonyms:
+    - text: GSK-3β inhibitor
+      anchor: differentiation was induced on day 0 by culturing the cells with a GSK-3β inhibitor in RPMI basal medium plus B27 without insulin
+- adopt:
+    field: differentiation_factors
+    id: CHEBI:78031
+    label: Wnt signalling inhibitor
+    lookup: "chebi 'Wnt signalling inhibitor' (exact) and 'Wnt'; the source names only the class, not the compound"
+    synonyms:
+    - text: Wnt signaling inhibitor
+      anchor: basal medium plus B27– and a Wnt signaling inhibitor; beating cells usually appeared
+- adopt_own:
+    field: cell_line
+    id: cell_line:gao2017_lentiviral_hcipsc
+    label: hciPSC line reprogrammed with lentiviruses (Gao 2017, unnamed)
+    definition: GFP-expressing hiPSC line that the source calls hciPSCs, reprogrammed from male human cardiac fibroblasts with lentiviruses coding for OCT4, SOX2, KLF4 and C-MYC.
+    lookup: "cellosaurus 'hciPSC' and 'cardiac fibroblast' searched for an earlier line (no matching line); the vocabulary's hciPSC line was reprogrammed with Sendai virus, this one with lentiviruses, so it is kept apart"
+- set_scope:
+    id: cell_line:gao2017_lentiviral_hcipsc
+    scope: The lentivirus-reprogrammed cardiac-fibroblast hciPSC line of the 2017 cardiac muscle patch study; not the Sendai-reprogrammed hciPSC line of the Zhang lab (hciPSC) and not any other unnamed line.
+- add_qualifier:
+    id: supplements:fetal_bovine_serum
+    name: concentration
+    dimension: text
+# ---------------------------------------------------------------- own context terms
+- add_term:
+    field: substrate
+    id: substrate:decellularized_pericardium
+    label: decellularized pericardium
+    definition: Pericardium from which the cells have been removed, leaving its extracellular matrix as a scaffold that cells are seeded onto or combined with.
+    scope: Decellularized pericardium (species as a qualifier); not decellularized myocardium or bone, not a hydrogel and not a synthetic material.
+    qualifiers:
+      species:
+        dimension: text
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:fabrication_fidelity
+    label: fabrication fidelity to a template image
+    definition: Agreement of a fabricated structure with the image it was fabricated from, for a stated aspect (qualifier aspect) such as coverage area or intensity variation, compared pixel by pixel.
+    scope: How faithfully a printed or fabricated structure reproduces its template; not a printed feature's width or thickness, not a material's microstructure and not the coverage of a mould by a tissue.
+    dimension: dimensionless
+    qualifiers:
+      aspect:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:mean_orientation_angle
+    label: mean orientation angle to a reference axis
+    definition: Mean angle between a stated structure (qualifier structure), such as cells, and a stated reference axis (qualifier reference_axis).
+    scope: The angle itself, averaged; not its spread (angle dispersion), not the |cos| alignment to the tissue axis, not an orientation index, order parameter or mean vector length, and not the angle histogram (orientation distribution).
+    dimension: angle
+    qualifiers:
+      structure:
+        dimension: text
+      reference_axis:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:seeded_cell_survival
+    label: surviving fraction of seeded cells
+    parent: measure:cell_viability
+    definition: Number of cells of a stated type (qualifier cell_type) found in a construct after culture divided by the number seeded.
+    scope: A count against the number seeded, so cells lost by detachment count as not surviving; the parent is the live share of the cells present, by a live/dead stain or similar assay.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:cell_type_count_ratio
+    label: ratio of cell type counts
+    definition: Ratio of the counted numbers of three or more stated cell types (qualifier cell_types), printed as a ratio such as 1.42:0.93:1.
+    scope: A ratio among several counted cell types; not one type's share of all cells (cell type fraction by number), not one marker-positive fraction (marker-positive cells) and not a ratio of two marker-positive populations (marker-positive ratio).
+    dimension: dimensionless
+    qualifiers:
+      cell_types:
+        dimension: text
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:fabrication_fidelity
+    value:
+      must_match: [platform@1, substrate, measure.aspect, method]
+      may_vary: []
+    direction:
+      must_match: [contrast, measure.aspect]
+      may_vary: []
+- standing_key:
+    measure: measure:mean_orientation_angle
+    value:
+      must_match: [platform@1, preparation, measure.structure, measure.reference_axis, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.structure, measure.reference_axis]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:seeded_cell_survival
+    value:
+      must_match: [platform@1, substrate, day_of_measurement, measure.cell_type, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.cell_type]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cell_type_count_ratio
+    value:
+      must_match: [species, platform@1, time_point, measure.cell_types, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.cell_types]
+      may_vary: [cell_line, time_point]
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: ECM scaffold
+  terms: [platform:cell_free_material_sample]
+  note: the printed GelMA scaffold of Fig. 1 characterised before any cells were seeded; "ECM scaffold" is not added as a synonym because other papers seed cells on ECM scaffolds
+- field: cell_line
+  stated: hciPSCs
+  terms: [cell_line:gao2017_lentiviral_hcipsc]
+  note: no synonym; "hciPSC" already names the Sendai-reprogrammed line of the same lab
+- field: supplements
+  stated: 10% fetal calf serum
+  terms: [supplements:fetal_bovine_serum]
+  qualifiers: {concentration: 10%}
+- field: platform
+  stated: hCMP
+  terms: [platform:biomaterial_scaffold]
+  note: cells seeded onto the surface of a pre-formed multiphoton-printed GelMA scaffold (2 mm × 2 mm, 100 μm thick, channels); the source does not frame it as 2D or 3D; "hCMP" is not a synonym because the same group's later hCMPs are fibrin patches
+- field: platform
+  stated: Matrigel-coated plates
+  terms: [platform:culture_2d]
+  note: substrate (Matrigel) is already its own field and agrees; the legend says cells were seeded "into Matrigel", the Results "on Matrigel-coated plates"
+- field: platform
+  stated: control patch
+  terms: [platform:biomaterial_scaffold]
+  note: cells combined with a PEG gel or with decellularized bovine pericardium; the substrate field carries which
+- field: substrate
+  stated: decellularized bovine pericardium
+  terms: [substrate:decellularized_pericardium]
+  qualifiers: {species: bovine}
+- field: substrate
+  stated: gelatin coated plate
+  terms: [substrate:culture_plate]
+  qualifiers: {coating: gelatin}
+- field: preparation
+  stated: fixed sections
+  terms: [preparation:fixed]
+  note: the text says "the sections were fixed"; "fixed sections" is not printed, so no synonym
+- field: preparation
+  stated: echocardiographic assessments
+  flag:
+    kind: not a context
+    note: names the measurement method (echocardiography), not how the sample was prepared; the in vivo heart is not inferred from it
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: coverage area
+  terms: [measure:fabrication_fidelity]
+  qualifiers: {aspect: coverage area}
+- field: measure
+  stated: intensity variation
+  terms: [measure:fabrication_fidelity]
+  qualifiers: {aspect: intensity variation}
+- field: measure
+  stated: peak amplitude of the calcium transient (F/F0)
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {expressed_as: fold}
+- field: measure
+  stated: speed of contraction
+  terms: [measure:contractile_velocity]
+  note: the text prints only "speeds of contraction and relaxation", so no synonym
+- field: measure
+  stated: speed of relaxation
+  terms: [measure:relaxation_velocity]
+- field: measure
+  stated: APD50
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: APD80
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD80}
+- field: measure
+  stated: aspect ratio (cell length:width)
+  terms: [measure:cell_aspect_ratio]
+- field: measure
+  stated: angle of alignment relative to the long axis of the engineered channel
+  terms: [measure:mean_orientation_angle]
+  qualifiers: {structure: cells, reference_axis: long axis of the engineered channel}
+- field: measure
+  stated: percent of cTnI+ cells in the hCMP
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnI}
+- field: measure
+  stated: percent of CD31+ cells in the hCMP
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD31}
+- field: measure
+  stated: percent of αSMA+ cells in the hCMP
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: αSMA}
+- field: measure
+  stated: cell survival
+  terms: [measure:seeded_cell_survival]
+  qualifiers: {cell_type: cTnI+ cells}
+  note: defined in the legend as cTnI+ cells observed over cells seeded
+- field: measure
+  stated: cTnT expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: cTnT, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: cTnI expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: cTnI, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: αMHC expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: αMHC, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: SERCA2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SERCA2, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: RYR2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: CASQ2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: MLC2a expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2a, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: MLC2v expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC2v, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: βMHC expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: βMHC, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: Actinin2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Actinin2, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: PLB expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PLB, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: NCX1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NCX1, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: ratio of hciPSC-CMs, hciPSC-SMCs, and hciPSC-ECs
+  terms: [measure:cell_type_count_ratio]
+  qualifiers: {cell_types: hciPSC-CMs:hciPSC-SMCs:hciPSC-ECs}
+- field: measure
+  stated: infarct wall thickness
+  terms: [measure:lv_wall_thickness]
+  qualifiers: {region: infarct, expressed_as: normalised, normalised_to: septal wall thickness}
+  note: printed as a percentage of the septal wall thickness
+- field: measure
+  stated: percentage of TUNEL+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TUNEL}
+  note: border zone of the infarct; marker-positive cells has no region qualifier
+- field: measure
+  stated: vascular density
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: CD31, region: border zone of the infarct}
+- field: measure
+  stated: arteriole density
+  terms: [measure:vessel_count_density]
+  qualifiers: {marker: CD31 and SMA, region: border zone of the infarct}
+- field: measure
+  stated: number of Ki67+ cells per high-power field
+  terms: [measure:marker_positive_cells_per_field]
+  qualifiers: {marker: Ki67, region: border zone of the infarct}

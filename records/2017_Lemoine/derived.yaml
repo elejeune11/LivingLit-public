@@ -1,0 +1,1488 @@
+record: 2017_Lemoine
+formula_library_version: 49
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  T1_INa_density.density:
+    item: T1_INa_density
+    measure: INa density
+    formula: J = (Ip - Ie)/C
+    anchor:
+      quote: Current amplitude was measured as the difference between peak inward current and current at the end of the depolarising
+        step.
+      where: Supplementary Methods, Patch clamp
+      file: 41598_2017_5600_MOESM1_ESM.pdf
+    library:
+      formula: difference_over_quantity
+      vars:
+        r: J
+        x1: Ip
+        x2: Ie
+        y: C
+    inputs:
+      Ip:
+        not_stated: true
+        kind: per sample
+        note: peak inward current at −30 mV, per cell; not printed
+      Ie:
+        not_stated: true
+        kind: per sample
+        note: current at the end of the depolarising step, per cell; not printed
+      C:
+        item: T1_capacitance
+        kind: per sample
+        note: capacitance of the same cells; T1_capacitance has n 38/37, INa density n 23/17 (a subset)
+    aggregation: mean of per-sample
+    note: division by capacitance is stated by the unit 'INa density (pA/pF)'; per-cell currents are not printed, so code cannot rebuild
+  T1_INa_density.fold_EHT_ML:
+    item: T1_INa_density
+    measure: INa density
+    formula: f = je/jm
+    anchor:
+      quote: INa density was ~1.8 fold larger in EHT (−18.5 ± 1.9 pA/pF; n = 17) than in ML
+      where: Abstract
+      file: 41598_2017_Article_5600.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: je
+        b: jm
+    inputs:
+      je:
+        value: T1_INa_density.values.EHT_mean_table
+        part: mean
+        kind: per sample
+      jm:
+        value: T1_INa_density.values.ML_mean_table
+        part: mean
+        kind: per sample
+    output: T1_INa_density.values.fold_abstract
+    aggregation: of means
+  T1_INa_density.percent_EHT_ML:
+    item: T1_INa_density
+    measure: INa density
+    formula: d = (je - jm)/jm
+    anchor:
+      quote: Mean INa density was remarkably higher (~80%) in EHT
+      where: Results, Cell capacitance and sodium current
+      file: 41598_2017_Article_5600.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: d
+        x: je
+        x0: jm
+    inputs:
+      je:
+        value: T1_INa_density.values.EHT_mean_table
+        part: mean
+        kind: per sample
+      jm:
+        value: T1_INa_density.values.ML_mean_table
+        part: mean
+        kind: per sample
+    output: T1_INa_density.values.percent_text
+    aggregation: of means
+    note: '''higher (~80%)'' read as the relative change of the EHT mean from the ML mean (both densities negative)'
+  T2_delta_V05.delta_ML:
+    item: T2_delta_V05
+    group: ML
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: &id001
+      quote: we calculated the actual difference (delta) between V0.5act and V0.5inact
+      where: Discussion
+      file: 41598_2017_Article_5600.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T1_V05_act.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      Vi:
+        value: T1_V05_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.ML_table
+    aggregation: of means
+  T2_delta_V05.delta_EHT:
+    item: T2_delta_V05
+    group: EHT
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T1_V05_act.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      Vi:
+        value: T1_V05_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.EHT_table
+    aggregation: of means
+  T2_delta_V05.delta_Sak1993:
+    item: T2_delta_V05
+    group: Sak1993
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T2_V05_act.values.Sak1993_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Sak1993_table
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.Sak1993_table
+    aggregation: of means
+  T2_delta_V05.delta_Sak1992:
+    item: T2_delta_V05
+    group: Sak1992
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T2_V05_act.values.Sak1992_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Sak1992_table
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.Sak1992_table
+    aggregation: of means
+  T2_delta_V05.delta_Li2009:
+    item: T2_delta_V05
+    group: Li2009
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T2_V05_act.values.Li2009_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Li2009_table
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.Li2009_table
+    aggregation: of means
+  T2_delta_V05.delta_Bosch1999:
+    item: T2_delta_V05
+    group: Bosch1999
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T2_V05_act.values.Bosch1999_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Bosch1999_table
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.Bosch1999_table
+    aggregation: of means
+  T2_delta_V05.delta_Feng1996:
+    item: T2_delta_V05
+    group: Feng1996
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T2_V05_act.values.Feng1996_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Feng1996_table
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.Feng1996_table
+    aggregation: of means
+  T2_delta_V05.delta_Herron2016:
+    item: T2_delta_V05
+    group: Herron2016
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T2_V05_act.values.Herron2016_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Herron2016_table
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.Herron2016_table
+    aggregation: of means
+  T2_delta_V05.delta_Ma2013:
+    item: T2_delta_V05
+    group: Ma2013
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T2_V05_act.values.Ma2013_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Ma2013_table
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.Ma2013_table
+    aggregation: of means
+  T2_delta_V05.delta_Ma2011:
+    item: T2_delta_V05
+    group: Ma2011
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T2_V05_act.values.Ma2011_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Ma2011_table
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.Ma2011_table
+    aggregation: of means
+  T2_delta_V05.delta_ML_text:
+    item: T2_delta_V05
+    group: ML
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T1_V05_act.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      Vi:
+        value: T1_V05_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.ML_text
+    aggregation: not stated
+  T2_delta_V05.delta_EHT_text:
+    item: T2_delta_V05
+    group: EHT
+    measure: difference between V0.5 activation and V0.5 inactivation
+    formula: dV = Va - Vi
+    anchor: *id001
+    library:
+      formula: difference_from_reference
+      vars:
+        d: dV
+        x: Va
+        x0: Vi
+    inputs:
+      Va:
+        value: T1_V05_act.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      Vi:
+        value: T1_V05_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+    output: T2_delta_V05.values.EHT_text
+    aggregation: not stated
+  T2_overlap_potential.overlap_ML:
+    item: T2_overlap_potential
+    group: ML
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: &id002
+      quote: 'overlap-potential (Vm) was calculated: ((kact*V0.5Inact)−(−kInact*V0.5act))/(kInact+kact)'
+      where: Table 2 legend
+      file: 41598_2017_Article_5600.pdf
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T1_V05_act.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      Vi:
+        value: T1_V05_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      ka:
+        value: T1_k_act.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      ki:
+        value: T1_k_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.ML_table
+    aggregation: of means
+  T2_overlap_availability.availability_ML:
+    item: T2_overlap_availability
+    group: ML
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: &id003
+      quote: availability at overlap (%) was calculated = 1/(1+EXP((−V0.5Inact+overlap-potential)/kInact))*100
+      where: Table 2 legend
+      file: 41598_2017_Article_5600.pdf
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T1_V05_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      ki:
+        value: T1_k_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_ML
+        kind: per sample
+    output: T2_overlap_availability.values.ML_table
+    aggregation: of means
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  T2_overlap_potential.overlap_EHT:
+    item: T2_overlap_potential
+    group: EHT
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: *id002
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T1_V05_act.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      Vi:
+        value: T1_V05_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      ka:
+        value: T1_k_act.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      ki:
+        value: T1_k_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.EHT_table
+    aggregation: of means
+    alternatives:
+    - label: Table 1 slope factors (kact 6.2, kinact 6.7 mV) instead of Table 2's (5.9, 7)
+      formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+      note: Table 1 and Table 2 print different EHT slope factors; Table 2's are the inputs here
+  T2_overlap_availability.availability_EHT:
+    item: T2_overlap_availability
+    group: EHT
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: *id003
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T1_V05_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      ki:
+        value: T1_k_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_EHT
+        kind: per sample
+    output: T2_overlap_availability.values.EHT_table
+    aggregation: of means
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  T2_overlap_potential.overlap_Sak1993:
+    item: T2_overlap_potential
+    group: Sak1993
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: *id002
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T2_V05_act.values.Sak1993_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Sak1993_table
+        part: mean
+        kind: per sample
+      ka:
+        value: T2_k_act.values.Sak1993_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Sak1993_table
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.Sak1993_table
+    aggregation: of means
+  T2_overlap_availability.availability_Sak1993:
+    item: T2_overlap_availability
+    group: Sak1993
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: *id003
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T2_V05_inact.values.Sak1993_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Sak1993_table
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_Sak1993
+        kind: per sample
+    output: T2_overlap_availability.values.Sak1993_table
+    aggregation: of means
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  T2_overlap_potential.overlap_Sak1992:
+    item: T2_overlap_potential
+    group: Sak1992
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: *id002
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T2_V05_act.values.Sak1992_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Sak1992_table
+        part: mean
+        kind: per sample
+      ka:
+        value: T2_k_act.values.Sak1992_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Sak1992_table
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.Sak1992_table
+    aggregation: of means
+  T2_overlap_availability.availability_Sak1992:
+    item: T2_overlap_availability
+    group: Sak1992
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: *id003
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T2_V05_inact.values.Sak1992_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Sak1992_table
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_Sak1992
+        kind: per sample
+    output: T2_overlap_availability.values.Sak1992_table
+    aggregation: of means
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  T2_overlap_potential.overlap_Bosch1999:
+    item: T2_overlap_potential
+    group: Bosch1999
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: *id002
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T2_V05_act.values.Bosch1999_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Bosch1999_table
+        part: mean
+        kind: per sample
+      ka:
+        value: T2_k_act.values.Bosch1999_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Bosch1999_table
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.Bosch1999_table
+    aggregation: of means
+  T2_overlap_availability.availability_Bosch1999:
+    item: T2_overlap_availability
+    group: Bosch1999
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: *id003
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T2_V05_inact.values.Bosch1999_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Bosch1999_table
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_Bosch1999
+        kind: per sample
+    output: T2_overlap_availability.values.Bosch1999_table
+    aggregation: of means
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  T2_overlap_potential.overlap_Feng1996:
+    item: T2_overlap_potential
+    group: Feng1996
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: *id002
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T2_V05_act.values.Feng1996_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Feng1996_table
+        part: mean
+        kind: per sample
+      ka:
+        value: T2_k_act.values.Feng1996_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Feng1996_table
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.Feng1996_table
+    aggregation: of means
+  T2_overlap_availability.availability_Feng1996:
+    item: T2_overlap_availability
+    group: Feng1996
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: *id003
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T2_V05_inact.values.Feng1996_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Feng1996_table
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_Feng1996
+        kind: per sample
+    output: T2_overlap_availability.values.Feng1996_table
+    aggregation: of means
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  T2_overlap_potential.overlap_Ma2013:
+    item: T2_overlap_potential
+    group: Ma2013
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: *id002
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T2_V05_act.values.Ma2013_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Ma2013_table
+        part: mean
+        kind: per sample
+      ka:
+        value: T2_k_act.values.Ma2013_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Ma2013_table
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.Ma2013_table
+    aggregation: of means
+  T2_overlap_availability.availability_Ma2013:
+    item: T2_overlap_availability
+    group: Ma2013
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: *id003
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T2_V05_inact.values.Ma2013_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Ma2013_table
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_Ma2013
+        kind: per sample
+    output: T2_overlap_availability.values.Ma2013_table
+    aggregation: of means
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  T2_overlap_potential.overlap_Ma2011:
+    item: T2_overlap_potential
+    group: Ma2011
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: *id002
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T2_V05_act.values.Ma2011_table
+        part: mean
+        kind: per sample
+      Vi:
+        value: T2_V05_inact.values.Ma2011_table
+        part: mean
+        kind: per sample
+      ka:
+        value: T2_k_act.values.Ma2011_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Ma2011_table
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.Ma2011_table
+    aggregation: of means
+  T2_overlap_availability.availability_Ma2011:
+    item: T2_overlap_availability
+    group: Ma2011
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: *id003
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T2_V05_inact.values.Ma2011_table
+        part: mean
+        kind: per sample
+      ki:
+        value: T2_k_inact.values.Ma2011_table
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_Ma2011
+        kind: per sample
+    output: T2_overlap_availability.values.Ma2011_table
+    aggregation: of means
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  T2_overlap_potential.overlap_ML_text:
+    item: T2_overlap_potential
+    group: ML
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: *id002
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T1_V05_act.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      Vi:
+        value: T1_V05_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      ka:
+        value: T1_k_act.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      ki:
+        value: T1_k_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.ML_text
+    aggregation: not stated
+  T2_overlap_availability.availability_ML_text:
+    item: T2_overlap_availability
+    group: ML
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: *id003
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T1_V05_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      ki:
+        value: T1_k_inact.values.ML_mean_table2
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_ML_text
+        kind: per sample
+    output: T2_overlap_availability.values.ML_text
+    aggregation: not stated
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  T2_overlap_potential.overlap_EHT_text:
+    item: T2_overlap_potential
+    group: EHT
+    measure: overlap potential of INa activation and steady-state inactivation
+    formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+    anchor: *id002
+    library:
+      formula: boltzmann_overlap_potential
+      vars:
+        Vo: Vo
+        Va: Va
+        Vi: Vi
+        ka: ka
+        ki: ki
+    inputs:
+      Va:
+        value: T1_V05_act.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      Vi:
+        value: T1_V05_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      ka:
+        value: T1_k_act.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      ki:
+        value: T1_k_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+    output: T2_overlap_potential.values.EHT_text
+    aggregation: not stated
+    alternatives:
+    - label: Table 1 slope factors (kact 6.2, kinact 6.7 mV) instead of Table 2's (5.9, 7)
+      formula: Vo = ((ka*Vi) - (-ki*Va))/(ki + ka)
+      note: Table 1 and Table 2 print different EHT slope factors; Table 2's are the inputs here
+  T2_overlap_availability.availability_EHT_text:
+    item: T2_overlap_availability
+    group: EHT
+    measure: INa availability at overlap potential
+    formula: A = 1/(1 + exp((-Vi + Vo)/ki))
+    anchor: *id003
+    library:
+      formula: boltzmann_inactivation
+      vars:
+        h: A
+        V: Vo
+        Vh: Vi
+        k: ki
+    inputs:
+      Vi:
+        value: T1_V05_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      ki:
+        value: T1_k_inact.values.EHT_mean_table2
+        part: mean
+        kind: per sample
+      Vo:
+        derived: T2_overlap_potential.overlap_EHT_text
+        kind: per sample
+    output: T2_overlap_availability.values.EHT_text
+    aggregation: not stated
+    alternatives:
+    - label: 'supplement: overlap potential inserted in the activation Boltzmann'
+      formula: A = 1/(1 + exp((Va - Vo)/ka))
+      note: the Supplementary Methods print 'INa (%) =1/(1+EXP(OP-V0.5 act)/kact))*100'; Table 2's legend uses the inactivation curve
+    note: the legend's '*100' expresses the fraction in %; the output's unit '%' carries that factor, so the formula is written as the
+      fraction
+  F3B_SCN10A_vs_SCN5A.fold_lower_LV:
+    item: F3B_SCN10A_vs_SCN5A
+    group: LV
+    measure: SCN10A transcript level relative to SCN5A
+    formula: f = s5/s10
+    anchor: &id004
+      quote: had 8-fold (LV), 50-fold (EHT) and 350-fold (ML) lower mRNA concentrations than
+      where: Results
+      file: 41598_2017_Article_5600.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: s5
+        b: s10
+    inputs:
+      s5:
+        item: F3B_SCN5A
+        kind: per sample
+        note: SCN5A level of group LV (Fig. 3B; no readings)
+      s10:
+        item: F3B_SCN10A_ML_LV
+        kind: per sample
+        note: SCN10A level of group LV (Fig. 3B; no readings)
+    output: F3B_SCN10A_vs_SCN5A.values.LV_fold_text
+    output_unit: fold
+    aggregation: not stated
+    note: '''n-fold lower'' read as SCN5A/SCN10A; both are GUSB-normalised transcript levels in Fig. 3B, which has no readings'
+  F3B_SCN10A_vs_SCN5A.fold_lower_EHT:
+    item: F3B_SCN10A_vs_SCN5A
+    group: EHT
+    measure: SCN10A transcript level relative to SCN5A
+    formula: f = s5/s10
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: s5
+        b: s10
+    inputs:
+      s5:
+        item: F3B_SCN5A
+        kind: per sample
+        note: SCN5A level of group EHT (Fig. 3B; no readings)
+      s10:
+        item: F3B_SCN10A_EHT_LV
+        kind: per sample
+        note: SCN10A level of group EHT (Fig. 3B; no readings)
+    output: F3B_SCN10A_vs_SCN5A.values.EHT_fold_text
+    output_unit: fold
+    aggregation: not stated
+    note: '''n-fold lower'' read as SCN5A/SCN10A; both are GUSB-normalised transcript levels in Fig. 3B, which has no readings'
+  F3B_SCN10A_vs_SCN5A.fold_lower_ML:
+    item: F3B_SCN10A_vs_SCN5A
+    group: ML
+    measure: SCN10A transcript level relative to SCN5A
+    formula: f = s5/s10
+    anchor: *id004
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: s5
+        b: s10
+    inputs:
+      s5:
+        item: F3B_SCN5A
+        kind: per sample
+        note: SCN5A level of group ML (Fig. 3B; no readings)
+      s10:
+        item: F3B_SCN10A_ML_LV
+        kind: per sample
+        note: SCN10A level of group ML (Fig. 3B; no readings)
+    output: F3B_SCN10A_vs_SCN5A.values.ML_fold_text
+    output_unit: fold
+    aggregation: not stated
+    note: '''n-fold lower'' read as SCN5A/SCN10A; both are GUSB-normalised transcript levels in Fig. 3B, which has no readings'
+assumptions:
+  T2_overlap_potential.overlap_ML:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the data for each experiment
+      steady state at each voltage:
+        reported:
+          protocol: 1000 ms to determine steady-state inactivation
+  T2_overlap_availability.availability_ML:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the data for each experiment
+      steady state at each voltage:
+        reported:
+          protocol: 1000 ms to determine steady-state inactivation
+  T2_overlap_potential.overlap_EHT:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the data for each experiment
+      steady state at each voltage:
+        reported:
+          protocol: 1000 ms to determine steady-state inactivation
+  T2_overlap_availability.availability_EHT:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the data for each experiment
+      steady state at each voltage:
+        reported:
+          protocol: 1000 ms to determine steady-state inactivation
+  T2_overlap_potential.overlap_Sak1993:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_availability.availability_Sak1993:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_potential.overlap_Sak1992:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_availability.availability_Sak1992:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_potential.overlap_Bosch1999:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_availability.availability_Bosch1999:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_potential.overlap_Feng1996:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_availability.availability_Feng1996:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_potential.overlap_Ma2013:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_availability.availability_Ma2013:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_potential.overlap_Ma2011:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_availability.availability_Ma2011:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported: not stated
+      steady state at each voltage:
+        reported: not stated
+  T2_overlap_potential.overlap_ML_text:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the data for each experiment
+      steady state at each voltage:
+        reported:
+          protocol: 1000 ms to determine steady-state inactivation
+  T2_overlap_availability.availability_ML_text:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the data for each experiment
+      steady state at each voltage:
+        reported:
+          protocol: 1000 ms to determine steady-state inactivation
+  T2_overlap_potential.overlap_EHT_text:
+    model: boltzmann_overlap_potential
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the data for each experiment
+      steady state at each voltage:
+        reported:
+          protocol: 1000 ms to determine steady-state inactivation
+  T2_overlap_availability.availability_EHT_text:
+    model: boltzmann_inactivation
+    assumptions:
+      single Boltzmann (two-state) voltage dependence:
+        reported:
+          fit: A Boltzmann function was fitted to the data for each experiment
+      steady state at each voltage:
+        reported:
+          protocol: 1000 ms to determine steady-state inactivation
+bounds:
+- item: T1_recovery_prop_fast
+  value: T1_recovery_prop_fast.values.ML_mean_table
+  formula: fraction_bounds
+- item: T1_recovery_prop_fast
+  value: T1_recovery_prop_fast.values.EHT_mean_table
+  formula: fraction_bounds
+- item: ST2_LVEF
+  value: ST2_LVEF.values.LV_mean_table
+  formula: fraction_bounds
+- item: T2_overlap_availability
+  value: T2_overlap_availability.values.ML_table
+  formula: fraction_bounds
+- item: T2_overlap_availability
+  value: T2_overlap_availability.values.EHT_table
+  formula: fraction_bounds
+- item: T2_overlap_availability
+  value: T2_overlap_availability.values.Sak1993_table
+  formula: fraction_bounds
+- item: T2_overlap_availability
+  value: T2_overlap_availability.values.Sak1992_table
+  formula: fraction_bounds
+- item: T2_overlap_availability
+  value: T2_overlap_availability.values.Bosch1999_table
+  formula: fraction_bounds
+- item: T2_overlap_availability
+  value: T2_overlap_availability.values.Feng1996_table
+  formula: fraction_bounds
+- item: T2_overlap_availability
+  value: T2_overlap_availability.values.Ma2013_table
+  formula: fraction_bounds
+- item: T2_overlap_availability
+  value: T2_overlap_availability.values.Ma2011_table
+  formula: fraction_bounds
+proposals:
+- formula: boltzmann_activation
+  kind: model
+  statement: The steady-state open (activation) probability of a two-state voltage-gated channel follows a Boltzmann function of membrane
+    potential, m = 1/(1 + exp((Vh - V)/k)), with half-maximal voltage Vh and slope factor k.
+  equations:
+  - m = 1/(1 + exp((Vh - V)/k))
+  variables:
+    m: dimensionless
+    V: voltage
+    Vh: voltage
+    k: voltage
+  assumes:
+  - single Boltzmann (two-state) voltage dependence
+  - steady state at each voltage
+  does_not_apply: gating with more than one voltage-dependent transition (a double Boltzmann or Hodgkin-Huxley m^3 form), or values
+    read before gating reaches steady state
+  tests:
+  - given:
+      V: -30.0
+      Vh: -30.0
+      k: 6.0
+    expect:
+      m: 0.5
+  - given:
+      V: -20.0
+      Vh: -35.0
+      k: 6.0
+    expect:
+      m: 0.924141819978757
+  - given:
+      V: -20.0
+      Vh: -35.0
+      k: 6.0
+    does_not_apply: 'Hodgkin-Huxley m^3 with the same m: 0.789, not 0.924'
+  cites:
+    text: Hille B. Ion Channels of Excitable Membranes, 3rd ed. (Sinauer, 2001), ch. 2 (Boltzmann distribution of a two-state gate);
+      the form used here is stated in this paper's Supplementary Methods
+    anchor:
+      quote: G/Gmax=1/(1+exp((V0.5act−Vm)/kact))
+      where: Supplementary Methods, Patch clamp
+      file: 41598_2017_5600_MOESM1_ESM.pdf
+- formula: boltzmann_inactivation
+  kind: derived
+  statement: A steady-state inactivation (availability) curve h = 1/(1 + exp((V - Vh)/k)) is the complement of a Boltzmann activation
+    curve with the same half-maximal voltage and slope factor.
+  equations:
+  - h = 1/(1 + exp((V - Vh)/k))
+  variables:
+    h: dimensionless
+    m: dimensionless
+    t: dimensionless
+    V: voltage
+    Vh: voltage
+    k: voltage
+  assumes:
+  - t = 1
+  uses:
+  - formula: boltzmann_activation
+    subs:
+      m: m
+      V: V
+      Vh: Vh
+      k: k
+  - formula: complement_fraction
+    subs:
+      c: h
+      f: m
+      t: t
+  does_not_apply: an inactivation curve with a non-zero pedestal (incomplete inactivation) or more than one component
+  tests:
+  - given:
+      V: -90.0
+      Vh: -90.0
+      k: 6.0
+    expect:
+      h: 0.5
+  - given:
+      V: -61.5
+      Vh: -89.8
+      k: 6.1
+    expect:
+      h: 0.009571533013560386
+  - given:
+      V: -61.5
+      Vh: -89.8
+      k: 6.1
+    does_not_apply: 'activation sign convention exp((Vh - V)/k): 0.990, not 0.0096'
+- formula: boltzmann_overlap_potential
+  kind: derived
+  statement: The potential at which a Boltzmann activation curve (Va, ka) and a Boltzmann steady-state inactivation curve (Vi, ki) are
+    equal is Vo = (ki*Va + ka*Vi)/(ka + ki).
+  equations:
+  - Vo = (ki*Va + ka*Vi)/(ka + ki)
+  variables:
+    Vo: voltage
+    Va: voltage
+    Vi: voltage
+    ka: voltage
+    ki: voltage
+    m: dimensionless
+    h: dimensionless
+  assumes:
+  - m = h
+  uses:
+  - formula: boltzmann_activation
+    subs:
+      m: m
+      V: Vo
+      Vh: Va
+      k: ka
+  - formula: boltzmann_inactivation
+    subs:
+      h: h
+      V: Vo
+      Vh: Vi
+      k: ki
+  does_not_apply: the peak of the window current (product m*h), which differs from the crossing point when ka and ki differ
+  tests:
+  - given:
+      Va: -34.6
+      Vi: -89.8
+      ka: 5.8
+      ki: 6.1
+    expect:
+      Vo: -61.504201680672
+  - given:
+      Va: -42.4
+      Vi: -61.4
+      ka: 1.8
+      ki: 7.6
+    expect:
+      Vo: -46.0382978723404
+  - given:
+      Va: -34.6
+      Vi: -89.8
+      ka: 5.8
+      ki: 6.1
+    does_not_apply: 'midpoint of the half-maximal voltages: -62.2, not -61.50'
+- formula: difference_over_quantity
+  kind: derived
+  statement: A difference of two values divided by a third quantity, r = (x1 - x2)/y (e.g. a current amplitude taken as peak minus end
+    current, normalised to cell capacitance).
+  equations:
+  - r = (x1 - x2)/y
+  variables:
+    r: D/D2
+    x1: D
+    x2: D
+    y: D2
+    p: D
+  assumes:
+  - p = x1 - x2
+  uses:
+  - formula: ratio_def
+    subs:
+      r: r
+      a: p
+      b: y
+  does_not_apply: x1 - x2/y without the difference bracketed, or a difference of two ratios
+  tests:
+  - given:
+      x1: 5.0
+      x2: 3.0
+      y: 4.0
+    expect:
+      r: 0.5
+  - given:
+      x1: -400.0
+      x2: -10.0
+      y: 25.0
+    expect:
+      r: -15.6
+  - given:
+      x1: 5.0
+      x2: 3.0
+      y: 4.0
+    does_not_apply: 'peak alone divided by y: 1.25, not 0.5'

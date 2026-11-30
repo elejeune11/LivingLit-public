@@ -1,0 +1,62 @@
+# Written by code from changes.yaml (version 77); never edited.
+formula: mito_spare_respiratory_capacity
+kind: derived
+statement: In a mitochondrial stress test, spare respiratory capacity is maximal respiration minus basal respiration; with
+  both corrected for the rate left after rotenone and antimycin A it is the rate after the uncoupler minus the rate before
+  oligomycin.
+equations:
+- spare = f - b
+variables:
+  spare: D
+  f: D
+  b: D
+  n: D
+  o: D
+  maxr: D
+  basal: D
+  atp: D
+  leak: D
+uses:
+- formula: mito_maximal_respiration
+  subs:
+    maxr: maxr
+    f: f
+    n: n
+- formula: mito_basal_respiration
+  subs:
+    basal: basal
+    b: b
+    o: o
+    n: n
+    atp: atp
+    leak: leak
+- formula: difference_from_reference
+  subs:
+    d: spare
+    x: maxr
+    x0: basal
+does_not_apply: a spare capacity taken as a ratio (maximal/basal, %), or with non-mitochondrial respiration subtracted from
+  only one of maximal and basal respiration
+tests:
+- given:
+    f: 150.0
+    b: 100.0
+    n: 10.0
+    o: 40.0
+  expect:
+    spare: 50.0
+    maxr: 140.0
+    basal: 90.0
+- given:
+    f: 80.0
+    b: 60.0
+    n: 20.0
+    o: 30.0
+  expect:
+    spare: 20.0
+- given:
+    f: 150.0
+    b: 100.0
+    n: 10.0
+    o: 40.0
+  does_not_apply: 'f - (b - n) adds back non-mitochondrial respiration: 60, not 50'

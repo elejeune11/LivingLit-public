@@ -1,0 +1,373 @@
+record: 2018_Lemoine
+formula_library_version: 86
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---------------------------------------------------------------- repolarization fraction (F1B)
+  F1B_rep_fraction.rf_EHT:
+    item: F1B_rep_fraction
+    group: EHT
+    measure: repolarization fraction
+    formula: "RF = (APD90 - APD50)/APD90"
+    anchor: {quote: "a similar repolarization fraction ([APD90–APD50]/APD90) in LV and EHT", where: "Results, AP Characteristics Under Basal Condition"}
+    library: {formula: relative_decrease, vars: {s: RF, x0: APD90, x: APD50}}
+    inputs:
+      APD90: {value: F1B_apd90.values.apd90_EHT, part: mean, kind: per sample}
+      APD50: {value: F1B_apd50.values.apd50_EHT, part: mean, kind: per sample}
+    output: F1B_rep_fraction.values.rf_EHT
+    aggregation: not stated
+    note: "RF is printed with n=27 (EHT); APD50 and APD90 carry no n of their own but are the same preparations (Figure 1B)."
+  F1B_rep_fraction.rf_LV:
+    item: F1B_rep_fraction
+    group: LV
+    measure: repolarization fraction
+    formula: "RF = (APD90 - APD50)/APD90"
+    anchor: {quote: "a similar repolarization fraction ([APD90–APD50]/APD90) in LV and EHT", where: "Results, AP Characteristics Under Basal Condition"}
+    library: {formula: relative_decrease, vars: {s: RF, x0: APD90, x: APD50}}
+    inputs:
+      APD90: {value: F1B_apd90.values.apd90_LV, part: mean, kind: per sample}
+      APD50: {value: F1B_apd50.values.apd50_LV, part: mean, kind: per sample}
+    output: F1B_rep_fraction.values.rf_LV
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- E-4031 prolongation (F3BC)
+  F3_max_prolongation.delta:
+    item: F3_max_prolongation
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "dAPD90 = APD90_E4031 - APD90_basal"
+    anchor: {quote: "maximum prolongation of APD90 by E-4031 (measured at 1 µmol/L) was significantly larger in EHT (n=26) than in LV (n=14)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: difference_from_reference, vars: {d: dAPD90, x: APD90_E4031, x0: APD90_basal}}
+    inputs:
+      APD90_E4031: {not_stated: true, kind: per sample, note: "APD90 at 1 µmol/L E-4031 is plotted (Figure 3B, n=32/18) but not printed for these n=26/14 preparations"}
+      APD90_basal: {not_stated: true, kind: per sample}
+    note: "One derivation for both groups (EHT_E4031, LV_E4031) and the abstract's +281/+110 ms: no input is printed, so groups do not differ."
+  F3_max_prolongation_pct.pct_EHT:
+    item: F3_max_prolongation_pct
+    group: EHT_E4031
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "pct = dAPD90/APD90_basal"
+    anchor: {quote: "in absolute and also relative terms (+281±18 versus +109±14 ms, P<0.001; +126±9% versus +37±5%, P<0.001)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: ratio_def, vars: {r: pct, a: dAPD90, b: APD90_basal}}
+    inputs:
+      dAPD90: {value: F3_max_prolongation.values.prolong_EHT_results, part: mean, kind: per sample}
+      APD90_basal: {not_stated: true, kind: per sample, note: "basal APD90 of the n=26 EHTs is not printed; F1B's 233 ms is a different set (n=27, beating <1 Hz)"}
+    output: F3_max_prolongation_pct.values.pct_EHT
+    aggregation: not stated
+  F3_max_prolongation_pct.pct_LV:
+    item: F3_max_prolongation_pct
+    group: LV_E4031
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "pct = dAPD90/APD90_basal"
+    anchor: {quote: "in absolute and also relative terms (+281±18 versus +109±14 ms, P<0.001; +126±9% versus +37±5%, P<0.001)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: ratio_def, vars: {r: pct, a: dAPD90, b: APD90_basal}}
+    inputs:
+      dAPD90: {value: F3_max_prolongation.values.prolong_LV_results, part: mean, kind: per sample}
+      APD90_basal: {not_stated: true, kind: per sample, note: "basal APD90 of the n=14 LV preparations is not printed; F1B's 343 ms is a different set (n=34)"}
+    output: F3_max_prolongation_pct.values.pct_LV
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- reverse use-dependence (F3D)
+  F3D_eht.delta:
+    item: F3D_eht
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "dAPD90 = APD90_E4031 - APD90_basal"
+    anchor: {quote: "The prolongation was larger at 0.5 Hz compared with 1 Hz in EHT (∆APD90, +566±46 versus +273±35 ms, n=6; P<0.001)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: difference_from_reference, vars: {d: dAPD90, x: APD90_E4031, x0: APD90_basal}}
+    inputs:
+      APD90_E4031: {not_stated: true, kind: per sample}
+      APD90_basal: {not_stated: true, kind: per sample}
+    note: "Covers both pacing rates (EHT_05Hz, EHT_1Hz); no input printed."
+  F3D_lv.delta:
+    item: F3D_lv
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "dAPD90 = APD90_E4031 - APD90_basal"
+    anchor: {quote: "and in LV (∆APD90, +176±42 versus +95±33 ms, n=6; P<0.001)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: difference_from_reference, vars: {d: dAPD90, x: APD90_E4031, x0: APD90_basal}}
+    inputs:
+      APD90_E4031: {not_stated: true, kind: per sample}
+      APD90_basal: {not_stated: true, kind: per sample}
+    note: "Covers both pacing rates (LV_05Hz, LV_1Hz); no input printed."
+  F3D_interaction.diff_EHT:
+    item: F3D_interaction
+    measure: difference of APD90 prolongation between 1 and 0.5 Hz pacing
+    formula: "dd = d05 - d1"
+    anchor: {quote: "the difference of ∆APD90 at 1 and 0.5 Hz was bigger in EHT than in LV (+293±24 versus +81±22 ms; P<0.001)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: difference_from_reference, vars: {d: dd, x: d05, x0: d1}}
+    inputs:
+      d05: {value: F3D_eht.values.delta_05, part: mean, kind: per sample}
+      d1: {value: F3D_eht.values.delta_1, part: mean, kind: per sample}
+    output: F3D_interaction.values.diff_EHT
+    aggregation: not stated
+    note: "Same n=6 preparations at both rates (paired), so the mean of per-sample differences equals the difference of means."
+  F3D_interaction.diff_LV:
+    item: F3D_interaction
+    measure: difference of APD90 prolongation between 1 and 0.5 Hz pacing
+    formula: "dd = d05 - d1"
+    anchor: {quote: "the difference of ∆APD90 at 1 and 0.5 Hz was bigger in EHT than in LV (+293±24 versus +81±22 ms; P<0.001)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: difference_from_reference, vars: {d: dd, x: d05, x0: d1}}
+    inputs:
+      d05: {value: F3D_lv.values.delta_05, part: mean, kind: per sample}
+      d1: {value: F3D_lv.values.delta_1, part: mean, kind: per sample}
+    output: F3D_interaction.values.diff_LV
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- verapamil (F4CD)
+  F4CD_delta_vs_no_verapamil.delta_with_verap:
+    item: F4CD_delta_vs_no_verapamil
+    group: EHT_verap_E4031
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "dAPD90 = APD90_verap_E4031 - APD90_ref"
+    anchor: {quote: "In the presence of 1 µmol/L verapamil, 1 µmol/L E-4031 prolonged APD to only 282±8 ms (n=5; Figure 4)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: difference_from_reference, vars: {d: dAPD90, x: APD90_verap_E4031, x0: APD90_ref}}
+    inputs:
+      APD90_verap_E4031: {value: F4CD_verap_e4031.values.apd_verap_e4031, part: mean, kind: per sample}
+      APD90_ref: {value: F4CD_verap_e4031.values.apd_verap, part: mean, kind: per sample}
+    output: F4CD_delta_vs_no_verapamil.values.delta_with_verap
+    aggregation: not stated
+    alternatives:
+      - label: "reference = basal APD90 before verapamil"
+        formula: "dAPD90 = APD90_verap_E4031 - APD90_basal"
+        note: "run by code as derivation F4CD_delta_vs_no_verapamil.delta_with_verap_vs_basal"
+    note: "Reference unstated. Prolongation by E-4031 in the presence of verapamil reads as against the verapamil value (212 ms); same n=5 preparations throughout."
+  F4CD_delta_vs_no_verapamil.delta_with_verap_vs_basal:
+    item: F4CD_delta_vs_no_verapamil
+    group: EHT_verap_E4031
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "dAPD90 = APD90_verap_E4031 - APD90_basal"
+    anchor: {quote: "which is significantly less prolongation (ΔAPD90, +42±13 ms; Figure 4)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: difference_from_reference, vars: {d: dAPD90, x: APD90_verap_E4031, x0: APD90_basal}}
+    inputs:
+      APD90_verap_E4031: {value: F4CD_verap_e4031.values.apd_verap_e4031, part: mean, kind: per sample}
+      APD90_basal: {value: F4CD_verapamil.values.apd_basal, part: mean, kind: per sample}
+    output: F4CD_delta_vs_no_verapamil.values.delta_with_verap
+    aggregation: not stated
+    note: "Labelled alternative of delta_with_verap: reference = basal APD90 before verapamil (240 ms)."
+  F4CD_delta_vs_no_verapamil.delta_without_verap:
+    item: F4CD_delta_vs_no_verapamil
+    group: EHT_E4031
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "dAPD90 = APD90_E4031 - APD90_basal"
+    anchor: {quote: "than in the absence of verapamil (+218±18 ms, P<0.001; Figure 3B)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: difference_from_reference, vars: {d: dAPD90, x: APD90_E4031, x0: APD90_basal}}
+    inputs:
+      APD90_E4031: {not_stated: true, kind: per sample, note: "Figure 3B plots it (n=32) but no mean is printed"}
+      APD90_basal: {not_stated: true, kind: per sample}
+    output: F4CD_delta_vs_no_verapamil.values.delta_without_verap
+
+  # ---------------------------------------------------------------- HMR-1556 effect size (F5D)
+  F5D_effect_size.effect_EHT:
+    item: F5D_effect_size
+    group: EHT_EIH
+    measure: APD90 prolongation by 1 µmol/L HMR-1556
+    formula: "e = (APD90_EIH - APD90_EI)/APD90_EI"
+    anchor: {quote: "The effect size of IKs block was small and did not differ between LV (+5.0±1.1%) and EHT (+6.6±1.7%; P=0.42; unpaired t test).", where: "Results, Minor Contribution of IKs to Repolarization Reserve in EHT"}
+    library: {formula: relative_change, vars: {d: e, x: APD90_EIH, x0: APD90_EI}}
+    inputs:
+      APD90_EIH: {value: F5D_eht.values.apd90_eih, part: mean, kind: per sample}
+      APD90_EI: {value: F5D_eht.values.apd90_ei, part: mean, kind: per sample}
+    output: F5D_effect_size.values.effect_EHT
+    aggregation: not stated
+    note: "A % effect size of a prolongation read as the relative change from the E-4031+isoprenaline value (n=4, paired)."
+  F5D_effect_size.effect_LV:
+    item: F5D_effect_size
+    group: LV_EIH
+    measure: APD90 prolongation by 1 µmol/L HMR-1556
+    formula: "e = (APD90_EIH - APD90_EI)/APD90_EI"
+    anchor: {quote: "The effect size of IKs block was small and did not differ between LV (+5.0±1.1%) and EHT (+6.6±1.7%; P=0.42; unpaired t test).", where: "Results, Minor Contribution of IKs to Repolarization Reserve in EHT"}
+    library: {formula: relative_change, vars: {d: e, x: APD90_EIH, x0: APD90_EI}}
+    inputs:
+      APD90_EIH: {value: F5D_lv.values.apd90_eih, part: mean, kind: per sample}
+      APD90_EI: {value: F5D_lv.values.apd90_ei, part: mean, kind: per sample}
+    output: F5D_effect_size.values.effect_LV
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- EAD incidence (F6)
+  F6_ead_incidence.ead_EHT_pct:
+    item: F6_ead_incidence
+    group: EHT_E4031
+    measure: occurrence of early afterdepolarizations and triggered activity
+    formula: "f = k/n"
+    anchor: {quote: "EHTs developed EADs and triggered activity in 50% of cases (16/32; P<0.001, Fisher exact test)", where: "Results, Early Afterdepolarizations"}
+    library: {formula: ratio_def, vars: {r: f, a: k, b: n}}
+    inputs:
+      k: {value: F6_ead_incidence.values.ead_EHT, kind: constant}
+      n: {printed: "32", unit: count, anchor: {quote: "(16/32; P<0.001, Fisher exact test)", where: "Results, Early Afterdepolarizations"}, kind: constant}
+    output: F6_ead_incidence.values.ead_EHT_pct
+
+  # ---------------------------------------------------------------- LV by sex (TXT4)
+  TXT4_delta_apd90.delta:
+    item: TXT4_delta_apd90
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "dAPD90 = APD90_E4031 - APD90_basal"
+    anchor: {quote: "there was no difference in APD90 prolongation on 1 µmol/L E-4031 (+121±22 ms, +35±8%, n=7 versus +107±19 ms, +38±8%, n=7; P=0.79; P=0.47)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: difference_from_reference, vars: {d: dAPD90, x: APD90_E4031, x0: APD90_basal}}
+    inputs:
+      APD90_E4031: {not_stated: true, kind: per sample}
+      APD90_basal: {not_stated: true, kind: per sample, note: "TXT4_apd90 (364/324 ms) is on n=16/18, not the n=7/7 here"}
+    note: "Covers LV_female and LV_male; no input printed."
+  TXT4_delta_apd90_pct.pct_female:
+    item: TXT4_delta_apd90_pct
+    group: LV_female
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "pct = dAPD90/APD90_basal"
+    anchor: {quote: "there was no difference in APD90 prolongation on 1 µmol/L E-4031 (+121±22 ms, +35±8%, n=7 versus +107±19 ms, +38±8%, n=7; P=0.79; P=0.47)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: ratio_def, vars: {r: pct, a: dAPD90, b: APD90_basal}}
+    inputs:
+      dAPD90: {value: TXT4_delta_apd90.values.delta_female, part: mean, kind: per sample}
+      APD90_basal: {not_stated: true, kind: per sample, note: "TXT4_apd90 (364 ms) is on n=16, not the n=7 here"}
+    output: TXT4_delta_apd90_pct.values.pct_female
+    aggregation: not stated
+  TXT4_delta_apd90_pct.pct_male:
+    item: TXT4_delta_apd90_pct
+    group: LV_male
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "pct = dAPD90/APD90_basal"
+    anchor: {quote: "there was no difference in APD90 prolongation on 1 µmol/L E-4031 (+121±22 ms, +35±8%, n=7 versus +107±19 ms, +38±8%, n=7; P=0.79; P=0.47)", where: "Results, Exaggerated Response to IKr Block in EHT"}
+    library: {formula: ratio_def, vars: {r: pct, a: dAPD90, b: APD90_basal}}
+    inputs:
+      dAPD90: {value: TXT4_delta_apd90.values.delta_male, part: mean, kind: per sample}
+      APD90_basal: {not_stated: true, kind: per sample, note: "TXT4_apd90 (324 ms) is on n=18, not the n=7 here"}
+    output: TXT4_delta_apd90_pct.values.pct_male
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- cell lines (S9)
+  S9_between_lines.delta:
+    item: S9_between_lines
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "dAPD90 = APD90_E4031 - APD90_basal"
+    anchor: {quote: "absolute AP prolongation on E-4031 was not different between hiPSC-CM cell lines (ΔAPD90; C25, +303±37 ms; ERC018, +293±34 ms; iCell2, +248±20 ms)", where: "Results, Differences Between hiPSC-CM Control Cell Lines"}
+    library: {formula: difference_from_reference, vars: {d: dAPD90, x: APD90_E4031, x0: APD90_basal}}
+    inputs:
+      APD90_E4031: {not_stated: true, kind: per sample}
+      APD90_basal: {not_stated: true, kind: per sample}
+    note: "Covers C25, ERC018, iCell2 (the same values recur in S9_*_vs_lv); no input printed."
+  S9_C25_vs_lv.delta_LV:
+    item: S9_C25_vs_lv
+    group: LV
+    measure: APD90 prolongation by 1 µmol/L E-4031
+    formula: "dAPD90 = APD90_E4031 - APD90_basal"
+    anchor: {quote: "whereas each cell line showed a stronger prolongation than LV (ΔAPD90, +114±14 ms; Figure IX in the Data Supplement)", where: "Results, Differences Between hiPSC-CM Control Cell Lines"}
+    library: {formula: difference_from_reference, vars: {d: dAPD90, x: APD90_E4031, x0: APD90_basal}}
+    inputs:
+      APD90_E4031: {not_stated: true, kind: per sample}
+      APD90_basal: {not_stated: true, kind: per sample}
+    output: S9_C25_vs_lv.values.delta_LV
+
+  # ---------------------------------------------------------------- short-term variability (F8, TXT3)
+  F8_baseline.stv:
+    item: F8_baseline
+    measure: short-term variability of APD90
+    formula: "STV = S/(N*sqrt(2))"
+    anchor: {quote: "STV of APD (STV=Σ|APD90(n+1)−APD90(n)|/[30√2]) has been proposed as a parameter that predicts EAD development.", where: "Results, Short-Term Variability"}
+    library: {formula: short_term_variability, vars: {STV: STV, S: S, N: N}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: "S = Σ|APD90(n+1)−APD90(n)|; beat-to-beat APD90 not printed"}
+      N: {printed: "30", unit: count, anchor: {quote: "(STV=Σ|APD90(n+1)−APD90(n)|/[30√2])", where: "Results, Short-Term Variability"}, kind: constant}
+    note: "Covers EHT_basal and LV_basal."
+  F8_eht_with_ead.stv:
+    item: F8_eht_with_ead
+    measure: short-term variability of APD90
+    formula: "STV = S/(N*sqrt(2))"
+    anchor: {quote: "STV of APD (STV=Σ|APD90(n+1)−APD90(n)|/[30√2]) has been proposed as a parameter that predicts EAD development.", where: "Results, Short-Term Variability"}
+    library: {formula: short_term_variability, vars: {STV: STV, S: S, N: N}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      N: {printed: "30", unit: count, anchor: {quote: "(STV=Σ|APD90(n+1)−APD90(n)|/[30√2])", where: "Results, Short-Term Variability"}, kind: constant}
+  F8_eht_without_ead.stv:
+    item: F8_eht_without_ead
+    measure: short-term variability of APD90
+    formula: "STV = S/(N*sqrt(2))"
+    anchor: {quote: "STV of APD (STV=Σ|APD90(n+1)−APD90(n)|/[30√2]) has been proposed as a parameter that predicts EAD development.", where: "Results, Short-Term Variability"}
+    library: {formula: short_term_variability, vars: {STV: STV, S: S, N: N}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      N: {printed: "30", unit: count, anchor: {quote: "(STV=Σ|APD90(n+1)−APD90(n)|/[30√2])", where: "Results, Short-Term Variability"}, kind: constant}
+  F8_lv_e4031.stv:
+    item: F8_lv_e4031
+    measure: short-term variability of APD90
+    formula: "STV = S/(N*sqrt(2))"
+    anchor: {quote: "STV of APD (STV=Σ|APD90(n+1)−APD90(n)|/[30√2]) has been proposed as a parameter that predicts EAD development.", where: "Results, Short-Term Variability"}
+    library: {formula: short_term_variability, vars: {STV: STV, S: S, N: N}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      N: {printed: "30", unit: count, anchor: {quote: "(STV=Σ|APD90(n+1)−APD90(n)|/[30√2])", where: "Results, Short-Term Variability"}, kind: constant}
+  TXT3_moxi_stv.stv:
+    item: TXT3_moxi_stv
+    measure: short-term variability of APD90
+    formula: "STV = S/(N*sqrt(2))"
+    anchor: {quote: "STV of APD (STV=Σ|APD90(n+1)−APD90(n)|/[30√2]) has been proposed as a parameter that predicts EAD development.", where: "Results, Short-Term Variability"}
+    library: {formula: short_term_variability, vars: {STV: STV, S: S, N: N}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      N: {printed: "30", unit: count, anchor: {quote: "(STV=Σ|APD90(n+1)−APD90(n)|/[30√2])", where: "Results, Short-Term Variability"}, kind: constant}
+
+  # ---------------------------------------------------------------- curve fits and normalised transcripts
+  F3C_ec50.ec50:
+    item: F3C_ec50
+    measure: half-effective concentration of E-4031 for APD90 prolongation
+    formula: "not stated"
+    anchor: {quote: "Curves were fitted to data points from individual experiments", where: "Methods, Statistics"}
+    no_formula: "EC50 from concentration-response curves fitted per experiment; the curve model (e.g. Hill) is not stated and a fit is not closed-form algebra."
+  F1C_HCN4.normalised:
+    item: F1C_HCN4
+    measure: HCN4 transcript level
+    formula: "not stated"
+    anchor: {quote: "Expression of various ion channel genes (mRNA) normalized to GAPDH and PGK1 for LV and EHT.", where: "Figure 1 legend"}
+    no_formula: "NanoString counts normalised to two reference genes (GAPDH, PGK1) 'according to the manufacturer's instructions'; how two references combine (e.g. geometric mean, rescaling) is not stated, and raw counts are not printed."
+  F1C_CACNA1G.normalised:
+    item: F1C_CACNA1G
+    measure: CACNA1G transcript level
+    formula: "not stated"
+    anchor: {quote: "Expression of various ion channel genes (mRNA) normalized to GAPDH and PGK1 for LV and EHT.", where: "Figure 1 legend"}
+    no_formula: "NanoString normalisation to GAPDH and PGK1; formula not stated (see F1C_HCN4.normalised)."
+  F1C_CACNA1C.normalised:
+    item: F1C_CACNA1C
+    measure: CACNA1C transcript level
+    formula: "not stated"
+    anchor: {quote: "Expression of various ion channel genes (mRNA) normalized to GAPDH and PGK1 for LV and EHT.", where: "Figure 1 legend"}
+    no_formula: "NanoString normalisation to GAPDH and PGK1; formula not stated (see F1C_HCN4.normalised)."
+  F1C_KCNH2.normalised:
+    item: F1C_KCNH2
+    measure: KCNH2 transcript level
+    formula: "not stated"
+    anchor: {quote: "Expression of various ion channel genes (mRNA) normalized to GAPDH and PGK1 for LV and EHT.", where: "Figure 1 legend"}
+    no_formula: "NanoString normalisation to GAPDH and PGK1; formula not stated (see F1C_HCN4.normalised)."
+  F1C_SCN5A.normalised:
+    item: F1C_SCN5A
+    measure: SCN5A transcript level
+    formula: "not stated"
+    anchor: {quote: "Expression of various ion channel genes (mRNA) normalized to GAPDH and PGK1 for LV and EHT.", where: "Figure 1 legend"}
+    no_formula: "NanoString normalisation to GAPDH and PGK1; formula not stated (see F1C_HCN4.normalised)."
+  F1C_KCNQ1.normalised:
+    item: F1C_KCNQ1
+    measure: KCNQ1 transcript level
+    formula: "not stated"
+    anchor: {quote: "Expression of various ion channel genes (mRNA) normalized to GAPDH and PGK1 for LV and EHT.", where: "Figure 1 legend"}
+    no_formula: "NanoString normalisation to GAPDH and PGK1; formula not stated (see F1C_HCN4.normalised)."
+  F1C_KCNJ2.normalised:
+    item: F1C_KCNJ2
+    measure: KCNJ2 transcript level
+    formula: "not stated"
+    anchor: {quote: "Expression of various ion channel genes (mRNA) normalized to GAPDH and PGK1 for LV and EHT.", where: "Figure 1 legend"}
+    no_formula: "NanoString normalisation to GAPDH and PGK1; formula not stated (see F1C_HCN4.normalised)."
+
+assumptions: {}
+
+bounds:
+  - {item: F1B_rep_fraction, value: F1B_rep_fraction.values.rf_EHT, formula: fraction_bounds}
+  - {item: F1B_rep_fraction, value: F1B_rep_fraction.values.rf_LV, formula: fraction_bounds}
+  - {item: F6_ead_incidence, value: F6_ead_incidence.values.ead_EHT_pct, formula: fraction_bounds}
+
+proposals:
+  - formula: short_term_variability
+    kind: derived
+    statement: The short-term variability of a beat-to-beat duration series, STV = S/(N*sqrt(2)), is the sum S of absolute successive differences divided by N times the square root of two (a ratio whose denominator is N*sqrt(2)).
+    equations: ["STV = S/(N*sqrt(2))"]
+    variables: {STV: time, S: time, N: count, b: dimensionless}
+    assumes: ["b = N*sqrt(2)"]
+    uses:
+      - {formula: ratio_def, subs: {r: STV, a: S, b: b}}
+    does_not_apply: "the standard deviation of the durations, a sum without the sqrt(2) factor, or a mean of per-beat differences without division by sqrt(2)"
+    tests:
+      - {given: {S: 60.0, N: 30.0}, expect: {STV: 1.414213562}}
+      - {given: {S: 60.0, N: 30.0}, does_not_apply: "without the sqrt(2) factor: 60/30 = 2.0, not 1.414"}

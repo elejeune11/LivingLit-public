@@ -1,0 +1,226 @@
+record: 2017_Kroll
+vocabulary_version: 131
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: cm_medium:cor4u_medium
+    text: Cor4U complete cell culture medium
+    anchor: seeded onto the fibronectin-coated PDMS in Cor4U® complete cell culture medium supplemented with Ciprobay (2 µg/mL)
+- adopt:
+    field: supplements
+    id: CHEBI:100241
+    label: ciprofloxacin
+    lookup: 'livinglit lookup chebi ''ciprofloxacin'': exact label CHEBI:100241; ''Ciprobay'' (a ciprofloxacin brand) has no ChEBI entry'
+    synonyms:
+    - text: Ciprobay
+      anchor: seeded onto the fibronectin-coated PDMS in Cor4U® complete cell culture medium supplemented with Ciprobay (2 µg/mL)
+- add_term:
+    field: transgene
+    id: transgene:transgene_not_identified
+    label: transgene (not identified)
+    definition: A transgene carried by the cells whose identity, promoter and purpose the source does not state.
+    scope: Use only when a source says the cells are transgenic without naming the transgene; a named reporter, indicator,
+      drug-resistance gene, overexpressed gene, recombinase or knockdown construct goes to its own term.
+    synonyms:
+    - text: transgenic
+      anchor: produced through in vitro differentiation of transgenic human induced pluripotent stem cells
+- add_term:
+    field: measure
+    id: measure:cardiac_marker_panel_staining
+    label: cardiac cytoskeletal marker panel staining
+    parent: measure:protein_staining
+    definition: Overall pattern of immunostaining for a panel of cardiac cytoskeletal and junction markers (qualifier markers),
+      judged together as the cells' structural cardiac phenotype.
+    scope: One judgement over a stated panel of cardiac markers; staining of one named protein stays on protein staining, pluripotency
+      and germ-layer panels are pluripotency marker staining and three germ layer marker staining, and overlap of two proteins
+      is co-localisation of two immunostained proteins.
+    synonyms:
+    - text: structural cardiac phenotype
+      anchor: Overall, the conditioning did not alter structural cardiac phenotype of hiPSC-CMs visualized by immunofluorescent staining
+    qualifiers:
+      markers: {dimension: text}
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:myofibrillar_disarray
+    label: myofibrillar disarray
+    parent: measure:sarcomere_organisation
+    definition: Qualitative extent of disorganisation of myofibrils and sarcomeres in immunostained light-microscopy images,
+      graded as disarray (more is less organised).
+    scope: Disarray judged by eye, opposite in sense to sarcomere organisation; a mean numeric grade is mean sarcomere organisation
+      rating, a share of cells per grade is share of cells at sarcomeric organisation levels, and a counted share of disarrayed
+      cells is fraction of cells with disarrayed sarcomeres.
+    synonyms:
+    - text: myofibrillar disarrangement
+      anchor: revealed stress fiber formation and a myofibrillar disarrangement to varying extents in all conditioned samples
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:stress_fiber_formation
+    label: stress fiber formation
+    parent: measure:actin_bundling
+    definition: Qualitative presence or extent of actin stress fibers (thick contractile, non-sarcomeric F-actin bundles) in
+      immunostained or phalloidin-stained cells.
+    scope: Stress fibers judged by eye; a scored degree of F-actin bundling in general stays on F-actin bundling.
+    synonyms:
+    - text: stress fiber formation
+      anchor: revealed stress fiber formation and a myofibrillar disarrangement to varying extents in all conditioned samples
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:calcium_transient_shape
+    label: calcium transient shape
+    definition: Shape of the calcium transient waveform described along a stated feature (qualifier feature), such as how triangular
+      or rectangular it is.
+    scope: A shape description or shape index of the transient; not the trace itself (calcium transient trace), not irregular
+      or abnormal events (calcium transient irregularity), and not its amplitude, rise, decay, width or duration values.
+    qualifiers:
+      feature: {dimension: text}
+    dimension: categorical
+- add_term:
+    field: measure
+    id: measure:calcium_transient_skewness
+    label: calcium transient skewness
+    parent: measure:calcium_transient_shape
+    definition: Third standardized moment of the distribution of the points of a processed calcium transient trace; negative
+      values mean a more rectangular transient.
+    scope: The skewness index only; triangularity or rectangularity described in words, or other shape indices, stay on calcium
+      transient shape.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:current_expressing_cell_fraction
+    label: fraction of cells expressing an ionic current
+    definition: Share of patch-clamped cells in which a stated ionic current (qualifier current) is detected.
+    scope: A counted share of cells with the current; not the current's size (peak current amplitude, current density) and not
+      the share of hyperpolarised cells.
+    qualifiers:
+      current: {dimension: text}
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:peak_current_amplitude
+    label: peak current amplitude
+    definition: Peak amplitude of a stated ionic current (qualifier current) during a depolarising test pulse (qualifier test_potential),
+      not normalised to cell capacitance.
+    scope: The absolute peak current in amperes; per capacitance it is current density, the sustained end-of-pulse current is
+      late current, and the share of cells with the current is fraction of cells expressing an ionic current.
+    qualifiers:
+      current: {dimension: text}
+      test_potential: {dimension: voltage}
+    dimension: current
+- standing_key:
+    measure: measure:cardiac_marker_panel_staining
+    value:
+      must_match: [platform@1, preparation, measure.markers, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.markers]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:myofibrillar_disarray
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:stress_fiber_formation
+    value:
+      must_match: [platform@1, preparation, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:calcium_transient_shape
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measure.feature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.feature]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:calcium_transient_skewness
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:current_expressing_cell_fraction
+    value:
+      must_match: [platform@1, preparation, measure.current, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.current]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:peak_current_amplitude
+    value:
+      must_match: [platform@1, preparation, temperature, measure.current, measure.test_potential, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.current]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: purification
+  stated: puromycin selection
+  terms: [purification:genetic_selection]
+  qualifiers: {agent: puromycin}
+  note: Puromycin selection of cardiomyocytes from transgenic iPSCs; the agent is a qualifier, so no synonym (it would drop it).
+- field: measure
+  stated: membrane N-cadherin signal
+  terms: [measure:protein_staining]
+  qualifiers: {protein: N-cadherin, region: cell membrane}
+- field: measure
+  stated: connexin-43 membrane distribution
+  terms: [measure:protein_staining]
+  qualifiers: {protein: connexin-43, region: cell membrane}
+- field: measure
+  stated: myomesin isoform expression
+  terms: [measure:protein_isoform_fraction]
+  qualifiers: {isoform: EH-myomesin, total: pan-myomesin}
+  note: Qualitative immunofluorescence for EH-myomesin (embryonic) and pan-myomesin; the finding is a shift (or none) between isoforms.
+- field: measure
+  stated: myosin light chain 2 isoform expression
+  terms: [measure:protein_isoform_fraction]
+  qualifiers: {isoform: MLC2V, total: MLC2A and MLC2V}
+  note: Qualitative immunofluorescence for MLC2A and MLC2V; the finding is a shift (or none) towards the mature isoform.
+- field: measure
+  stated: L-type calcium current density
+  terms: [measure:current_density]
+  qualifiers: {current: L-type calcium current, test_potential: 0 mV}
+  note: Peak inward current at 100-ms pulses from -90 to 0 mV divided by cell capacitance (Methods 2.6).
+- field: measure
+  stated: L-type calcium current inactivation time constant
+  terms: [measure:current_inactivation_time_constant]
+  qualifiers: {current: L-type calcium current, test_potential: 0 mV, component: single exponential}
+  note: One-phase exponential fit of an averaged normalised trace per group (Methods 2.6).
+- field: measure
+  stated: fraction of cells with L-type calcium current
+  terms: [measure:current_expressing_cell_fraction]
+  qualifiers: {current: L-type calcium current}
+- field: measure
+  stated: L-type calcium current amplitude
+  terms: [measure:peak_current_amplitude]
+  qualifiers: {current: L-type calcium current, test_potential: 0 mV}
+- field: measure
+  stated: calcium transient triangularity
+  terms: [measure:calcium_transient_shape]
+  qualifiers: {feature: triangularity}
+  note: Judged from spatially averaged traces, area-ratio and skewness maps (Methods 2.5).
+- field: measure
+  stated: calcium transient rectangularity
+  terms: [measure:calcium_transient_shape]
+  qualifiers: {feature: rectangularity}
+  note: The opposite sense of triangularity; kept as a separate feature so directions are not mixed.
+- field: measure
+  stated: cell alignment
+  terms: [measure:tissue_anisotropy]
+  note: Qualitative statement of no significant alignment of cells in a monolayer; structural anisotropy is the nearest (its
+    definition says tissue, from histology). No synonym, since "cell alignment" is broader than a qualitative judgement.

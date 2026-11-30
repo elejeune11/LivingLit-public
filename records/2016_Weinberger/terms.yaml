@@ -1,0 +1,260 @@
+record: 2016_Weinberger
+vocabulary_version: 236
+agent: {model: llm, instructions: terms_v4}
+edits:
+- add_synonym: {id: 'CHEBI:760509', field: differentiation_factors, text: basic FGF, anchor: '5 ng/ml basic FGF, R&D Systems 233-FB'}
+- add_synonym: {id: 'CL:0000115', field: cell_types, text: human endothelial cells, anchor: Differentiation of human endothelial cells}
+- add_synonym: {id: 'measurement_medium:tyrode_solution', text: Tyrode, anchor: perfused with oxygenated (37°C) Tyrode’s}
+- add_synonym: {id: 'treatment:ect_implantation', text: hEHTs, anchor: 'hEHTs, hEETs, or cell-free grafts were sutured onto the healthy'}
+- add_synonym: {id: 'treatment:cell_free_patch_implantation', text: cell-free grafts, anchor: 'hEHTs, hEETs, or cell-free grafts were sutured onto the healthy'}
+- adopt_own:
+    field: treatment
+    id: treatment:endothelial_cell_patch_implantation
+    label: endothelial cell patch implantation
+    parent: treatment:ect_implantation
+    definition: Surgical implantation on the heart of an engineered matrix construct that holds endothelial cells only, without cardiomyocytes.
+    scope: A construct whose only cells are endothelial cells; constructs with cardiomyocytes stay on engineered cardiac tissue implantation, scaffold-free sheets are cardiomyocyte sheet transplantation, and a matrix without cells is cell-free patch implantation.
+    lookup: "chebi 'cell transplantation': no hit; ChEBI holds no procedures and the own treatment terms hold no endothelial construct"
+    synonyms:
+    - {text: hEETs, anchor: 'hEHTs, hEETs, or cell-free grafts were sutured onto the healthy'}
+- adopt_own:
+    field: treatment
+    id: treatment:intramuscular_cell_injection
+    label: intramuscular cell injection
+    definition: Injection of a suspension of dissociated cells (named in the qualifier cells) into a skeletal muscle of a recipient animal.
+    scope: Cells injected into skeletal muscle, as in a teratoma assay; cells injected into the heart wall are intramyocardial cell injection, and implanted constructs are engineered cardiac tissue implantation.
+    qualifiers: {cells: {dimension: text}}
+    lookup: "chebi 'cell transplantation': no hit; ChEBI holds no procedures, and the own terms cover only injection into the myocardium"
+- adopt_own:
+    field: disease_model
+    id: disease_model:cardiac_cryoinjury
+    label: cardiac cryoinjury
+    definition: A scar in the ventricular wall of an animal heart made by applying a probe cooled in liquid nitrogen.
+    scope: Necrosis and scar made by freezing; infarction by vessel occlusion is myocardial infarction (MONDO), and hypertrophy, fibrosis and drug cardiotoxicity are their own terms.
+    lookup: "mondo 'cryoinjury': no entry; mondo 'injury' gives MONDO:0021178 injury, far broader, and no heart injury class; myocardial infarction (MONDO:0005068) is a different lesion"
+    synonyms:
+    - {text: cryoinjury, anchor: We developed a cryoinjury protocol that reproducibly induced a}
+- add_term:
+    field: platform
+    id: platform:living_animal_skeletal_muscle
+    label: skeletal muscle of a living animal
+    definition: A skeletal muscle of a living host animal that receives injected cells or an implant.
+    scope: A host muscle in the living animal, such as the injection site of a teratoma assay; skeletal muscle taken from a body is native skeletal muscle tissue, and a host heart is heart in a living animal.
+    synonyms:
+    - {text: hindlimb muscles, anchor: into the hindlimb muscles of immunodeficient SCID}
+- add_term:
+    field: measure
+    id: measure:micro_ct_density
+    label: micro-CT density
+    dimension: dimensionless
+    definition: X-ray density of a tissue or graft in a micro-computed tomography scan, in image units.
+    scope: Radiographic density of a tissue; not bone volume, not vessel count density and not a thickness measured on images.
+- standing_key:
+    measure: measure:micro_ct_density
+    value: {must_match: [platform@1, preparation, species, time_point, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line]}
+- add_term:
+    field: measure
+    id: measure:human_dna_in_host_organ
+    label: human DNA in a host organ other than the heart
+    dimension: dimensionless
+    definition: Detection or level of human DNA in a stated organ (qualifier organ) of a host animal after transplantation of human cells, by qPCR, including the number of animals in which it is found.
+    scope: Biodistribution of donor cells outside the heart; human DNA in the host heart has its own term under engraftment.
+    qualifiers: {organ: {dimension: text}}
+- standing_key:
+    measure: measure:human_dna_in_host_organ
+    value: {must_match: [species, disease_model, treatment, genotype, time_point, measure.organ], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.organ], may_vary: [cell_line, time_point]}
+- add_term:
+    field: measure
+    id: measure:stimulus_activation_delay
+    label: delay from stimulus to activation
+    dimension: time
+    definition: Time from a pacing stimulus to the action potential activation of a recorded site.
+    scope: Counted from the stimulus at one site; a delay between two recorded sites is activation delay between two recording sites, the latest time of a whole map is maximum activation time, and a speed is conduction velocity.
+- standing_key:
+    measure: measure:stimulus_activation_delay
+    value: {must_match: [platform@1, preparation, pacing, temperature, species, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, time_point]}
+- add_term:
+    field: measure
+    id: measure:lv_fractional_area_change
+    label: left ventricular fractional area change
+    dimension: dimensionless
+    definition: Fractional reduction of the left ventricular cavity area from end diastole to end systole in a short-axis view, by imaging in vivo.
+    scope: A fraction of ventricular cavity area; not left ventricular fractional shortening (diameter), not ejection fraction (volume), not the end-diastolic area itself, and not the fractional change in area of a tissue or cell.
+    synonyms:
+    - {text: FAC, anchor: 'FAC before cryoinjury, 7 days after cryoinjury'}
+- standing_key:
+    measure: measure:lv_fractional_area_change
+    value: {must_match: [species, disease_model, treatment, genotype, time_point], may_vary: [cell_line]}
+    direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+- add_term:
+    field: measure
+    id: measure:lv_fractional_area_change_difference
+    label: change in left ventricular fractional area change between two time points
+    parent: measure:lv_fractional_area_change
+    dimension: dimensionless
+    definition: Difference between the left ventricular fractional area change of one animal at two stated time points (qualifier time_points).
+    scope: A within-animal difference between time points; the value at one time point stays on the parent.
+    qualifiers: {time_points: {dimension: text}}
+- standing_key:
+    measure: measure:lv_fractional_area_change_difference
+    value: {must_match: [species, disease_model, treatment, genotype, measure.time_points], may_vary: [cell_line]}
+    direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+- add_term:
+    field: measure
+    id: measure:heart_weight_body_weight_ratio
+    label: heart weight to body weight ratio
+    dimension: dimensionless
+    definition: Weight of the whole heart divided by body weight.
+    scope: The whole heart; the left ventricle alone is left ventricular weight to body weight ratio, and an absolute weight is heart weight.
+    synonyms:
+    - {text: heart weight-to-body weight ratio, anchor: Heart weight–to–body weight ratio did not differ between the treatment groups}
+- standing_key:
+    measure: measure:heart_weight_body_weight_ratio
+    value: {must_match: [species, disease_model, treatment, genotype, time_point], may_vary: [cell_line]}
+    direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+- add_term:
+    field: measure
+    id: measure:lv_weight
+    label: left ventricular weight
+    dimension: mass
+    definition: Weight of the left ventricle of an animal heart.
+    scope: Absolute weight of the left ventricle; the whole heart is heart weight, its ratio to body weight is left ventricular weight to body weight ratio, and a clinical index is left ventricular mass index.
+    synonyms:
+    - {text: LV weight, anchor: At an average LV weight of 1.65 g}
+- standing_key:
+    measure: measure:lv_weight
+    value: {must_match: [species, disease_model, treatment, genotype, time_point], may_vary: [cell_line]}
+    direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+- add_term:
+    field: measure
+    id: measure:surviving_animal_count
+    label: number of animals surviving a study
+    parent: measure:animal_mortality
+    dimension: dimensionless
+    definition: Number of animals alive at the end of a study or stated period.
+    scope: A count of survivors; the share of animals that died stays on the parent.
+- standing_key:
+    measure: measure:surviving_animal_count
+    value: {must_match: [species, disease_model, treatment, genotype], may_vary: [cell_line, time_point]}
+    direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+- add_term:
+    field: measure
+    id: measure:graft_lv_mass_fraction
+    label: graft share of left ventricular mass
+    parent: measure:engraftment
+    dimension: dimensionless
+    definition: Mass of engrafted donor tissue as a share of left ventricular mass, measured or calculated.
+    scope: Relative to the whole left ventricle; relative to the scar is engrafted area per infarct area, and an absolute mass is graft mass.
+- standing_key:
+    measure: measure:graft_lv_mass_fraction
+    value: {must_match: [species, disease_model, treatment, genotype, time_point], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, time_point]}
+- add_term:
+    field: measure
+    id: measure:graft_cardiomyocyte_density
+    label: cardiomyocyte density in a graft
+    parent: measure:engraftment
+    dimension: number_per_mass
+    definition: Number of donor cardiomyocytes per mass of graft, measured or assumed for an estimate.
+    scope: Cells per mass of graft; the total number is grafted cardiomyocyte number and a count in one section is donor cells per host heart section.
+- standing_key:
+    measure: measure:graft_cardiomyocyte_density
+    value: {must_match: [species, disease_model, treatment, genotype, time_point], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, time_point]}
+- add_synonym: {id: 'measure:lv_end_diastolic_dimension', text: LVIDd, anchor: LV end-diastolic diameter (LVIDd)}
+- add_synonym: {id: 'measure:engraftment_rate', text: net engraftment rate, anchor: representing a net engraftment rate (survival and proliferation) of 18%}
+mappings:
+- {field: substrate, stated: fibrinogen + thrombin, terms: ['substrate:fibrin_hydrogel'], note: Fibrinogen clotted with thrombin.}
+- {field: endothelial_cell, stated: hiPSC-endothelial cells or HUVECs, flag: {kind: alternatives, note: 'HUVECs and hiPSC-ECs were each used in a different half of the study; the record pools them.'}}
+- {field: dissociation_reagent, stated: collagenase 2, terms: ['dissociation_reagent:collagenase'], qualifiers: {type: '2'}}
+- {field: platform, stated: guinea pig hearts, terms: ['platform:living_animal_heart'], note: 'Host hearts; excised or sectioned hearts are told apart by preparation, the species by its own field.'}
+- {field: treatment, stated: hiPSCs, terms: ['treatment:intramuscular_cell_injection'], qualifiers: {cells: hiPSCs}}
+- {field: treatment, stated: hiPSC-CMs, terms: ['treatment:intramuscular_cell_injection'], qualifiers: {cells: hiPSC-CMs}}
+- {field: preparation, stated: anesthetized animals, terms: ['preparation:living_animal_heart'], note: Echocardiography in anesthetized animals.}
+- {field: time_point, stated: immediately after transplantation, flag: {kind: not a context, note: 'Words, neither a number nor a declared state of this quantity field.'}}
+- {field: time_point, stated: after transplantation, flag: {kind: not a context, note: 'Words, neither a number nor a declared state of this quantity field.'}}
+- {field: time_point, stated: before transplantation, flag: {kind: not a context, note: 'Words, neither a number nor a declared state of this quantity field.'}}
+- {field: time_point, stated: first week after injury, flag: {kind: not a context, note: 'Words, neither a number nor a declared state of this quantity field; could be rewritten as a number of days after injury.'}}
+- {field: measure, stated: onset of beating, terms: ['measure:beating_onset_time'], note: 'The sentence names no reference event, so no reference qualifier.'}
+- {field: measure, stated: hEHT length after remodeling, terms: ['measure:tissue_length']}
+- {field: measure, stated: hEHT width after remodeling, terms: ['measure:tissue_width']}
+- {field: measure, stated: thickness of the dense CM layer, terms: ['measure:marker_positive_layer_thickness'], qualifiers: {marker: MLC2V}, note: Marker from the item's method (MLC2V-stained paraffin sections).}
+- {field: measure, stated: CM alignment and cross-striation, terms: ['measure:sarcomere_organisation'], qualifiers: {aspect: alignment and cross-striation, marker: α-actinin and troponin T}}
+- {field: measure, stated: troponin T-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: troponin T}}
+- {field: measure, stated: MLC2V-positive troponin T-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: MLC2V, population: troponin T-positive cells}}
+- {field: measure, stated: troponin T-positive and α-actinin-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: troponin T and α-actinin}}
+- {field: measure, stated: α-actinin-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: α-actinin}}
+- {field: measure, stated: MLC2A-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: MLC2A}}
+- {field: measure, stated: MLC2V-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: MLC2V}}
+- {field: measure, stated: α-actinin-positive cells gone through S phase, terms: ['measure:marker_positive_cells'], qualifiers: {marker: EdU, population: α-actinin-positive cells}}
+- {field: measure, stated: α-actinin-positive EdU-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: α-actinin-positive and EdU-positive}}
+- {field: measure, stated: α-actinin-positive EdU-negative cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: α-actinin-positive and EdU-negative}}
+- {field: measure, stated: α-actinin-negative EdU-negative cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: α-actinin-negative and EdU-negative}}
+- {field: measure, stated: α-actinin-negative EdU-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: α-actinin-negative and EdU-positive}}
+- {field: measure, stated: MYH6 expression, terms: ['measure:gene_expression'], qualifiers: {gene: MYH6, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: MYH7 expression, terms: ['measure:gene_expression'], qualifiers: {gene: MYH7, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: TNNT expression, terms: ['measure:gene_expression'], qualifiers: {gene: TNNT, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: CDH5 expression, terms: ['measure:gene_expression'], qualifiers: {gene: CDH5, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: PECAM1 expression, terms: ['measure:gene_expression'], qualifiers: {gene: PECAM1, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: FOXA2 expression, terms: ['measure:gene_expression'], qualifiers: {gene: FOXA2, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: SOX17 expression, terms: ['measure:gene_expression'], qualifiers: {gene: SOX17, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: MEOX1 expression, terms: ['measure:gene_expression'], qualifiers: {gene: MEOX1, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: POSTN expression, terms: ['measure:gene_expression'], qualifiers: {gene: POSTN, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: CD45 expression, terms: ['measure:gene_expression'], qualifiers: {gene: CD45, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: ACTA2 expression, terms: ['measure:gene_expression'], qualifiers: {gene: ACTA2, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: CNN1 expression, terms: ['measure:gene_expression'], qualifiers: {gene: CNN1, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: DDR2 expression, terms: ['measure:gene_expression'], qualifiers: {gene: DDR2, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: VIM expression, terms: ['measure:gene_expression'], qualifiers: {gene: VIM, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: NEUROD1 expression, terms: ['measure:gene_expression'], qualifiers: {gene: NEUROD1, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: SOX1 expression, terms: ['measure:gene_expression'], qualifiers: {gene: SOX1, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: ATL1 expression, terms: ['measure:gene_expression'], qualifiers: {gene: ATL1, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: PAX6 expression, terms: ['measure:gene_expression'], qualifiers: {gene: PAX6, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: OKT expression, terms: ['measure:gene_expression'], qualifiers: {gene: OKT, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}, note: Gene name as printed.}
+- {field: measure, stated: T expression, terms: ['measure:gene_expression'], qualifiers: {gene: T, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: KDR expression, terms: ['measure:gene_expression'], qualifiers: {gene: KDR, normalised_to: GUSB and undifferentiated hiPSCs (d0), expressed_as: fold}}
+- {field: measure, stated: stem cell marker expression, terms: ['measure:gene_set_expression'], qualifiers: {gene_set: classic stem cell markers}}
+- {field: measure, stated: CD31-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: CD31}}
+- {field: measure, stated: GFP-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: GFP}}
+- {field: measure, stated: tube formation in Matrigel, terms: ['measure:tube_formation'], note: Qualitative here; the term counts tubes per field.}
+- {field: measure, stated: graft size, terms: ['measure:graft_infarct_area_ratio']}
+- {field: measure, stated: 'human muscle area, histology against qPCR', terms: ['measure:between_measure_correlation'], qualifiers: {measures: human muscle area by histology against human muscle area by qPCR}}
+- {field: measure, stated: CT density, terms: ['measure:micro_ct_density']}
+- {field: measure, stated: human Ku80 staining, terms: ['measure:protein_staining'], qualifiers: {protein: Ku80, region: nuclei, epitope: human}}
+- {field: measure, stated: muscle islands within the scar, terms: ['measure:engraftment']}
+- {field: measure, stated: MLC2V staining, terms: ['measure:protein_staining'], qualifiers: {protein: MLC2V}}
+- {field: measure, stated: MLC2A staining, terms: ['measure:protein_staining'], qualifiers: {protein: MLC2A}}
+- {field: measure, stated: CM size, terms: ['measure:cell_size'], qualifiers: {cell_type: cardiomyocytes, proxy: dystrophin staining}, note: 'Graded by eye; no area, diameter or length is stated.'}
+- {field: measure, stated: level of CM organization, terms: ['measure:histological_organisation'], qualifiers: {feature: cardiomyocyte organization}}
+- {field: measure, stated: Ki-67-positive actin-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: Ki-67, population: actin-positive cells}}
+- {field: measure, stated: phospho-histone H3-positive actin-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: phospho-histone H3, population: actin-positive cells}}
+- {field: measure, stated: Aurora B kinase midzone-positive cells, terms: ['measure:marker_positive_cells'], qualifiers: {marker: Aurora B kinase midzone band, population: actin-positive cells}}
+- {field: measure, stated: vessels containing erythrocytes, terms: ['measure:host_vessel_ingrowth'], note: 'Connection to the host vasculature judged from erythrocytes in the vessels; no tracer was injected.'}
+- {field: measure, stated: GFP staining of vessels, terms: ['measure:protein_staining'], qualifiers: {protein: GFP, region: vessels}}
+- {field: measure, stated: vWF-positive capillary density, terms: ['measure:vessel_count_density'], qualifiers: {marker: vWF}}
+- {field: measure, stated: neurofilament staining, terms: ['measure:protein_staining'], qualifiers: {protein: neurofilament}}
+- {field: measure, stated: human CD45 staining, terms: ['measure:protein_staining'], qualifiers: {protein: CD45, epitope: human}}
+- {field: measure, stated: pan-cytokeratin staining, terms: ['measure:protein_staining'], qualifiers: {protein: pan-cytokeratin}}
+- {field: measure, stated: teratoma in hEHT-transplanted hearts, terms: ['measure:teratoma_formation'], note: 'Teratoma from a transplanted tissue, not from injected cells; host and treatment fields carry the difference.'}
+- {field: measure, stated: human DNA in spleens, terms: ['measure:human_dna_in_host_organ'], qualifiers: {organ: spleen}}
+- {field: measure, stated: human DNA in lungs, terms: ['measure:human_dna_in_host_organ'], qualifiers: {organ: lung}}
+- {field: measure, stated: human DNA in livers, terms: ['measure:human_dna_in_host_organ'], qualifiers: {organ: liver}}
+- {field: measure, stated: human DNA in kidneys, terms: ['measure:human_dna_in_host_organ'], qualifiers: {organ: kidney}}
+- {field: measure, stated: GCamP5G signal, terms: ['measure:reporter_fluorescence_presence'], qualifiers: {reporter: GCamP5G}}
+- {field: measure, stated: GFP staining, terms: ['measure:protein_staining'], qualifiers: {protein: GFP}}
+- {field: measure, stated: electrical coupling, terms: ['measure:graft_host_electrical_coupling'], note: Coupling of the hEHT with the host myocardium.}
+- {field: measure, stated: electrical activity in the infarct zone, terms: ['measure:electrical_activity_presence']}
+- {field: measure, stated: shortest pacing cycle length with entrainment, terms: ['measure:shortest_captured_cycle_length']}
+- {field: measure, stated: stimulus-activation delay, terms: ['measure:stimulus_activation_delay']}
+- {field: measure, stated: APD90, terms: ['measure:action_potential_duration'], qualifiers: {level: APD90}}
+- {field: measure, stated: transmural conduction velocity, terms: ['measure:conduction_velocity'], qualifiers: {direction: transmural}}
+- {field: measure, stated: 'change in FAC, day 35 versus day 7', terms: ['measure:lv_fractional_area_change_difference'], qualifiers: {time_points: day 35 versus day 7}}
+- {field: measure, stated: global circumferential strain, terms: ['measure:myocardial_strain'], qualifiers: {axis: circumferential, region: global}}
+- {field: measure, stated: 'FAC, analysis in Boston against analysis in Hamburg', terms: ['measure:inter_observer_correlation'], qualifiers: {measured: FAC}}
+- {field: measure, stated: perioperative mortality, terms: ['measure:animal_mortality']}
+- {field: measure, stated: animals surviving the whole study, terms: ['measure:surviving_animal_count']}
+- {field: measure, stated: graft share of LV mass, terms: ['measure:graft_lv_mass_fraction']}
+- {field: measure, stated: hiPSC-CM density in graft, terms: ['measure:graft_cardiomyocyte_density']}
+- {field: measure, stated: hiPSC-CMs in graft, terms: ['measure:graft_cardiomyocyte_number']}

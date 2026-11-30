@@ -1,0 +1,270 @@
+record: 2019_Pires
+formula_library_version: 102
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ------------------------------------------------------------ Fig. 1 / text: size from projected area
+  F1def_diam.diameter:
+    item: F1def_diam
+    group: cm
+    measure: cell diameter
+    formula: "d = 2*sqrt(A/pi)"
+    anchor: {quote: "a mean projected cell area of 268.7 ± 12.7 µm2, corresponding to a mean diameter of 18.5 ± 2.0 µm", where: "Results, p. 4"}
+    library: {formula: equivalent_circle_diameter, vars: {D: d, A: A}}
+    inputs:
+      A: {value: F1def_area.values.area_text, part: mean, kind: per sample}
+    output: F1def_diam.values.diam_text
+    aggregation: not stated
+    note: >-
+      "Corresponding to a mean diameter" names the area-equivalent (circle) diameter; read as a named operation.
+      Whether the diameter of the mean area or the mean of per-cell diameters is printed is not stated.
+  F1def_volume.volume_mean:
+    item: F1def_volume
+    group: cm
+    measure: intracellular volume
+    formula: not stated
+    anchor: {quote: "Based on the area, we estimate an intracellular volume in the range of 2.0–17.0 pL with a mean of 3.3 ± 0.1 pL", where: "Discussion, p. 6"}
+    no_formula: >-
+      The paper says only that volume is estimated "based on the area"; the shape assumed (sphere, other) is not
+      stated, so no library formula can be named.
+    inputs:
+      A: {value: F1def_area.values.area_text, part: mean, kind: per sample}
+    output: F1def_volume.values.vol_mean_discussion
+    aggregation: not stated
+    alternatives:
+      - label: sphere of the area-equivalent diameter
+        formula: "V = 4*A**(3/2)/(3*sqrt(pi))"
+        note: equivalent_circle_diameter then sphere_volume_diameter
+  F1def_volume.volume_lo:
+    item: F1def_volume
+    group: cm
+    measure: intracellular volume
+    formula: not stated
+    anchor: {quote: "Based on the area, we estimate an intracellular volume in the range of 2.0–17.0 pL with a mean of 3.3 ± 0.1 pL", where: "Discussion, p. 6"}
+    no_formula: The shape assumed to turn projected area into volume is not stated.
+    inputs:
+      A: {value: F1def_area.values.range_lo_discussion, kind: per sample}
+    output: F1def_volume.values.vol_lo_discussion
+    alternatives:
+      - label: sphere of the area-equivalent diameter
+        formula: "V = 4*A**(3/2)/(3*sqrt(pi))"
+  F1def_volume.volume_hi:
+    item: F1def_volume
+    group: cm
+    measure: intracellular volume
+    formula: not stated
+    anchor: {quote: "Based on the area, we estimate an intracellular volume in the range of 2.0–17.0 pL with a mean of 3.3 ± 0.1 pL", where: "Discussion, p. 6"}
+    no_formula: The shape assumed to turn projected area into volume is not stated.
+    inputs:
+      A: {value: F1def_area.values.range_hi_discussion, kind: per sample}
+    output: F1def_volume.values.vol_hi_discussion
+    alternatives:
+      - label: sphere of the area-equivalent diameter
+        formula: "V = 4*A**(3/2)/(3*sqrt(pi))"
+
+  # ------------------------------------------------------------ RT-DC deformation (per cell, from contour)
+  F1def_deform.deformation:
+    item: F1def_deform
+    group: cm
+    measure: deformation
+    formula: "D = 1 - 2*sqrt(pi*A)/P"
+    anchor: {quote: "Deformation D was calculated from brightfield images using the following equation", where: "Methods (c)"}
+    library: {formula: rtdc_deformation_def, vars: {D: D, A: A, P: P}}
+    inputs:
+      A: {item: F1def_area, kind: per sample, note: "per-cell projected area; only the mixed-model mean is printed"}
+      P: {not_stated: true, kind: per sample, note: per-cell contour perimeter}
+    output: F1def_deform.values.deform_text
+    aggregation: mean of per-sample
+    note: The printed mean comes from linear mixed models over per-cell deformations.
+  F2ab_med_deform.deformation_c0:
+    item: F2ab_med_deform
+    group: c0
+    measure: deformation
+    formula: "D = 1 - 2*sqrt(pi*A)/P"
+    anchor: {quote: "Deformation D was calculated from brightfield images using the following equation", where: "Methods (c)"}
+    library: {formula: rtdc_deformation_def, vars: {D: D, A: A, P: P}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: per-cell projected area}
+      P: {not_stated: true, kind: per sample, note: per-cell contour perimeter}
+    output: F2ab_med_deform.values.med_c0_results
+    note: The printed value is the median of per-cell deformations (not one of the aggregation choices).
+  F2ab_med_deform.deformation_c100:
+    item: F2ab_med_deform
+    group: c100
+    measure: deformation
+    formula: "D = 1 - 2*sqrt(pi*A)/P"
+    anchor: {quote: "Deformation D was calculated from brightfield images using the following equation", where: "Methods (c)"}
+    library: {formula: rtdc_deformation_def, vars: {D: D, A: A, P: P}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: per-cell projected area}
+      P: {not_stated: true, kind: per sample, note: per-cell contour perimeter}
+    output: F2ab_med_deform.values.med_c100_results
+    note: The printed value is the median of per-cell deformations (not one of the aggregation choices).
+  F2ab_diffdef.differential_deformation:
+    item: F2ab_diffdef
+    measure: differential deformation
+    formula: not stated
+    anchor: {quote: "the differential deformation was calculated which considers the initial mean cell deformation of each sample prior to the mechanical measurement", where: "Methods (c)"}
+    no_formula: >-
+      The paper says the differential deformation "considers" the initial (reservoir) mean deformation but not how
+      (difference or ratio); no values are printed and Fig. 2b was not read.
+    inputs:
+      D: {item: F2ab_med_deform, kind: per sample, note: deformation in the constriction}
+      D0: {not_stated: true, kind: constant, note: "initial mean cell deformation of each sample, recorded in the reservoir (one per sample)"}
+    alternatives:
+      - label: difference from the reservoir mean (difference_from_reference)
+        formula: "Dd = D - D0"
+      - label: ratio to the reservoir mean
+        formula: "Dd = D/D0"
+
+  # ------------------------------------------------------------ RT-DC Young's modulus (by reference)
+  F1def_ym.youngs_modulus:
+    item: F1def_ym
+    group: cm
+    measure: apparent Young's modulus
+    formula: not stated
+    anchor: {quote: "Young’s modulus of CMs was calculated by coupling the hydrodynamic stress distribution around the cell to linear elasticity theory", where: "Methods (c)"}
+    no_formula: >-
+      Stated only by citation ([6,10], Mietke et al. 2015): an analytical model of the hydrodynamic stress on the
+      cell coupled to linear elasticity, not given in the paper (completeness list).
+    inputs:
+      D: {item: F1def_deform, kind: per sample}
+      A: {item: F1def_area, kind: per sample}
+      Q: {printed: "0.16", unit: µl s−1, anchor: {quote: "applying a constant flow rate of 0.16 µl s−1", where: "Methods (c)"}, kind: constant}
+      model: {by_reference: {citation: c10, anchor: {quote: "an analytical model was applied to derive their Young’s modulus, as reported earlier [6,10]", where: "Methods (c)"}}, kind: constant}
+      eta: {not_stated: true, kind: constant, note: viscosity of the MC-PBS buffer (0.6% methyl cellulose)}
+    output: F1def_ym.values.ym_text
+    aggregation: mean of per-sample
+  TXT1_ym.youngs_modulus_dmso:
+    item: TXT1_ym
+    group: dmso
+    measure: apparent Young's modulus
+    formula: not stated
+    anchor: {quote: "Young’s modulus of CMs was calculated by coupling the hydrodynamic stress distribution around the cell to linear elasticity theory", where: "Methods (c)"}
+    no_formula: Stated only by citation ([6,10]); the analytical model is not given in the paper.
+    inputs:
+      D: {not_stated: true, kind: per sample, note: deformation of the DMSO-vehicle cells is not printed}
+      A: {not_stated: true, kind: per sample, note: area of the DMSO-vehicle cells is not printed}
+      model: {by_reference: {citation: c10, anchor: {quote: "an analytical model was applied to derive their Young’s modulus, as reported earlier [6,10]", where: "Methods (c)"}}, kind: constant}
+    output: TXT1_ym.values.ym_dmso_results
+    aggregation: mean of per-sample
+  F2ab_ym.youngs_modulus:
+    item: F2ab_ym
+    measure: apparent Young's modulus
+    formula: not stated
+    anchor: {quote: "Following this procedure, an analytical model was used to calculate Young’s modulus", where: "Methods (c)"}
+    no_formula: Stated only by citation ([6,10]); the analytical model is not given in the paper.
+    inputs:
+      D: {item: F2ab_med_deform, kind: per sample}
+      model: {by_reference: {citation: c10, anchor: {quote: "an analytical model was applied to derive their Young’s modulus, as reported earlier [6,10]", where: "Methods (c)"}}, kind: constant}
+
+  # ------------------------------------------------------------ AFM Young's modulus (Hertz fit)
+  F2c_afm_hist.hertz:
+    item: F2c_afm_hist
+    group: afm_hist
+    measure: Young's modulus
+    formula: "F = 4*E*sqrt(R)*d**(3/2)/(3*(1 - v**2))"
+    anchor: {quote: "Force-Indentation (F-d) curves were fitted to the Hertz model indicated below [33]", where: "Methods (f)"}
+    library: {formula: hertz_sphere_indentation, vars: {F: F, E: E, R: R, d: d, nu: v}}
+    inputs:
+      E: {not_stated: true, kind: per sample, note: "fitted per force curve; the printed median of the fitted E is the item's value, so no output is named"}
+      R: {not_stated: true, kind: constant, note: "the probe is printed by its diameter, 4.77 µm (± 0.2 µm s.d.); R in the formula is not defined"}
+      d: {not_stated: true, kind: per sample, note: indentation depth along each curve}
+      v: {printed: "0.5", unit: "", anchor: {quote: "Poisson’s ratio (v, here set to 0.5)", where: "Methods (f)"}, kind: constant}
+    note: >-
+      The formula gives force, while the item's value is the fitted E (median over areas), so the printed
+      1.05 / 1.08 kPa cannot be rebuilt from it; the derivation records the model for the library check and its
+      assumptions. Force setpoint 1 nN.
+
+  # ------------------------------------------------------------ EC50 (sigmoidal dose-response fit)
+  F2ab_ec50.sigmoid_fit:
+    item: F2ab_ec50
+    measure: EC50 of CytoD on deformation
+    formula: "D = A1 + (A2 - A1)/(1 + 10**((log(c0, 10) - log(c, 10))*mh))"
+    anchor: {quote: "Mean deformation data between 0 µM and 1 µM CytoD from experimental duplicates was fit to a sigmoidal equation", where: "Methods (f)"}
+    library: {formula: four_parameter_logistic_inhibition, vars: {y: D, lo: A2, hi: A1, x: c, c: c0, h: mh}}
+    inputs:
+      A1: {not_stated: true, kind: constant, note: fitted lower asymptote}
+      A2: {not_stated: true, kind: constant, note: fitted upper asymptote}
+      c0: {not_stated: true, kind: constant, note: "the EC50, a fitted parameter (printed 9.5 ± 2.0 nM)"}
+      mh: {not_stated: true, kind: constant, note: fitted slope}
+      c: {not_stated: true, kind: per sample, note: "CytoD concentration (0, 10, 100, 1000 nM)"}
+    note: >-
+      Printed as "D = A1 + (A2 − A1)/(1 + 10^((log c0 − c) mh))" (OriginPro DoseResp form), where c is the log of
+      the concentration; written here with c the concentration and log10 made explicit. The EC50 is a fitted
+      parameter, so no output is rebuilt; the 10^4 nM point was excluded from the fit.
+
+  # ------------------------------------------------------------ contraction pulse duration
+  F2d_pulse.duration_c10000:
+    item: F2d_pulse
+    group: c10000
+    measure: contraction pulse duration
+    formula: "w = t2 - t1"
+    anchor: {quote: "Values of duration of a contraction pulse are determined by the time taken between 5% amplitude of the contraction and relaxation peaks", where: "Methods (d)"}
+    library: {formula: difference_from_reference, vars: {d: w, x: t2, x0: t1}}
+    inputs:
+      t2: {not_stated: true, kind: per sample, note: time at 5% amplitude of the relaxation peak}
+      t1: {not_stated: true, kind: per sample, note: time at 5% amplitude of the contraction peak}
+    output: F2d_pulse.values.c10000_results
+    aggregation: mean of per-sample
+    note: The pooled 0–10^3 nM mean (0.54 s) is built the same way over four groups; it has no group of its own.
+
+  # ------------------------------------------------------------ AFM vs RT-DC deviation
+  F2c_dev.deviation:
+    item: F2c_dev
+    measure: deviation between AFM and RT-DC Young's modulus
+    formula: not stated
+    anchor: {quote: "Remarkably, our results deviate less than 10%", where: "Results, p. 5"}
+    no_formula: >-
+      The deviation's reference (AFM, RT-DC or their mean) is not stated, and the printed 10% is an upper bound
+      over three conditions, not a value; the bar values are not printed or read.
+    inputs:
+      a: {item: F2c_afm_bars, kind: per sample}
+      b: {item: F2c_rtdc_bars, kind: per sample}
+    alternatives:
+      - label: relative to RT-DC (absolute_difference_over_reference)
+        formula: "r = Abs(a - b)/b"
+      - label: relative to AFM
+        formula: "r = Abs(a - b)/a"
+      - label: relative to the mean of the two
+        formula: "r = 2*Abs(a - b)/(a + b)"
+
+assumptions:
+  F2c_afm_hist.hertz:
+    model: hertz_sphere_indentation
+    assumptions:
+      homogeneous isotropic linear elastic material: {reported: not stated}
+      frictionless contact: {reported: not stated}
+      indentation depth small relative to the probe radius:
+        reported: {probe: "with 4.77 µm (±0.2 µm, s.d.) diameter", setpoint: "with a force setpoint defined to 1 nN"}
+      sample thickness much larger than the contact radius: {reported: not stated}
+      rigid spherical indenter:
+        reported: {probe: "modified by gluing a single SiO2 colloidal probe"}
+  F2ab_ec50.sigmoid_fit:
+    model: four_parameter_logistic_inhibition
+    assumptions:
+      monotonic sigmoidal concentration-response:
+        reported: {exclusion: "For the sigmoidal fit, data from 104 nM was excluded to attribute for different regimes"}
+      the limits are the true plateaus of the response: {reported: not stated}
+
+bounds: []
+
+proposals:
+  - formula: rtdc_deformation_def
+    kind: derived
+    statement: >-
+      The deformation of a cell outline in real-time deformability cytometry is one minus its circularity taken as
+      the square root of the form factor, D = 1 - 2*sqrt(pi*A)/P (0 for a circle).
+    equations: ["D = 1 - 2*sqrt(pi*A)/P"]
+    variables: {D: dimensionless, A: area, P: length, c: dimensionless, q: dimensionless, t: dimensionless}
+    assumes: ["q = sqrt(c)", "t = 1"]
+    uses:
+      - {formula: circularity_def, subs: {c: c, A: A, P: P}}
+      - {formula: complement_fraction, subs: {c: D, f: q, t: t}}
+    does_not_apply: >-
+      one minus the form factor 4*pi*A/P**2 itself (not its square root), or a deformation from an aspect ratio
+      or from the convex hull
+    tests:
+      - {given: {A: 3.141592653589793, P: 6.283185307179586, t: 1.0}, expect: {D: 0.0}}
+      - {given: {A: 1.0, P: 4.0, t: 1.0}, expect: {D: 0.11377307454724206}}
+      - {given: {A: 1.0, P: 4.0, t: 1.0}, does_not_apply: "one minus the form factor gives 1 - pi/4 = 0.2146, not 0.1138"}

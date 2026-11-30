@@ -1,0 +1,280 @@
+record: 2020_Weng
+formula_library_version: 104
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---- Equation (1): relative permeability, a ratio of normalised intensity rates (Fig. 2a, b)
+  F2ab_perm_cardiac.relative_permeability:
+    item: F2ab_perm_cardiac
+    measure: relative permeability
+    formula: "Pr = R/Rc"
+    anchor:
+      quote: The relative permeability of the endothelial cells was defined as the ratio of the rate of change in intensity in a tissue to that in the control tissue
+      where: Materials and Methods, Characterization of mass transport in microfluidic device
+    library: {formula: ratio_def, vars: {r: Pr, a: R, b: Rc}}
+    inputs:
+      R: {not_stated: true, kind: not stated, note: "d(I/Io)/dt in the cardiac tissue with the iPS-EC lining; Io is the intensity in the cell-coated channel; no rate is printed"}
+      Rc: {not_stated: true, kind: not stated, note: "d(I/Io)/dt in the control tissue (fibrin-only, without the endothelial coating); no rate is printed"}
+    output: F2ab_perm_cardiac.values.perm_cardiac
+    aggregation: not stated
+    note: Equation (1) writes Pr = (d(I/Io)/dt) / (d(I/Io)/dt)_c; each rate is written here as one input. The printed 74 % is Pr x 100.
+
+  F2ab_perm_tumor.relative_permeability:
+    item: F2ab_perm_tumor
+    measure: relative permeability
+    formula: "Pr = R/Rc"
+    anchor:
+      quote: The relative permeability of the endothelial cells was defined as the ratio of the rate of change in intensity in a tissue to that in the control tissue
+      where: Materials and Methods, Characterization of mass transport in microfluidic device
+    library: {formula: ratio_def, vars: {r: Pr, a: R, b: Rc}}
+    inputs:
+      R: {not_stated: true, kind: not stated, note: "d(I/Io)/dt in the tumor tissue with the iPS-EC lining; no rate is printed"}
+      Rc: {not_stated: true, kind: not stated, note: "d(I/Io)/dt in the control tissue (fibrin-only, without the endothelial coating); no rate is printed"}
+    output: F2ab_perm_tumor.values.perm_tumor
+    aggregation: not stated
+    note: Equation (1); the printed 25 % is Pr x 100.
+
+  # ---- flow rate: volume collected over 6 h (Fig. 2c)
+  F2c_flow.flow_rate_tumor:
+    item: F2c_flow
+    group: tumor_chamber
+    measure: flow rate
+    formula: "Q = V/t"
+    anchor:
+      quote: The volume of media leaking from the tissue was collected for 6 h to calculate the flow rate.
+      where: Fig. 2 legend
+    library: {formula: ratio_def, vars: {r: Q, a: V, b: t}}
+    inputs:
+      V: {not_stated: true, kind: per sample, note: volume of medium collected from each tissue; no volume is printed}
+      t:
+        printed: "6"
+        unit: h
+        anchor: {quote: The volume of media leaking from the tissue was collected for 6 h to calculate the flow rate., where: Fig. 2 legend}
+        kind: constant
+    output: F2c_flow.values.flow_tumor
+    aggregation: not stated
+    note: flows were measured over a series of pressure differences; which pressure (or which pooling) gives the printed mean is not stated.
+
+  F2c_flow.flow_rate_cardiac:
+    item: F2c_flow
+    group: cardiac_chamber
+    measure: flow rate
+    formula: "Q = V/t"
+    anchor:
+      quote: The volume of media leaking from the tissue was collected for 6 h to calculate the flow rate.
+      where: Fig. 2 legend
+    library: {formula: ratio_def, vars: {r: Q, a: V, b: t}}
+    inputs:
+      V: {not_stated: true, kind: per sample, note: volume of medium collected from each tissue; no volume is printed}
+      t:
+        printed: "6"
+        unit: h
+        anchor: {quote: The volume of media leaking from the tissue was collected for 6 h to calculate the flow rate., where: Fig. 2 legend}
+        kind: constant
+    output: F2c_flow.values.flow_cardiac
+    aggregation: not stated
+    note: flows were measured over a series of pressure differences; which pressure (or which pooling) gives the printed mean is not stated.
+
+  # ---- conduction velocity v = Dd/Dt (Fig. 5)
+  F5_cv.cv_0h:
+    item: F5_cv
+    group: cv_0h
+    measure: conduction velocity
+    formula: "v = Dd/Dt"
+    anchor:
+      quote: The conduction velocity (v) is determined by dividing the distance traveled by the fluorescent wave by the period of time
+      where: Materials and Methods, Cardiac function analysis
+    library: {formula: conduction_velocity_from_delay, vars: {v: v, d: Dd, dt: Dt}}
+    inputs:
+      Dd: {not_stated: true, kind: not stated, note: distance between the left-end and right-end regions (x0 and x1); called known but not printed}
+      Dt: {not_stated: true, kind: per sample, note: time between the GCaMP6 intensity peaks of the two regions; not printed}
+    output: F5_cv.values.cv_0h
+    aggregation: not stated
+
+  F5_cv.cv_48h:
+    item: F5_cv
+    group: cv_48h
+    measure: conduction velocity
+    formula: "v = Dd/Dt"
+    anchor:
+      quote: The conduction velocity (v) is determined by dividing the distance traveled by the fluorescent wave by the period of time
+      where: Materials and Methods, Cardiac function analysis
+    library: {formula: conduction_velocity_from_delay, vars: {v: v, d: Dd, dt: Dt}}
+    inputs:
+      Dd: {not_stated: true, kind: not stated, note: distance between the left-end and right-end regions (x0 and x1); called known but not printed}
+      Dt: {not_stated: true, kind: per sample, note: time between the GCaMP6 intensity peaks of the two regions; not printed}
+    output: F5_cv.values.cv_48h
+    aggregation: not stated
+
+  # ---- tumor growth fold change feeding the IC50 fits (Fig. 3b, c)
+  F3_ic50_dox.fold_change:
+    item: F3_ic50_dox
+    measure: relative growth area
+    formula: "y = (A/A0)/(Av/Av0)"
+    anchor:
+      quote: The tumor growth represents the area of tumor after 48 h of drug exposure normalized by the area at time 0, and then normalized by the value at 0 concentration.
+      where: Fig. 3 legend
+    library: {formula: ratio_of_products, vars: {r: y, a1: A, a2: Av0, b1: A0, b2: Av}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: total spheroid area of a drug-treated chip at 48 h}
+      A0: {not_stated: true, kind: per sample, note: total spheroid area of the same chip at 0 h}
+      Av: {not_stated: true, kind: not stated, note: total spheroid area of the vehicle (water) chips at 48 h}
+      Av0: {not_stated: true, kind: not stated, note: total spheroid area of the vehicle (water) chips at 0 h}
+    aggregation: not stated
+    note: the per-concentration fold changes are plotted (Fig. 3b) but not printed, so there is no output; whether the vehicle term is a group mean (one constant) or per chip is not stated.
+
+  F3_ic50_oxa.fold_change:
+    item: F3_ic50_oxa
+    measure: relative growth area
+    formula: "y = (A/A0)/(Av/Av0)"
+    anchor:
+      quote: The tumor growth represents the area of tumor after 48 h of drug exposure normalized by the area at time 0, and then normalized by the value at 0 concentration.
+      where: Fig. 3 legend
+    library: {formula: ratio_of_products, vars: {r: y, a1: A, a2: Av0, b1: A0, b2: Av}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: total spheroid area of a drug-treated chip at 48 h}
+      A0: {not_stated: true, kind: per sample, note: total spheroid area of the same chip at 0 h}
+      Av: {not_stated: true, kind: not stated, note: total spheroid area of the vehicle (DMSO) chips at 48 h}
+      Av0: {not_stated: true, kind: not stated, note: total spheroid area of the vehicle (DMSO) chips at 0 h}
+    aggregation: not stated
+    note: the per-concentration fold changes are plotted (Fig. 3c) but not printed, so there is no output.
+
+  F3_ic50_dox.ic50:
+    item: F3_ic50_dox
+    measure: IC50 for tumor growth area
+    formula: not stated
+    anchor:
+      quote: The IC50 curves were fit with four-parameter logistic model.
+      where: Fig. 3 legend
+    no_formula: the IC50 is a parameter of a four-parameter logistic least-squares fit (Prism 7) to the dose-response points, not a closed-form step; the library has no curve-fit entry and the points are not released or printed.
+    inputs:
+      y: {derived: F3_ic50_dox.fold_change, kind: per sample}
+    output: F3_ic50_dox.values.ic50_dox_figure
+
+  F3_ic50_oxa.ic50:
+    item: F3_ic50_oxa
+    measure: IC50 for tumor growth area
+    formula: not stated
+    anchor:
+      quote: The IC50 curves were fit with four-parameter logistic model.
+      where: Fig. 3 legend
+    no_formula: the IC50 is a parameter of a four-parameter logistic least-squares fit (Prism 7) to the dose-response points, not a closed-form step; the library has no curve-fit entry and the points are not released or printed.
+    inputs:
+      y: {derived: F3_ic50_oxa.fold_change, kind: per sample}
+    output: F3_ic50_oxa.values.ic50_oxa_figure
+
+  # ---- normalised beating rate feeding the IC50 fits (Fig. 4b, c)
+  F4bc_ic50_br_dox.normalised_rate:
+    item: F4bc_ic50_br_dox
+    measure: spontaneous beating rate
+    formula: "y = (B/B0)/(Bv/Bv0)"
+    anchor:
+      quote: The beat rate represents the value after 48 h of drug exposure normalized by each tissue's beat rate at time 0, and then normalized by the value at 0 concentration.
+      where: Fig. 4 legend
+    library: {formula: ratio_of_products, vars: {r: y, a1: B, a2: Bv0, b1: B0, b2: Bv}}
+    inputs:
+      B: {not_stated: true, kind: per sample, note: beat rate of a drug-treated tissue at 48 h}
+      B0: {not_stated: true, kind: per sample, note: beat rate of the same tissue at 0 h}
+      Bv: {not_stated: true, kind: not stated, note: beat rate of the vehicle tissues at 48 h}
+      Bv0: {not_stated: true, kind: not stated, note: beat rate of the vehicle tissues at 0 h}
+    aggregation: not stated
+    note: the normalised rates are plotted but not printed; the printed bpm values (F4bc_br_*) are absolute 48 h rates, not these ratios.
+
+  F4bc_ic50_br_oxa.normalised_rate:
+    item: F4bc_ic50_br_oxa
+    measure: spontaneous beating rate
+    formula: "y = (B/B0)/(Bv/Bv0)"
+    anchor:
+      quote: The beat rate represents the value after 48 h of drug exposure normalized by each tissue's beat rate at time 0, and then normalized by the value at 0 concentration.
+      where: Fig. 4 legend
+    library: {formula: ratio_of_products, vars: {r: y, a1: B, a2: Bv0, b1: B0, b2: Bv}}
+    inputs:
+      B: {not_stated: true, kind: per sample, note: beat rate of a drug-treated tissue at 48 h}
+      B0: {not_stated: true, kind: per sample, note: beat rate of the same tissue at 0 h}
+      Bv: {not_stated: true, kind: not stated, note: beat rate of the vehicle tissues at 48 h}
+      Bv0: {not_stated: true, kind: not stated, note: beat rate of the vehicle tissues at 0 h}
+    aggregation: not stated
+    note: the normalised rates are plotted but not printed.
+
+  F4bc_ic50_br_dox.ic50:
+    item: F4bc_ic50_br_dox
+    measure: IC50 for spontaneous beating rate
+    formula: not stated
+    anchor: not stated
+    no_formula: the IC50 is a parameter of a dose-response fit (Prism 7; four-parameter logistic per the record's method, not printed for Fig. 4), not a closed-form step; no curve-fit entry and no points.
+    inputs:
+      y: {derived: F4bc_ic50_br_dox.normalised_rate, kind: per sample}
+    output: F4bc_ic50_br_dox.values.ic50_br_dox_figure
+
+  F4bc_ic50_br_oxa.ic50:
+    item: F4bc_ic50_br_oxa
+    measure: IC50 for spontaneous beating rate
+    formula: not stated
+    anchor: not stated
+    no_formula: the IC50 is a parameter of a dose-response fit (Prism 7), not a closed-form step; no curve-fit entry and no points.
+    inputs:
+      y: {derived: F4bc_ic50_br_oxa.normalised_rate, kind: per sample}
+    output: F4bc_ic50_br_oxa.values.ic50_br_oxa_figure
+
+  F4de_ic50_mcr_dox.ic50:
+    item: F4de_ic50_mcr_dox
+    measure: IC50 for maximum capture rate
+    formula: not stated
+    anchor: not stated
+    no_formula: the IC50 is a parameter of a dose-response fit to the maximum capture rate; neither the fit model nor the normalisation of the capture rate is stated for Fig. 4d, e, and no points are printed.
+    inputs:
+      y: {not_stated: true, kind: per sample, note: "maximum capture rate per tissue and concentration (one of 1.0, 2.0, 2.4, 2.8, 3.2 Hz)"}
+    output: F4de_ic50_mcr_dox.values.ic50_mcr_dox_figure
+
+  F4de_ic50_mcr_oxa.ic50:
+    item: F4de_ic50_mcr_oxa
+    measure: IC50 for maximum capture rate
+    formula: not stated
+    anchor: not stated
+    no_formula: the IC50 is a parameter of a dose-response fit to the maximum capture rate; neither the fit model nor the normalisation is stated for Fig. 4d, e, and no points are printed.
+    inputs:
+      y: {not_stated: true, kind: per sample, note: maximum capture rate per tissue and concentration}
+    output: F4de_ic50_mcr_oxa.values.ic50_mcr_oxa_figure
+
+  # ---- relative growth area over time (Supplementary Fig. S8): total spheroid area normalised to 0 h.
+  # The bars are plotted but not printed (no output); the Methods state the 0 h normalisation for 48 h.
+  S8a_d01.relative_growth_area: &s8
+    item: S8a_d01
+    measure: relative growth area
+    formula: "g = A/A0"
+    anchor:
+      quote: The relative growth area was then followed over time
+      where: Supplementary Fig. S8 legend
+    library: {formula: ratio_def, vars: {r: g, a: A, b: A0}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: total spheroid area of a chip at the panel's time point}
+      A0: {not_stated: true, kind: per sample, note: total spheroid area of the same chip at 0 h}
+    alternatives:
+      - {label: also normalised to the vehicle control as in Fig. 3, formula: "g = (A/A0)/(Av/Av0)"}
+    aggregation: not stated
+  S8a_d1.relative_growth_area: {<<: *s8, item: S8a_d1}
+  S8a_d10.relative_growth_area: {<<: *s8, item: S8a_d10}
+  S8b_d01.relative_growth_area: {<<: *s8, item: S8b_d01}
+  S8b_d1.relative_growth_area: {<<: *s8, item: S8b_d1}
+  S8b_d10.relative_growth_area: {<<: *s8, item: S8b_d10}
+  S8c_d01.relative_growth_area: {<<: *s8, item: S8c_d01}
+  S8c_d1.relative_growth_area: {<<: *s8, item: S8c_d1}
+  S8c_d10.relative_growth_area: {<<: *s8, item: S8c_d10}
+
+assumptions: {}
+
+bounds: []
+
+proposals:
+  - formula: conduction_velocity_from_delay
+    kind: derived
+    statement: Conduction velocity is the distance between two sites divided by the delay between their activation times.
+    equations: [v = d/dt]
+    variables: {v: velocity, d: length, dt: time, t1: time, t2: time}
+    assumes: [dt = t2 - t1]
+    uses:
+      - {formula: conduction_velocity_def, subs: {v: v, d: d, t1: t1, t2: t2}}
+    does_not_apply: a delay measured between sites not on the line of propagation, or a time other than the activation delay (e.g. a beat period)
+    tests:
+      - {given: {d: 1.0, t1: 0.0, t2: 0.5, dt: 0.5}, expect: {v: 2.0}}
+      - {given: {d: 1.0, dt: 0.5}, does_not_apply: "distance times the delay (0.5) is not the velocity (2.0)"}

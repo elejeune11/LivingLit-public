@@ -1,0 +1,54 @@
+# Written by code from changes.yaml (version 62); never edited.
+formula: cantilever_point_load_force
+kind: derived
+statement: The force of a point load at distance x from the fixed end of a slender linear elastic cantilever, from the deflection
+  d at the free end, is F = 6*E*I*d/(x^2*(3*L - x)).
+equations:
+- F = 6*E*I*d/(x**2*(3*L - x))
+variables:
+  F: force
+  E: modulus
+  I: second_moment
+  d: length
+  L: length
+  x: length
+  k: stiffness
+uses:
+- formula: hooke_spring
+  subs:
+    F: F
+    k: k
+    x: d
+- formula: cantilever_point_load_stiffness
+  subs:
+    k: k
+    E: E
+    I: I
+    L: L
+    x: x
+does_not_apply: deflection read at the load point rather than the free end (then F = 3EId/x^3), large deflections, a short
+  thick post
+tests:
+- given:
+    E: 1.0
+    I: 1.0
+    d: 1.0
+    L: 2.0
+    x: 1.0
+  expect:
+    F: 1.2
+- given:
+    E: 2.0
+    I: 3.0
+    d: 2.0
+    L: 1.0
+    x: 1.0
+  expect:
+    F: 36.0
+- given:
+    E: 1.0
+    I: 1.0
+    d: 1.0
+    L: 2.0
+    x: 1.0
+  does_not_apply: 'deflection read at the load point: F = 3EId/x^3 = 3, not 1.2'

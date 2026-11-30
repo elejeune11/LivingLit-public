@@ -1,0 +1,145 @@
+record: 2016_Jia
+formula_library_version: 112
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F7E_star.actinin_per_cell:
+    item: F7E_star
+    measure: measure:protein_fluorescence_intensity
+    formula: "e = I/N"
+    anchor:
+      quote: determined by the total fluorescence intensities of sarcomeric actinin staining divided by the total cell number
+        on the hydrogel spot
+      where: Section 2.4
+    library: {formula: ratio_def, vars: {r: e, a: I, b: N}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "total sarcomeric actinin fluorescence of one spot (sum of green pixels
+          through the z-stack); no value printed, read or released"}
+      N: {not_stated: true, kind: per sample, note: "total cell number (DAPI nuclei) on the same spot; no value printed,
+          read or released"}
+    note: per spot; the printed panel (Fig. 7E) carries no values in the record, so there is no output to rebuild
+  F7E_star.normalised:
+    item: F7E_star
+    measure: measure:protein_fluorescence_intensity
+    formula: "y = e/e0"
+    anchor:
+      quote: which was then normalized to the blank PEG-700 hydrogel spots
+      where: Section 2.4
+    library: {formula: ratio_def, vars: {r: y, a: e, b: e0}}
+    inputs:
+      e: {derived: F7E_star.actinin_per_cell, kind: per sample}
+      e0: {not_stated: true, kind: not stated, note: the per-cell actinin value of the blank PEG-700 spots; whether one
+          mean over the blank spots or a per-spot pairing is not stated}
+    aggregation: not stated
+    alternatives:
+    - label: blank as one constant
+      formula: "y = e/mean(e_blank)"
+      note: every spot divided by the mean blank PEG-700 value; means and SDs scale by one constant (constant_scaling_mean)
+    - label: blank paired per array
+      note: each spot divided by the blank spot on its own array; not one constant
+  F5_star.saturated_number:
+    item: F5_star
+    measure: measure:saturated_attached_cells_per_array_spot
+    formula: not stated
+    anchor:
+      quote: the saturated (maximum) number of attached cells has been used to examine the effects of changing glycine linker
+        length (Figure 5C)
+      where: Section 3
+    no_formula: the plateau of a sigmoidal curve fitted to cell number against peptide concentration; the sigmoid's equation
+      is not printed (the relationship is cited to [10]) and a curve fit is outside closed-form algebra
+    inputs:
+      n_c: {not_stated: true, kind: per sample, note: average attached hADSC number per spot at each concentration (Fig. 5B);
+          not read}
+  F5_doublestar.saturated_number:
+    item: F5_doublestar
+    measure: measure:saturated_attached_cells_per_array_spot
+    formula: not stated
+    anchor:
+      quote: the saturated (maximum) number of attached cells has been used to examine the effects of changing glycine linker
+        length (Figure 5C)
+      where: Section 3
+    no_formula: plateau of a sigmoidal fit whose equation is not printed; a curve fit is outside closed-form algebra
+    inputs:
+      n_c: {not_stated: true, kind: per sample}
+  F5_similar.saturated_number:
+    item: F5_similar
+    measure: measure:saturated_attached_cells_per_array_spot
+    formula: not stated
+    anchor:
+      quote: the saturated (maximum) number of attached cells has been used to examine the effects of changing glycine linker
+        length (Figure 5C)
+      where: Section 3
+    no_formula: plateau of a sigmoidal fit whose equation is not printed; a curve fit is outside closed-form algebra
+    inputs:
+      n_c: {not_stated: true, kind: per sample}
+  F6_star.saturated_number:
+    item: F6_star
+    measure: measure:saturated_attached_cells_per_array_spot
+    formula: not stated
+    anchor:
+      quote: RGDSP showed at least a one-fold increase in the saturated number of attached cells when compared with RGD, RGDS
+        and RGDSG
+      where: Section 3
+    no_formula: plateau of a sigmoidal fit (Fig. 6B) whose equation is not printed; a curve fit is outside closed-form algebra
+    inputs:
+      n_c: {not_stated: true, kind: per sample}
+  F6_doublestar.saturated_number:
+    item: F6_doublestar
+    measure: measure:saturated_attached_cells_per_array_spot
+    formula: not stated
+    anchor:
+      quote: RGDSP showed at least a one-fold increase in the saturated number of attached cells when compared with RGD, RGDS
+        and RGDSG
+      where: Section 3
+    no_formula: plateau of a sigmoidal fit (Fig. 6B) whose equation is not printed; a curve fit is outside closed-form algebra
+    inputs:
+      n_c: {not_stated: true, kind: per sample}
+  F6_similar.saturated_number:
+    item: F6_similar
+    measure: measure:saturated_attached_cells_per_array_spot
+    formula: not stated
+    anchor:
+      quote: RGDSP showed at least a one-fold increase in the saturated number of attached cells when compared with RGD, RGDS
+        and RGDSG
+      where: Section 3
+    no_formula: plateau of a sigmoidal fit (Fig. 6B) whose equation is not printed; a curve fit is outside closed-form algebra
+    inputs:
+      n_c: {not_stated: true, kind: per sample}
+  F3_linearity.r2:
+    item: F3_linearity
+    formula: not stated
+    anchor: not stated
+    no_formula: coefficient of determination of a linear fit over the concentration series; the fit and its points (Fig. 3B)
+      are neither printed as numbers nor read, and R2 from a regression needs the points
+    inputs:
+      points: {not_stated: true, kind: per sample}
+    output: F3_linearity.values.r2
+  F5_r2.r2:
+    item: F5_r2
+    formula: not stated
+    anchor: not stated
+    no_formula: coefficient of determination of a sigmoidal fit whose equation is not printed; needs the fitted points (Fig.
+      5B), not read
+    inputs:
+      points: {not_stated: true, kind: per sample}
+  F6_r2.r2:
+    item: F6_r2
+    formula: not stated
+    anchor: not stated
+    no_formula: coefficient of determination of a sigmoidal fit whose equation is not printed; needs the fitted points (Fig.
+      6B), not read
+    inputs:
+      points: {not_stated: true, kind: per sample}
+bounds:
+- {item: F3_linearity, value: F3_linearity.values.r2, formula: fraction_bounds}
+- {item: F5_r2, value: F5_r2.values.r2_rgdsp0, formula: fraction_bounds}
+- {item: F5_r2, value: F5_r2.values.r2_g2rgdsp, formula: fraction_bounds}
+- {item: F5_r2, value: F5_r2.values.r2_g4rgdsp, formula: fraction_bounds}
+- {item: F5_r2, value: F5_r2.values.r2_g6rgdsp, formula: fraction_bounds}
+- {item: F5_r2, value: F5_r2.values.r2_g4rdgsp, formula: fraction_bounds}
+- {item: F6_r2, value: F6_r2.values.r2_g4rgd, formula: fraction_bounds}
+- {item: F6_r2, value: F6_r2.values.r2_g4rgds, formula: fraction_bounds}
+- {item: F6_r2, value: F6_r2.values.r2_g4rgdsg, formula: fraction_bounds}
+- {item: F6_r2, value: F6_r2.values.r2_g4rgdsp, formula: fraction_bounds}
+- {item: F6_r2, value: F6_r2.values.r2_g4rdgsp, formula: fraction_bounds}

@@ -1,0 +1,207 @@
+record: 2020_Rupert
+formula_library_version: 74
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F3F_slope.slope_ratio:
+    item: F3F_slope
+    group: runs
+    formula: r = s/s1
+    anchor:
+      quote: a 1.7-fold increase in the slope of the linear regression fit to the data compared to the linear regression fit to a one-to-one scaling
+      where: Results, Thresholding of day 0 phase contrast images
+    library: {formula: ratio_def, vars: {r: r, a: s, b: s1}}
+    inputs:
+      s: {not_stated: true, kind: constant, note: slope of the regression of cardiomyocyte density on purity; not printed}
+      s1: {not_stated: true, kind: constant, note: slope of the one-to-one line; how it was fixed (through which point) is not stated}
+    output: F3F_slope.values.slope_ratio
+  F4C_OCR.live_norm:
+    item: F4C_OCR
+    formula: not stated
+    anchor:
+      quote: values were normalized using a LIVE/DEAD stain
+      where: Fig 4 legend
+    library: {formula: ratio_def, vars: {r: q, a: o, b: c}}
+    inputs:
+      o: {not_stated: true, kind: per sample, note: raw Seahorse OCR per well}
+      c: {not_stated: true, kind: per sample, note: LIVE/DEAD-stain normaliser (live cell count or signal); its form is not stated}
+    note: the normalisation is named but neither its divisor nor its unit is printed; no output value is printed
+  F4C_OCR.fold:
+    item: F4C_OCR
+    formula: f = OL/OC
+    anchor:
+      quote: OCR increased by 1.5-fold in lactate-purified hiPSC-cardiomyocytes compared to unpurified control
+      where: Results, p. 8
+    library: {formula: ratio_def, vars: {r: f, a: OL, b: OC}}
+    inputs:
+      OL: {not_stated: true, kind: constant, note: 'mean OCR of the lactate group (bars only, no readings)'}
+      OC: {not_stated: true, kind: constant, note: 'mean OCR of the control group (bars only, no readings)'}
+    output: F4C_OCR.values.fold_text
+    alternatives:
+    - label: mean of per-pair ratios
+      note: the text calls the control 'paired' for OCR/ECAR; a fold could be a mean of pairwise ratios rather than a ratio of means
+  F4D_OCR_per_purity.norm_control:
+    item: F4D_OCR_per_purity
+    group: control
+    formula: y = O/p
+    anchor:
+      quote: we normalized OCR by cardiac purity
+      where: Results, p. 8
+    library: {formula: ratio_def, vars: {r: y, a: O, b: p}}
+    inputs:
+      O: {item: F4C_OCR, kind: per sample}
+      p: {value: F4B_purity_control.values.ctrl_legend, kind: constant, note: 'one purity per group (51% cTnT+), from the Fig 4 legend'}
+    note: no normalised value is printed (only P = 0.46); with a constant purity per group the normalised fold is 1.5 x 51/82
+  F4D_OCR_per_purity.norm_lactate:
+    item: F4D_OCR_per_purity
+    group: lactate
+    formula: y = O/p
+    anchor:
+      quote: we normalized OCR by cardiac purity
+      where: Results, p. 8
+    library: {formula: ratio_def, vars: {r: y, a: O, b: p}}
+    inputs:
+      O: {item: F4C_OCR, kind: per sample}
+      p: {value: F4B_purity_lactate.values.lp_legend, kind: constant, note: 'one purity per group (82% cTnT+), from the Fig 4 legend'}
+    note: no normalised value is printed (only P = 0.46)
+  F4E_OCR_ECAR.ratio_control:
+    item: F4E_OCR_ECAR
+    group: control
+    formula: q = O/E
+    anchor:
+      quote: The ratio OCR/ECAR of Control (unpurified, 51% cTnT+) and Lactate
+      where: Fig 4 legend
+    library: {formula: ratio_def, vars: {r: q, a: O, b: E}}
+    inputs:
+      O: {item: F4C_OCR, kind: per sample}
+      E: {not_stated: true, kind: per sample, note: ECAR is measured but not recorded as an item (no values printed)}
+    aggregation: not stated
+  F4E_OCR_ECAR.ratio_lactate:
+    item: F4E_OCR_ECAR
+    group: lactate
+    formula: q = O/E
+    anchor:
+      quote: The ratio OCR/ECAR of Control (unpurified, 51% cTnT+) and Lactate
+      where: Fig 4 legend
+    library: {formula: ratio_def, vars: {r: q, a: O, b: E}}
+    inputs:
+      O: {item: F4C_OCR, kind: per sample}
+      E: {not_stated: true, kind: per sample, note: ECAR is measured but not recorded as an item (no values printed)}
+    aggregation: not stated
+  F4E_OCR_ECAR.fold:
+    item: F4E_OCR_ECAR
+    formula: f = qL/qC
+    anchor:
+      quote: The ratio of OCR over ECAR increased by 1.8-fold in lactate-purified hiPSC-cardiomyocytes compared to the paired, unpurified control
+      where: Results, p. 8
+    library: {formula: ratio_def, vars: {r: f, a: qL, b: qC}}
+    inputs:
+      qL: {derived: F4E_OCR_ECAR.ratio_lactate, kind: constant, note: group mean of OCR/ECAR}
+      qC: {derived: F4E_OCR_ECAR.ratio_control, kind: constant, note: group mean of OCR/ECAR}
+    output: F4E_OCR_ECAR.values.fold_text
+    alternatives:
+    - label: mean of per-pair ratios
+      note: the control is called 'paired'; the fold could be a mean of per-pair ratios rather than a ratio of group means
+  F5B_CSA.csa:
+    item: F5B_CSA
+    formula: A = pi*r*W**2/4
+    anchor:
+      quote: cross-sectional area (CSA) shape was assumed to be elliptical with H = 0.5W for normalization
+      where: Methods, Mechanics testing
+    library: {formula: ellipse_area_axis_ratio, vars: {A: A, w: W, r: r}}
+    inputs:
+      W: {not_stated: true, kind: per sample, note: '"Tissue diameter was measured at relaxed length (L0)"; no width values are printed'}
+      r:
+        printed: '0.5'
+        unit: dimensionless
+        anchor: {quote: elliptical with H = 0.5W, where: 'Methods, Mechanics testing'}
+        kind: constant
+    note: the paper names an ellipse with H = 0.5W, not the area formula; pi*W*H/4 with W and H as full axes is the textbook ellipse area
+    alternatives:
+    - label: W and H as semi-axes
+      formula: A = pi*r*W**2
+  F5B_CSA.compaction:
+    item: F5B_CSA
+    formula: c = A/A0
+    anchor:
+      quote: which all compacted to approximately one third of initial tissue CSA
+      where: Results, Engineered tissues form and function
+    library: {formula: ratio_def, vars: {r: c, a: A, b: A0}}
+    inputs:
+      A: {derived: F5B_CSA.csa, kind: per sample}
+      A0: {not_stated: true, kind: constant, note: 'initial tissue CSA (casting mould) is not printed; ECT formation is by reference [15]'}
+    output: F5B_CSA.values.compaction
+    aggregation: not stated
+  F5_force_per_CM.force_per_cm:
+    item: F5_force_per_CM
+    formula: f = F/N
+    anchor:
+      quote: The force generated per cardiomyocyte during a maximum twitch contraction
+      where: Results, Engineered tissues form and function
+    library: {formula: ratio_def, vars: {r: f, a: F, b: N}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: maximum twitch force of the tissue; not printed}
+      N: {not_stated: true, kind: not stated, note: number of cardiomyocytes per tissue; how it was counted is not stated}
+    alternatives:
+    - label: N = seeded cells x cTnT+ fraction
+      formula: f = F/(Nt*p)
+      note: Nt = 1x10^6 cells per tissue (Methods) and p = 38% (Ctrl) or 82% (LP); this reading is LivingLit's, not the paper's
+    aggregation: not stated
+  F5C_stress.stress:
+    item: F5C_stress
+    formula: s = F/A
+    anchor:
+      quote: Maximum twitch contraction stress (contractile force normalized by CSA)
+      where: Results, Engineered tissues form and function
+    library: {formula: stress_def, vars: {sigma: s, F: F, A: A}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: maximum twitch force over the length steps; not printed}
+      A: {derived: F5B_CSA.csa, kind: per sample}
+    aggregation: not stated
+  F5F_stress_1Hz.stress:
+    item: F5F_stress_1Hz
+    formula: s = F/A
+    anchor:
+      quote: CSA shape was assumed to be elliptical with H = 0.5W for normalization
+      where: Methods, Mechanics testing
+    library: {formula: stress_def, vars: {sigma: s, F: F, A: A}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: twitch force at 130% L0 and 1 Hz; not printed}
+      A: {derived: F5B_CSA.csa, kind: per sample, note: 'the same tissues as Fig 5B (Ctrl_1Hz are the Ctrl tissues, LP_1Hz the LP tissues)'}
+    aggregation: not stated
+  F5F_stress_4Hz.stress:
+    item: F5F_stress_4Hz
+    formula: s = F/A
+    anchor:
+      quote: CSA shape was assumed to be elliptical with H = 0.5W for normalization
+      where: Methods, Mechanics testing
+    library: {formula: stress_def, vars: {sigma: s, F: F, A: A}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: twitch force at 130% L0 and 4 Hz; not printed}
+      A: {derived: F5B_CSA.csa, kind: per sample, note: the same tissues as Fig 5B}
+    aggregation: not stated
+assumptions:
+  F5B_CSA.csa:
+    model: ellipse_area_axis_ratio
+    assumptions:
+      elliptical cross-section:
+        reported: {statement: cross-sectional area (CSA) shape was assumed to be elliptical}
+      uniform cross-section along the length:
+        reported: not stated
+      width and thickness are the full axes of the ellipse:
+        reported: {width: Tissue diameter was measured at relaxed length (L0)}
+bounds:
+- {item: F2_peak, value: F2_peak.values.peak_lo, formula: fraction_bounds}
+- {item: F2_peak, value: F2_peak.values.peak_hi, formula: fraction_bounds}
+- {item: F3E_in_purity, value: F3E_in_purity.values.pur_lo, formula: fraction_bounds}
+- {item: F3E_in_purity, value: F3E_in_purity.values.pur_hi, formula: fraction_bounds}
+- {item: F4B_purity_control, value: F4B_purity_control.values.ctrl_legend, formula: fraction_bounds}
+- {item: F4B_purity_control, value: F4B_purity_control.values.ctrl_text, formula: fraction_bounds}
+- {item: F4B_purity_lactate, value: F4B_purity_lactate.values.lp_legend, formula: fraction_bounds}
+- {item: F4B_purity_lactate, value: F4B_purity_lactate.values.lp_text, formula: fraction_bounds}
+- {item: F5A_purity_ctrl, value: F5A_purity_ctrl.values.ctrl_text, formula: fraction_bounds}
+- {item: F5A_purity_ctrl, value: F5A_purity_ctrl.values.ctrl_legend, formula: fraction_bounds}
+- {item: F5A_purity_lp, value: F5A_purity_lp.values.lp_text, formula: fraction_bounds}
+- {item: F5A_purity_lp, value: F5A_purity_lp.values.lp_legend, formula: fraction_bounds}
+proposals: []

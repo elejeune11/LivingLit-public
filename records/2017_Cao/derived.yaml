@@ -1,0 +1,290 @@
+record: 2017_Cao
+formula_library_version: 105
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---------------------------------------------------------------- Fig. 3: single-cell RFP extraction yield
+  F3_yield.yield_d3:
+    item: F3_yield
+    group: d3
+    measure: extraction yield
+    formula: y = me/mc
+    anchor:
+      quote: These values correspond to an extraction yield of 7% and 8% of the total cellular RFP at the third and
+        fourth sampling points
+      where: Results, Real-Time, Longitudinal Sampling
+    library: {formula: ratio_def, vars: {r: y, a: me, b: mc}}
+    inputs:
+      me: {value: F3_extracted_mass.values.ext_d3, kind: per sample}
+      mc: {value: F3_cell_mass.values.mass_d3, kind: per sample}
+    output: F3_yield.values.yield_d3
+  F3_yield.yield_d4:
+    item: F3_yield
+    group: d4
+    measure: extraction yield
+    formula: y = me/mc
+    anchor:
+      quote: These values correspond to an extraction yield of 7% and 8% of the total cellular RFP at the third and
+        fourth sampling points
+      where: Results, Real-Time, Longitudinal Sampling
+    library: {formula: ratio_def, vars: {r: y, a: me, b: mc}}
+    inputs:
+      me: {value: F3_extracted_mass.values.ext_d4, kind: per sample}
+      mc: {value: F3_cell_mass.values.mass_d4, kind: per sample}
+    output: F3_yield.values.yield_d4
+  # ---------------------------------------------------------------- Fig. 4: GFP lost from 24 cells
+  F4_gfp_lost.lost:
+    item: F4_gfp_lost
+    measure: GFP lost from cells
+    formula: L = n*(m0 - m1)
+    anchor:
+      quote: The GFP extracted from these 24 cells was 680 fg from the change in fluorescence intensity
+      where: Results, Spatial Distribution
+    library: {formula: total_change_from_means, vars: {L: L, n: n, m0: m0, m1: m1}}
+    inputs:
+      n: {value: F4_spots.values.spotted, kind: constant}
+      m0: {value: F4_gfp_cell.values.gfp_before, part: mean, kind: per sample}
+      m1: {value: F4_gfp_cell.values.gfp_after, part: mean, kind: per sample}
+    output: F4_gfp_lost.values.lost
+    note: The text gives the means per cell (0.50 and 0.47 pg) and the total for 24 cells; the total is read as 24 times
+      the drop in the mean ('from the change in fluorescence intensity'). The paper may have summed per-cell drops,
+      which gives the same total for the same 24 cells.
+  F4_gfp_lost.lost_pct:
+    item: F4_gfp_lost
+    measure: GFP lost from cells
+    formula: p = L/(n*m0)
+    anchor:
+      quote: The GFP extracted from these 24 cells was 680 fg from the change in fluorescence intensity, or 6% of the
+        initial cell concentration.
+      where: Results, Spatial Distribution
+    library: {formula: ratio_to_product, vars: {q: p, m: L, t: n, x: m0}}
+    inputs:
+      L: {value: F4_gfp_lost.values.lost, kind: per sample}
+      n: {value: F4_spots.values.spotted, kind: constant}
+      m0: {value: F4_gfp_cell.values.gfp_before, part: mean, kind: per sample}
+    output: F4_gfp_lost.values.lost_pct
+    alternatives:
+    - label: drop in the mean per cell over the mean before
+      formula: p = (m0 - m1)/m0
+      note: relative_decrease on the two printed means; gives 6.0 % against the 5.7 % of the total route.
+  F4_gfp_buffer.collection_eff:
+    item: F4_gfp_buffer
+    group: after
+    measure: GFP in extraction buffer
+    formula: c = B/L
+    anchor:
+      quote: The calibrated amount of GFP measured in the extraction buffer during this same experiment was 230 fg, or
+        ∼30% of the total amount lost
+      where: Results, Spatial Distribution
+    library: {formula: ratio_def, vars: {r: c, a: B, b: L}}
+    inputs:
+      B: {value: F4_gfp_buffer.values.buffer, kind: per sample}
+      L: {value: F4_gfp_lost.values.lost, kind: per sample}
+    output: F4_gfp_buffer.values.collection_eff
+  # ---------------------------------------------------------------- calibrated masses (curve not printed)
+  F3_cell_mass.mass_d3:
+    item: F3_cell_mass
+    group: d3
+    measure: RFP mass in the cell
+    formula: not stated
+    anchor:
+      quote: the total mass of GFP/RFP in the cell is the product of the concentration of the protein and the measured
+        area and assumed height of the cell
+      where: Methods, GFP and RFP Concentration and Intensity Calibration
+    no_formula: Mass = calibrated concentration × measured cell area × an assumed 2 μm height; the concentration comes
+      from a linear calibration curve (Fig. S4, not in the folder) and neither the curve, the cell's intensity nor its
+      area is printed, so no step can be rebuilt.
+    output: F3_cell_mass.values.mass_d3
+  F3_cell_mass.mass_d4:
+    item: F3_cell_mass
+    group: d4
+    measure: RFP mass in the cell
+    formula: not stated
+    anchor:
+      quote: the total mass of GFP/RFP in the cell is the product of the concentration of the protein and the measured
+        area and assumed height of the cell
+      where: Methods, GFP and RFP Concentration and Intensity Calibration
+    no_formula: As for d3; calibration curve (Fig. S4), intensity and area not printed.
+    output: F3_cell_mass.values.mass_d4
+  F3_extracted_mass.ext_d3:
+    item: F3_extracted_mass
+    group: d3
+    measure: extracted RFP mass
+    formula: not stated
+    anchor:
+      quote: Fluorophore quantities then were calculated by accounting for the volume of the channel or cell and the
+        integrated fluorescence intensity per unit area.
+      where: Results, Real-Time, Longitudinal Sampling
+    no_formula: Mass from the ITP focus-zone intensity through a calibration curve (Fig. S4, not in the folder) and the
+      channel volume; neither is printed.
+    output: F3_extracted_mass.values.ext_d3
+  F3_extracted_mass.ext_d4:
+    item: F3_extracted_mass
+    group: d4
+    measure: extracted RFP mass
+    formula: not stated
+    anchor:
+      quote: Fluorophore quantities then were calculated by accounting for the volume of the channel or cell and the
+        integrated fluorescence intensity per unit area.
+      where: Results, Real-Time, Longitudinal Sampling
+    no_formula: As for d3; calibration curve and channel volume not printed.
+    output: F3_extracted_mass.values.ext_d4
+  F4_gfp_cell.gfp_before:
+    item: F4_gfp_cell
+    group: before
+    measure: GFP in a cell
+    formula: not stated
+    anchor:
+      quote: as calculated from a calibrated volumetric GFP intensity curve (Fig. S4)
+      where: Results, Spatial Distribution
+    no_formula: Per-cell GFP mass from a calibration curve (Fig. S4, not in the folder), the cell area and an assumed 2 μm
+      height; no per-cell intensities or curve parameters are printed.
+    output: F4_gfp_cell.values.gfp_before
+  F4_gfp_cell.gfp_after:
+    item: F4_gfp_cell
+    group: after
+    measure: GFP in a cell
+    formula: not stated
+    anchor:
+      quote: as calculated from a calibrated volumetric GFP intensity curve (Fig. S4)
+      where: Results, Spatial Distribution
+    no_formula: As for before sampling; curve and per-cell intensities not printed.
+    output: F4_gfp_cell.values.gfp_after
+  F4_gfp_buffer.buffer:
+    item: F4_gfp_buffer
+    group: after
+    measure: GFP in extraction buffer
+    formula: not stated
+    anchor:
+      quote: The calibrated amount of GFP measured in the extraction buffer
+      where: Results, Spatial Distribution
+    no_formula: Calibrated amount from the buffer's fluorescence through a curve (Fig. S4, not in the folder); not
+      printed.
+    output: F4_gfp_buffer.values.buffer
+  # ---------------------------------------------------------------- Fig. 5: fold change of HSP27 (no values read)
+  F5A_d3_d1.fold:
+    item: F5A_d3_d1
+    measure: HSP27 concentration
+    formula: r = a/b
+    anchor:
+      quote: HSP27 level increased to about five times higher than on days 1 and 2
+      where: Results, Longitudinal Sampling of Proteins
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {item: F5A_hsp27, kind: per sample, note: 'group hs_d3; no values printed or read for Fig. 5A'}
+      b: {item: F5A_hsp27, kind: per sample, note: group hs_d1}
+    output: F5A_d3_d1.values.fold
+    aggregation: not stated
+  F5A_d3_d2.fold:
+    item: F5A_d3_d2
+    measure: HSP27 concentration
+    formula: r = a/b
+    anchor:
+      quote: HSP27 level increased to about five times higher than on days 1 and 2
+      where: Results, Longitudinal Sampling of Proteins
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {item: F5A_hsp27, kind: per sample, note: group hs_d3}
+      b: {item: F5A_hsp27, kind: per sample, note: group hs_d2}
+    output: F5A_d3_d2.values.fold
+    aggregation: not stated
+  # ---------------------------------------------------------------- Fig. 2: normalised to the highest value per run
+  F2B_gfp_extracted.normalised:
+    item: F2B_gfp_extracted
+    measure: extracted GFP
+    formula: y = x/xmax
+    anchor:
+      quote: The measurements were normalized to the highest value in each run
+      where: Results, Real-Time, Longitudinal Sampling
+    library: {formula: ratio_def, vars: {r: y, a: x, b: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: 'raw extracted intensity per run and time point; not printed'}
+      xmax: {not_stated: true, kind: per sample, note: 'highest value of each run (one per run); not printed'}
+    note: No output value; Fig. 2B is not read (no readings). Recorded so the normalisation is on the completeness list.
+  F2B_gfp_cell.normalised:
+    item: F2B_gfp_cell
+    measure: GFP in cell
+    formula: y = x/xmax
+    anchor:
+      quote: The measurements were normalized to the highest value in each run
+      where: Results, Real-Time, Longitudinal Sampling
+    library: {formula: ratio_def, vars: {r: y, a: x, b: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      xmax: {not_stated: true, kind: per sample}
+    note: No output value; Fig. 2B is not read.
+  F2C_rfp_extracted.normalised:
+    item: F2C_rfp_extracted
+    measure: extracted RFP
+    formula: y = x/xmax
+    anchor:
+      quote: The measurements were normalized to the highest value in each run
+      where: Results, Real-Time, Longitudinal Sampling
+    library: {formula: ratio_def, vars: {r: y, a: x, b: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      xmax: {not_stated: true, kind: per sample}
+    note: The sentence is printed for Fig. 2B; that Fig. 2C ('Normalized RFP fluorescence intensity') used the same
+      normalisation is an assumption. No output value.
+  F2C_rfp_cell.normalised:
+    item: F2C_rfp_cell
+    measure: RFP in cell
+    formula: y = x/xmax
+    anchor:
+      quote: The measurements were normalized to the highest value in each run
+      where: Results, Real-Time, Longitudinal Sampling
+    library: {formula: ratio_def, vars: {r: y, a: x, b: xmax}}
+    inputs:
+      x: {not_stated: true, kind: per sample}
+      xmax: {not_stated: true, kind: per sample}
+    note: As for F2C_rfp_extracted. No output value.
+  # ---------------------------------------------------------------- Fig. 6C: correlation
+  F6C_correlation.r:
+    item: F6C_correlation
+    measure: correlation of ΔCt between living cell extraction and cell lysis
+    formula: not stated
+    anchor: not stated
+    no_formula: A correlation coefficient of per-gene ΔCt (Pearson not named); no correlation entry in the library and
+      no per-gene ΔCt values printed or read. The text prints R = 0.89 and the legend R2 = 0.89.
+    output: F6C_correlation.values.r_text
+assumptions: {}
+bounds:
+- {item: F3_yield, value: F3_yield.values.yield_d3, formula: fraction_bounds}
+- {item: F3_yield, value: F3_yield.values.yield_d4, formula: fraction_bounds}
+- {item: F4_gfp_lost, value: F4_gfp_lost.values.lost_pct, formula: fraction_bounds}
+- {item: F4_gfp_buffer, value: F4_gfp_buffer.values.collection_eff, formula: fraction_bounds}
+- {item: F2D_viability, value: F2D_viability.values.viab_legend, formula: fraction_bounds}
+- {item: F2D_viability, value: F2D_viability.values.viab_text, formula: fraction_bounds}
+- {item: TXT1_viability, value: TXT1_viability.values.viab, formula: fraction_bounds}
+- {item: F6_viability, value: F6_viability.values.viab, formula: fraction_bounds}
+proposals:
+- formula: total_change_from_means
+  kind: derived
+  statement: For the same n samples measured before and after, the total change summed over the samples is n times the
+    drop in the mean, L = n*(m0 - m1).
+  equations:
+  - L = n*(m0 - m1)
+  variables:
+    L: D
+    n: count
+    m0: D
+    m1: D
+    S0: D
+    S1: D
+  assumes:
+  - L = S0 - S1
+  uses:
+  - formula: mean_def
+    subs: {m: m0, S: S0, n: n}
+  - formula: mean_def
+    subs: {m: m1, S: S1, n: n}
+  does_not_apply: before and after means over different samples or different n; a drop in medians; a change reported
+    per sample rather than summed
+  tests:
+  - given: {n: 24.0, m0: 0.5, m1: 0.47}
+    expect: {L: 0.72}
+  - given: {n: 4.0, m0: 3.0, m1: 1.0}
+    expect: {L: 8.0}
+  - given: {n: 4.0, m0: 3.0, m1: 1.0}
+    does_not_apply: 'the drop in the mean alone (per sample): 2.0, not 8.0'

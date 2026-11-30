@@ -1,0 +1,390 @@
+record: 2021_Jabbour
+vocabulary_version: 226
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---------------------------------------------------------------- synonyms on existing terms
+  - add_synonym:
+      id: mechanical_load:auxotonic
+      text: auxotonic load
+      anchor: "using flexible silicone posts to provide auxotonic load"
+  - add_synonym:
+      id: cm_medium:eht_medium
+      text: EHT media
+      anchor: "EHTs were fed daily with EHT media"
+  - add_synonym:
+      id: measure:vessel_count_density
+      text: capillary density
+      anchor: "Capillary density increased from 0 before implantation to 123.9 ± 34.3/mm2 at week 1"
+
+  # ---------------------------------------------------------------- context terms
+  - adopt_own:
+      field: treatment
+      id: treatment:pro_survival_cocktail
+      label: pro-survival cocktail
+      definition: >-
+        A mixture of pro-survival factors given to cardiomyocytes or a graft before implantation to improve its survival,
+        its components named by the source (here ZVAD, Bcl-XL BH4, ciclosporin, IGF-1 and pinacidil).
+      lookup: >-
+        livinglit lookup chebi "pro-survival cocktail": no result; a mixture of a peptide, a protein and small molecules,
+        not one ChEBI entity
+      scope: >-
+        A named multi-component pro-survival mixture given as one treatment; a single compound or growth factor given
+        alone (IGF-1, ciclosporin, necrostatin-1) is its own term, and the heat exposure given with it is heat shock.
+      synonyms:
+        - text: prosurvival cocktail
+          anchor: "Grafts (both sham and cellular patch) were treated with a prosurvival cocktail and heat shock regimen"
+  - adopt_own:
+      field: treatment
+      id: treatment:heat_shock
+      label: heat shock
+      definition: >-
+        Exposure of cells or a tissue to a raised temperature for a set time (temperature and duration as qualifiers),
+        given as a preconditioning step.
+      lookup: >-
+        livinglit lookup chebi "heat shock": only CHEBI:228801 heat shock factor 1 inhibitor (a compound, not the
+        exposure); a physical exposure has no ChEBI entity
+      scope: >-
+        A raised-temperature exposure of the cells or graft; not a compound, not cryopreservation, simulated ischaemia
+        or another physical exposure, and not the measurement temperature (temperature field).
+  - add_term:
+      field: dissociation_reagent
+      id: dissociation_reagent:bts
+      label: N-benzyl-p-toluene sulfonamide
+      parent: null
+      definition: >-
+        BTS, a myosin II inhibitor added to a dissociation medium to stop cardiomyocytes contracting while they are
+        dissociated.
+      scope: >-
+        A contraction blocker included in the dissociation medium; the enzyme that dissociates the cells is collagenase,
+        trypsin, TrypLE, Accutase or another reagent of its own.
+      synonyms:
+        - text: BTS
+          anchor: "BTS 30µM (4-Methyl-N-"
+  - add_term:
+      field: platform
+      id: platform:cell_free_patch
+      label: cell-free patch
+      parent: platform:cell_free_control
+      definition: >-
+        A patch of the construct's matrix made without cells, implanted or handled like the cell-laden patch as its sham
+        control.
+      scope: >-
+        A cell-free construct in patch form used as a sham graft; a blank well or vessel without cells is the
+        cell-free control itself.
+  - add_term:
+      field: species
+      id: species:macaque
+      label: macaque
+      parent: species:primate
+      definition: A monkey of the genus Macaca, named by the source as macaque without the species.
+      scope: >-
+        Macaques named only by genus; a primate named only by its order stays primate, and human has its own term.
+      xref: [NCBITaxon:9539]
+
+  # ---------------------------------------------------------------- measures
+  - add_term:
+      field: measure
+      id: measure:body_weight
+      label: body weight
+      parent: null
+      dimension: mass
+      definition: Body weight of the animals of a species or animal model.
+      scope: >-
+        Whole-body weight of animals; the body weight of tissue donors of a cohort is donor weight, and organ weights
+        are heart weight or a ventricle weight ratio.
+  - add_term:
+      field: measure
+      id: measure:heart_weight
+      label: heart weight
+      parent: null
+      dimension: mass
+      definition: Weight of the whole heart of an animal or donor.
+      scope: >-
+        Absolute whole-heart weight; not the left ventricular weight to body weight ratio, not the mass of a graft and
+        not body weight.
+  - add_term:
+      field: measure
+      id: measure:systolic_pressure_site_not_stated
+      label: systolic pressure, site not stated
+      parent: null
+      dimension: pressure
+      definition: Peak systolic pressure of the circulation or heart, reported without saying whether it is arterial or
+        ventricular.
+      scope: >-
+        Use only when the source does not say where the pressure was taken; a catheter pressure in the left ventricle
+        is left ventricular systolic pressure, and end-systolic or developed pressures have their own terms.
+      synonyms:
+        - text: systolic pressure
+          anchor: "the rabbit has a more similar heart rate, systolic pressure, and contractility to humans"
+  - add_term:
+      field: measure
+      id: measure:la_diameter
+      label: left atrial diameter
+      parent: null
+      dimension: length
+      definition: Internal diameter of the left atrium, measured by imaging in vivo.
+      scope: >-
+        A left atrial dimension (length); not a left atrial volume (left atrial end-systolic volume) and not a left
+        ventricular dimension.
+  - add_term:
+      field: measure
+      id: measure:inter_observer_correlation
+      label: inter-observer correlation
+      parent: null
+      dimension: dimensionless
+      definition: >-
+        Correlation between the values two observers obtain for one stated measure (qualifier measured) on the same
+        samples, as a check of reliability.
+      scope: >-
+        One measure read by two observers; two different measures over the same samples are a correlation between two
+        measures, and two staining intensities are a correlation between staining intensities.
+      qualifiers:
+        measured: {dimension: text}
+  - add_term:
+      field: measure
+      id: measure:arrhythmia_inducibility_score
+      label: arrhythmia inducibility score
+      parent: null
+      dimension: dimensionless
+      definition: >-
+        An ordinal score of how readily a heart develops ventricular arrhythmia under a programmed electrical
+        stimulation protocol, graded by the stimulus needed to induce it.
+      scope: >-
+        A graded susceptibility score per heart; the count or fraction of hearts with an arrhythmia outcome is
+        arrhythmia incidence, and one event in a recording is an arrhythmic event.
+  - add_term:
+      field: measure
+      id: measure:ventricular_ectopic_burden
+      label: ventricular ectopic burden
+      parent: null
+      dimension: dimensionless
+      definition: Share of recorded beats that are ventricular ectopic beats, over a stated recording period.
+      scope: >-
+        The share of beats that are ectopic in one animal's recording; how many animals show an arrhythmia outcome is
+        arrhythmia incidence, and a graded susceptibility to induced arrhythmia is the arrhythmia inducibility score.
+  - add_term:
+      field: measure
+      id: measure:alignment_curve_half_maximum
+      label: value at half maximum of an alignment curve
+      parent: measure:orientation_distribution
+      dimension: dimensionless
+      definition: >-
+        A single value read at half maximum of a curve of cell counts against angle to a reference axis, summarising
+        how tightly the angles cluster (arbitrary units as printed).
+      scope: >-
+        One value read from the angle curve at half its maximum; the whole curve or histogram is the orientation
+        distribution itself.
+  - add_term:
+      field: measure
+      id: measure:angle_variance
+      label: variance of angles about the mean angle
+      parent: measure:angle_dispersion
+      dimension: angle_squared
+      definition: >-
+        Variance of the angles of a stated structure (qualifier structure) about their mean angle within one sample.
+      scope: >-
+        The variance (square of the spread) of angles; the standard deviation of angles is angle dispersion itself.
+
+  # ---------------------------------------------------------------- standing keys
+  - standing_key:
+      measure: measure:body_weight
+      value: {must_match: [species, disease_model, treatment, genotype], may_vary: [cell_line]}
+      direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+  - standing_key:
+      measure: measure:heart_weight
+      value: {must_match: [species, disease_model, treatment, genotype], may_vary: [cell_line]}
+      direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+  - standing_key:
+      measure: measure:systolic_pressure_site_not_stated
+      value: {must_match: [species, disease_model, treatment, genotype], may_vary: [cell_line]}
+      direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+  - standing_key:
+      measure: measure:la_diameter
+      value: {must_match: [species, disease_model, treatment, genotype, time_point], may_vary: [cell_line]}
+      direction: {must_match: [contrast, species], may_vary: [cell_line, time_point]}
+  - standing_key:
+      measure: measure:inter_observer_correlation
+      value: {must_match: [measure.measured, species, disease_model, treatment, genotype], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.measured], may_vary: [cell_line, time_point]}
+  - standing_key:
+      measure: measure:arrhythmia_inducibility_score
+      value: {must_match: [species, preparation, pacing, method, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, pacing], may_vary: [cell_line, time_point]}
+  - standing_key:
+      measure: measure:ventricular_ectopic_burden
+      value: {must_match: [species, preparation, pacing, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, pacing], may_vary: [cell_line, time_point]}
+  - standing_key:
+      measure: measure:alignment_curve_half_maximum
+      value: {must_match: [platform@1, preparation, method, measure.structure, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.structure], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:angle_variance
+      value: {must_match: [platform@1, preparation, measure.structure, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.structure], may_vary: [cell_line, day_of_measurement]}
+
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: purity_method
+    stated: histology or FACS analysis
+    terms: [purity_method:immunostaining, purity_method:flow_cytometry]
+    qualifiers: {marker: troponin T}
+    note: >-
+      the Supplemental Methods say purity is the percentage of troponin T positive cells "by histology or FACS
+      analysis": both methods were used, so the value is the set, not alternatives from two sources; histology of
+      troponin T positive cells is taken as immunostaining
+  - field: cm_medium
+    stated: EHT media in DMEM
+    terms: [cm_medium:eht_medium, cm_medium:dmem]
+    note: EHT medium whose base the Supplemental Methods give as DMEM
+  - field: supplements
+    stated: horse serum + insulin + aprotinin + penicllin/streptomycin
+    terms: [supplements:horse_serum, CHEBI:145810, CHEBI:749537, CHEBI:201577]
+    note: >-
+      'penicllin/streptomycin' is the source's misspelling of penicillin/streptomycin (Pen-Strep, CHEBI:201577); no
+      synonym is added for a misspelling
+  - field: dissociation_reagent
+    stated: Collagenase II + BTS
+    terms: [dissociation_reagent:collagenase, dissociation_reagent:bts]
+    qualifiers: {type: II}
+  - field: preparation
+    stated: explanted heart
+    terms: [preparation:intact_tissue]
+    note: >-
+      optical mapping of the explanted rabbit heart with its graft; the Supplemental Methods add blebbistatin "to the
+      perfusate", so the heart was perfused, which explanted host heart (not perfused) excludes, and the paper does not
+      name a Langendorff set-up for this protocol; mapped to the broader intact tissue
+  - field: pacing
+    stated: programmed electrical stimulation
+    terms: [pacing:electrical_pacing]
+    qualifiers: {protocol: programmed electrical stimulation}
+  - field: time_point
+    stated: Pre Lig
+    flag:
+      kind: not a context
+      note: >-
+        an axis label ("before ligation"), not a number with a unit or a declared state of time_point; if it is the
+        pre-intervention baseline the declared state is 'baseline', otherwise the time is not stated
+  - field: time_point
+    stated: Post Lig
+    flag:
+      kind: not a context
+      note: >-
+        an axis label ("after ligation"), not a number with a unit or a declared state; the paper does not print when
+        after ligation the echo was taken
+  - field: time_point
+    stated: Follow up
+    flag:
+      kind: placeholder
+      note: >-
+        stands for an unstated follow-up time (hearts were explanted at 1, 2 or 4 weeks); write the time if a source
+        prints it, otherwise 'not stated'
+
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: time to peak
+    terms: [measure:calcium_transient_rise_time]
+    note: time to peak of the GCaMP6f calcium transient (Fig. 1E), not of contraction
+  - field: measure
+    stated: 50% calcium transient decay
+    terms: [measure:calcium_transient_decay_time]
+    qualifiers: {level: "50%"}
+  - field: measure
+    stated: 75% calcium transient decay
+    terms: [measure:calcium_transient_decay_time]
+    qualifiers: {level: "75%"}
+  - field: measure
+    stated: average curve of alignment
+    terms: [measure:orientation_distribution]
+    qualifiers: {structure: troponin T-positive cardiomyocytes, reference_axis: main force axis}
+  - field: measure
+    stated: value at half maximum of the alignment curve
+    terms: [measure:alignment_curve_half_maximum]
+    qualifiers: {structure: troponin T-positive cardiomyocytes, reference_axis: main force axis}
+  - field: measure
+    stated: percentage of troponin T positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: troponin T}
+  - field: measure
+    stated: proportion of fibroblasts in the EHT
+    terms: [measure:cell_type_fraction_by_number]
+    qualifiers: {cell_type: fibroblasts}
+  - field: measure
+    stated: '% of troponin T positive cells'
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: troponin T}
+    note: >-
+      graft retention: troponin T DAB-positive area over EHT area, normalised to day 0 (the values carry
+      expressed_as and normalised_to)
+  - field: measure
+    stated: distribution of troponin T positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: troponin T}
+    note: troponin T positive share in zones proximal and distal to the host heart; the zone is in the groups' other_conditions
+  - field: measure
+    stated: percentage of cells positive for both Troponin T and Ku80
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: Troponin T and Ku80}
+  - field: measure
+    stated: percentage of all Ku80 positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: Ku80}
+  - field: measure
+    stated: percentage of FSP1 positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: FSP1}
+  - field: measure
+    stated: percentage of ki67 positive cardiomyocytes
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: ki67, population: cardiomyocytes}
+  - field: measure
+    stated: variance of cell angle compared to mean angle of cells
+    terms: [measure:angle_variance]
+    qualifiers: {structure: troponin T-positive cells}
+  - field: measure
+    stated: CD45 and Iba1 positive cells per mm2
+    flag:
+      kind: several measures
+      note: >-
+        Supplemental Fig. S8 plots CD45 (panel B) and Iba1 (panel D) positive cells per mm2 as two panels: two markers,
+        two measures; write one item per marker (each would map to cells per tissue area with its cell type)
+  - field: measure
+    stated: anterior wall thickness
+    terms: [measure:lv_wall_thickness]
+    qualifiers: {region: anterior wall}
+  - field: measure
+    stated: infarct size (% LV)
+    terms: [measure:infarct_size]
+  - field: measure
+    stated: correlation of fractional area change between 2 blinded echocardiographers
+    terms: [measure:inter_observer_correlation]
+    qualifiers: {measured: fractional area change}
+  - field: measure
+    stated: spontaneous calcium transient rate of the graft
+    terms: [measure:calcium_transient_frequency]
+  - field: measure
+    stated: intrinsic rate of the host
+    terms: [measure:contraction_frequency]
+    qualifiers: {structure: host heart}
+  - field: measure
+    stated: hearts with spontaneous calcium transient activity in the graft
+    terms: [measure:calcium_transient_presence]
+  - field: measure
+    stated: electrical coupling between host and EHT
+    terms: [measure:graft_host_electrical_coupling]
+  - field: measure
+    stated: ventricular ectopic burden (%)
+    terms: [measure:ventricular_ectopic_burden]
+  - field: measure
+    stated: animals with unsustained ventricular tachycardia
+    terms: [measure:arrhythmia_incidence]
+    qualifiers: {outcome: unsustained ventricular tachycardia, counted: animals}
+  - field: measure
+    stated: animals with sustained ventricular tachycardia
+    terms: [measure:arrhythmia_incidence]
+    qualifiers: {outcome: sustained ventricular tachycardia, counted: animals}
+  - field: measure
+    stated: animals with clinically relevant sustained arrhythmias
+    terms: [measure:arrhythmia_incidence]
+    qualifiers: {outcome: clinically relevant sustained arrhythmias, counted: animals}

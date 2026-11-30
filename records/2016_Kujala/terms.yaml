@@ -1,0 +1,180 @@
+record: 2016_Kujala
+vocabulary_version: 196
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- adopted: treatment (ChEBI)
+- adopt:
+    field: treatment
+    id: CHEBI:9453
+    label: Terfenadine
+    lookup: "livinglit lookup chebi terfenadine: exact match CHEBI:9453 'Terfenadine'"
+- adopt:
+    field: treatment
+    id: CHEBI:5050
+    label: fexofenadine
+    lookup: "livinglit lookup chebi fexofenadine: exact match CHEBI:5050 'fexofenadine' (zwitterion and hydrochloride not chosen; the paper names the drug only)"
+# ---- synonyms: cell types (CL)
+- add_synonym:
+    id: CL:0000746
+    text: hESC-CMs
+    anchor: human embryonic stem cell-derived cardiomyocytes (hESC-CMs)47 and hiPSC-CMs
+- add_synonym:
+    id: CL:0000746
+    text: hESC-CM
+    anchor: in hESC-CM-based engineered cardiac patches
+# ---- synonyms: platform
+- add_synonym:
+    id: platform:microelectrode_array
+    text: MEA
+    anchor: the micromolded gelatin MEA platform can detect small
+- add_synonym:
+    id: platform:microelectrode_array
+    text: 6-well MEA
+    anchor: Drug response experiments were done on 6-well MEAs (60-6wellMEA200/30iR-Ti-rcr)
+# ---- synonyms: purification
+- add_synonym:
+    id: purification:genetic_selection
+    text: puromycin
+    anchor: supplemented with 5 µg mL 1 puromycin
+- add_synonym:
+    id: purification:genetic_selection
+    text: genetically purified
+    anchor: obtained with genetically purified hiPSC-CMs
+# ---- substrate
+- add_synonym:
+    id: substrate:fibronectin
+    text: human fibronectin
+    anchor: MEAs were coated with 50 µg mL 1 human fibronectin
+- add_term:
+    field: substrate
+    id: substrate:polyimide
+    label: polyimide
+    parent: null
+    definition: A polyimide film or sheet, used as a spacer, mould part or base layer of a device.
+    scope: Polyimide as a material; not PDMS, polystyrene, polycarbonate, polyurethane or other polymers, and not a cast hydrogel such as gelatin.
+    synonyms:
+    - text: polyimide (PI) film
+      anchor: using polyimide (PI) film (Sigma) as spacers for micromolding
+# ---- measures
+- add_synonym:
+    id: measure:scaffold_thickness
+    text: gelatin thickness
+    anchor: evidence.T1_gelthick.anchor
+- add_synonym:
+    id: measure:electrical_activity_presence
+    text: field potential activity
+    anchor: cessation of cardiac field potential activity
+- add_term:
+    field: measure
+    id: measure:moulding_spacer_thickness
+    label: moulding spacer thickness
+    parent: null
+    dimension: length
+    definition: Thickness of a spacer film that sets the height of a material layer moulded or stamped between it and a surface.
+    scope: The spacer used to mould a layer; the moulded material layer itself is scaffold thickness, a printed device layer is printed layer thickness, and a cellular construct is tissue thickness.
+    synonyms:
+    - text: spacer thickness
+      anchor: evidence.T1_spacer.anchor
+- add_term:
+    field: measure
+    id: measure:hydrogel_swelling_height
+    label: hydrogel swelling in height
+    parent: null
+    dimension: dimensionless
+    definition: Change in the height of a moulded hydrogel layer on rehydration or swelling, relative to its height as moulded.
+    scope: Swelling as a change of layer height; liquid uptake by weight is swelling ratio, and the layer's thickness itself is scaffold thickness.
+- standing_key:
+    measure: measure:moulding_spacer_thickness
+    value: {must_match: [substrate], may_vary: [platform]}
+    direction: {must_match: [contrast], may_vary: [platform]}
+- standing_key:
+    measure: measure:hydrogel_swelling_height
+    value: {must_match: [substrate, measure.expressed_as, measurement_medium], may_vary: [platform]}
+    direction: {must_match: [contrast], may_vary: [platform]}
+mappings:
+# ---- context
+- field: platform
+  stated: COC
+  terms: [platform:culture_2d]
+  split:
+  - {words: COC, field: substrate}
+  note: >-
+    COC is cyclic olefin copolymer, the flat plastic the fibronectin or gelatin sits on ("human fibronectin (Corning)
+    coated cyclic olefin copolymer (COC ...)", "isotropic gelatin gel COC"); the platform part is a flat 2D surface,
+    the material belongs to substrate.
+- field: platform
+  stated: microfluidic MEA
+  terms: [platform:microelectrode_array, platform:chip_chamber_culture]
+  note: >-
+    A cell layer on gelatin on an MEA inside a perfused microfluidic culture chamber (Fig. 6); a combination of the two
+    existing terms.
+- field: platform
+  stated: engineered cardiac patches
+  terms: [platform:engineered_3d]
+  note: >-
+    Cited study (ref 51); the paper does not say how the patches were formed or held, so the broader term, not cast or
+    frame-anchored patch.
+- field: substrate
+  stated: isotropic gelatin
+  terms: [substrate:gelatin_hydrogel]
+  split:
+  - {words: isotropic, field: platform}
+  note: >-
+    The material is the crosslinked gelatin gel; "isotropic" (unpatterned, against micromolded) is the surface format,
+    which belongs to platform (unpatterned 2D culture vs grooved surface).
+- field: day_of_measurement
+  stated: day five
+  flag:
+    kind: not a context
+    note: >-
+      "all six ... delaminated by day five in culture": day five is the outcome of TXT1_delam (the time by which tissues
+      had delaminated), not the day a measurement was made; if a context is meant, write it as "day 5" (code does not
+      parse "day five").
+# ---- measures
+- field: measure
+  stated: gelatin swelling
+  terms: [measure:hydrogel_swelling_height]
+  qualifiers: {expressed_as: '% change'}
+- field: measure
+  stated: groove width
+  terms: [measure:topography_feature_width]
+  qualifiers: {feature: groove}
+- field: measure
+  stated: ridge width
+  terms: [measure:topography_feature_width]
+  qualifiers: {feature: ridge}
+- field: measure
+  stated: ridge height
+  terms: [measure:topography_depth]
+  qualifiers: {feature: ridge}
+  note: ridge height of the micromolded gelatin is the depth of its surface relief.
+- field: measure
+  stated: tissue delamination
+  terms: [measure:culture_detachment]
+  note: whether tissues on fibronectin-coated MEAs came off the surface during culture.
+- field: measure
+  stated: culture duration
+  terms: [measure:longest_culture_duration]
+  note: '"we could culture human engineered tissues on micromolded gelatin gels for two weeks"'
+- field: measure
+  stated: cell adhesion
+  terms: [measure:monolayer_attachment]
+  note: qualitative, from time-lapse over 2.5 days after seeding ("adhered in similar fashion").
+- field: measure
+  stated: tissue orientation
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers: {structure: cells, reference_axis: micromolded grooves and ridges}
+  note: judged from phase-contrast time lapse, no index computed.
+- field: measure
+  stated: orientational order parameter
+  terms: [measure:sarcomere_order_parameter]
+  note: OOP computed from sarcomeric α-actinin images, so it is the sarcomere order parameter.
+- field: measure
+  stated: rate-corrected field potential duration
+  terms: [measure:field_potential_duration]
+  qualifiers: {correction: Fridericia}
+  note: >-
+    cFPD = FPD/PPI^(1/3). Fig. 5A plots ΔcFPD as % from baseline while Fig. 6F prints absolute ms, so expressed_as and
+    normalised_to are left to the values.

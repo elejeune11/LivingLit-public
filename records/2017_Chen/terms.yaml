@@ -1,0 +1,144 @@
+record: 2017_Chen
+vocabulary_version: 179
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---------------------------------------------------------------- platform: acoustic patterning of a cell-laden gel
+  - add_term:
+      field: platform
+      id: platform:acoustically_patterned_hydrogel
+      label: acoustically patterned cell-laden hydrogel
+      parent: platform:engineered_3d
+      definition: A cell-laden hydrogel in which the cells were driven into a predefined pattern by acoustic waves (such as Faraday waves) before the gel set.
+      scope: Use when cells in a gel were arranged by acoustic waves; the same gel with cells left randomly distributed is cell-laden hydrogel layer with randomly distributed cells, and tissues held between pillars, wires, anchors or a frame, free-floating slabs and other engineered formats have their own terms.
+      qualifiers:
+        region: {dimension: text}
+        pattern: {dimension: text}
+  - add_term:
+      field: platform
+      id: platform:random_cell_hydrogel_layer
+      label: cell-laden hydrogel layer with randomly distributed cells
+      parent: platform:engineered_3d
+      definition: A layer of cell-laden hydrogel cast in a chamber with the cells left randomly distributed, named as the unpatterned control of a patterned hydrogel.
+      scope: Use for the unpatterned control of a patterned cell-laden gel; gels whose cells were arranged by acoustic waves are acoustically patterned cell-laden hydrogel, and free-floating slabs (hydrogel macrotissue), surface-bound microislands and tissues held between pillars, wires, anchors or a frame have their own terms.
+  # ---------------------------------------------------------------- measure: immunostaining signal divided by a cell count
+  - add_term:
+      field: measure
+      id: measure:staining_signal_per_cell
+      label: immunostaining signal per cell
+      definition: Image-quantified immunostaining signal for a stated protein (qualifier protein), divided by the number of cells counted in the same image (normalised_to).
+      scope: A staining signal divided by a cell count; a stained area divided by a reference area is stained area ratio, a mean intensity in a region is protein fluorescence intensity, and the fraction of cells positive for a marker is marker-positive cells.
+      dimension: dimensionless
+      qualifiers:
+        protein: {dimension: text}
+  - standing_key:
+      measure: measure:staining_signal_per_cell
+      value:
+        must_match: [platform@1, preparation, measure.protein, measure.normalised_to, measure.expressed_as, treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, measure.protein]
+        may_vary: [cell_line, day_of_measurement]
+  # ---------------------------------------------------------------- cell_types synonym
+  - add_synonym:
+      id: CL:0000746
+      text: human iPSC-CMs
+      anchor: the maximum contractile stress of human iPSC-CMs at different stages of maturation
+
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: platform
+    stated: random pattern
+    terms: [platform:random_cell_hydrogel_layer]
+    note: "'randomly distributed cells in 3D fibrin gels (random pattern)': fibrin prepolymer with cells cast in a 20 × 20 × 1.5 mm container onto a coverslip, no Faraday waves. No synonym added: 'random pattern' is too generic to match other papers."
+  - field: platform
+    stated: ordered pattern
+    terms: [platform:acoustically_patterned_hydrogel]
+    qualifiers: {pattern: circle-square hybrid pattern}
+    note: "Faraday-wave patterning ('We chose the circle-square hybrid pattern excited at 127 Hz and 110 mV'); band/gap stay in the record's region qualifier. No synonym added: 'ordered pattern' would mis-match micropatterned formats."
+  - field: preparation
+    stated: encapsulated in 3D fibrin gels
+    terms: [preparation:intact_tissue]
+    split: [{words: "3D fibrin gels", field: substrate}]
+    note: "Live constructs imaged in place (motion analysis, optical counts, AlamarBlue). The gel material belongs to substrate, which already says fibrin (agrees, so a split request, not a flag)."
+  - field: measurement_medium
+    stated: CDM3
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: CDM3}
+    note: "AlamarBlue read in the renewed culture medium ('the medium (CDM3) was renewed and AlamarBlue reagent was added')."
+  - field: substrate
+    stated: fibronectin, laminin, and collagen IV
+    flag: {kind: several conditions, note: "Other-study group [47]: single CMs on each of three 2D substrates ('cultured on 2D fibronectin, laminin, and collagen IV substrates'), pooled into one range; a set would claim all three together. Write one group per substrate or leave the substrate as the cited record's."}
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: cell packing density
+    terms: [measure:cells_per_tissue_area]
+    note: "Cells counted per focal plane in cells/mm2. The item also carries the paper's own volumetric conversion (cells/ml), and F2M_native only cells/ml; those values are cells per tissue volume (see ambiguity log). Cell type left out: the count covers all cells in focus, the Discussion calls it 'CM density'."
+  - field: measure
+    stated: total cell packing density
+    terms: [measure:cells_per_tissue_area]
+    qualifiers: {cell_type: all cells (DAPI-stained nuclei)}
+  - field: measure
+    stated: CM packing density
+    terms: [measure:cells_per_tissue_area]
+    qualifiers: {cell_type: CMs (α-actinin+ DAPI-stained cells)}
+  - field: measure
+    stated: "CM purity (α-actinin+ cells as % of cells)"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: α-actinin}
+  - field: measure
+    stated: α-actinin signal
+    terms: [measure:staining_signal_per_cell]
+    qualifiers: {protein: α-actinin, normalised_to: CM number, expressed_as: normalised}
+  - field: measure
+    stated: CX43 signal
+    terms: [measure:staining_signal_per_cell]
+    qualifiers: {protein: CX43, normalised_to: CM number, expressed_as: normalised}
+  - field: measure
+    stated: vimentin+ α-actinin− signal
+    terms: [measure:staining_signal_per_cell]
+    qualifiers: {protein: vimentin (α-actinin−), normalised_to: cell number, expressed_as: normalised}
+  - field: measure
+    stated: SM-MHC signal
+    terms: [measure:staining_signal_per_cell]
+    qualifiers: {protein: SM-MHC, normalised_to: total cell number, expressed_as: normalised}
+  - field: measure
+    stated: "α-actinin signal elongation (X:Y ratio)"
+    terms: [measure:cell_aspect_ratio]
+    qualifiers: {cell_type: CMs (α-actinin signal)}
+    note: "X:Y extent of each CM's α-actinin signal, a length-over-width ratio (not the 0-to-1 elongation ratio)."
+  - field: measure
+    stated: "NeuN+, nanog+ or CD31+ cells"
+    flag: {kind: several measures, note: "Three markers (NeuN, nanog, CD31) in one item; each is marker-positive cells with its own marker. Write one item per marker."}
+  - field: measure
+    stated: AFP-expressing cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: AFP}
+  - field: measure
+    stated: AlamarBlue reduction
+    terms: [measure:metabolic_activity]
+    note: "Per cent of AlamarBlue (resazurin) reduced, acellular gels subtracted; no synonym added because the printed wording carries ® or ™ between the words."
+  - field: measure
+    stated: number of stacking cell layers
+    terms: [measure:tissue_thickness_cell_layers]
+  - field: measure
+    stated: thickness of the cell-encapsulated layer
+    terms: [measure:marker_positive_layer_thickness]
+    note: "~300 µm of cell-containing layer within a thicker (>1 mm) fibrin construct, from confocal Z-stacks of immunostained constructs; not the whole construct (tissue thickness). Marker not stated for this reconstruction."
+  - field: measure
+    stated: maximum contractile stress
+    terms: [measure:traction_stress]
+    qualifiers: {statistic: maximum}
+    note: "'tangential stress (an index of contractile force)' from cell displacement and the gel's stiffness and depth, by the image velocimetry of [46]; this is a traction stress, not a force per tissue cross-section. No synonym: 'max contractile stress' already names twitch stress. Also used for the wu2015 group, whose method is the same [46]."
+  - field: measure
+    stated: maximum contraction rate
+    terms: [measure:max_traction_stress_rise_rate]
+    note: "Plotted in Pa/s, from the same tangential stress traces; 'contraction rate' is a beat-rate synonym elsewhere, so no synonym."
+  - field: measure
+    stated: maximum relaxation rate
+    terms: [measure:max_traction_stress_decay_rate]
+    note: "Plotted as negative Pa/s from the same stress traces."
+  - field: measure
+    stated: contraction synchrony
+    terms: [measure:beating_synchrony]
+    note: "Judged from stress signals at 3 spots per group and SI movies; qualitative."

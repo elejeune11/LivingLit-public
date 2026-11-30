@@ -1,0 +1,80 @@
+# Written by code from changes.yaml (version 61); never edited.
+formula: pooled_sd_two_groups
+kind: derived
+statement: The sample SD of two groups pooled into one, from each group's n, mean and SD, is sqrt(((n1-1)*s1^2 + (n2-1)*s2^2
+  + n1*n2*(m1-m2)^2/(n1+n2))/(n1+n2-1)).
+equations:
+- sd = sqrt(((n1 - 1)*s1^2 + (n2 - 1)*s2^2 + n1*n2*(m1 - m2)^2/(n1 + n2))/(n1 + n2 - 1))
+variables:
+  sd: D
+  s1: D
+  s2: D
+  m: D
+  m1: D
+  m2: D
+  n: count
+  n1: count
+  n2: count
+  S: D
+  S1: D
+  S2: D
+  Q: D**2
+  Q1: D**2
+  Q2: D**2
+assumes:
+- S = S1 + S2
+- Q = Q1 + Q2
+- n = n1 + n2
+uses:
+- formula: mean_def
+  subs:
+    m: m
+    S: S
+    n: n
+- formula: mean_def
+  subs:
+    m: m1
+    S: S1
+    n: n1
+- formula: mean_def
+  subs:
+    m: m2
+    S: S2
+    n: n2
+- formula: sd_def
+  subs:
+    sd: sd
+    Q: Q
+    m: m
+    n: n
+- formula: sd_def
+  subs:
+    sd: s1
+    Q: Q1
+    m: m1
+    n: n1
+- formula: sd_def
+  subs:
+    sd: s2
+    Q: Q2
+    m: m2
+    n: n2
+does_not_apply: the pooled within-group SD of a t test (no between-group term), or groups that share samples
+tests:
+- given:
+    n1: 2.0
+    m1: 2.0
+    s1: 1.41421356
+    n2: 2.0
+    m2: 6.0
+    s2: 1.41421356
+  expect:
+    sd: 2.5819889
+- given:
+    n1: 2.0
+    m1: 2.0
+    s1: 1.41421356
+    n2: 2.0
+    m2: 6.0
+    s2: 1.41421356
+  does_not_apply: pooled within-group SD sqrt((2 + 2)/2) = 1.414, not 2.582

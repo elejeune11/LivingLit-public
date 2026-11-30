@@ -1,0 +1,205 @@
+record: 2017_Crombie
+formula_library_version: 94
+derived:
+  # ---- Fig. 2a, b: FXN mRNA by the comparative CT method -------------------------------------------
+  F2A_FA6.fxn_rq: &fxn_a
+    item: F2A_FA6
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor: &ct_anchor
+      quote: The relative quantitation was achieved by applying the comparative CT method (ΔΔCT) whereby the mRNA levels
+        were normalized against the level of GAPDH or ACTB
+      where: Methods
+    library: &ct_lib
+      formula: fold_change_from_ct
+      vars: {r: r, ct: ct, cr: cr, c0t: c0t, c0r: c0r}
+    inputs: &ct_inputs
+      ct: {not_stated: true, kind: per sample, note: target Ct in the sample}
+      cr: {not_stated: true, kind: per sample, note: 'reference-gene Ct in the sample (ACTB per the Fig. 2 legend; GAPDH
+          or ACTB per Methods)'}
+      c0t: {not_stated: true, kind: not stated, note: target Ct in the calibrator}
+      c0r: {not_stated: true, kind: not stated, note: reference-gene Ct in the calibrator}
+    alternatives: &ct_alts
+    - {label: 'reference gene ACTB (Fig. 2 legend: "normalized to ACTB")'}
+    - {label: 'reference gene GAPDH (Methods: "normalized against the level of GAPDH or ACTB")'}
+    aggregation: not stated
+    note: 'FXN relative expression; calibrator undifferentiated H9 (Methods: "the control group was used as the calibrator";
+      legend: "relative to undifferentiated cells"). No bar values are recorded, so nothing is rebuilt.'
+  F2A_FA8.fxn_rq:
+    <<: *fxn_a
+    item: F2A_FA8
+  F2A_FA9.fxn_rq:
+    <<: *fxn_a
+    item: F2A_FA9
+  F2B_FA6.fxn_rq: &fxn_b
+    item: F2B_FA6
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor: *ct_anchor
+    library: *ct_lib
+    inputs: *ct_inputs
+    alternatives:
+    - {label: 'reference gene ACTB (Fig. 2 legend: "normalized to ACTB")'}
+    - {label: 'reference gene GAPDH (Methods: "normalized against the level of GAPDH or ACTB")'}
+    - {label: 'calibrator undifferentiated cells (Fig. 2 legend: "relative to undifferentiated cells (A, B, D)")'}
+    - {label: 'calibrator H9-derived control cardiomyocytes (Methods: "the control group was used as the calibrator")'}
+    aggregation: not stated
+    note: FXN relative expression in cardiomyocytes; the legend and Methods name different calibrators. No bar values are
+      recorded, so nothing is rebuilt.
+  F2B_FA8.fxn_rq:
+    <<: *fxn_b
+    item: F2B_FA8
+  F2B_FA9.fxn_rq:
+    <<: *fxn_b
+    item: F2B_FA9
+  # ---- Fig. 2c: FXN protein normalised to control cardiomyocytes ----------------------------------
+  F2C_FA6.fxn_protein_norm: &prot
+    item: F2C_FA6
+    formula: r = a/b
+    anchor: {quote: normalized to the control line cardiomyocyte (C), where: Fig. 2 legend}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: FXN dipstick signal of the FRDA cardiomyocytes}
+      b: {not_stated: true, kind: not stated, note: 'FXN dipstick signal of the control line cardiomyocytes (one mean or
+          per experiment: not stated)'}
+    aggregation: not stated
+    note: no bar values are recorded, so nothing is rebuilt.
+  F2C_FA8.fxn_protein_norm:
+    <<: *prot
+    item: F2C_FA8
+  F2C_FA9.fxn_protein_norm:
+    <<: *prot
+    item: F2C_FA9
+  # ---- Fig. 2d: MYL2 against MYL7, paired ---------------------------------------------------------
+  F2D_myl2_vs_myl7.myl2_rq: &myl
+    item: F2D_myl2_vs_myl7
+    formula: r = 2^(-((ct - cr) - (c0t - c0r)))
+    anchor: *ct_anchor
+    library: *ct_lib
+    inputs: *ct_inputs
+    alternatives: *ct_alts
+    aggregation: not stated
+    note: MYL2 relative expression, "relative to undifferentiated cells" (Fig. 2 legend).
+  F2D_myl2_vs_myl7.myl7_rq:
+    <<: *myl
+    note: MYL7 relative expression, "relative to undifferentiated cells" (Fig. 2 legend).
+  F2D_myl2_vs_myl7.paired_difference:
+    item: F2D_myl2_vs_myl7
+    formula: d = x - x0
+    anchor: {quote: 'showing significantly higher expression of MYL2 than MYL7 across all cell lines (p<0.05, paired t-test)',
+      where: Fig. 2 legend}
+    library: {formula: difference_from_reference, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {derived: F2D_myl2_vs_myl7.myl2_rq, kind: per sample}
+      x0: {derived: F2D_myl2_vs_myl7.myl7_rq, kind: per sample}
+    alternatives:
+    - {label: paired on the ratio MYL2/MYL7, formula: q = x/x0}
+    note: the paired t-test compares MYL2 and MYL7 in the same samples; which paired quantity (difference or ratio of
+      relative expressions) is not stated.
+  # ---- Fig. 3b: Bazett-corrected FPD ----------------------------------------------------------------
+  F3b_cfpd.bazett:
+    item: F3b_cfpd
+    formula: cFPD = FPD/sqrt(RR)
+    anchor: {quote: 'FPD measurements were normalized (corrected FPD, cFPD) with the Bazett’s correction formula: cFPD =
+        FPD/√(RR interval)', where: Methods}
+    library: {formula: bazett_rate_correction, vars: {dc: cFPD, d: FPD, RR: RR}}
+    inputs:
+      FPD: {not_stated: true, kind: per sample, note: 'FPD: initial deflection of the field potential to the maximal local
+          T wave'}
+      RR: {not_stated: true, kind: per sample, note: RR interval; its unit (s or ms) is not stated}
+    alternatives:
+    - label: 'then expressed as % of baseline (Methods: "Data were expressed as percentage change from baseline with
+        baseline set to 100%")'
+      formula: p = 100*cFPD/cFPD0
+    aggregation: not stated
+    note: Fig. 3B bars carry no recorded values; whether the % of baseline step applies to the basal cFPD panel is not
+      stated.
+  # ---- Fig. 3c, d: RMSSD ----------------------------------------------------------------------------
+  F3C_FA6_vs_control.rmssd: &rmssd
+    item: F3C_FA6_vs_control
+    formula: RMSSD = sqrt(Q/n)
+    anchor: {quote: Root of the mean of the sum of the square of the difference in the RR interval (RMSSD) was also assessed.,
+      where: Methods}
+    library: {formula: root_mean_square, vars: {S: RMSSD, Q: Q, n: n}}
+    inputs:
+      Q: {not_stated: true, kind: per sample, note: sum of the squared differences between successive RR intervals of one
+          recording}
+      n: {not_stated: true, kind: per sample, note: number of successive differences in one recording (recording length
+          not stated)}
+    aggregation: mean of per-sample
+    note: RMSSD per recording, plotted as mean ± SEM of samples (n=3 per line); no bar values recorded.
+  F3C_FRDA_vs_control.rmssd:
+    <<: *rmssd
+    item: F3C_FRDA_vs_control
+  F3C_FRDAnif_vs_FRDA.rmssd:
+    <<: *rmssd
+    item: F3C_FRDAnif_vs_FRDA
+  F3D_FA8_vs_control.rmssd:
+    <<: *rmssd
+    item: F3D_FA8_vs_control
+  F3D_FA9_vs_control.rmssd:
+    <<: *rmssd
+    item: F3D_FA9_vs_control
+  F3D_FRDA_vs_control.rmssd:
+    <<: *rmssd
+    item: F3D_FRDA_vs_control
+  F3D_FRDAnif_vs_FRDA.rmssd:
+    <<: *rmssd
+    item: F3D_FRDAnif_vs_FRDA
+  # ---- Fig. 3h: Ca2+ transient amplitude --------------------------------------------------------------
+  F3H_FA6.amplitude: &amp
+    item: F3H_FA6
+    formula: amp = sys - dia
+    anchor: {quote: 'The following Ca2+ parameters were measured: diastolic Ca2+, systolic Ca2+, amplitude of the Ca2+',
+      where: Methods}
+    library: {formula: difference_from_reference, vars: {d: amp, x: sys, x0: dia}}
+    inputs:
+      sys: {item: F3G_FA6, kind: per sample}
+      dia: {item: F3F_FA6, kind: per sample}
+    aggregation: mean of per-sample
+    note: '"amplitude of the Ca2+ transient" read as the named operation systolic minus diastolic Ca2+; the Fura-2 340/380
+      ratio (or calibration) behind all three is not stated. No bar values recorded.'
+  F3H_FA8.amplitude:
+    <<: *amp
+    item: F3H_FA8
+    inputs:
+      sys: {item: F3G_FA8, kind: per sample}
+      dia: {item: F3F_FA8, kind: per sample}
+  F3H_FA9.amplitude:
+    <<: *amp
+    item: F3H_FA9
+    inputs:
+      sys: {item: F3G_FA9, kind: per sample}
+      dia: {item: F3F_FA9, kind: per sample}
+  F3H_FRDA.amplitude:
+    <<: *amp
+    item: F3H_FRDA
+    inputs:
+      sys: {item: F3G_FRDA, kind: per sample}
+      dia: {item: F3F_FRDA, kind: per sample}
+  # ---- Fig. 3a: beating rate ------------------------------------------------------------------------
+  F3a_rate_range.beat_rate:
+    item: F3a_rate_range
+    formula: not stated
+    anchor: not stated
+    no_formula: the paper does not state how the beating rate was computed (an output of MC Rack software, analysed beside
+      the RR interval)
+    alternatives:
+    - {label: rate from the RR interval (frequency_def), formula: f = 60/RR}
+    - {label: beats counted over the recording (event_rate_from_count), formula: f = N/T}
+assumptions:
+  F2A_FA6.fxn_rq: &ddct_asm
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F2A_FA8.fxn_rq: *ddct_asm
+  F2A_FA9.fxn_rq: *ddct_asm
+  F2B_FA6.fxn_rq: *ddct_asm
+  F2B_FA8.fxn_rq: *ddct_asm
+  F2B_FA9.fxn_rq: *ddct_asm
+  F2D_myl2_vs_myl7.myl2_rq: *ddct_asm
+  F2D_myl2_vs_myl7.myl7_rq: *ddct_asm
+bounds:
+- {item: TXT1_ef, value: TXT1_ef.values.ef_FA6, formula: fraction_bounds}
+- {item: TXT1_ef, value: TXT1_ef.values.ef_FA8, formula: fraction_bounds}
+- {item: TXT1_ef, value: TXT1_ef.values.ef_FA9, formula: fraction_bounds}
+proposals: []

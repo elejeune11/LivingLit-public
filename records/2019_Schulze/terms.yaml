@@ -1,0 +1,253 @@
+record: 2019_Schulze
+vocabulary_version: 133
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---------------------------------------------------------------- context
+  - adopt_own:
+      field: cell_line
+      id: cell_line:schulze2019_inhouse_control_ipsc
+      label: in-house hiPSC control line of the Schulze 2019 study (unnamed)
+      definition: The unnamed hiPSC control line of the Ulmer lab (UKE Hamburg) that the Schulze 2019 study calls its
+        in-house hiPSC control cell line, also used transduced with Venus.
+      scope: Use only for this study's unnamed in-house control line; not any named or other unnamed line, including
+        other in-house lines of Hamburg studies (UKEi1, ERC018, the Mannhardt 2016 reference line).
+      lookup: Searched Cellosaurus for "in-house hiPSC control" and "UKE"; the source gives no line name, so there is
+        nothing to look up; not equated with other Hamburg in-house lines because the source does not name it.
+  - adopt:
+      field: cell_types
+      id: CL:1000409
+      label: myocyte of sinoatrial node
+      lookup: Searched CL for "sinoatrial", "pacemaker" and "nodal"; the mouse iSABs are sinoatrial-like myocytes made
+        from stem cells; CL has no induced or stem-cell-derived sinoatrial cell, so the sinoatrial node myocyte class.
+  - add_term:
+      field: platform
+      id: platform:tissue_with_embedded_aggregate
+      label: two-post tissue with an embedded cardiac aggregate
+      parent: platform:tissue_between_pillars
+      definition: A tissue cast between two pillars into which one preformed cardiomyocyte aggregate (such as an
+        embryoid body) is placed before the cell-hydrogel mix sets, so two cell populations form one construct.
+      scope: Use when a preformed aggregate is embedded in a two-pillar tissue of other cells; not a named commercial
+        pillar device (Heart-Dyno, milliPillar, µTUG, hCTS, printed pillar gauge) and not a homogeneous two-pillar tissue.
+      synonyms:
+        - {text: 2-component cardiac organoid model, anchor: To generate the 2-component cardiac organoid model, a single}
+  - add_synonym:
+      id: platform:embryoid_body
+      text: embryoid body (EB)
+      anchor: organoid model with a hiPSC-CM embryoid body (EB) as trigger
+  - add_synonym:
+      id: preparation:paraffin_section
+      text: paraffin cross sections
+      anchor: specifically labeling nuclei of human cells) on paraffin cross sections of cardiac organoid model
+  - add_qualifier:
+      id: measurement_medium:dmem
+      name: formulation
+      dimension: text
+  - add_term:
+      field: transgene
+      id: transgene:venus
+      label: Venus
+      parent: transgene:fluorescent_reporter
+      definition: The yellow fluorescent protein variant Venus, expressed as a reporter from an introduced vector.
+      scope: Use for the Venus yellow reporter; not GFP or RFP, not a fluorescent fusion to a cardiac protein, and
+        not a knock-in reporter at a cardiac locus.
+      synonyms:
+        - {text: Venus, anchor: evidence.TXT4_venus.anchor}
+  # ---------------------------------------------------------------- measures
+  - add_term:
+      field: measure
+      id: measure:irregular_beating_score
+      label: irregular beating score
+      parent: measure:beating_regularity
+      dimension: dimensionless
+      qualifiers: {scale: {dimension: text}}
+      definition: An ordinal score of how irregular a construct's spontaneous beating pattern is, on a stated scale
+        (qualifier scale) from regular beating to irregular bursts.
+      scope: A numeric score on a source's own rhythm scale; not a judged regular or irregular rhythm without a score
+        (regularity of beating), not beat rate and not arrhythmia incidence.
+      synonyms:
+        - {text: irregular beating score, anchor: evidence.TXT2_score.anchor}
+  - add_term:
+      field: measure
+      id: measure:embedded_pacemaker_capture
+      label: capture of a construct's beating by an embedded pacemaker
+      dimension: dimensionless
+      definition: Whether, or in what share of constructs, a construct's beating follows the rhythm of embedded
+        pacemaker cells (a biological pacemaker) instead of its own.
+      scope: Pacing by embedded cells; not following an electrical stimulus (pacing entrainment, maximum capture
+        rate), not the beat rate itself (contraction frequency) and not rhythm regularity.
+      synonyms:
+        - {text: success rate of pacemaking, anchor: evidence.F2D_success.anchor}
+  - add_term:
+      field: measure
+      id: measure:transduction_efficiency
+      label: transduction efficiency
+      parent: measure:marker_positive_cells
+      dimension: dimensionless
+      definition: Fraction of cells that carry an introduced viral vector, read by the vector's reporter or marker
+        (qualifier marker) after transduction.
+      scope: Delivery of an introduced vector; not the fraction of cells positive for an endogenous marker
+        (marker-positive cells) and not a marker intensity class.
+      synonyms:
+        - {text: transduction rate, anchor: evidence.TXT4_transduction.anchor}
+  - standing_key:
+      measure: measure:irregular_beating_score
+      value: {must_match: [platform@1, pacing, measure.scale, treatment, genotype, disease_model],
+              may_vary: [cell_line, day_of_measurement]}
+      direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:embedded_pacemaker_capture
+      value: {must_match: [platform@1, pacing, treatment, genotype, disease_model],
+              may_vary: [cell_line, day_of_measurement]}
+      direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:transduction_efficiency
+      value: {must_match: [transgene, measure.marker], may_vary: [cell_line, day_of_measurement]}
+      direction: {must_match: [contrast, transgene], may_vary: [cell_line, day_of_measurement]}
+
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: cell_line
+    stated: in-house hiPSC control cell line
+    terms: [cell_line:schulze2019_inhouse_control_ipsc]
+  - field: purity_method
+    stated: cardiac troponin (cTNT) FACS analysis
+    terms: [purity_method:flow_cytometry]
+    qualifiers: {marker: cardiac troponin T (cTNT)}
+  - field: platform
+    stated: cardiac organoid model
+    terms: [platform:tissue_with_embedded_aggregate]
+    note: The paper's name for a rat EHT cast between two PDMS posts with one hiPSC-CM EB embedded; "cardiac organoid
+      model" is not added as a synonym because other sources use it for other constructs.
+  - field: mechanical_load
+    stated: PDMS posts
+    terms: [mechanical_load:auxotonic]
+    qualifiers: {posts: PDMS}
+    note: Results 3.1 report "deflection of the anchoring PDMS posts" by the beating tissue, so the posts are
+      flexible and the load auxotonic.
+  - field: measurement_medium
+    stated: 1.8 mM calcium Tyrode's solution
+    terms: [measurement_medium:tyrode_solution]
+    split: [{words: 1.8 mM calcium, field: measurement_calcium_mM}]
+  - field: measurement_medium
+    stated: EHT medium
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: EHT medium}
+  - field: measurement_medium
+    stated: DMEM + high glucose
+    terms: [measurement_medium:dmem]
+    qualifiers: {formulation: high glucose}
+  - field: time_point
+    stated: T1
+    flag: {kind: placeholder, note: "T1 is the paper's label for a frame of the Fluo-4 image series (start of
+        contraction, defined in Results 3.3), not a time; it names a phase within one beat rather than a time within
+        the experiment. Re-read: state the time relative to T0 if printed, or move the phase to the measure."}
+  - field: time_point
+    stated: T3
+    flag: {kind: placeholder, note: "T3 is the paper's label for the last analysed frame of the Fluo-4 image series
+        (Fig. 3 legend), not a time; as for T1."}
+  - field: cell_types
+    stated: neonatal rat ventricular heart cells
+    terms: [CL:0002494]
+    no_ontology_term: cell of the cardiac ventricle (unpurified ventricular heart cells, myocytes and non-myocytes)
+    split: [{words: rat, field: species}, {words: neonatal, field: donor_age}]
+    note: Unpurified heart cells digested from neonatal rat ventricles, so the heart-cell class, not cardiac muscle cell.
+  - field: cell_types
+    stated: hiPSC-CM and rat cells
+    terms: [CL:0000746, CL:0002494]
+    split: [{words: rat, field: species}]
+    note: '"rat cells" are the unpurified neonatal rat ventricular heart cells of the same construct.'
+  - field: cell_types
+    stated: murine induced sinoatrial bodies (iSAB) embedded in rat EHT
+    terms: [CL:1000409, CL:0002494]
+    no_ontology_term: stem-cell-derived (induced) sinoatrial-like myocyte
+    split: [{words: murine, field: species}, {words: embedded in rat EHT, field: platform}]
+  - field: preparation
+    stated: RNA isolated
+    terms: [preparation:rna_extract]
+  - field: cm_medium
+    stated: RMPI medium
+    terms: [cm_medium:rpmi_1640]
+    note: Printed "RMPI", a misspelling of RPMI that the record labels as a suspected error; mapped without adding
+      the misspelling as a synonym.
+  - field: day_of_measurement
+    stated: d0
+    flag: {kind: not a context, note: "Printed d0 (day 0 of EHT culture, = day 17-22 of differentiation) does not
+        parse as a quantity (the digit follows a letter); re-read: write it as 'day 0'."}
+  - field: platform
+    stated: human non-failing left ventricle
+    terms: [platform:native_tissue]
+    qualifiers: {region: left ventricle}
+    split: [{words: non-failing, field: disease_model}, {words: human, field: species}]
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: MLC2V transcript concentration
+    terms: [measure:gene_expression]
+    qualifiers: {gene: MLC2V, normalised_to: GUSB}
+  - field: measure
+    stated: Cx45 transcript concentration
+    terms: [measure:gene_expression]
+    qualifiers: {gene: Cx45, normalised_to: GUSB}
+  - field: measure
+    stated: HCN4 transcript concentration
+    terms: [measure:gene_expression]
+    qualifiers: {gene: HCN4, normalised_to: GUSB}
+  - field: measure
+    stated: irregular beating score
+    terms: [measure:irregular_beating_score]
+    qualifiers: {scale: (1) regular beating to (5) irregular bursts}
+  - field: measure
+    stated: pacing of rat EHT
+    terms: [measure:embedded_pacemaker_capture]
+    note: Whether a mouse iSAB embedded in rat EHT paced it (Fig. S11).
+  - field: measure
+    stated: Fluo-4 signal intensity
+    terms: [measure:calcium_indicator_signal_not_stated]
+    qualifiers: {indicator: Fluo-4, normalised_to: baseline fluorescence (T0/B)}
+    note: Pixel intensity at a frame of the transient (T1 or T3), normalised to baseline; neither peak nor amplitude.
+  - field: measure
+    stated: delay of the calcium signal
+    terms: [measure:activation_delay]
+    note: Delay of the calcium rise between the EB and the rat tissue sites of one construct; no synonym, as the
+      wording could name a stimulus-to-calcium latency elsewhere.
+  - field: measure
+    stated: AP duration at 20% repolarization
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD20}
+  - field: measure
+    stated: AP duration at 50% repolarization
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD50}
+  - field: measure
+    stated: AP duration at 90% repolarization
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD90}
+  - field: measure
+    stated: Cx43 expression in area fraction
+    terms: [measure:tissue_area_fraction]
+    qualifiers: {component: Cx43-positive area}
+    note: Immunostained Cx43-positive share of a region of a paraffin cross section, in %.
+  - field: measure
+    stated: Cx45 expression in area fraction
+    terms: [measure:tissue_area_fraction]
+    qualifiers: {component: Cx45-positive area}
+  - field: measure
+    stated: transduction rate
+    terms: [measure:transduction_efficiency]
+    qualifiers: {marker: Venus}
+  - field: measure
+    stated: Venus-positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: Venus}
+  - field: measure
+    stated: cardiac troponin T positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: cardiac troponin T}
+  - field: measure
+    stated: RR'scatter
+    terms: [measure:beating_regularity]
+    note: The beating pattern scored from an RR' scatter (Poincaré) plot; the plot is the method, regularity the measure.
+  - field: measure
+    stated: force
+    terms: [measure:twitch_force]
+    note: Contractile force of EHT by video-optical recording, in mN (Fig. S10, S2).

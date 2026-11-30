@@ -1,0 +1,167 @@
+record: 2022_Peters
+vocabulary_version: 170
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- adopt:
+    field: cell_line
+    id: CVCL_RM79
+    label: UKKi032-C
+    lookup: "livinglit lookup cellosaurus 'NP0141-31B': exact synonym of UKKi032-C (CVCL_RM79); siblings NP0141-12C and NP0141-17A are UKKi032-A/-B"
+    synonyms:
+    - text: NP0141-31B
+      anchor: Human iPSC lines were kindly provided by Joseph Wu (SCVI-273) and Tomo Saric (NP0141-31B)
+- add_synonym:
+    id: CL:0002548
+    field: cell_types
+    text: iPSC-cFBs
+    anchor: iPSC-cFBs were differentiated from iPSCs as previously described.
+- add_synonym:
+    id: purification:metabolic_selection
+    text: RPMI 1640 with no glucose
+    anchor: the iPSC-CMs were purified in RPMI 1640 with no glucose
+- add_synonym:
+    id: preparation:lysate
+    text: Protein extraction
+    anchor: Protein extraction was mediated by RIPA lysis buffer
+- adopt_own:
+    field: treatment
+    id: treatment:fstl1
+    label: follistatin-like 1 (FSTL1)
+    definition: The secreted glycoprotein follistatin-like 1, added to the culture medium as a recombinant protein.
+    scope: The protein FSTL1 as an exposure, its glycosylation variant a qualifier; not another growth factor, a small molecule,
+      a nucleic acid or a viral vector.
+    lookup: "livinglit lookup chebi 'follistatin' and 'FSTL1': no entry; a protein ChEBI lacks"
+    synonyms:
+    - text: recombinant FSTL1
+      anchor: bacterially produced human recombinant FSTL1
+    qualifiers:
+      concentration:
+        dimension: concentration
+      glycosylation:
+        dimension: text
+- add_term:
+    field: preparation
+    id: preparation:purified_protein
+    label: purified protein
+    definition: A purified protein preparation, without cells, analysed itself (such as a recombinant protein run on a gel).
+    scope: A cell-free protein preparation measured itself; not a cell lysate or extract (lysate), not collected culture medium,
+      not isolated exosomes and not a cell-free material test specimen.
+- add_qualifier:
+    id: measure:protein_level
+    name: isoform
+    dimension: text
+mappings:
+- field: preparation
+  stated: recombinant FSTL1
+  terms: [preparation:purified_protein]
+  split:
+  - words: FSTL1
+    field: treatment
+  note: Fig. 1B blots the recombinant proteins themselves, without cells; the protein variant is the groups' treatment.
+- field: treatment
+  stated: glylow-FSTL1
+  terms: [treatment:fstl1]
+  qualifiers: {glycosylation: low-glycosylated (glylow)}
+- field: treatment
+  stated: glyhigh-FSTL1
+  terms: [treatment:fstl1]
+  qualifiers: {glycosylation: high-glycosylated (glyhigh)}
+- field: treatment
+  stated: sham-treated
+  terms: [treatment:medium_alone]
+  qualifiers: {control: sham-treated}
+  note: RNA-seq control of hypoxic iPSC-CMs given no FSTL1; the paper names no vehicle.
+- field: incubator_atmosphere
+  stated: hypoxia and reoxygenation
+  flag:
+    kind: several conditions
+    note: Two atmospheres in sequence (1% O2 hypoxia, then normoxia for 48 h); write the hypoxic atmosphere ('1% O2') with
+      its time_point, and the H/R regime as an exposure (treatment) or other_conditions.
+  split:
+  - words: hypoxia and reoxygenation
+    field: treatment
+- field: cell_types
+  stated: fcFBs
+  terms: ['CL:0002548']
+  qualifiers: {origin: 'fetal heart, primary'}
+  note: "Human fetal cardiac fibroblasts; CL has no fetal cardiac fibroblast (lookup cl 'fetal cardiac fibroblast': none); fetal is also donor_age."
+- field: cm_medium
+  stated: DMEM/10% fetal bovine serum/1% B27 plus insulin
+  terms: [cm_medium:dmem]
+  split:
+  - words: 10% fetal bovine serum
+    field: supplements
+  - words: 1% B27 plus insulin
+    field: supplements
+  note: Medium of the iPSC-cFB group (a fibroblast medium, recorded in cm_medium).
+- field: measure
+  stated: molecular weight
+  terms: [measure:protein_band_apparent_mass]
+  qualifiers: {protein: FSTL1}
+- field: measure
+  stated: FSTL1 molecular weight variants
+  terms: [measure:protein_band_apparent_mass]
+  qualifiers: {protein: FSTL1}
+- field: measure
+  stated: TUNEL+ iPSC-CMs
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: TUNEL, population: iPSC-CMs}
+- field: measure
+  stated: KI67 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: KI67, normalised_to: TBP}
+- field: measure
+  stated: CYCLIN D2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CYCLIN D2, normalised_to: TBP}
+- field: measure
+  stated: FSTL1 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: FSTL1, normalised_to: TBP}
+- field: measure
+  stated: KI67+ cardiomyocytes
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: KI67, population: cardiomyocytes}
+- field: measure
+  stated: Aurora B kinase+ cardiomyocytes
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: Aurora B kinase, population: cardiomyocytes}
+- field: measure
+  stated: pH3+ cardiomyocytes
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: pH3, population: cardiomyocytes}
+- field: measure
+  stated: EdU+ cardiomyocytes
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: EdU, population: cardiomyocytes}
+- field: measure
+  stated: GO biological processes enriched among up-regulated genes
+  terms: [measure:enrichment_p_value]
+  qualifiers: {gene_set: up-regulated genes, annotation: GO biological process}
+- field: measure
+  stated: GO biological processes enriched among down-regulated genes
+  terms: [measure:enrichment_p_value]
+  qualifiers: {gene_set: down-regulated genes, annotation: GO biological process}
+- field: measure
+  stated: normalized reads of cell cycle, DNA repair and antioxidant genes
+  terms: [measure:gene_set_expression]
+  qualifiers: {gene_set: 'cell cycle, DNA repair and antioxidant genes'}
+- field: measure
+  stated: vimentin and collagen 1 staining
+  flag:
+    kind: several measures
+    note: Staining of two proteins (vimentin, collagen 1) in one value; write one item per protein.
+- field: measure
+  stated: FSTL1 ~50 kDa protein expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: FSTL1, isoform: ~50 kDa}
+- field: measure
+  stated: FSTL1 ~37 kDa protein expression
+  terms: [measure:protein_level]
+  qualifiers: {protein: FSTL1, isoform: ~37 kDa}
+- field: measure
+  stated: secreted FSTL1
+  terms: [measure:secreted_protein_level]
+  qualifiers: {protein: FSTL1}

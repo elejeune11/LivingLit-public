@@ -1,0 +1,378 @@
+record: 2020_Jha
+vocabulary_version: 185
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---- synonyms (exact paper wording, matched by code next time)
+- add_synonym: {id: platform:culture_2d, text: 12-well plate, anchor: "the density of 2×105 cells/cm2 into 12-well plates coated with Matrigel"}
+- add_synonym: {id: platform:culture_2d, text: 96-well tissue culture plate, anchor: "HeLa cells were plated into 96-well tissue culture plates"}
+- add_synonym: {id: platform:culture_2d, text: plate, anchor: "plated onto a Matrigel-coated 96-well culture plate at a density of"}
+- add_synonym: {id: cell_line:imr90_ipsc, text: IMR90 hiPSCs, anchor: "GATA6-AS1 knockdown in IMR90 hiPSCs and examined cardiomyocyte differentiation"}
+- add_synonym: {id: CVCL_A8JS, text: NKX2-5-eGFP hESCs, anchor: "Control shRNA or GATA6-AS1 shRNA NKX2–5-eGFP hESCs were induced for"}
+- add_synonym: {id: CVCL_A5GC, text: SCVI273 hiPSCs, anchor: "The control shRNA or GATA6-AS1 shRNA SCVI273 hiPSCs were induced for"}
+- add_synonym: {id: CHEBI:91091, text: CHIR990021, anchor: "cardiomyocyte differentiation using small molecules CHIR990021 and IWR1"}
+- add_synonym: {id: CL:0002248, text: human pluripotent stem cells, anchor: "Human pluripotent stem cells (hPSCs) can give rise to spontaneously beating"}
+- add_synonym: {id: transgene:control_shrna, text: control shRNA, anchor: "expressing the GATA6-AS1 shRNA or a scrambled control shRNA"}
+- add_synonym: {id: preparation:rna_extract, text: pooled total RNA, anchor: "Total RNA Survey Panel consisting of pooled total RNA"}
+# ---- new terms
+- add_term:
+    field: preparation
+    id: preparation:nuclear_fraction
+    label: nuclear fraction
+    parent: preparation:lysate
+    definition: The nuclear compartment separated from lysed cells by subcellular fractionation, from which RNA or protein is then measured.
+    scope: Use for a fractionated nuclear compartment (any analyte); not nuclear protein extract when only protein is extracted for blotting, and not the cytoplasmic fraction.
+    synonyms: [{text: nuclear fraction, anchor: "were several folds higher in the cytoplasmic fraction than in the nuclear fraction"}]
+- add_term:
+    field: substrate
+    id: substrate:cultrex_rgf_bme
+    label: Cultrex Reduced Growth Factor Basement Membrane Extract
+    parent: substrate:hydrogel
+    definition: Cultrex growth-factor-reduced basement membrane extract, a commercial basement membrane matrix used to coat culture plates.
+    scope: Use for Cultrex basement membrane extract; not Matrigel or Geltrex (other basement membrane products) and not basement membrane proteins whose product is not named.
+    synonyms: [{text: Cultrex Reduced Growth Factor Basement Membrane Extract, anchor: "were seeded in 48-well Cultrex® Reduced Growth Factor Basement Membrane Extract"}]
+- add_term:
+    field: cm_medium
+    id: cm_medium:germ_layer_differentiation_base_medium
+    label: germ-layer differentiation base medium
+    definition: A kit base medium used to direct pluripotent stem cells toward one germ layer in a functional pluripotency test.
+    scope: Use for media that test differentiation into ectoderm, mesoderm or endoderm; not media for cardiomyocyte differentiation or maintenance (RPMI 1640, DMEM and the others).
+- add_term:
+    field: cm_medium
+    id: cm_medium:ectoderm_differentiation_base_medium
+    label: ectoderm differentiation base medium
+    parent: cm_medium:germ_layer_differentiation_base_medium
+    definition: Kit base medium that directs pluripotent stem cells toward ectoderm.
+    scope: Ectoderm medium; not the mesoderm or endoderm differentiation base media.
+    synonyms: [{text: ectoderm differentiation base medium, anchor: "ectoderm differentiation base medium and on day 4 cells were fixed for"}]
+- add_term:
+    field: cm_medium
+    id: cm_medium:mesoderm_differentiation_base_medium
+    label: mesoderm differentiation base medium
+    parent: cm_medium:germ_layer_differentiation_base_medium
+    definition: Kit base medium that directs pluripotent stem cells toward mesoderm.
+    scope: Mesoderm medium; not the ectoderm or endoderm differentiation base media.
+    synonyms: [{text: mesoderm differentiation base medium, anchor: "warm mesoderm differentiation base medium and incubated overnight"}]
+- add_term:
+    field: cm_medium
+    id: cm_medium:endoderm_differentiation_base_medium
+    label: endoderm differentiation base medium
+    parent: cm_medium:germ_layer_differentiation_base_medium
+    definition: Kit base medium that directs pluripotent stem cells toward endoderm.
+    scope: Endoderm medium; not the ectoderm or mesoderm differentiation base media.
+- add_term:
+    field: measure
+    id: measure:rna_subcellular_localisation
+    label: RNA subcellular localisation
+    definition: Where in the cell a stated RNA (qualifier rna) is found, by RNA in situ hybridisation imaging.
+    scope: Location of one RNA in the cell; not its level (gene expression) and not where a protein stains (protein staining, protein localization at the cell periphery).
+    dimension: categorical
+    qualifiers: {rna: {dimension: text}}
+- add_qualifier: {id: transgene:luciferase_reporter, name: insert, dimension: text}
+- add_qualifier: {id: transgene:luciferase_reporter, name: orientation, dimension: text}
+- adopt:
+    field: cell_types
+    id: CL:0000066
+    label: epithelial cell
+    lookup: "searched cl 'HeLa' (no cell-line class in CL) and 'epithelial cell' (exact)"
+- standing_key:
+    measure: measure:rna_subcellular_localisation
+    value: {must_match: [platform@1, preparation, measure.rna, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.rna], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---- context
+- {field: hipsc_medium, stated: MEF-CM supplemented with bFGF or mTeSR1, flag: {kind: alternatives, note: "'or' names two hiPSC media (MEF-CM + bFGF, or mTeSR1) without saying which line or experiment used which"}}
+- {field: confluency, stated: compact colonies covered the wells, flag: {kind: not a context, note: "a description of when cells were ready, not a confluency number or a declared state; the reader should record a stated value or not stated"}}
+- {field: platform, stated: 12-well plate, terms: [platform:culture_2d], qualifiers: {format: 12-well plate}}
+- {field: platform, stated: 24-well plate, terms: [platform:culture_2d], qualifiers: {format: 24-well plate}, note: "paper prints '24-well tissue-culture plate', so no synonym added"}
+- {field: platform, stated: 96-well tissue culture plate, terms: [platform:culture_2d], qualifiers: {format: 96-well plate}}
+- {field: platform, stated: 48-well plate, terms: [platform:culture_2d], qualifiers: {format: 48-well plate}, note: "paper prints '48-well Cultrex® ... coated' plate; no synonym added"}
+- {field: dissociation_reagent, stated: 0.25% Trypsin/EDTA, terms: [dissociation_reagent:trypsin_edta], qualifiers: {concentration: 0.25%}}
+- {field: dissociation_reagent, stated: 0.25% Trypsin-EDTA, terms: [dissociation_reagent:trypsin_edta], qualifiers: {concentration: 0.25%}}
+- {field: preparation, stated: transfected, flag: {kind: not a context, note: "'transfected' says the HeLa cells carry a plasmid (transgene field), not how the sample was prepared for the luciferase read-out"}}
+- {field: transgene, stated: GATA6-AS1 shRNA, terms: [transgene:shrna_knockdown], qualifiers: {target: GATA6-AS1}}
+- {field: transgene, stated: empty pLightSwitch promoter vector, terms: [transgene:empty_vector], qualifiers: {vector: pLightSwitch promoter vector}}
+- {field: transgene, stated: pLightSwitch promoter vector, terms: [transgene:luciferase_reporter], qualifiers: {luciferase: LightSwitch}, note: "insert and orientation are carried per group by the record"}
+- {field: cell_types, stated: HeLa cells, terms: [CL:0000066], no_ontology_term: "HeLa is a cell line (Cellosaurus CVCL_0030), not a CL cell type", split: [{words: HeLa, field: cell_line}]}
+# ---- measures
+- field: measure
+  stated: relative RNA level of OCT4
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: OCT4, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of T
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: T, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of MESP1
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MESP1, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of NKX2-5
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: NKX2-5, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of cTnT
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: cTnT, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of GATA6
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: GATA6, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of GATA6-AS1
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: GATA6-AS1, expressed_as: fold}
+  note: normalised differently by figure (day 0, nuclear or cytoplasmic fraction, control shRNA), so normalised_to is left to the values
+- field: measure
+  stated: α-actinin positive cells
+  terms: ['measure:marker_positive_cells']
+  qualifiers: {marker: α-actinin}
+- field: measure
+  stated: localization of GATA6-AS1 RNA FISH signal
+  terms: ['measure:rna_subcellular_localisation']
+  qualifiers: {rna: GATA6-AS1}
+- field: measure
+  stated: localization of GAPDH RNA FISH signal
+  terms: ['measure:rna_subcellular_localisation']
+  qualifiers: {rna: GAPDH}
+- field: measure
+  stated: relative RNA level of GAPDH
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: GAPDH, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of 47S rRNA
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: 47S rRNA, expressed_as: fold}
+  note: a ribosomal RNA, not an mRNA; gene expression is the nearest term
+- field: measure
+  stated: eGFP+ contractile areas
+  terms: ['measure:beating_presence']
+  note: qualitative presence of contracting NKX2-5-eGFP+ areas; mapped to beating presence, the reporter is in the context
+- field: measure
+  stated: beating cardiomyocytes with eGFP+ fluorescence
+  terms: ['measure:beating_presence']
+  note: qualitative; mapped to beating presence
+- field: measure
+  stated: cTnT+ cells
+  terms: ['measure:marker_positive_cells']
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: viability (Far-Red-negative cells)
+  terms: ['measure:cell_viability']
+  note: Far-Red live/dead stain by flow cytometry
+- field: measure
+  stated: abundance of beating cardiomyocytes
+  terms: ['measure:beating_presence']
+  note: qualitative comparison of beating areas; broader term beating presence
+- field: measure
+  stated: NKX2-5 positive cells
+  terms: ['measure:marker_positive_cells']
+  qualifiers: {marker: NKX2-5}
+- field: measure
+  stated: relative RNA level of TNNT2
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: TNNT2, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of MYL2
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MYL2, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of MYL7
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MYL7, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of MYH6
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MYH6, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of MYH7
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MYH7, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of MIXL1
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MIXL1, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of MESP2
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MESP2, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of AXIN2
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: AXIN2, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of LEF1
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: LEF1, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of WNT3A
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: WNT3A, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of WNT8A
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: WNT8A, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of WNT5A
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: WNT5A, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of WNT11
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: WNT11, expressed_as: fold}
+- field: measure
+  stated: number of downregulated differentially expressed genes
+  terms: ['measure:differentially_expressed_gene_count']
+  qualifiers: {regulation: down}
+- field: measure
+  stated: number of upregulated differentially expressed genes
+  terms: ['measure:differentially_expressed_gene_count']
+  qualifiers: {regulation: up}
+- field: measure
+  stated: expression of the top 100 variable genes
+  terms: ['measure:gene_set_expression']
+  qualifiers: {gene_set: top 100 variable genes}
+- field: measure
+  stated: number of GATA6 target genes affected
+  terms: ['measure:differentially_expressed_gene_count']
+  qualifiers: {gene_set: known GATA6 target genes}
+- field: measure
+  stated: LEF1 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: LEF1, expressed_as: fold, scale: log2}
+- field: measure
+  stated: RSPO3 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: RSPO3, expressed_as: fold, scale: log2}
+- field: measure
+  stated: WNT5A expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: WNT5A, expressed_as: fold, scale: log2}
+- field: measure
+  stated: T expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: T, expressed_as: fold, scale: log2}
+- field: measure
+  stated: MEIS1 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MEIS1, expressed_as: fold, scale: log2}
+- field: measure
+  stated: TNNT2 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: TNNT2, expressed_as: fold, scale: log2}
+- field: measure
+  stated: SMYD1 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: SMYD1, expressed_as: fold, scale: log2}
+- field: measure
+  stated: UNC45B expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: UNC45B, expressed_as: fold, scale: log2}
+- field: measure
+  stated: MYBPC3 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MYBPC3, expressed_as: fold, scale: log2}
+- field: measure
+  stated: MEF2C expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: MEF2C, expressed_as: fold, scale: log2}
+- field: measure
+  stated: LMOD1 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: LMOD1, expressed_as: fold, scale: log2}
+- field: measure
+  stated: SLC8A1 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: SLC8A1, expressed_as: fold, scale: log2}
+- field: measure
+  stated: SOX17 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: SOX17, expressed_as: fold, scale: log2}
+- field: measure
+  stated: HNF1B expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: HNF1B, expressed_as: fold, scale: log2}
+- field: measure
+  stated: HNF4A expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: HNF4A, expressed_as: fold, scale: log2}
+- field: measure
+  stated: PDGFRA expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: PDGFRA, expressed_as: fold, scale: log2}
+- field: measure
+  stated: TBX5 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: TBX5, expressed_as: fold, scale: log2}
+- field: measure
+  stated: NRCAM expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: NRCAM, expressed_as: fold, scale: log2}
+- field: measure
+  stated: NKX2-5 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: NKX2-5, expressed_as: fold, scale: log2}
+- field: measure
+  stated: IRX5 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: IRX5, expressed_as: fold, scale: log2}
+- field: measure
+  stated: CACNA1C expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: CACNA1C, expressed_as: fold, scale: log2}
+- field: measure
+  stated: KCNA5 expression (RNA-seq)
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: KCNA5, expressed_as: fold, scale: log2}
+- field: measure
+  stated: relative mRNA expression of GATA6-AS1
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: GATA6-AS1, expressed_as: fold, normalised_to: adipose tissue}
+- field: measure
+  stated: relative mRNA expression of GATA6
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: GATA6, expressed_as: fold, normalised_to: adipose tissue}
+- field: measure
+  stated: relative luciferase activity
+  terms: ['measure:reporter_activity']
+  qualifiers: {reporter: LightSwitch luciferase, expressed_as: fold, normalised_to: empty vector}
+- field: measure
+  stated: relative RNA level of LGR5
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: LGR5, expressed_as: fold}
+- field: measure
+  stated: beating cardiomyocyte patches
+  terms: ['measure:beating_presence']
+  note: qualitative; broader term beating presence
+- field: measure
+  stated: mean fluorescence intensity of GATA6
+  terms: ['measure:protein_fluorescence_intensity']
+  qualifiers: {protein: GATA6, region: GATA6-positive cells}
+- field: measure
+  stated: normalized cell number
+  terms: ['measure:cell_number']
+  qualifiers: {expressed_as: normalised, normalised_to: control shRNA culture}
+- field: measure
+  stated: OTX2 immunostaining
+  terms: ['measure:protein_staining']
+  qualifiers: {protein: OTX2}
+- field: measure
+  stated: TBXT immunostaining
+  terms: ['measure:protein_staining']
+  qualifiers: {protein: TBXT}
+- field: measure
+  stated: SOX17 immunostaining
+  terms: ['measure:protein_staining']
+  qualifiers: {protein: SOX17}
+- field: measure
+  stated: relative RNA level of SOX2
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: SOX2, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of NANOG
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: NANOG, expressed_as: fold}
+- field: measure
+  stated: relative RNA level of LIN28
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: LIN28, expressed_as: fold}

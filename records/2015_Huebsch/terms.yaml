@@ -1,0 +1,276 @@
+record: 2015_Huebsch
+vocabulary_version: 174
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- synonyms (the paper's exact words for existing terms)
+- add_synonym:
+    id: platform:microelectrode_array
+    text: MEA chip
+    anchor: Bright-field image of replated iPS-CM on an MEA chip
+- add_synonym:
+    id: platform:engineered_3d
+    text: three-dimensional construct
+    anchor: a beating three-dimensional construct with iPS-CM encapsulated into collagen gel
+- add_synonym:
+    id: substrate:collagen_type_not_stated
+    text: collagen gel
+    anchor: a beating three-dimensional construct with iPS-CM encapsulated into collagen gel
+- add_synonym:
+    id: measure:relaxation_velocity
+    text: maximum relaxation velocity
+    anchor: contraction velocity, maximum relaxation velocity, and
+- add_synonym:
+    id: measure:analysis_time
+    text: computation time
+    anchor: parallel computing, the computation time was significantly
+# ---- own term in an adopted field
+- adopt_own:
+    field: cell_line
+    id: cell_line:gcamp_wtc
+    label: GCaMP-WTC
+    definition: The WTC hiPSC line with a heterozygous CAG-driven GCaMP6f cassette knocked into the AAVS1 locus, called
+      GCaMP-WTC by its source.
+    scope: The GCaMP6f knock-in derivative of WTC only; the parental line is GM25256 (WTC), and other own lines are unnamed
+      patient or control lines.
+    lookup: 'lookup cellosaurus GCaMP, WTC, GCaMP6f and grep of Cellosaurus 57.0 for GCaMP6f: the only WTC GCaMP line is
+      UCSFi001-A-79 (CVCL_E6IL), a GCaMP6s line from Mount Sinai, not this GCaMP6f line; the GCaMP6f lines found are MHH
+      lines; parental WTC is CVCL_Y803'
+# ---- new measure terms
+- add_term:
+    field: measure
+    id: measure:contraction_motion_map
+    label: image-based contraction motion map
+    parent: null
+    dimension: categorical
+    definition: A spatial map (heat map) over the imaged field of a contractile motion metric computed from image sequences
+      (qualifier metric), such as time-averaged motion magnitude or the likelihood of being a contraction centre.
+    scope: Where in the field motion occurs, as a map; the motion curve over time is image-based contraction trace, its peak
+      is image-based contraction amplitude, and the way a contraction wave spreads is contraction wave propagation pattern.
+    qualifiers:
+      metric:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:noise_to_signal_ratio
+    label: background-to-signal ratio of a recording
+    parent: measure:recording_noise
+    dimension: dimensionless
+    definition: The signal of background regions of a recording divided by the signal of the cells in the same recording
+      (qualifier signal), so that lower values mean less noise.
+    scope: Noise expressed relative to the cell signal; the inverse (signal divided by noise) is signal-to-noise ratio, and a
+      noise voltage on an electrode is electrode noise amplitude.
+    qualifiers:
+      signal:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:calcium_motion_coupling
+    label: coupling of calcium transients to contractile motion
+    parent: null
+    dimension: categorical
+    definition: Whether calcium transients in a region of cells are accompanied by contractile motion of that region, judged
+      from simultaneous calcium and motion imaging.
+    scope: Calcium against motion in the same cells; release relative to trigger current is excitation-contraction coupling
+      gain, calcium time relative to force time is calcium transient time relative to force time, and coupling between cells
+      is electrical coupling.
+- add_term:
+    field: measure
+    id: measure:calcium_to_motion_delay
+    label: delay from calcium transient to contractile motion
+    parent: measure:calcium_motion_coupling
+    dimension: time
+    definition: Time from the rise of the calcium transient to the onset of contractile motion in the same region of cells.
+    scope: A delay in time units within one region; the yes-or-no coupling stays on the parent, and a delay between two
+      recording sites is activation delay.
+- add_term:
+    field: measure
+    id: measure:arrhythmic_event
+    label: arrhythmic event in a recording
+    parent: null
+    dimension: categorical
+    definition: An arrhythmic beat or episode (such as triggered activity) seen in the recording of one sample, the kind of
+      event given in qualifier event.
+    scope: An event seen within one recording; how often an outcome occurs across samples is arrhythmia incidence, plateau
+      deflections of the action potential are early afterdepolarisations, and judged regularity of beating is regularity of
+      beating.
+    qualifiers:
+      event:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:beat_detection_fraction
+    label: share of beats detected by an automated analysis
+    parent: null
+    dimension: dimensionless
+    definition: The share of beats identified by a person that an automated analysis of the same recording also identifies.
+    scope: Agreement of an automated beat count with a manual one; how often a trained classifier assigns a class correctly is
+      classifier accuracy, and the time the analysis takes is analysis time.
+# ---- standing keys for the measures this paper adds
+- standing_key:
+    measure: measure:contraction_motion_map
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, method, measure.metric, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.metric, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:noise_to_signal_ratio
+    value:
+      must_match: [platform@1, preparation, measure.signal]
+      may_vary: [cell_line, pacing]
+    direction:
+      must_match: [contrast, measure.signal]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:calcium_motion_coupling
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:calcium_to_motion_delay
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:arrhythmic_event
+    value:
+      must_match: [preparation, pacing, measure.event, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.event]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:beat_detection_fraction
+    value:
+      must_match: [method]
+      may_vary: []
+    direction:
+      must_match: [contrast]
+      may_vary: []
+mappings:
+# ---- context
+- field: cm_medium
+  stated: RPMI/B27C
+  terms: [cm_medium:rpmi_1640]
+  qualifiers: {formulation: B27 complete supplement}
+  split:
+  - words: B27C
+    field: supplements
+  note: RPMI 1640 containing B27 complete supplement; the B27 belongs in supplements, which the unit gives as not stated.
+- field: cm_medium
+  stated: RPMI complete medium
+  terms: [cm_medium:rpmi_1640]
+  qualifiers: {formulation: complete medium}
+  note: Read as the RPMI/B27C named in Methods; 'complete' kept as printed in the qualifier, no synonym so the qualifier is
+    not lost.
+- field: platform
+  stated: sheet
+  terms: [platform:monolayer]
+  note: A confluent beating sheet of iPS-CM in the wells used for differentiation ('only wells that had visibly beating
+    sheets'); no synonym, because 'sheet' would also match cell sheets and sheet-shaped clusters.
+- field: platform
+  stated: differentiation well
+  terms: [platform:differentiation_culture]
+  note: '''within the original wells where differentiation was performed''; the reader''s wording is not printed as such, so
+    no synonym.'
+- field: preparation
+  stated: dispersed myocytes
+  terms: [preparation:dissociated_cells]
+  note: '''visibly beating myocytes were dispersed by trypsinization''; the phrase as written is not printed, so no synonym.'
+# ---- measures
+- field: measure
+  stated: time-averaged motion magnitude
+  terms: [measure:contraction_motion_map]
+  qualifiers: {metric: time-averaged motion magnitude}
+- field: measure
+  stated: contractile center likelihood
+  terms: [measure:contraction_motion_map]
+  qualifiers: {metric: contractile center likelihood}
+- field: measure
+  stated: average speed
+  terms: [measure:contraction_motion_trace]
+  qualifiers: {metric: average speed}
+- field: measure
+  stated: beating speed
+  terms: [measure:contraction_motion_trace]
+  qualifiers: {metric: beating speed}
+- field: measure
+  stated: directional motion
+  terms: [measure:contraction_motion_trace]
+  qualifiers: {metric: directional motion}
+- field: measure
+  stated: triggered activity
+  terms: [measure:arrhythmic_event]
+  qualifiers: {event: triggered activity}
+- field: measure
+  stated: arrhythmia
+  terms: [measure:arrhythmic_event]
+  qualifiers: {event: arrhythmia}
+  note: The record's value (7 s) is the time in the recording at which the arrhythmia occurred, not a size of the event.
+- field: measure
+  stated: background noise without preprocessing
+  terms: [measure:recording_noise]
+  qualifiers: {signal: motion vectors}
+  note: '''without preprocessing'' is the analysis condition, carried by the item''s method.'
+- field: measure
+  stated: relative strength of background / cardiomyocyte signal
+  terms: [measure:noise_to_signal_ratio]
+  qualifiers: {signal: contraction speed}
+  note: Area under contraction speed curves of background regions divided by that of cell regions.
+- field: measure
+  stated: GCaMP signal
+  terms: [measure:calcium_transient_trace]
+  note: A tracing of the GCaMP signal over time (Fig. 5d).
+- field: measure
+  stated: calcium transient propagation
+  terms: [measure:activation_pattern]
+  note: Isochronal activation map of the calcium transient peak.
+- field: measure
+  stated: calcium flux and contractile motion
+  flag:
+    kind: several measures
+    note: The value names two measures (calcium flux; contractile motion); the finding is that they correlate in space and
+      time. The reader should name the one measure (e.g. coupling of calcium to motion).
+- field: measure
+  stated: calcium transient to motion delay
+  terms: [measure:calcium_to_motion_delay]
+- field: measure
+  stated: calcium flux without contractile motion
+  terms: [measure:calcium_motion_coupling]
+  note: Calcium fluctuations in a region with no motion, i.e. uncoupled.
+- field: measure
+  stated: correlation of initial beat rate with fold increase in beat rate
+  terms: [measure:between_measure_correlation]
+  qualifiers: {measures: initial beat rate; fold increase in beat rate}
+- field: measure
+  stated: correlation of isoproterenol dose with fold increase in beat rate
+  terms: [measure:chronotropic_response]
+  qualifiers: {agonist: isoproterenol, aspect: correlation of dose with fold increase in beat rate}
+  note: Dose is a condition, not a measure, so not between_measure_correlation; the aspect qualifier keeps this r apart from
+    fold changes.
+- field: measure
+  stated: relative beat rate
+  terms: [measure:contraction_frequency]
+  qualifiers: {expressed_as: normalised}
+  note: The reference of 'relative' is not printed in the legend, so normalised_to is left out and expressed_as is the
+    generic 'normalised'.
+- field: measure
+  stated: fold increase in beat rate
+  terms: [measure:contraction_frequency]
+  qualifiers: {expressed_as: fold}
+- field: measure
+  stated: duration of chronotropic response
+  terms: [measure:chronotropic_response]
+  qualifiers: {agonist: isoproterenol, aspect: duration}
+- field: measure
+  stated: percentage of beats identified
+  terms: [measure:beat_detection_fraction]

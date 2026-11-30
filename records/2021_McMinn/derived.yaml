@@ -1,0 +1,411 @@
+record: 2021_McMinn
+formula_library_version: 104
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---- Fig. 2D: adhered cells per culture area = adhered cells (Fig. 2C) / culture area
+  F2D_d2.per_area_ch:
+    item: F2D_d2
+    group: ch_d2
+    measure: number of adhered iPSCs per culture area
+    formula: rho = N/(w*l)
+    anchor: {quote: "Taking into account differences in surface area, we found that the average number of adhered cells per surface area", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_to_product, vars: {q: rho, m: N, t: w, x: l}}
+    inputs:
+      N: {value: F2C_d2.values.ch_mean, part: mean, kind: per sample}
+      w: {printed: "2", unit: mm, anchor: {quote: "connected by a 5 mm long, 2 mm wide, and 0.8 mm deep", where: "Methods, Device Fabrication"}, kind: constant}
+      l: {printed: "5", unit: mm, anchor: {quote: "connected by a 5 mm long, 2 mm wide, and 0.8 mm deep", where: "Methods, Device Fabrication"}, kind: constant}
+    output: F2D_d2.values.ch_mean
+    aggregation: not stated
+    alternatives:
+    - {label: area not the channel floor, note: "the paper says 'per surface area' but not which area; the floor 5 mm x 2 mm (0.1 cm2) is LivingLit's reading. Posts, walls or the inlet/outlet could change it."}
+  F2D_d2.per_area_ch_sd:
+    item: F2D_d2
+    group: ch_d2
+    measure: number of adhered iPSCs per culture area
+    formula: s = sN/(w*l)
+    anchor: {quote: "Taking into account differences in surface area, we found that the average number of adhered cells per surface area", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_to_product, vars: {q: s, m: sN, t: w, x: l}}
+    inputs:
+      sN: {value: F2C_d2.values.ch_sd, part: mean, kind: per sample}
+      w: {printed: "2", unit: mm, anchor: {quote: "connected by a 5 mm long, 2 mm wide, and 0.8 mm deep", where: "Methods, Device Fabrication"}, kind: constant}
+      l: {printed: "5", unit: mm, anchor: {quote: "connected by a 5 mm long, 2 mm wide, and 0.8 mm deep", where: "Methods, Device Fabrication"}, kind: constant}
+    output: F2D_d2.values.ch_sd
+    note: An SD scales with a constant divisor (constant_scaling_mean); the area is the floor reading, as in F2D_d2.per_area_ch.
+  F2D_d7.per_area_ch:
+    item: F2D_d7
+    group: ch_d7
+    measure: number of adhered iPSCs per culture area
+    formula: rho = N/(w*l)
+    anchor: {quote: "Taking into account differences in surface area, we found that the average number of adhered cells per surface area", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_to_product, vars: {q: rho, m: N, t: w, x: l}}
+    inputs:
+      N: {value: F2C_d7.values.ch_mean, part: mean, kind: per sample}
+      w: {printed: "2", unit: mm, anchor: {quote: "connected by a 5 mm long, 2 mm wide, and 0.8 mm deep", where: "Methods, Device Fabrication"}, kind: constant}
+      l: {printed: "5", unit: mm, anchor: {quote: "connected by a 5 mm long, 2 mm wide, and 0.8 mm deep", where: "Methods, Device Fabrication"}, kind: constant}
+    output: F2D_d7.values.ch_mean
+    aggregation: not stated
+    alternatives:
+    - {label: area not the channel floor, note: "as in F2D_d2.per_area_ch"}
+  F2D_d7.per_area_ch_sd:
+    item: F2D_d7
+    group: ch_d7
+    measure: number of adhered iPSCs per culture area
+    formula: s = sN/(w*l)
+    anchor: {quote: "Taking into account differences in surface area, we found that the average number of adhered cells per surface area", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_to_product, vars: {q: s, m: sN, t: w, x: l}}
+    inputs:
+      sN: {value: F2C_d7.values.ch_sd, part: mean, kind: per sample}
+      w: {printed: "2", unit: mm, anchor: {quote: "connected by a 5 mm long, 2 mm wide, and 0.8 mm deep", where: "Methods, Device Fabrication"}, kind: constant}
+      l: {printed: "5", unit: mm, anchor: {quote: "connected by a 5 mm long, 2 mm wide, and 0.8 mm deep", where: "Methods, Device Fabrication"}, kind: constant}
+    output: F2D_d7.values.ch_sd
+  F2D_d2.per_area_wp:
+    item: F2D_d2
+    group: wp_d2
+    measure: number of adhered iPSCs per culture area
+    formula: rho = N/A
+    anchor: {quote: "Taking into account differences in surface area, we found that the average number of adhered cells per surface area", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_def, vars: {r: rho, a: N, b: A}}
+    inputs:
+      N: {value: F2C_d2.values.wp_mean, part: mean, kind: per sample}
+      A: {not_stated: true, kind: constant, note: the 96-well plate's well area is not printed}
+    output: F2D_d2.values.wp_mean
+    aggregation: not stated
+  F2D_d7.per_area_wp:
+    item: F2D_d7
+    group: wp_d7
+    measure: number of adhered iPSCs per culture area
+    formula: rho = N/A
+    anchor: {quote: "Taking into account differences in surface area, we found that the average number of adhered cells per surface area", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_def, vars: {r: rho, a: N, b: A}}
+    inputs:
+      N: {value: F2C_d7.values.wp_mean, part: mean, kind: per sample}
+      A: {not_stated: true, kind: constant, note: the 96-well plate's well area is not printed}
+    output: F2D_d7.values.wp_mean
+    aggregation: not stated
+  # ---- Fig. 2E: cells per media volume, microchannel over well plate ("six times")
+  F2E_d2.per_volume_ratio:
+    item: F2E_d2
+    measure: number of adhered iPSCs per culture volume
+    formula: r = (Nc/Vc)/(Nw/Vw)
+    anchor: {quote: "with the cells per volume ratio for the KOALA microchannels being six times higher than those for that of the 96-well plate", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_of_products, vars: {r: r, a1: Nc, b1: Nw, a2: Vw, b2: Vc}}
+    inputs:
+      Nc: {value: F2C_d2.values.ch_mean, part: mean, kind: per sample}
+      Nw: {value: F2C_d2.values.wp_mean, part: mean, kind: per sample}
+      Vc: {printed: "10", unit: µL, anchor: {quote: "receiving 10 μL of media and the iPSCs in the 96-well plate receiving 200 μL", where: "Methods, iPSC Culture and Maintenance"}, kind: constant}
+      Vw: {printed: "200", unit: µL, anchor: {quote: "receiving 10 μL of media and the iPSCs in the 96-well plate receiving 200 μL", where: "Methods, iPSC Culture and Maintenance"}, kind: constant}
+    output: F2E_d2.values.ratio_text
+    aggregation: of means
+    note: The printed value is a word ("six times"); one sentence covers both days.
+  F2E_d7.per_volume_ratio:
+    item: F2E_d7
+    measure: number of adhered iPSCs per culture volume
+    formula: r = (Nc/Vc)/(Nw/Vw)
+    anchor: {quote: "with the cells per volume ratio for the KOALA microchannels being six times higher than those for that of the 96-well plate", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_of_products, vars: {r: r, a1: Nc, b1: Nw, a2: Vw, b2: Vc}}
+    inputs:
+      Nc: {value: F2C_d7.values.ch_mean, part: mean, kind: per sample}
+      Nw: {value: F2C_d7.values.wp_mean, part: mean, kind: per sample}
+      Vc: {printed: "10", unit: µL, anchor: {quote: "receiving 10 μL of media and the iPSCs in the 96-well plate receiving 200 μL", where: "Methods, iPSC Culture and Maintenance"}, kind: constant}
+      Vw: {printed: "200", unit: µL, anchor: {quote: "receiving 10 μL of media and the iPSCs in the 96-well plate receiving 200 μL", where: "Methods, iPSC Culture and Maintenance"}, kind: constant}
+    output: F2E_d7.values.ratio_text
+    aggregation: of means
+  # ---- Fig. 2B: Matrigel counts at 72 and 120 h over 24 h ("triple", "quintuple")
+  F2B_Mtime.d3_vs_d1:
+    item: F2B_Mtime
+    measure: number of adhered iPSCs
+    formula: r = N3/N1
+    anchor: {quote: "triple and quintuple that of the 24 h measurement", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_def, vars: {r: r, a: N3, b: N1}}
+    inputs:
+      N3: {value: F2B_d3.values.M_mean, part: mean, kind: per sample}
+      N1: {value: F2B_d1.values.M_mean, part: mean, kind: per sample}
+    output: F2B_Mtime.values.d3_vs_d1
+    aggregation: of means
+  F2B_Mtime.d5_vs_d1:
+    item: F2B_Mtime
+    measure: number of adhered iPSCs
+    formula: r = N5/N1
+    anchor: {quote: "triple and quintuple that of the 24 h measurement", where: "Results, iPSC Culture and Cryopreservation"}
+    library: {formula: ratio_def, vars: {r: r, a: N5, b: N1}}
+    inputs:
+      N5: {value: F2B_d5.values.M_mean, part: mean, kind: per sample}
+      N1: {value: F2B_d1.values.M_mean, part: mean, kind: per sample}
+    output: F2B_Mtime.values.d5_vs_d1
+    aggregation: of means
+  # ---- Fig. 2A: viability rate = living / (living + dead)
+  F2A_viab.viability_s1M:
+    item: F2A_viab
+    group: s1M
+    measure: viability
+    formula: v = Nl/(Nl + Nd)
+    anchor: {quote: "Cells staining positive for ethidium homodimer were counted as dead cells, whereas cells staining for only calcein were considered living.", where: "Methods, Viability Assay"}
+    library: {formula: part_of_whole, vars: {f: v, a: Nl, b: Nd}}
+    inputs:
+      Nl: {not_stated: true, kind: per sample}
+      Nd: {not_stated: true, kind: per sample}
+    output: F2A_viab.values.s1M
+    aggregation: not stated
+    note: The rate's formula is not printed; living and dead are defined, so living over living plus dead is LivingLit's reading of "viability rate".
+  F2A_viab.viability_s2M:
+    item: F2A_viab
+    group: s2M
+    measure: viability
+    formula: v = Nl/(Nl + Nd)
+    anchor: {quote: "Cells staining positive for ethidium homodimer were counted as dead cells, whereas cells staining for only calcein were considered living.", where: "Methods, Viability Assay"}
+    library: {formula: part_of_whole, vars: {f: v, a: Nl, b: Nd}}
+    inputs:
+      Nl: {not_stated: true, kind: per sample}
+      Nd: {not_stated: true, kind: per sample}
+    output: F2A_viab.values.s2M
+    aggregation: not stated
+  # ---- Fig. 2F: percent of SSEA4+/Oct4+ cells = positive cells / all cells
+  F2F_d2.percent_ch:
+    item: F2F_d2
+    group: ch_d2
+    measure: percent of Oct4+/SSEA4+ cells
+    formula: p = Np/Nt
+    anchor: {quote: "Percent of Oct4+/SSEA4+ cells over time in KOALA microchannels versus well plates", where: "Fig. 2F legend"}
+    library: {formula: ratio_def, vars: {r: p, a: Np, b: Nt}}
+    inputs:
+      Np: {not_stated: true, kind: per sample}
+      Nt: {not_stated: true, kind: per sample, note: "the denominator (all cells or all nuclei) is not stated"}
+    output: F2F_d2.values.ch_mean
+    aggregation: not stated
+  F2F_d2.percent_wp:
+    item: F2F_d2
+    group: wp_d2
+    measure: percent of Oct4+/SSEA4+ cells
+    formula: p = Np/Nt
+    anchor: {quote: "Percent of Oct4+/SSEA4+ cells over time in KOALA microchannels versus well plates", where: "Fig. 2F legend"}
+    library: {formula: ratio_def, vars: {r: p, a: Np, b: Nt}}
+    inputs:
+      Np: {not_stated: true, kind: per sample}
+      Nt: {not_stated: true, kind: per sample}
+    output: F2F_d2.values.wp_mean
+    aggregation: not stated
+  F2F_d7.percent_ch:
+    item: F2F_d7
+    group: ch_d7
+    measure: percent of Oct4+/SSEA4+ cells
+    formula: p = Np/Nt
+    anchor: {quote: "Percent of Oct4+/SSEA4+ cells over time in KOALA microchannels versus well plates", where: "Fig. 2F legend"}
+    library: {formula: ratio_def, vars: {r: p, a: Np, b: Nt}}
+    inputs:
+      Np: {not_stated: true, kind: per sample}
+      Nt: {not_stated: true, kind: per sample}
+    output: F2F_d7.values.ch_mean
+    aggregation: not stated
+  F2F_d7.percent_wp:
+    item: F2F_d7
+    group: wp_d7
+    measure: percent of Oct4+/SSEA4+ cells
+    formula: p = Np/Nt
+    anchor: {quote: "Percent of Oct4+/SSEA4+ cells over time in KOALA microchannels versus well plates", where: "Fig. 2F legend"}
+    library: {formula: ratio_def, vars: {r: p, a: Np, b: Nt}}
+    inputs:
+      Np: {not_stated: true, kind: per sample}
+      Nt: {not_stated: true, kind: per sample}
+    output: F2F_d7.values.wp_mean
+    aggregation: not stated
+  # ---- Fig. 4C/D: percentages transferred at 20 µL
+  F4C_20.percent_fluid:
+    item: F4C_20
+    group: v20
+    measure: percentage of fluid transferred
+    formula: f = Vt/V0
+    anchor: {quote: "we were able to calculate the percentage of fluid, from the donor device, that was transferred to the new device", where: "Results, Pipette-less Cell Passaging"}
+    library: {formula: ratio_def, vars: {r: f, a: Vt, b: V0}}
+    inputs:
+      Vt: {not_stated: true, kind: per sample, note: measured as fluorescein fluorescence; the conversion is not stated}
+      V0: {not_stated: true, kind: per sample}
+    output: F4C_20.values.v20
+    aggregation: not stated
+  F4D_20.percent_cells:
+    item: F4D_20
+    group: v20
+    measure: percentage of cells transferred
+    formula: f = Nt/N0
+    anchor: {quote: "For the 20 μL condition, 10.6% of the cells were transferred to the KOALA device", where: "Results, Pipette-less Cell Passaging"}
+    library: {formula: ratio_def, vars: {r: f, a: Nt, b: N0}}
+    inputs:
+      Nt: {not_stated: true, kind: per sample}
+      N0: {not_stated: true, kind: per sample, note: how cells were counted in the donor and receiving devices is not stated}
+    output: F4D_20.values.v20
+    aggregation: not stated
+  # ---- Fig. 4C/D: linear fits (R2)
+  F4C_fit.r2:
+    item: F4C_fit
+    measure: percentage of fluid transferred
+    formula: not stated
+    anchor: {quote: "We found a linear relationship between the initial media reservoir volume and the percent of liquid transferred to the new channel", where: "Results, Pipette-less Cell Passaging"}
+    no_formula: a coefficient of determination of a linear fit; the library has no regression entry and the plotted points were not read
+    output: F4C_fit.values.R2_text
+  F4D_fit.r2:
+    item: F4D_fit
+    measure: percentage of cells transferred
+    formula: not stated
+    anchor: not stated
+    no_formula: a coefficient of determination of a linear fit (figure label only); the library has no regression entry and the plotted points were not read
+    output: F4D_fit.values.R2_figure
+  # ---- Fig. 5: qPCR fold values by the comparative Ct method (calibrator not stated)
+  F5A_PAX6.fold_d2:
+    item: F5A_PAX6
+    group: d2
+    measure: PAX6 gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample, note: "Ct values, the calibrator and how two reference genes were combined are not stated"}
+    output: F5A_PAX6.values.d2
+    aggregation: not stated
+  F5A_SOX2.fold_d2:
+    item: F5A_SOX2
+    group: d2
+    measure: SOX2 gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5A_SOX2.values.d2
+    aggregation: not stated
+    alternatives:
+    - {label: printed number is the reduction, formula: "s = 1 - r", note: "'a 0.93-fold reduction' may mean r = 0.07 (relative_decrease_from_ratio)"}
+  F5A_POU5F1.fold_d2:
+    item: F5A_POU5F1
+    group: d2
+    measure: POU5F1 gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5A_POU5F1.values.d2
+    aggregation: not stated
+    alternatives:
+    - {label: printed number is the reduction, formula: "s = 1 - r", note: "'a 0.38-fold reduction' may mean r = 0.62 (relative_decrease_from_ratio)"}
+  F5B_POU5F1.fold_d2:
+    item: F5B_POU5F1
+    group: d2
+    measure: POU5F1 gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5B_POU5F1.values.d2
+    aggregation: not stated
+    alternatives:
+    - {label: printed number is the reduction, formula: "s = 1 - r", note: "'decreased by 0.53-fold' may mean r = 0.47 (relative_decrease_from_ratio)"}
+  F5B_T.fold_d2:
+    item: F5B_T
+    group: d2
+    measure: T gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5B_T.values.d2
+    aggregation: not stated
+  F5B_T.fold_d7:
+    item: F5B_T
+    group: d7
+    measure: T gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5B_T.values.d7
+    aggregation: not stated
+    alternatives:
+    - {label: calibrator is day 2, note: "'then only by 4.27-fold by day 7' may be relative to day 2, not to the start of differentiation"}
+  F5B_ISL1.fold_d7:
+    item: F5B_ISL1
+    group: d7
+    measure: ISL1 gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5B_ISL1.values.d7
+    aggregation: not stated
+  F5B_GATA4.fold_d2:
+    item: F5B_GATA4
+    group: d2
+    measure: GATA4 gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5B_GATA4.values.d2
+    aggregation: not stated
+  F5C_SOX17.fold_d7:
+    item: F5C_SOX17
+    group: d7
+    measure: SOX17 gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5C_SOX17.values.d7
+    aggregation: not stated
+  F5C_FOXA2.fold_d7:
+    item: F5C_FOXA2
+    group: d7
+    measure: FOXA2 gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5C_FOXA2.values.d7
+    aggregation: not stated
+  F5C_POU5F1.fold_d7:
+    item: F5C_POU5F1
+    group: d7
+    measure: POU5F1 gene expression
+    formula: r = 2^(-ddct)
+    anchor: {quote: "a ΔΔCt analysis was run. GAPDH and ACTB were used for the relative expression analysis", where: "Methods, qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample}
+    output: F5C_POU5F1.values.d7
+    aggregation: not stated
+    alternatives:
+    - {label: printed number is the reduction, formula: "s = 1 - r", note: "'decreased 0.08-fold' may mean r = 0.92 (relative_decrease_from_ratio)"}
+assumptions:
+  F5A_PAX6.fold_d2: &ddct
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+  F5A_SOX2.fold_d2: *ddct
+  F5A_POU5F1.fold_d2: *ddct
+  F5B_POU5F1.fold_d2: *ddct
+  F5B_T.fold_d2: *ddct
+  F5B_T.fold_d7: *ddct
+  F5B_ISL1.fold_d7: *ddct
+  F5B_GATA4.fold_d2: *ddct
+  F5C_SOX17.fold_d7: *ddct
+  F5C_FOXA2.fold_d7: *ddct
+  F5C_POU5F1.fold_d7: *ddct
+bounds:
+- {item: F2A_viab, value: F2A_viab.values.s1M, formula: fraction_bounds}
+- {item: F2A_viab, value: F2A_viab.values.s2M, formula: fraction_bounds}
+- {item: F2A_viab, value: F2A_viab.values.low, formula: fraction_bounds}
+- {item: F2F_d2, value: F2F_d2.values.ch_mean, formula: fraction_bounds}
+- {item: F2F_d2, value: F2F_d2.values.wp_mean, formula: fraction_bounds}
+- {item: F2F_d7, value: F2F_d7.values.ch_mean, formula: fraction_bounds}
+- {item: F2F_d7, value: F2F_d7.values.wp_mean, formula: fraction_bounds}
+- {item: F4C_20, value: F4C_20.values.v20, formula: fraction_bounds}
+- {item: F4D_20, value: F4D_20.values.v20, formula: fraction_bounds}
+proposals: []

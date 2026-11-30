@@ -1,0 +1,258 @@
+record: 2018_Prajapati
+vocabulary_version: 162
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---------------------------------------------------------------- cell_line
+  - adopt:
+      field: cell_line
+      id: CVCL_RN25
+      label: UTA.04602.WT
+      lookup: "searched Cellosaurus 57.0 for 'UTA.04602.WT' (exact hit, synonym TAUi002-A)"
+  - adopt_own:
+      field: cell_line
+      id: cell_line:uta_04511_wt
+      label: UTA.04511.WT
+      definition: Healthy control hiPSC line from a 34-year-old man, generated with Sendai vectors at the University of Tampere.
+      lookup: "searched Cellosaurus 57.0 for 'UTA.04511.WT', 'UTA.04511', '04511' and 'UTA.0'; the UTA.* lines found (UTA.04602.WT, UTA.04607.WT, UTA.01006.WT ...) do not include UTA.04511.WT"
+      scope: This one named Tampere line, absent from Cellosaurus; not the lab's other control line UTA.04602.WT (CVCL_RN25) nor any other line.
+      synonyms:
+        - {text: UTA.04511.WT, anchor: "The UTA.04511.WT hiPSC line was generated using Sendai vectors"}
+
+  # ---------------------------------------------------------------- hiPSC culture
+  - add_term:
+      field: hipsc_medium
+      id: hipsc_medium:knockout_dmem_based
+      label: KnockOut DMEM-based hiPSC medium
+      parent: null
+      definition: A pluripotent stem cell medium built on KnockOut DMEM, usually with knockout serum replacement and bFGF.
+      scope: KnockOut DMEM as the base of the hiPSC medium; DMEM/F12 with knockout serum replacement is ksr_medium, and defined commercial media (mTeSR1, Essential 8, StemFlex) have their own terms.
+      synonyms:
+        - {text: ko-DMEM, anchor: "in culture medium containing knockout-DMEM (ko-DMEM) (Gibco) supplemented with 20% knockout serum replacement (ko-SR) (Gibco)"}
+  - add_synonym:
+      id: hipsc_coating:mouse_embryonic_fibroblasts
+      text: MEF feeder cell layers
+      anchor: "MEF feeder cell layers were removed manually before differentiation."
+
+  # ---------------------------------------------------------------- purification
+  - add_term:
+      field: purification
+      id: purification:manual_dissection
+      label: manual dissection of beating areas
+      parent: null
+      definition: Enrichment of cardiomyocytes by cutting the beating areas out of differentiating cultures by hand.
+      scope: Mechanical selection of beating regions by eye; not selection by metabolism, adhesion (pre-plating), gradient, sorting or a selection gene.
+      synonyms:
+        - {text: beating areas were cut, anchor: "Beating areas were cut and washed in Low-Ca buffer"}
+
+  # ---------------------------------------------------------------- supplements
+  - add_synonym:
+      id: supplements:nonessential_amino_acids
+      text: NEAA
+      anchor: "1% nonessential amino acids (NEAA) (Lonza Group Ltd, Basel, Switzerland)"
+
+  # ---------------------------------------------------------------- treatment
+  - adopt:
+      field: treatment
+      id: CHEBI:7575
+      label: nimodipine
+      lookup: "searched ChEBI for 'nimodipine' (exact hit)"
+  - adopt:
+      field: treatment
+      id: CHEBI:3312
+      label: calcium dichloride
+      lookup: "searched ChEBI for 'calcium chloride' (only isotope and hydrate entries) and 'calcium dichloride' (exact hit)"
+      synonyms:
+        - {text: CaCl2, anchor: "The Ito was measured in the presence of 300 µM CaCl2 to block the Ca2+ current"}
+  - adopt:
+      field: treatment
+      id: CHEBI:35456
+      label: cadmium dichloride
+      lookup: "searched ChEBI for 'cadmium dichloride' (exact hit) and 'CdCl2' (no hit)"
+      synonyms:
+        - {text: CdCl2, anchor: "Cadmium chloride (CdCl2) and barium chloride (BaCl2) were dissolved in Milli-Q™ water"}
+  - add_synonym:
+      id: CHEBI:34385
+      text: 4-AP
+      anchor: "4-Aminopyridine (4-AP) was dissolved in the extracellular solution"
+
+  # ---------------------------------------------------------------- measures
+  - add_qualifier:
+      id: measure:current_density
+      name: component
+      dimension: text
+  - add_term:
+      field: measure
+      id: measure:afterdepolarisation_count
+      label: number of afterdepolarisations
+      parent: measure:action_potential
+      dimension: dimensionless
+      definition: Number of afterdepolarisations of a stated type (qualifier type) counted in membrane potential recordings, optionally those meeting a criterion (qualifier criterion).
+      scope: A count of afterdepolarisation events; not the qualitative presence of EADs in traces (early afterdepolarisations), not their amplitude, and not the fraction of preparations with an arrhythmia (arrhythmia incidence).
+      qualifiers:
+        type: {dimension: text}
+        criterion: {dimension: text}
+  - add_term:
+      field: measure
+      id: measure:delayed_afterdepolarisation_amplitude
+      label: delayed afterdepolarisation amplitude
+      parent: measure:action_potential
+      dimension: voltage
+      definition: Voltage excursion of a delayed afterdepolarisation after full repolarisation of the action potential.
+      scope: The amplitude of a DAD; not the action potential amplitude, not the diastolic depolarisation of pacemaker cells, and not a count of afterdepolarisations.
+      synonyms:
+        - {text: DAD amplitude, anchor: "the average DAD amplitude (10.4±0.6 mV; n=33) with corresponding elevation in [Ca2+]i was significantly higher"}
+  - add_term:
+      field: measure
+      id: measure:calcium_to_action_potential_duration_ratio
+      label: ratio of calcium transient duration to action potential duration
+      parent: null
+      dimension: dimensionless
+      definition: Calcium transient duration divided by action potential duration at a stated level (qualifier level), in the same cells.
+      scope: A ratio across the calcium and voltage signals; not a ratio of two action potential durations, and not either duration itself.
+  - add_term:
+      field: measure
+      id: measure:drug_response_type_cell_fraction
+      label: fraction of cells showing a type of drug response
+      parent: null
+      dimension: dimensionless
+      definition: Share of tested cells whose recordings show a stated type of response (qualifier response) to a drug.
+      scope: Cells classed by their response to a drug; not the fraction of cells beating, not electrophysiological subtypes, and not marker-positive cells.
+      qualifiers:
+        response: {dimension: text}
+
+  # ---------------------------------------------------------------- standing keys
+  - standing_key:
+      measure: measure:current_density
+      value: {must_match: [platform@1, preparation, pacing, temperature, measure.current, measure.component, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.current, measure.component], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:afterdepolarisation_count
+      value: {must_match: [platform@1, preparation, pacing, temperature, measure.type, measure.criterion, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, pacing, measure.type], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:delayed_afterdepolarisation_amplitude
+      value: {must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:calcium_to_action_potential_duration_ratio
+      value: {must_match: [platform@1, preparation, pacing, temperature, measure.level, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.level], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:drug_response_type_cell_fraction
+      value: {must_match: [platform@1, preparation, measure.response, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.response], may_vary: [cell_line, day_of_measurement]}
+
+mappings:
+  # ---------------------------------------------------------------- context
+  - field: cm_medium
+    stated: EB medium
+    terms: [cm_medium:knockout_dmem]
+    note: "the paper defines EB medium as ko-DMEM with 20% FBS, NEAA, GlutaMax and penicillin/streptomycin; the additions are in supplements. No synonym: 'EB medium' names different media in other labs (EB20 is DMEM/F12-based)."
+  - field: dissociation_reagent
+    stated: collagenase A
+    terms: [dissociation_reagent:collagenase]
+    qualifiers: {type: A}
+  - field: treatment
+    stated: nimodipine + chromanol + E-4031
+    terms: [CHEBI:7575, CHEBI:34637, CHEBI:34732]
+    note: "'chromanol' is chromanol 293B in this paper (the IKs group names it in full); not added as a synonym because 'chromanol' alone names a compound class."
+
+  # ---------------------------------------------------------------- measures
+  - field: measure
+    stated: immunostaining of cTnT, CaV1.2 and RyR2
+    flag: {kind: several measures, note: "staining of three proteins (cTnT, CaV1.2, RyR2) in one item; protein staining takes one protein per item"}
+  - field: measure
+    stated: peak INa current density
+    terms: [measure:current_density]
+    qualifiers: {current: INa, component: peak}
+  - field: measure
+    stated: peak Ito current density at 70 mV
+    terms: [measure:current_density]
+    qualifiers: {current: Ito, component: peak, test_potential: 70 mV}
+  - field: measure
+    stated: peak ICa current density at 10 mV
+    terms: [measure:current_density]
+    qualifiers: {current: ICa, component: peak, test_potential: 10 mV}
+  - field: measure
+    stated: peak IKr current density at 0 mV
+    terms: [measure:current_density]
+    qualifiers: {current: IKr, component: peak, test_potential: 0 mV}
+  - field: measure
+    stated: tail IKr current density at 0 mV
+    terms: [measure:current_density]
+    qualifiers: {current: IKr, component: tail, test_potential: 0 mV}
+  - field: measure
+    stated: peak IKs current density at 40 mV
+    terms: [measure:current_density]
+    qualifiers: {current: IKs, component: peak, test_potential: 40 mV}
+  - field: measure
+    stated: tail IKs current density at 40 mV
+    terms: [measure:current_density]
+    qualifiers: {current: IKs, component: tail, test_potential: 40 mV}
+  - field: measure
+    stated: peak IK1 current density at 130 mV
+    terms: [measure:current_density]
+    qualifiers: {current: IK1, component: peak, test_potential: 130 mV}
+    note: "test potential as printed; the record labels it a suspected error for −130 mV"
+  - field: measure
+    stated: funny current (If) density at 130 mV
+    terms: [measure:current_density]
+    qualifiers: {current: If, test_potential: 130 mV}
+    note: "test potential as printed; the record labels it a suspected error for −130 mV"
+  - field: measure
+    stated: proportion of patched cells of each subtype
+    terms: [measure:cardiomyocyte_subtype_proportion]
+    note: "subtype left out: the value names every subtype; each value's group (ventricular-, atrial-, nodal-like) carries it"
+  - field: measure
+    stated: action potential duration at 90% repolarization (APD90)
+    terms: [measure:action_potential_duration]
+    qualifiers: {level: APD90}
+  - field: measure
+    stated: calcium transient duration at 90% decay (CaT90)
+    terms: [measure:calcium_transient_duration]
+    qualifiers: {level: CaT90}
+  - field: measure
+    stated: ratio of CaT90 to APD90
+    terms: [measure:calcium_to_action_potential_duration_ratio]
+    qualifiers: {level: CaT90/APD90, expressed_as: fold}
+  - field: measure
+    stated: correlation between APD90 and CaT90
+    terms: [measure:between_measure_correlation]
+    qualifiers: {measures: "APD90, CaT90"}
+  - field: measure
+    stated: correlation between APD50 and CaT50
+    terms: [measure:between_measure_correlation]
+    qualifiers: {measures: "APD50, CaT50"}
+  - field: measure
+    stated: correlation between APD50 and time-to-peak of CaT
+    terms: [measure:between_measure_correlation]
+    qualifiers: {measures: "APD50, CaT time-to-peak"}
+  - field: measure
+    stated: correlation between relative DAD amplitude and relative CaT amplitude
+    terms: [measure:between_measure_correlation]
+    qualifiers: {measures: "DAD amplitude as % of AP amplitude, CaT elevation as % of CaT amplitude"}
+  - field: measure
+    stated: number of DADs with a corresponding elevation in [Ca2+]i
+    terms: [measure:afterdepolarisation_count]
+    qualifiers: {type: DAD, criterion: "with corresponding [Ca2+]i elevation"}
+  - field: measure
+    stated: number of DADs without a corresponding change in [Ca2+]i
+    terms: [measure:afterdepolarisation_count]
+    qualifiers: {type: DAD, criterion: "without corresponding [Ca2+]i change"}
+  - field: measure
+    stated: number of phase 3 EADs recorded at baseline
+    terms: [measure:afterdepolarisation_count]
+    qualifiers: {type: phase 3 EAD}
+  - field: measure
+    stated: spontaneous beating (occurrence of APs and CaTs)
+    terms: [measure:beating_presence]
+    qualifiers: {mode: spontaneous}
+  - field: measure
+    stated: proportion of cells showing each response to E-4031
+    terms: [measure:drug_response_type_cell_fraction]
+    note: "response left out: the value names every response type; each value's group (prolongation, phase 2 EAD, oscillation, cessation) carries it"
+  - field: measure
+    stated: APD90/APD50 ratio
+    terms: [measure:action_potential_duration_ratio]
+    qualifiers: {level: APD90/APD50}

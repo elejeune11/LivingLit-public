@@ -1,0 +1,838 @@
+record: 2019_Wnorowski
+vocabulary_version: 138
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: platform
+    id: platform:biocell
+    label: BioCell
+    parent: platform:culture_2d
+    definition: A fully enclosed multi-well culture vessel for spaceflight, whose wells are covered on both sides by a gas-permeable
+      membrane that is also the growth surface.
+    scope: A closed, gas-permeable flight culture vessel; not an open culture plate or dish (2D culture), a monolayer on a
+      standard surface, or a microfluidic chip chamber.
+- add_term:
+    field: substrate
+    id: substrate:gas_permeable_membrane
+    label: gas-permeable membrane
+    definition: A gas-permeable polymer membrane that serves as the growth surface, material not stated.
+    scope: A gas-permeable membrane growth surface; not rigid culture plastic (culture plate), glass, a porous mesh or a hydrogel.
+- adopt_own:
+    field: treatment
+    id: treatment:spaceflight
+    label: spaceflight
+    definition: Culture of cells aboard a spacecraft or space station, exposing them to microgravity and to launch, flight
+      and return.
+    scope: An environmental exposure of the whole culture; not simulated ischemia, cyclic stretch or another mechanical or
+      chemical treatment applied on the ground.
+    lookup: 'searched ChEBI for "spaceflight" and "microgravity": no entry (an exposure, not a chemical entity).'
+- add_qualifier:
+    id: treatment:spaceflight
+    name: duration
+    dimension: time
+- add_qualifier:
+    id: preparation:rna_extract
+    name: preservation
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:annotation_cluster_enrichment_score
+    label: functional annotation cluster enrichment score
+    dimension: dimensionless
+    definition: Enrichment score of a cluster of related functional annotation terms in a gene set (qualifier gene_set), as
+      given by functional annotation clustering.
+    scope: A score for a cluster of related annotations; not the p-value of one annotation (functional enrichment p-value),
+      not observed over expected members (annotation fold enrichment) and not a ranked-list enrichment score (normalized enrichment
+      score).
+    qualifiers:
+      gene_set:
+        dimension: text
+      annotation:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:promoter_motif_enrichment
+    label: transcription factor motif enrichment in promoters
+    dimension: dimensionless
+    definition: Over-representation of a transcription factor binding motif (qualifier motif) in the promoter sequences of
+      a gene set (qualifier gene_set) against background sequences, given as the share of target and background sequences
+      carrying it with an enrichment P.
+    scope: Enrichment of a DNA sequence motif in promoters; not enrichment of functional annotations (functional enrichment
+      p-value, annotation fold enrichment) and not the expression of the transcription factor (gene expression).
+    qualifiers:
+      motif:
+        dimension: text
+      gene_set:
+        dimension: text
+- standing_key:
+    measure: measure:annotation_cluster_enrichment_score
+    value:
+      must_match:
+      - platform@1
+      - measure.gene_set
+      - measure.annotation
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.gene_set
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:promoter_motif_enrichment
+    value:
+      must_match:
+      - platform@1
+      - measure.motif
+      - measure.gene_set
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.motif
+      - measure.gene_set
+      may_vary:
+      - cell_line
+      - day_of_measurement
+mappings:
+- field: cm_medium
+  stated: RPMI 1640 with L-GlutaMAX + B27 with insulin
+  terms:
+  - cm_medium:rpmi_1640
+  qualifiers:
+    formulation: with L-GlutaMAX
+  split:
+  - words: B27 with insulin
+    field: supplements
+  note: B27 with insulin is a supplement (cm_medium scope); the supplements field names only Hepes and PenStrep, so this is
+    a split request, not a contradiction.
+- field: supplements
+  stated: Hepes + PenStrep
+  terms:
+  - CHEBI:46756
+  - CHEBI:17334
+  - CHEBI:17076
+  note: PenStrep is penicillin plus streptomycin; no synonym added, since "PenStrep" names a mixture and would be broader
+    than either term.
+- field: preparation
+  stated: live imaging
+  terms:
+  - preparation:live_cells
+  note: Live hiPSC-CM cultures imaged in their BioCells; no synonym added, since "live imaging" also describes imaging intact
+    tissues.
+- field: time_point
+  stated: same time as post-flight samples
+  flag:
+    kind: placeholder
+    note: Refers to another group's time point instead of stating one; the post-flight time point is "10 days post return"
+      (Fig. 4 legend). Re-read time_point for the ground group.
+- field: time_point
+  stated: in microgravity
+  flag:
+    kind: not a context
+    note: A condition, not a time; the flight samples were preserved "after 4.5 weeks in microgravity", and the 4.5 weeks
+      is already treatment.duration. Re-read time_point for the flight group.
+- field: preparation
+  stated: RNAlater
+  terms:
+  - preparation:rna_extract
+  qualifiers:
+    preservation: RNAlater
+  note: Flight samples were preserved in RNAlater, then RNA was extracted for sequencing.
+- field: measure
+  stated: Pearson's coefficient of cTnT and α-actinin signals along sarcomere lines
+  terms:
+  - measure:colocalisation_coefficient
+  qualifiers:
+    proteins: cTnT, α-actinin
+  note: Pearson's coefficient of the two stains along sarcomere lines (method carries the coefficient).
+- field: measure
+  stated: sarcomere period
+  terms:
+  - measure:sarcomere_length
+  note: Period of the cTnT and α-actinin signals along sarcomere lines; the legend gives arbitrary units.
+- field: measure
+  stated: FFT power of α-actinin signal along sarcomere lines
+  terms:
+  - measure:stain_fft_peak_power
+  qualifiers:
+    protein: α-actinin
+- field: measure
+  stated: FFT power of cTnT signal along sarcomere lines
+  terms:
+  - measure:stain_fft_peak_power
+  qualifiers:
+    protein: cTnT
+- field: measure
+  stated: standard deviation of beating intervals
+  terms:
+  - measure:beat_to_beat_variability
+  qualifiers:
+    of_measure: beating interval
+    statistic: standard deviation
+- field: measure
+  stated: calcium transient duration 90
+  terms:
+  - measure:calcium_transient_duration
+  qualifiers:
+    level: duration 90
+- field: measure
+  stated: calcium transient max rise rate
+  terms:
+  - measure:calcium_transient_rise_rate
+  qualifiers:
+    statistic: max
+- field: measure
+  stated: calcium transient duration 50
+  terms:
+  - measure:calcium_transient_duration
+  qualifiers:
+    level: duration 50
+- field: measure
+  stated: calcium transient max decay rate
+  terms:
+  - measure:calcium_transient_decay_rate
+  qualifiers:
+    statistic: max
+- field: measure
+  stated: RYR2 expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: RYR2
+    scale: normalized counts
+- field: measure
+  stated: SERCA2 expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: SERCA2
+    scale: normalized counts
+- field: measure
+  stated: TNNT2 expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNT2
+    scale: normalized counts
+- field: measure
+  stated: TNNI1 expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNI1
+    scale: normalized counts
+- field: measure
+  stated: MYH7 expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MYH7
+    scale: normalized counts
+- field: measure
+  stated: MEF2D expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MEF2D
+    scale: normalized counts
+- field: measure
+  stated: MEF2C expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: MEF2C
+    scale: normalized counts
+- field: measure
+  stated: HDAC10 expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: HDAC10
+    scale: normalized counts
+- field: measure
+  stated: HDAC4 expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: HDAC4
+    scale: normalized counts
+- field: measure
+  stated: HDAC8 expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: HDAC8
+    scale: normalized counts
+- field: measure
+  stated: PPARG expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PPARG
+    scale: normalized counts
+- field: measure
+  stated: PPARA expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PPARA
+    scale: normalized counts
+- field: measure
+  stated: COUP-TFII expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: COUP-TFII
+    scale: normalized counts
+- field: measure
+  stated: KLF5 expression (normalized counts)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: KLF5
+    scale: normalized counts
+- field: measure
+  stated: DAVID functional annotation cluster enrichment score, genes down in post-flight vs ground
+  terms:
+  - measure:annotation_cluster_enrichment_score
+  qualifiers:
+    gene_set: genes down in post-flight vs ground
+- field: measure
+  stated: DAVID functional annotation cluster enrichment score, genes down in flight vs post-flight
+  terms:
+  - measure:annotation_cluster_enrichment_score
+  qualifiers:
+    gene_set: genes down in flight vs post-flight
+- field: measure
+  stated: DAVID functional annotation cluster enrichment score, genes down in flight vs ground
+  terms:
+  - measure:annotation_cluster_enrichment_score
+  qualifiers:
+    gene_set: genes down in flight vs ground
+- field: measure
+  stated: DAVID functional annotation cluster enrichment score, genes up in post-flight vs ground
+  terms:
+  - measure:annotation_cluster_enrichment_score
+  qualifiers:
+    gene_set: genes up in post-flight vs ground
+- field: measure
+  stated: DAVID functional annotation cluster enrichment score, genes up in flight vs post-flight
+  terms:
+  - measure:annotation_cluster_enrichment_score
+  qualifiers:
+    gene_set: genes up in flight vs post-flight
+- field: measure
+  stated: DAVID functional annotation cluster enrichment score, genes up in flight vs ground
+  terms:
+  - measure:annotation_cluster_enrichment_score
+  qualifiers:
+    gene_set: genes up in flight vs ground
+- field: measure
+  stated: number of differentially expressed genes shared between comparisons
+  terms:
+  - measure:shared_de_gene_count
+- field: measure
+  stated: TNNC1 expression (qPCR fold change relative to ground)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNC1
+    expressed_as: fold
+    normalised_to: ground
+- field: measure
+  stated: PDK4 expression (qPCR fold change relative to ground)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: PDK4
+    expressed_as: fold
+    normalised_to: ground
+- field: measure
+  stated: CKMT2 expression (qPCR fold change relative to ground)
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: CKMT2
+    expressed_as: fold
+    normalised_to: ground
+- field: measure
+  stated: Ronin(THAP) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Ronin(THAP)
+    gene_set: genes downregulated
+- field: measure
+  stated: GFY-Staf(?,Zf) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: GFY-Staf(?,Zf)
+    gene_set: genes downregulated
+- field: measure
+  stated: YY1(Zf) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: YY1(Zf)
+    gene_set: genes downregulated
+- field: measure
+  stated: NRF(NRF) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: NRF(NRF)
+    gene_set: genes downregulated
+- field: measure
+  stated: GFY(?) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: GFY(?)
+    gene_set: genes downregulated
+- field: measure
+  stated: NRF1(NRF) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: NRF1(NRF)
+    gene_set: genes downregulated
+- field: measure
+  stated: IRF4(IRF) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: IRF4(IRF)
+    gene_set: genes downregulated
+- field: measure
+  stated: Zfp281(Zf) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Zfp281(Zf)
+    gene_set: genes downregulated
+- field: measure
+  stated: ERG(ETS) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: ERG(ETS)
+    gene_set: genes downregulated
+- field: measure
+  stated: Pitx1(Homeobox) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Pitx1(Homeobox)
+    gene_set: genes downregulated
+- field: measure
+  stated: c-Myc(bHLH) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: c-Myc(bHLH)
+    gene_set: genes downregulated
+- field: measure
+  stated: ELF1(ETS) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: ELF1(ETS)
+    gene_set: genes downregulated
+- field: measure
+  stated: Rfx5(HTH) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Rfx5(HTH)
+    gene_set: genes downregulated
+- field: measure
+  stated: Max(bHLH) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Max(bHLH)
+    gene_set: genes downregulated
+- field: measure
+  stated: Elk1(ETS) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Elk1(ETS)
+    gene_set: genes downregulated
+- field: measure
+  stated: ETS(ETS) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: ETS(ETS)
+    gene_set: genes downregulated
+- field: measure
+  stated: Elk4(ETS) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Elk4(ETS)
+    gene_set: genes downregulated
+- field: measure
+  stated: Rfx2(HTH) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Rfx2(HTH)
+    gene_set: genes downregulated
+- field: measure
+  stated: RFX(HTH) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: RFX(HTH)
+    gene_set: genes downregulated
+- field: measure
+  stated: EWS:FLI1-fusion(ETS) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: EWS:FLI1-fusion(ETS)
+    gene_set: genes downregulated
+- field: measure
+  stated: Rfx1(HTH) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Rfx1(HTH)
+    gene_set: genes downregulated
+- field: measure
+  stated: Etv2(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Etv2(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: ERG(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: ERG(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: Fli1(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Fli1(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: EWS:FLI1-fusion(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: EWS:FLI1-fusion(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: Elk1(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Elk1(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: GABPA(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: GABPA(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: Elk4(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Elk4(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: ETS1(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: ETS1(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: GFY-Staf(?,Zf) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: GFY-Staf(?,Zf)
+    gene_set: genes upregulated
+- field: measure
+  stated: ETS(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: ETS(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: ETV4(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: ETV4(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: TR4(NR),DR1 motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: TR4(NR),DR1
+    gene_set: genes upregulated
+- field: measure
+  stated: ETV1(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: ETV1(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: GFY(?) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: GFY(?)
+    gene_set: genes upregulated
+- field: measure
+  stated: Ronin(THAP) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Ronin(THAP)
+    gene_set: genes upregulated
+- field: measure
+  stated: ELF1(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: ELF1(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: CUX1(Homeobox) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: CUX1(Homeobox)
+    gene_set: genes upregulated
+- field: measure
+  stated: Elf4(ETS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Elf4(ETS)
+    gene_set: genes upregulated
+- field: measure
+  stated: JunD(bZIP) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: JunD(bZIP)
+    gene_set: genes downregulated
+- field: measure
+  stated: CRE(bZIP) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: CRE(bZIP)
+    gene_set: genes downregulated
+- field: measure
+  stated: Nkx3.1(Homeobox) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Nkx3.1(Homeobox)
+    gene_set: genes downregulated
+- field: measure
+  stated: Isl1(Homeobox) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Isl1(Homeobox)
+    gene_set: genes downregulated
+- field: measure
+  stated: FOXK1(Forkhead) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: FOXK1(Forkhead)
+    gene_set: genes downregulated
+- field: measure
+  stated: Sp1(Zf) motif enrichment in promoters of genes downregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Sp1(Zf)
+    gene_set: genes downregulated
+- field: measure
+  stated: Sp2(Zf) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Sp2(Zf)
+    gene_set: genes upregulated
+- field: measure
+  stated: Sp1(Zf) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Sp1(Zf)
+    gene_set: genes upregulated
+- field: measure
+  stated: Sp5(Zf) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Sp5(Zf)
+    gene_set: genes upregulated
+- field: measure
+  stated: Mef2d(MADS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Mef2d(MADS)
+    gene_set: genes upregulated
+- field: measure
+  stated: Mef2c(MADS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Mef2c(MADS)
+    gene_set: genes upregulated
+- field: measure
+  stated: KLF5(Zf) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: KLF5(Zf)
+    gene_set: genes upregulated
+- field: measure
+  stated: YY1(Zf) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: YY1(Zf)
+    gene_set: genes upregulated
+- field: measure
+  stated: KLF3(Zf) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: KLF3(Zf)
+    gene_set: genes upregulated
+- field: measure
+  stated: PPARa(NR),DR1 motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: PPARa(NR),DR1
+    gene_set: genes upregulated
+- field: measure
+  stated: RXR(NR),DR1 motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: RXR(NR),DR1
+    gene_set: genes upregulated
+- field: measure
+  stated: EAR2(NR) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: EAR2(NR)
+    gene_set: genes upregulated
+- field: measure
+  stated: MITF(bHLH) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: MITF(bHLH)
+    gene_set: genes upregulated
+- field: measure
+  stated: GATA3(Zf) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: GATA3(Zf)
+    gene_set: genes upregulated
+- field: measure
+  stated: Mef2a(MADS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Mef2a(MADS)
+    gene_set: genes upregulated
+- field: measure
+  stated: Mef2b(MADS) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Mef2b(MADS)
+    gene_set: genes upregulated
+- field: measure
+  stated: Esrrb(NR) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Esrrb(NR)
+    gene_set: genes upregulated
+- field: measure
+  stated: PPARE(NR),DR1 motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: PPARE(NR),DR1
+    gene_set: genes upregulated
+- field: measure
+  stated: COUP-TFII(NR) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: COUP-TFII(NR)
+    gene_set: genes upregulated
+- field: measure
+  stated: TATA-Box(TBP) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: TATA-Box(TBP)
+    gene_set: genes upregulated
+- field: measure
+  stated: Chop(bZIP) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Chop(bZIP)
+    gene_set: genes upregulated
+- field: measure
+  stated: Atf4(bZIP) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: Atf4(bZIP)
+    gene_set: genes upregulated
+- field: measure
+  stated: TEAD2(TEA) motif enrichment in promoters of genes upregulated
+  terms:
+  - measure:promoter_motif_enrichment
+  qualifiers:
+    motif: TEAD2(TEA)
+    gene_set: genes upregulated

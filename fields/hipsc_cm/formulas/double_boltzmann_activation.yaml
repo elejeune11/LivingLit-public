@@ -1,0 +1,65 @@
+# Written by code from changes.yaml (version 99); never edited.
+formula: double_boltzmann_activation
+kind: derived
+statement: A normalised activation curve made of two independent channel populations, each with Boltzmann activation, is the
+  amplitude-weighted sum of two Boltzmann functions, Y = A/(1 + exp((VhA - V)/kA)) + B/(1 + exp((VhB - V)/kB)).
+equations:
+- Y = A/(1 + exp((VhA - V)/kA)) + B/(1 + exp((VhB - V)/kB))
+variables:
+  Y: dimensionless
+  A: dimensionless
+  B: dimensionless
+  mA: dimensionless
+  mB: dimensionless
+  V: voltage
+  VhA: voltage
+  VhB: voltage
+  kA: voltage
+  kB: voltage
+assumes:
+- Y = A*mA + B*mB
+uses:
+- formula: boltzmann_activation
+  subs:
+    m: mA
+    V: V
+    Vh: VhA
+    k: kA
+- formula: boltzmann_activation
+  subs:
+    m: mB
+    V: V
+    Vh: VhB
+    k: kB
+does_not_apply: a single channel population (one Boltzmann), components that are not additive, or a product of activation
+  and inactivation
+tests:
+- given:
+    A: 0.2
+    B: 0.8
+    V: -30.0
+    VhA: -30.0
+    kA: 6.0
+    VhB: 0.0
+    kB: 6.0
+  expect:
+    Y: 0.10535428073942789
+- given:
+    A: 0.12
+    B: 0.88
+    V: -10.0
+    VhA: -33.0
+    kA: 5.0
+    VhB: -5.0
+    kB: 5.0
+  expect:
+    Y: 0.3554742345815672
+- given:
+    A: 0.12
+    B: 0.88
+    V: -10.0
+    VhA: -33.0
+    kA: 5.0
+    VhB: -5.0
+    kB: 5.0
+  does_not_apply: 'one Boltzmann of amplitude A + B at VhA: 0.990, not 0.355'

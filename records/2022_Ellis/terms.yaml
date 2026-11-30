@@ -1,0 +1,314 @@
+record: 2022_Ellis
+vocabulary_version: 228
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- synonyms
+- add_synonym:
+    id: CHEBI:758024
+    field: differentiation_factors
+    text: bone morphogenic protein 4
+    anchor: CHIR (8 μm), and bone morphogenic protein 4
+- add_synonym:
+    id: CHEBI:41218
+    field: supplements
+    text: beta-mercaptoethanol
+    anchor: beta-mercaptoethanol (final concentration of 0.1 mm), and Pen (1%) (CM (+))
+- add_synonym:
+    id: CHEBI:17334
+    field: supplements
+    text: Pen
+    anchor: beta-mercaptoethanol (final concentration of 0.1 mm), and Pen (1%) (CM (+))
+- add_synonym:
+    id: platform:culture_2d
+    text: culture flasks
+    anchor: coated culture flasks using mTeSR
+- add_synonym:
+    id: platform:culture_2d
+    text: tissue culture flasks
+    anchor: cultured on fibronectin coated tissue culture flasks
+- add_synonym:
+    id: mechanical_load:fluid_shear_stress
+    text: physiological flow
+    anchor: reintroduced to standard culture conditions and physiological flow
+- add_synonym:
+    id: mechanical_load:static_culture
+    text: without flow
+    anchor: HEART models were incubated in anoxia (0.1% O2) without flow
+- add_synonym:
+    id: measure:extracellular_vesicle_concentration
+    text: exosome concentration
+    anchor: The observed exosome concentrations for each HEART model sample were (xe8) 0.982, 3.24, and 0.697 for Baseline, II, and RI conditions
+# ---- adopted ids
+- adopt:
+    field: disease_model
+    id: MONDO:0041656
+    label: ST-elevation myocardial infarction
+    lookup: 'livinglit lookup mondo "STEMI" and "ST elevation myocardial infarction": exact hit MONDO:0041656 (STEMI is an ontology synonym)'
+    synonyms:
+    - text: STEMI
+      anchor: diagnosed with ST-elevated myocardial infarction (STEMI)
+# ---- own terms
+- adopt_own:
+    field: treatment
+    id: treatment:anoxia
+    label: anoxia exposure
+    parent: treatment:simulated_ischemia
+    definition: An ischemia-mimicking exposure of cultured tissue to near-zero oxygen (anoxia), with no glucose or serum deprivation stated.
+    scope: Oxygen withdrawal alone as the ischemic stimulus (its O2 level goes to incubator_atmosphere); a stated reperfusion phase after it is simulated ischemia/reperfusion, and a combined low-oxygen, glucose- and serum-deprived exposure stays on the parent.
+    lookup: 'livinglit lookup chebi "anoxia": no ChEBI entity (only dioxygen, monooxygen); anoxia is an exposure, not a compound'
+    qualifiers:
+      duration: {dimension: time}
+    synonyms:
+    - text: anoxia
+      anchor: HEART models were incubated in anoxia (0.1% O2) without flow
+- add_term:
+    field: preparation
+    id: preparation:acoustic_wave_lysate
+    label: surface acoustic wave lysate
+    parent: preparation:lysate
+    definition: A fluid sample (effluent or plasma) whose vesicles are lysed by surface acoustic waves, without lysis buffer, to free their contents for measurement.
+    scope: Lysis by surface acoustic waves of a fluid sample; not a buffer or homogenisation lysate (the parent), not a nuclear, cytoplasmic, mitochondrial or myofilament fraction, and not an enzymatic tissue digest.
+    synonyms:
+    - text: SAW lysis
+      anchor: with SAW lysis (3D)
+- add_term:
+    field: preparation
+    id: preparation:unlysed_sample
+    label: unlysed sample
+    definition: A sample measured as collected, the paper stating that no lysis step was applied to it.
+    scope: Only the absence of a lysis step is stated (often the control of a lysis comparison); not a lysate, not living, fixed or dissociated cells, and not collected medium or blood when the sample itself is named.
+- add_term:
+    field: substrate
+    id: substrate:cardiac_ecm_additive
+    label: decellularized cardiac ECM additive
+    definition: Decellularized heart extracellular matrix added as a component to a gel of another material, its form (particles or solubilised) not stated.
+    scope: Cardiac dECM mixed into another gel, form not stated; not a gel made from solubilised cardiac ECM alone (decellularized cardiac ECM hydrogel), not milled particles stated as such (decellularized myocardium particles) and not an intact decellularized slice (decellularized myocardium).
+    qualifiers:
+      concentration: {dimension: text}
+      source: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:ev_marker_panel_blot
+    label: extracellular vesicle marker panel on a blot
+    parent: measure:protein_band_presence
+    dimension: categorical
+    definition: Presence or absence on a western blot of a stated panel of extracellular vesicle markers or of non-vesicle markers (qualifier markers), used to characterise a vesicle preparation.
+    scope: A panel of vesicle (or excluded non-vesicle) markers read together; not the bands or isoforms of one protein (the parent), and not a phosphorylated to total ratio.
+    qualifiers:
+      markers: {dimension: text}
+- add_qualifier:
+    id: measure:protein_staining
+    name: population
+    dimension: text
+- add_qualifier:
+    id: measure:exosome_diameter
+    name: statistic
+    dimension: text
+- standing_key:
+    measure: measure:ev_marker_panel_blot
+    value:
+      must_match: [preparation, measure.markers, treatment, genotype, disease_model]
+      may_vary: [platform, cell_line]
+    direction:
+      must_match: [contrast, measure.markers]
+      may_vary: [platform, cell_line]
+mappings:
+- field: cm_medium
+  stated: CM (+)/EGM-2 (1:1)
+  terms: [cm_medium:rpmi_1640, cm_medium:egm_2]
+  qualifiers:
+    formulation: 'CM (+) (RPMI 1640 with B27, beta-mercaptoethanol, Pen) mixed 1:1 with EGM-2'
+  note: CM (+) is defined in Section 2.4 as RPMI Medium 1640 with B27, beta-mercaptoethanol and Pen.
+- field: cm_medium
+  stated: CM (+)
+  terms: [cm_medium:rpmi_1640]
+  qualifiers:
+    formulation: 'CM (+): RPMI 1640 with B27, beta-mercaptoethanol, Pen'
+  note: The "+" in the name splits under code matching, so no synonym is added.
+- field: platform
+  stated: heart-on-chip
+  terms: [platform:perfused_hydrogel_chip]
+  qualifiers:
+    perfusion: 'CM (+)/EGM-2 through both side channels at 6 μL h−1; iEC microvessel channel beside the cardiac gel channel'
+  note: '"heart-on-chip" is too generic for a synonym of this format.'
+- field: platform
+  stated: plasma
+  flag:
+    kind: not a context
+    note: Blood plasma is the sample measured, not a culture platform; platform should be not applicable for these patient groups.
+  split:
+  - words: plasma
+    field: preparation
+- field: preparation
+  stated: without SAW lysis
+  terms: [preparation:unlysed_sample]
+  note: 'Paper: "Without the implementation of SAW lysis (3C)"; the record''s wording is not verbatim in the text, so no synonym.'
+- field: platform
+  stated: left ventricle tissue
+  terms: [platform:native_tissue]
+  qualifiers:
+    region: left ventricle
+- field: substrate
+  stated: hd-ECM laden collagen
+  terms: [substrate:collagen_hydrogel, substrate:cardiac_ecm_additive]
+  qualifiers:
+    collagen_source: rat tail
+    concentration: 10% w/v hd-ECM
+    source: human heart
+  note: 'Section 2.7: Collagen Type 1 (rat tail) at 7.3 mg mL−1 prepared with 10% w/v hd-ECM supplement.'
+- field: treatment
+  stated: anoxia
+  terms: [treatment:anoxia]
+  split:
+  - words: 0.1% O2
+    field: incubator_atmosphere
+  note: The O2 level of an ischemia-mimicking exposure belongs to incubator_atmosphere (scope of simulated ischemia).
+- field: treatment
+  stated: anoxia followed by normoxia
+  terms: [treatment:simulated_ischemia_reperfusion]
+  qualifiers:
+    ischemia: 3 h
+  note: Reperfusion time varies by group (1, 2, 3 h) and is carried by time_point, so it is not a qualifier here.
+- field: time_point
+  stated: immediately following anoxia
+  flag:
+    kind: not a context
+    note: time_point is a quantity field (state baseline only); a time relative to an event without a number does not parse. Re-read for a number (e.g. after 3 h of anoxia) or keep the wording in a note.
+- field: time_point
+  stated: prior to PCI
+  flag:
+    kind: not a context
+    note: time_point is a quantity field; "prior to PCI" gives no time. Re-read for a number, or keep the wording in a note (the PCI timing may belong to disease_model or other_conditions).
+- field: time_point
+  stated: following PCI
+  flag:
+    kind: not a context
+    note: time_point is a quantity field; "following PCI" gives no time. Re-read for a number, or keep the wording in a note.
+- field: measure
+  stated: cardiac troponin T expression
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: cardiac troponin T
+- field: measure
+  stated: VE-cadherin expression
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: VE-cadherin
+- field: measure
+  stated: cardiac troponin T expression in iECs
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: cardiac troponin T
+    population: iECs
+- field: measure
+  stated: iCM viability
+  terms: [measure:cell_viability]
+  qualifiers:
+    cell_type: iCMs
+- field: measure
+  stated: cleaved caspase-3 positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cleaved caspase-3
+    expressed_as: fold
+  note: Caspase-3-positive cell number normalised to baseline (Methods); a count of positive cells, not a caspase reporter signal.
+- field: measure
+  stated: miR-1 concentration
+  terms: [measure:mirna_expression]
+  qualifiers:
+    gene: miR-1
+- field: measure
+  stated: miR-208b concentration
+  terms: [measure:mirna_expression]
+  qualifiers:
+    gene: miR-208b
+- field: measure
+  stated: miR-499 concentration
+  terms: [measure:mirna_expression]
+  qualifiers:
+    gene: miR-499
+- field: measure
+  stated: exosome hydrodynamic diameter (mode)
+  terms: [measure:exosome_diameter]
+  qualifiers:
+    statistic: mode
+- field: measure
+  stated: exosome hydrodynamic diameter
+  terms: [measure:exosome_diameter]
+- field: measure
+  stated: EV size and shape (TEM)
+  flag:
+    kind: several measures
+    note: Vesicle size (exosome diameter) and vesicle shape are two measures in one value; the reader can write them as two items.
+- field: measure
+  stated: exosome marker expression (CD9, CD63, TSG101)
+  terms: [measure:ev_marker_panel_blot]
+  qualifiers:
+    markers: CD9, CD63, TSG101
+- field: measure
+  stated: negative marker expression (CX43, VE-Cad)
+  terms: [measure:ev_marker_panel_blot]
+  qualifiers:
+    markers: CX43, VE-Cad
+- field: measure
+  stated: CD63 and TSG101 band (subunit) pattern
+  flag:
+    kind: several measures
+    note: The band (subunit) pattern of two proteins, CD63 and TSG101, each with its own finding; the reader can write one item per protein (protein band presence).
+- field: measure
+  stated: CD63 expression relative to CD9
+  terms: [measure:protein_level]
+  qualifiers:
+    protein: CD63
+    normalised_to: CD9
+    expressed_as: normalised
+- field: measure
+  stated: TSG101 expression relative to CD9
+  terms: [measure:protein_level]
+  qualifiers:
+    protein: TSG101
+    normalised_to: CD9
+    expressed_as: normalised
+- field: measure
+  stated: mRNA expression (Nanostring panel)
+  terms: [measure:gene_set_expression]
+  qualifiers:
+    gene_set: Nanostring panel
+- field: measure
+  stated: TNNT mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: NKX 2.5 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NKX 2.5, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: MHC6 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MHC6, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: MYL2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: CASQ2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASQ2, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: GJA5 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: GJA5, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: RYR2 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: RYR2, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: CD31 mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CD31, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: VE-CAD mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: VE-CAD, expressed_as: normalised, normalised_to: GAPDH}

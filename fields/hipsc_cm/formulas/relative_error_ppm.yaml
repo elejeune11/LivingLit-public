@@ -1,0 +1,42 @@
+# Written by code from changes.yaml (version 86); never edited.
+formula: relative_error_ppm
+kind: derived
+statement: The magnitude of the difference between a measured and a reference value of the same kind, relative to the reference,
+  in parts per million (e.g. a mass error in ppm), is 10^6*|a - b|/m.
+equations:
+- e = 10^6*Abs(a - b)/m
+variables:
+  e: dimensionless
+  r: dimensionless
+  a: D
+  b: D
+  m: D
+assumes:
+- e = 10^6*r
+uses:
+- formula: absolute_difference_over_reference
+  subs:
+    r: r
+    a: a
+    b: b
+    m: m
+does_not_apply: a signed error (a - b)/m in ppm, an error in parts per hundred (%) or per billion, or an error relative to
+  the measured rather than the reference value
+tests:
+- given:
+    a: 999999.0
+    b: 1000000.0
+    m: 1000000.0
+  expect:
+    e: 1.0
+- given:
+    a: 32749.6
+    b: 32749.81
+    m: 32749.81
+  expect:
+    e: 6.41225
+- given:
+    a: 999999.0
+    b: 1000000.0
+    m: 1000000.0
+  does_not_apply: the signed form gives -1

@@ -1,0 +1,234 @@
+record: 2018_Mattapally
+formula_library_version: 100
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---------------------------------------------------------------- engraftment rate (Fig. 4C)
+  F4C_engraftment_histology.rate:
+    item: F4C_engraftment_histology
+    group: mi_sph
+    measure: "engraftment rate"
+    formula: "r = N/N0"
+    anchor: {quote: "The total number of cells from these 20 blocks was divided by the number of transplanted cells to determine the engraftment rate", where: "Methods, Engraftment rate"}
+    library: {formula: ratio_def, vars: {r: r, a: N, b: N0}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: "hcTnT/HNA-positive cells summed over 20 ten-section blocks per heart (count in every 10th section, normalized by DAPI-positive cells, times 10); no counts printed"}
+      N0: {printed: "1 × 10^6", unit: cells, anchor: {quote: "containing a total of 1 ⫻ 106 cells/animal", where: "Fig. 3 legend"}, kind: constant}
+    output: F4C_engraftment_histology.values.rate_mean_text
+    aggregation: mean of per-sample
+    note: "Expressed as a percentage (Fig. 4 legend: 'expressed as a percentage'). The per-section step ('normalized by the number of DAPI-positive cells' then 'multiplied by 10') is not written as a separate derivation: as printed, a count normalized by DAPI is a fraction, and multiplying it by 10 does not give a cell count; see the ambiguity log."
+  F4C_engraftment_bli.rate:
+    item: F4C_engraftment_bli
+    group: mi_sph
+    measure: "engraftment rate"
+    formula: "r = N/N0"
+    anchor: {quote: "the number of cells determined via BLI by the total number of cells administered and expressed as a percentage", where: "Fig. 4 legend"}
+    library: {formula: ratio_def, vars: {r: r, a: N, b: N0}}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: "engrafted cell number from BLI intensity against a standard curve of BLI intensity versus cell number; the curve's form and the counts are not printed"}
+      N0: {printed: "1 × 10^6", unit: cells, anchor: {quote: "containing a total of 1 ⫻ 106 cells/animal", where: "Fig. 3 legend"}, kind: constant}
+    output: F4C_engraftment_bli.values.rate_mean_text
+    aggregation: mean of per-sample
+  F4C_engraftment_bli.cell_number:
+    item: F4C_engraftment_bli
+    group: mi_sph
+    measure: "engrafted cell number from bioluminescence"
+    formula: "not stated"
+    anchor: {quote: "the BLI signal intensity was compared with the standard curve to determine the number of engrafted cells", where: "Methods, Engraftment rate"}
+    no_formula: "a calibration against a standard curve of BLI intensity versus known cell numbers (Fig. 4Bii); the curve's form (linear or otherwise) and its fit are not stated, and no number is printed"
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "BLI signal intensity per animal"}
+
+  # ---------------------------------------------------------------- conduction velocity (Figs. 1F, 2C-D)
+  F1F_cv.cv:
+    item: F1F_cv
+    group: sph
+    measure: "conduction velocity"
+    formula: "not stated"
+    anchor: {quote: "Conduction velocity was calculated at each recording site from local activation times and averaged across the whole map", where: "Methods, Transmembrane voltage and Ca2+ optical mapping"}
+    library: {formula: conduction_velocity_from_delay, vars: {v: v, d: d, dt: dt}}
+    inputs:
+      d: {not_stated: true, kind: per sample, note: "distance between neighbouring recording sites (110 um/diode is the array pitch, but the local-velocity method is not given)"}
+      dt: {not_stated: true, kind: per sample, note: "local activation-time difference, activation at 50% of maximum AP amplitude"}
+    output: F1F_cv.values.cv_mean
+    aggregation: mean of per-sample
+    note: "Local velocities computed by custom software and averaged over the map; the local formula (gradient, vector fit or site pairs) is not stated."
+  F2CD_cv_intra_d1.cv:
+    item: F2CD_cv_intra_d1
+    group: intra_d1
+    measure: "conduction velocity"
+    formula: "not stated"
+    anchor: {quote: "Conduction velocity was calculated at each recording site from local activation times and averaged across the whole map", where: "Methods, Transmembrane voltage and Ca2+ optical mapping"}
+    library: {formula: conduction_velocity_from_delay, vars: {v: v, d: d, dt: dt}}
+    inputs:
+      d: {not_stated: true, kind: per sample}
+      dt: {not_stated: true, kind: per sample}
+    output: F2CD_cv_intra_d1.values.cv_mean_text
+    aggregation: mean of per-sample
+  F2CD_cv_inter_d1.cv:
+    item: F2CD_cv_inter_d1
+    group: inter_d1
+    measure: "conduction velocity"
+    formula: "not stated"
+    anchor: {quote: "Conduction velocity was calculated at each recording site from local activation times and averaged across the whole map", where: "Methods, Transmembrane voltage and Ca2+ optical mapping"}
+    library: {formula: conduction_velocity_from_delay, vars: {v: v, d: d, dt: dt}}
+    inputs:
+      d: {not_stated: true, kind: per sample}
+      dt: {not_stated: true, kind: per sample}
+    output: F2CD_cv_inter_d1.values.cv_mean_text
+    aggregation: mean of per-sample
+    note: "How the interspheroid velocity was separated from the whole-map average (which sites count as the interface) is not stated."
+  F2CD_cv_inter_d7.cv:
+    item: F2CD_cv_inter_d7
+    group: inter_d7
+    measure: "conduction velocity"
+    formula: "not stated"
+    anchor: {quote: "Conduction velocity was calculated at each recording site from local activation times and averaged across the whole map", where: "Methods, Transmembrane voltage and Ca2+ optical mapping"}
+    library: {formula: conduction_velocity_from_delay, vars: {v: v, d: d, dt: dt}}
+    inputs:
+      d: {not_stated: true, kind: per sample}
+      dt: {not_stated: true, kind: per sample}
+    output: F2CD_cv_inter_d7.values.cv_mean_text
+    aggregation: mean of per-sample
+    note: "Which sites count as the interface is not stated."
+  F2CD_cv_intra_d7.cv:
+    item: F2CD_cv_intra_d7
+    group: intra_d7
+    measure: "conduction velocity"
+    formula: "not stated"
+    anchor: {quote: "Conduction velocity was calculated at each recording site from local activation times and averaged across the whole map", where: "Methods, Transmembrane voltage and Ca2+ optical mapping"}
+    library: {formula: conduction_velocity_from_delay, vars: {v: v, d: d, dt: dt}}
+    inputs:
+      d: {not_stated: true, kind: per sample}
+      dt: {not_stated: true, kind: per sample}
+    output: F2CD_cv_intra_d7.values.cv_mean
+    aggregation: mean of per-sample
+
+  # ---------------------------------------------------------------- infarct size (Fig. 3H): formula stated, no value printed
+  F3H_infarct.infarct_size:
+    item: F3H_infarct
+    measure: "infarct size"
+    formula: "I = Sc/A"
+    anchor: {quote: "infarct size was calculated according to the following formula: infarct size ⫽ (scar area)/(total LV area) ⫻ 100%", where: "Methods, Infarct size"}
+    library: {formula: ratio_def, vars: {r: I, a: Sc, b: A}}
+    inputs:
+      Sc: {not_stated: true, kind: per sample, note: "Sirius red-stained (scar) area"}
+      A: {not_stated: true, kind: per sample, note: "total LV area"}
+    note: "The ×100% is the percent unit. No value is printed (bars in Fig. 3H only; no readings)."
+
+  # ---------------------------------------------------------------- apoptosis (Fig. 5D): named percentage, no value printed
+  F5D_apoptosis.tunel_fraction:
+    item: F5D_apoptosis
+    measure: "percentage of apoptotic cells (TUNEL positive)"
+    formula: "p = Nt/N"
+    anchor: {quote: "apoptosis was quantified as the percentage of cells that were TUNEL positive", where: "Fig. 5 legend"}
+    library: {formula: ratio_def, vars: {r: p, a: Nt, b: N}}
+    inputs:
+      Nt: {not_stated: true, kind: per sample, note: "TUNEL-positive cells, counted in 5 fields/slide, 5-6 slides/animal"}
+      N: {not_stated: true, kind: per sample, note: "total cells in the same fields"}
+    aggregation: not stated
+    note: "Whether the fraction is pooled over fields or averaged per field, and the unit of replication, are not stated."
+
+  # ---------------------------------------------------------------- vessel density (Fig. 5A): named ratio, no value printed
+  F5A_vessel_mi_vs_sham.density:
+    item: F5A_vessel_mi_vs_sham
+    measure: "vessel density"
+    formula: "rho = Nv/Ar"
+    anchor: {quote: "vascular density was quantified as the number of CD31-positive structures/unit area", where: "Fig. 5 legend"}
+    library: {formula: ratio_def, vars: {r: rho, a: Nv, b: Ar}}
+    inputs:
+      Nv: {not_stated: true, kind: per sample, note: "CD31-positive structures counted"}
+      Ar: {not_stated: true, kind: not stated, note: "area examined; size and number of fields not stated"}
+    aggregation: not stated
+  F5A_vessel_sph_vs_mi.density:
+    item: F5A_vessel_sph_vs_mi
+    measure: "vessel density"
+    formula: "rho = Nv/Ar"
+    anchor: {quote: "vascular density was quantified as the number of CD31-positive structures/unit area", where: "Fig. 5 legend"}
+    library: {formula: ratio_def, vars: {r: rho, a: Nv, b: Ar}}
+    inputs:
+      Nv: {not_stated: true, kind: per sample}
+      Ar: {not_stated: true, kind: not stated}
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- heart weight / body weight (Fig. 3B): named ratio, no value printed
+  F3B_mi_vs_sham.hw_bw:
+    item: F3B_mi_vs_sham
+    measure: "heart weight-to-body weight ratio"
+    formula: "q = HW/BW"
+    anchor: {quote: "heart weight-to-body weight ratios (HW/BW) were determined for animals euthanized at week 4", where: "Fig. 3 legend"}
+    library: {formula: ratio_def, vars: {r: q, a: HW, b: BW}}
+    inputs:
+      HW: {not_stated: true, kind: per sample}
+      BW: {not_stated: true, kind: per sample}
+    aggregation: not stated
+  F3B_sph_vs_mi.hw_bw:
+    item: F3B_sph_vs_mi
+    measure: "heart weight-to-body weight ratio"
+    formula: "q = HW/BW"
+    anchor: {quote: "heart weight-to-body weight ratios (HW/BW) were determined for animals euthanized at week 4", where: "Fig. 3 legend"}
+    library: {formula: ratio_def, vars: {r: q, a: HW, b: BW}}
+    inputs:
+      HW: {not_stated: true, kind: per sample}
+      BW: {not_stated: true, kind: per sample}
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- echocardiography (Fig. 3C-F): stated only by citation
+  F3C_ef_mi_vs_sham.ef:
+    item: F3C_ef_mi_vs_sham
+    measure: "left ventricular ejection fraction"
+    formula: "not stated"
+    anchor: {quote: "Echocardiographic imaging was performed as previously described (17)", where: "Methods, Echocardiography"}
+    no_formula: "computed by Vevo Analysis software; the method is stated only by citation (17), with no formula or input dimensions; completeness list"
+  F3C_ef_sph_vs_mi.ef:
+    item: F3C_ef_sph_vs_mi
+    measure: "left ventricular ejection fraction"
+    formula: "not stated"
+    anchor: {quote: "Echocardiographic imaging was performed as previously described (17)", where: "Methods, Echocardiography"}
+    no_formula: "computed by Vevo Analysis software; the method is stated only by citation (17); completeness list"
+  F3D_fs_mi_vs_sham.fs:
+    item: F3D_fs_mi_vs_sham
+    measure: "left ventricular fractional shortening"
+    formula: "not stated"
+    anchor: {quote: "Echocardiographic imaging was performed as previously described (17)", where: "Methods, Echocardiography"}
+    no_formula: "computed by Vevo Analysis software; the method is stated only by citation (17); completeness list"
+  F3D_fs_sph_vs_mi.fs:
+    item: F3D_fs_sph_vs_mi
+    measure: "left ventricular fractional shortening"
+    formula: "not stated"
+    anchor: {quote: "Echocardiographic imaging was performed as previously described (17)", where: "Methods, Echocardiography"}
+    no_formula: "computed by Vevo Analysis software; the method is stated only by citation (17); completeness list"
+  F3E_esv_mi_vs_sham.esv:
+    item: F3E_esv_mi_vs_sham
+    measure: "left ventricular end-systolic volume"
+    formula: "not stated"
+    anchor: {quote: "Echocardiographic imaging was performed as previously described (17)", where: "Methods, Echocardiography"}
+    no_formula: "volume computed by Vevo Analysis software from echocardiographic dimensions; the geometric model is stated only by citation (17); completeness list"
+  F3E_esv_sph_vs_mi.esv:
+    item: F3E_esv_sph_vs_mi
+    measure: "left ventricular end-systolic volume"
+    formula: "not stated"
+    anchor: {quote: "Echocardiographic imaging was performed as previously described (17)", where: "Methods, Echocardiography"}
+    no_formula: "volume computed by Vevo Analysis software; the geometric model is stated only by citation (17); completeness list"
+  F3F_edv_mi_vs_sham.edv:
+    item: F3F_edv_mi_vs_sham
+    measure: "left ventricular end-diastolic volume"
+    formula: "not stated"
+    anchor: {quote: "Echocardiographic imaging was performed as previously described (17)", where: "Methods, Echocardiography"}
+    no_formula: "volume computed by Vevo Analysis software; the geometric model is stated only by citation (17); completeness list"
+  F3F_edv_sph_vs_mi.edv:
+    item: F3F_edv_sph_vs_mi
+    measure: "left ventricular end-diastolic volume"
+    formula: "not stated"
+    anchor: {quote: "Echocardiographic imaging was performed as previously described (17)", where: "Methods, Echocardiography"}
+    no_formula: "volume computed by Vevo Analysis software; the geometric model is stated only by citation (17); completeness list"
+
+assumptions: {}
+
+bounds:
+  - {item: F4C_engraftment_histology, value: F4C_engraftment_histology.values.rate_mean_text, formula: fraction_bounds}
+  - {item: F4C_engraftment_histology, value: F4C_engraftment_histology.values.rate_mean_abstract, formula: fraction_bounds}
+  - {item: F4C_engraftment_bli, value: F4C_engraftment_bli.values.rate_mean_text, formula: fraction_bounds}
+  - {item: F4C_engraftment_bli, value: F4C_engraftment_bli.values.rate_mean_abstract, formula: fraction_bounds}
+
+proposals: []

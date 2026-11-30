@@ -1,0 +1,155 @@
+record: 2020_Portillo-Esquivel
+formula_library_version: 113
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  F3e_frequency.rate:
+    item: F3e_frequency
+    group: zwire
+    formula: "f = 60*N/T"
+    anchor:
+      quote: Frequency was calculated by dividing the number of recorded beats by the length of video sample multiplied by 60 to obtain beats per minute
+      where: Experimental Section, Tissue Contraction Analysis
+    library:
+      formula: rate_per_minute_from_count
+      vars: {f: f, N: N, T: T}
+    inputs:
+      N: {not_stated: true, kind: per sample, note: number of recorded beats per video; not printed}
+      T: {not_stated: true, kind: per sample, note: "length of the video sample, in seconds as implied by multiplying by 60 to obtain beats per minute; not printed"}
+    output: F3e_frequency.values.mean_table
+    aggregation: not stated
+    alternatives:
+    - label: literal reading of the sentence, N divided by (T*60)
+      formula: "f = N/(60*T)"
+      note: the sentence can be parsed as N/(T*60), which does not give beats per minute from a window in seconds; the stated purpose (to obtain beats per minute) points to f = 60*N/T
+  F3e_contraction_time.time:
+    item: F3e_contraction_time
+    group: zwire
+    formula: "tc = tpk - t0"
+    anchor:
+      quote: Contraction time was calculated by subtracting the time point at which the contraction amplitude peak was highest minus the time point at which the contraction curve started rising from baseline
+      where: Experimental Section, Tissue Contraction Analysis
+    library:
+      formula: difference_from_reference
+      vars: {d: tc, x: tpk, x0: t0}
+    inputs:
+      tpk: {not_stated: true, kind: per sample, note: time of the contraction peak}
+      t0: {not_stated: true, kind: per sample, note: time the contraction curve starts rising from baseline}
+    output: F3e_contraction_time.values.mean_table
+    aggregation: not stated
+  F3e_relaxation_time.time:
+    item: F3e_relaxation_time
+    group: zwire
+    formula: "tr = tb - tpk"
+    anchor:
+      quote: Relaxation time was calculated by subtracting the time point at which the contraction curve returned to baseline minus the time point at which the contraction amplitude peak was highest
+      where: Experimental Section, Tissue Contraction Analysis
+    library:
+      formula: difference_from_reference
+      vars: {d: tr, x: tb, x0: tpk}
+    inputs:
+      tb: {not_stated: true, kind: per sample, note: time the contraction curve returns to baseline}
+      tpk: {not_stated: true, kind: per sample, note: time of the contraction peak}
+    output: F3e_relaxation_time.values.mean_table
+    aggregation: not stated
+  F3e_amplitude.amplitude:
+    item: F3e_amplitude
+    group: zwire
+    formula: "A = Lr - Lc"
+    anchor:
+      quote: relaxed tissue length minus contracted tissue length
+      where: Experimental Section, Tissue Contraction Analysis
+    library:
+      formula: difference_from_reference
+      vars: {d: A, x: Lr, x0: Lc}
+    inputs:
+      Lr: {not_stated: true, kind: per sample, note: relaxed tissue length; not printed for these tissues}
+      Lc: {not_stated: true, kind: per sample, note: contracted tissue length; not printed}
+    output: F3e_amplitude.values.mean_table
+    aggregation: not stated
+  F3e_rising_slope.slope:
+    item: F3e_rising_slope
+    group: zwire
+    formula: "s = (Apk - Ab)/tc"
+    anchor:
+      quote: subtracting the highest amplitude of contraction minus the baseline amplitude of contraction before that peak and then dividing by the contraction time
+      where: Experimental Section, Tissue Contraction Analysis
+    library:
+      formula: difference_over_quantity
+      vars: {r: s, x1: Apk, x2: Ab, y: tc}
+    inputs:
+      Apk: {not_stated: true, kind: per sample, note: highest amplitude of the contraction curve}
+      Ab: {not_stated: true, kind: per sample, note: baseline amplitude before that peak}
+      tc: {item: F3e_contraction_time, kind: per sample}
+    output: F3e_rising_slope.values.mean_table
+    aggregation: not stated
+    alternatives:
+    - label: peak minus baseline taken as the printed amplitude of contraction (F3e_amplitude)
+      formula: "s = A/tc"
+      note: the paper defines amplitude as relaxed minus contracted length, not explicitly as peak minus baseline of the trace; of means this gives 12.17/156.95 = 0.0775 um/ms against a printed mean 0.074, which a mean of per-sample ratios need not equal
+  F3e_normalized_amplitude.normalised:
+    item: F3e_normalized_amplitude
+    group: zwire
+    formula: not stated
+    anchor: not stated
+    no_formula: the paper prints a normalized amplitude of contraction (a.u.) but never states what the amplitude is normalised to
+    inputs:
+      A: {item: F3e_amplitude, kind: per sample}
+      ref: {not_stated: true, kind: not stated, note: the normalising quantity is not stated}
+    output: F3e_normalized_amplitude.values.mean_table
+  S3c_coherency.coherency:
+    item: S3c_coherency
+    formula: not stated
+    anchor:
+      quote: tissues coherency analysis was made using ImageJ plugin OrientationJ as previously shown.[38]
+      where: Experimental Section, Immunofluorescent Staining and Imaging
+    no_formula: method stated only by citation (OrientationJ, ref. 38); coherency from the image structure tensor is not written out; no values printed
+  S1b_modulus.modulus:
+    item: S1b_modulus
+    formula: "E = sigma/eps"
+    anchor:
+      quote: Young’s modulus was calculated from the stress and strain curve.
+      where: Experimental Section, z-Wire Scaffold Fabrication
+    library:
+      formula: linear_elastic_stress_strain
+      vars: {sigma: sigma, E: E, eps: eps}
+    inputs:
+      sigma: {not_stated: true, kind: per sample, note: compressive stress; the strain range of the fit is not stated}
+      eps: {not_stated: true, kind: per sample, note: compressive strain}
+    note: no modulus means are printed (Fig. S1b values are in the figure only and were not read); the stated range 0.5-1 MPa spans groups and is not an output
+assumptions:
+  S1b_modulus.modulus:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: not stated
+      small strain:
+        reported: not stated
+bounds: []
+proposals:
+- formula: rate_per_minute_from_count
+  kind: derived
+  statement: N evenly counted events in a window of T seconds have a frequency per minute f = 60*N/T, the event rate N/Tm with
+    the window Tm = T/60 expressed in minutes.
+  equations:
+  - f = 60*N/T
+  variables:
+    f: frequency
+    N: count
+    T: time
+    Tm: time
+  assumes:
+  - Tm = T/60
+  uses:
+  - formula: event_rate_from_count
+    subs: {f: f, N: N, T: Tm}
+  does_not_apply: a window recorded in minutes (f = N/T), intervals counted instead of events ((N - 1)/T), or a mean of
+    instantaneous rates over irregular beating
+  tests:
+  - given: {N: 10.0, T: 10.0}
+    expect: {f: 60.0}
+  - given: {N: 26.0, T: 30.0}
+    expect: {f: 52.0}
+  - given: {N: 10.0, T: 10.0}
+    does_not_apply: 'intervals counted: 60*(10 - 1)/10 = 54, not 60'

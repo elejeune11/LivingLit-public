@@ -1,0 +1,54 @@
+# Written by code from changes.yaml (version 70); never edited.
+formula: amount_from_nested_fractions
+kind: derived
+statement: A part that is a fraction f3 of a part S, which is a fraction f2 of a part L, which is a fraction f1 of a whole
+  Q, is q = Q*f1*f2*f3 (e.g. graft mass = heart mass × LV fraction × scar fraction of LV × graft fraction of scar).
+equations:
+- q = Q*f1*f2*f3
+variables:
+  q: D
+  Q: D
+  L: D
+  S: D
+  f1: dimensionless
+  f2: dimensionless
+  f3: dimensionless
+uses:
+- formula: ratio_def
+  subs:
+    r: f1
+    a: L
+    b: Q
+- formula: ratio_def
+  subs:
+    r: f2
+    a: S
+    b: L
+- formula: ratio_def
+  subs:
+    r: f3
+    a: q
+    b: S
+does_not_apply: a fraction taken of the whole rather than of the preceding part (e.g. graft size as % of the left ventricle
+  multiplied by scar size), or a mean of per-sample products compared with the product of means
+tests:
+- given:
+    Q: 2400.0
+    f1: 0.6
+    f2: 0.23
+    f3: 0.123
+  expect:
+    q: 40.7376
+- given:
+    Q: 1.0
+    f1: 0.5
+    f2: 0.5
+    f3: 0.5
+  expect:
+    q: 0.125
+- given:
+    Q: 2400.0
+    f1: 0.6
+    f2: 0.23
+    f3: 0.123
+  does_not_apply: 'graft fraction taken of the whole heart instead of the scar: 2400*0.123 = 295.2, not 40.7'

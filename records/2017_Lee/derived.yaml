@@ -1,0 +1,380 @@
+record: 2017_Lee
+formula_library_version: 34
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---- Fig. 5e: max contractile stress, sigma = E x eps (Methods 5.9), E the group's hydrogel compressive modulus
+  F5e_stress_g9.stress_g9:
+    item: F5e_stress_g9
+    group: g9
+    measure: max contractile stress
+    formula: s = E*eps
+    anchor:
+      quote: contractile stress was calculated as a function of the maximum contraction displacement and hydrogel stiffness
+      where: Section 2.3
+      file: journal_version.pdf
+    library: {formula: linear_elastic_stress_strain, vars: {sigma: s, E: E, eps: eps}}
+    inputs:
+      E:
+        value: F2c_modulus_values.values.modulus_int_abstract
+        kind: constant
+        note: 9 kPa, the intermediate-VS hydrogel's compressive modulus (acellular gels in PBS, Section 5.2); the stress Methods name
+          'E, hydrogel compressive modulus'
+      eps:
+        not_stated: true
+        kind: per sample
+        note: strain from the maximum contraction displacement of the PIV field; the reference length is not stated
+    output: F5e_stress_g9.values.stress_g9_results
+    aggregation: not stated
+    note: 'Methods 5.9 print the formula as "σ = E × ε, E: hydrogel compressive modulus" (an image in the author manuscript). No strain
+      value is printed, so the chain cannot be rebuilt from printed values; 374 Pa at E = 9 kPa implies a mean strain of about 4 %.'
+  F5e_stress_9v2.stress_g2:
+    item: F5e_stress_9v2
+    group: g2
+    measure: max contractile stress
+    formula: s = E*eps
+    anchor:
+      quote: contractile stress was calculated as a function of the maximum contraction displacement and hydrogel stiffness
+      where: Section 2.3
+      file: journal_version.pdf
+    library: {formula: linear_elastic_stress_strain, vars: {sigma: s, E: E, eps: eps}}
+    inputs:
+      E:
+        value: F2c_modulus_values.values.modulus_low_abstract
+        kind: constant
+      eps:
+        not_stated: true
+        kind: per sample
+    note: The comparison's other group (g9) is derivation F5e_stress_g9.stress_g9; no stress value is printed for g2.
+  F5e_stress_9v16.stress_g16:
+    item: F5e_stress_9v16
+    group: g16
+    measure: max contractile stress
+    formula: s = E*eps
+    anchor:
+      quote: contractile stress was calculated as a function of the maximum contraction displacement and hydrogel stiffness
+      where: Section 2.3
+      file: journal_version.pdf
+    library: {formula: linear_elastic_stress_strain, vars: {sigma: s, E: E, eps: eps}}
+    inputs:
+      E:
+        value: F2c_modulus_values.values.modulus_high_abstract
+        kind: constant
+      eps:
+        not_stated: true
+        kind: per sample
+    note: The comparison's other group (g9) is derivation F5e_stress_g9.stress_g9; no stress value is printed for g16.
+  # ---- Fig. S1b: max relaxation stress, same formula from the relaxation displacement
+  S1b_relaxstress_9v2.relax_stress_g9:
+    item: S1b_relaxstress_9v2
+    group: g9
+    measure: max relaxation stress
+    formula: s = E*eps
+    anchor:
+      quote: Relaxation stress is calculated based on displacement of the engineered tissues during CM relaxation and the hydrogel stiffness
+      where: Fig. S1 legend
+      file: NIHMS890757-supplement-SuppFigs.pdf
+    library: {formula: linear_elastic_stress_strain, vars: {sigma: s, E: E, eps: eps}}
+    inputs:
+      E:
+        value: F2c_modulus_values.values.modulus_int_abstract
+        kind: constant
+      eps:
+        not_stated: true
+        kind: per sample
+  S1b_relaxstress_9v2.relax_stress_g2:
+    item: S1b_relaxstress_9v2
+    group: g2
+    measure: max relaxation stress
+    formula: s = E*eps
+    anchor:
+      quote: Relaxation stress is calculated based on displacement of the engineered tissues during CM relaxation and the hydrogel stiffness
+      where: Fig. S1 legend
+      file: NIHMS890757-supplement-SuppFigs.pdf
+    library: {formula: linear_elastic_stress_strain, vars: {sigma: s, E: E, eps: eps}}
+    inputs:
+      E:
+        value: F2c_modulus_values.values.modulus_low_abstract
+        kind: constant
+      eps:
+        not_stated: true
+        kind: per sample
+  S1b_relaxstress_9v16.relax_stress_g16:
+    item: S1b_relaxstress_9v16
+    group: g16
+    measure: max relaxation stress
+    formula: s = E*eps
+    anchor:
+      quote: Relaxation stress is calculated based on displacement of the engineered tissues during CM relaxation and the hydrogel stiffness
+      where: Fig. S1 legend
+      file: NIHMS890757-supplement-SuppFigs.pdf
+    library: {formula: linear_elastic_stress_strain, vars: {sigma: s, E: E, eps: eps}}
+    inputs:
+      E:
+        value: F2c_modulus_values.values.modulus_high_abstract
+        kind: constant
+      eps:
+        not_stated: true
+        kind: per sample
+  # ---- Fig. 2c: compressive modulus as the slope of the stress-strain line (10-20 % strain)
+  F2c_modulus_values.modulus:
+    item: F2c_modulus_values
+    measure: compressive modulus
+    formula: s = E*eps
+    anchor:
+      quote: The compressive modulus was determined for strain ranges of 10–20% from linear curve fits of the stress vs. strain curve.
+      where: Section 5.2
+      file: nihms890757.pdf
+    library: {formula: linear_elastic_stress_strain, vars: {sigma: s, E: E, eps: eps}}
+    inputs:
+      s:
+        not_stated: true
+        kind: per sample
+        note: load over the hydrogel's cross-sectional area; area not stated
+      eps:
+        not_stated: true
+        kind: per sample
+    note: E is the fitted slope over 10–20 % strain. The printed 2, 9 and 16 kPa are the groups' names in the Abstract, not stated
+      as means, so no output is named.
+  # ---- Fig. 5d: beating rate as the inverse of the peak-to-peak interval
+  F5d_rate_9v2.rate:
+    item: F5d_rate_9v2
+    measure: beating rate
+    formula: f = 1/T
+    anchor:
+      quote: the beating rate of the engineered tissue was calculated as an inverse of time interval between consecutive contraction peaks
+        or relaxation peaks
+      where: Section 2.3
+      file: nihms890757.pdf
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T:
+        not_stated: true
+        kind: per sample
+    alternatives:
+    - label: contraction peaks
+      note: T between consecutive contraction peaks
+    - label: relaxation peaks
+      note: T between consecutive relaxation peaks
+    note: Methods report it as beats per minute (BPM); no value printed.
+  F5d_rate_9v16.rate:
+    item: F5d_rate_9v16
+    measure: beating rate
+    formula: f = 1/T
+    anchor:
+      quote: the beating rate of the engineered tissue was calculated as an inverse of time interval between consecutive contraction peaks
+        or relaxation peaks
+      where: Section 2.3
+      file: nihms890757.pdf
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T:
+        not_stated: true
+        kind: per sample
+    alternatives:
+    - label: contraction peaks
+      note: T between consecutive contraction peaks
+    - label: relaxation peaks
+      note: T between consecutive relaxation peaks
+  # ---- Discussion: ~30 times greater than the cited collagen-hydrogel stress
+  F5e_vs_tulloch.ratio:
+    item: F5e_vs_tulloch
+    measure: contractile stress
+    formula: r = a/b
+    anchor:
+      quote: hiPSC-CMs in 9 kPa hydrogels generated ~ 30 times greater contractile stress (373.5 Pa) without any mechanical stimulation.
+      where: Discussion
+      file: nihms890757.pdf
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a:
+        value: F5e_vs_tulloch.values.stress_g9_discussion
+        kind: constant
+      b:
+        value: F5e_vs_tulloch.values.stress_tulloch_nostim
+        kind: constant
+        note: cited value (Tulloch et al.), collagen hydrogel without mechanical stimulation
+    output: F5e_vs_tulloch.values.ratio_g9_tulloch
+  # ---- Fig. 2b: fraction of mass remaining (axis label Mt/M0)
+  F2b_mass_loss.mass_ratio:
+    item: F2b_mass_loss
+    measure: mass loss (Mt/M0)
+    formula: r = Mt/M0
+    anchor:
+      quote: Weight of the hydrogels was measured at different time points (0, 15, 30, 45, 60, 90, 120 min, etc.) until complete degradation.
+      where: Section 5.3
+      file: nihms890757.pdf
+    library: {formula: ratio_def, vars: {r: r, a: Mt, b: M0}}
+    inputs:
+      Mt:
+        not_stated: true
+        kind: per sample
+      M0:
+        not_stated: true
+        kind: per sample
+        note: weight at time 0
+    note: The ratio is printed only as the Fig. 2b axis label 'Mt/M0' (figure image); the Methods give the weighings. No values printed.
+  # ---- Fig. 2a: degree of VS functionalization against a gelatin loading-control peak
+  F2a_vs_functionalization.vs_degree:
+    item: F2a_vs_functionalization
+    measure: degree of VS functionalization
+    formula: not stated
+    anchor:
+      quote: The peak between 7.0 and 7.3 ppm was used as gelatin loading control
+      where: Fig. 2a legend
+      file: journal_version.pdf
+    no_formula: how the 6.0–6.9 ppm integral is combined with the loading-control peak is not stated (a ratio is the likely reading);
+      only low, intermediate and high are reported
+    inputs:
+      vs_integral:
+        not_stated: true
+        kind: per sample
+      control_integral:
+        not_stated: true
+        kind: per sample
+  # ---- Fig. 5c and S1a: max contraction/relaxation velocity from the PIV displacement field
+  F5c_velocity_2v16.velocity:
+    item: F5c_velocity_2v16
+    measure: max contraction velocity
+    formula: not stated
+    anchor:
+      quote: 'From the displacement field, the following parameters were calculated using Matlab: maximum contraction/relaxation velocity'
+      where: Section 5.9
+      file: nihms890757.pdf
+    no_formula: velocity from the PIVlab displacement field computed in Matlab; the formula (frame interval, spatial averaging, calibration)
+      is not stated
+  F5c_velocity_9v16.velocity:
+    item: F5c_velocity_9v16
+    measure: max contraction velocity
+    formula: not stated
+    anchor:
+      quote: 'From the displacement field, the following parameters were calculated using Matlab: maximum contraction/relaxation velocity'
+      where: Section 5.9
+      file: nihms890757.pdf
+    no_formula: velocity from the PIVlab displacement field computed in Matlab; the formula is not stated
+  S1a_relaxvel_2v16.velocity:
+    item: S1a_relaxvel_2v16
+    measure: max relaxation velocity
+    formula: not stated
+    anchor:
+      quote: 'From the displacement field, the following parameters were calculated using Matlab: maximum contraction/relaxation velocity'
+      where: Section 5.9
+      file: nihms890757.pdf
+    no_formula: velocity from the PIVlab displacement field computed in Matlab; the formula is not stated
+  S1a_relaxvel_9v16.velocity:
+    item: S1a_relaxvel_9v16
+    measure: max relaxation velocity
+    formula: not stated
+    anchor:
+      quote: 'From the displacement field, the following parameters were calculated using Matlab: maximum contraction/relaxation velocity'
+      where: Section 5.9
+      file: nihms890757.pdf
+    no_formula: velocity from the PIVlab displacement field computed in Matlab; the formula is not stated
+  # ---- Fig. S4: qRT-PCR normalised to GAPDH, then to the 2 kPa group
+  S4_tnni3.relative_level:
+    item: S4_tnni3
+    measure: TNNI3 mRNA level
+    formula: r = (x*g0)/(g*x0)
+    anchor:
+      quote: Data is normalized to GAPDH and further normalized to the 2 kPa group.
+      where: first-page footnote (Fig. S4 legend fragment)
+      file: nihms890757.pdf
+    library: {formula: ratio_of_products, vars: {r: r, a1: x, a2: g0, b1: g, b2: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: TNNI3 level in the sample}
+      g: {not_stated: true, kind: per sample, note: GAPDH level in the sample}
+      x0: {not_stated: true, kind: not stated, note: TNNI3 level of the 2 kPa group}
+      g0: {not_stated: true, kind: not stated, note: GAPDH level of the 2 kPa group}
+    alternatives:
+    - label: 2^-ΔΔCt
+      formula: r = 2^(-ddct)
+      note: the quantification method (ΔΔCt or standard curve) is not stated
+    aggregation: not stated
+  S4_gja1.relative_level:
+    item: S4_gja1
+    measure: GJA1 mRNA level
+    formula: r = (x*g0)/(g*x0)
+    anchor:
+      quote: Data is normalized to GAPDH and further normalized to the 2 kPa group.
+      where: first-page footnote (Fig. S4 legend fragment)
+      file: nihms890757.pdf
+    library: {formula: ratio_of_products, vars: {r: r, a1: x, a2: g0, b1: g, b2: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: GJA1 level in the sample}
+      g: {not_stated: true, kind: per sample, note: GAPDH level in the sample}
+      x0: {not_stated: true, kind: not stated, note: GJA1 level of the 2 kPa group}
+      g0: {not_stated: true, kind: not stated, note: GAPDH level of the 2 kPa group}
+    alternatives:
+    - label: 2^-ΔΔCt
+      formula: r = 2^(-ddct)
+      note: the quantification method is not stated
+    aggregation: not stated
+  S4_tnni3_tnni1.relative_ratio:
+    item: S4_tnni3_tnni1
+    measure: TNNI3/TNNI1 mRNA ratio
+    formula: r = (a*b0)/(b*a0)
+    anchor:
+      quote: Data is normalized to GAPDH and further normalized to the 2 kPa group.
+      where: first-page footnote (Fig. S4 legend fragment)
+      file: nihms890757.pdf
+    library: {formula: ratio_of_products, vars: {r: r, a1: a, a2: b0, b1: b, b2: a0}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: TNNI3 level in the sample (GAPDH cancels)}
+      b: {not_stated: true, kind: per sample, note: TNNI1 level in the sample}
+      a0: {not_stated: true, kind: not stated, note: TNNI3 level of the 2 kPa group}
+      b0: {not_stated: true, kind: not stated, note: TNNI1 level of the 2 kPa group}
+    aggregation: not stated
+    note: The TNNI3/TNNI1 ratio's own definition is cited (c38); the footnote's double normalisation is applied to it.
+assumptions:
+  F5e_stress_g9.stress_g9:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {modulus_fit: The compressive modulus was determined for strain ranges of 10–20% from linear curve fits of the stress vs. strain curve.}
+      small strain:
+        reported: not stated
+  F5e_stress_9v2.stress_g2:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {modulus_fit: The compressive modulus was determined for strain ranges of 10–20% from linear curve fits of the stress vs. strain curve.}
+      small strain:
+        reported: not stated
+  F5e_stress_9v16.stress_g16:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {modulus_fit: The compressive modulus was determined for strain ranges of 10–20% from linear curve fits of the stress vs. strain curve.}
+      small strain:
+        reported: not stated
+  S1b_relaxstress_9v2.relax_stress_g9:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {modulus_fit: The compressive modulus was determined for strain ranges of 10–20% from linear curve fits of the stress vs. strain curve.}
+      small strain:
+        reported: not stated
+  S1b_relaxstress_9v2.relax_stress_g2:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {modulus_fit: The compressive modulus was determined for strain ranges of 10–20% from linear curve fits of the stress vs. strain curve.}
+      small strain:
+        reported: not stated
+  S1b_relaxstress_9v16.relax_stress_g16:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {modulus_fit: The compressive modulus was determined for strain ranges of 10–20% from linear curve fits of the stress vs. strain curve.}
+      small strain:
+        reported: not stated
+  F2c_modulus_values.modulus:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {modulus_fit: The compressive modulus was determined for strain ranges of 10–20% from linear curve fits of the stress vs. strain curve.}
+      small strain:
+        reported: {strain_range: The compressive modulus was determined for strain ranges of 10–20% from linear curve fits of the stress vs. strain curve.}
+bounds: []
+proposals: []

@@ -1,0 +1,246 @@
+record: 2018_Horvth
+vocabulary_version: 149
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- context: synonyms and adopted ids
+- add_synonym:
+    id: preparation:dissociated_cells
+    text: isolated CMs
+    anchor: The patch-clamp recordings were measured from isolated CMs
+- add_synonym:
+    id: preparation:dissociated_cells
+    text: isolated single hiPSC-CM
+    anchor: Sharp microelectrodes were used to record action potentials in isolated single hiPSC-CM
+- add_synonym:
+    id: preparation:intact_tissue
+    text: intact muscle preparations
+    anchor: the sharp microelectrode recordings were measured from intact muscle preparations
+- add_synonym:
+    id: CHEBI:37136
+    field: treatment
+    text: Ba2+
+    anchor: hiPSC-CMs obtained from ML and EHT exposed to 1 mM Ba2+
+- adopt:
+    field: disease_model
+    id: MONDO:0005252
+    label: heart failure
+    lookup: "livinglit lookup mondo 'heart failure': exact label match MONDO:0005252; the LV samples came from patients with severe heart failure (no subtype stated, so not systolic/congestive)"
+- add_qualifier:
+    id: measurement_medium:extracellular_solution
+    name: potassium
+    dimension: concentration
+# ---- measures
+- add_synonym:
+    id: measure:cell_capacitance
+    text: cell membrane capacitance
+    anchor: amplitude and cell membrane capacitance
+- add_term:
+    field: measure
+    id: measure:between_measure_r_squared
+    label: coefficient of determination between two measures
+    parent: measure:between_measure_correlation
+    definition: R squared of a linear regression across samples of one stated measure on another (qualifier measures).
+    scope: The squared goodness of fit of a regression; the correlation coefficient r stays on the parent, and the two are not compared as values.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:log_ic50
+    label: logIC50
+    parent: measure:ic50
+    definition: The logarithm of the concentration of a compound giving half-maximal inhibition of a stated target (qualifier target), as reported from a concentration-response fit.
+    scope: An IC50 reported on a log scale; a concentration reported directly is the parent IC50, and the two are not compared as values.
+    dimension: dimensionless
+    synonyms:
+    - text: logIC50
+      anchor: 'Ba2+ sensitivity than in RA: the logIC50 values for Ba2+'
+- add_term:
+    field: measure
+    id: measure:agonist_induced_current_density_change
+    label: agonist-induced change in current density
+    parent: measure:current_density
+    definition: Change in membrane current per capacitance at a stated test potential on acute exposure to a stated agonist (qualifier agonist).
+    scope: The current a drug activates or removes, as a difference against the current before the drug; a current density measured in one condition is the parent, and a whole I-V curve is current-voltage relation.
+    dimension: current_density
+    qualifiers:
+      agonist: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:holding_current_needed_cell_fraction
+    label: cells needing holding current for stable action potentials
+    definition: Share (or count out of those recorded) of current-clamped cells in which a holding current had to be applied to elicit stable action potentials.
+    scope: A counted share of cells by a recording requirement; not the resting membrane potential, not the share of hyperpolarised cells and not the share of cells expressing a current.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:threshold_classification_predictive_value
+    label: predictive value of a threshold classification
+    definition: Probability that a sample whose stated measure (qualifier predictor) passes a threshold belongs to a stated class (qualifier predicted_class).
+    scope: How often a single-measure threshold classifies correctly; not the accuracy of a trained classifier (classifier accuracy) and not the share of samples in a class.
+    dimension: dimensionless
+    qualifiers:
+      predictor: {dimension: text}
+      predicted_class: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:current_reversal_potential
+    label: reversal potential of an ionic current
+    definition: Membrane potential at which a stated ionic current (qualifier current) reverses direction.
+    scope: A voltage read from the current-voltage relation of one current; not the resting membrane potential, not the current's activation threshold or peak voltage.
+    dimension: voltage
+    qualifiers:
+      current: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:membrane_resistance
+    label: membrane resistance
+    definition: Electrical resistance of a cell membrane, measured or computed from a voltage over a current.
+    scope: Resistance of a cell membrane; not a device sensor's resistance, not transepithelial resistance of a barrier and not vascular resistance.
+    dimension: resistance
+- add_term:
+    field: measure
+    id: measure:recording_success_fraction
+    label: share of recording attempts yielding a signal
+    definition: Share (or count out of attempts) of recording attempts in which a stated signal (qualifier signal) was recorded.
+    scope: A success rate of a recording technique; not a count of recorded waveforms (number of recorded waveforms) and not the share of cells beating.
+    dimension: dimensionless
+    qualifiers:
+      signal: {dimension: text}
+# ---- standing keys
+- standing_key:
+    measure: measure:between_measure_r_squared
+    value: {must_match: [platform@1, preparation, measure.measures, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.measures], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:log_ic50
+    value: {must_match: [platform@1, preparation, temperature, measure.target, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.target], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:agonist_induced_current_density_change
+    value: {must_match: [platform@1, preparation, temperature, measure.agonist, measure.test_potential, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.agonist], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:holding_current_needed_cell_fraction
+    value: {must_match: [platform@1, preparation, temperature, method, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:threshold_classification_predictive_value
+    value: {must_match: [platform@1, preparation, method, measure.predictor, measure.predicted_class, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.predictor, measure.predicted_class], may_vary: [cell_line]}
+- standing_key:
+    measure: measure:current_reversal_potential
+    value: {must_match: [platform@1, preparation, temperature, measurement_medium, measure.current, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.current], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:membrane_resistance
+    value: {must_match: [platform@1, preparation, temperature, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:recording_success_fraction
+    value: {must_match: [platform@1, preparation, method, measure.signal, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, method, measure.signal], may_vary: [cell_line]}
+mappings:
+# ---- context
+- field: dissociation_reagent
+  stated: collagenase II
+  terms: [dissociation_reagent:collagenase]
+  qualifiers: {type: II}
+  note: type II is the collagenase type qualifier; a synonym would drop the type
+- field: pacing
+  stated: current clamp
+  terms: [pacing:current_clamp_stimulation]
+  note: "APs elicited in current clamp at 1 Hz ('set to current clamp mode and the experiments performed at 37 °C, 1 Hz'); no synonym added because 'current clamp' alone also names unstimulated recordings"
+- field: measurement_medium
+  stated: physiological [K+]ext
+  terms: [measurement_medium:extracellular_solution]
+  qualifiers: {potassium: 5.4 mM}
+  note: the bath solution with 5.4 instead of 20 mM K+; the wording names a K+ level, not a different solution
+# ---- measures
+- field: measure
+  stated: slope of IK1 amplitude against cell capacitance
+  terms: [measure:between_measure_slope]
+  qualifiers: {measures: IK1 amplitude vs cell capacitance}
+- field: measure
+  stated: R2 of linear regression of IK1 amplitude on capacitance
+  terms: [measure:between_measure_r_squared]
+  qualifiers: {measures: IK1 amplitude vs cell capacitance}
+- field: measure
+  stated: Ba2+-sensitive IK1 current density
+  terms: [measure:current_density]
+  qualifiers: {current: IK1, test_potential: −100 mV, expressed_as: absolute}
+  note: Ba2+ sensitivity is how IK1 was isolated (method), not part of the measure
+- field: measure
+  stated: logIC50 for Ba2+ block of inward IK1
+  terms: [measure:log_ic50]
+  qualifiers: {target: inward IK1}
+  note: the blocker (Ba2+) is the unit's treatment
+- field: measure
+  stated: maximum outward IK1 current density
+  terms: [measure:current_density]
+  qualifiers: {current: outward IK1, expressed_as: absolute}
+  note: maximum outward peak during the ramp; no single test potential, so current is 'outward IK1' to keep it apart from inward IK1 at −100 mV
+- field: measure
+  stated: carbachol-induced current change at −100 mV
+  terms: [measure:agonist_induced_current_density_change]
+  qualifiers: {agonist: carbachol, test_potential: −100 mV, expressed_as: absolute}
+  note: Fig. 3D axis is Im @ −100 mV (pA/pF); the legend calls it absolute current change
+- field: measure
+  stated: Kir 2.1 transcript level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Kir 2.1, normalised_to: Gusb, expressed_as: normalised}
+- field: measure
+  stated: Kir 2.2 transcript level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Kir 2.2, normalised_to: Gusb, expressed_as: normalised}
+- field: measure
+  stated: Kir 2.3 transcript level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Kir 2.3, normalised_to: Gusb, expressed_as: normalised}
+- field: measure
+  stated: Kir 3.1 transcript level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Kir 3.1, normalised_to: Gusb, expressed_as: normalised}
+- field: measure
+  stated: Kir 3.4 transcript level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Kir 3.4, normalised_to: Gusb, expressed_as: normalised}
+- field: measure
+  stated: Kir 2.4 transcript level
+  terms: [measure:gene_expression]
+  qualifiers: {gene: Kir 2.4, normalised_to: Gusb, expressed_as: normalised}
+- field: measure
+  stated: APD90
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90, expressed_as: absolute}
+- field: measure
+  stated: cells needing holding current to elicit stable AP
+  terms: [measure:holding_current_needed_cell_fraction]
+- field: measure
+  stated: probability of correct classification as ventricle by RMP
+  terms: [measure:threshold_classification_predictive_value]
+  qualifiers: {predictor: resting membrane potential, predicted_class: ventricle}
+- field: measure
+  stated: Ba2+-sensitive absolute IK1 amplitude at −100 mV
+  terms: [measure:peak_current_amplitude]
+  qualifiers: {current: IK1, test_potential: −100 mV}
+  note: an amplitude at a hyperpolarised potential, not a peak during a depolarising pulse; the nearest existing term for an unnormalised current amplitude
+- field: measure
+  stated: reversal potential of IK1
+  terms: [measure:current_reversal_potential]
+  qualifiers: {current: IK1}
+- field: measure
+  stated: IK1 current density
+  terms: [measure:current_density]
+  qualifiers: {current: IK1, expressed_as: absolute}
+  note: published values (Amos et al., 1996) at 5.4 mM K+; test potential not printed
+- field: measure
+  stated: absolute IK1 amplitude
+  terms: [measure:peak_current_amplitude]
+  qualifiers: {current: IK1}
+  note: estimated by the paper as density × capacitance
+- field: measure
+  stated: single hiPSC-CMs with a recorded AP by sharp microelectrode
+  terms: [measure:recording_success_fraction]
+  qualifiers: {signal: action potential}
+  note: 1 of 85 trials; sharp microelectrode is the item's method

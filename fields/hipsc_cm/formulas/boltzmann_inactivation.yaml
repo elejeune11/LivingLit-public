@@ -1,0 +1,47 @@
+# Written by code from changes.yaml (version 50); never edited.
+formula: boltzmann_inactivation
+kind: derived
+statement: A steady-state inactivation (availability) curve h = 1/(1 + exp((V - Vh)/k)) is the complement of a Boltzmann activation
+  curve with the same half-maximal voltage and slope factor.
+equations:
+- h = 1/(1 + exp((V - Vh)/k))
+variables:
+  h: dimensionless
+  m: dimensionless
+  t: dimensionless
+  V: voltage
+  Vh: voltage
+  k: voltage
+assumes:
+- t = 1
+uses:
+- formula: boltzmann_activation
+  subs:
+    m: m
+    V: V
+    Vh: Vh
+    k: k
+- formula: complement_fraction
+  subs:
+    c: h
+    f: m
+    t: t
+does_not_apply: an inactivation curve with a non-zero pedestal (incomplete inactivation) or more than one component
+tests:
+- given:
+    V: -90.0
+    Vh: -90.0
+    k: 6.0
+  expect:
+    h: 0.5
+- given:
+    V: -61.5
+    Vh: -89.8
+    k: 6.1
+  expect:
+    h: 0.009571533013560386
+- given:
+    V: -61.5
+    Vh: -89.8
+    k: 6.1
+  does_not_apply: 'activation sign convention exp((Vh - V)/k): 0.990, not 0.0096'

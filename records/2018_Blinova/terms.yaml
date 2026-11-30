@@ -1,0 +1,286 @@
+record: 2018_Blinova
+vocabulary_version: 326
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---------------------------------------------------------------- measurement_medium (re-map 2026-11-28, Table S1 per site)
+  - add_term:
+      field: measurement_medium
+      id: measurement_medium:serum_free_cor4u_medium
+      label: Serum-free Cor.4U medium (Ncardia)
+      parent: measurement_medium:assay_medium
+      definition: The serum-free Cor.4U medium Ncardia supplies, used as the bath during the measurement of Cor.4U cardiomyocytes.
+      scope: The product printed as serum-free Cor.4U medium; not BMCC Medium (Axiogenesis), which a source names as its own
+        product, not FluoroBrite DMEM, Seahorse XF media, unbuffered or phenol red-free media, Opti-MEM, Live Cell Imaging
+        Solution or a calcium indicator kit buffer, and not the Cor.4U maintenance medium kept as the bath (culture medium as bath).
+      synonyms:
+        - {text: "Serum-free Cor.4U medium", anchor: "SF2=Serum-free Cor.4U medium (Ncardia)"}
+
+  # ---------------------------------------------------------------- treatment (ChEBI)
+  - adopt: {field: treatment, id: "CHEBI:6538", label: loratadine,
+            lookup: "chebi 'loratadine': exact label match CHEBI:6538; the paper names no salt"}
+  - adopt: {field: treatment, id: "CHEBI:7582", label: nitrendipine,
+            lookup: "chebi 'nitrendipine': exact label match CHEBI:7582 (racemate; the (S)-enantiomer is not stated)"}
+  - adopt: {field: treatment, id: "CHEBI:41774", label: tamoxifen,
+            lookup: "chebi 'tamoxifen': exact label match CHEBI:41774; tamoxifen citrate not stated"}
+  - adopt: {field: treatment, id: "CHEBI:3732", label: clarithromycin,
+            lookup: "chebi 'clarithromycin': exact label match CHEBI:3732"}
+  - adopt: {field: treatment, id: "CHEBI:31515", label: domperidone,
+            lookup: "chebi 'domperidone': exact label match CHEBI:31515; domperidone maleate not stated"}
+  - adopt: {field: treatment, id: "CHEBI:4717", label: droperidol,
+            lookup: "chebi 'droperidol': exact label match CHEBI:4717"}
+  - adopt: {field: treatment, id: "CHEBI:7773", label: Ondansetron,
+            lookup: "chebi 'ondansetron': exact label match CHEBI:7773; the hydrochloride salt not stated"}
+  - adopt: {field: treatment, id: "CHEBI:8212", label: pimozide,
+            lookup: "chebi 'pimozide': exact label match CHEBI:8212"}
+  - adopt: {field: treatment, id: "CHEBI:8871", label: risperidone,
+            lookup: "chebi 'risperidone': exact label match CHEBI:8871"}
+  - adopt: {field: treatment, id: "CHEBI:34545", label: Azimilide,
+            lookup: "chebi 'azimilide': exact label match CHEBI:34545; azimilide dihydrochloride not stated"}
+  - adopt: {field: treatment, id: "CHEBI:49960", label: vandetanib,
+            lookup: "chebi 'vandetanib': exact label match CHEBI:49960"}
+  - add_synonym:
+      id: "CHEBI:63622"
+      text: "D,L-sotalol"
+      anchor: "The 8 drugs in the high TdP risk category were dofetilide, azimilide, bepridil, D,L-sotalol, disopyramide, ibutilide, quinidine, and vandetanib."
+
+  # ---------------------------------------------------------------- measure
+  - add_term:
+      field: measure
+      id: measure:drug_effect_incidence
+      label: drug effect incidence
+      definition: Count or fraction of datasets, sites or preparations in which a drug produces a stated effect (qualifier
+        effect), out of those tested (qualifier counted).
+      scope: How often a drug produces a stated effect other than an arrhythmia outcome alone (repolarisation prolongation,
+        cessation of beating, or a composite of these with arrhythmia); arrhythmia outcomes alone are arrhythmia incidence,
+        single cells classed by their drug response are fraction of cells showing a type of drug response, a share of constructs
+        that stopped beating without a drug is fraction of constructs that stopped beating, and the size of the effect is its
+        own measure (drug-induced change in action potential duration, field potential duration).
+      qualifiers:
+        effect: {dimension: text}
+        counted: {dimension: text}
+      dimension: dimensionless
+  - add_term:
+      field: measure
+      id: measure:compound_classification_auc
+      label: area under the ROC curve of a compound classification
+      parent: measure:assay_predictivity
+      definition: Area under the receiver operating characteristic curve of a classification of test compounds into reference
+        classes from an assay's readouts or a model fitted to them; 0.5 is chance and 1 perfect separation.
+      scope: One number summarising the whole ROC curve; a comparison of where two assays' curves lie is position of an assay's
+        ROC curve, a single true-positive share is assay sensitivity, a single true-negative share is assay specificity, and
+        a rank concordance index is Somers' D of a compound classification.
+      dimension: dimensionless
+  - add_term:
+      field: measure
+      id: measure:compound_classification_somers_d
+      label: Somers' D of a compound classification
+      parent: measure:assay_predictivity
+      definition: Somers' D, the rank concordance (from −1 to 1) between a model's predicted risk of test compounds and their
+        reference risk categories.
+      scope: An ordinal concordance index of a compound classification; the area under its ROC curve is area under the ROC
+        curve of a compound classification, single shares are assay sensitivity or specificity, and a comparison of ROC curves
+        is position of an assay's ROC curve.
+      dimension: dimensionless
+  - set_scope:
+      id: measure:roc_curve_position
+      scope: The whole ROC curve compared between assays; a single true-positive share is assay sensitivity, a single true-negative
+        share is assay specificity, the area under one curve is area under the ROC curve of a compound classification and a
+        rank concordance index is Somers' D of a compound classification.
+  - add_term:
+      field: measure
+      id: measure:risk_model_coefficient
+      label: coefficient of a predictor in a risk classification model
+      definition: Estimated coefficient (log odds) of a stated predictor (qualifier predictor) in a stated regression model
+        (qualifier model) that classifies test compounds into clinical risk categories.
+      scope: The weight a fitted risk model gives one predictor; a regression slope of one measure on another across samples
+        is regression slope between two measures, the model's discrimination is area under the ROC curve or Somers' D of a
+        compound classification, and group separation in a multivariate model is class separation statistic of a multivariate
+        model.
+      qualifiers:
+        predictor: {dimension: text}
+        model: {dimension: text}
+      dimension: dimensionless
+  - add_term:
+      field: measure
+      id: measure:variability_by_source
+      label: variability attributed to a source by a linear model
+      parent: measure:between_sample_variability
+      definition: Variability of a stated measure (qualifier of_measure) attributed by a linear or mixed model to one source
+        (test site, cell line, concentration, residual error), as a stated statistic (qualifier statistic) in the measure's
+        units.
+      scope: Variability split by source in a fitted model; the plain spread of replicates without a model stays on the parent
+        variability across samples.
+      dimension: follows of_measure
+  - add_term:
+      field: measure
+      id: measure:solubility_issue_site_count
+      label: number of sites reporting compound solubility issues
+      definition: Number of test sites in a multisite study that reported problems dissolving a compound in their test solutions.
+      scope: A count of sites with solubility problems for a compound; the number of compounds screened is screened compound
+        count, and a measured concentration left in solution is compound concentration remaining in solution.
+      dimension: dimensionless
+
+  # ---------------------------------------------------------------- standing keys
+  - standing_key:
+      measure: measure:drug_effect_incidence
+      value: {must_match: [preparation, pacing, measure.effect, measure.counted, treatment, genotype, disease_model],
+              may_vary: [cell_line]}
+      direction: {must_match: [contrast, pacing, measure.effect], may_vary: [cell_line, day_of_measurement]}
+  - standing_key:
+      measure: measure:compound_classification_auc
+      value: {must_match: [platform@1, species, method, measure.drug_class], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.drug_class], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:compound_classification_somers_d
+      value: {must_match: [platform@1, species, method, measure.drug_class], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.drug_class], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:risk_model_coefficient
+      value: {must_match: [species, method, measure.predictor, measure.model], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.predictor], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:variability_by_source
+      value: {must_match: [platform@1, preparation, method, measure.of_measure, measure.statistic], may_vary: [cell_line]}
+      direction: {must_match: [contrast, measure.of_measure, measure.statistic], may_vary: [cell_line]}
+  - standing_key:
+      measure: measure:solubility_issue_site_count
+      value: {must_match: [treatment, measurement_medium], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line]}
+
+mappings:
+  # ---------------------------------------------------------------- treatment
+  - field: treatment
+    stated: 28 drugs
+    flag:
+      kind: several conditions
+      note: "'28 drugs' stands for the 28 test drugs pooled in units ST3, ST5, ST6, TXT1 and ST8; it names no one treatment,
+        and filling it with the 28 drugs from the Results lists would fill the field from other text. The reader may list
+        the drugs as a set or leave the pooled unit's treatment as several conditions."
+
+  # ---------------------------------------------------------------- measure
+  - field: measure
+    stated: drug-induced repolarization prolongation
+    terms: [measure:drug_effect_incidence]
+    qualifiers: {effect: "statistically significant repolarization prolongation (ddFPDc or ddAPD90c)",
+                 counted: "datasets (site/cell type combinations)"}
+    note: "The values are counts of datasets with significant prolongation; FPDc (MEA) and APD90c (VSO) are pooled by the paper
+      as one endpoint ddFPDc/APD90c, so this is one measure, not two."
+  - field: measure
+    stated: drug-induced arrhythmia-like events
+    terms: [measure:arrhythmia_incidence]
+    qualifiers: {outcome: "drug-induced arrhythmia-like events", counted: "datasets (site/cell type combinations)"}
+  - field: measure
+    stated: drug-induced repolarization prolongation or arrhythmia-like events
+    terms: [measure:drug_effect_incidence]
+    qualifiers: {effect: "statistically significant repolarization prolongation or arrhythmia-like events",
+                 counted: "datasets (site/cell type combinations)"}
+    note: "One composite outcome (a dataset counts if it shows either); the printed counts cannot be split into the two
+      outcomes, so it is mapped as one effect rather than flagged as several measures."
+  - field: measure
+    stated: drug-induced cessation of spontaneous beating
+    terms: [measure:drug_effect_incidence]
+    qualifiers: {effect: "cessation of spontaneous beating in at least 2 wells", counted: "datasets (site/cell type combinations)"}
+  - field: measure
+    stated: root of mean square error in drug-induced ddFPDc/APD90c
+    terms: [measure:variability_by_source]
+    qualifiers: {of_measure: "drug-induced ddFPDc/APD90c averaged over 28 drugs", statistic: "square root of mean square error"}
+  - field: measure
+    stated: area under the receiver operating characteristic curve
+    terms: [measure:compound_classification_auc]
+    note: "Used for model 1 (low vs intermediate/high) and model 2 (ordinal, three categories) and for their bootstrap and
+      cross-validation; drug_class differs between them, so it is left to the method of each item."
+  - field: measure
+    stated: "Somers' D"
+    terms: [measure:compound_classification_somers_d]
+    note: "No synonym added: Somers' D in general is any ordinal association and would be broader than this term."
+  - field: measure
+    stated: logistic regression model 1 prediction of TdP risk category
+    flag:
+      kind: several measures
+      note: "Item ST5_celltype_model1 holds the test of hiPSC-CM type in model 1 (p = 0.089) and AIC values 705.3 and 703.2,
+        which the finding attributes to model 2; the stated measure (a predicted risk category) is neither. The reader should
+        split it into the cell-type term of model 1 and the AIC of model 2 with and without cell type."
+  - field: measure
+    stated: ordinal regression model 2 coefficient for cell type
+    terms: [measure:risk_model_coefficient]
+    qualifiers: {predictor: "cell type (Cor.4U vs iCell2)", model: "ordinal regression model 2"}
+  - field: measure
+    stated: logistic regression coefficient for maximum repolarization change (predictor 4)
+    terms: [measure:risk_model_coefficient]
+    qualifiers: {predictor: "maximum repolarization change (predictor 4)", model: "logistic regression model 1"}
+  - field: measure
+    stated: logistic regression coefficient for repolarization change at clinical Cmax (predictor 7)
+    terms: [measure:risk_model_coefficient]
+    qualifiers: {predictor: "repolarization change at clinical Cmax (predictor 7)", model: "logistic regression model 1"}
+  - field: measure
+    stated: logistic regression coefficient for drug-induced arrhythmia-like events (predictor 1)
+    terms: [measure:risk_model_coefficient]
+    qualifiers: {predictor: "drug-induced arrhythmia-like events (predictor 1)", model: "logistic regression model 1"}
+  - field: measure
+    stated: ordinal regression coefficient for maximum repolarization change (predictor 4)
+    terms: [measure:risk_model_coefficient]
+    qualifiers: {predictor: "maximum repolarization change (predictor 4)", model: "ordinal regression model 2"}
+  - field: measure
+    stated: ordinal regression coefficient for repolarization change at clinical Cmax (predictor 7)
+    terms: [measure:risk_model_coefficient]
+    qualifiers: {predictor: "repolarization change at clinical Cmax (predictor 7)", model: "ordinal regression model 2"}
+  - field: measure
+    stated: cross-site Pearson correlation coefficient for drug-induced ddFPDc/APD90c
+    terms: [measure:replicate_correlation]
+    qualifiers: {of_measure: "drug-induced ddFPDc/APD90c over 28 drugs", replicate_level: "test sites", statistic: "Pearson"}
+  - field: measure
+    stated: specificity and sensitivity of model 1 at a risk threshold of 0.8
+    flag:
+      kind: several measures
+      note: "Two measures in one value: specificity (0.89, assay specificity for compound effects) and sensitivity (0.63, assay
+        sensitivity for compound effects). The reader should write them as two items."
+  - field: measure
+    stated: number of sites reporting drug solubility issues
+    terms: [measure:solubility_issue_site_count]
+  - field: measure
+    stated: percentage of low TdP risk drugs categorized correctly
+    terms: [measure:assay_specificity]
+    qualifiers: {drug_class: "low TdP risk"}
+    note: "Low-risk drugs are the negatives of model 1 (low vs high or intermediate), so the share categorized correctly is
+      the specificity."
+  - field: measure
+    stated: percentage of high or intermediate TdP risk drugs categorized correctly
+    terms: [measure:assay_sensitivity]
+    qualifiers: {drug_class: "high or intermediate TdP risk"}
+
+  # ---------------------------------------------------------------- measurement_medium (re-map 2026-11-28)
+  - field: measurement_medium
+    stated: Cor.4U maintenance medium
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: "Cor.4U maintenance medium (Ncardia)"}
+    note: "Table S1 code AXG: the cells' maintenance medium kept as the recording medium (antibiotics only in the maintenance
+      medium, not the recording medium). No synonym added: it would match without the qualifier naming the medium."
+  - field: measurement_medium
+    stated: iCell2 maintenance medium
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: "iCell2 maintenance medium (Cellular Dynamics)"}
+    note: "Table S1 code CDI: the cells' maintenance medium kept as the recording medium."
+  - field: measurement_medium
+    stated: DMEM + 10mM galactose + 1mM sodium pyruvate
+    terms: [measurement_medium:dmem]
+    qualifiers: {formulation: "Gibco #11966-025 + 10 mM galactose + 1 mM sodium pyruvate"}
+    note: "Table S1 code SF1 (site 2, iCell2). Galactose and pyruvate are part of the recording bath's composition, not
+      routine additions to the culture medium (supplements), so no split request."
+
+  # ---------------------------------------------------------------- measure (re-map 2026-11-28, released-data items)
+  - field: measure
+    stated: drug-induced change in repolarization duration
+    flag:
+      kind: several measures
+      note: "One item holds two measures by platform: ddFPDc (field potential duration, MEA sites 1 and 3-10) and ddAPD90c
+        (rate-corrected APD90, VSO site 2:CLY; the data file's column is ddFPDc for every platform). Each site group is one
+        platform, so the reader can write two items per unit: one over the MEA groups (field potential duration, Fridericia
+        correction) and one over the site-2 groups (beat-rate corrected action potential duration, level APD90)."
+  - field: measure
+    stated: drug-induced arrhythmic or quiescent events
+    terms: [measure:drug_effect_incidence]
+    qualifiers: {effect: "arrhythmia-like (types A-D) or quiescent (Q) event", counted: "wells"}
+    note: "Per-well occurrence of either event (the data file's EAD is 1 for Q as well); the figures plot the percentage of
+      wells. A composite of arrhythmia with cessation of beating, which drug effect incidence's scope covers, like the
+      paper's composite 'prolongation or arrhythmia-like events'."

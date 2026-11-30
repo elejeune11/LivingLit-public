@@ -1,0 +1,254 @@
+record: 2015_Mathur
+formula_library_version: 92
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  F1d_diffusion_time.tau:
+    item: F1d_diffusion_time
+    formula: not stated
+    anchor: not stated
+    no_formula: the characteristic diffusion time is said to come from the FRAP experiment; no definition, fit or equation is stated
+    inputs:
+      recovery: {item: F1d_recovery, kind: per sample}
+    output: F1d_diffusion_time.values.t
+  F1d_recovery.normalised:
+    item: F1d_recovery
+    formula: "Fn = Ft/Fpre"
+    anchor: {quote: Data was normalized by the prebleach fluorescence intensity, where: 'Methods, Diffusion characterization'}
+    library: {formula: ratio_def, vars: {r: Fn, a: Ft, b: Fpre}}
+    inputs:
+      Ft: {not_stated: true, kind: per sample}
+      Fpre: {not_stated: true, kind: not stated}
+  F2_velocity_total.mean_amplitude: &vel
+    item: F2_velocity_total
+    formula: "v = S/N"
+    anchor:
+      quote: By averaging the vector amplitude over specific regions of interest, motion velocity tracings are gained
+      where: 'Methods, Cardiomyocyte beating analysis'
+    library: {formula: mean_def, vars: {m: v, S: S, n: N}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: sum of the vector amplitudes over the region of interest}
+      N: {not_stated: true, kind: not stated, note: number of macroblocks in the region of interest}
+    note: The conversion of a block's displacement between frames to a velocity is not stated.
+  F2_velocity_x.mean_amplitude:
+    <<: *vel
+    item: F2_velocity_x
+    note: How the component along the channel axis is taken from the vectors is not stated; nor is the conversion to a velocity.
+  F2_velocity_y.mean_amplitude:
+    <<: *vel
+    item: F2_velocity_y
+    note: How the perpendicular component is taken from the vectors is not stated; nor is the conversion to a velocity.
+  S1f_motion.mean_amplitude:
+    <<: *vel
+    item: S1f_motion
+    note: The Methods sentence is about the microtissue; the record assigns the same software to this panel.
+  F3_motion.motion:
+    item: F3_motion
+    formula: not stated
+    anchor: not stated
+    no_formula: obtained by computational analysis of the movie; no equation is stated for this figure
+  F3_fluorescence.normalised:
+    item: F3_fluorescence
+    formula: "Fn = F/Fref"
+    anchor: {quote: Time-course of the normalized fluorescence intensity (green), where: Fig. 3 legend}
+    library: {formula: ratio_def, vars: {r: Fn, a: F, b: Fref}}
+    inputs:
+      F: {not_stated: true, kind: per sample}
+      Fref: {not_stated: true, kind: not stated, note: the reference of the normalisation is not stated}
+  TXT1_beat_rate.rate:
+    item: TXT1_beat_rate
+    formula: not stated
+    anchor: not stated
+    no_formula: beat rate is calculated from the motion velocity tracings with software described in a cited paper; no equation is stated
+  F4_beat_rate_iso.relative: &rel
+    item: F4_beat_rate_iso
+    formula: not stated
+    anchor: not stated
+    no_formula: only the axis label calls the beat rate relative; the operation and its reference are not stated
+  F4_beat_rate_ver.relative: {<<: *rel, item: F4_beat_rate_ver}
+  F4_beat_rate_met.relative: {<<: *rel, item: F4_beat_rate_met}
+  F4_beat_rate_e4031.relative: {<<: *rel, item: F4_beat_rate_e4031}
+  T1_c50_iso.fit:
+    item: T1_c50_iso
+    formula: not stated
+    anchor: not stated
+    no_formula: &fit the curve fit giving the half maximal concentration is not stated
+    inputs:
+      response: {item: F4_beat_rate_iso, kind: per sample}
+    output: T1_c50_iso.values.ec50_table
+  T1_c50_ver.fit:
+    item: T1_c50_ver
+    formula: not stated
+    anchor: not stated
+    no_formula: *fit
+    inputs:
+      response: {item: F4_beat_rate_ver, kind: per sample}
+    output: T1_c50_ver.values.ic50_table
+  T1_c50_met.fit:
+    item: T1_c50_met
+    formula: not stated
+    anchor: not stated
+    no_formula: *fit
+    inputs:
+      response: {item: F4_beat_rate_met, kind: per sample}
+    output: T1_c50_met.values.ic50_table
+  T1_c50_e4031.fit:
+    item: T1_c50_e4031
+    formula: not stated
+    anchor: not stated
+    no_formula: *fit
+    inputs:
+      response: {item: F4_beat_rate_e4031, kind: per sample}
+    output: T1_c50_e4031.values.ic50_table
+  T1_etpc_ver.mean:
+    item: T1_etpc_ver
+    formula: not stated
+    anchor: not stated
+    no_formula: called the mean ETPCunbound; what is averaged is not stated (the cited range 25–81 nM is printed, not its use)
+    inputs:
+      lo: {value: T1_etpc_ver.values.lo_text, kind: constant}
+      hi: {value: T1_etpc_ver.values.hi_text, kind: constant}
+    output: T1_etpc_ver.values.etpc_table
+    alternatives:
+    - {label: midpoint of the printed range, formula: "m = (lo + hi)/2", note: choice not stated by the paper}
+  T1_safety_iso.margin:
+    item: T1_safety_iso
+    formula: "SM = IC50/ETPC"
+    anchor: &t1 {quote: IC50/Average ETPCunbound, where: Table 1}
+    library: &lib {formula: ratio_def, vars: {r: SM, a: IC50, b: ETPC}}
+    inputs:
+      IC50: {value: T1_c50_iso.values.ec50_table, kind: constant, note: an EC50 for this drug}
+      ETPC: {value: T1_etpc_iso.values.etpc_table, kind: constant}
+    output: T1_safety_iso.values.sm_table
+  T1_safety_ver.margin:
+    item: T1_safety_ver
+    formula: "SM = IC50/ETPC"
+    anchor: *t1
+    library: *lib
+    inputs: &ver
+      IC50: {value: T1_c50_ver.values.ic50_table, kind: constant}
+      ETPC: {value: T1_etpc_ver.values.etpc_table, kind: constant}
+    output: T1_safety_ver.values.sm_table
+  T1_safety_ver.margin_text:
+    item: T1_safety_ver
+    formula: "SM = IC50/ETPC"
+    anchor: &txt {quote: safety margin (IC50/Mean ETPCunbound), where: Results}
+    library: *lib
+    inputs: *ver
+    output: T1_safety_ver.values.sm_text
+  T1_safety_met.margin:
+    item: T1_safety_met
+    formula: "SM = IC50/ETPC"
+    anchor: *t1
+    library: *lib
+    inputs:
+      IC50: {value: T1_c50_met.values.ic50_table, kind: constant, note: Table 1 value; the Fig. 4 legend prints 2.3 µM}
+      ETPC: {value: T1_etpc_met.values.etpc_table, kind: constant}
+    output: T1_safety_met.values.sm_table
+  T1_safety_e4031.margin:
+    item: T1_safety_e4031
+    formula: "SM = IC50/ETPC"
+    anchor: *t1
+    library: *lib
+    inputs:
+      IC50: {value: T1_c50_e4031.values.ic50_table, kind: constant, note: Table 1 value; the Fig. 4 legend prints 1.9 nM}
+      ETPC: {value: T1_etpc_e4031.values.etpc_table, kind: constant}
+    output: T1_safety_e4031.values.sm_table
+  T2_safety_mps.margin:
+    item: T2_safety_mps
+    formula: "SM = IC50/ETPC"
+    anchor: &t2 {quote: IC50/Avg. ETPCunbound, where: Table 2}
+    library: *lib
+    inputs:
+      IC50: {value: T2_ic50_mps.values.ic50, kind: constant}
+      ETPC: &e {value: T1_etpc_ver.values.etpc_caption, kind: constant}
+    output: T2_safety_mps.values.sm_table
+  T2_safety_eb30.margin:
+    item: T2_safety_eb30
+    formula: "SM = IC50/ETPC"
+    anchor: *t2
+    library: *lib
+    inputs: &eb30
+      IC50: {value: T2_ic50_eb30.values.ic50, part: mean, kind: constant}
+      ETPC: *e
+    output: T2_safety_eb30.values.sm_table
+  T2_safety_eb30.margin_text:
+    item: T2_safety_eb30
+    formula: "SM = IC50/ETPC"
+    anchor: *txt
+    library: *lib
+    inputs: *eb30
+    output: T2_safety_eb30.values.sm_text
+  T2_safety_eb82.margin:
+    item: T2_safety_eb82
+    formula: "SM = IC50/ETPC"
+    anchor: *t2
+    library: *lib
+    inputs: &eb82
+      IC50: {value: T2_ic50_eb82.values.ic50, part: mean, kind: constant}
+      ETPC: *e
+    output: T2_safety_eb82.values.sm_table
+  T2_safety_eb82.margin_text:
+    item: T2_safety_eb82
+    formula: "SM = IC50/ETPC"
+    anchor: *txt
+    library: *lib
+    inputs: *eb82
+    output: T2_safety_eb82.values.sm_text
+  T2_safety_d2.margin:
+    item: T2_safety_d2
+    formula: "SM = IC50/ETPC"
+    anchor: *t2
+    library: *lib
+    inputs: &d2
+      IC50: {value: T2_ic50_d2.values.ic50, part: mean, kind: constant}
+      ETPC: *e
+    output: T2_safety_d2.values.sm_table
+  T2_safety_d2.margin_text:
+    item: T2_safety_d2
+    formula: "SM = IC50/ETPC"
+    anchor: *txt
+    library: *lib
+    inputs: *d2
+    output: T2_safety_d2.values.sm_text
+  T2_safety_pig_cm.margin:
+    item: T2_safety_pig_cm
+    formula: "SM = IC50/ETPC"
+    anchor: *t2
+    library: *lib
+    inputs:
+      IC50: {value: T2_ic50_pig_cm.values.ic50, kind: constant}
+      ETPC: *e
+    output: T2_safety_pig_cm.values.sm_table
+  T2_safety_pig_pm.margin:
+    item: T2_safety_pig_pm
+    formula: "SM = IC50/ETPC"
+    anchor: *t2
+    library: *lib
+    inputs:
+      IC50: {value: T2_ic50_pig_pm.values.ic50, kind: constant}
+      ETPC: *e
+    output: T2_safety_pig_pm.values.sm_table
+  S1c_ctnt.fraction:
+    item: S1c_ctnt
+    formula: "f = k/N"
+    anchor: {quote: cTnT positive cells account for over 90% of the cell population, where: 'Methods, Differentiation'}
+    library: {formula: ratio_def, vars: {r: f, a: k, b: N}}
+    inputs:
+      k: {not_stated: true, kind: per sample}
+      N: {not_stated: true, kind: per sample}
+    output: S1c_ctnt.values.frac_text
+  S1d_genes.normalised:
+    item: S1d_genes
+    formula: "r = g/h"
+    anchor:
+      quote: GAPDH was used for normalization of expression levels of individual genes
+      where: 'Methods, Semi quantitative PCR'
+    library: {formula: ratio_def, vars: {r: r, a: g, b: h}}
+    inputs:
+      g: {not_stated: true, kind: per sample}
+      h: {not_stated: true, kind: per sample, note: GAPDH}
+    note: The panel shows gel bands; no normalised value is printed.
+assumptions: {}
+bounds:
+- {item: S1c_ctnt, value: S1c_ctnt.values.frac_text, formula: fraction_bounds}
+- {item: S1c_ctnt, value: S1c_ctnt.values.frac_figure, formula: fraction_bounds}

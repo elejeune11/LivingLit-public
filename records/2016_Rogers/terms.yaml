@@ -1,0 +1,160 @@
+record: 2016_Rogers
+vocabulary_version: 265
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: platform
+    id: platform:bctm
+    label: Biomimetic Cardiac Tissue Model (BCTM)
+    parent: platform:bulging_membrane_device
+    definition: A cell culture chamber whose thin PDMS membrane, coated with a gel and carrying a cell layer, sits in a fluid flow loop and is cyclically pressurised by a programmable pressure generator to mimic ventricular pressure-volume cycles.
+    scope: The named BCTM flow-loop chamber, whose membrane is driven by the loop's fluid pressure; other pneumatically bulged membrane microdevices stay on the parent.
+    synonyms:
+    - text: BCTM
+      anchor: we designed a Biomimetic Cardiac Tissue Model (BCTM)
+    - text: Biomimetic Cardiac Tissue Model
+      anchor: we designed a Biomimetic Cardiac Tissue Model (BCTM)
+- add_term:
+    field: mechanical_load
+    id: mechanical_load:hemodynamic_loading
+    label: hemodynamic loading
+    parent: mechanical_load:cyclic_stretch
+    definition: Cyclic pressure and stretch applied to a cell layer on a deformable membrane by a flow loop that mimics the pressures and volumes of the cardiac cycle (systolic and diastolic pressure, strain, frequency and how the load is applied are qualifiers).
+    scope: Cyclic stretch delivered together with set systolic and diastolic pressures that mimic the ventricle; stretch of a membrane by a device without stated cardiac-cycle pressures stays on the parent cyclic stretch.
+    synonyms:
+    - text: hemodynamic loading
+      anchor: can all be precisely manipulated to apply hemodynamic loading to culture cells
+    qualifiers:
+      pressure: {dimension: text}
+      strain: {dimension: text}
+      frequency: {dimension: frequency}
+      application: {dimension: text}
+      end point: {dimension: text}
+      duration: {dimension: time}
+- adopt_own:
+    field: cell_line
+    id: cell_line:h9c2
+    label: H9c2
+    definition: The rat embryonic heart-derived myoblast cell line H9c2.
+    scope: A rat heart-derived myoblast line, not human; not an hiPSC or hESC line or a commercial hiPSC-CM product, not primary neonatal rat ventricular myocytes, and not the mouse lines C2C12, NIH 3T3 or MC3T3.
+    lookup: "searched the pinned Cellosaurus for 'H9c2', 'H9C2', 'H9c2(2-1)' and check-id CVCL_0286: not in the pinned release (only H9 hESC and unrelated H9 lines found)"
+    synonyms:
+    - text: H9c2
+      anchor: H9c2 rat myoblast cells were cultured in DMEM-HG
+- add_synonym:
+    id: cell_line:icell_cardiomyocytes
+    text: Cellular Dynamics CMC-100-010-001
+    anchor: Human iPSC-CMs (Cellular Dynamics CMC-100-010-001)
+- add_term:
+    field: cm_medium
+    id: cm_medium:sct_cardiac_maintenance_media
+    label: Cardiac Maintenance Media (Stem Cell Theranostics)
+    parent: null
+    definition: The cardiomyocyte maintenance medium sold by Stem Cell Theranostics, serum-free, base not stated.
+    scope: The named Stem Cell Theranostics product; not ThermoFisher's Cardiomyocyte Maintenance Medium, not iCell (CDI) maintenance medium, not an unnamed supplier's maintenance medium and not a lab-made medium on a named base such as RPMI 1640 or DMEM.
+    synonyms:
+    - text: Cardiac Maintenance Media
+      anchor: including RPMI-1640 supplemented with B27 (Gibco), Cardiac Maintenance Media (Stem Cell Theranostics)
+- add_term:
+    field: measure
+    id: measure:live_dead_ratio
+    label: live-to-dead ratio
+    parent: measure:cell_viability
+    dimension: dimensionless
+    definition: Number or signal of live-stained cells divided by that of dead-stained cells in images of a sample, from a live/dead assay.
+    scope: A ratio of live to dead (rises as cells survive, unbounded); not the share of live cells among all cells (the parent), not a live-stained area fraction, not a metabolic dye signal, not cells found against cells seeded or recovered at thaw, and not the inverse dead-to-live ratio under cell death.
+    synonyms:
+    - text: ratio of live to dead cells
+      anchor: (Bottom) Ratio of live to dead cells shows statistical significance between
+- add_term:
+    field: measure
+    id: measure:actin_cytoskeleton_continuity
+    label: F-actin cytoskeleton continuity
+    parent: null
+    dimension: categorical
+    definition: Whether the F-actin cytoskeleton of cells is continuous and intact or broken up, judged from phalloidin staining images.
+    scope: Intact versus disrupted F-actin judged by eye; not the degree of bundling or stress fibres (F-actin bundling), not F-actin density, texture or arrangement uniformity, and not orientation or sarcomere organisation.
+- add_term:
+    field: measure
+    id: measure:paceable_region_location
+    label: location of paceable regions
+    parent: null
+    dimension: categorical
+    definition: Where in a culture the regions that respond to electrical pacing lie, read from optical mapping.
+    scope: The position of regions that can be paced; not the activation sequence across a culture (activation pattern), not the fastest rate a culture follows (maximum capture rate) and not the time to capture.
+- add_synonym:
+    id: measure:cell_viability
+    text: Cell Survival
+    anchor: Gradual vs Immediate Stress – Cell Survival
+- add_synonym:
+    id: measure:action_potential
+    text: Optical action potential
+    anchor: Optical action potentials were recorded using a 16×16 photodiode array
+- standing_key:
+    measure: measure:live_dead_ratio
+    value:
+      must_match: [platform@1, cell_types, mechanical_load, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:actin_cytoskeleton_continuity
+    value:
+      must_match: [platform@1, preparation, cell_types, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:paceable_region_location
+    value:
+      must_match: [platform, preparation, pacing, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: cm_medium
+  stated: DMEM-HG
+  terms: [cm_medium:dmem]
+  qualifiers:
+    glucose: HG
+- field: cell_types
+  stated: rat myoblast
+  terms: [CL:0000056]
+  split:
+  - words: rat
+    field: species
+  note: species is already 'rat' and agrees
+- field: supplements
+  stated: 10% FBS + 1X pen/strep
+  terms: [supplements:fetal_bovine_serum, CHEBI:201577]
+  qualifiers:
+    concentration: 10%
+  note: concentration 10% is the FBS's; pen/strep is printed as 1X
+- field: measurement_medium
+  stated: plain DMEM-HG
+  terms: [measurement_medium:dmem]
+  qualifiers:
+    formulation: plain, HG
+- field: preparation
+  stated: monolayer
+  terms: [preparation:live_cells]
+  split:
+  - words: monolayer
+    field: platform
+  note: the monolayer was transferred live into a perfusion chamber for optical mapping; 'monolayer' itself names the platform
+- field: measure
+  stated: cell alignment
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers:
+    structure: cells
+  note: alignment judged by eye from f-actin images; 'cell alignment' alone is not given as a synonym because it may be quantified elsewhere
+- field: measure
+  stated: cardiac troponin T staining
+  terms: [measure:protein_staining]
+  qualifiers:
+    protein: cardiac troponin T

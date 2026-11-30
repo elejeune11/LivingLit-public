@@ -1,0 +1,100 @@
+record: 2022_Kawai
+vocabulary_version: 250
+agent: {model: llm, instructions: terms_v4}
+edits:
+  - adopt:
+      field: cell_line
+      id: CVCL_T792
+      label: 253G4
+      lookup: "cellosaurus '253G4': exact label match CVCL_T792 (synonyms 253-G4, 253G-4, HPS4291)"
+  - add_synonym: {id: platform:culture_2d, text: 2-dimensional culture system, anchor: "grown in a 2-dimensional culture system with metabolic selection"}
+  - add_synonym: {id: platform:cell_aggregate, text: spherical COs, anchor: "to form spherical COs"}
+  - add_synonym: {id: cm_medium:alpha_mem, text: MEM-α, anchor: "minimum essential medium-α (MEM-α"}
+  - add_synonym: {id: measure:engraftment, text: engraftment, anchor: "The HE staining shows engraftment of the T-EHTs"}
+  - add_term:
+      field: hipsc_medium
+      id: hipsc_medium:stemfit_product_not_stated
+      label: StemFit, product not stated
+      definition: An Ajinomoto StemFit hiPSC maintenance medium whose product (such as AK02N) the source does not name.
+      scope: StemFit named without its product, or as a modified StemFit; StemFit AK02N when the source names it, and not mTeSR, Essential 8, StemFlex, MEF-conditioned or an unnamed growth medium.
+      synonyms: [{text: modified StemFit, anchor: "using modified StemFit media"}]
+  - add_qualifier: {id: platform:needle_array_spheroid_patch, name: geometry, dimension: text}
+  - add_term:
+      field: preparation
+      id: preparation:explanted_implant
+      label: explanted implant
+      parent: preparation:intact_tissue
+      definition: An engineered tissue implanted in an animal and then removed, with or without surrounding host tissue, and measured whole and alive ex vivo.
+      scope: A living implant measured after removal from the host; an implant measured in the living animal is implanted tissue, a host heart carrying an implant is explanted host heart, and not a Langendorff-perfused heart, a tissue slice or a heart in a living animal.
+  - add_term:
+      field: measure
+      id: measure:blood_filled_implant_vessels
+      label: blood-filled vessels in an implant
+      parent: measure:vessel_perfusion
+      definition: Presence of lumens or vessel-like structures containing red blood cells in an implanted construct, seen in stained sections and taken as a sign of perfusion by the host circulation.
+      scope: Perfusion judged from red blood cells in lumens without an injected tracer; vessels carrying an injected tracer stay on the parent.
+      dimension: categorical
+  - standing_key:
+      measure: measure:blood_filled_implant_vessels
+      value: {must_match: [species, preparation, treatment, genotype, disease_model], may_vary: [cell_line]}
+      direction: {must_match: [contrast], may_vary: [cell_line, time_point]}
+mappings:
+  - field: platform
+    stated: tubular EHTs
+    terms: [platform:needle_array_spheroid_patch]
+    qualifiers: {geometry: tubular}
+    note: "Spheroids (hiPSC-COs) loaded by a bio-3D printer on a 9 × 9 needle array in a tubular design and fused there; tubular geometry as a qualifier. No synonym: 'tubular EHTs' could name other tube formats (pulsatile conduit)."
+  - field: preparation
+    stated: cut open
+    terms: [preparation:intact_tissue]
+    note: "Live T-EHT removed from the needle array and cut open before transplantation; mapped to the broader intact tissue."
+  - field: preparation
+    stated: in vivo
+    terms: [preparation:implanted_tissue]
+    note: "T-EHT imaged in the living mouse after transplantation. No synonym: 'in vivo' is broader (a heart in a living animal)."
+  - {field: preparation, stated: explanted, terms: [preparation:explanted_implant]}
+  - {field: measure, stated: cTnT-positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: cTnT}}
+  - {field: measure, stated: α-actinin immunostaining, terms: [measure:protein_staining], qualifiers: {protein: α-actinin}}
+  - field: measure
+    stated: roundness
+    terms: [measure:tissue_morphology]
+    qualifiers: {feature: roundness}
+    note: "Judged by eye from images of whole COs; no index printed, so not construct outline roundness index."
+  - {field: measure, stated: outline circularity, terms: [measure:tissue_morphology], qualifiers: {feature: outline circularity}}
+  - field: measure
+    stated: sphericity
+    terms: [measure:tissue_morphology]
+    qualifiers: {feature: sphericity}
+    note: "Stated in words from images; no sphericity index printed, so not cell aggregate sphericity."
+  - field: measure
+    stated: contraction
+    terms: [measure:fractional_area_change]
+    qualifiers: {expressed_as: fold, normalised_to: minimum area}
+    note: "Item definition 'fold change compared to the minimum area' (Fig. 1D,E): CO area change as a fold of the minimum (contracted) area."
+  - {field: measure, stated: "cTnT, CD31 and CD90 distribution", terms: [measure:cell_spatial_distribution], qualifiers: {population: "cTnT-, CD31- and CD90-positive cells"}}
+  - {field: measure, stated: CO fusion, terms: [measure:tissue_formation], qualifiers: {criterion: CO spheroids fused into a tubular shape}}
+  - {field: measure, stated: cTnT and CD31 distribution, terms: [measure:cell_spatial_distribution], qualifiers: {population: cTnT- and CD31-positive cells}}
+  - {field: measure, stated: striations, terms: [measure:sarcomere_organisation], qualifiers: {aspect: striations}}
+  - {field: measure, stated: vimentin distribution, terms: [measure:cell_spatial_distribution], qualifiers: {population: vimentin-positive cells}}
+  - field: measure
+    stated: MLC2v-positive cells relative to MLC2a-positive cells
+    terms: [measure:marker_positive_ratio]
+    qualifiers: {markers: MLC2v-positive / MLC2a-positive}
+    note: "Stated in words (more MLC2v- than MLC2a-positive cells); no counts."
+  - {field: measure, stated: spontaneous beating, terms: [measure:beating_presence], qualifiers: {mode: spontaneous}}
+  - {field: measure, stated: far-red fluorescence, terms: [measure:whole_tissue_fluorescence], qualifiers: {label: far-red}}
+  - {field: measure, stated: luminal structures with red blood cells, terms: [measure:blood_filled_implant_vessels]}
+  - {field: measure, stated: "MLC2v, cTnT and vimentin distribution", terms: [measure:cell_spatial_distribution], qualifiers: {population: "MLC2v-, cTnT- and vimentin-positive cells"}}
+  - {field: measure, stated: striation distinctness, terms: [measure:sarcomere_organisation], qualifiers: {aspect: striation distinctness}}
+  - field: measure
+    stated: survival
+    terms: [measure:engraftment]
+    note: "Survival of the implanted T-EHT as a whole for 1 m in the mouse; engraftment's scope keeps survival of the graft as a whole on it."
+  - field: measure
+    stated: movement of the T-EHT
+    terms: [measure:contraction_motion_amplitude]
+    qualifiers: {metric: movement of tracked points in pixels}
+    note: "Trace of tracked points' movement (pixels) of the explanted beating T-EHT; pixels are not length units, so not contraction displacement."
+  - {field: measure, stated: MLC2v and N-cadherin distribution, terms: [measure:cardiac_marker_panel_staining], qualifiers: {markers: "MLC2v, N-cadherin"}}
+  - {field: measure, stated: cTnT distribution, terms: [measure:cell_spatial_distribution], qualifiers: {population: cTnT-positive cells}}
+  - {field: measure, stated: MLC2a-positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: MLC2a}}

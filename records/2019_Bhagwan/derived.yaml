@@ -1,0 +1,123 @@
+record: 2019_Bhagwan
+formula_library_version: 93
+
+derived:
+
+  F4A_d0.fold:
+    item: F4A_d0
+    measure: "HOXA9 expression"
+    formula: "r = 2^(-ddct)"
+    anchor: {quote: "Relative quantification was calculated using the ΔΔCT method", where: "Methods, Gene expression analysis by qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: "not stated", note: "no Ct values are printed; the FigShare qPCR XLS files are not available"}
+    output: F4A_d0.values.fold_d0
+    output_unit: "fold"
+    note: "Normalisation is to the housekeeping gene B2M or PP1A and the calibrator is the untargeted hiPSC control; neither Ct is printed, so the step cannot be rebuilt."
+
+  F4A_d10.fold:
+    item: F4A_d10
+    measure: "HOXA9 expression"
+    formula: "r = 2^(-ddct)"
+    anchor: {quote: "Relative quantification was calculated using the ΔΔCT method", where: "Methods, Gene expression analysis by qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: "not stated", note: "no Ct values are printed"}
+    output: F4A_d10.values.fold_d10
+    output_unit: "fold"
+
+  F4D_d2.fold:
+    item: F4D_d2
+    measure: "HOXA9 expression"
+    formula: "r = 2^(-ddct)"
+    anchor: {quote: "Relative quantification was calculated using the ΔΔCT method", where: "Methods, Gene expression analysis by qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: "not stated", note: "no Ct values are printed"}
+    output: F4D_d2.values.fold_h2
+    output_unit: "fold"
+
+  F4D_d12.fold:
+    item: F4D_d12
+    measure: "HOXA9 expression"
+    formula: "r = 2^(-ddct)"
+    anchor: {quote: "Relative quantification was calculated using the ΔΔCT method", where: "Methods, Gene expression analysis by qPCR"}
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: "not stated", note: "no Ct values are printed"}
+    output: F4D_d12.values.fold_h12
+    output_unit: "fold"
+
+  F5D_values.fold_hom_wt:
+    item: F5D_values
+    measure: "percentage of Ca2+ transients deemed abnormal"
+    formula: "r = a/b"
+    anchor: {quote: "This represented a ten-fold increase in the occurrence of aberrant Ca2+ transients in the homozygous mutant compared to isogenic wild-type control", where: "Results, AAVS1-targeted R-GECO1.0 expressing clones as a tool for in vitro disease modelling and drug screening"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {value: "F5D_values.values.ab_hom", part: mean, kind: "per sample"}
+      b: {value: "F5D_values.values.ab_wt", part: mean, kind: "per sample"}
+    output: F5D_values.values.fold_hom_wt
+    output_unit: "fold"
+    aggregation: "of means"
+    alternatives:
+      - {label: "increase as a relative change", formula: "r = (a - b)/b", note: "the word 'increase' may mean the fractional increase (9.2) rather than the ratio (10.2)"}
+    note: "The printed value is the word 'ten-fold', not a number; 11.2 / 1.1 = 10.2."
+
+  TXT1_dox.fold_drop:
+    item: TXT1_dox
+    measure: "transgene expression"
+    formula: "r = a/b"
+    anchor: {quote: "doxycycline induced a peak in transgene expression after two days but this reduced by up to ten-thousand-fold", where: "Abstract"}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: "not stated", note: "the abstract does not say which peak value is meant; the candidates are the day-0 cardiomyocyte value (22738-fold) and the day-2 haematopoietic value (45666-fold)"}
+      b: {not_stated: true, kind: "not stated", note: "candidates are the day-10 value (175-fold) and the day-12 value (64-fold)"}
+    output: TXT1_dox.values.fold_drop
+    output_unit: "fold"
+    note: "The record flags this value as a suspected error: no pair of the printed fold values gives ten thousand (22738/175 = 130; 45666/64 = 714)."
+
+assumptions:
+
+  F4A_d0.fold:
+    model: ddct_relative_expression
+    assumptions:
+      "amplification efficiency near 100 %": {reported: not stated}
+      "equal amplification efficiencies of target and reference": {reported: not stated}
+
+  F4A_d10.fold:
+    model: ddct_relative_expression
+    assumptions:
+      "amplification efficiency near 100 %": {reported: not stated}
+      "equal amplification efficiencies of target and reference": {reported: not stated}
+
+  F4D_d2.fold:
+    model: ddct_relative_expression
+    assumptions:
+      "amplification efficiency near 100 %": {reported: not stated}
+      "equal amplification efficiencies of target and reference": {reported: not stated}
+
+  F4D_d12.fold:
+    model: ddct_relative_expression
+    assumptions:
+      "amplification efficiency near 100 %": {reported: not stated}
+      "equal amplification efficiencies of target and reference": {reported: not stated}
+
+bounds:
+  - {item: F2A_rgeco, value: "F2A_rgeco.values.rgeco_aw3_legend", formula: fraction_bounds}
+  - {item: F2A_rgeco, value: "F2A_rgeco.values.rgeco_am12_legend", formula: fraction_bounds}
+  - {item: F2A_oct4, value: "F2A_oct4.values.oct4_aw3", formula: fraction_bounds}
+  - {item: F2A_range_wt, value: "F2A_range_wt.values.max_wt", formula: fraction_bounds}
+  - {item: F2A_range_wt, value: "F2A_range_wt.values.min_wt", formula: fraction_bounds}
+  - {item: F2A_range_mut, value: "F2A_range_mut.values.max_mut", formula: fraction_bounds}
+  - {item: F2D_pair, value: "F2D_pair.values.rgeco_hom2", formula: fraction_bounds}
+  - {item: F3A_het, value: "F3A_het.values.rgeco_cm_het", formula: fraction_bounds}
+  - {item: F3A_hom, value: "F3A_hom.values.rgeco_cm_hom", formula: fraction_bounds}
+  - {item: F3D_pair, value: "F3D_pair.values.rgeco_puro", formula: fraction_bounds}
+  - {item: F5D_values, value: "F5D_values.values.ab_hom", formula: fraction_bounds}
+  - {item: F5G_pair, value: "F5G_pair.values.ab_het", formula: fraction_bounds}
+  - {item: F5HI_pair, value: "F5HI_pair.values.ab_veh", formula: fraction_bounds}
+  - {item: TXT1_range_hipsc, value: "TXT1_range_hipsc.values.max_hipsc", formula: fraction_bounds}
+  - {item: TXT1_silencing, value: "TXT1_silencing.values.rgeco_hipsc_high", formula: fraction_bounds}
+
+proposals: []

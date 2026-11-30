@@ -1,0 +1,209 @@
+record: 2015_Chen
+vocabulary_version: 147
+agent: {model: llm, instructions: terms_v4}
+edits:
+- add_term:
+    field: hipsc_medium
+    id: hipsc_medium:stempro_hesc_sfm
+    label: StemPro hESC SFM
+    parent: null
+    definition: StemPro hESC SFM (Thermo Fisher Scientific), a serum-free, feeder-free medium for human pluripotent stem cells, used with added bFGF.
+    scope: StemPro hESC SFM; not mTeSR1, Essential 8, StemFlex, FTDA, StemFit, MEF-conditioned or KSR medium, and not an unnamed serum-free medium.
+- add_term:
+    field: platform
+    id: platform:stirred_suspension_aggregate
+    label: aggregates in stirred suspension culture
+    parent: platform:cell_aggregate
+    definition: Scaffold-free cell aggregates, undifferentiated or differentiating, kept in suspension in an agitated vessel such as a spinner flask.
+    scope: Aggregates in a stirred or agitated vessel (spinner flask, stirred bioreactor), whether expanding or differentiating; aggregates differentiated in static suspension are embryoid bodies, and several aggregates fused into one tissue are organoid aggregate macrotissue.
+    synonyms:
+    - {text: spinner flask, anchor: "Based on the previous results from static suspension cultures in 6-well plates and the stirring rate evaluation in 125mL spinner flasks"}
+- add_term:
+    field: substrate
+    id: substrate:matrix_free
+    label: matrix-free
+    parent: null
+    definition: No matrix, scaffold or coated surface; cells are cultured as free-floating aggregates in suspension.
+    scope: Use only when the paper states that no matrix is used; any material the cells sit on or in (a plate, glass, a hydrogel, a coating) goes to its own term.
+- add_term:
+    field: dissociation_reagent
+    id: dissociation_reagent:liberase_th
+    label: Liberase TH
+    parent: dissociation_reagent:liberase
+    definition: Liberase TH (Roche), the Liberase blend of purified collagenases I and II with a high level of the neutral protease thermolysin.
+    scope: The TH grade of Liberase; Liberase of an unstated grade stays on the parent.
+- adopt:
+    field: cell_line
+    id: CVCL_B854
+    label: ESI-017
+    lookup: "livinglit lookup cellosaurus 'ESI-017' gave CVCL_B854 ESI-017 (exact match)"
+- adopt_own:
+    field: cell_line
+    id: cell_line:chen2015_wu_gift_hipsc
+    label: hiPSC line from Joseph Wu used in the Chen 2015 study (unnamed)
+    definition: An unnamed human iPSC line given by Dr. Joseph Wu (Stanford) and used by Chen et al. 2015 for suspension cardiac differentiation.
+    scope: The one hiPSC line of the Chen 2015 study, from Joseph Wu's lab and unnamed; any named line, and unnamed lines of other studies, have their own terms.
+    lookup: The paper names no line, only 'a hiPSC line (a gift from Dr. Joseph Wu, Stanford)'; nothing to search in Cellosaurus without a name.
+- add_synonym:
+    id: measure:upstroke_velocity
+    text: maximal upstroke velocity (Vmax)
+    anchor: "the maximal upstroke velocity (Vmax) measured as V/s was 34.2±3.6"
+- add_synonym:
+    id: measure:cell_death
+    text: dead cells
+    anchor: evidence.F2_dead_cells.anchor
+- add_qualifier:
+    id: measure:aggregate_diameter
+    name: statistic
+    dimension: text
+- add_term:
+    field: measure
+    id: measure:cell_yield_per_culture_volume
+    label: cell yield per culture volume
+    parent: null
+    dimension: number_per_volume
+    qualifiers:
+      cell_type: {dimension: text}
+    definition: Number of cells harvested from a suspension culture per millilitre (or litre) of culture volume, for a stated cell type (qualifier cell_type).
+    scope: Cells harvested per volume of culture medium; not cardiomyocytes per input hiPSC (cardiomyocyte yield per input hiPSC), not cells in one construct, well or batch (cell number per construct) and not cells per tissue volume.
+- add_term:
+    field: measure
+    id: measure:cryopreserved_cell_recovery
+    label: cell recovery after cryopreservation
+    parent: measure:cell_viability
+    dimension: dimensionless
+    definition: Number of viable cells counted after thawing as a share of the number of cells cryopreserved.
+    scope: Viable cells counted at thaw against the number frozen, so cells lost in freezing count as not recovered; the parent is the live share of the cells present, seeded cell survival is a count after culture against the number seeded, and metabolic viability is read from a metabolic assay.
+- standing_key:
+    measure: measure:cell_yield_per_culture_volume
+    value: {must_match: [platform@1, measure.cell_type, differentiation_factors, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+    direction: {must_match: [contrast, measure.cell_type], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:cryopreserved_cell_recovery
+    value: {must_match: [preparation, treatment, genotype, disease_model], may_vary: [cell_line, platform, day_of_measurement]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---- context
+- field: platform
+  stated: low-attachment 6-well plates
+  terms: [platform:embryoid_body]
+  split: [{words: low-attachment, field: substrate}]
+  note: hPSC aggregates differentiated in static suspension (qualifier culture static suspension) in low-attachment wells; the plate is the vessel, not the construct format.
+- field: platform
+  stated: glass bottom Petri dishes
+  flag: {kind: two fields in one, note: "'glass bottom' names the substrate (glass, Synthemax II-coated), but unit F6a's substrate is 'matrix-free'; the reader should re-read F6a's substrate and write the platform as the format (2D culture of plated cells)."}
+- {field: cell_line, stated: hiPSC line, terms: ["cell_line:chen2015_wu_gift_hipsc"]}
+- field: time_point
+  stated: before cryopreservation
+  flag: {kind: not a context, note: "a time named by an event, with no number; time_point is a quantity field. Reader could write it as a quantity relative to thaw or put the freeze/thaw step in other_conditions."}
+- field: time_point
+  stated: at thaw
+  flag: {kind: not a context, note: "a time named by an event, with no number; time_point is a quantity field. Reader could write it as a quantity (e.g. 0 days after thaw) or put the thaw step in other_conditions."}
+# ---- measures
+- field: measure
+  stated: accumulated fold increase
+  terms: [measure:cumulative_cell_expansion]
+  qualifiers: {cell_type: undifferentiated H7 hESC, expressed_as: fold}
+- field: measure
+  stated: pluripotency marker positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: pluripotency markers}
+- field: measure
+  stated: pluripotency marker positive cells (Tra-1-60, SSEA-4, Oct-4)
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: "pluripotency markers (Tra-1-60, SSEA-4, Oct-4)"}
+  note: one pooled value ('>95% positive for pluripotency markers') over three markers, so one measure.
+- field: measure
+  stated: aggregate size distribution
+  terms: [measure:aggregate_diameter]
+  qualifiers: {statistic: distribution}
+- field: measure
+  stated: average aggregate diameter
+  terms: [measure:aggregate_diameter]
+  qualifiers: {statistic: mean}
+- field: measure
+  stated: differentiating aggregate size
+  terms: [measure:aggregate_diameter]
+  note: judged from images (larger at 35 rpm, smaller at 55 rpm); no statistic stated.
+- field: measure
+  stated: ROR2+PDGFRα+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: ROR2+PDGFRα+}
+- field: measure
+  stated: cTnT+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnT}
+- field: measure
+  stated: cell yield
+  terms: [measure:cell_yield_per_culture_volume]
+  note: printed as cells/mL of culture; cell_type left out because F4D gives total cells and TXT1 gives cells of CM products.
+- field: measure
+  stated: CD90+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CD90}
+- field: measure
+  stated: POU5F1, NANOG, SOX2 and ZFP42 expression
+  flag: {kind: several measures, note: "four genes in one item; gene expression is one gene per measure (qualifier gene). Write one item per gene."}
+- field: measure
+  stated: T, MIXL1 and GSC expression
+  flag: {kind: several measures, note: "three genes in one item; write one item per gene."}
+- field: measure
+  stated: ROR2 and ANPEP expression
+  flag: {kind: several measures, note: "two genes in one item; write one item per gene."}
+- field: measure
+  stated: MESP1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MESP1, scale: RPKM}
+- field: measure
+  stated: PDGFR-α expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: PDGFRA, scale: RPKM}
+- field: measure
+  stated: GATA4, TBX20, Isl1, TBX5, NKX2-5 and MEF2C expression
+  flag: {kind: several measures, note: "six genes in one item; write one item per gene."}
+- field: measure
+  stated: MYL7, MYH6, MYH7, TNNT2, TNNI1 and ACTN2 expression
+  flag: {kind: several measures, note: "six genes in one item; write one item per gene."}
+- field: measure
+  stated: HCN4 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HCN4, scale: RPKM}
+- field: measure
+  stated: IRX4 and MYL2 expression
+  flag: {kind: several measures, note: "two genes in one item; write one item per gene."}
+- field: measure
+  stated: EMILIN2, SIRPA and VCAM1 expression
+  flag: {kind: several measures, note: "three genes in one item; write one item per gene."}
+- field: measure
+  stated: SOX17, FOXA2, NEUROD1, CDH5 and PDGFRβ expression
+  flag: {kind: several measures, note: "five genes in one item; write one item per gene."}
+- field: measure
+  stated: sarcomeric staining (α-actinin, cTnT, cTnI, MLC-2V)
+  terms: [measure:cardiac_marker_panel_staining]
+  qualifiers: {markers: "α-actinin, cTnT, cTnI, MLC-2V"}
+- field: measure
+  stated: spontaneous contraction
+  terms: [measure:beating_presence]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: ventricular-like cardiomyocyte fraction
+  terms: [measure:cardiomyocyte_subtype_proportion]
+  qualifiers: {subtype: ventricular-like}
+- field: measure
+  stated: nodal-, atrial- and ventricular-like subtype distribution
+  terms: [measure:cardiomyocyte_subtype_proportion]
+  note: shares of all three classes together (stacked bars); no single subtype.
+- field: measure
+  stated: AP duration at 90% repolarization
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: AP duration at 50% repolarization
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- {field: measure, stated: cell recovery, terms: [measure:cryopreserved_cell_recovery]}
+- field: measure
+  stated: contraction after thaw
+  terms: [measure:beating_onset_time]
+  qualifiers: {reference: thaw}
+  note: "'Cell contraction was detected from day 1 after thaw': onset of contraction counted from thaw."

@@ -1,0 +1,202 @@
+record: 2021_Ozcebe
+formula_library_version: 69
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  # ---- Ki67-positive cell percentage: "Ki67 presenting cell ratio" (Fig. 3C legend; Results 3.3)
+  F3C_Y_aged_young.ki67_Y_aged:
+    item: F3C_Y_aged_young
+    group: Y_aged
+    measure: Ki67-positive cell percentage
+    formula: "p = K/N"
+    anchor: {quote: "Proliferative cell percentage calculated as Ki67 presenting cell ratio", where: Fig. 3C legend}
+    library: {formula: ratio_def, vars: {r: p, a: K, b: N}}
+    inputs:
+      K: {not_stated: true, kind: per sample, note: Ki67-positive cell count per sample; not printed}
+      N: {not_stated: true, kind: per sample, note: total cell count per sample (denominator named only as 'cells'); not printed}
+    output: F3C_Y_aged_young.values.ki67_Y_aged_text
+    aggregation: not stated
+  F3C_Y_aged_young.ki67_Y_young:
+    item: F3C_Y_aged_young
+    group: Y_young
+    measure: Ki67-positive cell percentage
+    formula: "p = K/N"
+    anchor: {quote: "Proliferative cell percentage calculated as Ki67 presenting cell ratio", where: Fig. 3C legend}
+    library: {formula: ratio_def, vars: {r: p, a: K, b: N}}
+    inputs:
+      K: {not_stated: true, kind: per sample}
+      N: {not_stated: true, kind: per sample}
+    output: F3C_Y_aged_young.values.ki67_Y_young_text
+    aggregation: not stated
+  F3C_A_aged_young.ki67_A_young:
+    item: F3C_A_aged_young
+    group: A_young
+    measure: Ki67-positive cell percentage
+    formula: "p = K/N"
+    anchor: {quote: "Proliferative cell percentage calculated as Ki67 presenting cell ratio", where: Fig. 3C legend}
+    library: {formula: ratio_def, vars: {r: p, a: K, b: N}}
+    inputs:
+      K: {not_stated: true, kind: per sample}
+      N: {not_stated: true, kind: per sample}
+    output: F3C_A_aged_young.values.ki67_A_young_text
+    aggregation: not stated
+  F3C_comparable.ki67_Y_young:
+    item: F3C_comparable
+    group: Y_young
+    measure: Ki67-positive cell percentage
+    formula: "p = K/N"
+    anchor: {quote: "Proliferation ability of the cells was assessed as the percentage of the Ki67 presenting cells", where: Results 3.3}
+    library: {formula: ratio_def, vars: {r: p, a: K, b: N}}
+    inputs:
+      K: {not_stated: true, kind: per sample}
+      N: {not_stated: true, kind: per sample}
+    output: F3C_comparable.values.ki67_Y_young_text2
+    aggregation: not stated
+
+  # ---- Cell survival: live (total - dead) over total (Methods 2.9)
+  F5B_Y_adult_young.survival_Y_adult:
+    item: F5B_Y_adult_young
+    group: Y_adult
+    measure: cell survival rate
+    formula: "s = (T - D)/T"
+    anchor: {quote: "calculated survival as the ratio of live cell number (subtracting dead cell number from total) to total cell number", where: Methods 2.9}
+    library: {formula: complement_of_ratio, vars: {c: s, a: D, b: T}}
+    inputs:
+      T: {not_stated: true, kind: per sample, note: total cell number per sample; not printed}
+      D: {not_stated: true, kind: per sample, note: dead cell number per sample; not printed}
+    output: F5B_Y_adult_young.values.surv_Y_adult_text
+    aggregation: not stated
+  F5B_A_omnibus.survival_A_young:
+    item: F5B_A_omnibus
+    group: A_young
+    measure: cell survival rate
+    formula: "s = (T - D)/T"
+    anchor: {quote: "calculated survival as the ratio of live cell number (subtracting dead cell number from total) to total cell number", where: Methods 2.9}
+    library: {formula: complement_of_ratio, vars: {c: s, a: D, b: T}}
+    inputs:
+      T: {not_stated: true, kind: per sample}
+      D: {not_stated: true, kind: per sample}
+    output: F5B_A_omnibus.values.surv_A_young_text
+    aggregation: not stated
+  F5B_A_omnibus.survival_A_adult:
+    item: F5B_A_omnibus
+    group: A_adult
+    measure: cell survival rate
+    formula: "s = (T - D)/T"
+    anchor: {quote: "calculated survival as the ratio of live cell number (subtracting dead cell number from total) to total cell number", where: Methods 2.9}
+    library: {formula: complement_of_ratio, vars: {c: s, a: D, b: T}}
+    inputs:
+      T: {not_stated: true, kind: per sample}
+      D: {not_stated: true, kind: per sample}
+    output: F5B_A_omnibus.values.surv_A_adult_text
+    aggregation: not stated
+  F5B_A_omnibus.survival_A_aged:
+    item: F5B_A_omnibus
+    group: A_aged
+    measure: cell survival rate
+    formula: "s = (T - D)/T"
+    anchor: {quote: "calculated survival as the ratio of live cell number (subtracting dead cell number from total) to total cell number", where: Methods 2.9}
+    library: {formula: complement_of_ratio, vars: {c: s, a: D, b: T}}
+    inputs:
+      T: {not_stated: true, kind: per sample}
+      D: {not_stated: true, kind: per sample}
+    output: F5B_A_omnibus.values.surv_A_aged_text
+    aggregation: not stated
+
+  # ---- ROS: fluorescence normalised to total cell number (Methods 2.9), then aged/young fold (Results 3.9)
+  F5C_A_aged_young.ros_per_cell:
+    item: F5C_A_aged_young
+    measure: ROS generation
+    formula: "R = F/N"
+    anchor: {quote: "Post I/RI ROS generation was normalized to the total cell number.", where: Methods 2.9}
+    library: {formula: ratio_def, vars: {r: R, a: F, b: N}}
+    inputs:
+      F: {not_stated: true, kind: per sample, note: ROS fluorescence signal per sample; not printed}
+      N: {not_stated: true, kind: per sample, note: total cell number per sample; not printed}
+    note: "Documents the normalisation behind the plotted RFU values of every F5C item; no printed value is its output (the plotted means are read in F5BE)."
+  F5C_A_aged_young.ros_fold:
+    item: F5C_A_aged_young
+    measure: ROS generation
+    formula: "r = Ra/Ry"
+    anchor: {quote: "there were 4-folds more ROS on the aged ECM than on the young", where: Results 3.9}
+    library: {formula: ratio_def, vars: {r: r, a: Ra, b: Ry}}
+    inputs:
+      Ra: {reading: F5BE/F5C_A_aged_young/A_aged, kind: per sample}
+      Ry: {reading: F5BE/F5C_A_aged_young/A_young, kind: per sample}
+    output: F5C_A_aged_young.values.ros_fold_text
+    aggregation: of means
+    alternatives:
+      - {label: "'4-folds more' read as a relative increase (aged = young + 4 x young)", formula: "r = Ra/Ry - 1"}
+    note: "Unpaired groups (different coverslips per ECM), so the fold can only be a ratio of group means. A_young has a bar reading only (no points)."
+
+  # ---- Post-ISO beat fold increase: post-ISO beating divided by pre-ISO beating (Methods 2.8)
+  F4I_text.fold_Y_young:
+    item: F4I_text
+    group: Y_young
+    measure: post-ISO beat fold increase
+    formula: "f = b1/b0"
+    anchor: {quote: "calculated by dividing post-ISO beating by pre-ISO beating", where: Methods 2.8}
+    library: {formula: ratio_def, vars: {r: f, a: b1, b: b0}}
+    inputs:
+      b1: {not_stated: true, kind: per sample, note: post-ISO beat rate (calcium imaging); not printed}
+      b0: {not_stated: true, kind: per sample, note: "pre-ISO beat rate (calcium imaging); not printed; not the video-based F4B frequency"}
+    output: F4I_text.values.fold_Y_young_text
+    aggregation: not stated
+  F4I_text.fold_Y_adult:
+    item: F4I_text
+    group: Y_adult
+    measure: post-ISO beat fold increase
+    formula: "f = b1/b0"
+    anchor: {quote: "calculated by dividing post-ISO beating by pre-ISO beating", where: Methods 2.8}
+    library: {formula: ratio_def, vars: {r: f, a: b1, b: b0}}
+    inputs:
+      b1: {not_stated: true, kind: per sample}
+      b0: {not_stated: true, kind: per sample}
+    output: F4I_text.values.fold_Y_adult_text
+    aggregation: not stated
+
+  # ---- Between-group folds printed in the text, inputs not read
+  F1_velocity.vmax_ratio:
+    item: F1_velocity
+    measure: maximum beating velocity
+    formula: "r = vY/vA"
+    anchor: {quote: "almost 3 times higher maximum beating velocity than the aged cells", where: Results 3.1}
+    library: {formula: ratio_def, vars: {r: r, a: vY, b: vA}}
+    inputs:
+      vY: {not_stated: true, kind: per sample, note: "young-cell maximum beating velocity; Fig. 1Bv not read, no value printed"}
+      vA: {not_stated: true, kind: per sample, note: "aged-cell maximum beating velocity; Fig. 1Bv not read, no value printed"}
+    output: F1_velocity.values.vmax_ratio_text
+    aggregation: of means
+  F2B_structural.fold_aged_adult:
+    item: F2B_structural
+    measure: relative abundance of structural ECM proteins (collagen I, collagen IV, laminin)
+    formula: "r = pa/pd"
+    anchor: {quote: "up to a 2-fold increase in some structural ECM proteins", where: Results 3.2}
+    library: {formula: ratio_def, vars: {r: r, a: pa, b: pd}}
+    inputs:
+      pa: {not_stated: true, kind: per sample, note: "relative abundance in aged ECM (mass spectrometry); Fig. 2B pie charts give no per-protein values"}
+      pd: {not_stated: true, kind: per sample, note: relative abundance in adult ECM; not printed}
+    output: F2B_structural.values.fold_text
+    aggregation: of means
+    note: "'Up to' a 2-fold: the largest fold over several proteins, not one protein's fold."
+
+  # ---- Beating velocity from displacement and frame rate: method by citation only
+  F4D_Y_omnibus.velocity:
+    item: F4D_Y_omnibus
+    measure: beating velocity
+    formula: "not stated"
+    anchor: {quote: "were studied as previously described [37]", where: Methods 2.7}
+    no_formula: "method stated only by citation [37] (block matching at 30 frames per second); the displacement-to-velocity step is not written in the paper"
+    inputs:
+      method: {by_reference: {citation: ref37, anchor: {quote: "were studied as previously described [37]", where: Methods 2.7}}, kind: not stated}
+assumptions: {}
+bounds:
+  - {item: F3C_Y_aged_young, value: F3C_Y_aged_young.values.ki67_Y_aged_text, formula: fraction_bounds}
+  - {item: F3C_Y_aged_young, value: F3C_Y_aged_young.values.ki67_Y_young_text, formula: fraction_bounds}
+  - {item: F3C_A_aged_young, value: F3C_A_aged_young.values.ki67_A_young_text, formula: fraction_bounds}
+  - {item: F3C_comparable, value: F3C_comparable.values.ki67_Y_young_text2, formula: fraction_bounds}
+  - {item: F3C_A_low, value: F3C_A_low.values.ki67_A_low_text, formula: fraction_bounds}
+  - {item: F5B_Y_adult_young, value: F5B_Y_adult_young.values.surv_Y_adult_text, formula: fraction_bounds}
+  - {item: F5B_A_omnibus, value: F5B_A_omnibus.values.surv_A_young_text, formula: fraction_bounds}
+  - {item: F5B_A_omnibus, value: F5B_A_omnibus.values.surv_A_adult_text, formula: fraction_bounds}
+  - {item: F5B_A_omnibus, value: F5B_A_omnibus.values.surv_A_aged_text, formula: fraction_bounds}
+proposals: []

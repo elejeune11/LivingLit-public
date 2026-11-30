@@ -1,0 +1,36 @@
+# Written by code from changes.yaml (version 60); never edited.
+formula: log10_fold_change
+kind: derived
+statement: A log10 fold change is the decimal logarithm of the ratio of a value to its reference.
+equations:
+- l = log(a/b)/log(10)
+variables:
+  l: dimensionless
+  r: dimensionless
+  a: D
+  b: D
+assumes:
+- 10**l = r
+uses:
+- formula: ratio_def
+  subs:
+    r: r
+    a: a
+    b: b
+does_not_apply: a log2 or natural-log fold change, a fold change printed on a linear scale, or a mean of per-sample log ratios
+  compared with the log ratio of group means
+tests:
+- given:
+    a: 100.0
+    b: 10.0
+  expect:
+    l: 1.0
+- given:
+    a: 1.7
+    b: 1.8
+  expect:
+    l: -0.0248236
+- given:
+    a: 100.0
+    b: 10.0
+  does_not_apply: 'log2 fold change 3.32 read as log10: not 1'

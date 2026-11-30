@@ -1,0 +1,165 @@
+record: 2019_Chen
+vocabulary_version: 306
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: replating_coating
+    id: replating_coating:pluronic_f127
+    label: Pluronic F127
+    parent: replating_coating:pluronic
+    definition: Poloxamer 407 (Pluronic F127) applied to culture or construct-formation wells before seeding to block cell attachment.
+    scope: The F127 grade named by the source; when the grade is not stated use the parent.
+    synonyms:
+    - text: Pluronic F127
+      anchor: the construct formation wells were coated with 4% Pluronic F127
+- add_synonym:
+    id: maturation_strategy:mechanical_loading
+    text: mechanical conditioning
+    anchor: allowed for auxotonic contractions promoting mechanical conditioning
+- add_synonym:
+    id: treatment:simulated_ischemia_reperfusion
+    text: simulated ischemia–reperfusion
+    anchor: constructs subjected to normal simulated ischemia–reperfusion
+- add_qualifier:
+    id: treatment:simulated_ischemia_reperfusion
+    name: reperfusion_ph
+    dimension: dimensionless
+- adopt_own:
+    field: treatment
+    id: treatment:ischemic_preconditioning
+    label: ischemic preconditioning
+    definition: A brief simulated ischemia and reperfusion given before a longer injurious ischemia, to protect the tissue from it.
+    scope: The protective conditioning step only; the injurious exposure that follows is mapped alongside it as simulated ischemia or simulated ischemia/reperfusion, and a drug given for protection is its ChEBI id.
+    lookup: livinglit lookup chebi 'preconditioning' and 'ischemic preconditioning' found no entity; an exposure regime, not a compound
+    qualifiers:
+      regime:
+        dimension: text
+    synonyms:
+    - text: ischemic preconditioning
+      anchor: For ischemic preconditioning, constructs were subjected to simulated ischemia for 30 min
+- add_synonym:
+    id: CHEBI:4031
+    text: CsA
+    anchor: either cyclosporine A (CsA, 1 mM; Sigma C1832)
+- add_term:
+    field: measure
+    id: measure:mitochondrial_membrane_permeability
+    label: mitochondrial membrane permeability
+    dimension: dimensionless
+    definition: Permeability of the inner mitochondrial membrane (permeability transition), read as a dye signal that rises as the membrane becomes permeable, such as the JC-1 green-to-red emission ratio.
+    scope: A signal that rises with permeability or depolarisation; a potential-dependent dye signal that falls with depolarisation is mitochondrial membrane potential, and the share of cells with depolarised mitochondria is its own term.
+    qualifiers:
+      probe:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:cleaved_protein_fraction
+    label: cleaved to total protein ratio
+    parent: measure:protein_level
+    dimension: dimensionless
+    definition: Amount of the cleaved form of a stated protein (qualifier protein) divided by the total amount of that protein, usually from a western blot.
+    scope: Cleaved over total of one named protein; phosphorylated over total is phosphorylated to total protein ratio, band presence and co-immunoprecipitated protein are their own terms, and caspase activity from a reporter is caspase activation.
+- add_term:
+    field: measure
+    id: measure:intracellular_ph_dye_intensity
+    label: intracellular pH dye intensity
+    dimension: dimensionless
+    definition: Fluorescence intensity of a single-wavelength intracellular pH dye (qualifier indicator), read as a proxy for intracellular pH.
+    scope: One-wavelength pH dye intensity (for pHrodo it rises as pH falls); a ratio of two wavelengths is intracellular pH indicator ratio, and the pH of the medium is medium pH.
+    qualifiers:
+      indicator:
+        dimension: text
+- standing_key:
+    measure: measure:mitochondrial_membrane_permeability
+    value:
+      must_match: [platform@1, preparation, measure.probe, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cleaved_protein_fraction
+    value:
+      must_match: [platform@1, preparation, measure.protein, measure.normalised_to, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:intracellular_ph_dye_intensity
+    value:
+      must_match: [platform@1, measurement_medium, measure.indicator, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.indicator]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: replating_coating
+  stated: Pluronic F127
+  terms: [replating_coating:pluronic_f127]
+  qualifiers:
+    concentration: 4%
+- field: platform
+  stated: bioreactor
+  terms: [platform:tissue_between_pillars]
+  qualifiers:
+    posts: two pairs of flexible PDMS pillars, 4.5 mm apart
+  note: the paper's 'bioreactor' is a PDMS well in which the construct forms around two pairs of flexible pillars (Methods, Bioreactor design); 'bioreactor' alone names no format, so no synonym is added
+- field: treatment
+  stated: ischemic preconditioning + simulated ischemia–reperfusion
+  terms: [treatment:ischemic_preconditioning, treatment:simulated_ischemia_reperfusion]
+  qualifiers:
+    regime: 30 min of ischemia and 15 min of reperfusion
+- field: measure
+  stated: cardiomyocyte alignment and cross-striation
+  flag:
+    kind: several measures
+    note: names cell alignment (qualitative cell alignment) and cross-striation (sarcomere organisation), two measures; write one evidence item per measure
+- field: measure
+  stated: EC50 of the chronotropic response to isoproterenol
+  terms: [measure:ec50]
+  qualifiers:
+    response: beat rate (chronotropic response)
+    agonist: isoproterenol
+- field: measure
+  stated: LDH release
+  terms: [measure:released_protein_level]
+  qualifiers:
+    protein: lactate dehydrogenase
+- field: measure
+  stated: AK release
+  terms: [measure:released_protein_level]
+  qualifiers:
+    protein: adenylate kinase
+- field: measure
+  stated: mitochondrial membrane permeability
+  terms: [measure:mitochondrial_membrane_permeability]
+  qualifiers:
+    probe: JC-1 (528/590 nm emission ratio)
+- field: measure
+  stated: ROS levels
+  terms: [measure:reactive_oxygen_species_level]
+  qualifiers:
+    probe: ROS-Glo
+- field: measure
+  stated: cardiac troponin T organization
+  terms: [measure:sarcomere_organisation]
+  qualifiers:
+    marker: cardiac troponin T
+- field: measure
+  stated: cleaved to total caspase 3 ratio
+  terms: [measure:cleaved_protein_fraction]
+  qualifiers:
+    protein: caspase 3
+- field: measure
+  stated: phosphorylated to total Akt ratio
+  terms: [measure:phosphorylated_protein_fraction]
+  qualifiers:
+    protein: Akt
+- field: measure
+  stated: intracellular pH (pHrodo fluorescence)
+  terms: [measure:intracellular_ph_dye_intensity]
+  qualifiers:
+    indicator: pHrodo Green

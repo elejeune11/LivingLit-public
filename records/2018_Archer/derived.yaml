@@ -1,0 +1,289 @@
+record: 2018_Archer
+formula_library_version: 88
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ------------------------------------------------------------ soluble biomarker fold change (Methods, Data analysis)
+  F1D_ctni_dox.fold:
+    item: F1D_ctni_dox
+    measure: cTnI release
+    formula: "F = R1/R2 - 1"
+    anchor: &fold_anchor
+      quote: Fold change relative to vehicle (F) was calculated as the ratio between the biomarker concentration of compound treated (R1) and non-treated (R2) microtissues
+      where: Methods, Data analysis
+    library: {formula: relative_change, vars: {d: F, x: R1, x0: R2}}
+    inputs:
+      R1: {not_stated: true, kind: per sample, note: "concentration in 10 µM doxorubicin-stimulated microtissues; the stimulated markers in Fig. 1D were not read"}
+      R2: {reading: F1D_ctni/Day 14, kind: not stated, note: "unstimulated median; the medians lie on the zero line (BLOQ values imputed as LLOQ/2); which day's unstimulated value is the reference is not stated"}
+    output: F1D_ctni_dox.values.fold_ctni
+    aggregation: mean of per-sample
+    alternatives:
+      - {label: "reference is the Day 21 unstimulated median", note: "R2 from reading F1D_ctni/Day 21"}
+      - {label: "fold change without the -1", formula: "F = R1/R2"}
+    note: "Methods: 'the median concentration or mean fold change relative to vehicle was calculated from at least three microtissues'; 'Where F resulted as <0, it was reported as 0'. One fold value is printed over s14 and s21."
+  F1D_ckmb_dox.fold:
+    item: F1D_ckmb_dox
+    measure: CK-MB release
+    formula: "F = R1/R2 - 1"
+    anchor: *fold_anchor
+    library: {formula: relative_change, vars: {d: F, x: R1, x0: R2}}
+    inputs:
+      R1: {not_stated: true, kind: per sample, note: "concentration in 10 µM doxorubicin-stimulated microtissues; not read"}
+      R2: {reading: F1D_ckmb/Day 14, kind: not stated, note: "unstimulated median on the zero line (BLOQ imputed as LLOQ/2); day of the reference not stated"}
+    output: F1D_ckmb_dox.values.fold_ckmb
+    aggregation: mean of per-sample
+    alternatives:
+      - {label: "reference is the Day 21 unstimulated median", note: "R2 from reading F1D_ckmb/Day 21"}
+      - {label: "fold change without the -1", formula: "F = R1/R2"}
+  F1D_fabp3_dox.fold:
+    item: F1D_fabp3_dox
+    measure: FABP-3 release
+    formula: "F = R1/R2 - 1"
+    anchor: *fold_anchor
+    library: {formula: relative_change, vars: {d: F, x: R1, x0: R2}}
+    inputs:
+      R1: {not_stated: true, kind: per sample, note: "concentration in 10 µM doxorubicin-stimulated microtissues; not read"}
+      R2: {reading: F1D_fabp3/Day 14, kind: not stated, note: "unstimulated median; Day 14 and Day 21 medians differ (about 2157 and 1183 pg/mL); day of the reference not stated"}
+    output: F1D_fabp3_dox.values.fold_fabp3
+    aggregation: mean of per-sample
+    alternatives:
+      - {label: "reference is the Day 21 unstimulated median", note: "R2 from reading F1D_fabp3/Day 21"}
+      - {label: "fold change without the -1", formula: "F = R1/R2"}
+  F2D_ctni_sun100.fold:
+    item: F2D_ctni_sun100
+    group: sun100
+    measure: cTnI release
+    formula: "F = R1/R2 - 1"
+    anchor: *fold_anchor
+    library: {formula: relative_change, vars: {d: F, x: R1, x0: R2}}
+    inputs:
+      R1: {not_stated: true, kind: per sample, note: "concentration after 100 µM sunitinib"}
+      R2: {not_stated: true, kind: not stated, note: "vehicle (0.1% DMSO) concentration; Fig. 2D not read"}
+    output: F2D_ctni_sun100.values.fold_ctni
+    aggregation: mean of per-sample
+    alternatives:
+      - {label: "fold change without the -1", formula: "F = R1/R2"}
+  F2D_ckmb_sun100.fold:
+    item: F2D_ckmb_sun100
+    group: sun100
+    measure: CK-MB release
+    formula: "F = R1/R2 - 1"
+    anchor: *fold_anchor
+    library: {formula: relative_change, vars: {d: F, x: R1, x0: R2}}
+    inputs:
+      R1: {not_stated: true, kind: per sample, note: "concentration after 100 µM sunitinib"}
+      R2: {not_stated: true, kind: not stated, note: "vehicle concentration; Fig. 2D not read"}
+    output: F2D_ckmb_sun100.values.fold_ckmb
+    aggregation: mean of per-sample
+    alternatives:
+      - {label: "fold change without the -1", formula: "F = R1/R2"}
+  F2D_fabp3_sun100.fold:
+    item: F2D_fabp3_sun100
+    group: sun100
+    measure: FABP-3 release
+    formula: "F = R1/R2 - 1"
+    anchor: *fold_anchor
+    library: {formula: relative_change, vars: {d: F, x: R1, x0: R2}}
+    inputs:
+      R1: {not_stated: true, kind: per sample, note: "concentration after 100 µM sunitinib"}
+      R2: {not_stated: true, kind: not stated, note: "vehicle concentration; Fig. 2D not read"}
+    output: F2D_fabp3_sun100.values.fold_fabp3
+    aggregation: mean of per-sample
+    alternatives:
+      - {label: "fold change without the -1", formula: "F = R1/R2"}
+
+  # ------------------------------------------------------------ qRT-PCR (Methods, Gene expression analysis)
+  F1E_biomarker_genes.ddct:
+    item: F1E_biomarker_genes
+    measure: cardiomyocyte biomarker gene expression
+    formula: "r = 2^(-ddct)"
+    anchor:
+      quote: Relative quantification of gene expression was performed using the ΔΔCt relative quantitation method
+      where: Methods, Gene expression analysis
+    library: {formula: ddct_relative_expression, vars: {r: r, ddct: ddct}}
+    inputs:
+      ddct: {not_stated: true, kind: per sample, note: "Ct normalised to the geometric mean of GAPDH and RPL37A, relative to Day 14; no Ct values printed"}
+    output: F1E_biomarker_genes.values.expr_genes
+    note: "the output is printed only as 'comparable' (no number)"
+
+  # ------------------------------------------------------------ IC50 and its 95% CI (Methods, Data analysis)
+  F2E_ic50_sun.geometric_mean:
+    item: F2E_ic50_sun
+    group: sun
+    measure: IC50 for cellular viability (ATP depletion)
+    formula: "g = sqrt(l*h)"
+    anchor: &gm_anchor
+      quote: geometric means and 95% CI were subsequently calculated
+      where: Methods, Data analysis
+    library: {formula: geometric_mean_ci_midpoint, vars: {g: g, l: l, h: h}}
+    inputs:
+      l: {value: F2E_ic50_sun.values.ci_lo_sun, kind: constant}
+      h: {value: F2E_ic50_sun.values.ci_hi_sun, kind: constant}
+    output: F2E_ic50_sun.values.ic50_sun
+    note: "a geometric mean's CI is computed on log values and back-transformed, so the mean is the geometric midpoint of the interval; that construction is the standard one but not stated"
+  F2E_ic50_dox.geometric_mean:
+    item: F2E_ic50_dox
+    group: dox
+    measure: IC50 for cellular viability (ATP depletion)
+    formula: "g = sqrt(l*h)"
+    anchor: *gm_anchor
+    library: {formula: geometric_mean_ci_midpoint, vars: {g: g, l: l, h: h}}
+    inputs:
+      l: {value: F2E_ic50_dox.values.ci_lo_dox, kind: constant}
+      h: {value: F2E_ic50_dox.values.ci_hi_dox, kind: constant}
+    output: F2E_ic50_dox.values.ic50_dox_text
+
+  # ------------------------------------------------------------ ROC sensitivity and specificity (Results)
+  F5_sensitivity.sens_results:
+    item: F5_sensitivity
+    group: struct
+    measure: sensitivity
+    formula: "s = TP/(TP + FN)"
+    anchor: &sens_anchor
+      quote: the sensitivity (ability to detect true-positive compounds) of this approach is 73%, whereas the specificity (ability to detect true-negative compounds) of this approach is 86%
+      where: Results, Cardiac microtissues are a sensitive model for the assessment of structural cardiotoxicity
+    library: {formula: part_of_whole, vars: {f: s, a: TP, b: FN}}
+    inputs:
+      TP: {not_stated: true, kind: constant, note: "structural cardiotoxins whose lowest geometric mean IC50 (Supplementary Table 2) is at or below 10 µM; not printed as a count"}
+      FN: {not_stated: true, kind: constant, note: "structural cardiotoxins above the 10 µM cut-off; not printed"}
+    output: F5_sensitivity.values.sens_results
+  F5_sensitivity.sens_discussion:
+    item: F5_sensitivity
+    group: struct
+    measure: sensitivity
+    formula: "s = TP/(TP + FN)"
+    anchor: *sens_anchor
+    library: {formula: part_of_whole, vars: {f: s, a: TP, b: FN}}
+    inputs:
+      TP: {not_stated: true, kind: constant}
+      FN: {not_stated: true, kind: constant}
+    output: F5_sensitivity.values.sens_discussion
+  F5_specificity.spec_results:
+    item: F5_specificity
+    group: nonstruct
+    measure: specificity
+    formula: "s = TN/(TN + FP)"
+    anchor: *sens_anchor
+    library: {formula: part_of_whole, vars: {f: s, a: TN, b: FP}}
+    inputs:
+      TN: {not_stated: true, kind: constant, note: "non-structural cardiotoxins whose lowest IC50 is above 10 µM; not printed"}
+      FP: {not_stated: true, kind: constant, note: "non-structural cardiotoxins at or below 10 µM; not printed"}
+    output: F5_specificity.values.spec_results
+  F5_specificity.spec_discussion:
+    item: F5_specificity
+    group: nonstruct
+    measure: specificity
+    formula: "s = TN/(TN + FP)"
+    anchor: *sens_anchor
+    library: {formula: part_of_whole, vars: {f: s, a: TN, b: FP}}
+    inputs:
+      TN: {not_stated: true, kind: constant}
+      FP: {not_stated: true, kind: constant}
+    output: F5_specificity.values.spec_discussion
+  F6A_sens_hesc.sens:
+    item: F6A_sens_hesc
+    group: hesc
+    measure: sensitivity
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "a value reported from reference 18 (hESC-CMs); the method is stated only by citation"
+    inputs:
+      s: {by_reference: {citation: c18, anchor: {quote: "The resulting sensitivity and specificity values obtained in hESC-CMs are 74% and 74%, respectively18", where: "Results, Cardiac microtissues are a sensitive model for the assessment of structural cardiotoxicity"}}}
+    output: F6A_sens_hesc.values.sens_hesc
+  F6A_spec_hesc.spec:
+    item: F6A_spec_hesc
+    group: hesc
+    measure: specificity
+    formula: "not stated"
+    anchor: "not stated"
+    no_formula: "a value reported from reference 18 (hESC-CMs); the method is stated only by citation"
+    inputs:
+      s: {by_reference: {citation: c18, anchor: {quote: "The resulting sensitivity and specificity values obtained in hESC-CMs are 74% and 74%, respectively18", where: "Results, Cardiac microtissues are a sensitive model for the assessment of structural cardiotoxicity"}}}
+    output: F6A_spec_hesc.values.spec_hesc
+
+  # ------------------------------------------------------------ therapeutic index counts (Results; Fig. 6)
+  F6BD_ti10.total:
+    item: F6BD_ti10
+    group: struct
+    measure: number of structural cardiotoxins
+    formula: "N = a + b + c"
+    anchor:
+      quote: A TI of 10-fold was detected for 12 of the 15 structural cardiotoxins and two more if a TI of 100-fold was applied
+      where: Results, Translation of findings at therapeutically relevant concentrations
+    library: {formula: sum_of_three_parts, vars: {t: N, a: a, b: b, c: c}}
+    inputs:
+      a: {value: F6BD_ti10.values.n_detected_ti10, kind: constant}
+      b: {value: F6BD_ti100.values.n_detected_ti100, kind: constant}
+      c: {value: F6BD_not_detected.values.n_not_detected, kind: constant}
+    output: F6BD_ti10.values.n_total_struct
+    note: "the 15 structural cardiotoxins split into within 10-fold, only within 100-fold, and not predicted below 100-fold ('The remaining one compound, isoproterenol')"
+  F6BD_fingerprints.total:
+    item: F6BD_fingerprints
+    group: struct
+    measure: number of compounds assessed
+    formula: "N = a + b"
+    anchor:
+      quote: fingerprints were generated for 14 out of the 15 compounds assessed, however isoproterenol modulated parameters at concentrations above 100-times the clinical total Cmax
+      where: Discussion
+    library: {formula: sum_of_parts, vars: {t: N, a: a, b: b}}
+    inputs:
+      a: {value: F6BD_fingerprints.values.n_fingerprints, kind: constant}
+      b: {value: F6BD_not_detected.values.n_not_detected, kind: constant}
+    output: F6BD_fingerprints.values.n_total_fingerprints
+  F6BD_ti10.n_detected_ti10:
+    item: F6BD_ti10
+    group: struct
+    formula: "not stated"
+    anchor:
+      quote: Therapeutic index (TI) was calculating by dividing the obtained IC50 by each compound total Cmax concentration
+      where: Methods, Data analysis
+    no_formula: "a count of compounds whose TI (IC50/Cmax, ratio_def per compound) is at or below 10; counting over a threshold is not closed-form algebra"
+    output: F6BD_ti10.values.n_detected_ti10
+  F6BD_ti100.n_detected_ti100:
+    item: F6BD_ti100
+    group: struct
+    formula: "not stated"
+    anchor:
+      quote: Therapeutic index (TI) was calculating by dividing the obtained IC50 by each compound total Cmax concentration
+      where: Methods, Data analysis
+    no_formula: "a count of compounds whose TI lies above 10 and at or below 100; counting over a threshold is not closed-form algebra"
+    output: F6BD_ti100.values.n_detected_ti100
+  F6BD_not_detected.n_not_detected:
+    item: F6BD_not_detected
+    group: struct
+    formula: "not stated"
+    anchor:
+      quote: Therapeutic index (TI) was calculating by dividing the obtained IC50 by each compound total Cmax concentration
+      where: Methods, Data analysis
+    no_formula: "a count of compounds whose TI is above 100; counting over a threshold is not closed-form algebra"
+    output: F6BD_not_detected.values.n_not_detected
+
+assumptions:
+  F1E_biomarker_genes.ddct:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %: {reported: not stated}
+      equal amplification efficiencies of target and reference: {reported: not stated}
+
+bounds:
+  - {item: F5_sensitivity, value: F5_sensitivity.values.sens_results, formula: fraction_bounds}
+  - {item: F5_sensitivity, value: F5_sensitivity.values.sens_discussion, formula: fraction_bounds}
+  - {item: F5_specificity, value: F5_specificity.values.spec_results, formula: fraction_bounds}
+  - {item: F5_specificity, value: F5_specificity.values.spec_discussion, formula: fraction_bounds}
+  - {item: F6A_sens_hesc, value: F6A_sens_hesc.values.sens_hesc, formula: fraction_bounds}
+  - {item: F6A_spec_hesc, value: F6A_spec_hesc.values.spec_hesc, formula: fraction_bounds}
+
+proposals:
+  - formula: geometric_mean_ci_midpoint
+    kind: derived
+    statement: A confidence interval for a geometric mean, computed on log values and back-transformed, lies the same factor below and above the geometric mean, so the geometric mean is the square root of the product of the two bounds.
+    equations: [g = sqrt(l*h)]
+    variables: {g: D, l: D, h: D, f1: dimensionless, f2: dimensionless}
+    assumes: [f1 = f2]
+    uses:
+      - {formula: ratio_def, subs: {r: f1, a: h, b: g}}
+      - {formula: ratio_def, subs: {r: f2, a: g, b: l}}
+    does_not_apply: an interval computed on the raw scale (mean ± t·SE, arithmetic midpoint), an asymmetric interval from profile likelihood or bootstrap, or an arithmetic mean
+    tests:
+      - {given: {l: 2.0, h: 8.0}, expect: {g: 4.0, f1: 2.0, f2: 2.0}}
+      - {given: {l: 2.0, h: 8.0}, does_not_apply: "interval symmetric on the raw scale: midpoint 5.0, not 4.0"}

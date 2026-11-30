@@ -1,0 +1,104 @@
+record: 2021_Kawaguchi
+vocabulary_version: 304
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # ---- synonyms for existing terms (the paper's exact words)
+  - add_synonym:
+      id: hipsc_medium:stemfit_product_not_stated
+      text: "modified Stem Fit media"
+      anchor: "culture plates using modified Stem Fit media"
+  - add_synonym:
+      id: measure:infarct_size
+      text: "proportion of scar area"
+      anchor: "The proportion of scar area in the CS group"
+  - add_synonym:
+      id: measure:stroke_volume
+      text: "left ventricular stroke volume"
+      anchor: "left ventricular stroke volume"
+
+  # ---- adopted ids
+  - adopt:
+      field: supplements
+      id: "CHEBI:422"
+      label: "(S)-lactic acid"
+      lookup: "searched chebi 'L-lactic acid' (no exact hit; only substituted lactic acids) and '(S)-lactic acid' (exact); L-lactic acid is the (S) enantiomer"
+      synonyms:
+        - {text: "L-lactic acid", anchor: "4 mM L-lactic acid"}
+  - adopt:
+      field: treatment
+      id: "CHEBI:8378"
+      label: "prednisolone"
+      lookup: "searched chebi 'prednisolone' (exact hit CHEBI:8378)"
+
+  # ---- new platform terms for the graft forms of the in vivo units
+  - add_term:
+      field: platform
+      id: platform:cell_free_hydrogel_vehicle
+      label: "cell-free hydrogel vehicle"
+      parent: platform:cell_free_control
+      definition: "A hydrogel without cells delivered into a host heart in the same way as a cell graft, as that graft's vehicle-only control."
+      scope: "A cell-free hydrogel given as the vehicle of a cell graft; a cell-free construct made and implanted in patch form is cell-free patch, and a blank well or vessel is the cell-free control itself."
+  - add_term:
+      field: platform
+      id: platform:dissociated_single_cell_graft
+      label: "dissociated single cardiomyocytes as a graft"
+      definition: "Cardiomyocytes dissociated into a suspension of single cells and delivered into a host (for example injected into the heart) without first being aggregated, seeded on a surface or cast in a matrix."
+      scope: "Single cells delivered as a suspension; one isolated cell studied on its own is single cardiomyocyte, setup not stated; cells first clustered without a matrix are cell aggregate; cells kept in a low-attachment well are suspension culture in a low-attachment well; the host heart itself is heart in a living animal."
+
+mappings:
+  - field: purity_method
+    stated: "flow cytometry analysis of cardiac troponin T levels"
+    terms: [purity_method:flow_cytometry]
+    qualifiers: {marker: "cardiac troponin T"}
+  - field: cm_medium
+    stated: "glucose- and glutamine-depleted Dulbecco's modified Eagle's medium"
+    terms: [cm_medium:dmem]
+    qualifiers: {glucose: "depleted", formulation: "glucose- and glutamine-depleted"}
+  - field: platform
+    stated: "gelatin hydrogel"
+    terms: [platform:cell_free_hydrogel_vehicle]
+    note: "GH control group: gelatin hydrogel transplanted without cells (\"Only GH was transplanted in the control group\"); the hydrogel as a material is also the unit's substrate."
+  - field: platform
+    stated: "single cardiomyocyte"
+    terms: [platform:dissociated_single_cell_graft]
+    note: "sCM group: 3 x 10^6 dispersed single CMs transplanted, against CMs transplanted as spheroids. No synonym added: 'single cardiomyocyte' elsewhere means one isolated cell studied on its own."
+  - field: transgene
+    stated: "Venus and luciferase"
+    terms: [transgene:venus, transgene:constitutive_luciferase_marker]
+    qualifiers: {vector: "lentiviral vector"}
+    note: "One lentiviral vector encoding Venus and luciferase, used to track grafts by bioluminescence. No synonym for 'luciferase': it is broader than the tracking-luciferase term."
+  - field: preparation
+    stated: "paraffinized and frozen sections"
+    flag:
+      kind: several conditions
+      note: "Names two preparations (paraffin sections and cryosections). The paper used them for different stains, so each unit should say which one its measure used. Unit F6D (TTC staining of fresh 1-cm slices) appears to use neither."
+  - field: measure
+    stated: "proportion of cardiac troponin T-positive CMs"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cardiac troponin T"}
+  - field: measure
+    stated: "CM size in remote area"
+    terms: [measure:cell_area]
+    qualifiers: {population: "cardiomyocytes in the remote area"}
+    note: "Size of alpha-actinin-stained CMs on heart sections; the paper does not say whether transverse sections were traced, so the broader cell area is used rather than cross-sectional cell area."
+  - field: measure
+    stated: "number of von Willebrand factor-positive cells in border zone"
+    terms: [measure:vessel_count_density]
+    qualifiers: {marker: "von Willebrand factor", region: "border zone"}
+    note: "The supplemental methods count vWF-positive vessels per high-power field (\"the number of vWF positive vessels was counted\"), and the plot's axis is circular vessels per high-power field; the main text calls them vWF-positive cells."
+  - field: measure
+    stated: "human cytokine concentration in culture supernatant"
+    terms: [measure:secreted_protein_level]
+    qualifiers: {protein: "human cytokines (multiplex panel)"}
+    note: "One item covers a multiplex panel (VEGF and others); normalised_to is left out because the methods say values were normalised by protein while the plot's axis is total pg."
+  - field: measure
+    stated: "far-red signal intensity of engrafted hiPSC-CMs"
+    terms: [measure:whole_tissue_fluorescence]
+    qualifiers: {label: "XenoLight DiR (far-red)"}
+    note: "Explanted swine hearts cut into 1-cm slices and imaged for DiR fluorescence (740/820 nm) on an in vivo imaging system; the method says 'bioluminescence', but it is fluorescence of a dye."
+  - field: measure
+    stated: "bioluminescence signal"
+    terms: [measure:in_vivo_bioluminescence]
+    qualifiers: {reporter: "luciferase"}
+    note: "No synonym added: 'bioluminescence signal' is broader than in vivo bioluminescence (Fig. 4B also shows it in culture)."

@@ -1,0 +1,357 @@
+record: 2020_Lemme
+formula_library_version: 38
+agent:
+  model: llm
+  instructions: formulas_v3
+
+derived:
+
+  # ------------------------------------------------------------------ shares of EHTs (counts printed beside the percent)
+  TXT3_formation.percent:
+    item: TXT3_formation
+    group: chr2
+    formula: "p = k/N"
+    anchor: {quote: "(>90% of EHTs formed functional contracting tissues, 32/33)", where: "Results 3.1"}
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {value: TXT3_formation.values.formed_count_chr2, kind: constant}
+      N: {printed: "33", unit: "EHTs", anchor: {quote: "(>90% of EHTs formed functional contracting tissues, 32/33)", where: "Results 3.1"}, kind: constant}
+    note: "produces formed_percent_chr2, printed '>90' (an inequality); output left unset because code judges 32/33 = 97 % against 90 as a point value and flags it, though 97 % satisfies '>90'"
+
+  F5A_inducibility.percent_paced:
+    item: F5A_inducibility
+    group: paced
+    formula: "p = k/N"
+    anchor: {quote: "Optically paced EHTs showed burst pacing-induced tachycardia in 64% of cases (11/17)", where: "Results 3.6"}
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {value: F5A_inducibility.values.induced_count_paced, kind: constant}
+      N: {printed: "17", unit: "EHTs", anchor: {quote: "Optically paced EHTs showed burst pacing-induced tachycardia in 64% of cases (11/17)", where: "Results 3.6"}, kind: constant}
+    output: F5A_inducibility.values.induced_percent_paced
+
+  F5A_inducibility.percent_unpaced:
+    item: F5A_inducibility
+    group: unpaced
+    formula: "p = k/N"
+    anchor: {quote: "while unpaced EHTs only in 13% (2/15; Figure 5A)", where: "Results 3.6"}
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {value: F5A_inducibility.values.induced_count_unpaced, kind: constant}
+      N: {printed: "15", unit: "EHTs", anchor: {quote: "while unpaced EHTs only in 13% (2/15; Figure 5A)", where: "Results 3.6"}, kind: constant}
+    output: F5A_inducibility.values.induced_percent_unpaced
+
+  F7_e4031.efficacy:
+    item: F7_e4031
+    group: e4031
+    formula: "p = k/N"
+    anchor: {quote: "all three episodes of tachycardia were successfully terminated by E-4031", where: "Results 3.8"}
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {printed: "3", unit: "episodes", anchor: {quote: "all three episodes of tachycardia were successfully terminated by E-4031", where: "Results 3.8"}, kind: constant}
+      N: {printed: "3", unit: "episodes", anchor: {quote: "all three episodes of tachycardia were successfully terminated by E-4031", where: "Results 3.8"}, kind: constant}
+    output: F7_e4031.values.efficacy_e4031_abstract
+
+  F7_flecainide.efficacy:
+    item: F7_flecainide
+    group: flecainide
+    formula: "p = k/N"
+    anchor: {quote: "terminated tachycardia in 69% of the EHTs", where: "Results 3.8"}
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {not_stated: true, kind: constant, note: "printed only in the Figure 7 table image (1/2 unpaced + 8/11 optically paced = 9), which is not extractable text and has no reading in the record"}
+      N: {not_stated: true, kind: constant, note: "Figure 7 table image: 2 unpaced + 11 optically paced inductions = 13; 9/13 = 69.2 %"}
+    output: F7_flecainide.values.efficacy_flecainide_results
+    note: "the share is over both groups pooled; optically paced EHTs alone (8/11 = 72.7 %) do not give 69 %"
+
+  F7_jtv.efficacy:
+    item: F7_jtv
+    group: jtv
+    formula: "p = k/N"
+    anchor: {quote: "terminated tachycardia in 46% of the EHTs", where: "Results 3.8"}
+    library: {formula: ratio_def, vars: {r: p, a: k, b: N}}
+    inputs:
+      k: {not_stated: true, kind: constant, note: "printed only in the Figure 7 table image (0/2 unpaced + 6/11 optically paced = 6); no reading in the record"}
+      N: {not_stated: true, kind: constant, note: "Figure 7 table image: 2 + 11 = 13; 6/13 = 46.2 %"}
+    output: F7_jtv.values.efficacy_jtv_results
+
+  # ------------------------------------------------------------------ rates from cycle lengths
+  F5B_cycle_length.rate_tachy:
+    item: F5B_cycle_length
+    group: tachy
+    formula: "f = 1/CL"
+    anchor: {quote: "shorter CL of 215 ± 8 ms (4.5 Hz; n = 13/3)", where: "Results 3.6"}
+    library: {formula: frequency_def, vars: {f: f, T: CL}}
+    inputs:
+      CL: {value: F5B_cycle_length.values.cl_tachy, part: mean, kind: per sample}
+    aggregation: not stated
+    output: F5B_cycle_length.values.rate_tachy
+
+  F5B_cycle_length.rate_basal:
+    item: F5B_cycle_length
+    group: basal
+    formula: "f = 1/CL"
+    anchor: {quote: "compared to the basal rate (CL 702 ± 100 ms,", where: "Results 3.6"}
+    library: {formula: frequency_def, vars: {f: f, T: CL}}
+    inputs:
+      CL: {value: F5B_cycle_length.values.cl_basal, part: mean, kind: per sample}
+    aggregation: not stated
+    output: F5B_cycle_length.values.rate_basal
+
+  # ------------------------------------------------------------------ Bazett-corrected APD90
+  F4H_apd.rr_2hz:
+    item: F4H_apd
+    formula: "RR = 1/f"
+    anchor: {quote: "under electrical field stimulation at 2 Hz", where: "Figure 4 legend"}
+    library: {formula: frequency_def, vars: {f: f, T: RR}}
+    inputs:
+      f: {printed: "2", unit: "Hz", anchor: {quote: "under electrical field stimulation at 2 Hz", where: "Figure 4 legend"}, kind: constant}
+    note: "the beat interval at 2 Hz field stimulation (0.5 s), used by the Bazett correction below"
+
+  F4H_apd.bazett_paced:
+    item: F4H_apd
+    group: paced
+    formula: "APDc = APD/sqrt(RR)"
+    anchor: {quote: "All parameters related to APD were corrected for the beating rate with Bazett correction.", where: "Methods 2.2"}
+    library: {formula: bazett_rate_correction, vars: {dc: APDc, d: APD, RR: RR}}
+    inputs:
+      APD: {not_stated: true, kind: per sample, note: "uncorrected APD90 is not printed"}
+      RR: {derived: F4H_apd.rr_2hz, kind: constant}
+    aggregation: not stated
+    output: F4H_apd.values.apd_paced
+    alternatives:
+      - {label: "RR is the measured beat interval of each EHT, not the 2 Hz stimulus interval", note: "the paper does not say which interval entered the correction"}
+
+  F4H_apd.bazett_unpaced:
+    item: F4H_apd
+    group: unpaced
+    formula: "APDc = APD/sqrt(RR)"
+    anchor: {quote: "All parameters related to APD were corrected for the beating rate with Bazett correction.", where: "Methods 2.2"}
+    library: {formula: bazett_rate_correction, vars: {dc: APDc, d: APD, RR: RR}}
+    inputs:
+      APD: {not_stated: true, kind: per sample, note: "uncorrected APD90 is not printed"}
+      RR: {derived: F4H_apd.rr_2hz, kind: constant}
+    aggregation: not stated
+    output: F4H_apd.values.apd_unpaced
+    alternatives:
+      - {label: "RR is the measured beat interval of each EHT, not the 2 Hz stimulus interval", note: "the paper does not say which interval entered the correction"}
+
+  F5C_apd.bazett_start:
+    item: F5C_apd
+    group: tachy_start
+    formula: "APDc = APD/sqrt(RR)"
+    anchor: {quote: "All parameters related to APD were corrected for the beating rate with Bazett correction.", where: "Methods 2.2"}
+    library: {formula: bazett_rate_correction, vars: {dc: APDc, d: APD, RR: RR}}
+    inputs:
+      APD: {not_stated: true, kind: per sample}
+      RR: {value: F5C_cycle_length.values.cl_start, part: mean, kind: per sample}
+    aggregation: not stated
+    output: F5C_apd.values.apd_start
+    note: "whether the tachycardia APD90 values in Figure 5C were corrected is not said beyond 'all parameters related to APD'"
+
+  F5C_apd.bazett_15:
+    item: F5C_apd
+    group: tachy_15
+    formula: "APDc = APD/sqrt(RR)"
+    anchor: {quote: "All parameters related to APD were corrected for the beating rate with Bazett correction.", where: "Methods 2.2"}
+    library: {formula: bazett_rate_correction, vars: {dc: APDc, d: APD, RR: RR}}
+    inputs:
+      APD: {not_stated: true, kind: per sample}
+      RR: {value: F5C_cycle_length.values.cl_15, part: mean, kind: per sample}
+    aggregation: not stated
+    output: F5C_apd.values.apd_15
+
+  TXT2_repol.fraction:
+    item: TXT2_repol
+    group: eht
+    formula: "RF = (APD90 - APD50)/APD90"
+    anchor: {quote: "repolarization fraction (APD90-APD50)/APD90", where: "Results 3.1"}
+    library: {formula: relative_decrease, vars: {s: RF, x0: APD90, x: APD50}}
+    inputs:
+      APD90: {not_stated: true, kind: per sample}
+      APD50: {not_stated: true, kind: per sample}
+    aggregation: not stated
+    output: TXT2_repol.values.repol_eht
+
+  # ------------------------------------------------------------------ patch clamp: capacitance and current density
+  S3_capacitance.cm_paced:
+    item: S3_capacitance
+    group: paced
+    formula: "C = I/s"
+    anchor: {quote: "Cell capacitance was calculated from steady-state current during depolarizing ramp pulses (1V s-1) from -40 to -35 mV.", where: "Supplementary methods, Voltage patch clamp", file: cvz245_supplementary_information.pdf}
+    library: {formula: ratio_def, vars: {r: C, a: I, b: s}}
+    inputs:
+      I: {not_stated: true, kind: per sample, note: "steady-state current during the ramp, per cell"}
+      s: {printed: "1", unit: "V/s", anchor: {quote: "depolarizing ramp pulses (1V s-1) from -40 to -35 mV", where: "Supplementary methods, Voltage patch clamp", file: cvz245_supplementary_information.pdf}, kind: constant}
+    aggregation: mean of per-sample
+    output: S3_capacitance.values.cap_paced
+    note: "C = I/(dV/dt), the capacitor relation i = C dV/dt, as a ratio of the ramp current to the ramp rate"
+
+  S3_capacitance.cm_unpaced:
+    item: S3_capacitance
+    group: unpaced
+    formula: "C = I/s"
+    anchor: {quote: "Cell capacitance was calculated from steady-state current during depolarizing ramp pulses (1V s-1) from -40 to -35 mV.", where: "Supplementary methods, Voltage patch clamp", file: cvz245_supplementary_information.pdf}
+    library: {formula: ratio_def, vars: {r: C, a: I, b: s}}
+    inputs:
+      I: {not_stated: true, kind: per sample}
+      s: {printed: "1", unit: "V/s", anchor: {quote: "depolarizing ramp pulses (1V s-1) from -40 to -35 mV", where: "Supplementary methods, Voltage patch clamp", file: cvz245_supplementary_information.pdf}, kind: constant}
+    aggregation: mean of per-sample
+    output: S3_capacitance.values.cap_unpaced
+
+  F6E_ical.current:
+    item: F6E_ical
+    formula: "I = Ipeak - Iend"
+    anchor: {quote: "determined as the difference between peak inward current and current at the end of the depolarizing step", where: "Supplementary methods, Voltage patch clamp", file: cvz245_supplementary_information.pdf}
+    library: {formula: difference_from_reference, vars: {d: I, x: Ipeak, x0: Iend}}
+    inputs:
+      Ipeak: {not_stated: true, kind: per sample}
+      Iend: {not_stated: true, kind: per sample}
+    note: "the current itself is not printed; its density is printed as a positive number although an inward current is negative by convention"
+
+  F6E_ical.density_paced:
+    item: F6E_ical
+    group: paced
+    formula: "J = I/C"
+    anchor: {quote: "densities of 5.6 ± 1.0 pA/pF vs. 13 ± 1.4 pA/pF", where: "Results 3.5"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: C}}
+    inputs:
+      I: {derived: F6E_ical.current, kind: per sample}
+      C: {item: S3_capacitance, kind: per sample, note: "same cells (n = 17/3 vs. 20/3 for both)"}
+    aggregation: mean of per-sample
+    output: F6E_ical.values.ical_paced
+
+  F6E_ical.density_unpaced:
+    item: F6E_ical
+    group: unpaced
+    formula: "J = I/C"
+    anchor: {quote: "densities of 5.6 ± 1.0 pA/pF vs. 13 ± 1.4 pA/pF", where: "Results 3.5"}
+    library: {formula: ratio_def, vars: {r: J, a: I, b: C}}
+    inputs:
+      I: {derived: F6E_ical.current, kind: per sample}
+      C: {item: S3_capacitance, kind: per sample}
+    aggregation: mean of per-sample
+    output: F6E_ical.values.ical_unpaced
+
+  # ------------------------------------------------------------------ relative to unpaced / to before drug
+  F6D_hcn4.of_control:
+    item: F6D_hcn4
+    group: paced
+    formula: "p = Lp/Lu"
+    anchor: {quote: "mRNA-levels of HCN4 after chronic tachypacing were only 57 ± 15%", where: "Results 3.7"}
+    library: {formula: ratio_def, vars: {r: p, a: Lp, b: Lu}}
+    inputs:
+      Lp: {not_stated: true, kind: per sample, note: "housekeeping-normalised level (CLTC, GAPDH, TUBB); how the three were combined is not stated"}
+      Lu: {not_stated: true, kind: constant, note: "the unpaced group's level"}
+    aggregation: not stated
+    output: F6D_hcn4.values.hcn4_paced
+
+  F6D_slc8a1.of_control:
+    item: F6D_slc8a1
+    group: paced
+    formula: "p = Lp/Lu"
+    anchor: {quote: "mRNA-levels of SLC8A1 were slightly higher (110 ± 2%", where: "Results 3.7"}
+    library: {formula: ratio_def, vars: {r: p, a: Lp, b: Lu}}
+    inputs:
+      Lp: {not_stated: true, kind: per sample}
+      Lu: {not_stated: true, kind: constant}
+    aggregation: not stated
+    output: F6D_slc8a1.values.slc8a1_paced
+
+  F6D_casq2.change:
+    item: F6D_casq2
+    formula: "c = (Lp - Lu)/Lu"
+    anchor: {quote: "showed 41% higher mRNA-levels of CASQ2 in comparison to unpaced", where: "Results 3.7"}
+    library: {formula: relative_change, vars: {d: c, x: Lp, x0: Lu}}
+    inputs:
+      Lp: {not_stated: true, kind: not stated}
+      Lu: {not_stated: true, kind: not stated}
+    aggregation: not stated
+    output: F6D_casq2.values.casq2_mrna_change
+
+  F6F_casq2_protein.change:
+    item: F6F_casq2_protein
+    formula: "c = (Bu - Bp)/Bu"
+    anchor: {quote: "but 49% lower protein level of CASQ2 (n = 6/3, P = 0.008, unpaired t-test, Figure 6F)", where: "Results 3.7"}
+    library: {formula: relative_decrease, vars: {s: c, x0: Bu, x: Bp}}
+    inputs:
+      Bp: {not_stated: true, kind: not stated, note: "CASQ2 band intensity normalised to a-actinin 2, paced"}
+      Bu: {not_stated: true, kind: not stated, note: "the same, unpaced"}
+    aggregation: not stated
+    output: F6F_casq2_protein.values.casq2_protein_change
+
+  F7_apd_e4031.change:
+    item: F7_apd_e4031
+    group: e4031
+    formula: "c = (Ad - A0)/A0"
+    anchor: {quote: "prolonged APD90 by 32%", where: "Results 3.8"}
+    library: {formula: relative_change, vars: {d: c, x: Ad, x0: A0}}
+    inputs:
+      Ad: {not_stated: true, kind: not stated, note: "APD90 under E-4031"}
+      A0: {not_stated: true, kind: not stated, note: "APD90 before the drug (assumed reference; not said)"}
+    aggregation: not stated
+    output: F7_apd_e4031.values.apd_change_e4031
+
+  F7_apd_sea.change:
+    item: F7_apd_sea
+    group: sea
+    formula: "c = (A0 - Ad)/A0"
+    anchor: {quote: "where tachycardia could be induced. SEA0400 induced 20%", where: "Results 3.8"}
+    library: {formula: relative_decrease, vars: {s: c, x0: A0, x: Ad}}
+    inputs:
+      Ad: {not_stated: true, kind: not stated}
+      A0: {not_stated: true, kind: not stated}
+    aggregation: not stated
+    output: F7_apd_sea.values.apd_change_sea
+
+  F2A_efficiency.difference:
+    item: F2A_efficiency
+    group: chr2
+    formula: "p = Pt - Pn"
+    anchor: {quote: "determined by the difference between the green peak (ChR2 transduced EHTs) and", where: "Figure 2 legend"}
+    library: {formula: difference_from_reference, vars: {d: p, x: Pt, x0: Pn}}
+    inputs:
+      Pt: {not_stated: true, kind: per sample, note: "% FITC+ cells in the transduced EHT"}
+      Pn: {not_stated: true, kind: not stated, note: "% in the non-transduced EHT"}
+    aggregation: not stated
+    output: F2A_efficiency.values.yfp_chr2
+
+  # ------------------------------------------------------------------ stated only by citation
+  F2D_force.force:
+    item: F2D_force
+    formula: "not stated"
+    anchor: {quote: "Analysis of contractile force was performed by video-optical recording as previously described", where: "Supplementary methods, EHT culture", file: cvz245_supplementary_information.pdf}
+    no_formula: "force from video-optical post deflection is stated only by citation (Mannhardt et al. 2016); no formula, post stiffness or deflection is given"
+
+  F4B_force.force:
+    item: F4B_force
+    formula: "not stated"
+    anchor: {quote: "Analysis of contractile force was performed by video-optical recording as previously described", where: "Supplementary methods, EHT culture", file: cvz245_supplementary_information.pdf}
+    no_formula: "force from video-optical post deflection is stated only by citation (Mannhardt et al. 2016); no formula, post stiffness or deflection is given"
+
+  S4b_variability.sd:
+    item: S4b_variability
+    formula: "not stated"
+    anchor: {quote: "variability calculated as the CL standard deviation of 50 consecutive", where: "Results 3.6"}
+    library: {formula: sd_def, vars: {sd: sd, n: n, m: m, Q: Q}}
+    inputs:
+      n: {printed: "50", unit: "beats", anchor: {quote: "variability calculated as the CL standard deviation of 50 consecutive", where: "Results 3.6"}, kind: constant}
+      m: {not_stated: true, kind: not stated}
+      Q: {not_stated: true, kind: not stated}
+    note: "a named operation (standard deviation); no value is printed, so there is no output"
+
+assumptions: {}
+
+bounds:
+  - {item: TXT1_cTnT, value: TXT1_cTnT.values.cTnT_cm, formula: fraction_bounds}
+  - {item: F2A_efficiency, value: F2A_efficiency.values.yfp_chr2, formula: fraction_bounds}
+  - {item: TXT2_repol, value: TXT2_repol.values.repol_eht, formula: fraction_bounds}
+  - {item: TXT3_formation, value: TXT3_formation.values.formed_percent_chr2, formula: fraction_bounds}
+  - {item: F5A_inducibility, value: F5A_inducibility.values.induced_percent_paced, formula: fraction_bounds}
+  - {item: F5A_inducibility, value: F5A_inducibility.values.induced_percent_unpaced, formula: fraction_bounds}
+  - {item: F7_flecainide, value: F7_flecainide.values.efficacy_flecainide_results, formula: fraction_bounds}
+  - {item: F7_flecainide, value: F7_flecainide.values.efficacy_flecainide_abstract, formula: fraction_bounds}
+  - {item: F7_jtv, value: F7_jtv.values.efficacy_jtv_results, formula: fraction_bounds}
+  - {item: F7_jtv, value: F7_jtv.values.efficacy_jtv_abstract, formula: fraction_bounds}
+  - {item: F7_e4031, value: F7_e4031.values.efficacy_e4031_abstract, formula: fraction_bounds}
+
+proposals: []

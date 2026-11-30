@@ -1,0 +1,378 @@
+record: 2017_Kawatou
+vocabulary_version: 121
+agent:
+  model: llm
+  instructions: terms_v4
+
+edits:
+
+  # --- adopted ids ------------------------------------------------------------
+  - adopt:
+      field: cell_line
+      id: CVCL_RI44
+      label: "836B3"
+      lookup: "searched Cellosaurus for '836B3', the hiPSC line this paper used in all experiments unless stated otherwise; exact match"
+
+  - adopt:
+      field: cell_line
+      id: CVCL_RM99
+      label: "ChiPSC12"
+      lookup: "searched Cellosaurus for 'ChiPSC12', the Cellartis human iPS cell line 12 from which the commercial MiraCell cardiomyocytes were induced; exact match"
+
+  - adopt:
+      field: cell_types
+      id: CL:0008019
+      label: "mesenchymal cell"
+      lookup: "searched CL for 'mesenchymal cell', the hiPSC-derived CD90-positive mesenchymal cells mixed into the sheets; exact match"
+
+  - adopt:
+      field: stromal_cell
+      id: CL:0008019
+      label: "mesenchymal cell"
+      lookup: "searched CL for 'mesenchymal cell'; the same id also serves stromal_cell, where this paper's non-myocytes are recorded"
+
+  # --- synonyms ---------------------------------------------------------------
+  - add_synonym:
+      id: CL:0000746
+      field: cell_types
+      text: "cardiomyocyte"
+      anchor: "Highly pure cardiac troponin T-positive cardiomyocytes (96.3 ± 2.5%; flow cytometry) were successfully obtained"
+
+  - add_synonym:
+      id: substrate:gelatin_coating
+      field: substrate
+      text: "gelatine"
+      anchor: "coated with 0.1% gelatine (Sigma-Aldrich) before use"
+
+  - add_synonym:
+      id: preparation:intact_tissue
+      field: preparation
+      text: "self-pulsating cell sheet"
+      anchor: "collected the cells as self-pulsating cell sheets"
+
+  - add_synonym:
+      id: measure:cell_viability
+      field: measure
+      text: "percentage of live cells"
+      anchor: "Percentage of live cells in CTSs based on the Live/Dead assay"
+
+  - add_synonym:
+      id: measure:inter_beat_interval
+      field: measure
+      text: "inter-spike interval"
+      anchor: "Beat rate, the inter-spike interval (msec), FPD (msec), and the amplitude"
+
+  - add_synonym:
+      id: measure:reentry_rotation_frequency
+      field: measure
+      text: "round frequency"
+      anchor: "The calculated round frequency (round per second) of"
+
+  # --- qualifiers -------------------------------------------------------------
+  - add_qualifier:
+      id: substrate:gelatin_coating
+      name: concentration
+      dimension: text
+
+  - add_qualifier:
+      id: cm_medium:supplier_maintenance_medium
+      name: supplier
+      dimension: text
+
+  # --- new terms --------------------------------------------------------------
+  - add_term:
+      field: platform
+      id: platform:detached_cell_sheet
+      label: "detached multilayer cell sheet"
+      parent: platform:engineered_3d
+      definition: "A scaffold-free cardiac tissue formed as a confluent layer on a temperature-responsive surface and then released as a free-floating sheet several cells thick."
+      scope: "A cell sheet released from its culture surface and measured as a free multilayer tissue; a sheet still attached to its temperature-responsive dish is a cell sheet on a temperature-responsive surface, a sheet carried on a hydrogel is cell sheet tissue on a gel sheet, and cells cast in a matrix around posts, wires, frames or moulds take those terms."
+      synonyms:
+        - text: "cardiac tissue sheet"
+          anchor: "we present an in vitro TdP model using 3D cardiac tissue sheets (CTSs)"
+        - text: "CTS"
+          anchor: "A 3D CTS was spread onto the MED probe"
+
+  - add_term:
+      field: measure
+      id: measure:field_potential_morphology
+      label: "field potential waveform morphology"
+      definition: "The shape of the extracellular field potential waveform recorded on electrodes, described qualitatively as a stated feature (qualifier feature) such as an irregular, monomorphic tachycardia-like or polymorphic twisting waveform."
+      scope: "A described shape or pattern of the recorded field potential; not its duration (field potential duration) or height (field potential amplitude), not the shape of an intracellularly or optically recorded action potential (action potential morphology), not whether an electrode records a field or action potential (type of recorded electrical signal), and not a counted share of samples showing an arrhythmia (arrhythmia incidence)."
+      dimension: categorical
+      qualifiers:
+        feature: {dimension: text}
+      synonyms:
+        - text: "EFP waveform"
+          anchor: "A continuous and characteristic twisting EFP waveform with variation in"
+
+  - add_term:
+      field: measure
+      id: measure:contraction_wave_pattern
+      label: "contraction wave propagation pattern"
+      definition: "The qualitative spatial pattern in which a wave of contractile motion spreads across a tissue (qualifier feature), read from motion-vector maps of videos."
+      scope: "The pattern of mechanical wave spread seen in motion; not the pattern of electrical or optical activation (activation pattern), not whether the construct beats together (beating synchrony), not the motion trace itself (image-based contraction trace) and not the rotation rate of a reentrant wave (reentry rotation frequency)."
+      dimension: categorical
+      qualifiers:
+        feature: {dimension: text}
+
+  - add_term:
+      field: measure
+      id: measure:protein_intensity_spatial_variability
+      label: "spatial variability of protein staining intensity"
+      parent: measure:protein_fluorescence_intensity
+      definition: "Spread of the immunostaining intensity of a stated protein (qualifier protein) across positions within one image or sample, as a stated statistic (qualifier statistic)."
+      scope: "How uneven one protein's staining is within a sample; not its mean intensity (the parent), not a ratio between two proteins' intensities, not a nuclear to cytoplasmic ratio, and not spread across replicate samples (variability across samples) or across cells (cell-to-cell variability)."
+      dimension: dimensionless
+      qualifiers:
+        protein: {dimension: text}
+        statistic: {dimension: text}
+
+  # --- standing keys ----------------------------------------------------------
+  - standing_key:
+      measure: measure:field_potential_morphology
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, "measure.feature", treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing, "measure.feature"]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:contraction_wave_pattern
+      value:
+        must_match: [platform@1, preparation, pacing, temperature, "measure.feature", treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, pacing, "measure.feature"]
+        may_vary: [cell_line, day_of_measurement]
+
+  - standing_key:
+      measure: measure:protein_intensity_spatial_variability
+      value:
+        must_match: [platform@1, preparation, "measure.protein", "measure.statistic", treatment, genotype, disease_model]
+        may_vary: [cell_line]
+      direction:
+        must_match: [contrast, "measure.protein", "measure.statistic"]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+
+  # --- context ----------------------------------------------------------------
+  - field: cm_medium
+    stated: "RPMI1640 + B27"
+    terms: [cm_medium:rpmi_1640]
+    note: "B27 is recorded in supplements for the same unit; only the base medium is mapped here"
+
+  - field: cm_medium
+    stated: "RPMI1640 + 10% FBS"
+    terms: [cm_medium:rpmi_1640]
+    note: "FBS is recorded in supplements for the same unit; only the base medium is mapped here"
+
+  - field: cm_medium
+    stated: "maintenance medium"
+    terms: [cm_medium:supplier_maintenance_medium]
+    qualifiers: {supplier: "Takara Bio Inc."}
+    note: "the medium for the commercial MiraCell cardiomyocytes is named only as the supplier's maintenance medium"
+
+  - field: measurement_medium
+    stated: "PBS + 5% FBS"
+    terms: [measurement_medium:facs_buffer]
+    note: "the paper states that surface and intracellular marker staining was performed in PBS with 5% FBS, the flow cytometry staining buffer"
+
+  - field: measurement_medium
+    stated: "αMEM"
+    terms: [measurement_medium:culture_medium]
+    qualifiers: {medium: "αMEM"}
+
+  - field: platform
+    stated: "3D cardiac tissue sheet"
+    terms: [platform:detached_cell_sheet]
+
+  - field: substrate
+    stated: "0.1% gelatine"
+    terms: [substrate:gelatin_coating]
+    qualifiers: {concentration: "0.1%"}
+
+  - field: substrate
+    stated: "50 μg/mL fibronectin"
+    terms: [substrate:fibronectin]
+    qualifiers: {amount: "50 μg/mL"}
+
+  - field: replating_coating
+    stated: "50 μg/mL fibronectin"
+    terms: [replating_coating:fibronectin]
+    qualifiers: {concentration: "50 μg/mL"}
+
+  - field: preparation
+    stated: "2D culture"
+    terms: [preparation:live_cells]
+    note: "the 2D arms were measured as living cells in their culture on the electrode probe; the format itself is recorded in platform"
+
+  - field: pacing
+    stated: "1-Hz pacing"
+    terms: [pacing:electrical_pacing]
+    qualifiers: {frequency: "1 Hz", protocol: "2 V stimuli from several microelectrodes of the MED probe"}
+
+  # --- measures ---------------------------------------------------------------
+  - field: measure
+    stated: "cTnT-positive cardiomyocytes"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cTnT", population: "hiPSC-derived cardiomyocytes"}
+
+  - field: measure
+    stated: "MLC2V-positive ventricular-type cardiomyocytes"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "MLC2V", population: "hiPSC-derived cardiomyocytes"}
+
+  - field: measure
+    stated: "CD90-positive mesenchymal cells"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "CD90", population: "hiPSC-derived mesenchymal cells"}
+
+  - field: measure
+    stated: "cTnT-positive cells in the CTS"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "cTnT", population: "cells of the cardiac tissue sheet"}
+
+  - field: measure
+    stated: "CD90-positive cells in the CTS"
+    terms: [measure:marker_positive_cells]
+    qualifiers: {marker: "CD90", population: "cells of the cardiac tissue sheet"}
+
+  - field: measure
+    stated: "number of cell layers"
+    terms: [measure:tissue_thickness_cell_layers]
+
+  - field: measure
+    stated: "EFP waveform across the electrodes"
+    terms: [measure:field_potential_morphology]
+    qualifiers: {feature: "comparable waveform at all electrodes"}
+
+  - field: measure
+    stated: "electrical propagation pattern"
+    terms: [measure:activation_pattern]
+
+  - field: measure
+    stated: "HIF1α expression"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "HIF1α", region: "whole sheet or culture"}
+
+  - field: measure
+    stated: "SCN5A expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "SCN5A", expressed_as: "fold", normalised_to: "RRN18S (18S rRNA)"}
+
+  - field: measure
+    stated: "CACNA1C expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "CACNA1C", expressed_as: "fold", normalised_to: "RRN18S (18S rRNA)"}
+
+  - field: measure
+    stated: "KCNH2 expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCNH2", expressed_as: "fold", normalised_to: "RRN18S (18S rRNA)"}
+
+  - field: measure
+    stated: "KCNQ1 expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCNQ1", expressed_as: "fold", normalised_to: "RRN18S (18S rRNA)"}
+
+  - field: measure
+    stated: "KCNJ2 expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCNJ2", expressed_as: "fold", normalised_to: "RRN18S (18S rRNA)"}
+
+  - field: measure
+    stated: "KCNJ12 expression"
+    terms: [measure:gene_expression]
+    qualifiers: {gene: "KCNJ12", expressed_as: "fold", normalised_to: "RRN18S (18S rRNA)"}
+
+  - field: measure
+    stated: "% change of FPD"
+    terms: [measure:field_potential_duration]
+    qualifiers: {expressed_as: "% change", normalised_to: "FPD of the same sample before E-4031 treatment"}
+
+  - field: measure
+    stated: "first peak amplitude"
+    terms: [measure:field_potential_amplitude]
+    note: "the amplitude of the first (depolarisation) peak of the extracellular field potential, in μV"
+
+  - field: measure
+    stated: "irregular EFP waveform"
+    terms: [measure:field_potential_morphology]
+    qualifiers: {feature: "irregular waveform"}
+
+  - field: measure
+    stated: "monomorphic ventricular tachycardia-like EFP waveform"
+    terms: [measure:field_potential_morphology]
+    qualifiers: {feature: "monomorphic ventricular tachycardia-like waveform"}
+
+  - field: measure
+    stated: "TdP-like polymorphic EFP waveform"
+    terms: [measure:field_potential_morphology]
+    qualifiers: {feature: "TdP-like polymorphic twisting waveform"}
+
+  - field: measure
+    stated: "TdP-like waveform induction"
+    terms: [measure:field_potential_morphology]
+    qualifiers: {feature: "TdP-like waveform"}
+
+  - field: measure
+    stated: "short-long-short sequence at the initiation of a TdP-like waveform"
+    terms: [measure:field_potential_morphology]
+    qualifiers: {feature: "short-long-short sequence at the initiation of a TdP-like waveform"}
+
+  - field: measure
+    stated: "TdP-like waveform induction rate"
+    terms: [measure:arrhythmia_incidence]
+    qualifiers: {outcome: "TdP-like waveform", counted: "samples tested (cardiac tissue sheets or 2D cultures)"}
+
+  - field: measure
+    stated: "wave propagation pattern of cell motion"
+    terms: [measure:contraction_wave_pattern]
+    qualifiers: {feature: "unidirectional biphasic wave propagation"}
+
+  - field: measure
+    stated: "anchoring spiral wave re-entry"
+    terms: [measure:contraction_wave_pattern]
+    qualifiers: {feature: "anchoring spiral wave re-entry"}
+
+  - field: measure
+    stated: "meandering spiral wave re-entry"
+    terms: [measure:contraction_wave_pattern]
+    qualifiers: {feature: "meandering spiral wave re-entry"}
+
+  - field: measure
+    stated: "motion vector waveform"
+    terms: [measure:contraction_motion_trace]
+    qualifiers: {metric: "motion vector by block matching"}
+
+  - field: measure
+    stated: "membrane potential oscillation"
+    terms: [measure:activation_pattern]
+    note: "the item reports the spatial pattern of the voltage-dye signal (a spiral wave re-entry pattern), read as an optical activation pattern"
+
+  - field: measure
+    stated: "round frequency of the tachyarrhythmia"
+    terms: [measure:reentry_rotation_frequency]
+
+  - field: measure
+    stated: "short-term variability (STV) of FPD"
+    terms: [measure:beat_to_beat_variability]
+    qualifiers: {of_measure: "field potential duration", statistic: "short-term variability (STV)"}
+
+  - field: measure
+    stated: "coefficient of variation of FPD"
+    terms: [measure:beat_to_beat_variability]
+    qualifiers: {of_measure: "field potential duration", statistic: "coefficient of variation"}
+
+  - field: measure
+    stated: "coefficient of variation in Cx43 intensity"
+    terms: [measure:protein_intensity_spatial_variability]
+    qualifiers: {protein: "Cx43", statistic: "coefficient of variation"}
+
+  - field: measure
+    stated: "Cx43 localisation"
+    terms: [measure:protein_staining]
+    qualifiers: {protein: "Cx43", region: "cardiomyocyte region within the sheet"}

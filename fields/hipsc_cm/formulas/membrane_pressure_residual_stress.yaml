@@ -1,0 +1,42 @@
+# Written by code from changes.yaml (version 71); never edited.
+formula: membrane_pressure_residual_stress
+kind: model
+statement: For a clamped circular membrane of radius r and thickness t under residual tensile stress sig, at small deflection
+  the uniform pressure P and centre deflection z are related linearly, P = C1 sig t z / r^2 (C1 = 4 for a circular membrane);
+  the cubic stretching term C2 E t z^3 / r^4 is neglected.
+equations:
+- P = C1*sig*t*z/r**2
+variables:
+  P: pressure
+  C1: dimensionless
+  sig: stress
+  t: length
+  z: length
+  r: length
+assumes:
+- clamped circular membrane
+- uniform pressure over the membrane
+- small deflection (cubic stretching term negligible)
+- residual tensile stress dominates (bending stiffness negligible)
+does_not_apply: large deflection, where the cubic term C2 E t z^3 / r^4 matters; a stress-free or thick plate dominated by
+  bending; a load concentrated at the centre rather than a uniform pressure
+tests:
+- given:
+    C1: 4.0
+    sig: 2.0
+    t: 1.0
+    z: 1.0
+    r: 2.0
+  expect:
+    P: 2.0
+- given:
+    C1: 4.0
+    sig: 2.0
+    t: 1.0
+    z: 1.0
+    r: 2.0
+  does_not_apply: with the cubic term (C2 = 3.5, E = 3) the pressure is 2 + 3.5*3/16 = 2.66, not 2
+cites:
+  text: 'Senturia SD. Microsystem Design, Kluwer 2001, ch. 11 (energy methods: load-deflection of a membrane with residual
+    stress, P = C1 t sigma0 d / a^2 + C2 f(nu) t E d^3 / a^4, C1 = 4 for a circular membrane)'
+  url: https://doi.org/10.1007/b117574

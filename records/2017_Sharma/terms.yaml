@@ -1,0 +1,566 @@
+record: 2017_Sharma
+vocabulary_version: 322
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- treatment (ChEBI)
+- adopt: {field: treatment, id: 'CHEBI:49668', label: gefitinib, lookup: "livinglit lookup chebi gefitinib: exact label match"}
+- adopt: {field: treatment, id: 'CHEBI:45783', label: imatinib, lookup: "livinglit lookup chebi imatinib: exact label match (the free base, not imatinib methanesulfonate; the paper names the drug only)"}
+- adopt: {field: treatment, id: 'CHEBI:71219', label: pazopanib, lookup: "livinglit lookup chebi pazopanib: exact label match (free base; salt not named)"}
+- adopt: {field: treatment, id: 'CHEBI:64310', label: crizotinib, lookup: "livinglit lookup chebi crizotinib: exact label match"}
+- adopt: {field: treatment, id: 'CHEBI:66910', label: axitinib, lookup: "livinglit lookup chebi axitinib: exact label match"}
+- adopt: {field: treatment, id: 'CHEBI:63637', label: vemurafenib, lookup: "livinglit lookup chebi vemurafenib: exact label match"}
+- adopt: {field: treatment, id: 'CHEBI:39112', label: bosutinib, lookup: "livinglit lookup chebi bosutinib: exact label match (not bosutinib hydrate)"}
+- adopt: {field: treatment, id: 'CHEBI:72317', label: cabozantinib, lookup: "livinglit lookup chebi cabozantinib: exact label match (not the malate)"}
+- adopt: {field: treatment, id: 'CHEBI:68647', label: regorafenib, lookup: "livinglit lookup chebi regorafenib: exact label match (not the hydrate)"}
+- adopt: {field: treatment, id: 'CHEBI:78543', label: ponatinib, lookup: "livinglit lookup chebi ponatinib: exact label match (not the hydrochloride)"}
+- adopt: {field: treatment, id: 'CHEBI:76612', label: ibrutinib, lookup: "livinglit lookup chebi ibrutinib: exact label match"}
+- adopt: {field: treatment, id: 'CHEBI:61390', label: afatinib, lookup: "livinglit lookup chebi afatinib: exact label match (not afatinib dimaleate)"}
+- adopt: {field: treatment, id: 'CHEBI:75045', label: dabrafenib, lookup: "livinglit lookup chebi dabrafenib: exact label match (not the mesylate)"}
+- adopt: {field: treatment, id: 'CHEBI:75998', label: trametinib, lookup: "livinglit lookup chebi trametinib: exact label match (not the DMSO solvate)"}
+# ---------------------------------------------------------------- supplements
+- add_synonym: {id: 'CHEBI:749447', field: supplements, text: human albumin, anchor: "maintained in medium supplemented with human albumin and ascorbic acid"}
+- add_qualifier: {id: 'CHEBI:17634', name: concentration, dimension: concentration}
+- add_synonym: {id: 'supplements:vegf', text: VEGFA, anchor: "EGM-2 endothelial medium (Lonza) supplemented with 50 ng/mL VEGFA (Peprotech)"}
+- add_qualifier: {id: 'supplements:vegf', name: concentration, dimension: concentration}
+# ---------------------------------------------------------------- differentiation_factors
+- adopt_own:
+    field: differentiation_factors
+    id: differentiation_factors:wnt_modulators_not_named
+    label: small-molecule Wnt signalling modulators, not named
+    definition: Small molecules that activate or inhibit Wnt signalling during differentiation, which the source names only as a class.
+    scope: Only when a source says 'Wnt signaling modulators' without naming the molecules; a named activator (CHIR99021) or inhibitor (IWP2, Wnt-C59, IWR-1) maps to its own term, and the ChEBI role classes Wnt signalling activator or inhibitor are used when the source says which.
+    lookup: "livinglit lookup chebi 'Wnt signalling': only CHEBI:131492 Wnt signalling activator and CHEBI:78031 Wnt signalling inhibitor; no class covering both (modulator)"
+    synonyms:
+    - {text: Wnt signaling modulators, anchor: "small molecule Wnt signaling modulators, FGF and VEGF stimulation"}
+- adopt_own:
+    field: differentiation_factors
+    id: differentiation_factors:fgf_member_not_stated
+    label: fibroblast growth factor, member not stated
+    definition: A fibroblast growth factor used to differentiate the cells, named without saying which member of the family.
+    scope: Only when a source says FGF without a number; basic FGF (FGF2), FGF8 or FGF-1 map to their own terms, and unnamed 'growth factors' stay on growth factors, not named.
+    lookup: "livinglit lookup chebi 'fibroblast growth factor': only family members (CHEBI:757384 fibroblast growth factor-1, CHEBI:760509 basic fibroblast growth factor (human)) and an FGF receptor antagonist; no class for an unspecified FGF"
+    synonyms:
+    - {text: FGF, anchor: "small molecule Wnt signaling modulators, FGF and VEGF stimulation"}
+# ---------------------------------------------------------------- purification, purity_method
+- add_synonym: {id: 'purification:immunomagnetic_selection', text: magnetic-activated cell sorter, anchor: "cells were sorted using a magnetic-activated cell sorter (Miltenyi Biotech)"}
+- add_term:
+    field: purity_method
+    id: purity_method:marker_gene_expression
+    label: marker gene expression
+    parent: null
+    definition: Purity judged from the mRNA levels of lineage marker genes (qualifier marker) in the bulk population, by sequencing or PCR.
+    scope: Purity read from bulk mRNA of marker genes; not counting marker-positive cells by flow cytometry or immunostaining, and not marker staining with no stated read-out.
+    qualifiers: {marker: {dimension: text}}
+# ---------------------------------------------------------------- cm_medium
+- add_synonym: {id: 'cm_medium:icell_maintenance_medium', text: iCell Cardiomyocyte maintenance media, anchor: "the media was changed to iCell Cardiomyocyte maintenance media (Cellular Dynamics International"}
+- add_synonym: {id: 'cm_medium:egm_2', text: EGM-2 endothelial medium, anchor: "plated on 384-well plates (Greiner) in EGM-2 endothelial medium (Lonza)"}
+- add_term:
+    field: cm_medium
+    id: cm_medium:fibrolife
+    label: FibroLife fibroblast medium
+    parent: null
+    definition: Lifeline Cell Technology's FibroLife medium, a commercial medium for expanding fibroblasts.
+    scope: A fibroblast expansion medium from Lifeline Cell Technology, used when a unit's cells are fibroblasts; not PromoCell's Fibroblast Growth Medium 3 and not a cardiomyocyte or endothelial medium.
+    synonyms:
+    - {text: FibroLife medium, anchor: "cells were switched to FibroLife medium (Lifeline Cell Technology)"}
+# ---------------------------------------------------------------- cell_line (unnamed lines of this study)
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_ipsc_lines
+    label: hiPSC lines of the Sharma 2017 study (unnamed)
+    definition: The patient-specific hiPSC lines derived in the Sharma 2017 TKI cardiotoxicity study (Wu lab, Stanford) from somatic cells of 13 individuals, healthy controls and TKI-treated patients, named only by number.
+    scope: The study's lines as a whole; its healthy control lines and its TKI patient lines are narrower terms; not any other paper's lines and not commercial iCell Cardiomyocytes.
+    lookup: "The paper names no line; Cellosaurus not searchable by an unnamed patient line (livinglit lookup cellosaurus 'Sharma' gives no line of this study)"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_control_ipsc_panel
+    parent: cell_line:sharma2017_ipsc_lines
+    label: healthy control hiPSC lines of the Sharma 2017 study (unnamed)
+    definition: The healthy control patient-specific hiPSC lines of the Sharma 2017 study, named as a group.
+    scope: Use when the source names its healthy control lines only as a group; a numbered line is a narrower term; not the TKI patient lines.
+    lookup: "Unnamed lines; nothing to search in Cellosaurus"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_tki_patient_1
+    parent: cell_line:sharma2017_ipsc_lines
+    label: TKI patient 1 hiPSC line of the Sharma 2017 study (unnamed)
+    definition: The hiPSC line of TKI patient 1, a patient who received sunitinib and axitinib, in the Sharma 2017 study.
+    scope: TKI patient 1's line; not TKI patient 2 and not the healthy control lines.
+    lookup: "Unnamed patient line; nothing to search in Cellosaurus"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_tki_patient_2
+    parent: cell_line:sharma2017_ipsc_lines
+    label: TKI patient 2 hiPSC line of the Sharma 2017 study (unnamed)
+    definition: The hiPSC line of TKI patient 2, a patient who received sunitinib and axitinib, in the Sharma 2017 study.
+    scope: TKI patient 2's line; not TKI patient 1 and not the healthy control lines.
+    lookup: "Unnamed patient line; nothing to search in Cellosaurus"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_control_line_1
+    parent: cell_line:sharma2017_control_ipsc_panel
+    label: Sharma 2017 healthy control hiPSC-CM line 1
+    definition: Healthy control hiPSC line 1 of the five shown in Fig. 1C of Sharma 2017.
+    scope: Line 1 of Fig. 1C; not lines 2 to 5, control patient 1 or the six additional PBMC-derived lines.
+    lookup: "Unnamed line; nothing to search in Cellosaurus"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_control_line_2
+    parent: cell_line:sharma2017_control_ipsc_panel
+    label: Sharma 2017 healthy control hiPSC-CM line 2
+    definition: Healthy control hiPSC line 2 of the five shown in Fig. 1C of Sharma 2017.
+    scope: Line 2 of Fig. 1C; not lines 1 or 3 to 5, control patient 1 or the six additional PBMC-derived lines.
+    lookup: "Unnamed line; nothing to search in Cellosaurus"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_control_line_3
+    parent: cell_line:sharma2017_control_ipsc_panel
+    label: Sharma 2017 healthy control hiPSC-CM line 3
+    definition: Healthy control hiPSC line 3 of the five shown in Fig. 1C of Sharma 2017.
+    scope: Line 3 of Fig. 1C; not lines 1, 2, 4 or 5, control patient 1 or the six additional PBMC-derived lines.
+    lookup: "Unnamed line; nothing to search in Cellosaurus"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_control_line_4
+    parent: cell_line:sharma2017_control_ipsc_panel
+    label: Sharma 2017 healthy control hiPSC-CM line 4
+    definition: Healthy control hiPSC line 4 of the five shown in Fig. 1C of Sharma 2017.
+    scope: Line 4 of Fig. 1C; not lines 1 to 3 or 5, control patient 1 or the six additional PBMC-derived lines.
+    lookup: "Unnamed line; nothing to search in Cellosaurus"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_control_line_5
+    parent: cell_line:sharma2017_control_ipsc_panel
+    label: Sharma 2017 healthy control hiPSC-CM line 5
+    definition: Healthy control hiPSC line 5 of the five shown in Fig. 1C of Sharma 2017.
+    scope: Line 5 of Fig. 1C; not lines 1 to 4, control patient 1 or the six additional PBMC-derived lines.
+    lookup: "Unnamed line; nothing to search in Cellosaurus"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_control_patient_1
+    parent: cell_line:sharma2017_control_ipsc_panel
+    label: Sharma 2017 control patient 1 hiPSC line
+    definition: The healthy control line called control patient 1 in fig. S4 of Sharma 2017, compared with the TKI patient lines.
+    scope: Control patient 1 of fig. S4; the paper does not say whether it is one of the numbered lines of Fig. 1C, so it is not merged with them; not the six additional PBMC-derived lines as a group.
+    lookup: "Unnamed line; nothing to search in Cellosaurus"
+- adopt_own:
+    field: cell_line
+    id: cell_line:sharma2017_pbmc_control_panel
+    parent: cell_line:sharma2017_control_ipsc_panel
+    label: six additional PBMC-derived healthy control hiPSC lines of the Sharma 2017 study
+    definition: Six patient-specific healthy control hiPSC lines reprogrammed from PBMCs with Sendai virus, used in fig. S3 of Sharma 2017 to confirm the toxicity of three TKIs.
+    scope: The six additional PBMC/Sendai lines named as a group; not the five numbered lines of Fig. 1C or control patient 1.
+    lookup: "Unnamed lines; nothing to search in Cellosaurus"
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:phosphoprotein_level
+    label: phosphorylated protein level
+    parent: measure:protein_level
+    dimension: dimensionless
+    definition: Amount of the phosphorylated form of a stated protein (qualifier protein) at a stated site or residue type (qualifier site), read as a phospho-specific signal against a reference, not divided by the total protein.
+    scope: A phospho-specific signal of one protein (phospho-array spot, phospho-specific blot) against a loading or reference signal; phospho over total of the same protein is phosphorylated to total protein ratio, the unmodified protein's amount stays on protein level, and a ratio of two different proteins is ratio of two proteins' levels.
+    qualifiers: {site: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:beating_cessation_concentration
+    label: concentration at which beating ceases
+    parent: null
+    dimension: concentration
+    definition: The lowest concentration of a compound at which more than a stated share of replicate wells or samples stop beating (qualifier criterion).
+    scope: A concentration of a compound that stops beating; not the time until beating stops (time to cessation of beating), not a half-maximal potency from a fitted curve (IC50, EC50) and not how often beating stops (drug effect incidence).
+    qualifiers: {criterion: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:contractility_effective_concentration
+    label: effective concentration on contractility
+    parent: null
+    dimension: concentration
+    definition: The concentration of a compound at which stated contractility metrics (qualifier metrics) differ significantly from baseline, for one metric or combined over several.
+    scope: The lowest concentration with a significant contractility change; not a half-maximal potency from a fitted curve (EC50, IC50), not the concentration that stops beating (concentration at which beating ceases) and not the size of the change (amplitude of the contractility effect).
+    qualifiers: {metrics: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:contractility_effect_amplitude
+    label: amplitude of the contractility effect
+    parent: null
+    dimension: dimensionless
+    definition: The size of the change in stated contractility metrics (qualifier metrics) at a compound's effective concentration against baseline, such as a log2 ratio averaged over metrics.
+    scope: How much contractility metrics change at the effective concentration; not the concentration itself (effective concentration on contractility), not one metric's drug-induced change read alone (image-based contraction amplitude, contraction frequency) and not a safety ratio (safety margin, cardiac safety index).
+    qualifiers: {metrics: {dimension: text}}
+- add_term:
+    field: measure
+    id: measure:cardiac_safety_index
+    label: cardiac safety index
+    parent: null
+    dimension: dimensionless
+    definition: A score from 0 to 1 for a compound that combines in vitro contractility and viability concentrations, each divided by the patients' peak plasma concentration (Cmax) and normalised, into one value.
+    scope: A composite of several in vitro readouts scaled to clinical exposure; not a single potency over exposure (safety margin), not the potency itself (IC50, EC50) and not the clinical exposure (effective therapeutic plasma concentration).
+- add_term:
+    field: measure
+    id: measure:clinical_adverse_event_incidence
+    label: clinical incidence of a cardiac adverse event
+    parent: null
+    dimension: dimensionless
+    definition: Share of patients treated with a drug who had a stated cardiac adverse event (qualifier outcome), from package inserts or the clinical literature.
+    scope: How often treated patients have an adverse event; not how often a preparation shows an arrhythmia (arrhythmia incidence) or a drug effect (drug effect incidence), not time to a clinical event and not a hazard ratio.
+    qualifiers: {outcome: {dimension: text}}
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:phosphoprotein_level
+    value: {must_match: [platform@1, preparation, measure.protein, measure.site, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.protein, measure.site], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:beating_cessation_concentration
+    value: {must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:contractility_effective_concentration
+    value: {must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:contractility_effect_amplitude
+    value: {must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+    direction: {must_match: [contrast, pacing], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:cardiac_safety_index
+    value: {must_match: [platform@1, treatment, genotype, disease_model], may_vary: [cell_line, day_of_measurement]}
+    direction: {must_match: [contrast], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:clinical_adverse_event_incidence
+    value: {must_match: [measure.outcome, treatment], may_vary: []}
+    direction: {must_match: [contrast, measure.outcome], may_vary: []}
+mappings:
+# ---------------------------------------------------------------- context
+- field: cell_line
+  stated: healthy control hiPSC-CM lines
+  terms: ['cell_line:sharma2017_control_ipsc_panel']
+- field: cell_line
+  stated: hiPSC-CM line 1
+  terms: ['cell_line:sharma2017_control_line_1']
+- field: cell_line
+  stated: hiPSC-CM line 2
+  terms: ['cell_line:sharma2017_control_line_2']
+- field: cell_line
+  stated: hiPSC-CM line 3
+  terms: ['cell_line:sharma2017_control_line_3']
+- field: cell_line
+  stated: hiPSC-CM line 4
+  terms: ['cell_line:sharma2017_control_line_4']
+- field: cell_line
+  stated: hiPSC-CM line 5
+  terms: ['cell_line:sharma2017_control_line_5']
+- field: cell_line
+  stated: 13 individuals
+  terms: ['cell_line:sharma2017_ipsc_lines']
+  note: the lines of the 13 individuals reprogrammed in this study; the number is already in number_of_lines
+- field: cell_line
+  stated: six additional patient-specific, healthy control hiPSC-CM lines
+  terms: ['cell_line:sharma2017_pbmc_control_panel']
+- field: cell_line
+  stated: Control Patient 1
+  terms: ['cell_line:sharma2017_control_patient_1']
+- field: cell_line
+  stated: TKI Patient 1
+  terms: ['cell_line:sharma2017_tki_patient_1']
+- field: cell_line
+  stated: TKI Patient 2
+  terms: ['cell_line:sharma2017_tki_patient_2']
+- field: purification
+  stated: glucose-starved + 5 mM sodium DL-lactate
+  terms: ['purification:metabolic_selection']
+  qualifiers: {substrate: sodium DL-lactate, concentration: 5 mM}
+- field: purification
+  stated: magnetic-activated cell sorter for CD31 and CD144
+  terms: ['purification:immunomagnetic_selection']
+  qualifiers: {marker: CD31 and CD144}
+- field: purification
+  stated: negatively-sorted for CD31 and CD144
+  terms: ['purification:immunomagnetic_selection']
+  qualifiers: {marker: "CD31 and CD144, negative selection"}
+  note: magnetic depletion of endothelial cells from the hiPSC-CF culture (methods say 'using a magnetic-activated cell sorter')
+- field: purity_method
+  stated: TNNT2 and PECAM1 expression
+  terms: ['purity_method:marker_gene_expression']
+  qualifiers: {marker: TNNT2 and PECAM1}
+- field: supplements
+  stated: 5 mM D-(+)-glucose
+  terms: ['CHEBI:17634']
+  qualifiers: {concentration: 5 mM}
+- field: supplements
+  stated: 50 ng/mL VEGFA
+  terms: ['supplements:vegf']
+  qualifiers: {concentration: 50 ng/mL}
+- field: replating_coating
+  stated: 0.1% gelatin
+  terms: ['replating_coating:gelatin']
+  qualifiers: {concentration: 0.1%}
+- field: substrate
+  stated: 0.1% gelatin
+  terms: ['substrate:gelatin_coating']
+  qualifiers: {concentration: 0.1%}
+- field: platform
+  stated: 384-well plate
+  terms: ['platform:multiwell_plate']
+  qualifiers: {wells: '384'}
+- field: platform
+  stated: eight-well Lab-Tek II chambers
+  terms: ['platform:culture_2d']
+  qualifiers: {format: eight-well Lab-Tek II chamber slide}
+- field: preparation
+  stated: paraformaldehyde fixation
+  terms: ['preparation:fixed']
+  qualifiers: {fixative: paraformaldehyde}
+- field: cell_types
+  stated: primary human CFs
+  terms: ['CL:0002548']
+  qualifiers: {origin: primary (ATCC)}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: sarcomeric marker expression
+  terms: ['measure:cardiac_marker_panel_staining']
+  qualifiers: {markers: "TNNT2, ACTN2"}
+- field: measure
+  stated: cardiomyocyte marker staining
+  terms: ['measure:cardiac_marker_panel_staining']
+  qualifiers: {markers: "TNNT2, ACTN2"}
+- field: measure
+  stated: pluripotency marker expression
+  terms: ['measure:pluripotency_marker_staining']
+  qualifiers: {markers: "NANOG, TRA-1-81"}
+- field: measure
+  stated: fibroblast marker expression
+  terms: ['measure:lineage_marker_panel_staining']
+  qualifiers: {markers: "VIM, ACTA2", lineage: fibroblast}
+- field: measure
+  stated: endothelial marker expression and function
+  flag: {kind: several measures, note: "One item joins brightfield morphology, LDL uptake, tube formation on Matrigel and immunostaining for CD31, CD144 and von Willebrand factor (fig. S9B-D); each is its own measure."}
+- field: measure
+  stated: receptor tyrosine kinase gene expression
+  terms: ['measure:gene_set_expression']
+  qualifiers: {gene_set: receptor tyrosine kinases}
+- field: measure
+  stated: median lethal dose (LD50)
+  terms: ['measure:ic50']
+  qualifiers: {response: cell viability}
+  note: the paper's LD50 is the concentration giving a 50 % loss of viability in a dose-response assay, i.e. an IC50 whose response is viability
+- field: measure
+  stated: normalized viability
+  terms: ['measure:cell_viability']
+  qualifiers: {expressed_as: normalised}
+  note: PrestoBlue in some figures, CellTiter-Glo in others; the assay is the item's method, so the wording maps to the parent viability term; normalised_to left to the values
+- field: measure
+  stated: cell viability (calcein-AM staining)
+  terms: ['measure:cell_viability']
+- field: measure
+  stated: normalized cell number
+  terms: ['measure:cell_number_growth']
+  qualifiers: {expressed_as: normalised}
+- field: measure
+  stated: contraction peak-to-peak time
+  terms: ['measure:inter_beat_interval']
+- field: measure
+  stated: cessation of beating
+  terms: ['measure:beating_cessation_concentration']
+  qualifiers: {criterion: more than 50% of triplicate wells ceased beating}
+- field: measure
+  stated: effective concentration
+  terms: ['measure:contractility_effective_concentration']
+  qualifiers: {metrics: "weighted average over nine contractility metrics (Tpeak, Trise, Tfall, total contraction time, Dpeak, Dvalley, Dp2v, contraction rate, relaxation rate)"}
+- field: measure
+  stated: amplitude of effect
+  terms: ['measure:contractility_effect_amplitude']
+  qualifiers: {metrics: "average log2 ratio over nine contractility metrics (Tpeak, Trise, Tfall, total contraction time, Dpeak, Dvalley, Dp2v, contraction rate, relaxation rate)"}
+- field: measure
+  stated: calcium transient duration 90
+  terms: ['measure:calcium_transient_duration']
+  qualifiers: {level: '90'}
+- field: measure
+  stated: SD of beating intervals
+  terms: ['measure:beat_to_beat_variability']
+  qualifiers: {of_measure: beating interval, statistic: SD}
+- field: measure
+  stated: action potential duration 90 (APD90)
+  terms: ['measure:action_potential_duration']
+  qualifiers: {level: APD90}
+- field: measure
+  stated: action potential duration 70 (APD70)
+  terms: ['measure:action_potential_duration']
+  qualifiers: {level: APD70}
+- field: measure
+  stated: action potential duration 50 (APD50)
+  terms: ['measure:action_potential_duration']
+  qualifiers: {level: APD50}
+- field: measure
+  stated: peak membrane potential
+  terms: ['measure:action_potential_peak_potential']
+- field: measure
+  stated: INSR phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: INSR, site: phosphotyrosine}
+- field: measure
+  stated: IGF1R phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: IGF1R, site: phosphotyrosine}
+- field: measure
+  stated: VEGFR2 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: VEGFR2, site: phosphotyrosine}
+- field: measure
+  stated: PDGFRα phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: PDGFRα, site: phosphotyrosine}
+- field: measure
+  stated: ErbB4 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: ErbB4, site: phosphotyrosine}
+- field: measure
+  stated: EGFR phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: EGFR, site: phosphotyrosine}
+- field: measure
+  stated: ErbB2 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: ErbB2, site: phosphotyrosine}
+- field: measure
+  stated: Axl phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: Axl, site: phosphotyrosine}
+- field: measure
+  stated: INSR/IGF1R phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: INSR/IGF1R, site: phosphotyrosine}
+  note: the paper names INSR/IGF1R signalling as one readout (fig. S12); kept as printed rather than split
+- field: measure
+  stated: Akt1/2/3-S473 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: Akt1/2/3, site: S473}
+- field: measure
+  stated: Akt1/2/3-T308 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: Akt1/2/3, site: T308}
+- field: measure
+  stated: GSK3a/b-S21/S9 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: GSK3a/b, site: S21/S9}
+- field: measure
+  stated: p53-S15 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: p53, site: S15}
+- field: measure
+  stated: p53-S392 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: p53, site: S392}
+- field: measure
+  stated: p53-S46 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: p53, site: S46}
+- field: measure
+  stated: PRAS40-T246 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: PRAS40, site: T246}
+- field: measure
+  stated: TOR-S2448 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: TOR, site: S2448}
+- field: measure
+  stated: WNK1-T60 phosphorylation
+  terms: ['measure:phosphoprotein_level']
+  qualifiers: {protein: WNK1, site: T60}
+- field: measure
+  stated: normalized phosphorylation
+  flag: {kind: several measures, note: "F6A_phospho is the whole phospho-kinase array (a broad range of kinases) in one item; each kinase and site is its own measure, as in the other F6A items."}
+- field: measure
+  stated: clinical incidence of heart failure/left ventricular dysfunction
+  terms: ['measure:clinical_adverse_event_incidence']
+  qualifiers: {outcome: heart failure/left ventricular dysfunction}
+- field: measure
+  stated: clinical incidence of myocardial infarction/ischemia
+  terms: ['measure:clinical_adverse_event_incidence']
+  qualifiers: {outcome: myocardial infarction/ischemia}
+- field: measure
+  stated: clinical incidence of bradycardia
+  terms: ['measure:clinical_adverse_event_incidence']
+  qualifiers: {outcome: bradycardia}
+- field: measure
+  stated: clinical incidence of QT prolongation
+  terms: ['measure:clinical_adverse_event_incidence']
+  qualifiers: {outcome: QT prolongation}
+- field: measure
+  stated: ABCA1 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: ABCA1, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: RFTN2 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: RFTN2, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: NRP2 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: NRP2, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: ENO1 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: ENO1, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: ETV5 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: ETV5, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: PEG10 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: PEG10, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: STC1 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: STC1, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: DUSP6 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: DUSP6, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: TGFBR3 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: TGFBR3, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: BNIP3 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: BNIP3, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: NGFR expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: NGFR, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: IFIT1 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: IFIT1, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: HAS2 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: HAS2, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: ANKRD1 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: ANKRD1, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: SLC16A3 expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: SLC16A3, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: TNFRSF12A expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: TNFRSF12A, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: LDHA expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: LDHA, expressed_as: fold, normalised_to: untreated}
+- field: measure
+  stated: KDR expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: KDR}
+- field: measure
+  stated: VEGFC expression
+  terms: ['measure:gene_expression']
+  qualifiers: {gene: VEGFC}

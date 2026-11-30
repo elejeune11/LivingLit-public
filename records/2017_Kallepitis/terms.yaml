@@ -1,0 +1,209 @@
+record: 2017_Kallepitis
+vocabulary_version: 303
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- synonyms on existing terms
+- add_synonym:
+    id: CVCL_RM92
+    text: Gibco Episomal hiPSC Line
+    anchor: Gibco Episomal hiPSC Line was induced to differentiate by biphasic modulation of Wnt signalling
+- add_synonym:
+    id: platform:stem_cell_colony
+    text: hiPSC colonies
+    anchor: distinct peaks associated with glycogen in the hiPSC colonies and hiPSC-derived CMs
+- add_synonym:
+    id: substrate:glass
+    text: glass bottom chamber slides
+    anchor: TrypLE Express and plated on glass bottom chamber slides for subsequent analysis
+- add_synonym:
+    id: dissociation_reagent:trypsin
+    text: trypsinization
+    anchor: following trypsinization of
+- add_synonym:
+    id: supplements:fetal_bovine_serum
+    text: MSC FBS
+    anchor: MSC FBS and 1% v/v A/A for 7 days
+- add_synonym:
+    id: supplements:antibiotic_antimycotic
+    text: A/A
+    anchor: MSC FBS and 1% v/v A/A for 7 days
+# ---- adopted ids
+- adopt:
+    field: cell_types
+    id: CL:0000576
+    label: monocyte
+    lookup: "livinglit lookup cl monocyte: exact label match CL:0000576"
+- adopt:
+    field: cell_types
+    id: CL:0000235
+    label: macrophage
+    lookup: "livinglit lookup cl macrophage: exact label match CL:0000235 (CL:0000394 plasmatocyte is an insect cell)"
+- adopt:
+    field: differentiation_factors
+    id: CHEBI:37537
+    label: phorbol 13-acetate 12-myristate
+    lookup: "livinglit lookup chebi phorbol: CHEBI:37537 phorbol 13-acetate 12-myristate is PMA (phorbol 12-myristate 13-acetate)"
+    synonyms:
+    - text: phorbol-12-myristate-13-acetate (PMA)
+      anchor: phorbol-12-myristate-13-acetate (PMA) to the THP-1 cell media
+- adopt:
+    field: supplements
+    id: CHEBI:17126
+    label: carnitine
+    lookup: "livinglit lookup chebi carnitine: exact label CHEBI:17126; the paper does not say L- or D-, so not (R)-carnitine CHEBI:16347"
+# ---- own terms
+- add_term:
+    field: dissociation_reagent
+    id: dissociation_reagent:hyaluronidase
+    label: hyaluronidase
+    parent: null
+    definition: An enzyme that digests hyaluronan, used with collagenase to dissociate cardiac tissue into single cells.
+    scope: Hyaluronidase as a dissociation enzyme; collagenases go to collagenase and its children, and trypsin or trypsin-EDTA to those terms.
+    synonyms:
+    - text: hyaluronidase
+      anchor: and hyaluronidase (0.6 mg ml
+- add_term:
+    field: substrate
+    id: substrate:magnesium_fluoride
+    label: magnesium fluoride
+    parent: null
+    definition: A magnesium fluoride (MgF2) crystal slide used as a low-background substrate for optical spectroscopy.
+    scope: MgF2 slides; glass, fused silica and silicon dioxide surfaces go to those terms.
+    synonyms:
+    - text: MgF2 slides
+      anchor: MgF2 slides were incubated with the cell suspension in PBS
+- add_term:
+    field: substrate
+    id: substrate:peg_mmp_degradable
+    label: MMP-degradable PEG hydrogel
+    parent: substrate:peg_hydrogel
+    definition: A poly(ethylene glycol) hydrogel crosslinked by a matrix-metalloproteinase-cleavable peptide, so cells can degrade it.
+    scope: PEG crosslinked by an MMP-cleavable peptide; RGD on PEG is RGD-modified PEG hydrogel (a gel with both maps to both terms), PEG crosslinked from its diacrylate is PEG diacrylate hydrogel, and PEG of unstated chemistry stays on the parent.
+    synonyms:
+    - text: PEG-MMP
+      anchor: a bioactive (PEG-MMP
+- add_term:
+    field: measure
+    id: measure:raman_spectrum_bands
+    label: presence of Raman bands
+    parent: null
+    dimension: categorical
+    definition: Whether a stated Raman band (qualifier band, such as a glycogen band) is present in the Raman spectra of cells or a material.
+    scope: Presence or pattern of Raman bands, judged from spectra; the shift at which a band peaks is Raman band position, an intensity ratio of two bands is Raman D:G ratio, and infrared bands are FTIR spectrum.
+    qualifiers:
+      band:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:intracellular_protein_alignment
+    label: intracellular protein alignment
+    parent: null
+    dimension: categorical
+    definition: Whether protein-rich structures inside single cells are aligned, judged by eye from label-free images of a protein band (qualifier band).
+    scope: Alignment of protein within cells from label-free (e.g. Raman) imaging; alignment of whole cells is qualitative cell alignment, and striations seen by immunostaining are sarcomere organisation.
+    qualifiers:
+      band:
+        dimension: text
+- add_term:
+    field: measure
+    id: measure:raman_component_volume_fraction
+    label: Raman component volume fraction
+    parent: null
+    dimension: dimensionless
+    definition: Share of a cell's voxels assigned to one subcellular component (qualifier component) after spectral unmixing of 3D Raman images.
+    scope: Voxel share of a spectrally unmixed component in 3D Raman images; lipid shares by mass spectrometry are lipid species fraction, and stained lipid area is lipid-stained area fraction.
+    qualifiers:
+      component:
+        dimension: text
+# ---- standing keys
+- standing_key:
+    measure: measure:raman_spectrum_bands
+    value:
+      must_match: [cell_types, preparation, measure.band, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.band]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:intracellular_protein_alignment
+    value:
+      must_match: [cell_types, preparation, measure.band, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.band]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:raman_component_volume_fraction
+    value:
+      must_match: [cell_types, platform@1, preparation, measure.component, method, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.component]
+      may_vary: [cell_line]
+mappings:
+- field: platform
+  stated: colonies
+  terms: [platform:stem_cell_colony]
+  note: the record's hiPSC group; the paper calls them hiPSC colonies.
+- field: cell_types
+  stated: monocytes
+  terms: [CL:0000576]
+  note: THP-1 monocytic cells.
+- field: cell_types
+  stated: macrophages
+  terms: [CL:0000235]
+- field: substrate
+  stated: Glass or MgF2 slides
+  flag:
+    kind: alternatives
+    note: "'Glass or MgF2 slides were used as substrates': either substrate, not stated which per measurement."
+- field: substrate
+  stated: PEG-MMP + RGD
+  terms: [substrate:peg_mmp_degradable, substrate:peg_rgd]
+- field: measure
+  stated: 3D Raman intensity distribution (cytoplasm 1,008, nucleus 789, lipids 2,857, glycogen cm-1 bands)
+  flag:
+    kind: several measures
+    note: one item covers the intensity distributions of four Raman bands (cytoplasm, nucleus, lipids, glycogen); one item per band would each map to a measure with its band.
+- field: measure
+  stated: glycogen Raman peaks
+  terms: [measure:raman_spectrum_bands]
+  qualifiers:
+    band: glycogen
+- field: measure
+  stated: protein alignment
+  terms: [measure:intracellular_protein_alignment]
+  qualifiers:
+    band: 1,008 cm-1 phenylalanine
+- field: measure
+  stated: relative abundance (cytoplasm)
+  terms: [measure:raman_component_volume_fraction]
+  qualifiers:
+    component: cytoplasm
+- field: measure
+  stated: relative abundance (nucleus)
+  terms: [measure:raman_component_volume_fraction]
+  qualifiers:
+    component: nucleus
+- field: measure
+  stated: relative abundance (TAGs)
+  terms: [measure:raman_component_volume_fraction]
+  qualifiers:
+    component: TAGs
+- field: measure
+  stated: relative abundance (PLPs)
+  terms: [measure:raman_component_volume_fraction]
+  qualifiers:
+    component: PLPs
+- field: measure
+  stated: relative abundance (cholesterol)
+  terms: [measure:raman_component_volume_fraction]
+  qualifiers:
+    component: cholesterol
+- field: measure
+  stated: relative abundance (general lipids)
+  terms: [measure:raman_component_volume_fraction]
+  qualifiers:
+    component: general lipids

@@ -1,0 +1,53 @@
+record: 2018_Dipalo
+formula_library_version: 106
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  TXT1_rate.success_rate_scan:
+    item: TXT1_rate
+    group: scan
+    measure: measure:recording_success_fraction
+    formula: r = s/N
+    anchor:
+      quote: laser scan experiments we report a poration success rate of approximately 90%
+      where: p. 969
+    library: {formula: ratio_def, vars: {r: r, a: s, b: N}}
+    inputs:
+      s: {not_stated: true, kind: not stated, note: number of electrodes porated (intracellular spikes recorded) is not printed for the success rate}
+      N: {not_stated: true, kind: not stated, note: 'number of electrodes subjected to the laser is not printed; the scan covers the 4,096-electrode array, but which electrodes count (covered by cells or all) is not stated'}
+    output: TXT1_rate.values.rate_scan_text
+    aggregation: not stated
+    note: '"success rate" is a named operation (successes over attempts); over n = 6 laser scan experiments, pooled or per-experiment averaging is not stated'
+  TXT1_rate.success_rate_manual:
+    item: TXT1_rate
+    group: manual
+    measure: measure:recording_success_fraction
+    formula: r = s/N
+    anchor:
+      quote: the poration success rate by manually pointing the laser on the electrodes one-by-one is approximately 95%
+      where: p. 969
+    library: {formula: ratio_def, vars: {r: r, a: s, b: N}}
+    inputs:
+      s: {not_stated: true, kind: not stated, note: number of manually targeted electrodes that were porated is not printed}
+      N: {not_stated: true, kind: not stated, note: number of manually targeted electrodes is not printed}
+    output: TXT1_rate.values.rate_manual_text
+    aggregation: not stated
+  F1b_absorption.absorption_from_reflectance:
+    item: F1b_absorption
+    group: porous_pt
+    measure: measure:optical_absorption
+    formula: not stated
+    anchor: not stated
+    no_formula: 'the paper prints an absorption of up to 50% beside a reflectance spectrum (Fig. 1b) without stating how absorption was obtained from it; A = 1 - R holds only for an opaque sample with no transmission or diffuse losses outside the detector, which is not stated'
+    inputs:
+      R: {not_stated: true, kind: not stated, note: 'reflectance of porous platinum in the NIR is plotted in Fig. 1b (relative to a gold reflector) but no value is printed and the curve was not read'}
+    output: F1b_absorption.values.absorption_porous_legend
+    alternatives:
+    - label: absorption as the complement of reflectance (no transmission)
+      formula: A = 1 - R
+      note: complement_fraction would cover it if reflected and absorbed light were the only two parts
+bounds:
+- {item: F1b_absorption, value: F1b_absorption.values.absorption_porous_legend, formula: fraction_bounds}
+- {item: TXT1_rate, value: TXT1_rate.values.rate_scan_text, formula: fraction_bounds}
+- {item: TXT1_rate, value: TXT1_rate.values.rate_manual_text, formula: fraction_bounds}

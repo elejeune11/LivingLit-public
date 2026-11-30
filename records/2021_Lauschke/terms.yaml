@@ -1,0 +1,250 @@
+record: 2021_Lauschke
+vocabulary_version: 233
+agent: {model: llm, instructions: terms_v4}
+
+edits:
+  # --- adopted ontology ids -------------------------------------------------
+  - adopt:
+      field: cell_line
+      id: CVCL_1E68
+      label: BIONi010-C
+      lookup: "cellosaurus 'BIONi010-C': exact hit CVCL_1E68 (the parental hiPSC line of this study)"
+  - adopt:
+      field: cell_line
+      id: CVCL_C0VT
+      label: BIONi010-C-NKX2.5-T2A-Nluc-44.37
+      lookup: "cellosaurus 'NKX2.5' and 'Nluc': CVCL_C0VT, label BIONi010-C-NKX2.5-T2A-Nluc-44.37 (Cellosaurus synonym '#44.37')"
+  - adopt:
+      field: cell_line
+      id: CVCL_C0VU
+      label: BIONi010-C-NKX2.5-T2A-Nluc-73.59
+      lookup: "cellosaurus 'NKX2.5' and 'Nluc': CVCL_C0VU, label BIONi010-C-NKX2.5-T2A-Nluc-73.59 (Cellosaurus synonym '#73.59')"
+  - adopt:
+      field: treatment
+      id: CHEBI:39867
+      label: valproic acid
+      lookup: "chebi 'valproic acid': exact label CHEBI:39867"
+  - adopt:
+      field: treatment
+      id: CHEBI:16236
+      label: ethanol
+      lookup: "chebi 'ethanol': exact label CHEBI:16236 (the vehicle of the valproic acid stock)"
+  - adopt:
+      field: differentiation_factors
+      id: CHEBI:747377
+      label: LDN-193189
+      lookup: "chebi 'LDN193189' and 'LDN-193189': exact hit CHEBI:747377; the id is already adopted for treatment, so this adds the differentiation_factors field"
+  - adopt_own:
+      field: supplements
+      id: supplements:n2_supplement
+      label: N2 supplement
+      definition: The N-2 serum-free supplement, a defined mixture of insulin, transferrin, selenite, putrescine and progesterone added to neural induction medium.
+      scope: "The N-2 mixture, named as N2 or N-2; not the B27 or Gem21 NeuroPlex mixtures, not the insulin-transferrin-selenium (ITS) supplement, not transferrin, disodium selenite or any other component added on its own, and not a serum or serum replacement."
+      lookup: "chebi 'N2 supplement' and 'N-2 supplement': no hit; it is a proprietary mixture, not one compound (as B27 is)"
+      synonyms:
+        - text: "N2"
+          anchor: "1% (v/v) N2 (Thermo Fisher)"
+
+  # --- own terms ------------------------------------------------------------
+  - add_term:
+      field: measurement_medium
+      id: measurement_medium:opti_mem
+      label: Opti-MEM
+      parent: measurement_medium:assay_medium
+      definition: Opti-MEM I Reduced Serum Medium (Thermo Fisher), a reduced-serum MEM-based medium used as the bath during the measurement.
+      scope: "The Opti-MEM product as the measurement bath; not FluoroBrite DMEM, not phenol red-free DMEM or RPMI, not unbuffered DMEM or RPMI, not a Seahorse XF medium, not a calcium indicator kit buffer and not BMCC Medium."
+      synonyms:
+        - text: "Opti-MEM I Reduced Serum Medium"
+          anchor: "one volume of Opti-MEM I Reduced Serum Medium, no phenol red (Thermo Fisher Scientific) was added"
+  - add_term:
+      field: measure
+      id: measure:loec
+      label: lowest observed effect concentration (LOEC)
+      definition: The lowest tested concentration of a compound at which a stated readout (qualifier response) differs from the control.
+      scope: "The lowest concentration with a detected effect; not the concentration giving half-maximal inhibition (IC50, absolute IC50, logIC50), not a potency stated without its statistic (compound potency, statistic not stated) and not a clinical exposure (effective therapeutic plasma concentration)."
+      dimension: concentration
+      qualifiers:
+        response: {dimension: text}
+      synonyms:
+        - text: "LOEC"
+          anchor: "LOEC (lowest observed effect concentration) and absolute"
+        - text: "LOEC (lowest observed effect concentration)"
+          anchor: "LOEC (lowest observed effect concentration) and absolute"
+  - add_term:
+      field: measure
+      id: measure:absolute_ic50
+      label: absolute IC50
+      parent: measure:ic50
+      definition: The concentration giving 50 % inhibition of the readout on an absolute scale, from a curve fit whose limits are fixed (here 0 and 1) rather than taken from the fitted maximum.
+      scope: "An IC50 fitted as absolute inhibition of the readout; an IC50 relative to the fitted span stays on the parent IC50, and a value on a log scale is logIC50."
+      dimension: concentration
+      synonyms:
+        - text: "absolute IC50"
+          anchor: "Absolute IC50 values were calculated in GraphPad prism (version 8)"
+
+  # --- synonyms for existing terms ------------------------------------------
+  - add_synonym:
+      id: measure:beating_uniformity
+      text: "beat score"
+      anchor: "All three cell lines gave rise to a beat score of almost 2, showing that all EBs were contracting"
+  - add_synonym:
+      id: preparation:dissociated_cells
+      text: "detached using Accutase"
+      anchor: "their in vitro differentiated progeny were detached using Accutase"
+
+  # --- standing keys for the measures this paper adds -----------------------
+  - standing_key:
+      measure: measure:loec
+      value:
+        must_match: [measure.response, platform@1, treatment, genotype, disease_model]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast, measure.response]
+        may_vary: [cell_line, day_of_measurement]
+  - standing_key:
+      measure: measure:absolute_ic50
+      value:
+        must_match: [measure.target, measure.response, platform@1, treatment, genotype, disease_model]
+        may_vary: [cell_line, day_of_measurement]
+      direction:
+        must_match: [contrast, measure.target, measure.response]
+        may_vary: [cell_line, day_of_measurement]
+
+mappings:
+  # --- context --------------------------------------------------------------
+  - field: transgene
+    stated: NKX2.5-T2A-Nluc
+    terms: [transgene:luciferase_reporter]
+    qualifiers:
+      luciferase: NanoLuc (Nluc)
+      promoter: the endogenous NKX2.5 locus
+      insert: T2A-Nluc knocked in immediately downstream of the NKX2.5 coding region
+    note: "a knock-in luciferase reporter read out by luminescence; the construct's name is left as a qualifier rather than a term, since the vocabulary's luciferase reporter term carries promoter and insert as qualifiers"
+  - field: cm_medium
+    stated: TS medium
+    terms: [cm_medium:knockout_dmem]
+    note: "Supplementary table 4 gives TS medium as KO-DMEM (Life technologies 10829018) with PSG, TS and Asc; the base medium is KnockOut DMEM and the additions are the unit's supplements"
+  - field: supplements
+    stated: PSG + TS + Asc
+    terms: [CHEBI:201577, CHEBI:18050, supplements:transferrin, CHEBI:48843, CHEBI:22652]
+    note: "Supplementary table 4: PSG is penicillin-streptomycin-glutamine (Life technologies 10378016), TS is transferrin with sodium selenite (prepared in the footnote of the table), Asc is ascorbate"
+  - field: measurement_medium
+    stated: 2% BSA in DPBS
+    terms: [measurement_medium:facs_buffer]
+    note: "the PBS-based staining buffer the cells are held in for flow cytometry; no quote prints the words '2% BSA in DPBS' together, so no synonym is added"
+  - field: preparation
+    stated: extracted RNA
+    terms: [preparation:rna_extract]
+    note: "no quote prints 'extracted RNA' in that order (the paper writes 'RNA extracted with the Qiagen RNeasy Micro Kit'), so no synonym is added"
+  - field: time_point
+    stated: before medium change
+    flag:
+      kind: not a context
+      note: "time_point is a quantity field and this value is a time named only relative to the medium change, with no number and no declared state. If the paper means the pre-exposure reading, the declared state 'baseline' fits; the paired group is written as a quantity ('after medium change and 1-h incubation'), so the two arms of the same sentence are recorded in two different forms."
+
+  # --- measures -------------------------------------------------------------
+  - field: measure
+    stated: integration of the NKX2.5-T2A-Nluc construct
+    terms: [measure:genomic_variant_detection]
+    qualifiers:
+      gene: NKX2.5
+      region: the T2A-Nluc integration sites, including the 3′UTR downstream of Nluc
+    note: "genotyping of genomic DNA by PCR, restriction digest and sequencing: whether the construct is in frame on both alleles and whether an allele carries a point mutation"
+  - field: measure
+    stated: expression of pluripotency markers
+    terms: [measure:pluripotency_marker_staining]
+    qualifiers:
+      markers: Oct3/4, Nanog, TRA-1-81, TRA-1-60 and Oct4
+    note: "immunocytochemistry of a pluripotency marker panel in the undifferentiated clones; no synonym is added because the same wording could be used for a qPCR panel, which is gene expression"
+  - field: measure
+    stated: cells double positive for Sox2 and Oct4
+    terms: [measure:marker_positive_cells]
+    qualifiers:
+      marker: Sox2 and Oct4 (double positive)
+      population: undifferentiated hiPSC
+  - field: measure
+    stated: SSEA4 positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers:
+      marker: SSEA4
+      population: undifferentiated hiPSC
+  - field: measure
+    stated: SSEA1 positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers:
+      marker: SSEA1
+      population: undifferentiated hiPSC
+  - field: measure
+    stated: TRA-1-81 positive cells
+    terms: [measure:marker_positive_cells]
+    qualifiers:
+      marker: TRA-1-81
+      population: undifferentiated hiPSC
+  - field: measure
+    stated: cells positive for Pax6 and Sox1
+    terms: [measure:marker_positive_cells]
+    qualifiers:
+      marker: Pax6 and Sox1
+      population: cells after six days of ectoderm differentiation
+  - field: measure
+    stated: cells positive for CD34 and CD56
+    terms: [measure:marker_positive_cells]
+    qualifiers:
+      marker: CD34 and CD56
+      population: cells after six days of mesoderm differentiation
+  - field: measure
+    stated: cells positive for CD184 and Sox17
+    terms: [measure:marker_positive_cells]
+    qualifiers:
+      marker: CD184 and Sox17
+      population: cells after six days of endoderm differentiation
+  - field: measure
+    stated: TNNT2 expression
+    terms: [measure:gene_expression]
+    qualifiers:
+      gene: TNNT2
+      expressed_as: fold
+      normalised_to: the average of the house-keeping genes GAPDH and ACTB
+  - field: measure
+    stated: MYH7 expression
+    terms: [measure:gene_expression]
+    qualifiers:
+      gene: MYH7
+      expressed_as: fold
+      normalised_to: the average of the house-keeping genes GAPDH and ACTB
+  - field: measure
+    stated: NKX2.5 expression
+    terms: [measure:gene_expression]
+    qualifiers:
+      gene: NKX2.5
+      expressed_as: fold
+      normalised_to: the average of the house-keeping genes GAPDH and ACTB
+  - field: measure
+    stated: expression of the cardiac marker genes TNNT2 and MYH7
+    flag:
+      kind: several measures
+      note: "two genes in one measure: the two-way ANOVA for a difference between cell lines is run over TNNT2 and MYH7 together, and the measure qualifier gene takes one gene, so the item cannot be mapped as one measure. The per-gene items of the same figure (TNNT2 expression, MYH7 expression) are mapped."
+  - field: measure
+    stated: luminescence intensity
+    terms: [measure:reporter_activity]
+    qualifiers:
+      reporter: NKX2.5-T2A-Nluc (NanoLuc knocked in at the NKX2.5 locus)
+      expressed_as: absolute
+    note: "raw luminescence of the knock-in NanoLuc reporter (Nano-Glo Live Cell Assay); 'luminescence intensity' is not added as a synonym because other assays (ATP, cell viability) print the same words"
+  - field: measure
+    stated: normalized luminescence intensity
+    terms: [measure:reporter_activity]
+    qualifiers:
+      reporter: NKX2.5-T2A-Nluc (NanoLuc knocked in at the NKX2.5 locus)
+      expressed_as: normalised
+      normalised_to: the average of the control EBs of the same experiment
+  - field: measure
+    stated: LOEC (lowest observed effect concentration)
+    terms: [measure:loec]
+    qualifiers:
+      response: normalized luminescence intensity of the NKX2.5-T2A-Nluc reporter
+  - field: measure
+    stated: absolute IC50
+    terms: [measure:absolute_ic50]
+    qualifiers:
+      response: normalized luminescence intensity of the NKX2.5-T2A-Nluc reporter

@@ -1,0 +1,278 @@
+record: 2018_Cyganek
+vocabulary_version: 75
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- cell lines (Cellosaurus)
+- adopt:
+    field: cell_line
+    id: CVCL_A4IV
+    label: UMGi001-A
+    lookup: "livinglit lookup cellosaurus 'iWT.D2.1': exact synonym of CVCL_A4IV"
+    synonyms:
+    - {text: iWT.D2.1, anchor: "Human iPSC lines iWT.D2.1 and isWT1.Bld2 were used for EHM experiments"}
+- adopt:
+    field: cell_line
+    id: CVCL_A4IZ
+    label: UMGi005-A
+    lookup: "livinglit lookup cellosaurus 'iBM76.3': exact synonym of CVCL_A4IZ"
+    synonyms:
+    - {text: iBM76.3, anchor: "Representative measurements (iPSC line iBM76.3)"}
+- adopt:
+    field: cell_line
+    id: CVCL_A4JH
+    label: UMGi014-A
+    lookup: "livinglit lookup cellosaurus 'isWT1.Bld2': exact synonym of CVCL_A4JH"
+    synonyms:
+    - {text: isWT1.Bld2, anchor: "Human iPSC lines iWT.D2.1 and isWT1.Bld2 were used for EHM experiments"}
+# ---- differentiation factors and supplements (ChEBI)
+- adopt:
+    field: differentiation_factors
+    id: CHEBI:26536
+    label: retinoic acid
+    lookup: "livinglit lookup chebi 'retinoic acid': exact label CHEBI:26536; the paper does not say all-trans, so the generic class, not CHEBI:15367"
+    synonyms:
+    - {text: RA, anchor: "Retinoic acid (RA) was used to induce"}
+- adopt:
+    field: supplements
+    id: CHEBI:749447
+    label: albumin human
+    lookup: "livinglit lookup chebi 'albumin' / 'human albumin': CHEBI:749447 'albumin human'; CHEBI:760525 is rice-derived, which the paper does not state"
+    synonyms:
+    - {text: human recombinant albumin, anchor: "0.5 mg/ml human recombinant albumin, 0.2 mg/ml"}
+- adopt:
+    field: supplements
+    id: CHEBI:17203
+    label: L-proline
+    lookup: "livinglit lookup chebi 'L-proline': exact label CHEBI:17203"
+- adopt:
+    field: supplements
+    id: CHEBI:60311
+    label: thyroid hormone
+    lookup: "livinglit lookup chebi 'thyroid hormone': exact label CHEBI:60311 (already adopted for treatment)"
+# ---- cell types (CL)
+- add_synonym:
+    id: CL:1001608
+    text: human foreskin fibroblasts
+    anchor: "EHM was generated from iPSC-CMs at day 60 and human foreskin fibroblasts (ATCC) at a 70:30 ratio"
+- add_synonym:
+    id: CL:0000746
+    text: ESC-derived CMs
+    anchor: "published transcriptomic data for RA-treated and control human ESC-derived CMs (1)"
+# ---- own fields
+- add_synonym:
+    id: dissociation_reagent:edta_solution
+    text: Versene solution
+    anchor: "passaged with Versene solution (Thermo Fisher Scientific)"
+- add_synonym:
+    id: preparation:live_cells
+    text: iPSC-CM cultures
+    anchor: "Beating frequency of iPSC-CM cultures between days 60–97"
+- add_synonym:
+    id: preparation:dissociated_cells
+    text: enzymatic dispersion of EHM
+    anchor: "after enzymatic dispersion of EHM were fixed"
+- add_term:
+    field: preparation
+    id: preparation:cell_pellet
+    label: cell pellet
+    parent: null
+    definition: Harvested cells collected by centrifugation, frozen or processed whole before extraction.
+    scope: Use when the paper names the harvested cell pellet as the sample; use RNA extract, DNA extract or lysate when it names the extract, and live cells or dissociated cells for cells measured alive.
+    synonyms:
+    - {text: cell pellets, anchor: "For cell lysis, cell pellets were incubated on ice for 30 minutes"}
+- add_synonym:
+    id: platform:engineered_3d
+    text: EHM
+    anchor: "on both the single-cell and engineered heart muscle (EHM) level"
+- add_synonym:
+    id: platform:culture_2d
+    text: coverslips
+    anchor: "replated at low density on Geltrex-coated coverslips"
+- add_qualifier:
+    id: maturation_strategy:prolonged_culture
+    name: duration
+    dimension: time
+# ---- measures
+- add_synonym:
+    id: measure:force_frequency_relationship
+    text: force-frequency response
+    anchor: "We also found a positive force-frequency response in iPSC-vEHM"
+- add_term:
+    field: measure
+    id: measure:action_potential_morphology
+    label: action potential morphology
+    parent: measure:action_potential
+    dimension: categorical
+    definition: The shape of the action potential described qualitatively, such as the presence of a plateau phase.
+    scope: Use for a described AP shape; not for any numeric AP parameter (amplitude, duration, duration ratios, velocities, potentials, rise or repolarisation times, frequency).
+    synonyms:
+    - {text: AP morphology, anchor: "displayed typical ventricle-like AP morphology with a plateau phase"}
+- add_term:
+    field: measure
+    id: measure:silac_label_incorporation
+    label: SILAC label incorporation
+    parent: null
+    dimension: dimensionless
+    definition: The fraction of peptides carrying the heavy isotope-labelled amino acid after metabolic labelling of cells in culture.
+    scope: Use for the incorporation of a heavy amino acid into the proteome; not for isotopologue fractions of metabolites or tracer contributions to metabolite pools.
+    qualifiers:
+      amino_acid: {dimension: text}
+- standing_key:
+    measure: measure:action_potential_morphology
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:silac_label_incorporation
+    value:
+      must_match: [measure.amino_acid, cm_medium, preparation]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, measure.amino_acid]
+      may_vary: [cell_line]
+mappings:
+# ---- context
+- {field: purity_method, stated: flow cytometry against cTNT, terms: [purity_method:flow_cytometry], qualifiers: {marker: cTNT}}
+- {field: preparation, stated: replated at low density, terms: [preparation:replated_cells], note: "the low density is in seeding_density"}
+- {field: preparation, stated: EHM under isometric conditions, terms: [preparation:intact_tissue], note: "EHM is the platform; isometric is the contraction mode of the force measure, not a preparation"}
+- {field: dissociation_reagent, stated: collagenase B + Trypsin/EDTA, terms: [dissociation_reagent:collagenase, dissociation_reagent:trypsin_edta], qualifiers: {type: B}, note: "collagenase type B; Trypsin/EDTA 0.25 % in the methods"}
+- {field: maturation_strategy, stated: culture to day 60, terms: [maturation_strategy:prolonged_culture], qualifiers: {duration: day 60}, note: "cultured in cardio culture medium at least to day 60 for further maturation"}
+- field: seeding_density
+  stated: low density
+  flag: {kind: not a context, note: "'low density' is a word, not a number, in a quantity field and not a declared state; the methods give no number for the coverslip replating (the 1:2 to 1:3 split is the day-15 replating)"}
+- {field: cm_medium, stated: SILAC RPMI 1640, terms: [cm_medium:rpmi_1640], qualifiers: {formulation: SILAC}}
+- field: day_of_measurement
+  stated: d0
+  flag: {kind: not a context, note: "'d0' (day 0 of differentiation, as in Fig. 1B) is not read by code as a quantity: a digit after a letter is taken as a name; the reader should write 'day 0' as for d10 onwards"}
+- field: day_of_measurement
+  stated: d2
+  flag: {kind: not a context, note: "'d2' is not read by code as a quantity (digit after a letter); the reader should write 'day 2'"}
+- field: day_of_measurement
+  stated: d4
+  flag: {kind: not a context, note: "'d4' is not read by code as a quantity (digit after a letter); the reader should write 'day 4'"}
+- field: day_of_measurement
+  stated: d6
+  flag: {kind: not a context, note: "'d6' is not read by code as a quantity (digit after a letter); the reader should write 'day 6'"}
+# ---- measures: flags
+- field: measure
+  stated: pluripotency marker expression
+  flag: {kind: several measures, note: "one item pools alkaline phosphatase activity, RT-PCR expression and immunostaining of several pluripotency markers (and morphology); one item per measure"}
+- field: measure
+  stated: sarcomere organization and CX43, RYR2 expression
+  flag: {kind: several measures, note: "sarcomere organisation and the staining of two proteins (CX43, RYR2) in one value"}
+- field: measure
+  stated: α-actinin, MLC2V and MLC2A immunostaining
+  flag: {kind: several measures, note: "staining of three proteins with different findings (α-actinin bundles, MLC2V in vEHM, MLC2A in aEHM); one item per protein"}
+- field: measure
+  stated: number of identified and differentially expressed proteins
+  flag: {kind: several measures, note: "the count of identified proteins and the counts of differentially expressed proteins are two measures (identified protein count; differentially expressed protein count)"}
+# ---- measures: gene expression (semiquantitative RT-PCR, qPCR, RNA-seq); normalisation differs by figure, so it stays with the values
+- {field: measure, stated: WNT3A expression, terms: [measure:gene_expression], qualifiers: {gene: WNT3A}}
+- {field: measure, stated: WNT8A expression, terms: [measure:gene_expression], qualifiers: {gene: WNT8A}}
+- {field: measure, stated: LEF1 expression, terms: [measure:gene_expression], qualifiers: {gene: LEF1}}
+- {field: measure, stated: HOXA1 expression, terms: [measure:gene_expression], qualifiers: {gene: HOXA1}}
+- {field: measure, stated: RARB expression, terms: [measure:gene_expression], qualifiers: {gene: RARB}}
+- {field: measure, stated: MYL7 expression, terms: [measure:gene_expression], qualifiers: {gene: MYL7}}
+- {field: measure, stated: GJA5 expression, terms: [measure:gene_expression], qualifiers: {gene: GJA5}}
+- {field: measure, stated: NR2F2 expression, terms: [measure:gene_expression], qualifiers: {gene: NR2F2}}
+- {field: measure, stated: MYL2 expression, terms: [measure:gene_expression], qualifiers: {gene: MYL2}}
+- {field: measure, stated: GJA1 expression, terms: [measure:gene_expression], qualifiers: {gene: GJA1}}
+- {field: measure, stated: IRX4 expression, terms: [measure:gene_expression], qualifiers: {gene: IRX4}}
+- {field: measure, stated: NKX2-5 expression, terms: [measure:gene_expression], qualifiers: {gene: NKX2-5}}
+- {field: measure, stated: NPPA expression, terms: [measure:gene_expression], qualifiers: {gene: NPPA}}
+- {field: measure, stated: KCNA5 expression, terms: [measure:gene_expression], qualifiers: {gene: KCNA5}}
+- {field: measure, stated: CACNA1D expression, terms: [measure:gene_expression], qualifiers: {gene: CACNA1D}}
+- {field: measure, stated: TNNT2 expression, terms: [measure:gene_expression], qualifiers: {gene: TNNT2}}
+- {field: measure, stated: HEY1 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: HEY1}}
+- {field: measure, stated: NR2F1 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: NR2F1}}
+- {field: measure, stated: NR2F2 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: NR2F2}}
+- {field: measure, stated: TBX5 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: TBX5}}
+- {field: measure, stated: ATP2A2 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: ATP2A2}}
+- {field: measure, stated: MYH6 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: MYH6}}
+- {field: measure, stated: KCNA5 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: KCNA5}}
+- {field: measure, stated: KCNJ3 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: KCNJ3}}
+- {field: measure, stated: KCNK3 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: KCNK3}}
+- {field: measure, stated: HCN1 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: HCN1}}
+- {field: measure, stated: CACNA1H transcript expression, terms: [measure:gene_expression], qualifiers: {gene: CACNA1H}}
+- {field: measure, stated: CACNA1D transcript expression, terms: [measure:gene_expression], qualifiers: {gene: CACNA1D}}
+- {field: measure, stated: HOXA1 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: HOXA1}}
+- {field: measure, stated: HAND1 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: HAND1}}
+- {field: measure, stated: HEY2 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: HEY2}}
+- {field: measure, stated: IRX4 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: IRX4}}
+- {field: measure, stated: MYL2 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: MYL2}}
+- {field: measure, stated: MYH7 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: MYH7}}
+- {field: measure, stated: GJA1 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: GJA1}}
+- {field: measure, stated: KCNJ2 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: KCNJ2}}
+- {field: measure, stated: KCNJ4 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: KCNJ4}}
+- {field: measure, stated: NKX2-5 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: NKX2-5}}
+- {field: measure, stated: TNNT2 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: TNNT2}}
+- {field: measure, stated: PLN transcript expression, terms: [measure:gene_expression], qualifiers: {gene: PLN}}
+- {field: measure, stated: CASQ2 transcript expression, terms: [measure:gene_expression], qualifiers: {gene: CASQ2}}
+# ---- transcriptome summaries
+- {field: measure, stated: global gene expression (principal component analysis), terms: [measure:pca_variance_explained], note: "the values are the variance explained by components 1–4; the component is carried by each value"}
+- {field: measure, stated: number of differentially expressed transcripts, terms: [measure:differentially_expressed_gene_count], qualifiers: {threshold: "more than 2-fold, P < 0.05"}}
+- {field: measure, stated: gene ontology of top 200 differentially expressed genes, terms: [measure:enrichment_p_value], qualifiers: {gene_set: top 200 differentially expressed genes, annotation: GO}}
+- {field: measure, stated: number of overlapping differentially expressed genes, terms: [measure:shared_de_gene_count], note: "overlap of this study's differentially expressed genes with published ESC-CM, fetal and adult data sets"}
+- {field: measure, stated: number of overlapping differentially expressed proteins and genes, terms: [measure:gene_set_overlap_count], note: "overlap of SILAC differential proteins with RNA-seq differential genes and with published proteomes"}
+# ---- proteins
+- {field: measure, stated: incorporation rate of heavy-labeled arginine, terms: [measure:silac_label_incorporation], qualifiers: {amino_acid: arginine}}
+- {field: measure, stated: incorporation rate of heavy-labeled lysine, terms: [measure:silac_label_incorporation], qualifiers: {amino_acid: lysine}}
+- {field: measure, stated: incorporation rate of heavy-labeled arginine and lysine, terms: [measure:silac_label_incorporation], qualifiers: {amino_acid: arginine and lysine}, note: "the mean over both labelled amino acids, as printed"}
+- {field: measure, stated: MLC2V protein, terms: [measure:protein_level], qualifiers: {protein: MLC2V}}
+- {field: measure, stated: MLC2A protein, terms: [measure:protein_level], qualifiers: {protein: MLC2A}}
+- {field: measure, stated: MYL7 protein abundance, terms: [measure:protein_level], qualifiers: {protein: MYL7}}
+- {field: measure, stated: NPPA protein abundance, terms: [measure:protein_level], qualifiers: {protein: NPPA}}
+- {field: measure, stated: NR2F2;NR2F1 protein abundance, terms: [measure:protein_level], qualifiers: {protein: NR2F2;NR2F1}, note: "one protein group as printed by the mass spectrometry search, not two measures"}
+- {field: measure, stated: ATP2A2 protein abundance, terms: [measure:protein_level], qualifiers: {protein: ATP2A2}}
+- {field: measure, stated: MYH4 protein abundance, terms: [measure:protein_level], qualifiers: {protein: MYH4}}
+- {field: measure, stated: MYH6 protein abundance, terms: [measure:protein_level], qualifiers: {protein: MYH6}}
+- {field: measure, stated: GNAO1 protein abundance, terms: [measure:protein_level], qualifiers: {protein: GNAO1}}
+- {field: measure, stated: PAM protein abundance, terms: [measure:protein_level], qualifiers: {protein: PAM}}
+- {field: measure, stated: PLCB1 protein abundance, terms: [measure:protein_level], qualifiers: {protein: PLCB1}}
+- {field: measure, stated: ACSF2 protein abundance, terms: [measure:protein_level], qualifiers: {protein: ACSF2}}
+- {field: measure, stated: MYL2 protein abundance, terms: [measure:protein_level], qualifiers: {protein: MYL2}}
+- {field: measure, stated: MYL3 protein abundance, terms: [measure:protein_level], qualifiers: {protein: MYL3}}
+- {field: measure, stated: MYL5 protein abundance, terms: [measure:protein_level], qualifiers: {protein: MYL5}}
+- {field: measure, stated: PHLDB2 protein abundance, terms: [measure:protein_level], qualifiers: {protein: PHLDB2}}
+- {field: measure, stated: PYGL protein abundance, terms: [measure:protein_level], qualifiers: {protein: PYGL}}
+- {field: measure, stated: NAV1 protein abundance, terms: [measure:protein_level], qualifiers: {protein: NAV1}}
+- {field: measure, stated: NKX2-5 protein abundance, terms: [measure:protein_level], qualifiers: {protein: NKX2-5}}
+- {field: measure, stated: TTN protein abundance, terms: [measure:protein_level], qualifiers: {protein: TTN}}
+- {field: measure, stated: TNNT2;HNTN1 protein abundance, terms: [measure:protein_level], qualifiers: {protein: TNNT2;HNTN1}, note: "one protein group as printed"}
+- {field: measure, stated: PLN protein abundance, terms: [measure:protein_level], qualifiers: {protein: PLN}}
+- {field: measure, stated: RYR2 protein abundance, terms: [measure:protein_level], qualifiers: {protein: RYR2}}
+- {field: measure, stated: ACTN2 protein abundance, terms: [measure:protein_level], qualifiers: {protein: ACTN2}}
+- {field: measure, stated: CAV1 protein abundance, terms: [measure:protein_level], qualifiers: {protein: CAV1}}
+- {field: measure, stated: TNS1 protein abundance, terms: [measure:protein_level], qualifiers: {protein: TNS1}}
+- {field: measure, stated: XIRP1 protein abundance, terms: [measure:protein_level], qualifiers: {protein: XIRP1}}
+- {field: measure, stated: GPD1L protein abundance, terms: [measure:protein_level], qualifiers: {protein: GPD1L}}
+- {field: measure, stated: SORBS2 protein abundance, terms: [measure:protein_level], qualifiers: {protein: SORBS2}}
+# ---- cell fractions
+- {field: measure, stated: cTNT+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: cTNT}}
+- {field: measure, stated: MLC2V+/MLC2A– cells, terms: [measure:marker_positive_cells], qualifiers: {marker: MLC2V+/MLC2A–}}
+- {field: measure, stated: MLC2V+/MLC2A+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: MLC2V+/MLC2A+}}
+- {field: measure, stated: MLC2V–/MLC2A+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: MLC2V–/MLC2A+}}
+- {field: measure, stated: MLC2V+/MLC2A– or MLC2V+/MLC2A+ cells, terms: [measure:marker_positive_cells], qualifiers: {marker: MLC2V+/MLC2A– or MLC2V+/MLC2A+}, note: "one fraction: the union of the two MLC2V+ classes, as printed (89 %); not alternatives"}
+- {field: measure, stated: α-actinin+ cells (muscle content), terms: [measure:marker_positive_cells], qualifiers: {marker: α-actinin}}
+# ---- electrophysiology and calcium
+- {field: measure, stated: action potential duration at 50% repolarization (APD50), terms: [measure:action_potential_duration], qualifiers: {level: APD50}}
+- {field: measure, stated: APD20/APD80 ratio, terms: [measure:action_potential_duration_ratio], qualifiers: {level: APD20/APD80}}
+- {field: measure, stated: calcium transient time to peak, terms: [measure:calcium_transient_rise_time], qualifiers: {level: time to peak}, note: "defined as the time from start to the maximum of the transient"}
+- {field: measure, stated: calcium transient duration at 20% decay (CaTD20), terms: [measure:calcium_transient_decay_time], qualifiers: {level: CaTD20}, note: "time from the maximum until 20 % decay"}
+- {field: measure, stated: calcium transient duration at 50% decay (CaTD50), terms: [measure:calcium_transient_decay_time], qualifiers: {level: CaTD50}, note: "time from the maximum until 50 % decay"}
+- {field: measure, stated: calcium transient duration at 80% decay (CaTD80), terms: [measure:calcium_transient_decay_time], qualifiers: {level: CaTD80}, note: "time from the maximum until 80 % decay"}
+# ---- EHM
+- {field: measure, stated: macroscopic morphology, terms: [measure:tissue_morphology], qualifiers: {feature: macroscopic}}
+- {field: measure, stated: cross-sectional area, terms: [measure:tissue_cross_sectional_area], note: "CSA of EHM"}
+- {field: measure, stated: time to 90% of contraction (T90), terms: [measure:time_to_partial_contraction], qualifiers: {level: T90}}
+- {field: measure, stated: time to 50% of relaxation (T50), terms: [measure:relaxation_time], qualifiers: {level: T50}}
+- {field: measure, stated: force of contraction per cross-sectional area, terms: [measure:twitch_stress]}
+- {field: measure, stated: EC50 for calcium, terms: [measure:ec50], qualifiers: {agonist: calcium, response: force of contraction}}
+- {field: measure, stated: force of contraction per muscle content, terms: [measure:twitch_force], qualifiers: {expressed_as: normalised, normalised_to: muscle content}}
+- {field: measure, stated: force of contraction (fold of 1 Hz), terms: [measure:twitch_force], qualifiers: {expressed_as: fold, normalised_to: 1 Hz}}
+- {field: measure, stated: change of force of contraction, terms: [measure:twitch_force], qualifiers: {expressed_as: "% change"}, note: "acute drug response; the reference differs between groups (before drug; Iso-prestimulated for Iso + CCh), so normalised_to stays with the values"}

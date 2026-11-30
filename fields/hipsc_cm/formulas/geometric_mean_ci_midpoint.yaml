@@ -1,0 +1,40 @@
+# Written by code from changes.yaml (version 89); never edited.
+formula: geometric_mean_ci_midpoint
+kind: derived
+statement: A confidence interval for a geometric mean, computed on log values and back-transformed, lies the same factor below
+  and above the geometric mean, so the geometric mean is the square root of the product of the two bounds.
+equations:
+- g = sqrt(l*h)
+variables:
+  g: D
+  l: D
+  h: D
+  f1: dimensionless
+  f2: dimensionless
+assumes:
+- f1 = f2
+uses:
+- formula: ratio_def
+  subs:
+    r: f1
+    a: h
+    b: g
+- formula: ratio_def
+  subs:
+    r: f2
+    a: g
+    b: l
+does_not_apply: an interval computed on the raw scale (mean ± t·SE, arithmetic midpoint), an asymmetric interval from profile
+  likelihood or bootstrap, or an arithmetic mean
+tests:
+- given:
+    l: 2.0
+    h: 8.0
+  expect:
+    g: 4.0
+    f1: 2.0
+    f2: 2.0
+- given:
+    l: 2.0
+    h: 8.0
+  does_not_apply: 'interval symmetric on the raw scale: midpoint 5.0, not 4.0'

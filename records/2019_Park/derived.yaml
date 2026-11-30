@@ -1,0 +1,1578 @@
+record: 2019_Park
+formula_library_version: 56
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  s9_cas_spatial.cv:
+    item: s9_cas_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  s9_cas_temporal.cv:
+    item: s9_cas_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  s9_catd_spatial.cv:
+    item: s9_catd_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaTD80 averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  s9_catd_temporal.cv:
+    item: s9_catd_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaTD80 averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3g_diastolic_3hz_iso.background_subtracted:
+    item: f3g_diastolic_3hz_iso
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f3g_diastolic_3hz_iso.relative_change:
+    item: f3g_diastolic_3hz_iso
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f3g_diastolic_3hz_iso.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f3g_diastolic_3hz_iso.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+    alternatives:
+    - label: baseline 1.5 Hz without ISO
+      formula: dF = (F - F15)/F15
+      note: Suppl. Fig. 15 legend normalises global variable data to the same opto-MTF at 1.5 Hz without ISO; whether relative
+        diastolic level is a global variable is not stated
+  f3g_diastolic_3hz_noiso.background_subtracted:
+    item: f3g_diastolic_3hz_noiso
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f3g_diastolic_3hz_noiso.relative_change:
+    item: f3g_diastolic_3hz_noiso
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f3g_diastolic_3hz_noiso.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f3g_diastolic_3hz_noiso.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+    alternatives:
+    - label: baseline 1.5 Hz without ISO
+      formula: dF = (F - F15)/F15
+      note: Suppl. Fig. 15 legend normalises global variable data to the same opto-MTF at 1.5 Hz without ISO; whether relative
+        diastolic level is a global variable is not stated
+  f3g_diastolic_2hz_iso.background_subtracted:
+    item: f3g_diastolic_2hz_iso
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f3g_diastolic_2hz_iso.relative_change:
+    item: f3g_diastolic_2hz_iso
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f3g_diastolic_2hz_iso.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f3g_diastolic_2hz_iso.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+    alternatives:
+    - label: baseline 1.5 Hz without ISO
+      formula: dF = (F - F15)/F15
+      note: Suppl. Fig. 15 legend normalises global variable data to the same opto-MTF at 1.5 Hz without ISO; whether relative
+        diastolic level is a global variable is not stated
+  f3g_diastolic_2hz_noiso.background_subtracted:
+    item: f3g_diastolic_2hz_noiso
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f3g_diastolic_2hz_noiso.relative_change:
+    item: f3g_diastolic_2hz_noiso
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f3g_diastolic_2hz_noiso.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f3g_diastolic_2hz_noiso.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+    alternatives:
+    - label: baseline 1.5 Hz without ISO
+      formula: dF = (F - F15)/F15
+      note: Suppl. Fig. 15 legend normalises global variable data to the same opto-MTF at 1.5 Hz without ISO; whether relative
+        diastolic level is a global variable is not stated
+  f3g_diastolic_1hz_iso.background_subtracted:
+    item: f3g_diastolic_1hz_iso
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f3g_diastolic_1hz_iso.relative_change:
+    item: f3g_diastolic_1hz_iso
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f3g_diastolic_1hz_iso.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f3g_diastolic_1hz_iso.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+    alternatives:
+    - label: baseline 1.5 Hz without ISO
+      formula: dF = (F - F15)/F15
+      note: Suppl. Fig. 15 legend normalises global variable data to the same opto-MTF at 1.5 Hz without ISO; whether relative
+        diastolic level is a global variable is not stated
+  f3g_temporal_3hz_iso.cv:
+    item: f3g_temporal_3hz_iso
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3g_temporal_2hz_iso.cv:
+    item: f3g_temporal_2hz_iso
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3g_spatial_3hz_iso.cv:
+    item: f3g_spatial_3hz_iso
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3g_spatial_2hz_noiso.cv:
+    item: f3g_spatial_2hz_noiso
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3hi_wt_diastolic.background_subtracted:
+    item: f3hi_wt_diastolic
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f3hi_wt_diastolic.relative_change:
+    item: f3hi_wt_diastolic
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f3hi_wt_diastolic.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f3hi_wt_diastolic.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+  f3hi_wt_spatial.cv:
+    item: f3hi_wt_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3hi_wt_temporal.cv:
+    item: f3hi_wt_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3hi_cpvt1p_diastolic.background_subtracted:
+    item: f3hi_cpvt1p_diastolic
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f3hi_cpvt1p_diastolic.relative_change:
+    item: f3hi_cpvt1p_diastolic
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f3hi_cpvt1p_diastolic.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f3hi_cpvt1p_diastolic.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+  f3hi_cpvt1p_spatial.cv:
+    item: f3hi_cpvt1p_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3hi_cpvt1p_temporal.cv:
+    item: f3hi_cpvt1p_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3hi_cpvt1e_diastolic.background_subtracted:
+    item: f3hi_cpvt1e_diastolic
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f3hi_cpvt1e_diastolic.relative_change:
+    item: f3hi_cpvt1e_diastolic
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f3hi_cpvt1e_diastolic.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f3hi_cpvt1e_diastolic.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+  f3hi_cpvt1e_spatial.cv:
+    item: f3hi_cpvt1e_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3hi_cpvt1e_temporal.cv:
+    item: f3hi_cpvt1e_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3hi_cpvt2e_diastolic.background_subtracted:
+    item: f3hi_cpvt2e_diastolic
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f3hi_cpvt2e_diastolic.relative_change:
+    item: f3hi_cpvt2e_diastolic
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f3hi_cpvt2e_diastolic.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f3hi_cpvt2e_diastolic.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+  f3hi_cpvt2e_spatial.cv:
+    item: f3hi_cpvt2e_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f3hi_cpvt2e_temporal.cv:
+    item: f3hi_cpvt2e_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f4_dispersion.cv:
+    item: f4_dispersion
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f5de_cpvt1p_diastolic.background_subtracted:
+    item: f5de_cpvt1p_diastolic
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f5de_cpvt1p_diastolic.relative_change:
+    item: f5de_cpvt1p_diastolic
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f5de_cpvt1p_diastolic.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f5de_cpvt1p_diastolic.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+  f5de_cpvt1p_spatial.cv:
+    item: f5de_cpvt1p_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f5de_cpvt1p_temporal.cv:
+    item: f5de_cpvt1p_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f5de_cpvt2e_diastolic.background_subtracted:
+    item: f5de_cpvt2e_diastolic
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f5de_cpvt2e_diastolic.relative_change:
+    item: f5de_cpvt2e_diastolic
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f5de_cpvt2e_diastolic.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f5de_cpvt2e_diastolic.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+  f5de_cpvt2e_spatial.cv:
+    item: f5de_cpvt2e_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f5de_cpvt2e_temporal.cv:
+    item: f5de_cpvt2e_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f6i_diastolic.background_subtracted:
+    item: f6i_diastolic
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f6i_diastolic.relative_change:
+    item: f6i_diastolic
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f6i_diastolic.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f6i_diastolic.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+    alternatives:
+    - label: baseline 1.5 Hz without ISO
+      formula: dF = (F - F15)/F15
+      note: Suppl. Fig. 15 legend normalises global variable data to the same opto-MTF at 1.5 Hz without ISO; whether relative
+        diastolic level is a global variable is not stated
+  f6i_spatial.cv:
+    item: f6i_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f6i_temporal.cv:
+    item: f6i_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f6jk_diastolic.background_subtracted:
+    item: f6jk_diastolic
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  f6jk_diastolic.relative_change:
+    item: f6jk_diastolic
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: f6jk_diastolic.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: f6jk_diastolic.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+  f6jk_spatial.cv:
+    item: f6jk_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  f6jk_temporal.cv:
+    item: f6jk_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  s13_diastolic.background_subtracted:
+    item: s13_diastolic
+    formula: F = Fm - Fb
+    anchor:
+      quote: calculated from the mean diastolic value at more than 500 sampling points distributed throughout the tissue by
+        subtracting the background intensity
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: F
+        x: Fm
+        x0: Fb
+    inputs:
+      Fm:
+        not_stated: true
+        kind: per sample
+        note: mean diastolic intensity over > 500 sampling points of one tissue
+      Fb:
+        not_stated: true
+        kind: per sample
+        note: background intensity measured at 10 points outside the opto-MTF
+    note: intermediate step; F at the base rate (0.7 Hz, no ISO) is F0 of the relative change
+  s13_diastolic.relative_change:
+    item: s13_diastolic
+    formula: dF = (F - F0)/F0
+    anchor:
+      quote: The change in relative diastolic Ca2+ level at higher pacing frequencies was calculated as (F-F0)/F0
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: relative_change
+      vars:
+        d: dF
+        x: F
+        x0: F0
+    inputs:
+      F:
+        derived: s13_diastolic.background_subtracted
+        kind: per sample
+        note: background-subtracted diastolic level at the group's pacing rate and ISO condition
+      F0:
+        derived: s13_diastolic.background_subtracted
+        kind: per sample
+        note: the same at the base rate (0.7 Hz, no ISO); same tissue implied, not stated
+    aggregation: not stated
+    note: no value printed (figure only, no readings)
+  s13_spatial.cv:
+    item: s13_spatial
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these temporal averages over an area of interest (500 to 1000 pixels)
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over pixels of each pixel's CaS averaged over 3-20 consecutive pulses
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  s13_temporal.cv:
+    item: s13_temporal
+    formula: cv = sd/m
+    anchor:
+      quote: calculated the coefficient of variance of these spatial averages over multiple consecutive pulses
+      where: Supplemental Methods, Analysis of Calcium Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: cv_def
+      vars:
+        cv: cv
+        sd: sd
+        m: m
+    inputs:
+      sd:
+        not_stated: true
+        kind: per sample
+        note: SD over consecutive pulses of each pulse's CaS averaged over the areas of interest
+      m:
+        not_stated: true
+        kind: per sample
+        note: the matching mean
+    aggregation: not stated
+    note: named operation (coefficient of variance), per tissue; no value printed (figure only, no readings)
+  s18a_wt_aip.ratio:
+    item: s18a_wt_aip
+    formula: r = p/t
+    anchor:
+      quote: Western blots show ratio of CaMKII-T286p
+      where: Supplemental Figure 18 legend
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: p
+        b: t
+    inputs:
+      p:
+        not_stated: true
+        kind: per sample
+        note: CaMKII-T286p band signal
+      t:
+        not_stated: true
+        kind: per sample
+        note: total CaMKII band signal
+    aggregation: not stated
+    note: named operation (ratio); a further normalisation to WT is not stated ('compared to WT' reads as the statistical
+      marks)
+  s18a_basal.ratio:
+    item: s18a_basal
+    formula: r = p/t
+    anchor:
+      quote: Western blots show ratio of CaMKII-T286p
+      where: Supplemental Figure 18 legend
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: p
+        b: t
+    inputs:
+      p:
+        not_stated: true
+        kind: per sample
+        note: CaMKII-T286p band signal
+      t:
+        not_stated: true
+        kind: per sample
+        note: total CaMKII band signal
+    aggregation: not stated
+    note: named operation (ratio); a further normalisation to WT is not stated ('compared to WT' reads as the statistical
+      marks)
+  s18a_cpvt_aip.ratio:
+    item: s18a_cpvt_aip
+    formula: r = p/t
+    anchor:
+      quote: Western blots show ratio of CaMKII-T286p
+      where: Supplemental Figure 18 legend
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: p
+        b: t
+    inputs:
+      p:
+        not_stated: true
+        kind: per sample
+        note: CaMKII-T286p band signal
+      t:
+        not_stated: true
+        kind: per sample
+        note: total CaMKII band signal
+    aggregation: not stated
+    note: named operation (ratio); a further normalisation to WT is not stated ('compared to WT' reads as the statistical
+      marks)
+  s19_ratio_cpvt1e.ratio:
+    item: s19_ratio_cpvt1e
+    formula: r = p/t
+    anchor:
+      quote: compared the RYR2-pS2814 to total RYR2 ratio
+      where: Supplemental Figure 19 legend
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: p
+        b: t
+    inputs:
+      p:
+        not_stated: true
+        kind: per sample
+        note: RYR2-pS2814 band signal
+      t:
+        not_stated: true
+        kind: per sample
+        note: total RYR2 band signal
+    aggregation: not stated
+    note: named operation (ratio)
+  s19_ratio_wt.ratio:
+    item: s19_ratio_wt
+    formula: r = p/t
+    anchor:
+      quote: compared the RYR2-pS2814 to total RYR2 ratio
+      where: Supplemental Figure 19 legend
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: ratio_def
+      vars:
+        r: r
+        a: p
+        b: t
+    inputs:
+      p:
+        not_stated: true
+        kind: per sample
+        note: RYR2-pS2814 band signal
+      t:
+        not_stated: true
+        kind: per sample
+        note: total RYR2 band signal
+    aggregation: not stated
+    note: named operation (ratio)
+  s11_stress.film_stress:
+    item: s11_stress
+    formula: not stated
+    anchor:
+      quote: we calculated the film stress using the projected length, gelatin film thickness, and gelatin properties
+      where: Supplemental Methods, Analysis of Contractility Dark Field Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    no_formula: film stress from projected length by a modified Stoney's equation, stated only by citation (Feinberg 2007);
+      no closed form printed
+    inputs:
+      Lp:
+        not_stated: true
+        kind: per sample
+        note: projected length of each MTF in each frame
+      E:
+        printed: '56'
+        unit: kPa
+        kind: constant
+        anchor:
+          quote: 56 kPa
+          where: Supplemental Methods, Analysis of Contractility Dark Field Imaging Data
+          file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+        note: gelatin Young's modulus, as previously determined (Suppl. ref. 9)
+      h:
+        printed: '188'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: gelatin MTF thickness = 188
+          where: Supplemental Methods, Analysis of Contractility Dark Field Imaging Data
+          file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+      method:
+        by_reference: &id001
+          citation: cs4
+          anchor:
+            quote: using a modified Stoney
+            where: Supplemental Methods, Analysis of Contractility Dark Field Imaging Data
+            file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+        kind: constant
+  s8_independence.film_stress:
+    item: s8_independence
+    formula: not stated
+    anchor:
+      quote: we calculated the film stress using the projected length, gelatin film thickness, and gelatin properties
+      where: Supplemental Methods, Analysis of Contractility Dark Field Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    no_formula: film stress from projected length by a modified Stoney's equation, stated only by citation (Feinberg 2007);
+      no closed form printed
+    inputs:
+      Lp:
+        not_stated: true
+        kind: per sample
+        note: projected length of each MTF in each frame
+      E:
+        printed: '56'
+        unit: kPa
+        kind: constant
+        anchor:
+          quote: 56 kPa
+          where: Supplemental Methods, Analysis of Contractility Dark Field Imaging Data
+          file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+        note: gelatin Young's modulus, as previously determined (Suppl. ref. 9)
+      h:
+        printed: '188'
+        unit: µm
+        kind: constant
+        anchor:
+          quote: gelatin MTF thickness = 188
+          where: Supplemental Methods, Analysis of Contractility Dark Field Imaging Data
+          file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+      method:
+        by_reference: *id001
+        kind: constant
+  s11_stress.twitch_stress:
+    item: s11_stress
+    formula: ts = sp - sb
+    anchor:
+      quote: Twitch stress was calculated as the difference between peak and baseline stresses.
+      where: Supplemental Methods, Analysis of Contractility Dark Field Imaging Data
+      file: NIHMS1532204-supplement-Supplemental_Publication_Material.pdf
+    library:
+      formula: difference_from_reference
+      vars:
+        d: ts
+        x: sp
+        x0: sb
+    inputs:
+      sp:
+        derived: s11_stress.film_stress
+        kind: per sample
+        note: peak film stress
+      sb:
+        derived: s11_stress.film_stress
+        kind: per sample
+        note: baseline film stress
+    note: no value printed (traces only)
+assumptions: {}
+bounds: []
+proposals: []

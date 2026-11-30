@@ -1,0 +1,144 @@
+record: 2018_Ma
+vocabulary_version: 260
+agent: {model: llm, instructions: terms_v4}
+edits:
+- add_synonym: {id: CVCL_RM92, text: episomal hiPSC line, anchor: The episomal hiPSC line was purchased from Life Technologies}
+- add_synonym: {id: preparation:intact_tissue, text: attached EBs, anchor: spontaneous beating of attached EBs with EleS}
+- add_synonym: {id: preparation:live_cells, text: cell monolayers, anchor: Intracellular Ca2+ was measured in cell monolayers}
+- add_synonym: {id: maturation_strategy:electrical_stimulation, text: EleS, anchor: Electrical stimulation (EleS) can promote cardiac differentiation}
+- add_synonym: {id: pacing:electrical_pacing, text: EleS, anchor: Electrical stimulation (EleS) can promote cardiac differentiation}
+- add_synonym: {id: platform:living_animal_heart, text: intramyocardial delivery, anchor: The intramyocardial delivery of the hiPSC derivatives}
+- add_synonym: {id: measure:beating_construct_fraction, text: percentage of beating EBs, anchor: percentage of beating EBs with EleS (1 or 1.5 V/cm) was}
+- adopt:
+    field: treatment
+    id: CHEBI:63954
+    label: ionomycin
+    lookup: "livinglit lookup chebi 'ionomycin': exact label match"
+- adopt:
+    field: treatment
+    id: CHEBI:47738
+    label: N-(6-AMINOHEXYL)-5-CHLORO-1-NAPHTHALENESULFONAMIDE
+    lookup: "'W-7' and 'W7' give no ChEBI hit; searched its chemical name N-(6-aminohexyl)-5-chloro-1-naphthalenesulfonamide: exact match"
+    synonyms:
+    - {text: W-7, anchor: W-7 (CAML antagonist)}
+- adopt:
+    field: treatment
+    id: CHEBI:201466
+    label: Chelerythrine chloride
+    lookup: "livinglit lookup chebi 'chelerythrine chloride': exact label match"
+- adopt:
+    field: treatment
+    id: CHEBI:90693
+    label: U0126
+    lookup: "'U1026' (as printed) gives no hit; the paper calls it an ERK inhibitor, so searched 'U0126' (the MEK/ERK pathway inhibitor): exact match"
+- adopt_own:
+    field: treatment
+    id: treatment:tmb_8
+    label: TMB-8
+    definition: 8-(Diethylamino)octyl 3,4,5-trimethoxybenzoate, an antagonist of intracellular calcium release.
+    scope: The compound TMB-8 given as a treatment; not other calcium-signalling inhibitors (verapamil, W-7), and not a vehicle or a biological agent.
+    lookup: "searched ChEBI for 'TMB-8', 'TMB8' and '8-(diethylamino)octyl 3,4,5-trimethoxybenzoate': no entry (only 3,4,5-trimethoxybenzoate and its ethyl ester)"
+- adopt_own:
+    field: cell_types
+    id: cell_types:mixed_ipsc_derivatives
+    label: mixed hiPSC derivatives, unpurified
+    definition: The whole unpurified population of cells obtained by differentiating hiPSCs, cardiomyocytes together with the other cell types that arose.
+    scope: The finished, unpurified differentiation product used as a whole; not a culture sampled over time during directed differentiation (differentiating iPSC culture), not an embryoid body, not one progenitor stage (mesendoderm progenitor), not the non-cardiomyocyte fraction alone, and not a named line (HepG2/C3A).
+    lookup: "searched CL for 'iPSC-derived cell' and 'stem cell derived': no class for a mixed stem-cell-derived population; cardiac muscle cell (CL:0000746) would claim purity the paper does not state"
+    synonyms:
+    - {text: hiPSC derivatives, anchor: mixed hiPSC derivatives were used instead}
+- add_term:
+    field: measure
+    id: measure:engrafted_cell_count
+    label: number of engrafted donor cells
+    parent: measure:engraftment
+    dimension: dimensionless
+    definition: Number of implanted donor cells, identified by a donor-specific marker (qualifier marker), counted in a stated region of the host organ (qualifier region).
+    scope: A count of engrafted donor cells in sections; not engrafted area per infarct area, not the fraction of animals with a graft (engraftment incidence), and not a ratio of engrafted to delivered cells (engraftment rate).
+    qualifiers:
+      marker: {dimension: text}
+      region: {dimension: text}
+- standing_key:
+    measure: measure:engrafted_cell_count
+    value:
+      must_match: [species, disease_model, treatment, genotype, time_point, measure.marker, measure.region, measure.expressed_as]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.marker]
+      may_vary: [cell_line, time_point]
+mappings:
+# ---- context
+- field: cm_medium
+  stated: low-glucose DMEM
+  terms: [cm_medium:dmem]
+  qualifiers: {glucose: low}
+  note: no synonym, as low-glucose DMEM is narrower than DMEM
+- field: supplements
+  stated: M199 + nonessential amino acids + L-glutamine + FBS
+  terms: [supplements:nonessential_amino_acids, CHEBI:18050, supplements:fetal_bovine_serum]
+  split: [{words: M199, field: cm_medium}]
+  note: M199 (20 %) is a base medium mixed into low-glucose DMEM, so it belongs to cm_medium (cm_medium:medium_199), not supplements
+- field: treatment
+  stated: U1026
+  terms: [CHEBI:90693]
+  note: "'U1026' as printed (twice) is taken as a misprint of U0126, the ERK-pathway (MEK) inhibitor the paper describes; no synonym added for the misprint"
+- {field: preparation, stated: animals under light general anesthesia, terms: [preparation:living_animal_heart], note: echocardiography of the living animal}
+- {field: preparation, stated: heart tissue sections, terms: [preparation:paraffin_section], note: "Methods: fixed in 10% formalin, embedded in paraffin, sectioned at 8 µm"}
+- {field: transgene, stated: cTnT-GCaMP, terms: [transgene:calcium_indicator], note: "GCaMP version not stated in the paper (Addgene 46027 is the record's qualifier); mapped to the broader calcium indicator"}
+- field: platform
+  stated: injected subcutaneously
+  terms: [platform:teratoma]
+  qualifiers: {site: subcutaneous}
+  note: hiPSCs injected subcutaneously into the dorsal flank of a SCID mouse to form teratomas
+# ---- measures
+- {field: measure, stated: time to onset of spontaneous beating, terms: [measure:beating_onset_time], note: "reference event not stated (EBs seeded, EleS from 12 h after attachment)"}
+- field: measure
+  stated: percentage of beating EBs
+  terms: [measure:beating_construct_fraction]
+  qualifiers: {mode: spontaneous}
+- {field: measure, stated: Nkx2-5 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: Nkx2-5, expressed_as: fold}}
+- {field: measure, stated: CX43 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: CX43}, note: "qPCR fold change in Figs. 2A, 5B; RT-PCR gel in Fig. 5G, so expressed_as is left to the values"}
+- {field: measure, stated: GATA4 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: GATA4}, note: "qPCR fold change in Figs. 2A, 5B; RT-PCR gel in Fig. 5G, so expressed_as is left to the values"}
+- {field: measure, stated: αMHC mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: αMHC, expressed_as: fold}}
+- {field: measure, stated: KLF4 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: KLF4, expressed_as: fold}}
+- {field: measure, stated: OCT4 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: OCT4, expressed_as: fold}}
+- {field: measure, stated: TNNI3 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: TNNI3, expressed_as: fold}}
+- {field: measure, stated: α-Actinin mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: α-Actinin, expressed_as: fold}}
+- {field: measure, stated: RYR2 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: RYR2, expressed_as: fold}}
+- {field: measure, stated: CALM1 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: CALM1, expressed_as: fold}}
+- {field: measure, stated: CALM2 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: CALM2, expressed_as: fold}}
+- {field: measure, stated: CALM3 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: CALM3, expressed_as: fold}}
+- {field: measure, stated: TBX5 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: TBX5, expressed_as: fold}}
+- {field: measure, stated: ISL1 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: ISL1}, note: RT-PCR gel only}
+- {field: measure, stated: HAND2 mRNA expression, terms: [measure:gene_expression], qualifiers: {gene: HAND2}, note: RT-PCR gel only}
+- {field: measure, stated: Nkx2-5 protein level, terms: [measure:protein_level], qualifiers: {protein: Nkx2-5}}
+- {field: measure, stated: GATA4 protein level, terms: [measure:protein_level], qualifiers: {protein: GATA4}}
+- {field: measure, stated: cTnT protein level, terms: [measure:protein_level], qualifiers: {protein: cTnT}}
+- {field: measure, stated: Apelin protein level, terms: [measure:protein_level], qualifiers: {protein: Apelin}}
+- {field: measure, stated: MEF2 protein level, terms: [measure:protein_level], qualifiers: {protein: MEF2}}
+- {field: measure, stated: HDAC1 protein level, terms: [measure:protein_level], qualifiers: {protein: HDAC1}}
+- {field: measure, stated: αMHC protein level, terms: [measure:protein_level], qualifiers: {protein: αMHC}}
+- {field: measure, stated: CX43 protein level, terms: [measure:protein_level], qualifiers: {protein: CX43}}
+- {field: measure, stated: PKC protein level, terms: [measure:protein_level], qualifiers: {protein: PKC}}
+- {field: measure, stated: p-ERK protein level, terms: [measure:protein_level], qualifiers: {protein: p-ERK}, note: "phosphorylated ERK band; the paper does not say it was divided by total ERK, so not the phospho/total ratio"}
+- {field: measure, stated: OCT4 protein level, terms: [measure:protein_level], qualifiers: {protein: OCT4}}
+- {field: measure, stated: NANOG protein level, terms: [measure:protein_level], qualifiers: {protein: NANOG}}
+- {field: measure, stated: Nkx2-5-positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: Nkx2-5}}
+- {field: measure, stated: cTnT-positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: cTnT}}
+- {field: measure, stated: α-actinin-positive cells, terms: [measure:marker_positive_cells], qualifiers: {marker: α-actinin}}
+- {field: measure, stated: sarcomere striations, terms: [measure:sarcomere_organisation], qualifiers: {marker: α-actinin and cTnT}}
+- {field: measure, stated: intracellular Ca2+ level, terms: [measure:calcium_indicator_signal_not_stated], qualifiers: {indicator: Fluo-4}, note: "Fluo-4 fluorescence quantified by FACS; which statistic is not stated"}
+- {field: measure, stated: biological process enrichment, terms: [measure:enrichment_p_value], qualifiers: {annotation: biological process}, note: "bars of -log(p) per process (GSEA)"}
+- {field: measure, stated: canonical pathway enrichment, terms: [measure:enrichment_p_value], qualifiers: {annotation: KEGG canonical pathway}, note: "bars of -log(p) per pathway"}
+- {field: measure, stated: molecular function enrichment, terms: [measure:enrichment_p_value], qualifiers: {annotation: molecular function}, note: "bars of -log(p)"}
+- {field: measure, stated: infarct size (fibrosis area), terms: [measure:infarct_size], note: "Masson's trichrome, percentage of infarct size"}
+- field: measure
+  stated: hMito-positive CMs in infarcted area
+  terms: [measure:engrafted_cell_count]
+  qualifiers: {marker: hMito and Myl2, region: infarct area}
+- {field: measure, stated: spontaneous Ca2+ flux, terms: [measure:calcium_transient_presence], note: "detection of Ca2+ flux with cTnT-GCaMP in EleS cells"}
+- {field: measure, stated: synchronized Ca2+ transients, terms: [measure:calcium_transient_synchrony]}
+- {field: measure, stated: TRA-1-60 immunostaining, terms: [measure:pluripotency_marker_staining], qualifiers: {markers: TRA-1-60}}
+- {field: measure, stated: OCT4 immunostaining, terms: [measure:pluripotency_marker_staining], qualifiers: {markers: OCT4}}
+- {field: measure, stated: teratoma germ layers, terms: [measure:teratoma_germ_layer_formation]}
+- {field: measure, stated: contraction trace, terms: [measure:contraction_motion_trace], note: "contractions recorded digitally (SoftEdge Acquisition software); motion metric not stated"}

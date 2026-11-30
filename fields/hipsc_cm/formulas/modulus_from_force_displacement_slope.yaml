@@ -1,0 +1,44 @@
+# Written by code from changes.yaml (version 80); never edited.
+formula: modulus_from_force_displacement_slope
+kind: derived
+statement: For a linear elastic specimen of height L and constant loaded area A whose force rises linearly with displacement
+  (F = k*x), Young's modulus is the force-displacement slope times the height over the area, E = k*L/A.
+equations:
+- E = k*L/A
+variables:
+  E: modulus
+  k: stiffness
+  L: length
+  A: area
+  F: force
+  x: length
+  sigma: stress
+  eps: dimensionless
+assumes:
+- F = k*x
+- eps = x/L
+uses:
+- formula: stress_def
+  subs:
+    sigma: sigma
+    F: F
+    A: A
+- formula: linear_elastic_stress_strain
+  subs:
+    sigma: sigma
+    E: E
+    eps: eps
+does_not_apply: a curved force-displacement response, an area that changes with compression (barrelling, bonded ends), or
+  a strain not taken as displacement over the initial height
+tests:
+- given:
+    k: 6.0
+    L: 2.0
+    A: 4.0
+  expect:
+    E: 3.0
+- given:
+    k: 6.0
+    L: 2.0
+    A: 4.0
+  does_not_apply: 'force-displacement slope reported as the modulus without height and area: 6.0, not 3.0'

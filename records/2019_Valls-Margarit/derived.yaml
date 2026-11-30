@@ -1,0 +1,370 @@
+record: 2019_Valls-Margarit
+formula_library_version: 66
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  # ------------------------------------------------------------ F1: field from the measured potential
+  F1C_centre_potential.field:
+    item: F1C_centre_potential
+    group: chamber
+    measure: electric field at chamber centre
+    formula: not stated
+    anchor: not stated
+    library: {formula: uniform_field_midpoint_potential, vars: {E: E, Vm: V, s: s}}
+    inputs:
+      V: {value: F1C_centre_potential.values.potential_text, kind: constant, note: potential between a stimulating electrode and the gold electrode at the chamber centre}
+      s:
+        printed: '1'
+        unit: cm
+        anchor: {quote: 'separated 1 cm apart', where: 'Results, Development of a Parallelized Bioreactor'}
+        kind: constant
+        note: electrode separation; whether centre to centre or gap between the 5 mm electrodes is not stated
+    output: F1C_centre_potential.values.field_text
+    note: 2 V over the 5 mm from an electrode to the chamber centre gives 400 V/m; the paper prints only the potential and the field.
+  # ------------------------------------------------------------ S1A: scaffold
+  S1A_pore_radius.radius:
+    item: S1A_pore_radius
+    group: dry
+    measure: mean pore radius
+    formula: not stated
+    anchor: not stated
+    library: {formula: radius_from_diameter, vars: {r: r, d: d}}
+    inputs:
+      d: {value: S1A_pore_diameter.values.peak_legend, kind: constant, note: "the single fitted peak of Feret's diameter (17 µm), cited by the text as the source of the radius"}
+    output: S1A_pore_radius.values.radius_text
+    note: the text calls 8.5 µm the mean pore radius and cites Fig. S1A, whose legend gives a fitted peak (17 µm) of Feret's diameter, not a mean.
+  S1A_modulus.E:
+    item: S1A_modulus
+    measure: Young's modulus
+    formula: sigma = E*eps
+    anchor: {quote: 'Young Modulus (E) of the scaffold was determined from the slope of the linear stress-strain curves', where: 'Supplemental Experimental Procedures, Structural and mechanical analysis of the scaffold', file: mmc1.pdf}
+    library: {formula: linear_elastic_stress_strain, vars: {sigma: sigma, E: E, eps: eps}}
+    inputs:
+      sigma: {not_stated: true, kind: per sample}
+      eps: {not_stated: true, kind: per sample}
+    note: no modulus values are printed (bars only in Fig. S1A, not read), so there is no output to rebuild.
+  # ------------------------------------------------------------ S2B, S3B, S3C: percentages of cells
+  S2B_purity.fraction:
+    item: S2B_purity
+    group: d19
+    measure: cTnI+/MHC+ cells
+    formula: f = a/b
+    anchor: {quote: 'High purity of cardiomyocytes of over 70% was obtained', where: 'Fig. S2 legend (B)', file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: cTnI+/MHC+ events}
+      b: {not_stated: true, kind: per sample, note: all gated events}
+    output: S2B_purity.values.purity_text
+    aggregation: not stated
+  S3B_ki67.fraction:
+    item: S3B_ki67
+    measure: Ki67+ cardiomyocytes
+    formula: f = a/b
+    anchor: {quote: 'Bar charts show the quantification of Ki67+/cTnT+ cardiomyocytes', where: 'Fig. S3 legend (B)', file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: Ki67+/cTnT+ cells}
+      b: {not_stated: true, kind: per sample, note: cTnT+ cells}
+    note: no values printed; the plotted axis is % Ki67+ CMs.
+  S3C_tunel.fraction:
+    item: S3C_tunel
+    measure: TUNEL+ cardiomyocytes
+    formula: f = a/b
+    anchor: {quote: 'Bar charts show the percentage of apoptotic cardiomyocytes', where: 'Fig. S3 legend (C)', file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: f, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample, note: TUNEL+ cardiomyocytes}
+      b: {not_stated: true, kind: per sample, note: all cardiomyocytes}
+    note: no values printed.
+  # ------------------------------------------------------------ FAC (Fig. 3C, Fig. S4D)
+  F3C_fac_d7.fac_cs_d7:
+    item: F3C_fac_d7
+    group: cs_d7
+    measure: fractional area change
+    formula: s = (x0 - x)/x0
+    anchor: {quote: 'the Fractional Area Change (FAC) of 10 beats was calculated', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}
+    library: {formula: relative_decrease, vars: {s: s, x0: x0, x: x}}
+    inputs:
+      x0: {not_stated: true, kind: per sample, note: relaxed (largest) construct area; Fig. S4D/S5 traces are relative to the highest pixel count}
+      x: {not_stated: true, kind: per sample, note: contracted (smallest) area}
+      ref: {by_reference: {citation: tandon2009, anchor: {quote: 'as previously described (Tandon et al., 2009)', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}}, kind: not stated, note: the procedure is given by citation}
+    output: F3C_fac_d7.values.fac_cs_d7_text
+    aggregation: not stated
+    note: the named operation (fractional area change) is the formula; the details are by citation (Tandon et al., 2009). Mean over 10 beats per construct, then over constructs, is not stated.
+  F3C_fac_d7.fac_ctrl_d7:
+    item: F3C_fac_d7
+    group: ctrl_d7
+    measure: fractional area change
+    formula: s = (x0 - x)/x0
+    anchor: {quote: 'the Fractional Area Change (FAC) of 10 beats was calculated', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}
+    library: {formula: relative_decrease, vars: {s: s, x0: x0, x: x}}
+    inputs:
+      x0: {not_stated: true, kind: per sample}
+      x: {not_stated: true, kind: per sample}
+      ref: {by_reference: {citation: tandon2009, anchor: {quote: 'as previously described (Tandon et al., 2009)', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}}, kind: not stated}
+    output: F3C_fac_d7.values.fac_ctrl_d7_text
+    aggregation: not stated
+  F3C_fac_d14.fac_cs_d14:
+    item: F3C_fac_d14
+    group: cs_d14
+    measure: fractional area change
+    formula: s = (x0 - x)/x0
+    anchor: {quote: 'the Fractional Area Change (FAC) of 10 beats was calculated', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}
+    library: {formula: relative_decrease, vars: {s: s, x0: x0, x: x}}
+    inputs:
+      x0: {not_stated: true, kind: per sample}
+      x: {not_stated: true, kind: per sample}
+      ref: {by_reference: {citation: tandon2009, anchor: {quote: 'as previously described (Tandon et al., 2009)', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}}, kind: not stated}
+    output: F3C_fac_d14.values.fac_cs_d14_text
+    aggregation: not stated
+  F3C_fac_d14.fac_ctrl_d14:
+    item: F3C_fac_d14
+    group: ctrl_d14
+    measure: fractional area change
+    formula: s = (x0 - x)/x0
+    anchor: {quote: 'the Fractional Area Change (FAC) of 10 beats was calculated', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}
+    library: {formula: relative_decrease, vars: {s: s, x0: x0, x: x}}
+    inputs:
+      x0: {not_stated: true, kind: per sample}
+      x: {not_stated: true, kind: per sample}
+      ref: {by_reference: {citation: tandon2009, anchor: {quote: 'as previously described (Tandon et al., 2009)', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}}, kind: not stated}
+    output: F3C_fac_d14.values.fac_ctrl_d14_text
+    aggregation: not stated
+  S4D_fac.fac:
+    item: S4D_fac
+    measure: fractional area change
+    formula: s = (x0 - x)/x0
+    anchor: {quote: 'by means of Fractional Area Change (FAC)', where: 'Fig. S4 legend (D)', file: mmc1.pdf}
+    library: {formula: relative_decrease, vars: {s: s, x0: x0, x: x}}
+    inputs:
+      x0: {not_stated: true, kind: per sample, note: highest pixel count (traces are relative to it)}
+      x: {not_stated: true, kind: per sample}
+      ref: {by_reference: {citation: tandon2009, anchor: {quote: 'as previously described (Tandon et al., 2009)', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}}, kind: not stated}
+  S4D_fac.fold:
+    item: S4D_fac
+    measure: fractional area change (fold induction)
+    formula: r = a/b
+    anchor: {quote: 'Bar chart shows the fold induction relative to controls mean', where: 'Fig. S4 legend (D)', file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {derived: S4D_fac.fac, kind: per sample}
+      b: {not_stated: true, kind: constant, note: mean FAC of the rat control constructs}
+    note: no values printed; the control group normalised to its own mean is 1 (normalized_to_own_control).
+  # ------------------------------------------------------------ TXT2: 6-fold amplitude (day not stated)
+  TXT2_amplitude_fold.fold_d7:
+    item: TXT2_amplitude_fold
+    measure: contraction amplitude ratio
+    formula: r = a/b
+    anchor: {quote: 'an amplitude 6-fold higher than that of control constructs', where: 'Discussion'}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {value: F3C_fac_d7.values.fac_cs_d7_text, part: mean, kind: constant}
+      b: {value: F3C_fac_d7.values.fac_ctrl_d7_text, part: mean, kind: constant}
+    output: TXT2_amplitude_fold.values.fold_text
+    output_unit: fold
+    aggregation: of means
+    note: alternative 1 of 2 for the unstated culture day (day 7).
+  TXT2_amplitude_fold.fold_d14:
+    item: TXT2_amplitude_fold
+    measure: contraction amplitude ratio
+    formula: r = a/b
+    anchor: {quote: 'an amplitude 6-fold higher than that of control constructs', where: 'Discussion'}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {value: F3C_fac_d14.values.fac_cs_d14_text, part: mean, kind: constant}
+      b: {value: F3C_fac_d14.values.fac_ctrl_d14_text, part: mean, kind: constant}
+    output: TXT2_amplitude_fold.values.fold_text
+    output_unit: fold
+    aggregation: of means
+    note: alternative 2 of 2 for the unstated culture day (day 14).
+  # ------------------------------------------------------------ F3EH: PIV measures
+  F3H_strain.per_beat:
+    item: F3H_strain
+    measure: strain rate per beat
+    formula: s = S/nc
+    anchor: {quote: 'Positive strain rates were added up and divided by the number of contractions', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}
+    library: {formula: ratio_def, vars: {r: s, a: S, b: nc}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: sum over frames of the positive strain rate integrated over the beating area}
+      nc: {not_stated: true, kind: per sample, note: number of contractions in the video}
+    note: no values printed (bars only, not read).
+  F3F_cos2theta.order:
+    item: F3F_cos2theta
+    measure: order parameter <cos 2θ> of beating direction
+    formula: not stated
+    anchor: {quote: 'was assessed by the order parameter <cos 2θ> in every frame', where: 'Supplemental Experimental Procedures, Functional analysis', file: mmc1.pdf}
+    no_formula: the per-vector step cos(2θ) of the angle to the field has no library entry (the mean over vectors is mean_def); the angles are not printed and the outputs ("close to 1", "0") are not numbers, so no check is possible
+    inputs:
+      theta: {not_stated: true, kind: per sample}
+  # ------------------------------------------------------------ F4: ECG-like signals
+  F4B_qrs_duration.normalised:
+    item: F4B_qrs_duration
+    measure: QRS complex duration (normalised)
+    formula: r = a/b
+    anchor: {quote: 'Each experimental pair (Control and CardioSlice) has been normalized by the', where: 'Fig. 4 legend (B–D)'}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample}
+      b: {not_stated: true, kind: constant, note: mean CardioSlice value of the experimental pair}
+    note: no values printed (box plots, not read).
+  F4C_qt_interval.normalised:
+    item: F4C_qt_interval
+    measure: QT interval duration (normalised)
+    formula: r = a/b
+    anchor: {quote: 'Each experimental pair (Control and CardioSlice) has been normalized by the', where: 'Fig. 4 legend (B–D)'}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample}
+      b: {not_stated: true, kind: constant, note: mean CardioSlice value of the experimental pair}
+  F4D_qrs_amplitude.normalised:
+    item: F4D_qrs_amplitude
+    measure: QRS complex amplitude (normalised)
+    formula: r = a/b
+    anchor: {quote: 'Each experimental pair (Control and CardioSlice) has been normalized by the', where: 'Fig. 4 legend (B–D)'}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {not_stated: true, kind: per sample}
+      b: {not_stated: true, kind: constant, note: mean CardioSlice value of the experimental pair}
+  F4E_beat_rate.rate:
+    item: F4E_beat_rate
+    measure: beat rate
+    formula: f = 1/RR
+    anchor: {quote: 'the beat rate (defined as 1/RR)', where: 'Fig. 4 legend (E and F)'}
+    library: {formula: frequency_def, vars: {f: f, T: RR}}
+    inputs:
+      RR: {not_stated: true, kind: per sample}
+  F4E_beat_rate.relative:
+    item: F4E_beat_rate
+    measure: beat rate relative to baseline
+    formula: d = (x - x0)/x0
+    anchor: {quote: 'Data plotted show relative changes with respect to the mean beat rate value before treatment (baseline)', where: 'Fig. 4 legend (E and F)'}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {derived: F4E_beat_rate.rate, kind: per sample}
+      x0: {not_stated: true, kind: constant, note: mean baseline beat rate of the experiment}
+    alternatives:
+    - {label: percent of baseline, formula: r = x/x0, note: the y axis reads relative beat rate (%); a % of baseline (ratio_def) rather than a % change}
+  F4F_beat_rate.rate:
+    item: F4F_beat_rate
+    measure: beat rate
+    formula: f = 1/RR
+    anchor: {quote: 'the beat rate (defined as 1/RR)', where: 'Fig. 4 legend (E and F)'}
+    library: {formula: frequency_def, vars: {f: f, T: RR}}
+    inputs:
+      RR: {not_stated: true, kind: per sample}
+  F4F_beat_rate.relative:
+    item: F4F_beat_rate
+    measure: beat rate relative to baseline
+    formula: d = (x - x0)/x0
+    anchor: {quote: 'Data plotted show relative changes with respect to the mean beat rate value before treatment (baseline)', where: 'Fig. 4 legend (E and F)'}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {derived: F4F_beat_rate.rate, kind: per sample}
+      x0: {not_stated: true, kind: constant, note: mean baseline beat rate of the experiment}
+    alternatives:
+    - {label: percent of baseline, formula: r = x/x0, note: the y axis reads relative beat rate (%); a % of baseline (ratio_def) rather than a % change}
+  # ------------------------------------------------------------ F5C: QT prolongation
+  F5C_qt.increase:
+    item: F5C_qt
+    measure: QT interval change with sotalol
+    formula: d = (x - x0)/x0
+    anchor: {quote: 'abnormal prolongation of the QT interval, which experienced increases greater than 20%', where: 'Results, Prediction of Drug-Induced Cardiotoxicity'}
+    library: {formula: relative_change, vars: {d: d, x: x, x0: x0}}
+    inputs:
+      x: {not_stated: true, kind: per sample, note: QT on sotalol (5 or 10 min; which one is not stated)}
+      x0: {not_stated: true, kind: per sample, note: basal QT}
+    output: F5C_qt.values.qt_increase_text
+  # ------------------------------------------------------------ qRT-PCR: quantification method not stated
+  S2D_MYH6.rel: &s2d
+    item: S2D_MYH6
+    measure: relative expression
+    formula: not stated
+    anchor: not stated
+    no_formula: 'the relative quantification method is not stated (only GAPDH as housekeeping gene); Ct values are not printed'
+    alternatives:
+    - {label: comparative Ct (2^-ΔΔCt), formula: r = 2^(-ddct), note: ddct_relative_expression; the calibrator is not stated}
+  S2D_MYH7.rel: {<<: *s2d, item: S2D_MYH7}
+  S2D_ACTC1.rel: {<<: *s2d, item: S2D_ACTC1}
+  S2D_MYL2.rel: {<<: *s2d, item: S2D_MYL2}
+  S2D_TNNT2.rel: {<<: *s2d, item: S2D_TNNT2}
+  S2D_RYR2.rel: {<<: *s2d, item: S2D_RYR2}
+  S2D_SERCA2A.rel: {<<: *s2d, item: S2D_SERCA2A}
+  S2D_CACNA1C.rel: {<<: *s2d, item: S2D_CACNA1C}
+  S3D_MYH7.fold: {<<: *s2d, item: S3D_MYH7, measure: fold change}
+  S3D_ACTC1.fold: {<<: *s2d, item: S3D_ACTC1, measure: fold change}
+  S3D_TNNT2.fold: {<<: *s2d, item: S3D_TNNT2, measure: fold change}
+  S3D_MYL2.fold: {<<: *s2d, item: S3D_MYL2, measure: fold change}
+  S3D_GATA4.fold: {<<: *s2d, item: S3D_GATA4, measure: fold change}
+  S3D_GJA1.fold: {<<: *s2d, item: S3D_GJA1, measure: fold change}
+  S3D_RYR2.fold: {<<: *s2d, item: S3D_RYR2, measure: fold change}
+  S3D_SERCA2A.fold: {<<: *s2d, item: S3D_SERCA2A, measure: fold change}
+  S3D_CACNA1C.fold: {<<: *s2d, item: S3D_CACNA1C, measure: fold change}
+  S3D_SCN5A.fold: {<<: *s2d, item: S3D_SCN5A, measure: fold change}
+  S3D_KCNH2.fold: {<<: *s2d, item: S3D_KCNH2, measure: fold change}
+  S3D_KCNQ1.fold: {<<: *s2d, item: S3D_KCNQ1, measure: fold change}
+
+assumptions:
+  F1C_centre_potential.field:
+    model: uniform_field_midpoint_potential
+    assumptions:
+      uniform field along the path between the two points:
+        reported: {model_region: Similar values were obtained for the entire region intended for use to allocate the cardiac construct containing cells}
+  S1A_pore_radius.radius:
+    model: radius_from_diameter
+    assumptions:
+      circular cross-section:
+        reported: not stated
+  S1A_modulus.E:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: {linear_fit: Young Modulus (E) of the scaffold was determined from the slope of the linear stress-strain curves}
+      small strain:
+        reported: {max_strain: A ramp strain of -0.5%/min rate to a maximum strain of -5%}
+
+bounds:
+- {item: S2B_purity, value: S2B_purity.values.purity_text, formula: fraction_bounds}
+- {item: F3C_fac_d7, value: F3C_fac_d7.values.fac_cs_d7_text, formula: fraction_bounds}
+- {item: F3C_fac_d7, value: F3C_fac_d7.values.fac_ctrl_d7_text, formula: fraction_bounds}
+- {item: F3C_fac_d14, value: F3C_fac_d14.values.fac_cs_d14_text, formula: fraction_bounds}
+- {item: F3C_fac_d14, value: F3C_fac_d14.values.fac_ctrl_d14_text, formula: fraction_bounds}
+
+proposals:
+- formula: uniform_field_potential_difference
+  kind: model
+  statement: In a uniform electric field, the field strength is the potential difference between two points divided by their distance along the field.
+  equations: [E = V/d]
+  variables: {E: voltage/length, V: voltage, d: length}
+  assumes: [uniform field along the path between the two points]
+  does_not_apply: a field that varies along the path (for example concentrated at polarised electrode surfaces), where V/d is only the mean field over the path, not the local field
+  tests:
+  - {given: {V: 2.0, d: 0.005}, expect: {E: 400.0}}
+  - {given: {V: 5.0, d: 0.01}, expect: {E: 500.0}}
+  - {given: {V: 2.0, d: 0.005}, does_not_apply: 'field twice as strong in the half of the path nearest the electrode: the local field there is 533, not 400'}
+  cites:
+    text: Halliday D, Resnick R, Walker J. Fundamentals of Physics, 10th ed., Wiley 2014, Module 24-2 (potential difference in a uniform electric field)
+    quote: ΔV = −E Δx (uniform field)
+- formula: uniform_field_midpoint_potential
+  kind: derived
+  statement: In a uniform field between two electrodes a distance s apart, the potential difference Vm between one electrode and the midpoint gives the field E = 2*Vm/s.
+  equations: [E = 2*Vm/s]
+  variables: {E: voltage/length, Vm: voltage, s: length, d: length}
+  assumes: [d = s/2]
+  uses:
+  - {formula: uniform_field_potential_difference, subs: {E: E, V: Vm, d: d}}
+  does_not_apply: a potential measured at a point not midway between the electrodes, or a separation other than the one the potential spans (edge gap against centre-to-centre distance)
+  tests:
+  - {given: {Vm: 2.0, s: 0.01}, expect: {E: 400.0}}
+  - {given: {Vm: 2.5, s: 0.01}, expect: {E: 500.0}}
+  - {given: {Vm: 2.0, s: 0.01}, does_not_apply: 'the full separation used as the path: 200, not 400'}
+- formula: radius_from_diameter
+  kind: derived
+  statement: For a circular section, the radius is half the diameter (equal areas pi*r^2 and pi*d^2/4).
+  equations: [r = d/2]
+  variables: {r: length, d: length, A: area}
+  uses:
+  - {formula: circular_cross_section_area, subs: {A: A, d: d}}
+  - {formula: circular_area_radius, subs: {A: A, r: r}}
+  does_not_apply: a non-circular section, where a caliper (Feret) diameter halved is not a radius of the shape; a peak of a fitted size distribution taken as its mean
+  tests:
+  - {given: {d: 17.0}, expect: {r: 8.5}}
+  - {given: {d: 17.0}, does_not_apply: 'the diameter reported as the radius: 17, not 8.5'}

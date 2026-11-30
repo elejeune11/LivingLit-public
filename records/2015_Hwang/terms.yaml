@@ -1,0 +1,344 @@
+record: 2015_Hwang
+vocabulary_version: 143
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: replating_coating:gfr_matrigel
+    text: Matrigel growth factor-reduced
+    anchor: plated at low density on Matrigel growth factor-reduced coated dishes
+- add_synonym:
+    id: platform:culture_2d
+    text: dishes
+    anchor: plated at low density on Matrigel growth factor-reduced coated dishes
+- add_synonym:
+    id: hipsc_medium:mtesr1
+    text: mTeSR1 medium
+    anchor: 100,000 cells/cm2 in mTeSR1 medium (Stemcell Technologies)
+- add_synonym:
+    id: preparation:dissociated_cells
+    text: acutely-isolated
+    anchor: compared 3–5 days after plating with acutely-isolated adult rabbit and mouse ventricular CMs
+- add_synonym:
+    id: CL:2000046
+    text: ventricular myocytes
+    anchor: Ventricular myocytes from mouse and rabbit were isolated by a modified collagenase/protease method
+- add_qualifier:
+    id: measurement_medium:tyrode_solution
+    name: formulation
+    dimension: text
+- adopt_own:
+    field: cell_line
+    id: cell_line:stanford_13flvn0c1
+    label: 13FLVN0C1
+    definition: The Stanford hiPSC line 13FLVN0C1, reprogrammed from adult fibroblasts with lentivirus.
+    lookup: 'searched Cellosaurus for ''13FLVN0C1'', ''13FLV'' and ''Stanford 13FLVN'': no hit'
+    synonyms:
+    - text: 13FLVN0C1
+      anchor: the Stanford hiPSC line, 13FLVN0C1, was derived from adult fibroblast
+    scope: Only the Stanford line 13FLVN0C1; other Stanford or lentiviral lines are separate terms.
+- adopt_own:
+    field: cell_line
+    id: cell_line:vanderbilt_cc2
+    label: CC2 (Vanderbilt hiPSC line)
+    definition: The Vanderbilt hiPSC line CC2, reprogrammed from dermal fibroblasts with non-integrating episomal vectors.
+    lookup: 'searched Cellosaurus for ''CC2'' and ''CC-2'': only CVCL_ER23 (RECA, synonym CC-2), a different line; no hiPSC line CC2'
+    scope: Only the Vanderbilt (Knollmann lab) hiPSC line CC2; not Cellosaurus RECA (CC-2) or any other line named CC2.
+- add_term:
+    field: measure
+    id: measure:surface_to_volume_ratio
+    label: cell surface area to volume ratio
+    parent: null
+    dimension: inverse_length
+    definition: Surface area of a single cell divided by its volume, both from 3D reconstruction of the cell.
+    scope: A geometric ratio of one cell's surface to its volume; not the cell area or cell volume alone, and not membrane capacitance per volume (capacitance to volume ratio).
+    synonyms:
+    - text: surface area to volume ratio
+      anchor: evidence.F1_sv_hipsc_mouse.anchor
+- add_term:
+    field: measure
+    id: measure:capacitance_to_volume_ratio
+    label: cell capacitance to cell volume ratio
+    parent: null
+    dimension: capacitance_per_volume
+    definition: Membrane capacitance of a single cell divided by its volume, an electrical proxy for the surface to volume ratio.
+    scope: Capacitance per cell volume (pF/pL); not the geometric surface area to volume ratio from imaging and not capacitance alone.
+    synonyms:
+    - text: cell capacitance to cell volume ratio
+      anchor: evidence.TXT1_cap_volume_ratio.anchor
+- add_term:
+    field: measure
+    id: measure:cytosolic_calcium_buffer_capacity
+    label: maximal cytosolic calcium buffering capacity
+    parent: null
+    dimension: concentration
+    definition: Total concentration of cytosolic calcium binding sites (Bmax), fitted from total versus free calcium during a caffeine-evoked release.
+    scope: The capacity of cytosolic calcium buffers as a concentration; not their affinity (cytosolic calcium buffer dissociation constant) and not SR calcium content (caffeine calcium release).
+- add_term:
+    field: measure
+    id: measure:cytosolic_calcium_buffer_kd
+    label: apparent dissociation constant of cytosolic calcium buffers
+    parent: measure:dissociation_constant
+    dimension: concentration
+    definition: Apparent dissociation constant (Kd) of the cell's cytosolic calcium buffers, fitted from total versus free calcium during a caffeine-evoked release.
+    scope: Affinity of the cell's own cytosolic calcium buffers measured in cells; a binding constant of an isolated ligand and partner stays on the parent.
+- add_term:
+    field: measure
+    id: measure:calcium_removal_pathway_fraction
+    label: relative contribution of a pathway to calcium removal
+    parent: null
+    dimension: dimensionless
+    qualifiers:
+      pathway:
+        dimension: text
+    definition: Share of cytosolic calcium removal carried by one transport pathway (qualifier pathway, e.g. SERCA, NCX, non-NCX), its rate constant divided by the total removal rate constant.
+    scope: A pathway's fraction of total removal; not the pathway's rate constant in inverse time (calcium removal rate constant by pathway).
+- add_term:
+    field: measure
+    id: measure:calcium_store_presence
+    label: presence of intracellular calcium stores by imaging
+    parent: null
+    dimension: categorical
+    definition: Whether cells show intracellular calcium stores (SR) when loaded with a low-affinity calcium indicator and imaged.
+    scope: A qualitative imaging readout of stores; not SR calcium content from a caffeine release (caffeine calcium release) and not SR density from electron micrographs.
+- standing_key:
+    measure: measure:surface_to_volume_ratio
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:capacitance_to_volume_ratio
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - temperature
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:cytosolic_calcium_buffer_capacity
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - temperature
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:cytosolic_calcium_buffer_kd
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - temperature
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:calcium_removal_pathway_fraction
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - pacing
+      - temperature
+      - measurement_calcium_mM
+      - measure.pathway
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - pacing
+      - measure.pathway
+      may_vary:
+      - cell_line
+      - day_of_measurement
+- standing_key:
+    measure: measure:calcium_store_presence
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      may_vary:
+      - cell_line
+      - day_of_measurement
+mappings:
+- field: hipsc_coating
+  stated: Matrigel or Synthemax II-SC
+  flag:
+    kind: alternatives
+    note: the paper says hiPSCs were maintained on Matrigel or on Synthemax II-SC; which line or lab used which is not said here; write per group if the paper says, else not stated
+- field: supplements
+  stated: B-27 supplement + Pen-Strep
+  terms:
+  - supplements:b27
+  - CHEBI:17334
+  - CHEBI:17076
+  note: Pen-Strep is penicillin + streptomycin; no synonym, since one wording cannot belong to two terms
+- field: seeding_density
+  stated: low density
+  flag:
+    kind: placeholder
+    note: a word in a quantity field with no number; seeding_density has no declared state 'low density'; the paper prints no density for replating, so this belongs in other_conditions (already there) or
+      not stated
+- field: cell_line
+  stated: CC2
+  terms:
+  - cell_line:vanderbilt_cc2
+- field: measurement_medium
+  stated: 0Ca0Na Tyrode's solution
+  terms:
+  - measurement_medium:tyrode_solution
+  qualifiers:
+    formulation: 0Na
+  split:
+  - words: 0Ca
+    field: measurement_calcium_mM
+  note: Na- and Ca-free Tyrode's; the Ca part belongs to measurement_calcium_mM (filled there as 'Ca-free', not a contradiction)
+- field: measurement_calcium_mM
+  stated: Ca-free
+  flag:
+    kind: not a context
+    note: a word, not a number, in a quantity field with no declared state 'Ca-free'; the paper prints '0Ca0Na Tyrode's solution', so the reader may write the number the paper prints
+- field: measure
+  stated: Ca transient time to peak
+  terms:
+  - measure:calcium_transient_rise_time
+- field: measure
+  stated: Ca transient decay time constant (tau twitch)
+  terms:
+  - measure:calcium_transient_decay_constant
+- field: measure
+  stated: SR Ca content (caffeine-induced Ca transient amplitude)
+  terms:
+  - measure:caffeine_calcium_release
+- field: measure
+  stated: intracellular Ca stores (Mag-Fluo-4 staining)
+  terms:
+  - measure:calcium_store_presence
+- field: measure
+  stated: cell to cell coefficient of variation of twitch transient amplitude
+  terms:
+  - measure:cell_to_cell_variability
+  qualifiers:
+    of_measure: Ca transient amplitude
+    statistic: coefficient of variation
+- field: measure
+  stated: maximal cytosolic Ca buffering capacity (Bmax)
+  terms:
+  - measure:cytosolic_calcium_buffer_capacity
+- field: measure
+  stated: apparent dissociation constant of cytosolic Ca buffers (Kd)
+  terms:
+  - measure:cytosolic_calcium_buffer_kd
+- field: measure
+  stated: peak L-type Ca current density (current-voltage relationship)
+  terms:
+  - measure:current_density
+  qualifiers:
+    current: L-type Ca current
+- field: measure
+  stated: caffeine-induced Ca transient decay time constant (tau Caff)
+  terms:
+  - measure:non_serca_decay_constant
+- field: measure
+  stated: caffeine-induced Ca transient decay time constant in 0Na 0Ca (tau Caff0Na)
+  terms:
+  - measure:non_ncx_decay_constant
+- field: measure
+  stated: total Ca removal rate constant (KTOTAL)
+  terms:
+  - measure:calcium_transient_decay_rate_constant
+  note: the paper estimates total removal by the rate constant of the field-stimulated twitch transient (Ktwitch = 1/tau twitch)
+- field: measure
+  stated: SERCA Ca transport rate constant (KSERCA)
+  terms:
+  - measure:calcium_removal_rate_constant
+  qualifiers:
+    pathway: SERCA
+- field: measure
+  stated: NCX Ca transport rate constant (KNCX)
+  terms:
+  - measure:calcium_removal_rate_constant
+  qualifiers:
+    pathway: NCX
+- field: measure
+  stated: non-NCX Ca removal rate constant (Knon-NCX)
+  terms:
+  - measure:calcium_removal_rate_constant
+  qualifiers:
+    pathway: non-NCX
+- field: measure
+  stated: relative contribution of SERCA to Ca removal
+  terms:
+  - measure:calcium_removal_pathway_fraction
+  qualifiers:
+    pathway: SERCA
+- field: measure
+  stated: relative contribution of NCX to Ca removal
+  terms:
+  - measure:calcium_removal_pathway_fraction
+  qualifiers:
+    pathway: NCX
+- field: measure
+  stated: relative contribution of non-NCX pathways to Ca removal
+  terms:
+  - measure:calcium_removal_pathway_fraction
+  qualifiers:
+    pathway: non-NCX
+- field: measure
+  stated: twitch Ca transient amplitude
+  terms:
+  - measure:calcium_transient_amplitude
+  note: Fura-2 ratio amplitude; expressed_as left to the values' units

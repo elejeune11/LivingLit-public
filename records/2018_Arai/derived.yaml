@@ -1,0 +1,93 @@
+record: 2018_Arai
+formula_library_version: 109
+derived:
+  F10_stimulation.bpm_during:
+    item: F10_stimulation
+    group: during
+    measure: beat rate
+    formula: "f = N/T"
+    anchor: {quote: "the beat rate increased to 20 beats per 10 seconds (extrapolated to 120 beats per minute)", where: "4. Discussion"}
+    library: {formula: event_rate_from_count, vars: {f: f, N: N, T: T}}
+    inputs:
+      N: {value: F10_stimulation.values.rate_during_discussion, kind: constant, note: "beats counted in the 10 s window"}
+      T: {printed: "10", unit: s, anchor: {quote: "the beat rate increased to 20 beats per 10 seconds", where: "4. Discussion"}, kind: constant}
+    output: F10_stimulation.values.bpm_during_discussion
+    output_unit: bpm
+    note: "Unit conversion of a count per 10 s window to beats per minute; the paper calls it extrapolated."
+  F10_vs_heart.bpm_before:
+    item: F10_vs_heart
+    group: before
+    measure: beat rate
+    formula: "f = N/T"
+    anchor: {quote: "only 7 beats per 10 seconds (calculated to be approximately 42 beats per minute)", where: "4. Discussion"}
+    library: {formula: event_rate_from_count, vars: {f: f, N: N, T: T}}
+    inputs:
+      N: {value: F10_stimulation.values.rate_before_discussion, kind: constant, note: "beats counted in the 10 s window (the same printed 7 is the Discussion's)"}
+      T: {printed: "10", unit: s, anchor: {quote: "only 7 beats per 10 seconds", where: "4. Discussion"}, kind: constant}
+    output: F10_vs_heart.values.bpm_before_discussion
+    output_unit: bpm
+  F5ab_roundness_d7.circle_rate:
+    item: F5ab_roundness_d7
+    measure: spheroid roundness
+    formula: "C = 100 - (R - r)/R*100"
+    anchor: {quote: "Circle rate (%) = 100-(R-r)/R×100. And “R” is radius of minimum circumscribed circle, “r” is radius of inscribed circle.", where: "2.2 Cardiac spheroid formation"}
+    library: {formula: percent_of_ratio, vars: {p: C, a: r, b: R}}
+    inputs:
+      R: {not_stated: true, kind: per sample, note: "radius of the minimum circumscribed circle, per spheroid, from the Bio-3D printer software"}
+      r: {not_stated: true, kind: per sample, note: "radius of the inscribed circle, per spheroid"}
+    output: F5ab_roundness_d7.values.roundness_mixed_d7_text
+    aggregation: not stated
+    note: "The paper's formula carries its own x100; the output is printed in %. Per-spheroid radii are not reported."
+  F9e_area.area_t6:
+    item: F9e_area
+    group: t6
+    measure: area of tubular construct
+    formula: "p = A/A0"
+    anchor: {quote: "the area of the constructs reached 60% of their original size at day 6", where: "3.4 Fabrication of cardiac constructs"}
+    library: {formula: ratio_def, vars: {r: p, a: A, b: A0}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: "construct area at day 6; Fig 9E is not digitized (no readings)"}
+      A0: {not_stated: true, kind: per sample, note: "each construct's area immediately after removal from the needle array"}
+    output: F9e_area.values.area_t6_text
+    aggregation: not stated
+    note: "'% of their original size' is a named operation (% of baseline); the percent unit carries the x100."
+  F9e_area.area_end:
+    item: F9e_area
+    measure: area of tubular construct
+    formula: "p = A/A0"
+    anchor: {quote: "their area gradually decreased over time until it reached approximately 70% compared to their size immediately after removal from the needle array", where: "3.4 Fabrication of cardiac constructs"}
+    library: {formula: ratio_def, vars: {r: p, a: A, b: A0}}
+    inputs:
+      A: {not_stated: true, kind: per sample, note: "construct area at the (unstated) end point"}
+      A0: {not_stated: true, kind: per sample, note: "each construct's area immediately after removal from the needle array"}
+    output: F9e_area.values.area_end_text
+    aggregation: not stated
+    note: "The value has no group (the time it was reached is not stated), so this derivation has none."
+  F6c_contraction.fractional_area_change:
+    item: F6c_contraction
+    measure: contraction
+    formula: "f = Ac/Amin"
+    anchor: {quote: "The fractional area changes were calculated as the contracted area/minimum area", where: "2.5 Contraction analysis"}
+    library: {formula: ratio_def, vars: {r: f, a: Ac, b: Amin}}
+    inputs:
+      Ac: {not_stated: true, kind: per sample, note: "contracted area from binarized video frames"}
+      Amin: {not_stated: true, kind: per sample, note: "minimum area"}
+    aggregation: not stated
+    note: "No value is printed and Fig 6C is not digitized, so there is no output to rebuild."
+assumptions: {}
+bounds:
+  - {item: F5ab_roundness_d7, value: F5ab_roundness_d7.values.roundness_mixed_d7_text, formula: fraction_bounds}
+proposals:
+  - formula: percent_of_ratio
+    kind: derived
+    statement: A ratio of two like quantities expressed as a percentage is one hundred times the ratio, p = 100*a/b.
+    equations: ["p = 100*a/b"]
+    variables: {p: dimensionless, a: D, b: D, f: dimensionless}
+    assumes: ["p = 100*f"]
+    uses:
+      - {formula: ratio_def, subs: {r: f, a: a, b: b}}
+    does_not_apply: a ratio reported as a fraction (no factor 100), or a percentage change (100*(a - b)/b) rather than a percentage of the reference
+    tests:
+      - {given: {a: 1, b: 4}, expect: {p: 25}}
+      - {given: {a: 3, b: 4}, expect: {p: 75}}
+      - {given: {a: 1, b: 4}, does_not_apply: "ratio reported as a fraction: 0.25, not 25"}

@@ -1,0 +1,275 @@
+record: 2019_Pioner
+vocabulary_version: 91
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---------------------------------------------------------------- context
+- adopt_own:
+    field: cell_line
+    id: cell_line:uc3_4_a1
+    label: UC3-4 A1
+    definition: A human iPSC line reprogrammed from urine-derived cells of a healthy male donor with a lentiviral OSKM vector, named UC3-4 A1 by its source.
+    scope: The UC3-4 A1 line only; not other urine-derived iPSC lines (such as the ZJUi lines) or any unnamed line.
+    lookup: "livinglit lookup cellosaurus 'UC3-4 A1', 'UC3', 'UC 3-4', 'UC3-4A1' and 'urine': no matching line (UC3 hits are the UM-UC-3 bladder carcinoma line and its derivatives; urine hits are other iPSC lines)"
+- add_term:
+    field: substrate
+    id: substrate:peg_diacrylate_hydrogel
+    label: poly(ethylene glycol) diacrylate hydrogel
+    parent: substrate:peg_hydrogel
+    definition: A PEG hydrogel made by crosslinking poly(ethylene glycol) diacrylate (PEG-DA), here moulded by soft lithography into a micro-topography.
+    scope: PEG crosslinked from its diacrylate; PEG carrying RGD peptide is RGD-modified PEG hydrogel, and PEG of unstated chemistry stays on the parent.
+    synonyms:
+    - {text: PEG-DA, anchor: fibronectin-coated custom-made polyethylene glycol-diacrylate (PEG-DA) hydrogel-based surfaces}
+    - {text: PEG-DA Hydrogel, anchor: Maturation on PEG-DA Hydrogel with Micropatterned Topography}
+- add_qualifier: {id: platform:grooved_surface, name: groove_width, dimension: length}
+- add_qualifier: {id: platform:grooved_surface, name: groove_height, dimension: length}
+- add_qualifier: {id: platform:grooved_surface, name: groove_distance, dimension: length}
+- add_synonym:
+    id: maturation_strategy:topographic_cues
+    text: micropatterned topography
+    anchor: cultured on biomimetic substrates with micropatterned topography and physiological stiffness in the range of kPa
+- add_term:
+    field: maturation_strategy
+    id: maturation_strategy:physiological_stiffness_substrate
+    label: substrate of physiological stiffness
+    definition: Culture on a substrate whose stiffness is chosen to match that of native myocardium, intended to mature the cells.
+    scope: Stiffness of the substrate the cells sit on, chosen as a maturation cue (the value is the substrate's stiffness qualifier); not topographic alignment cues, not mechanical loading of a tissue during culture, and not dynamic or static culture, media, stimulation, co-culture, gene overexpression or time in culture.
+    synonyms:
+    - {text: physiological stiffness, anchor: cultured on biomimetic substrates with micropatterned topography and physiological stiffness in the range of kPa}
+- add_synonym:
+    id: preparation:dissociated_cells
+    text: freshly isolated cardiomyocytes
+    anchor: freshly isolated cardiomyocytes from surgical ventricular samples of non-failing non-hypertrophic patients
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:post_rest_action_potential_duration
+    label: post-rest action potential duration
+    parent: measure:action_potential_duration
+    dimension: time
+    definition: Action potential duration at a stated level of repolarisation of the first beat when pacing resumes after a rest pause.
+    scope: Duration of the first beat after a pause (absolute, or relative to the steady-state beat through expressed_as and normalised_to); steady-state durations stay on the parent, and rate-corrected durations are beat-rate corrected action potential duration.
+- add_term:
+    field: measure
+    id: measure:post_rest_calcium_transient_decay_time
+    label: post-rest calcium transient decay time
+    parent: measure:calcium_transient_decay_time
+    dimension: time
+    definition: Time for the calcium transient of the first beat after a rest pause to decay from its peak to a stated level.
+    scope: Decay of the first transient after a pause (absolute, or relative to the steady-state beat); steady-state decay times stay on the parent, and it is not a fitted decay constant, a rate-corrected decay time or the relative decay time of steady-state beats.
+- add_term:
+    field: measure
+    id: measure:post_rest_calcium_transient_amplitude
+    label: post-rest calcium transient amplitude
+    parent: measure:calcium_transient_amplitude
+    dimension: dimensionless
+    definition: Amplitude of the calcium transient of the first beat when pacing resumes after a rest pause, often expressed as its potentiation over the last steady-state transient.
+    scope: The first transient after a pause, absolute or as post-rest potentiation (expressed_as, normalised_to); steady-state transients stay on the parent or on relative calcium transient amplitude, caffeine-evoked release is caffeine calcium release, and force potentiation is post-rest potentiation.
+    synonyms:
+    - {text: post-rest CaT amplitude, anchor: The post-rest CaT amplitude was estimated after a resting pause of 5 s}
+- add_synonym:
+    id: measure:caffeine_calcium_release
+    text: caffeine-induced CaT
+    anchor: The amplitude of caffeine-induced CaT at d60 was doubled
+- add_synonym:
+    id: measure:non_serca_decay_constant
+    text: time constant of caffeine transient decay
+    anchor: The time constant of caffeine transient decay was about 25% slower compared to that calculated in hAdult-CMs.
+- add_term:
+    field: measure
+    id: measure:cohort_characteristic_fraction
+    label: fraction of a patient cohort with a characteristic
+    dimension: dimensionless
+    definition: Share of the patients or donors of a clinical cohort who have a stated characteristic (sex, diagnosis, symptom class, medication, reason for surgery; qualifier characteristic).
+    scope: A count or share of patients in a donor or patient table; not a share of cells, constructs or differentiations, not the cohort's age (donor age or age at diagnosis), and not an imaging measure such as ejection fraction.
+    qualifiers:
+      characteristic: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:la_end_systolic_volume
+    label: left atrial end-systolic volume
+    dimension: volume
+    definition: Volume of the left atrial cavity at the end of ventricular systole in vivo, from imaging.
+    scope: A left atrial cavity volume; not left ventricular end-diastolic volume, not an ejected volume (stroke volume) and not a fraction (ejection fraction).
+- add_qualifier: {id: measure:lv_wall_thickness, name: statistic, dimension: text}
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:post_rest_action_potential_duration
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, measure.level, measure.expressed_as,
+                   treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:post_rest_calcium_transient_decay_time
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, measure.level, measure.expressed_as,
+                   treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:post_rest_calcium_transient_amplitude
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, measure.expressed_as, treatment,
+                   genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cohort_characteristic_fraction
+    value:
+      must_match: [measure.characteristic, species, disease_model]
+      may_vary: []
+    direction:
+      must_match: [contrast, measure.characteristic]
+      may_vary: []
+- standing_key:
+    measure: measure:la_end_systolic_volume
+    value:
+      must_match: [species, disease_model, treatment, genotype, measure.expressed_as]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, species]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:lv_wall_thickness
+    value:
+      must_match: [species, disease_model, treatment, genotype, time_point, measure.region, measure.statistic]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, species, measure.region]
+      may_vary: [cell_line, time_point]
+mappings:
+# ---------------------------------------------------------------- context
+- field: number_of_lines
+  stated: single cell line
+  flag: {kind: not a context, note: "A count written in words that code does not parse as a quantity; the reader should write the number ('1')."}
+- field: platform
+  stated: hydrogel-based micropatterned surface
+  terms: [platform:grooved_surface]
+  split: [{words: hydrogel-based, field: substrate}]
+  note: "The 'micropattern' is parallel micro-grooves (0.6 µm wide, 1.5 µm high), not printed islands; no synonym added because 'micropatterned surface' means islands in other sources. The substrate part agrees with substrate (PEG-DA hydrogel)."
+- field: pacing
+  stated: short current pulses
+  terms: [pacing:current_clamp_stimulation]
+  note: "'elicited with short current pulses in current-clamp mode'; no synonym, since short current pulses can also drive field stimulation."
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: APD50
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD50}
+- field: measure
+  stated: APD90
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: calcium transient RT50
+  terms: [measure:calcium_transient_decay_time]
+  qualifiers: {level: RT50}
+  note: The record notes three printed definitions of RT50; the Fig. 2 legend's (time from peak to 50 % decay) is a decay time.
+- field: measure
+  stated: correlation of APD50 with calcium transient amplitude
+  terms: [measure:between_measure_correlation]
+  qualifiers: {measures: APD50; calcium transient amplitude}
+- field: measure
+  stated: correlation of APD50 with calcium transient RT50
+  terms: [measure:between_measure_correlation]
+  qualifiers: {measures: APD50; calcium transient RT50}
+- field: measure
+  stated: correlation of post rest APD50 with post rest calcium transient RT50
+  terms: [measure:between_measure_correlation]
+  qualifiers: {measures: post rest APD50; post rest calcium transient RT50}
+- field: measure
+  stated: post rest potentiation of calcium transient amplitude
+  terms: [measure:post_rest_calcium_transient_amplitude]
+  qualifiers: {expressed_as: "% change", normalised_to: last steady-state calcium transient before the pause}
+- field: measure
+  stated: CaT PRP
+  terms: [measure:post_rest_calcium_transient_amplitude]
+  note: Table S2 prints CaT PRP in A.U.; how it is expressed is not stated, so expressed_as is left to the values.
+- field: measure
+  stated: caffeine-induced calcium transient amplitude
+  terms: [measure:caffeine_calcium_release]
+  qualifiers: {expressed_as: fold, normalised_to: steady-state calcium transient amplitude at 2 Hz before caffeine}
+  note: Defined as the ratio CaTA CAFF / CaTA 2Hz.
+- field: measure
+  stated: caffeine transient decay time constant
+  terms: [measure:non_serca_decay_constant]
+- field: measure
+  stated: post rest APD50
+  terms: [measure:post_rest_action_potential_duration]
+  qualifiers: {level: APD50, normalised_to: steady-state beat}
+  note: Plotted in % of the steady-state beat ('Variations of post rest APD50'); whether % of or % change is not stated, so expressed_as is left to the values.
+- field: measure
+  stated: post rest calcium transient RT50
+  terms: [measure:post_rest_calcium_transient_decay_time]
+  qualifiers: {level: RT50, normalised_to: steady-state beat}
+  note: As post rest APD50.
+- field: measure
+  stated: female gender
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: female}
+- field: measure
+  stated: age at surgery
+  terms: [measure:donor_age]
+  note: Age of the surgical tissue donors at surgery, a cohort statistic; no synonym (the wording is only in the supplement, which the gate's text does not hold).
+- field: measure
+  stated: presence of known cardiomyopathies
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: known cardiomyopathy}
+- field: measure
+  stated: NYHA Class I
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: NYHA Class I}
+- field: measure
+  stated: NYHA Class II
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: NYHA Class II}
+- field: measure
+  stated: atrial fibrillation
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: atrial fibrillation}
+- field: measure
+  stated: beta blockers
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: beta blockers}
+- field: measure
+  stated: diuretics/ACE-inhibitors
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: diuretics/ACE-inhibitors}
+  note: One table row with one count (3/10) for patients on either drug class; treated as one combined characteristic, not two measures.
+- field: measure
+  stated: maximal LV wall thickness
+  terms: [measure:lv_wall_thickness]
+  qualifiers: {statistic: maximal}
+- field: measure
+  stated: LA end-systolic volume
+  terms: [measure:la_end_systolic_volume]
+- field: measure
+  stated: LVOT gradient >30mmHg
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: LVOT gradient >30mmHg}
+- field: measure
+  stated: bulging septum
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: bulging septum}
+- field: measure
+  stated: 'reason for surgery: aortic valve steno-insufficiency'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: 'reason for surgery: aortic valve steno-insufficiency'}
+- field: measure
+  stated: 'reason for surgery: mitral valve prolapse'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: 'reason for surgery: mitral valve prolapse'}
+- field: measure
+  stated: 'reason for surgery: mitral valve steno-insufficiency'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: 'reason for surgery: mitral valve steno-insufficiency'}
+- field: measure
+  stated: 'reason for surgery: ascending aorta dilatation'
+  terms: [measure:cohort_characteristic_fraction]
+  qualifiers: {characteristic: 'reason for surgery: ascending aorta dilatation'}

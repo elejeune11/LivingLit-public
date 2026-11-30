@@ -1,0 +1,147 @@
+record: 2020_Cortes
+vocabulary_version: 329
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_synonym:
+    id: CHEBI:749447
+    text: recombinant human albumin
+    anchor: 213 µg/mL L-ascorbic acid-2-phosphate and 500 µg/mL recombinant human albumin
+- add_synonym:
+    id: platform:culture_2d
+    text: 6-well plates
+    anchor: simultaneous electrical and mechanical stimulation of human induced pluripotent stem cells in 6-well plates
+- add_term:
+    field: replating_coating
+    id: replating_coating:attachment_factor
+    label: Attachment Factor
+    parent: replating_coating:gelatin
+    definition: The ThermoFisher (Gibco) Attachment Factor ready-to-use coating solution, a dilute gelatin solution applied before seeding cells.
+    scope: The product named Attachment Factor; a gelatin coating made in the lab, or not named as this product, stays on gelatin.
+    synonyms:
+    - text: Attachment Factor
+      anchor: 250 µL of 1X Attachment Factor (ThermoFisher, USA) was added to each membrane
+- add_term:
+    field: substrate
+    id: substrate:silicone_membrane
+    label: silicone membrane, polymer not named
+    definition: A thin flexible sheet of silicone elastomer that cells are seeded on, whose polymer the source does not name.
+    scope: A silicone sheet or membrane without a named polymer; PDMS when the source names PDMS or polydimethylsiloxane, a gas-permeable membrane
+      when the source names it for gas exchange, and not glass, plastic, a hydrogel or another polymer.
+    qualifiers:
+      thickness:
+        dimension: length
+    synonyms:
+    - text: silicone membranes
+      anchor: replaced with flexible, translucent silicone membranes
+    - text: silicone membrane
+      anchor: Replacing the bottom of each well was a flexible, translucent silicone membrane (Grace
+- add_synonym:
+    id: mechanical_load:cyclic_stretch
+    text: cyclic strain
+    anchor: differential within the device and creates a cyclic strain on the membranes
+- add_qualifier:
+    id: mechanical_load:cyclic_stretch
+    name: pressure
+    dimension: stress
+- add_qualifier:
+    id: mechanical_load:cyclic_stretch
+    name: rate
+    dimension: text
+- add_synonym:
+    id: measure:cell_aspect_ratio
+    text: cell length to cell width ratio
+    anchor: Effect of stimulus on the cell length to cell width ratio within hiPSC-derived cardiomyocyte cultures
+- add_synonym:
+    id: measure:sarcomere_organisation
+    text: sarcomeric structures
+    anchor: evidence.F2A_sarcomere_structure.anchor
+- add_term:
+    field: measure
+    id: measure:gene_expression_delta_ct
+    label: gene expression as ΔCt
+    parent: measure:gene_expression
+    definition: Threshold cycle of one gene (qualifier gene) minus that of a reference gene (qualifier normalised_to) in qPCR, in cycles.
+    scope: A ΔCt on the cycle scale, where a higher value means less mRNA, so it is not compared with fold changes or normalised levels on the
+      parent (gene expression); not a ratio of two genes, not allele-specific expression, not microRNA, not an RT-PCR gel band.
+    dimension: dimensionless
+- standing_key:
+    measure: measure:gene_expression_delta_ct
+    value:
+      must_match:
+      - platform@1
+      - preparation
+      - pacing
+      - temperature
+      - measure.gene
+      - measure.expressed_as
+      - measure.normalised_to
+      - treatment
+      - genotype
+      - disease_model
+      may_vary:
+      - cell_line
+    direction:
+      must_match:
+      - contrast
+      - measure.gene
+      may_vary:
+      - cell_line
+      - day_of_measurement
+mappings:
+- field: measure
+  stated: alpha-sarcomeric actin expression
+  terms:
+  - measure:protein_staining
+  qualifiers:
+    protein: alpha-sarcomeric actin
+  note: Presence of α-SA immunostaining in all cells (qualitative, by fluorescence microscopy), not mRNA.
+- field: measure
+  stated: Cx43+/α-SA+ double-positive cell fraction
+  terms:
+  - measure:marker_positive_ratio
+  qualifiers:
+    markers: Cx43+/α-SA+ double-positive cells relative to α-SA+ cells
+  note: The item's definition is 'the ratio between Cx43/α-SA double-positive cells relative to α-SA single positive cells', a ratio of two populations.
+- field: measure
+  stated: sarcomeric structure visibility
+  terms:
+  - measure:sarcomere_organisation
+  qualifiers:
+    aspect: visibility of sarcomeric structures
+    marker: α-SA
+  note: Qualitative clarity of sarcomeric structures in α-SA immunostaining.
+- field: measure
+  stated: TNNI3 relative expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNI3
+    expressed_as: normalised
+    normalised_to: 18 S
+  note: Methods state the ΔΔCt method with levels relative to 18 S; the reader suspects the released values are a TNNI3:TNNI1 ratio (see ambiguity
+    log).
+- field: measure
+  stated: TNNI1 relative expression
+  terms:
+  - measure:gene_expression
+  qualifiers:
+    gene: TNNI1
+    expressed_as: normalised
+    normalised_to: 18 S
+  note: As for TNNI3; the reader suspects released Relative TNNI1 = 1 − Relative TNNI3.
+- field: measure
+  stated: TNNI3 ΔCt
+  terms:
+  - measure:gene_expression_delta_ct
+  qualifiers:
+    gene: TNNI3
+    normalised_to: 18 S
+- field: measure
+  stated: TNNI1 ΔCt
+  terms:
+  - measure:gene_expression_delta_ct
+  qualifiers:
+    gene: TNNI1
+    normalised_to: 18 S

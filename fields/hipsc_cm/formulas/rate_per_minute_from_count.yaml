@@ -1,0 +1,37 @@
+# Written by code from changes.yaml (version 114); never edited.
+formula: rate_per_minute_from_count
+kind: derived
+statement: N evenly counted events in a window of T seconds have a frequency per minute f = 60*N/T, the event rate N/Tm with
+  the window Tm = T/60 expressed in minutes.
+equations:
+- f = 60*N/T
+variables:
+  f: frequency
+  N: count
+  T: time
+  Tm: time
+assumes:
+- Tm = T/60
+uses:
+- formula: event_rate_from_count
+  subs:
+    f: f
+    N: N
+    T: Tm
+does_not_apply: a window recorded in minutes (f = N/T), intervals counted instead of events ((N - 1)/T), or a mean of instantaneous
+  rates over irregular beating
+tests:
+- given:
+    N: 10.0
+    T: 10.0
+  expect:
+    f: 60.0
+- given:
+    N: 26.0
+    T: 30.0
+  expect:
+    f: 52.0
+- given:
+    N: 10.0
+    T: 10.0
+  does_not_apply: 'intervals counted: 60*(10 - 1)/10 = 54, not 60'

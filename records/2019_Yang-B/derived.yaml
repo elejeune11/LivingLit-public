@@ -1,0 +1,202 @@
+record: 2019_Yang-B
+formula_library_version: 112
+agent: {model: llm, instructions: formulas_v3}
+derived:
+  # Ejection fraction (Fig. 6A, text): computed by the echo software from M-mode dimensions; the formula is not stated.
+  F6A_ef_np_ami.ef_np:
+    item: F6A_ef_np_ami
+    group: np
+    measure: left ventricular ejection fraction
+    formula: not stated
+    anchor: {quote: "Ejection fraction (EF) and LVID; s/d were calculated from these parameters", where: "Methods, Echocardiography"}
+    no_formula: "the EF formula is not stated (only 'calculated from these parameters', M-mode LVID s/d on a Vevo 2100); cube, Teichholz and squared-diameter forms all exist"
+    inputs:
+      dd: {reading: F6BC/B NP, kind: per sample, note: LVIDd per rat (Fig. 6B)}
+      ds: {reading: F6BC/C NP, kind: per sample, note: LVIDs per rat (Fig. 6C); rats not paired across panels}
+    output: F6A_ef_np_ami.values.ef_np_text
+    alternatives: &ef_alts
+      - {label: cube, formula: "EF = (dd**3 - ds**3)/dd**3", note: library ejection_fraction_cube}
+      - {label: Teichholz, formula: "EF = (7*dd**3/(2.4 + dd) - 7*ds**3/(2.4 + ds))/(7*dd**3/(2.4 + dd))", note: "dd, ds in cm; not in the library (empirical constant 2.4 cm); Vevo LV-trace default"}
+      - {label: squared diameter, formula: "EF = (dd**2 - ds**2)/dd**2", note: library ejection_fraction_squared_diameter}
+    aggregation: not stated
+  F6A_ef_np_ami.ef_ami:
+    item: F6A_ef_np_ami
+    group: ami
+    measure: left ventricular ejection fraction
+    formula: not stated
+    anchor: {quote: "Ejection fraction (EF) and LVID; s/d were calculated from these parameters", where: "Methods, Echocardiography"}
+    no_formula: "the EF formula is not stated (only 'calculated from these parameters')"
+    inputs:
+      dd: {reading: F6BC/B AMI (NP vs AMI), kind: per sample, note: "LVIDd (Fig. 6B); box and mean only"}
+      ds: {reading: F6BC/C AMI (NP vs AMI), kind: per sample, note: LVIDs per rat (Fig. 6C)}
+    output: F6A_ef_np_ami.values.ef_ami_text
+    alternatives: *ef_alts
+    aggregation: not stated
+  F6A_ef_np_gp.ef_np:
+    item: F6A_ef_np_gp
+    group: np
+    measure: left ventricular ejection fraction
+    formula: not stated
+    anchor: {quote: "Ejection fraction (EF) and LVID; s/d were calculated from these parameters", where: "Methods, Echocardiography"}
+    no_formula: "the EF formula is not stated (only 'calculated from these parameters')"
+    inputs:
+      dd: {reading: F6BC/B NP, kind: per sample}
+      ds: {reading: F6BC/C NP, kind: per sample}
+    output: F6A_ef_np_gp.values.ef_np_text
+    alternatives: *ef_alts
+    aggregation: not stated
+  F6A_ef_np_gp.ef_gp:
+    item: F6A_ef_np_gp
+    group: gp
+    measure: left ventricular ejection fraction
+    formula: not stated
+    anchor: {quote: "Ejection fraction (EF) and LVID; s/d were calculated from these parameters", where: "Methods, Echocardiography"}
+    no_formula: "the EF formula is not stated (only 'calculated from these parameters')"
+    inputs:
+      dd: {reading: F6BC/B GP, kind: per sample}
+      ds: {reading: F6BC/C GP, kind: per sample, note: "box and mean only"}
+    output: F6A_ef_np_gp.values.ef_gp_text
+    alternatives: *ef_alts
+    aggregation: not stated
+  F6A_ef_gp_ami.ef_gp:
+    item: F6A_ef_gp_ami
+    group: gp
+    measure: left ventricular ejection fraction
+    formula: not stated
+    anchor: {quote: "Ejection fraction (EF) and LVID; s/d were calculated from these parameters", where: "Methods, Echocardiography"}
+    no_formula: "the EF formula is not stated (only 'calculated from these parameters')"
+    inputs:
+      dd: {reading: F6BC/B GP, kind: per sample}
+      ds: {reading: F6BC/C GP, kind: per sample}
+    output: F6A_ef_gp_ami.values.ef_gp_text
+    alternatives: *ef_alts
+    aggregation: not stated
+  F6A_ef_gp_ami.ef_ami:
+    item: F6A_ef_gp_ami
+    group: ami
+    measure: left ventricular ejection fraction
+    formula: not stated
+    anchor: {quote: "Ejection fraction (EF) and LVID; s/d were calculated from these parameters", where: "Methods, Echocardiography"}
+    no_formula: "the EF formula is not stated (only 'calculated from these parameters')"
+    inputs:
+      dd: {reading: F6BC/B AMI (GP vs AMI), kind: per sample}
+      ds: {reading: F6BC/C AMI (GP vs AMI), kind: per sample}
+    output: F6A_ef_gp_ami.values.ef_ami_text
+    alternatives: *ef_alts
+    aggregation: not stated
+  # Scar area (Fig. 7C, text): ratio of scar surface area to total LV surface area, as a percentage.
+  F7C_scar_np_gp.scar_np:
+    item: F7C_scar_np_gp
+    group: np
+    measure: scar area
+    formula: "s = S/A"
+    anchor: {quote: "presented as the ratio of scar surface area to the total LV surface area", where: "Methods, Histology"}
+    library: {formula: ratio_def, vars: {r: s, a: S, b: A}}
+    inputs:
+      S: {not_stated: true, kind: per sample, note: scar surface area per heart section; not printed}
+      A: {not_stated: true, kind: per sample, note: total LV surface area; not printed}
+    output: F7C_scar_np_gp.values.scar_np_text
+    aggregation: not stated
+    note: "'Infarct size was measured as previously described19' also cites ref19 for the method"
+  F7C_scar_np_gp.scar_gp:
+    item: F7C_scar_np_gp
+    group: gp
+    measure: scar area
+    formula: "s = S/A"
+    anchor: {quote: "presented as the ratio of scar surface area to the total LV surface area", where: "Methods, Histology"}
+    library: {formula: ratio_def, vars: {r: s, a: S, b: A}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: F7C_scar_np_gp.values.scar_gp_text
+    aggregation: not stated
+  F7C_scar_np_ami.scar_np:
+    item: F7C_scar_np_ami
+    group: np
+    measure: scar area
+    formula: "s = S/A"
+    anchor: {quote: "presented as the ratio of scar surface area to the total LV surface area", where: "Methods, Histology"}
+    library: {formula: ratio_def, vars: {r: s, a: S, b: A}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: F7C_scar_np_ami.values.scar_np_text
+    aggregation: not stated
+  F7C_scar_np_ami.scar_ami:
+    item: F7C_scar_np_ami
+    group: ami
+    measure: scar area
+    formula: "s = S/A"
+    anchor: {quote: "presented as the ratio of scar surface area to the total LV surface area", where: "Methods, Histology"}
+    library: {formula: ratio_def, vars: {r: s, a: S, b: A}}
+    inputs:
+      S: {not_stated: true, kind: per sample}
+      A: {not_stated: true, kind: per sample}
+    output: F7C_scar_np_ami.values.scar_ami_text
+    aggregation: not stated
+  # Cell viability (Fig. 3J, text): live and dead cells counted; viability = live share of all counted cells.
+  F3_viab.viability_text:
+    item: F3_viab
+    group: nm
+    measure: cell viability
+    formula: "v = L/(L + D)"
+    anchor: {quote: "Live and dead cells were counted using ImageJ software on representative images", where: "Methods, Cell viability analysis"}
+    library: {formula: part_of_whole, vars: {f: v, a: L, b: D}}
+    inputs:
+      L: {not_stated: true, kind: per sample, note: live (TUNEL-negative) cell count per image; not printed}
+      D: {not_stated: true, kind: per sample, note: dead (TUNEL-positive) cell count per image; not printed}
+    output: F3_viab.values.viab_text
+    aggregation: not stated
+  F3_viab.viability_legend:
+    item: F3_viab
+    group: nm
+    measure: cell viability
+    formula: "v = L/(L + D)"
+    anchor: {quote: "Live and dead cells were counted using ImageJ software on representative images", where: "Methods, Cell viability analysis"}
+    library: {formula: part_of_whole, vars: {f: v, a: L, b: D}}
+    inputs:
+      L: {not_stated: true, kind: per sample}
+      D: {not_stated: true, kind: per sample}
+    output: F3_viab.values.viab_legend
+    aggregation: not stated
+  # Protein per EV (Fig. 5C): no printed values (bars only); method recorded for completeness.
+  F5C_ev.protein_per_ev:
+    item: F5C_ev
+    measure: protein per extracellular vesicle
+    formula: "q = P/N"
+    anchor: {quote: "Protein secretion per EV was noted to be higher", where: Results}
+    library: {formula: ratio_def, vars: {r: q, a: P, b: N}}
+    inputs:
+      P: {not_stated: true, kind: per sample, note: total EV protein; the protein assay is not stated}
+      N: {not_stated: true, kind: per sample, note: EV number from NanoSight concentration; volume not stated}
+    note: no printed output (Fig. 5C bars only, not read)
+  # Collagen I expression (fold)/HPF (Fig. 5B): the fold's reference appears only in the figure axis.
+  F5B_col_border.collagen_fold:
+    item: F5B_col_border
+    measure: collagen I expression per HPF
+    formula: not stated
+    anchor: not stated
+    no_formula: "a fold of an unstated reference; the word 'fold' is only in the raster figure axis and the text names no reference"
+    inputs:
+      I: {not_stated: true, kind: per sample, note: collagen I fluorescence intensity per HPF}
+      I0: {not_stated: true, kind: not stated, note: reference intensity not stated}
+  F5B_col_center.collagen_fold:
+    item: F5B_col_center
+    measure: collagen I expression per HPF
+    formula: not stated
+    anchor: not stated
+    no_formula: "a fold of an unstated reference; the word 'fold' is only in the raster figure axis and the text names no reference"
+    inputs:
+      I: {not_stated: true, kind: per sample}
+      I0: {not_stated: true, kind: not stated}
+assumptions: {}
+bounds:
+  - {item: F6A_ef_np_ami, value: F6A_ef_np_ami.values.ef_np_text, formula: fraction_bounds}
+  - {item: F6A_ef_np_ami, value: F6A_ef_np_ami.values.ef_ami_text, formula: fraction_bounds}
+  - {item: F6A_ef_np_gp, value: F6A_ef_np_gp.values.ef_gp_text, formula: fraction_bounds}
+  - {item: F7C_scar_np_gp, value: F7C_scar_np_gp.values.scar_np_text, formula: fraction_bounds}
+  - {item: F7C_scar_np_gp, value: F7C_scar_np_gp.values.scar_gp_text, formula: fraction_bounds}
+  - {item: F7C_scar_np_ami, value: F7C_scar_np_ami.values.scar_ami_text, formula: fraction_bounds}
+  - {item: F3_viab, value: F3_viab.values.viab_text, formula: fraction_bounds}
+  - {item: F3_viab, value: F3_viab.values.viab_legend, formula: fraction_bounds}
+proposals: []

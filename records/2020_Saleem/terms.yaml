@@ -1,0 +1,268 @@
+record: 2020_Saleem
+vocabulary_version: 127
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- treatment (ChEBI)
+- adopt: {field: treatment, id: CHEBI:32003, label: pimobendan, lookup: "lookup chebi pimobendan (exact)"}
+- adopt: {field: treatment, id: CHEBI:2904, label: atenolol, lookup: "lookup chebi atenolol (exact; racemate, not esatenolol)"}
+- adopt: {field: treatment, id: CHEBI:3380, label: captopril, lookup: "lookup chebi captopril (exact)"}
+- adopt:
+    field: treatment
+    id: CHEBI:5441
+    label: glyburide
+    lookup: "lookup chebi glibenclamide (no exact hit) and glyburide (exact); glyburide is ChEBI's name for glibenclamide"
+    synonyms:
+    - {text: Glibenclamide, anchor: Glibenclamide}
+- adopt: {field: treatment, id: CHEBI:4670, label: dobutamine, lookup: "lookup chebi dobutamine (exact; racemate)"}
+- adopt: {field: treatment, id: CHEBI:9449, label: terbutaline, lookup: "lookup chebi terbutaline (exact; not the sulfate)"}
+- adopt: {field: treatment, id: CHEBI:3723, label: citalopram, lookup: "lookup chebi citalopram (exact; racemate, not escitalopram)"}
+- adopt: {field: treatment, id: CHEBI:6076, label: itraconazole, lookup: "lookup chebi itraconazole (exact)"}
+- adopt: {field: treatment, id: CHEBI:50924, label: sorafenib, lookup: "lookup chebi sorafenib (exact; not the tosylate)"}
+- adopt: {field: treatment, id: CHEBI:8081, label: phentolamine, lookup: "lookup chebi phentolamine (exact; not the mesylate)"}
+- adopt:
+    field: treatment
+    id: CHEBI:4786
+    label: enalaprilat (anhydrous)
+    lookup: "lookup chebi enalaprilat: no exact hit; CHEBI:4786 enalaprilat (anhydrous) is the parent compound, the others are the dihydrate, ions and esters"
+    synonyms:
+    - {text: Enalaprilat, anchor: Enalaprilat}
+- adopt: {field: treatment, id: CHEBI:46631, label: clonidine, lookup: "lookup chebi clonidine (exact)"}
+- adopt: {field: treatment, id: CHEBI:27999, label: tolbutamide, lookup: "lookup chebi tolbutamide (exact)"}
+- adopt: {field: treatment, id: CHEBI:63618, label: pravastatin, lookup: "lookup chebi pravastatin (exact)"}
+- adopt:
+    field: treatment
+    id: CHEBI:135357
+    label: zimeldine
+    lookup: "lookup chebi zimelidine (no hit) and zimeldine (exact); zimeldine is ChEBI's spelling of zimelidine"
+    synonyms:
+    - {text: Zimelidine, anchor: Zimelidine}
+- add_qualifier: {id: CHEBI:85966, name: concentration, dimension: concentration}
+# ---------------------------------------------------------------- cell_line (Cellosaurus; own where absent)
+- adopt_own:
+    field: cell_line
+    id: cell_line:pluricyte_cardiomyocytes
+    label: Pluricyte cardiomyocytes (Ncardia)
+    definition: Commercial hiPSC-derived cardiomyocytes sold by Ncardia under the name Pluricyte.
+    scope: Ncardia's Pluricyte product; not CDI's iCell or iCell2 cardiomyocytes and not a lab's own hiPSC line.
+    lookup: "lookup cellosaurus Pluricyte and Ncardia: no entry"
+    synonyms:
+    - {text: Pluricyte, anchor: "and iCell2 and Pluricyte (purchased from Cellular Dynamics International and Ncardia)"}
+- adopt_own:
+    field: cell_line
+    id: cell_line:r_pat
+    label: R-PAT
+    definition: The hiPSC line the Denning lab (University of Nottingham) calls R-PAT, derived and differentiated in house.
+    scope: A line named R-PAT; a source that names REBL-PAT maps there, until a source states that the two are one line.
+    lookup: "lookup cellosaurus R-PAT and ReBl-PAT: no entry; the paper does not say whether R-PAT is the REBL-PAT line already in the vocabulary, so it is kept apart"
+# ---------------------------------------------------------------- differentiation_factors
+- adopt_own:
+    field: differentiation_factors
+    id: differentiation_factors:small_molecules_not_named
+    label: small molecules, not named
+    definition: Small-molecule compounds used to differentiate the cells, which the source does not name.
+    scope: Only when a source says 'small molecules' without naming them; a named small molecule (IWP4, IWR-1, KY02111, IWP-3, DS-07) takes its own term, and unnamed protein factors are growth factors, not named.
+    lookup: "lookup chebi 'small molecule': no class for unnamed small molecules; a named compound takes its ChEBI id"
+    synonyms:
+    - {text: Small molecules, anchor: "Small molecules, no genetic modification or selection."}
+# ---------------------------------------------------------------- platform
+- add_term:
+    field: platform
+    id: platform:isolated_cells_in_bath
+    label: isolated cells settled in a recording bath
+    parent: null
+    definition: Freshly isolated cardiomyocytes allowed to settle on a coverslip or dish bottom in a recording bath and measured acutely, without being cultured.
+    scope: Acutely measured isolated cells on a coverslip in a bath; not cells grown on a flat surface (2D culture), not a single cell whose holder is not stated, not micropatterned single cells and not native or engineered tissue.
+# ---------------------------------------------------------------- cm_medium
+- add_term:
+    field: cm_medium
+    id: cm_medium:pluricyte_cardiomyocyte_medium
+    label: Pluricyte Cardiomyocyte Medium
+    parent: null
+    definition: Ncardia's proprietary serum-free medium for culturing Pluricyte cardiomyocytes.
+    scope: The vendor's named medium for Pluricyte cardiomyocytes, base not stated; not Ncardia's Medium C, the iCell or Cor.4U media, an unnamed supplier medium, or a named base medium (DMEM, RPMI 1640 and others).
+- add_term:
+    field: cm_medium
+    id: cm_medium:in_house_medium_not_described
+    label: laboratory's own standard medium, not described
+    parent: null
+    definition: The culture medium a laboratory calls its standard or in-house medium, without naming its base or composition.
+    scope: Only when a source names the medium as the lab's standard or in-house medium (what it calls it is the qualifier called); not a supplier's maintenance medium, not a medium named only as EHT or NBS medium, and not a named base medium (DMEM, RPMI 1640 and others).
+    qualifiers:
+      called: {dimension: text}
+# ---------------------------------------------------------------- synonyms on existing terms
+- add_synonym:
+    id: measurement_medium:krebs_solution
+    text: modified Krebs-Henseleit (KH) solution
+    anchor: "submerged in a modified Krebs-Henseleit (KH) solution of the following composition"
+- add_synonym:
+    id: platform:engineered_3d
+    text: 3D engineered heart tissues
+    anchor: "in 2D monolayers or 3D engineered heart tissues (EHTs)"
+- add_synonym:
+    id: substrate:culture_plate
+    text: Nunclon Delta Surface
+    anchor: "of 96-well plates (Nunclon Delta Surface; Thermo, 167008)"
+- add_synonym:
+    id: measure:twitch_force
+    text: force generation
+    anchor: "a 147% increase in force generation"
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:contraction_amplitude
+    label: contraction amplitude, readout not fixed
+    parent: null
+    dimension: not stated
+    definition: The peak size of a contraction, named as contraction amplitude by a source whose readout is not one fixed quantity (force, sarcomere shortening or image pixel displacement, depending on the platform).
+    scope: Use when one wording covers several readouts or the readout is not stated; a stated readout takes its own term (twitch force, sarcomere shortening, contractile shortening, image-based contraction amplitude), and a readout the source does not call an amplitude is contractility, quantity not stated.
+    synonyms:
+    - {text: contraction amplitude, anchor: "similar parameters (contraction amplitude [CA], contraction time [CT], and relaxation time [RT]) were derived for contraction"}
+- add_term:
+    field: measure
+    id: measure:assay_predictivity
+    label: assay predictivity
+    parent: null
+    dimension: dimensionless
+    definition: The share of test compounds whose effect class, assigned from an assay's readouts, matches a reference assignment.
+    scope: Agreement of an assay's compound classification with a reference (drug class tested as the qualifier drug_class); not the accuracy of a trained classifier on cells or samples (classifier accuracy) and not a potency (EC50, IC50).
+    qualifiers:
+      drug_class: {dimension: text}
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:contraction_amplitude
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, mechanical_load, method,
+                   measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:assay_predictivity
+    value:
+      must_match: [platform@1, species, method, measure.drug_class]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.drug_class]
+      may_vary: [cell_line]
+mappings:
+# ---------------------------------------------------------------- rabbit comparator
+- field: cell_types
+  stated: adult rabbit ventricular cardiomyocytes
+  terms: [CL:2000046]
+  split:
+  - {words: rabbit, field: species}
+  - {words: adult, field: donor_age}
+  note: species and donor age are already recorded in their own fields and agree; CL has no species- or age-specific ventricular myocyte.
+- field: preparation
+  stated: isolated adult rabbit cardiomyocytes
+  terms: [preparation:dissociated_cells]
+  split:
+  - {words: rabbit, field: species}
+  - {words: adult, field: donor_age}
+  note: freshly isolated (enzymatically dispersed) cells; species and age already in their fields and agree.
+- field: platform
+  stated: coverslip in a bath (35 mm petri-dish)
+  terms: [platform:isolated_cells_in_bath]
+  note: 35 mm petri dish is the bath format.
+# ---------------------------------------------------------------- hiPSC-CM context
+- field: differentiation_factors
+  stated: Small molecule & growth factor
+  terms: [differentiation_factors:small_molecules_not_named, differentiation_factors:growth_factors_not_named]
+  note: '"&" is not a separator, so code does not split this wording.'
+- field: purification
+  stated: no genetic modification or selection
+  terms: [purification:unsorted]
+  split:
+  - {words: no genetic modification, field: transgene}
+- field: purity_method
+  stated: cTnT+
+  terms: [purity_method:marker_staining_readout_not_stated]
+  qualifiers: {marker: cTnT}
+- field: purity_method
+  stated: a-actinin+
+  terms: [purity_method:marker_staining_readout_not_stated]
+  qualifiers: {marker: α-actinin}
+- field: purity_method
+  stated: a-actinin+ and/or cTnT+
+  terms: [purity_method:marker_staining_readout_not_stated]
+  qualifiers: {marker: α-actinin and/or cTnT}
+  note: one read-out; the markers are given as printed ("and/or") in the qualifier.
+- field: cm_medium
+  stated: serum-free medium (SFM)
+  terms: [cm_medium:dmem]
+  qualifiers: {formulation: "serum-free (SFM): DMEM + 10 mM galactose + 1 mM sodium pyruvate"}
+  note: the paper defines SFM as DMEM (Gibco 21969035) with galactose and pyruvate; galactose and pyruvate are in supplements.
+- field: cm_medium
+  stated: Standard culture medium (in house)
+  terms: [cm_medium:in_house_medium_not_described]
+  qualifiers: {called: Standard culture medium (in house)}
+- field: cm_medium
+  stated: regular cell culture medium without serum (DMEM, Biochrom F0415
+  terms: [cm_medium:dmem]
+  qualifiers: {formulation: "without serum (Biochrom F0415)"}
+- field: supplements
+  stated: 10 mM galactose + 1 mM sodium pyruvate
+  terms: [CHEBI:28260, CHEBI:50144]
+  note: galactose 10 mM, sodium pyruvate 1 mM (as printed).
+- field: supplements
+  stated: aprotinin 5 mM + insulin 1.7 mM + glutamine 2000 mM + triiodothyronine 0.77 nM + hydrocortisone 137 mM
+  terms: [CHEBI:749537, CHEBI:145810, CHEBI:18050, CHEBI:18258, CHEBI:17650]
+  note: concentrations as printed (aprotinin 5 mM, insulin 1.7 mM, glutamine 2000 mM, T3 0.77 nM, hydrocortisone 137 mM); insulin species not stated, so the generic insulin id.
+- field: mechanical_load
+  stated: between 2 polydimethylsiloxane (PDMS) posts
+  terms: [mechanical_load:auxotonic]
+  split:
+  - {words: between 2 polydimethylsiloxane (PDMS) posts, field: platform}
+  note: the paper describes the EHT force as measured from deflection of elastic PDMS posts under loaded conditions; the post format belongs to platform.
+- field: measurement_medium
+  stated: serum-free medium (SFM)
+  terms: [measurement_medium:serum_free_dmem]
+  note: the paper defines SFM as DMEM-based (Gibco 21969035).
+- field: measurement_medium
+  stated: Pluricyte medium
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: Pluricyte medium}
+- field: measurement_medium
+  stated: RPMI-B27
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: RPMI-B27}
+- field: preparation
+  stated: Single cell Patch Clamp
+  terms: [preparation:dissociated_cells]
+  note: '"Patch Clamp" is the method (already on the items); the preparation is single cells.'
+# ---------------------------------------------------------------- treatment
+- field: treatment
+  stated: Vehicle
+  terms: [treatment:vehicle_not_stated]
+  qualifiers: {control: Vehicle}
+  note: Supplementary Table 2 gives max 0.1% DMSO as solvent for the Table 1 platforms; the Figure 4 and Supplementary Figure 7 legends do not name the solvent.
+- field: treatment
+  stated: 300 nM ivabradine
+  terms: [CHEBI:85966]
+  qualifiers: {concentration: 300 nM}
+- field: treatment
+  stated: 36 drugs
+  flag:
+    kind: several conditions
+    note: Table 2 pools predictions over 36 different drugs; the value names many treatments, not one.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: contraction time
+  terms: [measure:contraction_time_to_peak]
+  note: the paper defines clinotropy as change in time-to-peak force and reports it as CT; no synonym added because other sources use "contraction time" for the whole twitch.
+- field: measure
+  stated: predictivity
+  terms: [measure:assay_predictivity]
+  note: the drug class (PI, NI, NE, total) differs between items with this wording, so it is not set here.
+- field: measure
+  stated: action potential duration APD90
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: predicted cardiomyocyte subtypes (atrial:pacemaker:ventricular)
+  flag:
+    kind: several measures
+    note: one value ("24:22:54%") holds three proportions (atrial, pacemaker, ventricular); each subtype share is its own measure of cardiomyocyte subtype proportion.

@@ -1,0 +1,325 @@
+record: 2018_Fischer
+vocabulary_version: 309
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- context: platform
+- add_synonym:
+    id: platform:stirred_suspension_aggregate
+    text: BioLevitator
+    anchor: a dynamic suspension bioreactor, the BioLevitator (BL)
+- add_qualifier:
+    id: platform:embryoid_body
+    name: formation
+    dimension: text
+# ---------------------------------------------------------------- context: preparation
+- add_synonym:
+    id: preparation:intact_tissue
+    text: cardiospheres
+    anchor: Cardiospheres differentiated in the BL from two hiPSC lines (UKBi005 and IBMT1) were harvested on different days
+# ---------------------------------------------------------------- context: cell lines
+- adopt:
+    field: cell_line
+    id: CVCL_1E85
+    label: UKBi005-A
+    lookup: 'searched Cellosaurus for "UKBi005": the only hit is UKBi005-A (CVCL_1E85), the EBiSC line; the paper names it UKBi005 from the European Bank for induced pluripotent Stem Cells'
+    synonyms:
+    - text: UKBi005
+      anchor: 'Two hiPSC lines were used: UKBi005, from the European Bank for induced pluripotent Stem Cells'
+- adopt_own:
+    field: cell_line
+    id: cell_line:ibmt1
+    label: IBMT1
+    definition: An hiPSC line reprogrammed in-house with mRNAs at the Fraunhofer Institute for Biomedical Engineering (IBMT).
+    scope: Only the line this source calls IBMT1; other in-house or unnamed lines have their own terms, and lines with a Cellosaurus accession use it.
+    lookup: 'searched Cellosaurus for "IBMT1" and "IBMT": no hit'
+    synonyms:
+    - text: IBMT1
+      anchor: IBMT1, reprogrammed in-house with mRNAs
+# ---------------------------------------------------------------- context: supplements
+- adopt_own:
+    field: supplements
+    id: supplements:pen_strep_glutamine
+    label: penicillin-streptomycin-glutamine
+    definition: A ready-made 100X culture supplement of penicillin, streptomycin and L-glutamine sold as one product.
+    scope: The three-part antibiotic and glutamine mix named as one product; Penicillin-Streptomycin Solution without glutamine, L-glutamine or GlutaMAX added on their own, and antibiotic-antimycotic (with an antifungal) are their own terms.
+    lookup: 'searched ChEBI for "Penicillin-Streptomycin-Glutamine" and "penicillin streptomycin glutamine": no hit (ChEBI has Penicillin-Streptomycin Solution without glutamine, CHEBI:201577)'
+    synonyms:
+    - text: Pen-Strep-Glutamine
+      anchor: 'Pen-Strep-Glutamine 1X Gibco #10378016'
+- add_synonym:
+    id: CHEBI:167162
+    text: 2-phospho-ascorbate
+    anchor: '2-phospho-ascorbate 250 µM Sigma #49752'
+- add_synonym:
+    id: CHEBI:48843
+    text: sodium selenite
+    anchor: 'Sodium selenite 6.75 µg/L Sigma #S5261'
+# ---------------------------------------------------------------- context: treatment
+- adopt:
+    field: treatment
+    id: CHEBI:76940
+    label: EC 3.4.21.4 (trypsin) inhibitor
+    lookup: 'searched ChEBI for "trypsin inhibitor": CHEBI:76940 is the role class; the stop solution (Table S2) holds trypsin inhibitor 1 mg/mL (Sigma T9253) and DNase I'
+# ---------------------------------------------------------------- context: measurement medium
+- add_term:
+    field: measurement_medium
+    id: measurement_medium:knockout_dmem
+    label: KnockOut DMEM as bath
+    parent: measurement_medium:dmem
+    definition: KnockOut Dulbecco's modified Eagle's medium used as the medium cells are suspended in during a measurement.
+    scope: The KnockOut DMEM formulation as the measurement medium; DMEM/F12 as bath and high glucose DMEM are their own terms, and plain DMEM stays on the parent.
+    synonyms:
+    - text: KO-DMEM
+      anchor: Cells/small clusters in the flow-through were resuspended in 1–3 mL KO-DMEM
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:single_cell_dissociation_yield
+    label: share of cells released as single cells by dissociation
+    parent: measure:dissociation_into_single_cells
+    definition: Share of all cells of a dissociated multicellular construct that pass a cell strainer as single cells, counted against the strainer flow-through plus the undissociated fraction.
+    scope: A counted share of single cells (all, or viable only, as qualifier population) after dissociation; whether a construct could be dissociated at all stays on the parent, and flow-cytometry event shares in scatter gates are fraction of events gated as cells or share of flow cytometry events in a scatter gate.
+    dimension: dimensionless
+    qualifiers:
+      population: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:scatter_gate_event_fraction
+    label: share of flow cytometry events in a scatter gate
+    definition: Share of flow cytometry events that fall in a stated forward/side-scatter gate (qualifier gate), such as debris, small cell clusters or no gate.
+    scope: Event shares in a scatter gate other than the gate for intact or single cells, which is fraction of events gated as cells; not the fraction of cells positive for a marker (marker-positive cells) and not live/dead shares (cell viability, cell death).
+    dimension: dimensionless
+    qualifiers:
+      gate: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:cell_attachment_speed
+    label: speed of cell attachment
+    definition: How fast seeded cells attach to a culture surface, judged from time-lapse imaging.
+    scope: How quickly seeded cells attach, compared between groups; the time passaged cells take to adhere is subculture adherence time, the share of seeded cells attached at a stated time is attachment efficiency, and attachment seen or absent is qualitative cell adhesion.
+    dimension: categorical
+- add_qualifier:
+    id: measure:cell_viability
+    name: population
+    dimension: text
+- add_qualifier:
+    id: measure:cell_death
+    name: population
+    dimension: text
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:single_cell_dissociation_yield
+    value:
+      must_match: [platform@1, preparation, dissociation_reagent, measure.population, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, measure.population]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:scatter_gate_event_fraction
+    value:
+      must_match: [platform@1, preparation, dissociation_reagent, measure.gate, treatment, genotype, disease_model]
+      may_vary: [cell_line, day_of_measurement]
+    direction:
+      must_match: [contrast, measure.gate]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:cell_attachment_speed
+    value:
+      must_match: [platform@1, replating_coating, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: hanging drop
+  terms: [platform:embryoid_body]
+  qualifiers: {formation: hanging drop}
+  note: hiPSCs were aggregated and induced in Perfecta3D 96-well hanging drop plates; the scope of hanging drop microtissue sends stem-cell aggregates for differentiation to embryoid body
+- field: platform
+  stated: U-bottom shape 96-well plate
+  terms: [platform:cell_aggregate]
+  qualifiers: {mold: U-bottom shape 96-well plate}
+  note: dissociated cardiomyocytes re-seeded as 3D aggregates in U-bottom wells
+- field: preparation
+  stated: RNA extracted
+  terms: [preparation:rna_extract]
+  note: '"RNA was extracted" is already a synonym; the stated wording is not printed contiguously, so no synonym is added'
+- field: cm_medium
+  stated: TS medium
+  terms: [cm_medium:knockout_dmem]
+  note: TS medium is KnockOut-DMEM with Pen-Strep-Glutamine, 2-phospho-ascorbate, transferrin and sodium selenite (Table S1); "TS medium" is not added as a synonym because it is this lab's name for a supplemented base
+- field: treatment
+  stated: stop solution
+  terms: [CHEBI:76940, treatment:dnase_i]
+  note: the papain protocol's 2x stop solution is trypsin inhibitor 1 mg/mL and DNase I 40 µg/mL (Table S2)
+- field: time_point
+  stated: t0
+  flag:
+    kind: placeholder
+    note: '"t0" is the paper''s label for the time of seeding ("at t0 and after 1 or 2 weeks in culture"); it is neither a number nor the declared state; the reader should write it as a time (e.g. at seeding) or as baseline'
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: OCT4 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: OCT4, expressed_as: fold}
+  note: 2-ΔΔCt relative quantification; the reference sample is not stated in the mapping (values carry their own)
+- field: measure
+  stated: SOX2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: SOX2, expressed_as: fold}
+- field: measure
+  stated: T expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: T, expressed_as: fold}
+- field: measure
+  stated: EOMES expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: EOMES, expressed_as: fold}
+- field: measure
+  stated: MESP1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MESP1, expressed_as: fold}
+- field: measure
+  stated: ISL1 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ISL1, expressed_as: fold}
+- field: measure
+  stated: MYH7 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH7, expressed_as: fold}
+- field: measure
+  stated: TNNT2 expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TNNT2, expressed_as: fold}
+- field: measure
+  stated: T and EOMES expression
+  flag:
+    kind: several measures
+    note: two genes in one item; the reader should split it into a T item and an EOMES item
+- field: measure
+  stated: MESP1 and ISL1 expression
+  flag:
+    kind: several measures
+    note: two genes in one item (MESP1 peaks at 2 dpi, ISL1 at 4 dpi); the reader should split it per gene
+- field: measure
+  stated: sarcomeric α-actinin+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: sarcomeric α-actinin}
+- field: measure
+  stated: desmin+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: desmin}
+- field: measure
+  stated: connexin 43+ cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: connexin 43}
+- field: measure
+  stated: single cells (NucleoCounter)
+  terms: [measure:single_cell_dissociation_yield]
+  qualifiers: {population: all cells}
+  note: single cells in the strainer flow-through against flow-through plus undissociated fraction (2.4); the counter is the item's method
+- field: measure
+  stated: single viable cells (NucleoCounter)
+  terms: [measure:single_cell_dissociation_yield]
+  qualifiers: {population: viable cells}
+- field: measure
+  stated: single cells (flow cytometry)
+  terms: [measure:gated_cell_event_fraction]
+  note: share of FSC/SSC events in the single cell gate (Fig. 2D)
+- field: measure
+  stated: debris (flow cytometry)
+  terms: [measure:scatter_gate_event_fraction]
+  qualifiers: {gate: debris/cell fragments}
+- field: measure
+  stated: small cell clusters (flow cytometry)
+  terms: [measure:scatter_gate_event_fraction]
+  qualifiers: {gate: ≤ 40 μm cell clusters}
+- field: measure
+  stated: ungated events (flow cytometry)
+  terms: [measure:scatter_gate_event_fraction]
+  qualifiers: {gate: ungated}
+- field: measure
+  stated: viable cells within single cell gate (calcein/PI)
+  terms: [measure:cell_viability]
+  qualifiers: {population: single cell gate}
+- field: measure
+  stated: dead and ungated cells within single cell gate (calcein/PI)
+  flag:
+    kind: several measures
+    note: dead cells and ungated cells are two stacked categories of Fig. 2G in one item; the reader should write one item each
+- field: measure
+  stated: viable single cells (Ca+/PI-)
+  terms: [measure:cell_viability]
+  qualifiers: {population: single cells}
+  note: the stain is the item's method
+- field: measure
+  stated: viable single cells (PI-)
+  terms: [measure:cell_viability]
+  qualifiers: {population: single cells}
+- field: measure
+  stated: viable single cells (NucleoCounter, DAPI-)
+  terms: [measure:cell_viability]
+  qualifiers: {population: single cells}
+- field: measure
+  stated: dead cells within single cell gate (calcein/PI)
+  terms: [measure:cell_death]
+  qualifiers: {population: single cell gate}
+- field: measure
+  stated: cell suspension composition (flow cytometry)
+  flag:
+    kind: several measures
+    note: the composition is the shares of single cells, small clusters and debris (three gates); the reader should write one item per gate
+- field: measure
+  stated: viable single cells (flow cytometry, calcein/PI)
+  terms: [measure:cell_viability]
+  qualifiers: {population: single cells}
+- field: measure
+  stated: cell shape after seeding
+  terms: [measure:cell_morphology]
+  qualifiers: {feature: shape}
+  note: '"after seeding" is already in the item''s time_point (t0)'
+- field: measure
+  stated: adhesion and spreading
+  flag:
+    kind: several measures
+    note: '"abilities of the cells to adhere to the substrate and spread" names two measures (adhesion, spreading); the reader should split them'
+- field: measure
+  stated: sarcomeric α-actinin and connexin 43 expression
+  flag:
+    kind: several measures
+    note: two proteins in one item; the reader should write one item per protein
+- field: measure
+  stated: gene expression profile (PCA)
+  terms: [measure:sample_clustering]
+  qualifiers: {features: 'expression of TNNT2, TTN, MYH7, MYL2, MYL7, DES, KCNQ1, SCN5A'}
+  note: the findings are which grouping the samples cluster by in a PCA of eight cardiac genes
+- field: measure
+  stated: dissociation results
+  flag:
+    kind: several measures
+    note: '"dissociation results" (data not shown) does not say which read-outs (single cells, viability, debris); the reader should name the measure or measures'
+- field: measure
+  stated: sarcomeric α-actinin, connexin 43 and desmin expression
+  flag:
+    kind: several measures
+    note: three proteins in one item; the reader should write one item per protein
+- field: measure
+  stated: attachment speed
+  terms: [measure:cell_attachment_speed]
+- field: measure
+  stated: spontaneous synchronous beating
+  terms: [measure:beating_synchrony]
+  split:
+  - words: spontaneous
+    field: pacing
+- field: measure
+  stated: cell death between counting and plating
+  terms: [measure:cell_death]
+  split:
+  - words: between counting and plating
+    field: time_point

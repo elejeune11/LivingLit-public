@@ -1,0 +1,149 @@
+record: 2020_Ziegler
+vocabulary_version: 186
+agent: {model: llm, instructions: terms_v4}
+edits:
+- adopt_own:
+    field: cell_line
+    id: cell_line:ase_9202
+    label: ASE-9202
+    definition: The wild-type human iPSC line no. ASE-9202 from the supplier the source abbreviates ASC, parent line of the PRKAB1 and PRKAB2 knockout clones.
+    scope: The named commercial line ASE-9202 and its edited clones; not any other named, in-house or unnamed patient or control line.
+    lookup: "livinglit lookup cellosaurus 'ASE-9202', 'ASE9202', '9202', 'ASE', 'Applied StemCell': no matching accession in the pinned Cellosaurus"
+- add_term:
+    field: hipsc_medium
+    id: hipsc_medium:mtesr_plus
+    label: mTeSR Plus
+    definition: mTeSR Plus, a buffered mTeSR-family defined medium for pluripotent stem cells.
+    scope: mTeSR Plus when the source names it; not mTeSR1, not mTeSR with its version unstated, and not FTDA, Essential 8, StemFlex, MEF-conditioned or an unnamed growth medium.
+- adopt_own:
+    field: differentiation_factors
+    id: differentiation_factors:stemdiff_cardiomyocyte_differentiation_kit
+    label: STEMdiff Cardiomyocyte Differentiation Kit
+    definition: A commercial kit of media (STEMCELL Technologies) that directs pluripotent stem cells to cardiomyocytes, its molecules not listed.
+    scope: A named commercial cardiac differentiation kit whose molecules are not listed; not the STEMdiff Trilineage Differentiation Kit, not a named molecule (IWP4, Wnt3a, VEGF) and not unnamed growth factors or small molecules.
+    lookup: "livinglit lookup chebi 'STEMdiff' and 'cardiomyocyte differentiation': a proprietary media kit, not a ChEBI entity"
+- set_scope:
+    id: differentiation_factors:stemdiff_trilineage_kit
+    scope: A named commercial germ-layer induction kit whose molecules are not listed; not the STEMdiff Cardiomyocyte Differentiation Kit, not a named molecule (IWP4, Wnt3a, VEGF) and not unnamed growth factors or small molecules.
+- add_synonym:
+    id: CHEBI:24996
+    text: sodium lactate
+    anchor: cells were selected in DMEM without glucose supplemented with 1% sodium lactate solution and 25 mg/ml gentamicin
+- adopt:
+    field: supplements
+    id: CHEBI:759884
+    label: gentamicin
+    lookup: "livinglit lookup chebi 'gentamicin': exact match (gentamicin sulfate and the single-component entries are not named)"
+- add_term:
+    field: measure
+    id: measure:mitochondrial_staining
+    label: mitochondrial staining
+    dimension: categorical
+    definition: Appearance of mitochondria stained with a mitochondrial dye (qualifier dye) in images, with no feature named or quantified.
+    scope: Qualitative images of a mitochondrial dye stain; not the arrangement of mitochondria (mitochondrial distribution), their shape (mitochondrial morphology), their amount from dye fluorescence (mitochondrial mass) or protein staining.
+    qualifiers:
+      dye: {dimension: text}
+- standing_key:
+    measure: measure:mitochondrial_staining
+    value: {must_match: [platform@1, preparation, measure.dye, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.dye], may_vary: [cell_line, day_of_measurement]}
+mappings:
+- field: supplements
+  stated: ROCK inhibitor
+  terms: [CHEBI:50925]
+  no_ontology_term: a class for Rho-associated kinase (ROCK) inhibitors; the compound (BioVision) is not named
+  note: ROCK1/2 are EC 2.7.11.1 serine/threonine kinases; mapped to the broader inhibitor class, no synonym since ROCK inhibitor is narrower
+- field: genotype
+  stated: PRKAB1-/-
+  terms: [genotype:gene_knockout]
+  qualifiers: {gene: PRKAB1, zygosity: homozygous (-/-)}
+  note: CRISPR/Cas9 knockout of AMPKβ1; two clones
+- field: genotype
+  stated: PRKAB2-/-
+  terms: [genotype:gene_knockout]
+  qualifiers: {gene: PRKAB2, zygosity: homozygous (-/-)}
+  note: CRISPR/Cas9 knockout of AMPKβ2; two clones
+- field: transgene
+  stated: pLV-β1
+  terms: [transgene:overexpressed_gene]
+  qualifiers: {gene: PRKAB1, vector: 'lentiviral vector, EF1a promoter', expression_mode: re-expression in the PRKAB1-/- line (rescue)}
+- field: transgene
+  stated: pLV-β2
+  terms: [transgene:overexpressed_gene]
+  qualifiers: {gene: PRKAB2, vector: 'lentiviral vector, EF1a promoter', expression_mode: re-expression in the PRKAB2-/- line (rescue)}
+- {field: measure, stated: amount of AMPKβ1 protein, terms: [measure:protein_level], qualifiers: {protein: AMPKβ1, expressed_as: absolute, normalised_to: total protein}, note: amount per µg protein from a recombinant AMPK standard curve}
+- {field: measure, stated: amount of AMPKβ2 protein, terms: [measure:protein_level], qualifiers: {protein: AMPKβ2, expressed_as: absolute, normalised_to: total protein}, note: amount per µg protein from a recombinant AMPK standard curve}
+- {field: measure, stated: total AMPKβ1 protein, terms: [measure:protein_level], qualifiers: {protein: AMPKβ1}}
+- {field: measure, stated: total AMPKβ2 protein, terms: [measure:protein_level], qualifiers: {protein: AMPKβ2}}
+- {field: measure, stated: AMPKα1 protein signal intensity, terms: [measure:protein_level], qualifiers: {protein: AMPKα1, normalised_to: WT}}
+- {field: measure, stated: AMPKα2 protein signal intensity, terms: [measure:protein_level], qualifiers: {protein: AMPKα2, normalised_to: WT}}
+- {field: measure, stated: phosphorylated AMPK signal intensity, terms: [measure:protein_level], qualifiers: {protein: phosphorylated AMPK, normalised_to: WT}, note: 'not stated as a ratio to total AMPK, so not the phospho/total ratio term'}
+- {field: measure, stated: phosphorylated ACC signal intensity, terms: [measure:protein_level], qualifiers: {protein: phosphorylated ACC, normalised_to: WT}, note: 'not stated as a ratio to total ACC, so not the phospho/total ratio term'}
+- {field: measure, stated: AMPKβ1 protein expression relative to WT levels, terms: [measure:protein_level], qualifiers: {protein: AMPKβ1, normalised_to: WT}}
+- {field: measure, stated: AMPKβ2 protein expression relative to WT levels, terms: [measure:protein_level], qualifiers: {protein: AMPKβ2, normalised_to: WT}}
+- {field: measure, stated: AMPKβ1 protein normalized signal intensity, terms: [measure:protein_level], qualifiers: {protein: AMPKβ1, normalised_to: tubulin}}
+- {field: measure, stated: AMPKβ2 protein normalized signal intensity, terms: [measure:protein_level], qualifiers: {protein: AMPKβ2, normalised_to: tubulin}}
+- {field: measure, stated: cTnT protein, terms: [measure:protein_level], qualifiers: {protein: cTnT, normalised_to: tubulin}}
+- {field: measure, stated: phosphorylated Raptor / Raptor signal intensity, terms: [measure:phosphorylated_protein_fraction], qualifiers: {protein: Raptor, normalised_to: β-actin and WT}}
+- {field: measure, stated: phosphorylated TSC2 / TSC2 signal intensity, terms: [measure:phosphorylated_protein_fraction], qualifiers: {protein: TSC2, normalised_to: β-actin and WT}}
+- {field: measure, stated: phosphorylated ACC / ACC signal intensity, terms: [measure:phosphorylated_protein_fraction], qualifiers: {protein: ACC, normalised_to: histone H3}}
+- {field: measure, stated: number of differentially regulated genes relative to WT, terms: [measure:differentially_expressed_gene_count], qualifiers: {reference: WT, threshold: 'fold change >1.3, adjusted p < 0.05'}}
+- {field: measure, stated: number of differentially expressed genes relative to WT, terms: [measure:differentially_expressed_gene_count], qualifiers: {reference: WT, threshold: fold change >1.3}}
+- {field: measure, stated: fold enrichment of the GO biological process term Synapse organization, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Synapse organization', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Regulation of cell projection organization, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Regulation of cell projection organization', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Regulation of cellular component organization, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Regulation of cellular component organization', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Regulation of cellular process, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Regulation of cellular process', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Regulation of biological process, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Regulation of biological process', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Biological regulation, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Biological regulation', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Anatomical structure morphogenesis, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Anatomical structure morphogenesis', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Anatomical structure development, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Anatomical structure development', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Developmental process, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Developmental process', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Cell differentiation, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Cell differentiation', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Cellular developmental process, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Cellular developmental process', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Multicellular organism development, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Multicellular organism development', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Multicellular organismal process, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Multicellular organismal process', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: fold enrichment of the GO biological process term Positive regulation of biological process, terms: [measure:annotation_fold_enrichment], qualifiers: {annotation: 'GO biological process: Positive regulation of biological process', gene_set: genes down-regulated >1.3-fold in PRKAB2-/- relative to WT hiPSCs}}
+- {field: measure, stated: OCT4 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: OCT4}, note: 'normalised_to left out: normalised to GAPDH, and in some figures also to WT or shown as log10 heat maps'}
+- {field: measure, stated: SOX2 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: SOX2}, note: 'normalised_to left out: normalised to GAPDH, and in some figures also to WT or shown as log10 heat maps'}
+- {field: measure, stated: NANOG mRNA level, terms: [measure:gene_expression], qualifiers: {gene: NANOG}}
+- {field: measure, stated: T (Brachyury) mRNA level, terms: [measure:gene_expression], qualifiers: {gene: T}}
+- {field: measure, stated: SOX17 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: SOX17}}
+- {field: measure, stated: PAX6 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: PAX6}}
+- {field: measure, stated: T mRNA level, terms: [measure:gene_expression], qualifiers: {gene: T}}
+- {field: measure, stated: MIXL1 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: MIXL1}}
+- {field: measure, stated: MESP1 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: MESP1}}
+- {field: measure, stated: HAND1 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: HAND1}}
+- {field: measure, stated: ISL1 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: ISL1}}
+- {field: measure, stated: MEF2C mRNA level, terms: [measure:gene_expression], qualifiers: {gene: MEF2C}}
+- {field: measure, stated: TNNT2 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: TNNT2}}
+- {field: measure, stated: SIRPA mRNA level, terms: [measure:gene_expression], qualifiers: {gene: SIRPA}}
+- {field: measure, stated: GATA4 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: GATA4}}
+- {field: measure, stated: NKX2.5 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: NKX2.5}}
+- {field: measure, stated: PPARGC1A mRNA level, terms: [measure:gene_expression], qualifiers: {gene: PPARGC1A}}
+- {field: measure, stated: SMAD2 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: SMAD2}}
+- {field: measure, stated: SMAD4 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: SMAD4}}
+- {field: measure, stated: FOXH1 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: FOXH1}}
+- {field: measure, stated: CTNNB1 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: CTNNB1}}
+- {field: measure, stated: YAP1 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: YAP1}}
+- {field: measure, stated: ZEB1 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: ZEB1}}
+- {field: measure, stated: TBX5 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: TBX5}}
+- {field: measure, stated: MYH6 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: MYH6}}
+- {field: measure, stated: MYH7 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: MYH7}}
+- {field: measure, stated: MYL2 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: MYL2}}
+- {field: measure, stated: MYL3 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: MYL3}}
+- {field: measure, stated: ACTC1 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: ACTC1}}
+- {field: measure, stated: TNNI3 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: TNNI3}}
+- {field: measure, stated: SERCA2A mRNA level, terms: [measure:gene_expression], qualifiers: {gene: SERCA2A}}
+- {field: measure, stated: CASQ2 mRNA level, terms: [measure:gene_expression], qualifiers: {gene: CASQ2}}
+- {field: measure, stated: SRL mRNA level, terms: [measure:gene_expression], qualifiers: {gene: SRL}}
+- {field: measure, stated: cTnT-positive cells / total cells, terms: [measure:marker_positive_cells], qualifiers: {marker: cTnT}}
+- {field: measure, stated: cTnT- and α-actinin-positive cells / total cells, terms: [measure:marker_positive_cells], qualifiers: {marker: cTnT and α-actinin}, note: cells positive for both markers}
+- {field: measure, stated: Oct-3/4-positive cells / total cells, terms: [measure:marker_positive_cells], qualifiers: {marker: Oct-3/4}}
+- {field: measure, stated: mitochondria visualized by MitoTracker staining, terms: [measure:mitochondrial_staining], qualifiers: {dye: MitoTracker}}
+- {field: measure, stated: 3H palmitate oxidation, terms: [measure:substrate_oxidation], qualifiers: {substrate: 3H palmitate}, note: 'beta-oxidation of 3H palmitate in DPM, without glucose; the labelled product is not stated in this source'}
+- {field: measure, stated: miR-1 expression, terms: [measure:mirna_expression], qualifiers: {gene: miR-1, normalised_to: U6 snRNA}}
+- {field: measure, stated: miR-133 expression, terms: [measure:mirna_expression], qualifiers: {gene: miR-133, normalised_to: U6 snRNA}}
+- {field: measure, stated: miR-499 expression, terms: [measure:mirna_expression], qualifiers: {gene: miR-499, normalised_to: U6 snRNA}}
+- {field: measure, stated: miR-208 expression, terms: [measure:mirna_expression], qualifiers: {gene: miR-208, normalised_to: U6 snRNA}}
+- {field: measure, stated: miR-424 expression, terms: [measure:mirna_expression], qualifiers: {gene: miR-424, normalised_to: U6 snRNA}}
+- {field: measure, stated: miR-503 expression, terms: [measure:mirna_expression], qualifiers: {gene: miR-503, normalised_to: U6 snRNA}}

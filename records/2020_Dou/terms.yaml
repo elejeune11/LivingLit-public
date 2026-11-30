@@ -1,0 +1,106 @@
+record: 2020_Dou
+vocabulary_version: 203
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+- add_term:
+    field: platform
+    id: platform:bulging_membrane_device
+    label: bulging suspended-membrane device
+    parent: platform:culture_2d
+    definition: A microdevice in which cells grow as a layer on a suspended elastic membrane that pneumatic pressure bulges
+      to strain them, the membrane's deformation also reporting their contraction.
+    scope: A layer on a suspended membrane bulged by pressure; not a flat rigid surface or well plate (2D culture, monolayer),
+      not discrete elastic posts (micropost array), not a cantilever film (muscular thin film), not a patterned, grooved or
+      wrinkled surface, and not a 2D chamber in a microfluidic chip without an actuated membrane.
+    synonyms:
+    - text: bulging membrane microdevice
+      anchor: our bulging membrane microdevice likely resulted from the magnitude
+    qualifiers:
+      format: {dimension: text}
+- add_synonym:
+    id: measure:device_membrane_deflection
+    text: membrane vertical displacement
+    anchor: evidence.F2B_displacement.anchor
+- add_synonym:
+    id: measure:culture_detachment
+    text: cell detachment
+    anchor: At 25% strain, we observed cell detachment
+- add_qualifier:
+    id: measure:orientation_distribution
+    name: reference_axis
+    dimension: text
+- standing_key:
+    measure: measure:protein_fluorescence_intensity
+    value:
+      must_match: [platform@1, preparation, measure.protein, measure.region, measure.expressed_as, treatment, genotype,
+        disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein, measure.region]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+- field: platform
+  stated: microdevice array
+  terms: [platform:bulging_membrane_device]
+  note: The paper's device (suspended PDMS membranes bulged by pneumatic pressure, cells as a monolayer on top). "microdevice
+    array" itself is too generic to be a synonym; the specific wording "bulging membrane microdevice" is added instead.
+- field: cm_medium
+  stated: maintenance medium
+  terms: [cm_medium:icell_maintenance_medium]
+  note: Cellular Dynamics International maintenance medium for iCell2 cells (Section 2.3). Not added as a synonym; the bare
+    words would be broader than the term.
+- field: mechanical_load
+  stated: cyclic pressure
+  terms: [mechanical_load:cyclic_stretch]
+  note: Cell-free fatigue test of the device membrane (cyclic pneumatic pressure, 15 kPa, 1 Hz, 10 days); the nearest term
+    is cyclic stretch of the membrane, pressure as its existing qualifier. Not a synonym ("cyclic pressure" elsewhere could
+    be hydrostatic pressure on cells).
+- field: mechanical_load
+  stated: 0% strain
+  terms: [mechanical_load:static_culture]
+  note: The control group (i.e., 0% strain) on the same device, no cyclic strain applied; only the absence of the dynamic
+    stimulus is stated.
+- field: measure
+  stated: film thickness
+  terms: [measure:scaffold_thickness]
+  note: Thickness of the cell-free soft PDMS film cells are grown on (confocal Z-stack); a material layer. The paper never
+    prints "film thickness" verbatim, so no synonym.
+- field: measure
+  stated: maximum membrane displacement
+  terms: [measure:device_membrane_deflection]
+  note: Δh, the vertical displacement at the membrane centre (the maximum), before and after fatigue testing. Not added as
+    a synonym; the value is the same deflection read at its peak.
+- field: measure
+  stated: sarcomere orientation relative to radial direction
+  terms: [measure:orientation_distribution]
+  qualifiers:
+    structure: sarcomere
+    reference_axis: membrane radial direction
+  note: Histograms of sarcomere angles per 6° bin (Fig. 4A).
+- field: measure
+  stated: sarcomere alignment
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers:
+    structure: sarcomere
+  note: Judged from representative images (Fig. 4B–C), no index computed.
+- field: measure
+  stated: sarcomere orientation
+  terms: [measure:qualitative_cell_alignment]
+  qualifiers:
+    structure: sarcomere
+  note: Random orientation at the membrane centre judged from representative images (Fig. S5), no index computed.
+- field: measure
+  stated: MYH7 fluorescence intensity
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers:
+    protein: MYH7
+    expressed_as: normalised
+    normalised_to: control group
+  note: '"calculated by normalizing the fluorescence intensity to the control group" (Section 3.3 / item definition).'
+- field: measure
+  stated: monolayer detachment
+  terms: [measure:culture_detachment]
+  note: Monolayers partially peeled off the suspended membrane at 25% strain (Fig. S7). Synonym "cell detachment" added from
+    the Discussion.

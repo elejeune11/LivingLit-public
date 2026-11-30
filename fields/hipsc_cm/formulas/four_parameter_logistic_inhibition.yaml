@@ -1,0 +1,47 @@
+# Written by code from changes.yaml (version 92); never edited.
+formula: four_parameter_logistic_inhibition
+kind: model
+statement: A decreasing concentration-response follows a four-parameter logistic (Hill) curve between an upper limit hi and
+  a lower limit lo, half-way between them at concentration c, with Hill slope h.
+equations:
+- y = lo + (hi - lo)/(1 + (x/c)**h)
+variables:
+  y: D
+  lo: D
+  hi: D
+  x: concentration
+  c: concentration
+  h: dimensionless
+assumes:
+- monotonic sigmoidal concentration-response
+- the limits are the true plateaus of the response
+does_not_apply: a biphasic or bell-shaped response; an absolute IC50 read at a fixed response when the limits are not 0 and
+  1 (then c is the relative IC50 only)
+tests:
+- given:
+    lo: 0.0
+    hi: 1.0
+    x: 2.0
+    c: 2.0
+    h: 1.5
+  expect:
+    y: 0.5
+- given:
+    lo: 0.0
+    hi: 1.0
+    x: 6.0
+    c: 2.0
+    h: 1.0
+  expect:
+    y: 0.25
+- given:
+    lo: 0.2
+    hi: 1.0
+    x: 2.0
+    c: 2.0
+    h: 1.0
+  does_not_apply: 'absolute 50 % point with a lower limit of 0.2: the response at c is 0.6, not 0.5'
+cites:
+  text: Neubig RR, Spedding M, Kenakin T, Christopoulos A. IUPHAR Committee on Receptor Nomenclature and Drug Classification
+    XXXVIII. Update on terms and symbols in quantitative pharmacology. Pharmacol Rev 55, 597-606 (2003) (Hill/logistic equation)
+  url: https://doi.org/10.1124/pr.55.4.4

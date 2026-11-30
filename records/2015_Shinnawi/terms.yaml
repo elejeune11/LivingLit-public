@@ -1,0 +1,266 @@
+record: 2015_Shinnawi
+vocabulary_version: 111
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- adopted: treatment (ChEBI)
+- adopt:
+    field: treatment
+    id: CHEBI:48923
+    label: erythromycin
+    lookup: "chebi 'erythromycin': exact label match CHEBI:48923 (erythromycin A-G variants are narrower)"
+- adopt:
+    field: treatment
+    id: CHEBI:63622
+    label: sotalol
+    lookup: "chebi 'sotalol': exact label match CHEBI:63622; the paper names no salt"
+- adopt:
+    field: treatment
+    id: CHEBI:52172
+    label: nilotinib
+    lookup: "chebi 'nilotinib': exact label match CHEBI:52172; the paper names no salt"
+- adopt:
+    field: treatment
+    id: CHEBI:52014
+    label: di-8-ANEPPS dye
+    lookup: "chebi 'di-8-ANEPPS', 'ANEPPS': CHEBI:52014 di-8-ANEPPS dye"
+    synonyms:
+    - text: di-8-ANEPPS
+      anchor: Optical APs acquired simultaneously using ArcLight (black tracing) and di-8-ANEPPS (red tracing)
+- adopt_own:
+    field: treatment
+    id: treatment:rhod_3
+    label: Rhod-3
+    definition: Rhod-3, a cell-permeant rhodamine-based fluorescent calcium indicator dye loaded as its AM ester.
+    scope: An indicator dye loaded to record calcium; not a drug acting on the cells and not a genetically encoded reporter (transgene).
+    lookup: "chebi 'Rhod-3', 'rhod': hits are rhod-2 dye (CHEBI:52260), X-rhod-1 and unrelated rhod- names; no Rhod-3"
+# ---------------------------------------------------------------- adopted: cell_line (own, unnamed patient lines)
+- adopt_own:
+    field: cell_line
+    id: cell_line:shinnawi_lqts2_patient_ipsc
+    label: LQTS2 patient hiPSC line of the Shinnawi 2015 study (unnamed)
+    definition: The hiPSC line derived from a patient with long QT syndrome type 2 (cited to Itzhaki et al., 2011a), unnamed in the paper.
+    scope: The LQTS2 patient line of this study only; not its CPVT2 patient line, not the LQTS2 line of the Goldfracht 2019 study (a possible same line is not assumed) and not another lab's line.
+    lookup: "cellosaurus 'LQTS2', 'LQT2': hits are UTA.00514/00525.LQT2 and 100213 LQT2 lines of other labs; the paper names no line"
+- adopt_own:
+    field: cell_line
+    id: cell_line:shinnawi_cpvt2_patient_ipsc
+    label: CPVT2 patient hiPSC line of the Shinnawi 2015 study (unnamed)
+    definition: The hiPSC line reprogrammed in this study from a patient with CPVT type 2 carrying the homozygous CASQ2 D307H mutation, unnamed in the paper.
+    scope: The CPVT2 patient line of this study only; not its LQTS2 patient line, not the CPVT2 line of the Goldfracht 2019 study (a possible same line is not assumed) and not another lab's line.
+    lookup: "cellosaurus 'CPVT2', 'CASQ2': hits ITXi010-A (synonym CPVT249) and UMGi158-B (CASQ2 control); the paper names no line, so ITXi010-A is not assumed"
+# ---------------------------------------------------------------- adopted: synonyms (MONDO)
+- add_synonym:
+    id: MONDO:0013367
+    text: LQTS2
+    anchor: a patient with the long QT syndrome type 2 (LQTS2)
+- add_synonym:
+    id: MONDO:0012762
+    text: CPVT-2
+    anchor: a large family diagnosed with CPVT-2, due to the homozygous D307H
+# ---------------------------------------------------------------- measures
+- add_synonym:
+    id: measure:inter_beat_interval
+    text: mean cycle length
+    anchor: as manifested by a significant decrease in their mean cycle length by 61%
+- add_term:
+    field: measure
+    id: measure:proviral_copy_number
+    label: proviral copy number
+    parent: null
+    definition: Number of integrated viral vector (provirus) copies per cell, measured in genomic DNA.
+    scope: Copies of an introduced viral construct per cell; not the expression of a gene (gene expression) and not the share of cells expressing a reporter (marker-positive cells).
+    dimension: dimensionless
+    synonyms:
+    - text: mean proviral integration
+      anchor: This resulted in an increase in the mean proviral integration from 9.7 to 12.7 copies/cell
+- add_term:
+    field: measure
+    id: measure:fluorescence_signal_loss
+    label: fluorescence signal loss during imaging
+    parent: null
+    definition: Fall of a fluorescent reporter's baseline signal over a stated period of continuous imaging (photobleaching), as a share of the starting signal.
+    scope: Loss of an optical reporter's signal over imaging time; not fluorescence recovery after photobleaching (FRAP), not the signal-to-noise ratio and not a calcium or voltage transient amplitude.
+    dimension: dimensionless
+- add_term:
+    field: measure
+    id: measure:fluorescence_signal_loss_rate
+    label: fluorescence signal loss per unit time
+    parent: measure:fluorescence_signal_loss
+    definition: Fall of a fluorescent reporter's baseline signal per unit of imaging time (for example % per minute).
+    scope: A loss expressed as a rate per unit time; a loss after one stated imaging period stays on the parent.
+    dimension: rate
+- add_term:
+    field: measure
+    id: measure:beating_cell_fraction
+    label: fraction of cells beating
+    parent: measure:beating_presence
+    definition: Share of single cells or small clusters that beat at a stated time, for example after imaging.
+    scope: A share of individual cells that beat; a share of tissues or constructs is fraction of constructs beating, a share of a tissue's area is fraction of area beating.
+    dimension: dimensionless
+# ---------------------------------------------------------------- standing keys for the measures added
+- standing_key:
+    measure: measure:proviral_copy_number
+    value:
+      must_match: [preparation, transgene]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line]
+- standing_key:
+    measure: measure:fluorescence_signal_loss
+    value:
+      must_match: [platform@1, preparation, time_point, transgene, treatment, measure.expressed_as]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:fluorescence_signal_loss_rate
+    value:
+      must_match: [platform@1, preparation, transgene, treatment, measure.expressed_as]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:beating_cell_fraction
+    value:
+      must_match: [platform@1, preparation, time_point, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: cm_medium
+  stated: RPMI/B27
+  terms: [cm_medium:rpmi_1640]
+  split:
+  - {words: B27, field: supplements}
+  note: B27 is a supplement; supplements already lists it.
+- field: supplements
+  stated: B27 + B27 minus insulin + penicillin/streptomycin
+  terms: [supplements:b27, CHEBI:17334, CHEBI:17076]
+  qualifiers: {insulin: B27 and B27 minus insulin}
+  note: both B27 formulations are in the same differentiation medium (2% each), so one context, not two conditions.
+- field: platform
+  stated: matrigel-coated coverslips
+  terms: [platform:culture_2d]
+  split:
+  - {words: matrigel-coated, field: replating_coating}
+  note: coverslips is a synonym of 2D culture; the coating is replating_coating (already Matrigel).
+- field: preparation
+  stated: dissociated using TrypLE
+  terms: [preparation:dissociated_cells]
+  split:
+  - {words: TrypLE, field: dissociation_reagent}
+  note: the reagent is dissociation_reagent (already TrypLE).
+- field: cell_line
+  stated: CPVT2-hiPSCs
+  terms: [cell_line:shinnawi_cpvt2_patient_ipsc]
+- field: cell_line
+  stated: LQTS2-hiPSCs
+  terms: [cell_line:shinnawi_lqts2_patient_ipsc]
+- field: genotype
+  stated: homozygous D307H missense mutation in CASQ2
+  terms: [genotype:casq2_variant]
+  qualifiers: {variant: D307H, zygosity: homozygous, consequence: missense}
+- field: time_point
+  stated: before FACS enrichment
+  flag:
+    kind: not a context
+    note: not a time; it names a condition (ArcLight-hiPSCs before FACS enrichment for ArcLight expression), which belongs with the transgene line's selection, not time_point.
+- field: time_point
+  stated: after FACS enrichment
+  flag:
+    kind: not a context
+    note: not a time; it names a condition (ArcLight-hiPSCs after FACS enrichment for ArcLight expression), which belongs with the transgene line's selection, not time_point.
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: APD90
+  terms: [measure:action_potential_duration]
+  qualifiers: {level: APD90}
+- field: measure
+  stated: cells developing EADs and triggered beats
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: EADs and triggered beats, counted: cells}
+- field: measure
+  stated: cells displaying EADs
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: EADs, counted: cells}
+- field: measure
+  stated: cells with arrhythmogenic activity
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: arrhythmogenic activity, counted: cells}
+- field: measure
+  stated: cells developing EADs
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: EADs, counted: cells}
+- field: measure
+  stated: cells showing EADs, triggered beats or continuous arrhythmogenic activity
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: 'EADs, triggered beats or continuous arrhythmogenic activity', counted: cells}
+  note: one share of cells showing any of the listed events (53%), so one measure.
+- field: measure
+  stated: cells with abnormal calcium-handling activity
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: abnormal calcium-handling activity, counted: cells}
+- field: measure
+  stated: cells developing arrhythmias
+  terms: [measure:arrhythmia_incidence]
+  qualifiers: {outcome: arrhythmias, counted: cells}
+- field: measure
+  stated: relative expression of NKX2.5
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NKX2.5, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: relative expression of MLC-2V
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MLC-2V, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: relative expression of MYH-6
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH-6, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: relative expression of MYH-7
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYH-7, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: relative expression of OCT4
+  terms: [measure:gene_expression]
+  qualifiers: {gene: OCT4, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: relative expression of NANOG
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NANOG, expressed_as: normalised, normalised_to: GAPDH}
+- field: measure
+  stated: correlation (R2) between ArcLight- and di-8-ANEPPS-based APD90
+  terms: [measure:between_measure_correlation]
+  qualifiers: {measures: APD90 by ArcLight and APD90 by di-8-ANEPPS}
+  note: one measure (APD90) by two reporters in the same cells, a method-agreement correlation.
+- field: measure
+  stated: decrease of the optical-signal baseline level
+  terms: [measure:fluorescence_signal_loss]
+  qualifiers: {expressed_as: '% change'}
+- field: measure
+  stated: decrease of the fluorescent baseline level per minute
+  terms: [measure:fluorescence_signal_loss_rate]
+  qualifiers: {expressed_as: '% change'}
+- field: measure
+  stated: peak ΔF/F0 of the calcium transient
+  terms: [measure:calcium_transient_amplitude]
+  qualifiers: {expressed_as: '% change'}
+- field: measure
+  stated: arrhythmogenic activity of the calcium transients
+  terms: [measure:calcium_transient_irregularity]
+  qualifiers: {feature: arrhythmogenic activity}
+- field: measure
+  stated: cells continuing to beat 3 hr after imaging
+  terms: [measure:beating_cell_fraction]
+  note: the 3 hr is the unit's time_point.
+- field: measure
+  stated: percentage of cardiac troponin I (cTnI)-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cTnI}

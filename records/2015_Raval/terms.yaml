@@ -1,0 +1,578 @@
+record: 2015_Raval
+vocabulary_version: 305
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- cell_line (Cellosaurus)
+- adopt:
+    field: cell_line
+    id: CVCL_1L21
+    label: GM20123
+    lookup: "livinglit lookup cellosaurus GM20123: exact label CVCL_1L21 (the Coriell fibroblast); its iPSC derivative CVCL_UD94 'GM20123 iPSC' also exists, but the paper names lines by the fibroblast accession and uses it for fibroblast and iPS groups alike"
+- adopt:
+    field: cell_line
+    id: CVCL_1L16
+    label: GM20089
+    lookup: "livinglit lookup cellosaurus GM20089: exact label CVCL_1L16 (fibroblast); iPSC derivative CVCL_UD93 'GM20089 iPSC' also exists"
+- adopt:
+    field: cell_line
+    id: CVCL_F601
+    label: GM04912
+    lookup: "livinglit lookup cellosaurus GM04912: exact label CVCL_F601 (fibroblast); iPSC derivative CVCL_UD95 'GM04912 iPSC' also exists"
+# ---------------------------------------------------------------- disease_model (MONDO)
+- adopt:
+    field: disease_model
+    id: MONDO:0017694
+    label: glycogen storage disease due to acid maltase deficiency, infantile onset
+    lookup: "livinglit lookup mondo 'infantile-onset Pompe' and 'Pompe disease': MONDO:0017694 is the infantile-onset form of MONDO:0009290 glycogen storage disease II"
+    synonyms:
+    - text: infantile-onset Pompe disease
+      anchor: Infantile-onset Pompe disease is an autosomal recessive glycogen storage disorder
+# ---------------------------------------------------------------- genotype
+- add_term:
+    field: genotype
+    id: genotype:gaa_variant
+    label: GAA variant
+    parent: genotype:gene_variant
+    definition: Cells carrying a variant in GAA, the lysosomal acid alpha-glucosidase gene whose loss causes Pompe disease.
+    scope: A GAA variant (heterozygous carrier, homozygous or compound heterozygous); not variants in other genes (LAMP2, GLA, PKP2, MYH7 and others).
+# ---------------------------------------------------------------- treatment (ChEBI and own)
+- adopt:
+    field: treatment
+    id: CHEBI:48080
+    label: brefeldin A
+    lookup: "livinglit lookup chebi 'brefeldin A': exact label CHEBI:48080"
+- adopt:
+    field: treatment
+    id: CHEBI:17992
+    label: sucrose
+    lookup: "livinglit lookup chebi sucrose: exact label CHEBI:17992"
+- adopt_own:
+    field: treatment
+    id: treatment:endoglycosidase_f
+    label: endoglycosidase F
+    definition: Digestion of a sample with endoglycosidase F, an enzyme that cleaves N-linked glycan chains from glycoproteins.
+    scope: Endo F digestion of a sample or lysate; Endo H digestion is endoglycosidase H, sialic acid removal is sialidase, and other enzymes (collagenase, endonuclease, alginate lyase) are their own terms.
+    lookup: "livinglit lookup chebi 'endoglycosidase' and 'Endo H': no ChEBI entry for the enzyme (ChEBI holds small molecules, not enzymes)"
+- adopt_own:
+    field: treatment
+    id: treatment:endoglycosidase_h
+    label: endoglycosidase H
+    definition: Digestion of a sample with endoglycosidase H, an enzyme that cleaves high-mannose and hybrid N-glycans but not complex N-glycans.
+    scope: Endo H digestion of a sample or lysate; Endo F digestion is endoglycosidase F, sialic acid removal is sialidase, and other enzymes (collagenase, endonuclease, alginate lyase) are their own terms.
+    lookup: "livinglit lookup chebi 'endoglycosidase' and 'Endo H': no ChEBI entry for the enzyme"
+- adopt_own:
+    field: treatment
+    id: treatment:sialidase
+    label: sialidase
+    definition: Digestion of a sample with sialidase (neuraminidase), an enzyme that removes terminal sialic acids from glycans.
+    scope: Sialidase digestion of a sample or glycoprotein; N-glycan removal by endoglycosidases is endoglycosidase F or H, and other enzymes (collagenase, endonuclease, alginate lyase) are their own terms.
+    lookup: "livinglit lookup chebi sialidase and neuraminidase: only an inhibitor class (CHEBI:52425) and viral vaccine antigens, no entry for the enzyme"
+- add_qualifier:
+    id: CHEBI:17234
+    name: concentration
+    dimension: concentration
+- add_synonym:
+    id: treatment:glucose_free
+    text: zero g/liter glucose
+    anchor: iPSC-CMs cultured in zero g/liter glucose for 24 h before imaging
+- add_synonym:
+    id: treatment:laminin
+    text: exogenous laminin
+    anchor: fixed after 2 days of incubation with exogenous laminin (bottom row)
+# ---------------------------------------------------------------- pacing
+- add_synonym:
+    id: pacing:electrical_pacing
+    text: paced externally
+    anchor: with Krebs-Henseleit buffer and paced externally
+# ---------------------------------------------------------------- preparation
+- add_synonym:
+    id: preparation:lysate
+    text: total cellular protein
+    anchor: Equal (weighed) amounts of total cellular protein per sample were processed for N-linked glycan extraction
+- add_term:
+    field: preparation
+    id: preparation:lectin_bound_glycoprotein
+    label: lectin-bound glycoprotein fraction
+    parent: preparation:lysate
+    definition: The glycoprotein fraction of a lysate captured by a lectin (qualifier lectin), such as wheat germ agglutinin beads.
+    scope: Glycoproteins pulled down from a lysate by a lectin; the remainder left unbound is lectin-unbound fraction, nuclear, cytoplasmic, mitochondrial and myofilament extracts are their own terms, and an unfractionated lysate is the parent.
+    qualifiers:
+      lectin: {dimension: text}
+    synonyms:
+    - text: WGA-bound glycoprotein
+      anchor: 2 and Pompe 2 total cellular protein (input) and WGA-bound glycoprotein (wga)
+- add_term:
+    field: preparation
+    id: preparation:lectin_unbound_fraction
+    label: lectin-unbound fraction
+    parent: preparation:lysate
+    definition: What remains of a lysate after its glycoproteins are captured by a lectin (the flow-through of a lectin pulldown).
+    scope: The flow-through of a lectin pulldown; the captured glycoproteins are lectin-bound glycoprotein fraction, and an unfractionated lysate is the parent.
+    qualifiers:
+      lectin: {dimension: text}
+- add_term:
+    field: preparation
+    id: preparation:released_n_glycans
+    label: released N-glycans
+    definition: N-linked glycans released enzymatically from a sample's glycoproteins and purified for analysis, such as by mass spectrometry.
+    scope: Glycans cut free from proteins; protein lysates and their fractions are lysate and its narrower terms, and extracted lipids or metabolites are lipid extract or metabolite extract.
+    synonyms:
+    - text: purified N-linked glycans
+      anchor: MALDI-TOF-MS was performed on purified N-linked glycans
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:glycogen_by_electron_microscopy
+    label: glycogen in electron micrographs
+    parent: measure:ultrastructure
+    dimension: categorical
+    definition: Presence and abundance of glycogen particles in a stated compartment (qualifier compartment, such as cytoplasm or lysosomes) judged from electron micrographs.
+    scope: Glycogen deposits seen by electron microscopy; sarcomere and organelle organisation stays on ultrastructure.
+    qualifiers:
+      compartment: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:organelle_morphology
+    label: organelle morphology
+    dimension: categorical
+    definition: Qualitative size, number or arrangement of a stated organelle (qualifier organelle) judged from images of a marker (qualifier marker), with the aspect in qualifier feature.
+    scope: Lysosomes, Golgi and other organelles except mitochondria, judged from images; mitochondria go to mitochondrial morphology, electron-microscopic organisation to ultrastructure, and staining of a protein not read as an organelle to protein staining.
+    qualifiers:
+      organelle: {dimension: text}
+      marker: {dimension: text}
+      feature: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:protein_band_mobility
+    label: electrophoretic mobility of a protein's bands
+    parent: measure:protein_band_presence
+    dimension: categorical
+    definition: Where the bands of a stated protein (qualifier protein) run on a denaturing gel relative to a reference, read as higher or lower mobility, a smear or a shift.
+    scope: How far a protein's bands migrate, read qualitatively; which bands are present stays on the parent, a mass in kDa read from migration is apparent molecular mass of a protein band, and a panel of vesicle markers is extracellular vesicle marker panel on a blot.
+- add_term:
+    field: measure
+    id: measure:endoglycosidase_sensitivity
+    label: endoglycosidase sensitivity of a glycoprotein
+    dimension: categorical
+    definition: Whether digestion with a stated endoglycosidase (qualifier enzyme) shifts the gel mobility of a stated glycoprotein (qualifier protein), showing which kind of N-glycans it carries.
+    scope: Sensitivity of a protein's glycans to an enzyme; the mobility of untreated bands is electrophoretic mobility of a protein's bands, and released N-glycans read by mass spectrometry are presence of an N-glycan structure.
+    qualifiers:
+      protein: {dimension: text}
+      enzyme: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:protein_isoelectric_point
+    label: protein isoelectric point
+    dimension: dimensionless
+    definition: The pH at which a stated protein (qualifier protein) focuses in isoelectric focusing.
+    scope: A protein's pI from isoelectric focusing; not its size-based gel mobility (electrophoretic mobility, apparent molecular mass) and not the pH of a medium (medium pH).
+    qualifiers:
+      protein: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:n_glycan_presence
+    label: presence of an N-glycan structure
+    dimension: categorical
+    definition: Whether an N-linked glycan of a stated mass-to-charge ratio (qualifier mz) or structural class (qualifier glycan_class) is detected in a mass spectrum of glycans released from a sample.
+    scope: Detection of released N-glycans by mass spectrometry; a glycoprotein's sensitivity to an endoglycosidase is endoglycosidase sensitivity, and a protein's isoelectric point is protein isoelectric point.
+    qualifiers:
+      mz: {dimension: dimensionless}
+      glycan_class: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:force_derivative_trace
+    label: rate of force change over a contraction
+    parent: measure:force_trace
+    dimension: force_rate
+    definition: The first time derivative of force (dF/dt) over the course of a contraction and relaxation, shown as a curve.
+    scope: The dF/dt waveform; the force waveform itself is the parent, and the single maximal rate of rise or decline is maximal rate of force rise or maximal rate of force decline.
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:glycogen_by_electron_microscopy
+    value:
+      must_match: [platform@1, preparation, measure.compartment, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.compartment]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:organelle_morphology
+    value:
+      must_match: [platform@1, preparation, measure.organelle, measure.feature, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.organelle, measure.feature]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:protein_band_mobility
+    value:
+      must_match: [preparation, measure.protein, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:endoglycosidase_sensitivity
+    value:
+      must_match: [preparation, measure.protein, measure.enzyme, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein, measure.enzyme]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:protein_isoelectric_point
+    value:
+      must_match: [preparation, measure.protein, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.protein]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:n_glycan_presence
+    value:
+      must_match: [preparation, measure.mz, measure.glycan_class, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.mz, measure.glycan_class]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:force_derivative_trace
+    value:
+      must_match: [platform@1, preparation, pacing, temperature, measurement_calcium_mM, mechanical_load, measure.level,
+                   measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: genotype
+  stated: heterozygous exon 18 deletion
+  terms: [genotype:gaa_variant]
+  qualifiers: {variant: exon 18 deletion, zygosity: heterozygous}
+- field: genotype
+  stated: homozygous exon 18 deletion
+  terms: [genotype:gaa_variant]
+  qualifiers: {variant: exon 18 deletion, zygosity: homozygous}
+- field: genotype
+  stated: null compound heterozygote
+  terms: [genotype:gaa_variant]
+  qualifiers: {zygosity: compound heterozygous, consequence: 'null'}
+- field: genotype
+  stated: disease-causing acid α-glucosidase mutations
+  terms: [genotype:gaa_variant]
+  qualifiers: {consequence: disease-causing}
+  note: the pooled Pompe group (Pompe 1 and Pompe 2), whose GAA variants differ; acid alpha-glucosidase is the GAA gene product
+- field: platform
+  stated: three-dimensional clusters
+  terms: [platform:microdissected_replated_cluster]
+  note: contracting regions microdissected from differentiation plates and replated on glass coverslips as three-dimensional clusters (Experimental Procedures)
+- field: treatment
+  stated: 4.5 g/liter glucose
+  terms: [CHEBI:17234]
+  qualifiers: {concentration: 4.5 g/liter}
+  note: the glucose-containing arm of the glucose deprivation contrast (Fig. 3)
+- field: purity_method
+  stated: cTnT flow cytometry
+  terms: [purity_method:flow_cytometry]
+  qualifiers: {marker: cTnT}
+- field: maturation_strategy
+  stated: pacing
+  terms: [maturation_strategy:constant_stimulation]
+  qualifiers: {frequency: 2.5 Hz}
+  note: ECTs externally paced with the C-pace apparatus for 1 week at 2.5 Hz in culture
+- field: preparation
+  stated: WGA-unbound fraction
+  terms: [preparation:lectin_unbound_fraction]
+  qualifiers: {lectin: WGA}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: OCT4 and SSEA4 immunolabeling
+  terms: [measure:pluripotency_marker_staining]
+  qualifiers: {markers: 'OCT4, SSEA4'}
+- field: measure
+  stated: teratoma germ layers
+  terms: [measure:teratoma_germ_layer_formation]
+- field: measure
+  stated: GAA exon 18 PCR product size
+  terms: [measure:pcr_product_size]
+  qualifiers: {amplicon: GAA exon 18}
+- field: measure
+  stated: GAA sequence
+  terms: [measure:genomic_variant_detection]
+  qualifiers: {gene: GAA}
+- field: measure
+  stated: GAA protein (immunoblot)
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: GAA}
+  note: which GAA forms (110 kDa precursor, 76 and 70 kDa active forms) are detected on the blot
+- field: measure
+  stated: acid α-glucosidase activity
+  terms: [measure:enzyme_activity]
+  qualifiers: {enzyme: acid α-glucosidase}
+  note: 4-MUG hydrolysis at pH 4
+- field: measure
+  stated: neutral α-glucosidase activity
+  terms: [measure:enzyme_activity]
+  qualifiers: {enzyme: neutral α-glucosidase}
+  note: 4-MUG hydrolysis at pH 7
+- field: measure
+  stated: cytoplasmic glycogen β-particles
+  terms: [measure:glycogen_by_electron_microscopy]
+  qualifiers: {compartment: cytoplasm}
+- field: measure
+  stated: lysosomal glycogen
+  terms: [measure:glycogen_by_electron_microscopy]
+  qualifiers: {compartment: lysosomes}
+- field: measure
+  stated: ECT gross morphology
+  terms: [measure:tissue_morphology]
+  qualifiers: {feature: gross morphology}
+- field: measure
+  stated: ECT cellularization (H&E, cTnT)
+  terms: [measure:histological_organisation]
+  qualifiers: {feature: cellularization}
+- field: measure
+  stated: nuclear and myofilament orientation
+  flag:
+    kind: several measures
+    note: two measures in one value (nuclear shape and orientation; myofilament orientation), each judged from the same electron micrographs; one item per structure would map to ultrastructure with a feature each
+- field: measure
+  stated: pacing rate in culture
+  terms: [measure:contraction_frequency]
+  note: the contraction rate of ECTs paced at 2.5 Hz during culture (Table 3 rate column); the contraction_frequency key requires pacing, so it is not compared with intrinsic rates
+- field: measure
+  stated: time to peak
+  terms: [measure:contraction_time_to_peak]
+  qualifiers: {contraction_mode: isometric}
+  note: Table 3 defines it as time from the external pacing voltage initiating the contraction to peak force
+- field: measure
+  stated: time to 50% relaxation
+  terms: [measure:relaxation_time]
+  qualifiers: {level: 50%, contraction_mode: isometric}
+- field: measure
+  stated: F/Fmax versus time
+  terms: [measure:force_trace]
+  qualifiers: {expressed_as: normalised, normalised_to: Fmax}
+- field: measure
+  stated: dF/dt/Fmax versus time
+  terms: [measure:force_derivative_trace]
+  qualifiers: {expressed_as: normalised, normalised_to: Fmax}
+- field: measure
+  stated: punctate LC3 fluorescence
+  terms: [measure:protein_staining]
+  qualifiers: {protein: LC3}
+  note: qualitative LC3 immunofluorescence, diffuse versus punctate
+- field: measure
+  stated: LC3-II/GAPDH density ratio
+  terms: [measure:protein_level]
+  qualifiers: {protein: LC3-II, normalised_to: GAPDH}
+  note: some items are further expressed relative to the maximum ratio set to 1 and one as fold over baseline; expressed_as is left to the values
+- field: measure
+  stated: p62/GAPDH density ratio
+  terms: [measure:protein_level]
+  qualifiers: {protein: p62, normalised_to: GAPDH}
+- field: measure
+  stated: conjugated ubiquitin/GAPDH density ratio
+  terms: [measure:protein_level]
+  qualifiers: {protein: conjugated ubiquitin, normalised_to: GAPDH}
+- field: measure
+  stated: LAMP1-labelled lysosomal structure size
+  terms: [measure:organelle_morphology]
+  qualifiers: {organelle: lysosome, marker: LAMP1, feature: size}
+- field: measure
+  stated: lysosomal population (LAMP1)
+  terms: [measure:organelle_morphology]
+  qualifiers: {organelle: lysosome, marker: LAMP1, feature: population}
+- field: measure
+  stated: LAMP1-marked lysosomal expansion
+  terms: [measure:organelle_morphology]
+  qualifiers: {organelle: lysosome, marker: LAMP1, feature: population}
+  note: expansion of the lysosomal population, as in Fig. 7A
+- field: measure
+  stated: LAMP1 electrophoretic mobility
+  terms: [measure:protein_band_mobility]
+  qualifiers: {protein: LAMP1}
+- field: measure
+  stated: LAMP2 electrophoretic mobility
+  terms: [measure:protein_band_mobility]
+  qualifiers: {protein: LAMP2}
+- field: measure
+  stated: LAMP1 apparent molecular mass
+  terms: [measure:protein_band_apparent_mass]
+  qualifiers: {protein: LAMP1}
+- field: measure
+  stated: de-N-glycosylated LAMP2 molecular weight
+  terms: [measure:protein_band_apparent_mass]
+  qualifiers: {protein: LAMP2}
+  note: the de-N-glycosylated core after Endo F digestion; the digestion is the group's treatment
+- field: measure
+  stated: LAMP1 band intensity
+  terms: [measure:protein_level]
+  qualifiers: {protein: LAMP1}
+- field: measure
+  stated: LAMP2 band intensity
+  terms: [measure:protein_level]
+  qualifiers: {protein: LAMP2}
+- field: measure
+  stated: higher-mobility LAMP1 band intensity
+  terms: [measure:protein_level]
+  qualifiers: {protein: LAMP1, isoform: higher-mobility forms}
+- field: measure
+  stated: lower-mobility LAMP1 band intensity
+  terms: [measure:protein_level]
+  qualifiers: {protein: LAMP1, isoform: lower-mobility forms}
+- field: measure
+  stated: higher-mobility LAMP2 band intensity
+  terms: [measure:protein_level]
+  qualifiers: {protein: LAMP2, isoform: higher-mobility forms}
+- field: measure
+  stated: lower-mobility LAMP2 band intensity
+  terms: [measure:protein_level]
+  qualifiers: {protein: LAMP2, isoform: lower-mobility forms}
+- field: measure
+  stated: Golgi structure (GM130, Golgin-97)
+  terms: [measure:organelle_morphology]
+  qualifiers: {organelle: Golgi, marker: 'GM130, Golgin-97', feature: structure}
+- field: measure
+  stated: Golgi stack cis-to-trans organization
+  terms: [measure:organelle_morphology]
+  qualifiers: {organelle: Golgi, marker: 'GM130, Golgin-97', feature: cis-to-trans stack organization}
+- field: measure
+  stated: LAMP2 Endo H sensitivity
+  terms: [measure:endoglycosidase_sensitivity]
+  qualifiers: {protein: LAMP2, enzyme: Endo H}
+- field: measure
+  stated: LAMP1 and LAMP2 endoglycosidase sensitivity
+  flag:
+    kind: several measures
+    note: two proteins (LAMP1 and LAMP2), and endoglycosidases not named, in one value; one item per protein and enzyme would map to endoglycosidase sensitivity
+- field: measure
+  stated: LAMP2-to-total protein ratio
+  terms: [measure:protein_level]
+  qualifiers: {protein: LAMP2, normalised_to: total protein}
+- field: measure
+  stated: LAMP2 in WGA-unbound fraction
+  terms: [measure:protein_level]
+  qualifiers: {protein: LAMP2}
+  note: the fraction is the group's preparation (WGA-unbound fraction)
+- field: measure
+  stated: LAMP2 isoelectric point
+  terms: [measure:protein_isoelectric_point]
+  qualifiers: {protein: LAMP2}
+- field: measure
+  stated: fucosylated chitobiose trimannose glycan (m/z 1345.6)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '1345.6', glycan_class: fucosylated chitobiose trimannose}
+- field: measure
+  stated: N-linked glycan presence, m/z 2395.9 (High Mannose)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2395.9', glycan_class: High Mannose}
+- field: measure
+  stated: N-linked glycan presence, m/z 2191.8 (High Mannose)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2191.8', glycan_class: High Mannose}
+- field: measure
+  stated: N-linked glycan presence, m/z 1987.8 (High Mannose)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '1987.8', glycan_class: High Mannose}
+- field: measure
+  stated: N-linked glycan presence, m/z 1783.7 (High Mannose)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '1783.7', glycan_class: High Mannose}
+- field: measure
+  stated: N-linked glycan presence, m/z 1579.6 (High Mannose)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '1579.6', glycan_class: High Mannose}
+- field: measure
+  stated: N-linked glycan presence, m/z 1345.6 (Pauci-Mannose)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '1345.6', glycan_class: Pauci-Mannose}
+- field: measure
+  stated: N-linked glycan presence, m/z 2039.8 (Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2039.8', glycan_class: Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2243.8 (Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2243.8', glycan_class: Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2604.9 (Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2604.9', glycan_class: Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2967.0 (Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2967.0', glycan_class: Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 1905.7 (Bisecting Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '1905.7', glycan_class: Bisecting Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2109.8 (Bisecting Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2109.8', glycan_class: Bisecting Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2314.8 (Bisecting Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2314.8', glycan_class: Bisecting Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2080.9 (Bisecting Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2080.9', glycan_class: Bisecting Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2284.8 (Bisecting Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2284.8', glycan_class: Bisecting Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2488.9 (Bisecting Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2488.9', glycan_class: Bisecting Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2645.9 (Bisecting Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2645.9', glycan_class: Bisecting Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2850.0 (Bisecting Biantennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2850.0', glycan_class: Bisecting Biantennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2517.9 (Multi-antennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2517.9', glycan_class: Multi-antennary}
+- field: measure
+  stated: N-linked glycan presence, m/z 2735.0 (Multi-antennary)
+  terms: [measure:n_glycan_presence]
+  qualifiers: {mz: '2735.0', glycan_class: Multi-antennary}
+- field: measure
+  stated: high mannose N-glycan presence
+  terms: [measure:n_glycan_presence]
+  qualifiers: {glycan_class: high mannose}
+- field: measure
+  stated: biantennary N-glycan presence
+  terms: [measure:n_glycan_presence]
+  qualifiers: {glycan_class: biantennary}
+- field: measure
+  stated: bisecting biantennary and multiantennary N-glycan presence
+  flag:
+    kind: several measures
+    note: two glycan classes (bisecting biantennary; multiantennary) in one value; one item per class would map to presence of an N-glycan structure
+- field: measure
+  stated: IIH6c4/βDG ratio
+  terms: [measure:protein_level]
+  qualifiers: {protein: α-dystroglycan, epitope: IIH6c4, normalised_to: β-dystroglycan}
+- field: measure
+  stated: VIA4-1/βDG ratio
+  terms: [measure:protein_level]
+  qualifiers: {protein: α-dystroglycan, epitope: VIA4-1, normalised_to: β-dystroglycan}
+- field: measure
+  stated: laminin/βDG ratio
+  terms: [measure:protein_level]
+  qualifiers: {protein: bound laminin, normalised_to: β-dystroglycan}
+  note: laminin overlay assay, laminin bound to the blotted glycoprotein, normalised to beta-dystroglycan
+- field: measure
+  stated: surface laminin fluorescence
+  terms: [measure:protein_fluorescence_intensity]
+  qualifiers: {protein: laminin, region: cell surface}

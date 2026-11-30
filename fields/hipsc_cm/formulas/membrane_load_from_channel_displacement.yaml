@@ -1,0 +1,82 @@
+# Written by code from changes.yaml (version 71); never edited.
+formula: membrane_load_from_channel_displacement
+kind: derived
+statement: A displacement x of fluid in a channel of width w and depth h, driven by a circular diaphragm of radius r (swept
+  volume c*w*h*x, deflected as a cone, loaded by a uniform pressure resisted by residual membrane stress), gives the pressure
+  P = 3 c C1 sig t w h x / (pi r^4) and the force on the diaphragm F = 3 c C1 sig t w h x / r^2.
+equations:
+- F = 3*c*C1*sig*t*w*h*x/r**2
+- P = 3*c*C1*sig*t*w*h*x/(pi*r**4)
+variables:
+  F: force
+  P: pressure
+  A: area
+  V: volume
+  z: length
+  c: dimensionless
+  C1: dimensionless
+  sig: stress
+  t: length
+  w: length
+  h: length
+  x: length
+  r: length
+assumes:
+- A = pi*r**2
+- V = c*w*h*x
+uses:
+- formula: stress_def
+  subs:
+    sigma: P
+    F: F
+    A: A
+- formula: cone_volume
+  subs:
+    V: V
+    r: r
+    z: z
+- formula: membrane_pressure_residual_stress
+  subs:
+    P: P
+    C1: C1
+    sig: sig
+    t: t
+    z: z
+    r: r
+does_not_apply: a channel whose displaced volume is not proportional to the particle displacement (leaks, compliant walls,
+  a flow profile not captured by c); large diaphragm deflection; a diaphragm shape other than a cone
+tests:
+- given:
+    c: 1.0
+    C1: 4.0
+    sig: 2.0
+    t: 1.0
+    w: 1.0
+    h: 1.0
+    x: 1.0
+    r: 2.0
+  expect:
+    F: 6.0
+    P: 0.477464829
+- given:
+    c: 0.94
+    C1: 4.0
+    sig: 240000.0
+    t: 0.0001
+    w: 0.0002
+    h: 0.0002
+    x: 1.0e-05
+    r: 0.0015
+  expect:
+    F: 4.8128e-05
+    P: 6.8087192
+- given:
+    c: 1.0
+    C1: 4.0
+    sig: 2.0
+    t: 1.0
+    w: 1.0
+    h: 1.0
+    x: 1.0
+    r: 2.0
+  does_not_apply: a paraboloid swept volume (pi r^2 z / 2) gives F = 4, not 6

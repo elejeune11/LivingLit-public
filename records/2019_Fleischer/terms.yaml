@@ -1,0 +1,239 @@
+record: 2019_Fleischer
+vocabulary_version: 219
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---- adopted fields
+- adopt_own:
+    field: cell_line
+    id: cell_line:imr90c01
+    label: IMR90C01
+    definition: hiPSC line IMR90C01, reprogrammed from IMR-90 foetal lung fibroblasts (Coriell) with retroviral Oct4 and Sox2 vectors as in Mangeot et al. 2011.
+    scope: Use only for the named clone IMR90C01; an IMR90-derived iPSC line whose clone is not stated is the IMR90-derived iPSC line (clone not stated), the Yu 2007 clones are their own Cellosaurus ids, and every other own line is a different donor or clone.
+    lookup: Searched the pinned Cellosaurus for "IMR90C01" (no hit) and "IMR-90" (only the parent fibroblast line CVCL_0347 and the Yu 2007 IPS(IMR90)-1..4 clones, which are other lines); no accession for this clone.
+- adopt:
+    field: differentiation_factors
+    id: CHEBI:167657
+    label: CHIR-98014
+    lookup: Searched the pinned ChEBI for "CHIR98014"; exact hit CHEBI:167657 CHIR-98014 (the label matches the paper's CHIR98014 after normalisation).
+# ---- synonyms
+- add_synonym:
+    id: supplements:fetal_bovine_serum
+    text: FCS
+    anchor: 2% FCS (Lonza, BioWhittaker, Germany)
+- add_synonym:
+    id: CHEBI:201577
+    text: Pen/Strep
+    anchor: 0.2% Pen/Strep (all from Life Technologies, Germany)
+- add_synonym:
+    id: preparation:rna_extract
+    text: mRNA extraction
+    anchor: mRNA extraction from stored samples (-80°C) was done using Ambion RNAqueous
+- add_synonym:
+    id: CHEBI:46195
+    text: acetaminophen
+    anchor: As negative control acetaminophen
+# ---- new measure terms
+- add_term:
+    field: measure
+    id: measure:cell_layer_impedance
+    label: impedance of cells on electrodes
+    parent: null
+    definition: Electrical impedance of cells or a cell cluster cultured on recording electrodes, read from an impedance spectrum as a stated point (qualifier level), usually relative to the cell-free electrode.
+    scope: A measure of the cells' barrier to current (cell number, coverage, adhesion) tracked over culture; not the impedance of the bare or coated electrode (electrode impedance magnitude), not the beat-to-beat impedance swing of contraction (impedance contraction amplitude) and not a barrier resistance across an epithelium or endothelium (transepithelial electrical resistance).
+    dimension: resistance
+- add_term:
+    field: measure
+    id: measure:apd_drug_response
+    label: drug-induced change in action potential duration
+    parent: measure:action_potential
+    definition: Change in action potential duration on exposure to a stated compound (qualifier compound), with a stated aspect such as the maximal change over a concentration series (qualifier aspect).
+    scope: The drug effect on APD against its control; not the APD itself (action potential duration), not the amplitude, upstroke, downstroke, rise time or repolarisation fraction of the action potential, and not a potency (EC50).
+    dimension: dimensionless
+    qualifiers:
+      compound:
+        dimension: text
+      aspect:
+        dimension: text
+# ---- standing keys for the measures added
+- standing_key:
+    measure: measure:cell_layer_impedance
+    value:
+      must_match: [platform@1, preparation, measure.level, measure.expressed_as, measure.normalised_to, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:apd_drug_response
+    value:
+      must_match: [platform@1, preparation, temperature, measure.compound, measure.aspect, measure.level, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, measure.compound, measure.level]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---- context
+- field: platform
+  stated: cluster
+  terms: [platform:cell_aggregate]
+  qualifiers:
+    mold: 96-well V-bottom plate
+  note: Forced reaggregation of dissociated day-21 2D cells (50,000 per V-bottom well, centrifuged) into spheroid clusters, later kept in U-bottom plates. No synonym added, because "cluster" alone also names 2D net- and sheet-shaped clusters in the vocabulary.
+- field: purity_method
+  stated: flow cytometric analysis of cTnT
+  terms: [purity_method:flow_cytometry]
+  qualifiers:
+    marker: cTnT
+# ---- measures
+- field: measure
+  stated: cTnT-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cTnT
+- field: measure
+  stated: EdU-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: EdU
+- field: measure
+  stated: proliferating cTnT-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: cTnT + EdU (double positive)
+- field: measure
+  stated: Oct3/4-positive cells
+  terms: [measure:marker_positive_cells]
+  qualifiers:
+    marker: Oct3/4
+- field: measure
+  stated: relative impedance
+  terms: [measure:cell_layer_impedance]
+  qualifiers:
+    level: relative impedance maximum
+  note: Printed as (|Z|sample − |Z|blank)/|Z|blank × 100 %, spectrum maximum; Fig. 2A is further normalised to day 35 and Fig. 2B compares 2D and 3D, so expressed_as and normalised_to are left to the values.
+- field: measure
+  stated: cells per cm2
+  terms: [measure:cells_per_culture_area]
+  qualifiers:
+    cell_type: all cells
+  note: CASY count of dissociated 2D cultures per culture area.
+- field: measure
+  stated: cells per cluster
+  terms: [measure:cell_number]
+  qualifiers:
+    cell_type: all cells
+  note: CASY count of cells per singularised cluster (one cluster = one construct).
+- field: measure
+  stated: yield of detectable field potential recordings
+  terms: [measure:recording_success_fraction]
+  qualifiers:
+    signal: field potential
+  note: Share of 2D wells or 3D clusters with detectable electrophysiological activity on MEA/MCA.
+- field: measure
+  stated: SD of contraction rate
+  terms: [measure:between_sample_variability]
+  qualifiers:
+    of_measure: contraction rate
+    statistic: standard deviation
+    replicate_level: wells or clusters within one independent experiment
+- field: measure
+  stated: individual electrode SD of contraction rate
+  terms: [measure:beat_to_beat_variability]
+  qualifiers:
+    of_measure: contraction rate
+    statistic: standard deviation
+  note: SD of the contraction rate within one 15 min recording of one well or cluster.
+- field: measure
+  stated: isoproterenol EC50
+  terms: [measure:ec50]
+  qualifiers:
+    compound: isoproterenol
+    response: contraction rate
+- field: measure
+  stated: E4031 EC50
+  terms: [measure:ec50]
+  qualifiers:
+    compound: E4031
+    response: action potential duration
+  note: The response is the Bazett-corrected field-potential-derived APD.
+- field: measure
+  stated: maximal change of contraction rate
+  terms: [measure:chronotropic_response]
+  qualifiers:
+    agonist: isoproterenol
+    aspect: maximal change
+- field: measure
+  stated: maximal change of APD
+  terms: [measure:apd_drug_response]
+  qualifiers:
+    compound: E4031
+    aspect: maximal change
+- field: measure
+  stated: HERG relative mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: HERG
+    expressed_as: fold
+    normalised_to: hGAPDH and human foetal heart sample
+- field: measure
+  stated: TNNT2 relative mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: TNNT2
+    expressed_as: fold
+    normalised_to: hGAPDH and human foetal heart sample
+- field: measure
+  stated: RYR2 relative mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: RYR2
+    expressed_as: fold
+    normalised_to: hGAPDH and human foetal heart sample
+- field: measure
+  stated: CASQ2 relative mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: CASQ2
+    expressed_as: fold
+    normalised_to: hGAPDH and human foetal heart sample
+- field: measure
+  stated: MLC-2v relative mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: MLC-2v
+    expressed_as: fold
+    normalised_to: hGAPDH and human foetal heart sample
+- field: measure
+  stated: ATP2A2 relative mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: ATP2A2
+    expressed_as: fold
+    normalised_to: hGAPDH and human foetal heart sample
+- field: measure
+  stated: CAV3 relative mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: CAV3
+    expressed_as: fold
+    normalised_to: hGAPDH and human foetal heart sample
+- field: measure
+  stated: MYOM2 relative mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: MYOM2
+    expressed_as: fold
+    normalised_to: hGAPDH and human foetal heart sample
+- field: measure
+  stated: PLN relative mRNA expression
+  terms: [measure:gene_expression]
+  qualifiers:
+    gene: PLN
+    expressed_as: fold
+    normalised_to: hGAPDH and human foetal heart sample
+- field: measure
+  stated: cluster diameter
+  terms: [measure:aggregate_diameter]
+  note: Diameter of the ~450 µm spheroid clusters from bright-field images. No synonym added, since "cluster diameter" also fits a cluster of a few cells (cell cluster diameter).

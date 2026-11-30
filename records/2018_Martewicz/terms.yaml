@@ -1,0 +1,278 @@
+record: 2018_Martewicz
+vocabulary_version: 318
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- measures
+- add_term:
+    field: measure
+    id: measure:oxygen_equilibration_time
+    label: oxygen equilibration time in a device
+    parent: null
+    dimension: time
+    qualifiers:
+      target: {dimension: text}
+    definition: Time the oxygen level of the medium in a culture device takes to reach a new steady value after the gas supplied to it is changed (qualifier target, the new level such as complete anoxia).
+    scope: A settling time of medium oxygen after a change of the supplied gas; not the oxygen level itself (oxygen level in medium), not the time to replace medium by flow (medium exchange time) and not oxygen consumption rate.
+- add_term:
+    field: measure
+    id: measure:histochemical_stain_intensity
+    label: histochemical stain intensity
+    parent: measure:histochemical_staining
+    dimension: dimensionless
+    definition: Graded intensity of a non-antibody histochemical stain (qualifier stain, such as periodic acid–Schiff for glycogen) in a cell culture, compared between conditions.
+    scope: How strongly a dye stain marks the cells, graded or compared between conditions; presence or pattern of the stain alone stays on the parent histochemical staining of a culture.
+- add_synonym:
+    id: measure:cell_death
+    text: cell mortality
+    anchor: did not produce significant cell mortality
+# ---------------------------------------------------------------- context, own fields
+- add_synonym:
+    id: platform:culture_2d
+    text: plastic ware
+    anchor: spread on MRGF-coated plastic ware for 48 hours
+- add_synonym:
+    id: measurement_medium:extracellular_solution
+    text: recording saline solution
+    anchor: the composition of the recording saline solution
+- add_synonym:
+    id: preparation:live_cells
+    text: live cell imaging
+    anchor: either on fixed samples or by live cell imaging
+- add_synonym:
+    id: replating_coating:gelatin
+    text: porcine gelatin
+    anchor: pre-coated with 0.1% porcine gelatin
+- add_term:
+    field: cm_medium
+    id: cm_medium:mem
+    label: MEM
+    parent: null
+    definition: Eagle's minimum essential medium (MEM), a basal medium, named without the alpha modification.
+    scope: MEM named as such; the alpha modification is α-MEM, and DMEM, RPMI 1640 and IMDM are their own terms.
+    synonyms:
+    - text: serum-free MEM
+      anchor: switched for the rest of experimental procedures to serum-free MEM
+    - text: MEM
+      anchor: spread in MEM supplemented with 10% FBS
+- add_term:
+    field: dissociation_reagent
+    id: dissociation_reagent:collagenase_a
+    label: collagenase A
+    parent: dissociation_reagent:collagenase
+    definition: Collagenase sold as grade A, a Clostridium histolyticum collagenase blend used to digest tissue into single cells.
+    scope: Collagenase named as A; collagenase B, D, type I, type II and type IV are its siblings, and collagenase of unstated type stays on the parent term.
+    synonyms:
+    - text: Collagenase A
+      anchor: further digested with repeated rounds of Collagenase A
+- add_term:
+    field: dissociation_reagent
+    id: dissociation_reagent:collagenase_type_4
+    label: collagenase type IV
+    parent: dissociation_reagent:collagenase
+    definition: Collagenase of type IV, an enzyme blend used to digest matrix and dissociate cells.
+    scope: Collagenase named as type IV; collagenase type I, type II, A, B and D are its siblings, and collagenase of unstated type stays on the parent term.
+    synonyms:
+    - text: Collagenase IV
+      anchor: incubation with Collagenase I/Collagenase IV
+- add_term:
+    field: transgene
+    id: transgene:hyper
+    label: HyPer
+    parent: transgene:redox_indicator
+    definition: A genetically encoded hydrogen peroxide sensor, a circularly permuted yellow fluorescent protein inside the regulatory domain of OxyR, whose fluorescence rises as H2O2 oxidises it.
+    scope: The H2O2 sensor HyPer (its targeting, such as cytosolic pHyPer-cyto, is the qualifier compartment); the glutathione redox potential reporter is Grx1-roGFP2.
+    synonyms:
+    - text: HyPer
+      anchor: Live imaging of HyPer fluorescent response
+- set_scope:
+    id: transgene:grx1_rogfp2
+    scope: The glutathione redox potential reporter Grx1-roGFP2; the hydrogen peroxide sensor HyPer is its sibling.
+# ---------------------------------------------------------------- adopted fields
+- adopt:
+    field: cell_line
+    id: CVCL_3285
+    label: HFF-1
+    lookup: 'livinglit lookup cellosaurus HFF-1: exact label match CVCL_3285 (HFF-1, human foreskin fibroblast line from ATCC)'
+- add_synonym:
+    id: CL:0000057
+    text: human fibroblast
+    anchor: the human fibroblast culture (HFF-1)
+- adopt:
+    field: supplements
+    id: CHEBI:28971
+    label: ampicillin
+    lookup: 'livinglit lookup chebi ampicillin: exact label match CHEBI:28971, already adopted for treatment; added here for supplements (1% Streptomycin/Ampicillin in the culture medium)'
+- add_synonym:
+    id: treatment:anoxia
+    text: anoxic stimulus
+    anchor: When challenged with an anoxic stimulus for 1 h
+- add_synonym:
+    id: treatment:glucose_free
+    text: glucose deprivation
+    anchor: subjected only to glucose-deprivation (GD)
+- adopt_own:
+    field: treatment
+    id: treatment:normoxia
+    label: normoxia
+    definition: Exposure to ordinary culture oxygen for the period over which a compared group is deprived of oxygen, the control arm of an anoxia or hypoxia exposure.
+    lookup: 'livinglit lookup chebi normoxia: no ChEBI entry (ChEBI holds molecular entities such as dioxygen, not exposure conditions); own term.'
+    synonyms:
+    - text: normoxia
+      anchor: HFF-1 exposed to 1 hour of normoxia
+- set_scope:
+    id: treatment:normoxia
+    scope: The ordinary-oxygen control arm of an oxygen-deprivation comparison; deprivation itself is simulated ischemia or anoxia exposure, glucose removal is glucose-free, and an untreated control with no deprivation compared is the state none.
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:oxygen_equilibration_time
+    value: {must_match: [platform@1, measure.target], may_vary: [measurement_medium]}
+    direction: {must_match: [contrast, measure.target], may_vary: [measurement_medium]}
+- standing_key:
+    measure: measure:histochemical_stain_intensity
+    value: {must_match: [platform@1, preparation, measure.stain, measure.expressed_as, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.stain], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- field: platform
+  stated: microfluidic device
+  terms: [platform:chip_chamber_culture]
+  note: cells grow as a layer on the glass floor of the device's culture microchannel; no synonym, since "microfluidic device" also names 3D chips. The same text in F1BC (device validation, no cells) gets the same term because identical text is mapped once.
+- field: platform
+  stated: well
+  terms: [platform:culture_2d]
+  note: '"hiPS-CMs differentiated in well"; a bare "well" is too generic for a synonym'
+- field: measurement_medium
+  stated: 30% ethanol in PBS
+  terms: [measurement_medium:pbs]
+  qualifiers: {additive: 30% ethanol}
+  note: the solvent of the Ru(ddp) oxygen dye during device calibration, not a cell bath
+- field: cm_medium
+  stated: basal medium
+  terms: [cm_medium:serum_free_not_named]
+  qualifiers: {called: supplement-free basal medium}
+  note: the B27-free protocol's medium; the paper names no base medium (it cites c52)
+# ---------------------------------------------------------------- treatment
+- field: treatment
+  stated: oxygen deprivation
+  terms: [treatment:anoxia]
+  note: oxygen deprivation here is 95% N2 / 5% CO2 flow, i.e. anoxia; no synonym, since "oxygen deprivation" elsewhere may be hypoxia
+- field: treatment
+  stated: oxygen deprivation + glucose deprivation
+  terms: [treatment:anoxia, treatment:glucose_free]
+  note: OGD mapped as the set of its two parts so that GD-vs-OGD and OD-vs-OGD contrasts are each one term
+- field: treatment
+  stated: glucose withdrawal
+  terms: [treatment:glucose_free]
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: pO2 equilibration time
+  terms: [measure:oxygen_equilibration_time]
+- field: measure
+  stated: time to anoxic steady state
+  terms: [measure:oxygen_equilibration_time]
+  qualifiers: {target: 0% pO2 (complete anoxia)}
+- field: measure
+  stated: microchannel geometry during gas perfusion
+  terms: [measure:device_membrane_deflection]
+  note: whether the thin PDMS membrane over the channel deforms under gas flow, judged by eye from a movie
+- field: measure
+  stated: contractile activity
+  terms: [measure:beating_presence]
+  note: whether cells keep contracting, judged from movies; no synonym, since "contractile activity" elsewhere can be an amplitude
+- field: measure
+  stated: contractile activity after recovery
+  terms: [measure:beating_presence]
+  split: [{words: after recovery, field: time_point}]
+- field: measure
+  stated: cTnT immunofluorescence
+  terms: [measure:protein_staining]
+  qualifiers: {protein: cTnT}
+- field: measure
+  stated: cell adhesion pattern
+  terms: [measure:qualitative_cell_adhesion]
+  note: whether HFF-1 attach to photopatterned vs unpatterned glass, judged from images
+- field: measure
+  stated: HIF1α nuclear accumulation
+  terms: [measure:protein_subcellular_localisation]
+  qualifiers: {protein: HIF1α, compartment: nucleus}
+- field: measure
+  stated: HyPer fluorescence
+  terms: [measure:reactive_oxygen_species_level]
+  qualifiers: {probe: HyPer, compartment: cytosol}
+  note: compartment from the construct name pHyPer-cyto
+- field: measure
+  stated: '% viable cells'
+  terms: [measure:cell_viability]
+- field: measure
+  stated: cell mortality after reperfusion
+  terms: [measure:cell_death]
+  split: [{words: after reperfusion, field: time_point}]
+- field: measure
+  stated: diethidium bromide incorporation
+  terms: [measure:cell_death]
+  note: dead-cell stain seen or not in time-lapse imaging
+- field: measure
+  stated: dead cardiomyocytes (diethidium bromide)
+  terms: [measure:cell_death]
+  qualifiers: {population: cardiomyocytes}
+- field: measure
+  stated: pluripotency marker expression
+  terms: [measure:pluripotency_marker_staining]
+  qualifiers: {markers: 'SSEA-4, NANOG, Oct4'}
+- field: measure
+  stated: cardiac marker expression
+  terms: [measure:cardiac_marker_panel_staining]
+  qualifiers: {markers: 'cTnT, α-actinin, GATA4, Cx43'}
+- field: measure
+  stated: membrane depolarization during action potential
+  terms: [measure:action_potential]
+- field: measure
+  stated: calcium transients
+  terms: [measure:calcium_transient_presence]
+  note: calcium transients shown as present; no synonym, since "calcium transients" elsewhere names amplitude or traces
+- field: measure
+  stated: PAS staining (glycogen)
+  terms: [measure:histochemical_staining]
+  qualifiers: {stain: periodic acid–Schiff (glycogen)}
+- field: measure
+  stated: PAS staining intensity (glycogen)
+  terms: [measure:histochemical_stain_intensity]
+  qualifiers: {stain: periodic acid–Schiff (glycogen)}
+- field: measure
+  stated: HK-1 transcript
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HK-1, expressed_as: fold, normalised_to: 'GAPDH, relative to RPMI + B27'}
+- field: measure
+  stated: HK-2 transcript
+  terms: [measure:gene_expression]
+  qualifiers: {gene: HK-2, expressed_as: fold, normalised_to: 'GAPDH, relative to RPMI + B27'}
+- field: measure
+  stated: ACCβ transcript
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACCβ, expressed_as: fold, normalised_to: 'GAPDH, relative to RPMI + B27'}
+- field: measure
+  stated: MCD transcript
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MCD, expressed_as: fold, normalised_to: 'GAPDH, relative to RPMI + B27'}
+- field: measure
+  stated: ACADVL transcript
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACADVL, expressed_as: fold, normalised_to: 'GAPDH, relative to RPMI + B27'}
+- field: measure
+  stated: CPT1b transcript
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CPT1b, expressed_as: fold, normalised_to: 'GAPDH, relative to RPMI + B27'}
+- field: measure
+  stated: ACCβ protein
+  terms: [measure:protein_level]
+  qualifiers: {protein: ACCβ}
+- field: measure
+  stated: ACCβ phospho-Ser79 protein
+  terms: [measure:protein_level]
+  qualifiers: {protein: ACCβ, epitope: phospho-Ser79}
+- field: measure
+  stated: HK-2 protein
+  terms: [measure:protein_level]
+  qualifiers: {protein: HK-2}

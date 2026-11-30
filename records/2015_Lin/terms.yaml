@@ -1,0 +1,373 @@
+record: 2015_Lin
+vocabulary_version: 204
+agent: {model: llm, instructions: terms_v4}
+edits:
+# ---------------------------------------------------------------- cell lines (Cellosaurus)
+- adopt:
+    field: cell_line
+    id: CVCL_C990
+    label: DMD-iPS1 [Human iPSC Boston]
+    lookup: "cellosaurus 'DMD-iPS1': CVCL_C990 (PubMed 18691744, Park et al. 2008, 6Y male, the paper's cited source); CVCL_RV20 and CVCL_C991 are other labs' lines of the same name"
+    synonyms:
+    - {text: DMD-iPS1, anchor: evidence.S1b_deletion_DMD.anchor}
+- adopt:
+    field: cell_line
+    id: CVCL_C6VH
+    label: S3-iPS4
+    lookup: "cellosaurus 'S3 iPS4': exact hit CVCL_C6VH"
+    synonyms:
+    - {text: S3 iPS4, anchor: "Y1 iPSCs and S3 iPS4 cells"}
+- adopt_own:
+    field: cell_line
+    id: cell_line:dmd15
+    label: DMD15
+    definition: A human iPSC line from a 13-year-old male Duchenne muscular dystrophy patient (Dick et al., 2013).
+    scope: This one patient line; other patient and control lines, own or from Cellosaurus (such as DMD-iPS1), are their own terms.
+    lookup: "cellosaurus 'DMD15', 'DMD 15', 'DMD-15' and a text search of the pinned release: only ML-DmD15 (unrelated); no entry"
+- adopt_own:
+    field: cell_line
+    id: cell_line:y1_ipsc
+    label: Y1 iPSC line
+    definition: A healthy control human iPSC line generated from HDF-α dermal fibroblasts (Lin et al., 2012).
+    scope: This one control line of the Lei Yang lab; other control lines (such as S3-iPS4) are their own terms.
+    lookup: "cellosaurus 'Y1' and 'Y1 iPSC': only CHO-K1 Y1, HT-29 Y1 clones and other unrelated lines; no entry"
+- adopt_own:
+    field: cell_line
+    id: cell_line:bmd1_fibroblasts
+    label: BMD1 fibroblasts
+    definition: Human fibroblasts named BMD1, transduced with reprogramming retroviruses as a positive control for transgene RT-PCR.
+    scope: Somatic fibroblasts, not an iPSC line; the iPSC line CCMi002-A, whose Cellosaurus synonym is BMD1, is a different material.
+    lookup: "cellosaurus 'BMD1': only CCMi002-A (CVCL_RV17), an iPSC line whose synonym is BMD1; the paper's BMD1 are fibroblasts with no stated source, so not adopted"
+# ---------------------------------------------------------------- disease, treatment, cell types, factors
+- adopt:
+    field: disease_model
+    id: MONDO:0010679
+    label: Duchenne muscular dystrophy
+    lookup: "mondo 'Duchenne muscular dystrophy': exact hit MONDO:0010679"
+- adopt_own:
+    field: treatment
+    id: treatment:poloxamer_188
+    label: Poloxamer 188
+    definition: The poloxamer (Pluronic F-68 type) block copolymer P188, used as a membrane sealant.
+    scope: Poloxamer 188 given as an exposure a comparison varies; other poloxamers and pluronics keep their ChEBI ids, and a vehicle or untreated arm is not this term.
+    lookup: "chebi 'poloxamer 188', 'P188', 'poloxamer', 'pluronic', 'F-68': only Poloxamer (CHEBI:32026, the class), pluronic, Pluronic F-127, pluronic P-123 and vepoloxamer; no entry for poloxamer 188"
+    xref: [CHEBI:32026]
+    synonyms:
+    - {text: P188, anchor: "the membrane sealant Poloxamer P188"}
+- add_synonym:
+    id: CL:0002248
+    field: cell_types
+    text: undifferentiated iPSCs
+    anchor: evidence.S2c_Dp71.anchor
+- add_synonym:
+    id: differentiation_factors:vegf
+    text: VEGFA
+    anchor: "endothelial growth factor A (VEGFA)"
+# ---------------------------------------------------------------- own context fields
+- add_term:
+    field: genotype
+    id: genotype:dmd_variant
+    label: DMD variant
+    parent: genotype:gene_variant
+    definition: Cells carrying a variant (such as an exon deletion) in DMD, the dystrophin gene.
+    scope: A variant in DMD (the exon range, frame and zygosity are qualifiers); not variants in other genes (PKP2, DSP, MYBPC3, MYH7, TTN and others), which take their own gene's term.
+- add_term:
+    field: transgene
+    id: transgene:retroviral_reprogramming_vector
+    label: retroviral reprogramming vectors
+    parent: transgene:reprogramming_vector
+    definition: Integrating retroviruses, one per reprogramming factor (OCT4, SOX2, KLF4, c-MYC), used to reprogram somatic cells.
+    scope: Separate single-factor retroviruses; the polycistronic lentiviral STEMCCA cassette, non-integrating Sendai viruses and reprogramming mRNA are their own terms.
+- add_term:
+    field: preparation
+    id: preparation:mitochondrial_fraction
+    label: mitochondrial fraction
+    parent: preparation:lysate
+    definition: Mitochondria separated from a cell or tissue homogenate by fractionation, for a molecular measurement.
+    scope: The mitochondrial compartment of a fractionated sample; not the cytoplasmic or nuclear fractions, not a nuclear protein extract and not a whole-cell lysate (the parent).
+- add_term:
+    field: preparation
+    id: preparation:mitochondria_free_cytosolic_fraction
+    label: mitochondria-free cytosolic fraction
+    parent: preparation:cytoplasmic_fraction
+    definition: The cytosol of a fractionated sample after the mitochondria have been removed.
+    scope: Cytosol stated to be free of mitochondria; a cytoplasmic fraction separated only from nuclei stays on the parent.
+- add_synonym:
+    id: preparation:lysate
+    text: total proteins
+    anchor: "total proteins were extracted with Laemmli Sample Buffer"
+# ---------------------------------------------------------------- measures
+- add_qualifier: {id: measure:protein_level, name: epitope, dimension: text}
+- add_term:
+    field: measure
+    id: measure:genomic_variant_detection
+    label: detection of a genomic variant
+    dimension: categorical
+    definition: Whether a stated gene (qualifier gene) carries a variant in a screened region (qualifier region), read by PCR or sequencing of genomic DNA.
+    scope: Genotyping of a line at a named gene; not the chromosome complement (karyotype), not mRNA of the gene (gene expression or RT-PCR band presence), and not the genotype written as a context.
+    qualifiers:
+      gene: {dimension: text}
+      region: {dimension: text}
+- add_term:
+    field: measure
+    id: measure:apoptotic_cell_fraction
+    label: apoptotic cell fraction
+    parent: measure:cell_death
+    dimension: dimensionless
+    definition: Share of cells scored apoptotic by an assay of apoptotic DNA fragmentation (such as propidium iodide staining with flow cytometry).
+    scope: Apoptosis read from DNA fragmentation in a cell population; not all dead cells (the parent), not a dead-to-live ratio, not dead cells per area, and not a marker stain such as cleaved caspase-3 (marker-positive cells).
+- add_term:
+    field: measure
+    id: measure:depolarised_mitochondria_cell_fraction
+    label: fraction of cells with depolarised mitochondria
+    parent: measure:mitochondrial_membrane_potential
+    dimension: dimensionless
+    definition: Share of cells whose mitochondria have lost membrane potential, gated by a potential-dependent dye such as JC-1 (green monomer, no red aggregates).
+    scope: A share of cells gated as depolarised; the dye's signal intensity or red/green ratio stays on the parent.
+- add_term:
+    field: measure
+    id: measure:protein_subcellular_localisation
+    label: protein subcellular localisation
+    parent: measure:protein_staining
+    dimension: categorical
+    definition: Which cell compartment (qualifier compartment) a stated protein (qualifier protein) is seen in by staining, often against an organelle dye.
+    scope: The compartment one protein sits in (mitochondria, cytosol, nucleus); not the staining pattern without a compartment (protein staining), not overlap of two immunostained proteins (co-localisation), not a pluripotency, germ-layer or cardiac marker panel.
+    qualifiers:
+      compartment: {dimension: text}
+- standing_key:
+    measure: measure:genomic_variant_detection
+    value: {must_match: [cell_line, measure.gene, measure.region], may_vary: []}
+    direction: {must_match: [contrast, measure.gene], may_vary: [cell_line]}
+- standing_key:
+    measure: measure:apoptotic_cell_fraction
+    value: {must_match: [platform@1, preparation, method, measure.expressed_as, measure.normalised_to, measure.level, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.level], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:depolarised_mitochondria_cell_fraction
+    value: {must_match: [platform@1, preparation, measure.expressed_as, measure.normalised_to, measure.level, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.level], may_vary: [cell_line, day_of_measurement]}
+- standing_key:
+    measure: measure:protein_subcellular_localisation
+    value: {must_match: [platform@1, preparation, measure.protein, measure.compartment, treatment, genotype, disease_model], may_vary: [cell_line]}
+    direction: {must_match: [contrast, measure.protein], may_vary: [cell_line, day_of_measurement]}
+mappings:
+# ---------------------------------------------------------------- context
+- {field: cell_line, stated: Y1, terms: [cell_line:y1_ipsc]}
+- field: cell_line
+  stated: BMD1
+  terms: [cell_line:bmd1_fibroblasts]
+  note: Supplementary Fig. S1a calls these 'BMD1 fibroblasts', the transduced positive control; they are not an iPSC line.
+- field: transgene
+  stated: retrovirus carrying each reprogramming factor
+  terms: [transgene:retroviral_reprogramming_vector]
+- field: hipsc_medium
+  stated: human ESC medium
+  terms: [hipsc_medium:ksr_medium]
+  note: "Methods: 'human ESC medium containing DMEM/F12 (Invitrogen), 20% (vol/vol) KSR'. No synonym added: other papers' 'human ESC medium' may be another formulation."
+- field: genotype
+  stated: DMD exons 45-52 deletion
+  terms: [genotype:dmd_variant]
+  qualifiers: {variant: exons 45-52 deletion, consequence: out-of-frame}
+- field: dissociation_reagent
+  stated: Collagenase B + Trypsin
+  terms: [dissociation_reagent:collagenase, dissociation_reagent:trypsin]
+  qualifiers: {type: B}
+  note: "'type: B' belongs to the collagenase (1 mg/ml Collagenase B, then 0.25% trypsin)."
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: retroviral transgene expression
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: "retroviral OCT4, SOX2, KLF4 and c-MYC transgenes"}
+- field: measure
+  stated: DMD exon deletion
+  terms: [measure:genomic_variant_detection]
+  qualifiers: {gene: DMD, region: exons 44-53}
+- {field: measure, stated: iPSC colony morphology, terms: [measure:colony_morphology]}
+- field: measure
+  stated: OCT4 immunostaining
+  terms: [measure:pluripotency_marker_staining]
+  qualifiers: {markers: OCT4}
+- field: measure
+  stated: alkaline phosphatase live staining
+  terms: [measure:pluripotency_marker_staining]
+  qualifiers: {markers: alkaline phosphatase}
+  note: The paper calls alkaline phosphatase a pluripotency surface marker stained live.
+- field: measure
+  stated: Dp71 DMD isoform expression
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: DMD, isoform: Dp71}
+- field: measure
+  stated: Dp427m DMD isoform expression
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: DMD, isoform: Dp427m}
+- field: measure
+  stated: Dp140 DMD isoform expression
+  terms: [measure:rt_pcr_band_presence]
+  qualifiers: {gene: DMD, isoform: Dp140}
+- field: measure
+  stated: CTNT+ cell fraction
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: CTNT, expressed_as: absolute}
+- field: measure
+  stated: spontaneous contraction
+  terms: [measure:beating_presence]
+  qualifiers: {mode: spontaneous}
+- field: measure
+  stated: dystrophin immunostaining
+  terms: [measure:protein_staining]
+  qualifiers: {protein: dystrophin}
+- field: measure
+  stated: cell debris on EB surfaces
+  terms: [measure:tissue_morphology]
+  qualifiers: {feature: cell debris on the surface}
+- field: measure
+  stated: relative C-CASP3+ CMs ratio
+  terms: [measure:marker_positive_cells]
+  qualifiers: {marker: cleaved caspase-3, population: CTNT+ cardiomyocytes, expressed_as: normalised}
+  note: The axis is relative; the paper does not state what it is normalised to.
+- field: measure
+  stated: relative apoptosis ratio (PI staining)
+  terms: [measure:apoptotic_cell_fraction]
+  qualifiers: {expressed_as: normalised}
+  note: PI staining with FACS of DNA fragmentation; the reference of 'relative' is not stated.
+- field: measure
+  stated: CASP3 expression (log2 FPKM)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASP3, scale: log2 FPKM, expressed_as: absolute}
+- field: measure
+  stated: DIABLO expression (log2 FPKM)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: DIABLO, scale: log2 FPKM, expressed_as: absolute}
+- field: measure
+  stated: XIAP expression (log2 FPKM)
+  terms: [measure:gene_expression]
+  qualifiers: {gene: XIAP, scale: log2 FPKM, expressed_as: absolute}
+- field: measure
+  stated: gene expression (log2 FPKM) of representative genes
+  flag: {kind: several measures, note: "A heat map of many genes (apoptosis, contractility, heart disease) in one value; each gene is its own measure (gene qualifier). Write one item per named gene, or keep only the genes the text names."}
+- field: measure
+  stated: CASP3 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASP3, expressed_as: fold, normalised_to: "CYPG; control S3 iPSC-CMs set as 1"}
+- field: measure
+  stated: CASP8 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: CASP8, expressed_as: fold, normalised_to: "CYPG; control S3 iPSC-CMs set as 1"}
+- field: measure
+  stated: DIABLO relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: DIABLO, expressed_as: fold, normalised_to: "CYPG; control S3 iPSC-CMs set as 1"}
+- field: measure
+  stated: MYL2 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL2, expressed_as: fold, normalised_to: "CYPG; control S3 iPSC-CMs set as 1"}
+- field: measure
+  stated: MYL3 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: MYL3, expressed_as: fold, normalised_to: "CYPG; control S3 iPSC-CMs set as 1"}
+- field: measure
+  stated: TPM1 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: TPM1, expressed_as: fold, normalised_to: "CYPG; control S3 iPSC-CMs set as 1"}
+- field: measure
+  stated: ACTN1 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: ACTN1, expressed_as: fold, normalised_to: "CYPG; control S3 iPSC-CMs set as 1"}
+- field: measure
+  stated: COL3A1 relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: COL3A1, expressed_as: fold, normalised_to: "CYPG; control S3 iPSC-CMs set as 1"}
+- field: measure
+  stated: NPPA relative expression
+  terms: [measure:gene_expression]
+  qualifiers: {gene: NPPA, expressed_as: fold, normalised_to: "CYPG; control S3 iPSC-CMs set as 1"}
+- field: measure
+  stated: bio-function enrichment (-log p-value)
+  terms: [measure:enrichment_p_value]
+  qualifiers: {annotation: IPA bio-functions}
+  note: Up- and downregulated gene sets are separate items under one wording, so gene_set is left to the items.
+- {field: measure, stated: mitochondrial morphology (TEM), terms: [measure:mitochondrial_morphology]}
+- field: measure
+  stated: relative fold change of JC-1 green cells
+  terms: [measure:depolarised_mitochondria_cell_fraction]
+  qualifiers: {expressed_as: fold}
+  note: "Legend: 'the relative change of the ratio of cells showing JC-1 green'; the reference group is not stated."
+- field: measure
+  stated: cells negative for red JC-1 (Q1-LL)
+  terms: [measure:depolarised_mitochondria_cell_fraction]
+  qualifiers: {expressed_as: absolute}
+  note: Percent of cells in the Q1-LL gate of a representative JC-1 FACS plot.
+- field: measure
+  stated: dystrophin band size (NT and Rod antibodies)
+  terms: [measure:protein_band_apparent_mass]
+  qualifiers: {protein: dystrophin}
+  note: Read with the NT and Rod antibodies together; the finding is truncated bands.
+- field: measure
+  stated: dystrophin band (CT antibody)
+  terms: [measure:protein_band_presence]
+  qualifiers: {protein: dystrophin, epitope: C-terminus (CT antibody)}
+- {field: measure, stated: DIABLO protein, terms: [measure:protein_level], qualifiers: {protein: DIABLO}}
+- {field: measure, stated: cytochrome c protein, terms: [measure:protein_level], qualifiers: {protein: cytochrome c}}
+- field: measure
+  stated: relative expression of DMD-NT
+  terms: [measure:protein_level]
+  qualifiers: {protein: dystrophin, epitope: N-terminus (NT antibody), expressed_as: fold, normalised_to: "GAPDH; control set as 1"}
+- field: measure
+  stated: relative expression of DMD-ROD
+  terms: [measure:protein_level]
+  qualifiers: {protein: dystrophin, epitope: rod domain (Rod antibody), expressed_as: fold, normalised_to: "GAPDH; control set as 1"}
+- field: measure
+  stated: relative expression of DMD-CT
+  terms: [measure:protein_level]
+  qualifiers: {protein: dystrophin, epitope: C-terminus (CT antibody), expressed_as: fold, normalised_to: "GAPDH; control set as 1"}
+- field: measure
+  stated: relative expression of UC-Caspase3
+  terms: [measure:protein_level]
+  qualifiers: {protein: uncleaved caspase-3, expressed_as: fold, normalised_to: "GAPDH; control set as 1"}
+- field: measure
+  stated: relative expression of cleaved Caspase3
+  terms: [measure:protein_level]
+  qualifiers: {protein: cleaved caspase-3, expressed_as: fold}
+  note: Used in Supplementary Fig. S4 (control set as 1) and Fig. 6B (untreated reference); normalised_to is left to the values.
+- field: measure
+  stated: relative expression of Caspase8
+  terms: [measure:protein_level]
+  qualifiers: {protein: caspase-8, expressed_as: fold, normalised_to: "GAPDH; control set as 1"}
+- field: measure
+  stated: relative expression of Caspase9
+  terms: [measure:protein_level]
+  qualifiers: {protein: caspase-9, expressed_as: fold, normalised_to: "GAPDH; control set as 1"}
+- field: measure
+  stated: relative expression of XIAP
+  terms: [measure:protein_level]
+  qualifiers: {protein: XIAP, expressed_as: fold}
+  note: Used in Supplementary Fig. S4 (control set as 1) and S6 (untreated set as 1); normalised_to is left to the values.
+- field: measure
+  stated: relative expression of whole Diablo
+  terms: [measure:protein_level]
+  qualifiers: {protein: DIABLO, expressed_as: fold, normalised_to: "GAPDH; control set as 1"}
+- field: measure
+  stated: relative expression of whole Cytochrome C
+  terms: [measure:protein_level]
+  qualifiers: {protein: cytochrome c, expressed_as: fold, normalised_to: "GAPDH; control set as 1"}
+- field: measure
+  stated: relative expression of Diablo
+  terms: [measure:protein_level]
+  qualifiers: {protein: DIABLO, expressed_as: fold, normalised_to: "GAPDH; untreated DMD-iPS1 CMs set as 1"}
+- field: measure
+  stated: DIABLO localisation
+  terms: [measure:protein_subcellular_localisation]
+  qualifiers: {protein: DIABLO, compartment: mitochondria or cytosol}
+- field: measure
+  stated: L-type Ca2+ current density
+  terms: [measure:current_voltage_relation]
+  qualifiers: {current: L-type Ca2+ current}
+  note: Fig. 5A is an I-V curve from -130 to 50 mV.
+- field: measure
+  stated: resting cytosolic Ca2+ (fluorescence intensity)
+  terms: [measure:resting_calcium_signal]
+  qualifiers: {indicator: Rhod-2 AM}
+- field: measure
+  stated: relative resting Ca2+ (fluorescence intensity)
+  terms: [measure:resting_calcium_signal]
+  qualifiers: {indicator: Rhod-2 AM, expressed_as: normalised}

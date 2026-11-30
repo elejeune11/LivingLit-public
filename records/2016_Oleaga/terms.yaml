@@ -1,0 +1,243 @@
+record: 2016_Oleaga
+vocabulary_version: 292
+agent:
+  model: llm
+  instructions: terms_v4
+edits:
+# ---------------------------------------------------------------- synonyms of existing terms
+- add_synonym:
+    id: CL:0000746
+    text: iPSC derived human cardiomyocytes
+    anchor: (a) HepG2/C3A, (b) iPSC derived human cardiomyocytes, (c) skeletal muscle cells and (d) neurons
+- add_synonym:
+    id: preparation:collected_medium
+    text: exchanged medium
+    anchor: Samples were collected from the exchanged medium (1.2 mL) and stored at − 20 °C until analysis
+- add_synonym:
+    id: pacing:field_stimulation
+    text: broad-field electrical stimulation
+    anchor: controlled cardiomyocyte contractility in response to broad-field electrical stimulation pulses at 2 Hz
+- add_synonym:
+    id: measure:contraction_frequency
+    text: cardiac beat frequency
+    anchor: increase in cardiac beat frequency
+# ---------------------------------------------------------------- adopted ids
+- adopt:
+    field: cell_types
+    id: CL:0000188
+    label: cell of skeletal muscle
+    lookup: "livinglit lookup cl 'skeletal muscle cell': exact synonym of CL:0000188 'cell of skeletal muscle'"
+    synonyms:
+    - text: skeletal muscle cells
+      anchor: (a) HepG2/C3A, (b) iPSC derived human cardiomyocytes, (c) skeletal muscle cells and (d) neurons
+- adopt:
+    field: treatment
+    id: CHEBI:39548
+    label: atorvastatin
+    lookup: "livinglit lookup chebi 'atorvastatin': exact label CHEBI:39548 (the parent compound, not the calcium salt or the anion)"
+- adopt:
+    field: treatment
+    id: CHEBI:76987
+    label: metacetamol
+    lookup: "livinglit lookup chebi 'N-acetyl-m-aminophenol', 'N-(3-hydroxyphenyl)acetamide', 'acetamidophenol' found nothing exact; 'metacetamol' (3-acetamidophenol, the meta isomer of paracetamol) is CHEBI:76987"
+    synonyms:
+    - text: N-Acetyl-m-aminophenol
+      anchor: and the control compound, N-Acetyl-m-aminophenol (AMAP) 5 mM
+# ---------------------------------------------------------------- own terms
+- add_term:
+    field: mechanical_load
+    id: mechanical_load:gravity_driven_flow
+    label: gravity-driven rocking flow
+    parent: mechanical_load:fluid_shear_stress
+    definition: Medium driven back and forth over cell layers by gravity as a rocker platform tilts the device, with no pump.
+    scope: Flow driven by tilting the device (tilt angle and oscillation period set it; maximum shear stress is a qualifier); not flow pumped in cycles (pulsatile medium flow), and steady flow stated only as a shear stress stays on the parent.
+    synonyms:
+    - text: gravity driven flow
+      anchor: development and characterization of a low-cost gravity driven flow system
+    qualifiers:
+      maximum_shear_stress: {dimension: stress}
+- add_term:
+    field: substrate
+    id: substrate:silicon_dioxide
+    label: silicon dioxide surface
+    definition: A culture surface the source names only as silicon dioxide (SiO2), with its form (thermal oxide on silicon, glass, fused silica) not stated.
+    scope: Use only when the source says SiO2 or silicon dioxide without naming the form; glass and fused silica are glass terms, and a microfabricated silicon device surface is silicon-on-insulator.
+    synonyms:
+    - text: SiO2 surfaces
+      anchor: on control SiO2 surfaces (500 cells/mm2), or cantilevers (2,500 cells/mm2)
+- add_term:
+    field: replating_coating
+    id: replating_coating:deta
+    label: DETA silane monolayer
+    definition: A self-assembled monolayer of N-1(3-(trimethoxysilyl) propyl) diethylenetriamine (DETA) covalently bound to a glass or oxide surface to make it cell-adhesive.
+    scope: A covalently bound synthetic silane coating; not an adsorbed protein (collagen, fibronectin, laminin, vitronectin, gelatin, Matrigel, Geltrex), not a poly-amino-acid (poly-L-lysine) and not a peptide coating.
+    synonyms:
+    - text: DETA
+      anchor: propyl) diethylenetriamine (DETA) modified
+- add_term:
+    field: measure
+    id: measure:urea_production
+    label: urea production
+    definition: Urea released into the culture medium by liver cells over a culture interval, read as its concentration in the collected medium.
+    scope: Urea in the medium as a readout of liver function; not lactate production, not a signed net exchange of a named metabolite (net release or uptake of a metabolite) and not a secreted protein such as albumin (secreted protein level).
+    dimension: concentration
+    synonyms:
+    - text: urea production
+      anchor: In liver monocultures, longer incubations (96 hours) with valproic acid (2 mM) induced urea production
+- add_term:
+    field: measure
+    id: measure:action_potential_firing_ability
+    label: action potential firing ability
+    parent: measure:action_potential
+    definition: Whether patch-clamped cells fire action potentials in a stated mode (qualifier mode, such as stimulated, repetitive or spontaneous).
+    scope: Whether action potentials are fired at all, or repeatedly; not the rate of spontaneous action potentials (action potential frequency), and not the waveform's amplitude, peak, duration, rise time or upstroke velocity.
+    dimension: dimensionless
+    qualifiers:
+      mode: {dimension: text}
+      cell_type: {dimension: text}
+# ---------------------------------------------------------------- qualifiers on existing terms
+- add_qualifier:
+    id: measure:beating_presence
+    name: cell_type
+    dimension: text
+- add_qualifier:
+    id: platform:pumpless_recirculating_chip
+    name: organs
+    dimension: dimensionless
+# ---------------------------------------------------------------- standing keys
+- standing_key:
+    measure: measure:urea_production
+    value:
+      must_match: [platform@1, preparation, measure.expressed_as, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast]
+      may_vary: [cell_line, day_of_measurement]
+- standing_key:
+    measure: measure:action_potential_firing_ability
+    value:
+      must_match: [platform@1, preparation, pacing, measure.mode, measure.cell_type, treatment, genotype, disease_model]
+      may_vary: [cell_line]
+    direction:
+      must_match: [contrast, pacing, measure.mode]
+      may_vary: [cell_line, day_of_measurement]
+mappings:
+# ---------------------------------------------------------------- context
+- field: cm_medium
+  stated: co-culture defined serum-free medium
+  terms: [cm_medium:neurobasal]
+  note: the paper defines the serum-free co-culture medium as 1X Neurobasal Medium with B27, AB/AM and Glutamax (Methods, Experimental procedure); the additions are in supplements
+- field: platform
+  stated: 4-organ system under continuous flow
+  terms: [platform:pumpless_recirculating_chip]
+  qualifiers: {organs: '4'}
+  split:
+  - words: under continuous flow
+    field: mechanical_load
+  note: pumpless platform on a rocker with liver, cardiac, skeletal muscle and neuronal cell layers on separate surfaces sharing one recirculated medium
+- field: platform
+  stated: liver mono-culture
+  terms: [platform:culture_2d]
+  split:
+  - words: liver
+    field: cell_types
+  note: for mono-culture the surfaces stayed in a 12-well plate with 1 mL of medium (Methods, Experimental procedure)
+- field: substrate
+  stated: cantilevers
+  terms: [substrate:silicon_on_insulator]
+  note: microscale silicon cantilevers fabricated from a silicon-on-insulator wafer (Methods, Microfabrication); 'cantilevers' alone is not added as a synonym because cantilevers of other materials exist
+- field: substrate
+  stated: cMEA surfaces
+  flag:
+    kind: not a context
+    note: names a device (a cardiac microelectrode array) rather than the material cells sit on, and the paper plates cardiomyocytes only on SiO2 surfaces and cantilevers (the reader's suspected error); the reader should re-read the substrate of the beat-frequency item and put any MEA in platform
+- field: measurement_medium
+  stated: co-culture medium with 50 mM HEPES
+  terms: [measurement_medium:culture_medium]
+  qualifiers: {medium: co-culture medium, additive: 50 mM HEPES}
+# ---------------------------------------------------------------- measures
+- field: measure
+  stated: albumin production
+  terms: [measure:secreted_protein_level]
+  qualifiers: {protein: albumin}
+- field: measure
+  stated: spontaneous contractile activity
+  terms: [measure:beating_presence]
+  qualifiers: {cell_type: cardiomyocytes}
+  note: presence of contraction shown as cantilever deflection traces; no force value is reported
+- field: measure
+  stated: contractile activity under broad field electrical stimulation
+  terms: [measure:beating_presence]
+  qualifiers: {cell_type: cardiomyocytes}
+  split:
+  - words: under broad field electrical stimulation
+    field: pacing
+- field: measure
+  stated: skeletal muscle contractile activity
+  terms: [measure:beating_presence]
+  qualifiers: {cell_type: skeletal muscle}
+  note: myotube contraction scored contracting or not; drug items print the share of cultures that stopped
+- field: measure
+  stated: action potential firing
+  terms: [measure:action_potential_firing_ability]
+  qualifiers: {mode: stimulated, cell_type: neurons}
+- field: measure
+  stated: repetitive firing ability
+  terms: [measure:action_potential_firing_ability]
+  qualifiers: {mode: repetitive, cell_type: neurons}
+- field: measure
+  stated: spontaneous firing ability
+  terms: [measure:action_potential_firing_ability]
+  qualifiers: {mode: spontaneous, cell_type: neurons}
+- field: measure
+  stated: inward sodium and outward potassium currents
+  flag:
+    kind: several measures
+    note: two ionic currents (inward sodium and outward rectifying potassium) in one value; the reader should write one item per current
+- field: measure
+  stated: peak inward sodium current
+  terms: [measure:peak_current_amplitude]
+  qualifiers: {current: inward sodium}
+- field: measure
+  stated: peak outward potassium current
+  terms: [measure:peak_current_amplitude]
+  qualifiers: {current: outward potassium}
+- field: measure
+  stated: cell number
+  terms: [measure:cell_loss]
+  note: the item is a decrease in cell number over 2 weeks of co-culture, printed as a percentage; the cell type is not stated
+- field: measure
+  stated: neuronal cell number
+  terms: [measure:cell_number]
+  qualifiers: {cell_type: neurons}
+  note: neuronal cell count from phase images, printed as % loss against the untreated control
+- field: measure
+  stated: expression of cell type specific markers
+  terms: [measure:lineage_marker_panel_staining]
+  qualifiers: {lineage: each of the four cell types}
+- field: measure
+  stated: hepatocyte viability
+  terms: [measure:metabolic_viability]
+  qualifiers: {cell_type: hepatocytes, assay: MTT}
+- field: measure
+  stated: cardiomyocyte viability
+  terms: [measure:metabolic_viability]
+  qualifiers: {cell_type: cardiomyocytes, assay: MTT}
+- field: measure
+  stated: skeletal muscle viability
+  terms: [measure:metabolic_viability]
+  qualifiers: {cell_type: skeletal muscle, assay: MTT}
+- field: measure
+  stated: neuronal electrophysiology
+  flag:
+    kind: several measures
+    note: the paper's 'neuronal electrophysiology analysis' covers ion currents, stimulated, repetitive and spontaneous firing, peak voltage and resting potential; one P is printed and the record notes the parameter is not stated
+- field: measure
+  stated: skeletal muscle viability and contractile ability
+  flag:
+    kind: several measures
+    note: viability (MTT) and contractile ability (video scoring) in one value with one printed P
+- field: measure
+  stated: CYP3A4 enzymatic activity
+  terms: [measure:enzyme_activity]
+  qualifiers: {enzyme: CYP3A4}

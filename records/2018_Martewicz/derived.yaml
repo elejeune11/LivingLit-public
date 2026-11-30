@@ -1,0 +1,215 @@
+record: 2018_Martewicz
+formula_library_version: 114
+agent: {model: llm, instructions: formulas_v3}
+
+derived:
+  # ---------------------------------------------------------------- Fig. 1C: pO2 from Ru(ddp) fluorescence
+  F1C_anoxia.pO2_ss:
+    item: F1C_anoxia
+    group: chamber
+    formula: "pO2 = (I0/I - 1)/k"   # printed as I0/I = 1+kpO2, solved for the output (the gate reads output = expression)
+    anchor:
+      quote: "Fluorescence intensity was linearly correlated to the oxygen partial pressure in the sample by the Stern–Volmer equation: I0/I = 1+kpO2"
+      where: SI, Oxygen measurement
+      file: pdf_ac7b05347_si_001
+    library: {formula: stern_volmer_oxygen_quenching, vars: {F0: I0, F: I, K: k, q: pO2}}
+    inputs:
+      I0: {not_stated: true, kind: constant, note: "intensity at 0% pO2; its value is not printed"}
+      I: {not_stated: true, kind: per sample, note: "intensity at the time point; not printed"}
+      k: {not_stated: true, kind: constant, note: "Stern–Volmer constant; neither its value nor its calibration is printed"}
+    output: F1C_anoxia.values.pO2_ss_text
+    note: >-
+      the printed 0% pO2 is the Stern–Volmer reading I = I0; with I0 defined as the intensity at 0% pO2 the step
+      cannot be checked without the intensities. The 30 s and 60 s times (F1B, F1C) are read off the traces, not derived.
+
+  # ---------------------------------------------------------------- Fig. 3B: Live/Dead viability and mortality (NRVMs)
+  F3B_viability_GD3.viable: &viable
+    item: F3B_viability_GD3
+    group: GD3
+    formula: not stated
+    anchor:
+      quote: Quantification of cell viability by calcein/diethidium bromide staining in different experimental conditions
+      where: Fig. 3B legend
+    no_formula: >-
+      the paper names the assay and its stains (calcein-AM, diethidium bromide, Hoechst counterstain) but not how
+      % viable cells is computed from the images
+    inputs:
+      live: {not_stated: true, kind: per sample, note: calcein-positive cells}
+      dead: {not_stated: true, kind: per sample, note: diethidium bromide-positive cells}
+      total: {not_stated: true, kind: per sample, note: Hoechst-stained nuclei}
+    alternatives:
+      - {label: "live over live plus dead", formula: part_of_whole}
+      - {label: "live over Hoechst nuclei", formula: ratio_def}
+      - {label: "one minus dead over Hoechst nuclei", formula: complement_of_ratio}
+    aggregation: not stated
+    note: no value printed; the bars were not read (figures.yaml no_points)
+  F3B_viability_OD3.viable:
+    <<: *viable
+    item: F3B_viability_OD3
+    group: OD3
+  F3B_viability_OGD1.viable:
+    <<: *viable
+    item: F3B_viability_OGD1
+    group: OGD1
+  F3B_viability_OGD2.viable:
+    <<: *viable
+    item: F3B_viability_OGD2
+    group: OGD2
+  F3B_viability_OGD3.viable:
+    <<: *viable
+    item: F3B_viability_OGD3
+    group: OGD3
+  F3B_mortality_OGD3.mortality:
+    item: F3B_mortality_OGD3
+    group: OGD3
+    formula: not stated
+    anchor:
+      quote: after 3 h of OGD producing a 66 ± 5% mortality (Figure 3B, n = 7)
+      where: Results, OGD Results in NRVMs Death
+    no_formula: >-
+      the text prints mortality while Fig. 3B plots % viable cells; neither the relation between the two nor whether
+      mortality is taken relative to the control is stated
+    inputs:
+      viable: {item: F3B_viability_OGD3, kind: per sample}
+    output: F3B_mortality_OGD3.values.mortality_text
+    alternatives:
+      - {label: "mortality = 100% − % viable cells of OGD 3 h", formula: complement_fraction}
+      - {label: "mortality relative to the normoxic control's viability", formula: complement_of_ratio}
+    aggregation: not stated
+
+  # ---------------------------------------------------------------- Fig. 5C: qPCR fold change (Pfaffl), cardiac medium vs RPMI + B27
+  F5C_HK1.fold_change: &pfaffl
+    item: F5C_HK1
+    group: cardiac
+    formula: "r = Et**(c0t - ct)/Er**(c0r - cr)"
+    anchor:
+      quote: Pfaffl method for relative fold expression change was applied
+      where: SI, Real-Time PCR
+      file: pdf_ac7b05347_si_001
+    library: {formula: pfaffl_relative_expression, vars: {r: r, et: Et, er: Er, ct: ct, cr: cr, c0t: c0t, c0r: c0r}}
+    inputs:
+      Et: {not_stated: true, kind: not stated, note: amplification efficiency of the target primers; not printed}
+      Er: {not_stated: true, kind: not stated, note: amplification efficiency of the GAPDH primers; not printed}
+      ct: {not_stated: true, kind: per sample, note: target Ct in cardiac medium}
+      cr: {not_stated: true, kind: per sample, note: GAPDH Ct in cardiac medium}
+      c0t: {not_stated: true, kind: per sample, note: target Ct in RPMI + B27 (the calibrator)}
+      c0r: {not_stated: true, kind: per sample, note: GAPDH Ct in RPMI + B27}
+    alternatives:
+      - {label: "efficiencies taken as 2 (comparative Ct)", formula: fold_change_from_ct}
+    aggregation: not stated
+    note: no value printed (bars only, n = 2); the calibrator group b27 is 1 by construction
+  F5C_HK2.fold_change:
+    <<: *pfaffl
+    item: F5C_HK2
+  F5C_ACCb.fold_change:
+    <<: *pfaffl
+    item: F5C_ACCb
+  F5C_MCD.fold_change:
+    <<: *pfaffl
+    item: F5C_MCD
+  F5C_ACADVL.fold_change:
+    <<: *pfaffl
+    item: F5C_ACADVL
+  F5C_CPT1b.fold_change:
+    <<: *pfaffl
+    item: F5C_CPT1b
+
+  # ---------------------------------------------------------------- Fig. 5D: Western blot relative band intensity
+  F5D_ACCb.relative_band: &wb
+    item: F5D_ACCb
+    group: cardiac
+    formula: not stated
+    anchor:
+      quote: Western blot for metabolic regulators and relative quantification of band intensity
+      where: Fig. 5D legend
+    no_formula: >-
+      "relative quantification" names neither the reference group nor a loading normaliser (a GAPDH antibody is
+      listed in the SI but not said to normalise the bands)
+    inputs:
+      band: {not_stated: true, kind: per sample}
+      band_ref: {not_stated: true, kind: per sample, note: "the same band in RPMI + B27, if that is the reference"}
+      gapdh: {not_stated: true, kind: per sample}
+      gapdh_ref: {not_stated: true, kind: per sample}
+    alternatives:
+      - {label: "band over the RPMI + B27 band", formula: ratio_def}
+      - {label: "band/GAPDH over the same in RPMI + B27", formula: ratio_of_products}
+    aggregation: not stated
+    note: no value printed (bars only, n = 2)
+  F5D_pACCb.relative_band:
+    <<: *wb
+    item: F5D_pACCb
+  F5D_HK2.relative_band:
+    <<: *wb
+    item: F5D_HK2
+
+assumptions:
+  F1C_anoxia.pO2_ss:
+    model: stern_volmer_oxygen_quenching
+    assumptions:
+      linear Stern–Volmer quenching (a single population of fluorophores equally accessible to oxygen):
+        reported: {statement: "Fluorescence intensity was linearly correlated to the oxygen partial pressure"}
+      dissolved oxygen proportional to its partial pressure (Henry's law):
+        reported: not stated
+      I0 and I measured under the same optical conditions and dye concentration:
+        reported: {I0: "where I0 is the fluorescence intensity at 0%"}
+  F5C_HK1.fold_change: &pfaffl_asm
+    model: pfaffl_relative_expression
+    assumptions:
+      amplification efficiency of each primer pair constant across samples:
+        reported: not stated
+      efficiencies determined for each primer pair:
+        reported: not stated
+  F5C_HK2.fold_change: *pfaffl_asm
+  F5C_ACCb.fold_change: *pfaffl_asm
+  F5C_MCD.fold_change: *pfaffl_asm
+  F5C_ACADVL.fold_change: *pfaffl_asm
+  F5C_CPT1b.fold_change: *pfaffl_asm
+
+bounds:
+  - {item: F3B_mortality_OGD3, value: F3B_mortality_OGD3.values.mortality_text, formula: fraction_bounds}
+  - {item: F3B_mortality_OGD3, value: F3B_mortality_OGD3.values.mortality_abstract, formula: fraction_bounds}
+
+proposals:
+  - formula: stern_volmer_oxygen_quenching
+    kind: model
+    statement: >-
+      For a luminophore collisionally quenched by oxygen, the ratio of the unquenched to the quenched intensity is
+      linear in the oxygen partial pressure, F0/F = 1 + K*q, with K the Stern–Volmer constant.
+    equations: ["F0/F = 1 + K*q"]
+    variables: {F0: fluorescence, F: fluorescence, K: 1/pressure, q: pressure}
+    assumes:
+      - linear Stern–Volmer quenching (a single population of fluorophores equally accessible to oxygen)
+      - dissolved oxygen proportional to its partial pressure (Henry's law)
+      - I0 and I measured under the same optical conditions and dye concentration
+    does_not_apply: >-
+      a heterogeneous dye environment (two-site quenching, downward-curving Stern–Volmer plot) or combined static and
+      dynamic quenching (upward-curving plot)
+    tests:
+      - {given: {F0: 100, K: 0.05, q: 20}, expect: {F: 50}}
+      - {given: {F0: 100, F: 100, K: 0.05}, expect: {q: 0}}
+      - {given: {F0: 100, K: 0.05, q: 20}, does_not_apply: "two-site model with half the dye unquenched: F = 50/2 + 50 = 75, not 50"}
+    cites:
+      text: Lakowicz, Principles of Fluorescence Spectroscopy, 3rd ed., Springer (2006), ch. 8, Quenching of Fluorescence
+      quote: "F0/F = 1 + kq τ0 [Q] = 1 + KD [Q]. This equation is called the Stern-Volmer equation"
+      url: https://doi.org/10.1007/978-0-387-46312-4_8
+  - formula: pfaffl_relative_expression
+    kind: model
+    statement: >-
+      Efficiency-corrected relative expression (Pfaffl): the ratio of a target gene in a sample against a calibrator is
+      the target efficiency raised to the calibrator-minus-sample target Ct, divided by the reference efficiency raised
+      to the calibrator-minus-sample reference Ct.
+    equations: ["r = et**(c0t - ct)/er**(c0r - cr)"]
+    variables: {r: dimensionless, et: dimensionless, er: dimensionless, ct: dimensionless, cr: dimensionless,
+                c0t: dimensionless, c0r: dimensionless}
+    assumes:
+      - amplification efficiency of each primer pair constant across samples
+      - efficiencies determined for each primer pair
+    does_not_apply: efficiencies that differ between sample and calibrator, or Ct values outside the linear range of the assay
+    tests:
+      - {given: {et: 2, er: 2, ct: 25, cr: 20, c0t: 27, c0r: 21}, expect: {r: 2}}
+      - {given: {et: 1.9, er: 2, ct: 25, cr: 20, c0t: 27, c0r: 21}, expect: {r: 1.805}}
+      - {given: {et: 1.9, er: 2, ct: 25, cr: 20, c0t: 27, c0r: 21}, does_not_apply: "efficiencies taken as 2 when the target's is 1.9: 2^2/2^1 = 2, not 1.805"}
+    cites:
+      text: Pfaffl, A new mathematical model for relative quantification in real-time RT-PCR. Nucleic Acids Res. 29, e45 (2001)
+      quote: "ratio = (E_target)^ΔCP_target(control − sample) / (E_ref)^ΔCP_ref(control − sample)"
+      url: https://doi.org/10.1093/nar/29.9.e45

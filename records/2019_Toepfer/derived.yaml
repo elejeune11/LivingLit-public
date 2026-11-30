@@ -1,0 +1,265 @@
+record: 2019_Toepfer
+formula_library_version: 54
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  # ---- sarcomere shortening, Table 2 and Fig. 4: relaxed and contracted SL are printed beside it
+  T2_short.from_sl_unpaced_table:
+    item: T2_short
+    group: unpaced
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {value: T2_rsl.values.unpaced_table, part: mean, kind: per sample, note: "initial SL taken as the relaxed SL"}
+      L: {value: T2_csl.values.unpaced_table, part: mean, kind: per sample}
+    output: T2_short.values.unpaced_table
+    aggregation: not stated
+    note: The paper states shortening as a percentage of initial SL (Fig. 3 legend); it does not say how per-sarcomere or
+      per-field values were pooled into the means of Table 2, so both aggregations run.
+  T2_short.from_sl_paced_table:
+    item: T2_short
+    group: paced
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {value: T2_rsl.values.paced_table, part: mean, kind: per sample, note: "initial SL taken as the relaxed SL"}
+      L: {value: T2_csl.values.paced_table, part: mean, kind: per sample}
+    output: T2_short.values.paced_table
+    aggregation: not stated
+  T2_short.from_sl_unpaced_fig:
+    item: T2_short
+    group: unpaced
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {value: T2_rsl.values.unpaced_fig, part: mean, kind: per sample, note: "initial SL taken as the relaxed SL"}
+      L: {value: T2_csl.values.unpaced_fig, part: mean, kind: per sample}
+    output: T2_short.values.unpaced_fig
+    aggregation: not stated
+    note: Fig. 4 values are the means of Gaussians fitted to field-of-view histograms, not arithmetic means.
+  T2_short.from_sl_paced_fig:
+    item: T2_short
+    group: paced
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {value: T2_rsl.values.paced_fig, part: mean, kind: per sample, note: "initial SL taken as the relaxed SL"}
+      L: {value: T2_csl.values.paced_fig, part: mean, kind: per sample, note: "the record assigns 1.705 to paced from the label position in Fig. 4C"}
+    output: T2_short.values.paced_fig
+    aggregation: not stated
+    note: Fig. 4 values are the means of Gaussians fitted to field-of-view histograms, not arithmetic means.
+
+  # ---- sarcomere shortening elsewhere: the same stated definition, no sarcomere lengths printed beside it
+  F3ab_short.from_sl:
+    item: F3ab_short
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {not_stated: true, kind: per sample}
+      L: {not_stated: true, kind: per sample}
+    aggregation: not stated
+  T1_short.from_sl:
+    item: T1_short
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {not_stated: true, kind: per sample}
+      L: {not_stated: true, kind: per sample}
+    aggregation: not stated
+    note: Table 1 calls it 'Contractility, %'; the definition is taken from the Fig. 3 legend (same SarcTrack measure).
+  S7_short.from_sl:
+    item: S7_short
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {not_stated: true, kind: per sample, note: "S7_sl prints resting SL per group, but no contracted SL is printed"}
+      L: {not_stated: true, kind: per sample}
+    aggregation: not stated
+  F2gh_short_st.from_sl:
+    item: F2gh_short_st
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {not_stated: true, kind: per sample}
+      L: {not_stated: true, kind: per sample}
+    aggregation: mean of per-sample
+    note: Each plotted dot in Fig. 2G is one tracked sarcomere, so the printed mean is of per-sarcomere values.
+  F2gh_short_fft.from_sl:
+    item: F2gh_short_fft
+    measure: measure:sarcomere_shortening
+    formula: not stated
+    anchor: not stated
+    no_formula: FFT shortening (SarcOptiM) is stated only by the software's name; no formula for it is given in the paper.
+    inputs:
+      L0: {not_stated: true, kind: per sample}
+      L: {not_stated: true, kind: per sample}
+  F6ef_short.from_sl:
+    item: F6ef_short
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {not_stated: true, kind: per sample}
+      L: {not_stated: true, kind: per sample}
+    aggregation: not stated
+  F5ad_short_ck_rise.from_sl:
+    item: F5ad_short_ck_rise
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {not_stated: true, kind: per sample}
+      L: {not_stated: true, kind: per sample}
+    aggregation: not stated
+  S9_short.from_sl:
+    item: S9_short
+    measure: measure:sarcomere_shortening
+    formula: "s = (L0 - L)/L0"
+    anchor: {quote: "Sarcomere shortening as a percentage of initial sarcomere length", where: Fig. 3 legend}
+    library: {formula: relative_decrease, vars: {s: s, x0: L0, x: L}}
+    inputs:
+      L0: {not_stated: true, kind: per sample}
+      L: {not_stated: true, kind: per sample}
+    aggregation: not stated
+
+  # ---- sarcomeres per movie (Fig. 2G-H): a mean of a total over movies
+  F2gh_count_st.per_movie_myk0:
+    item: F2gh_count_st
+    group: myk0
+    measure: measure:sarcomeres_measured_per_movie
+    formula: "m = S/n"
+    anchor: {quote: "SarcTrack measured 496±160 sarcomeres across these 3 movies and overall 1489 sarcomeres", where: "Results, p. 1176"}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {value: F2gh_count_st.values.total_myk0, kind: constant}
+      n: {printed: "3", unit: movies, anchor: {quote: "we measured 4±2 sarcomeres across 3 movies", where: "Results, p. 1176"}, kind: constant}
+    output: F2gh_count_st.values.count_myk0
+  F2gh_count_fft.per_movie_myk0:
+    item: F2gh_count_fft
+    group: myk0
+    measure: measure:sarcomeres_measured_per_movie
+    formula: "m = S/n"
+    anchor: {quote: "we measured 4±2 sarcomeres across 3 movies (Figure 2G), and overall 13 sarcomeres", where: "Results, p. 1176"}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {value: F2gh_count_fft.values.total_myk0, kind: constant}
+      n: {printed: "3", unit: movies, anchor: {quote: "we measured 4±2 sarcomeres across 3 movies", where: "Results, p. 1176"}, kind: constant}
+    output: F2gh_count_fft.values.count_myk0
+  F2gh_count_st.per_movie_myk1:
+    item: F2gh_count_st
+    group: myk1
+    measure: measure:sarcomeres_measured_per_movie
+    formula: "m = S/n"
+    anchor: {quote: "SarcTrack measured a mean of 273±35 sarcomeres with a mean contractility of 3.8±0.06% (n=820", where: "Results, p. 1177"}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {printed: "820", unit: sarcomeres, anchor: {quote: "(n=820", where: "Results, p. 1177"}, kind: constant}
+      n: {not_stated: true, kind: constant}
+    output: F2gh_count_st.values.count_myk1
+    alternatives:
+      - {label: "3 movies, as for the untreated comparison", note: "820/3 = 273.3"}
+  F2gh_count_fft.per_movie_myk1:
+    item: F2gh_count_fft
+    group: myk1
+    measure: measure:sarcomeres_measured_per_movie
+    formula: "m = S/n"
+    anchor: {quote: "FFT analyses measured a mean of 3 sarcomeres", where: "Results, p. 1176"}
+    library: {formula: mean_def, vars: {m: m, S: S, n: n}}
+    inputs:
+      S: {printed: "9", unit: sarcomeres, anchor: {quote: "(n=9 sarcomeres)", where: "Results, p. 1177"}, kind: constant}
+      n: {not_stated: true, kind: constant}
+    output: F2gh_count_fft.values.count_myk1
+    alternatives:
+      - {label: "3 movies, as for the untreated comparison", note: "9/3 = 3"}
+
+  # ---- '100-fold more data points' (Fig. 2G legend): SarcTrack against FFT on the same movies
+  F2gh_count_st.fold_more:
+    item: F2gh_count_st
+    group: myk0
+    measure: measure:sarcomeres_measured_per_movie
+    formula: "r = a/b"
+    anchor: {quote: "SarcTrack provided on average across 3 samples 100-fold more data points", where: Fig. 2 legend G}
+    library: {formula: ratio_def, vars: {r: r, a: a, b: b}}
+    inputs:
+      a: {value: F2gh_count_st.values.total_myk0, kind: constant}
+      b: {value: F2gh_count_fft.values.total_myk0, kind: constant}
+    output: F2gh_count_st.values.fold_more_legend
+    aggregation: not stated
+    alternatives:
+      - {label: "ratio of the printed per-movie means", formula: "r = 496/4", note: "124"}
+      - {label: "mean of per-movie ratios", note: "per-movie counts are not printed; 'on average across 3 samples' suggests this one"}
+    note: "Totals give 1489/13 = 114.5; '100-fold' may be a rounded figure."
+
+  # ---- MyBPC protein reduction (Fig. 6C-D): % change of a level normalised to beta-actin
+  F6cd_protein.reduction_text:
+    item: F6cd_protein
+    measure: measure:mybpc_protein_level
+    formula: "s = (x0 - x)/x0"
+    anchor: {quote: "protein levels were reduced by 44% (P=0.01) of normal", where: "Results, p. 1180"}
+    library: {formula: relative_decrease, vars: {s: s, x0: x0, x: x}}
+    inputs:
+      x0: {not_stated: true, kind: per sample, note: "WT MyBPC/β-actin band ratio; Fig. 6D bars not read"}
+      x: {not_stated: true, kind: per sample, note: "mutant MyBPC/β-actin band ratio"}
+    output: F6cd_protein.values.reduction_text
+    aggregation: not stated
+    alternatives:
+      - {label: "reduced to 44 % of normal", formula: "s = x/x0", note: "'reduced by 44% ... of normal' read as a level of 44 % of normal"}
+  F6cd_protein.reduction_legend:
+    item: F6cd_protein
+    measure: measure:mybpc_protein_level
+    formula: "s = (x0 - x)/x0"
+    anchor: {quote: "demonstrates 50% reduction of MyBPC protein content", where: "Online Figure legend", file: res-124-1172-s001.pdf}
+    library: {formula: relative_decrease, vars: {s: s, x0: x0, x: x}}
+    inputs:
+      x0: {not_stated: true, kind: per sample}
+      x: {not_stated: true, kind: per sample}
+    output: F6cd_protein.values.reduction_legend
+    aggregation: not stated
+
+  # ---- contractile stress (traction force microscopy, Online Fig. VI)
+  S6_stress.max_minus_min_rms:
+    item: S6_stress
+    measure: measure:contractile_stress
+    formula: "s = Smax - Smin"
+    anchor: {quote: "Contractile stress was calculated as the difference between local maximum and minimum root mean squares of the magnitudes of single cell stress vectors", where: "Methods, Traction Force Microscopy"}
+    library: {formula: difference_from_reference, vars: {d: s, x: Smax, x0: Smin}}
+    inputs:
+      Smax: {not_stated: true, kind: per sample, note: "local maximum of the RMS stress magnitude (root_mean_square of the vectors)"}
+      Smin: {not_stated: true, kind: per sample}
+    aggregation: mean of per-sample
+    note: The stress vectors themselves come from traction reconstruction of bead displacements (out of scope); no stress
+      values are printed, so nothing can be rebuilt.
+
+  # ---- beat rate from the fitted period
+  T2_beat.from_period:
+    item: T2_beat
+    measure: measure:contraction_frequency
+    formula: "f = 1/T"
+    anchor: {quote: "period and frequency of beating defined by sinusoidal fitting of the contractile functions", where: Fig. 1 legend}
+    library: {formula: frequency_def, vars: {f: f, T: T}}
+    inputs:
+      T: {not_stated: true, kind: per sample}
+    aggregation: not stated
+bounds:
+  - {item: T2_nonadherence, value: T2_nonadherence.values.frac, formula: fraction_bounds}
+  - {item: F6cd_protein, value: F6cd_protein.values.reduction_text, formula: fraction_bounds}
+  - {item: F6cd_protein, value: F6cd_protein.values.reduction_legend, formula: fraction_bounds}

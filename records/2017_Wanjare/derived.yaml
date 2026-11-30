@@ -1,0 +1,895 @@
+record: 2017_Wanjare
+formula_library_version: 78
+agent:
+  model: llm
+  instructions: formulas_v3
+derived:
+  T1_pore.equivalent_diameter_R:
+    item: T1_pore
+    group: R
+    formula: D = 2*sqrt(A/pi)
+    anchor: &id002
+      quote: the area (A) of each void was quantified by ImageJ software, and the equivalent diameter (D) was
+      where: Experimental, Scaffold characterization
+    library:
+      formula: equivalent_circle_diameter
+      vars:
+        D: D
+        A: A
+    inputs:
+      A:
+        not_stated: true
+        kind: per sample
+        note: area of each void; no per-void areas printed
+    output: T1_pore.values.pore_R_table
+    aggregation: mean of per-sample
+    note: each void gives one D; the table prints mean ± SD over n = 3 images (whether void D are first averaged per image
+      is not stated)
+  T1_porosity.void_fraction_R:
+    item: T1_porosity
+    group: R
+    formula: phi = Av/At
+    anchor:
+      quote: the void area within each image was analyzed by ImageJ and expressed as a percentage of total area
+      where: Experimental, Scaffold characterization
+    library:
+      formula: ratio_def
+      vars:
+        r: phi
+        a: Av
+        b: At
+    inputs:
+      Av:
+        not_stated: true
+        kind: per sample
+      At:
+        not_stated: true
+        kind: per sample
+    output: T1_porosity.values.porosity_R_table
+    aggregation: mean of per-sample
+    note: area fraction on 2-D confocal images, printed in Table 1 as % v/v
+  T1_tensile.max_stress_R:
+    item: T1_tensile
+    group: R
+    formula: sigma = F/A
+    anchor: &id001
+      quote: to determine the tensile elastic modulus, elongation at break and maximum tensile strength
+      where: Experimental, Scaffold characterization
+    library:
+      formula: stress_def
+      vars:
+        sigma: sigma
+        F: F
+        A: A
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+        note: maximum force before break (5 N load cell)
+      A:
+        not_stated: true
+        kind: per sample
+        note: cross-sectional area of the dog-bone gauge section; thickness and gauge width not printed (only the 1.5 cm x
+          1 cm overall size)
+    output: T1_tensile.values.tensile_R_table
+    aggregation: mean of per-sample
+    note: the methods name the quantity (maximum tensile strength / stress) without printing force or area; engineering (initial)
+      or true area not stated
+  T1_elong.strain_at_break_R:
+    item: T1_elong
+    group: R
+    formula: e = (L - L0)/L0
+    anchor: *id001
+    library:
+      formula: relative_change
+      vars:
+        d: e
+        x: L
+        x0: L0
+    inputs:
+      L:
+        not_stated: true
+        kind: per sample
+        note: gauge length at break
+      L0:
+        not_stated: true
+        kind: per sample
+        note: initial gauge length; not printed
+    output: T1_elong.values.elong_R_table
+    aggregation: mean of per-sample
+    note: the formula for elongation at break is not printed; the named quantity (%) is read as engineering strain at break
+      x 100
+  T1_modulus.youngs_modulus_R:
+    item: T1_modulus
+    group: R
+    formula: sigma = E*eps
+    anchor: *id001
+    library:
+      formula: linear_elastic_stress_strain
+      vars:
+        sigma: sigma
+        E: E
+        eps: eps
+    inputs:
+      sigma:
+        not_stated: true
+        kind: per sample
+      eps:
+        not_stated: true
+        kind: per sample
+    output: T1_modulus.values.modulus_R_table
+    aggregation: mean of per-sample
+    alternatives:
+    - label: strain range of the fit not stated
+      note: the part of the stress-strain curve used for the slope (initial linear region, secant, tangent) is not stated
+    note: the modulus is named (tensile elastic modulus) but how it was taken from the stress-strain curve is not stated
+  T1_pore.equivalent_diameter_A:
+    item: T1_pore
+    group: A
+    formula: D = 2*sqrt(A/pi)
+    anchor: *id002
+    library:
+      formula: equivalent_circle_diameter
+      vars:
+        D: D
+        A: A
+    inputs:
+      A:
+        not_stated: true
+        kind: per sample
+        note: area of each void; no per-void areas printed
+    output: T1_pore.values.pore_A_table
+    aggregation: mean of per-sample
+    note: each void gives one D; the table prints mean ± SD over n = 3 images (whether void D are first averaged per image
+      is not stated)
+  T1_porosity.void_fraction_A:
+    item: T1_porosity
+    group: A
+    formula: phi = Av/At
+    anchor:
+      quote: the void area within each image was analyzed by ImageJ and expressed as a percentage of total area
+      where: Experimental, Scaffold characterization
+    library:
+      formula: ratio_def
+      vars:
+        r: phi
+        a: Av
+        b: At
+    inputs:
+      Av:
+        not_stated: true
+        kind: per sample
+      At:
+        not_stated: true
+        kind: per sample
+    output: T1_porosity.values.porosity_A_table
+    aggregation: mean of per-sample
+    note: area fraction on 2-D confocal images, printed in Table 1 as % v/v
+  T1_tensile.max_stress_A:
+    item: T1_tensile
+    group: A
+    formula: sigma = F/A
+    anchor: *id001
+    library:
+      formula: stress_def
+      vars:
+        sigma: sigma
+        F: F
+        A: A
+    inputs:
+      F:
+        not_stated: true
+        kind: per sample
+        note: maximum force before break (5 N load cell)
+      A:
+        not_stated: true
+        kind: per sample
+        note: cross-sectional area of the dog-bone gauge section; thickness and gauge width not printed (only the 1.5 cm x
+          1 cm overall size)
+    output: T1_tensile.values.tensile_A_table
+    aggregation: mean of per-sample
+    note: the methods name the quantity (maximum tensile strength / stress) without printing force or area; engineering (initial)
+      or true area not stated
+  T1_elong.strain_at_break_A:
+    item: T1_elong
+    group: A
+    formula: e = (L - L0)/L0
+    anchor: *id001
+    library:
+      formula: relative_change
+      vars:
+        d: e
+        x: L
+        x0: L0
+    inputs:
+      L:
+        not_stated: true
+        kind: per sample
+        note: gauge length at break
+      L0:
+        not_stated: true
+        kind: per sample
+        note: initial gauge length; not printed
+    output: T1_elong.values.elong_A_table
+    aggregation: mean of per-sample
+    note: the formula for elongation at break is not printed; the named quantity (%) is read as engineering strain at break
+      x 100
+  T1_modulus.youngs_modulus_A:
+    item: T1_modulus
+    group: A
+    formula: sigma = E*eps
+    anchor: *id001
+    library:
+      formula: linear_elastic_stress_strain
+      vars:
+        sigma: sigma
+        E: E
+        eps: eps
+    inputs:
+      sigma:
+        not_stated: true
+        kind: per sample
+      eps:
+        not_stated: true
+        kind: per sample
+    output: T1_modulus.values.modulus_A_table
+    aggregation: mean of per-sample
+    alternatives:
+    - label: strain range of the fit not stated
+      note: the part of the stress-strain curve used for the slope (initial linear region, secant, tangent) is not stated
+    note: the modulus is named (tensile elastic modulus) but how it was taken from the stress-strain curve is not stated
+  T1_tensile.fold_A_over_R:
+    item: T1_tensile
+    formula: f = a/b
+    anchor: &id003
+      quote: the aligned scaffolds had a two-fold increase in Young’s Modulus and three-fold increase in the maximum tensile
+        strength
+      where: Results, Scaffold characterization
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: a
+        b: b
+    inputs:
+      a:
+        value: T1_tensile.values.tensile_A_table
+        part: mean
+        kind: constant
+      b:
+        value: T1_tensile.values.tensile_R_table
+        part: mean
+        kind: constant
+    output: T1_tensile.values.tensile_fold_text
+    alternatives:
+    - label: '"three-fold increase" read as relative change'
+      formula: f = (a - b)/b
+      note: an n-fold increase is sometimes written for (a - b)/b = n
+    note: the fold is printed in words; the inputs are the Table 1 group means (aligned over randomly oriented)
+  T1_modulus.fold_A_over_R:
+    item: T1_modulus
+    formula: f = a/b
+    anchor: *id003
+    library:
+      formula: ratio_def
+      vars:
+        r: f
+        a: a
+        b: b
+    inputs:
+      a:
+        value: T1_modulus.values.modulus_A_table
+        part: mean
+        kind: constant
+      b:
+        value: T1_modulus.values.modulus_R_table
+        part: mean
+        kind: constant
+    output: T1_modulus.values.modulus_fold_text
+    alternatives:
+    - label: '"two-fold increase" read as relative change'
+      formula: f = (a - b)/b
+      note: an n-fold increase is sometimes written for (a - b)/b = n
+    note: the fold is printed in words; the inputs are the Table 1 group means (aligned over randomly oriented)
+  F3B_MYH7_A_vs_R.relative_expression:
+    item: F3B_MYH7_A_vs_R
+    formula: r = 2^(-ddct)
+    anchor: &id004
+      quote: normalized to GAPDH housekeeping gene, and then expressed as relative fold changes
+      where: Experimental, Quantitative polymerase chain reaction
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3B_MYH7_AiEC_vs_A.relative_expression:
+    item: F3B_MYH7_AiEC_vs_A
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3B_TNNT2_omnibus.relative_expression:
+    item: F3B_TNNT2_omnibus
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3B_MYH6_omnibus.relative_expression:
+    item: F3B_MYH6_omnibus
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3B_CASQ2_A_vs_R.relative_expression:
+    item: F3B_CASQ2_A_vs_R
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3C_MYH7_A_vs_R.relative_expression:
+    item: F3C_MYH7_A_vs_R
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3C_MYH7_AiEC_vs_A.relative_expression:
+    item: F3C_MYH7_AiEC_vs_A
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3C_CASQ2_AiEC_vs_A.relative_expression:
+    item: F3C_CASQ2_AiEC_vs_A
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3C_CASQ2_A_vs_R.relative_expression:
+    item: F3C_CASQ2_A_vs_R
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the 4-fold aligned vs random ratio of relative expression; with R_iCM as calibrator it is 2^-ddct of A_iCM, but
+      the calibrator is not stated. the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded
+      (Fig. 3 not digitized)
+    output: F3C_CASQ2_A_vs_R.values.casq2_fold_text
+  F3C_TNNT2_A_vs_R.relative_expression:
+    item: F3C_TNNT2_A_vs_R
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3C_TNNT2_RiEC_vs_R.relative_expression:
+    item: F3C_TNNT2_RiEC_vs_R
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3C_MYH6_A_vs_R.relative_expression:
+    item: F3C_MYH6_A_vs_R
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3C_MYH6_RiEC_vs_R.relative_expression:
+    item: F3C_MYH6_RiEC_vs_R
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F3C_MYH6_AiEC_vs_RiEC.relative_expression:
+    item: F3C_MYH6_AiEC_vs_RiEC
+    formula: r = 2^(-ddct)
+    anchor: *id004
+    library:
+      formula: ddct_relative_expression
+      vars:
+        r: r
+        ddct: ddct
+    inputs:
+      ddct:
+        not_stated: true
+        kind: per sample
+        note: Ct values not printed; the calibrator group is not stated
+    aggregation: not stated
+    note: the method is named and cited (ref. 41); no Ct, per-sample or bar values are recorded (Fig. 3 not digitized)
+  F4_beat_rate.rate_R_iCM:
+    item: F4_beat_rate
+    formula: f = 1/T
+    anchor:
+      quote: periodicity of contraction (expressed as beats per minute)
+      where: Experimental, iCM contractility measurements
+    library:
+      formula: frequency_def
+      vars:
+        f: f
+        T: T
+    inputs:
+      T:
+        by_reference: &id005
+          citation: c40
+          anchor:
+            quote: entered into a custom Matlab code developed by Huebsch et al.
+            where: Experimental, iCM contractility measurements
+        kind: per sample
+        note: beat period from the beating-speed traces of the cited code; not printed
+    output: F4_beat_rate.values.bpm_R_iCM_text
+    aggregation: not stated
+    note: the periodicity is computed by the cited Matlab code and expressed as a rate
+    group: R_iCM
+  F4_beat_rate.rate_A_iCM:
+    item: F4_beat_rate
+    formula: f = 1/T
+    anchor:
+      quote: periodicity of contraction (expressed as beats per minute)
+      where: Experimental, iCM contractility measurements
+    library:
+      formula: frequency_def
+      vars:
+        f: f
+        T: T
+    inputs:
+      T:
+        by_reference: *id005
+        kind: per sample
+        note: beat period from the beating-speed traces of the cited code; not printed
+    output: F4_beat_rate.values.bpm_A_iCM_text
+    aggregation: not stated
+    note: the periodicity is computed by the cited Matlab code and expressed as a rate
+    group: A_iCM
+  F5_beat_rate.rate_all:
+    item: F5_beat_rate
+    formula: f = 1/T
+    anchor:
+      quote: periodicity of contraction (expressed as beats per minute)
+      where: Experimental, iCM contractility measurements
+    library:
+      formula: frequency_def
+      vars:
+        f: f
+        T: T
+    inputs:
+      T:
+        by_reference: *id005
+        kind: per sample
+        note: beat period from the beating-speed traces of the cited code; not printed
+    output: F5_beat_rate.values.bpm_text
+    aggregation: not stated
+    note: the periodicity is computed by the cited Matlab code and expressed as a rate
+  F6_beat_rate.rate_A_iCM:
+    item: F6_beat_rate
+    formula: f = 1/T
+    anchor:
+      quote: periodicity of contraction (expressed as beats per minute)
+      where: Experimental, iCM contractility measurements
+    library:
+      formula: frequency_def
+      vars:
+        f: f
+        T: T
+    inputs:
+      T:
+        by_reference: *id005
+        kind: per sample
+        note: beat period from the beating-speed traces of the cited code; not printed
+    output: F6_beat_rate.values.bpm_A_iCM_text
+    aggregation: not stated
+    note: the periodicity is computed by the cited Matlab code and expressed as a rate
+    group: A_iCM
+  F6_beat_rate.rate_R_iCM:
+    item: F6_beat_rate
+    formula: f = 1/T
+    anchor:
+      quote: periodicity of contraction (expressed as beats per minute)
+      where: Experimental, iCM contractility measurements
+    library:
+      formula: frequency_def
+      vars:
+        f: f
+        T: T
+    inputs:
+      T:
+        by_reference: *id005
+        kind: per sample
+        note: beat period from the beating-speed traces of the cited code; not printed
+    output: F6_beat_rate.values.bpm_R_iCM_text
+    aggregation: not stated
+    note: the periodicity is computed by the cited Matlab code and expressed as a rate
+    group: R_iCM
+  F6_beat_rate.rate_A_iCM_iEC:
+    item: F6_beat_rate
+    formula: f = 1/T
+    anchor:
+      quote: periodicity of contraction (expressed as beats per minute)
+      where: Experimental, iCM contractility measurements
+    library:
+      formula: frequency_def
+      vars:
+        f: f
+        T: T
+    inputs:
+      T:
+        by_reference: *id005
+        kind: per sample
+        note: beat period from the beating-speed traces of the cited code; not printed
+    output: F6_beat_rate.values.bpm_A_iCM_iEC_text
+    aggregation: not stated
+    note: the periodicity is computed by the cited Matlab code and expressed as a rate
+    group: A_iCM_iEC
+  F4_vel_RiEC_vs_R.max_velocity:
+    item: F4_vel_RiEC_vs_R
+    formula: not stated
+    anchor: not stated
+    no_formula: maximum contraction velocity is computed by the custom Matlab code of Huebsch et al. (ref. 40); the method
+      is stated only by citation
+    inputs:
+      v:
+        by_reference: *id005
+        kind: per sample
+  F4_vel_AiEC_vs_A.max_velocity:
+    item: F4_vel_AiEC_vs_A
+    formula: not stated
+    anchor: not stated
+    no_formula: maximum contraction velocity is computed by the custom Matlab code of Huebsch et al. (ref. 40); the method
+      is stated only by citation
+    inputs:
+      v:
+        by_reference: *id005
+        kind: per sample
+  F4_vel_A_vs_R.max_velocity:
+    item: F4_vel_A_vs_R
+    formula: not stated
+    anchor: not stated
+    no_formula: maximum contraction velocity is computed by the custom Matlab code of Huebsch et al. (ref. 40); the method
+      is stated only by citation
+    inputs:
+      v:
+        by_reference: *id005
+        kind: per sample
+  F5_vel_RiEC_vs_R.max_velocity:
+    item: F5_vel_RiEC_vs_R
+    formula: not stated
+    anchor: not stated
+    no_formula: maximum contraction velocity is computed by the custom Matlab code of Huebsch et al. (ref. 40); the method
+      is stated only by citation
+    inputs:
+      v:
+        by_reference: *id005
+        kind: per sample
+  F5_vel_AiEC_vs_A.max_velocity:
+    item: F5_vel_AiEC_vs_A
+    formula: not stated
+    anchor: not stated
+    no_formula: maximum contraction velocity is computed by the custom Matlab code of Huebsch et al. (ref. 40); the method
+      is stated only by citation
+    inputs:
+      v:
+        by_reference: *id005
+        kind: per sample
+  F5_vel_A_vs_R.max_velocity:
+    item: F5_vel_A_vs_R
+    formula: not stated
+    anchor: not stated
+    no_formula: maximum contraction velocity is computed by the custom Matlab code of Huebsch et al. (ref. 40); the method
+      is stated only by citation
+    inputs:
+      v:
+        by_reference: *id005
+        kind: per sample
+  F6_vel_A_vs_R.max_velocity:
+    item: F6_vel_A_vs_R
+    formula: not stated
+    anchor: not stated
+    no_formula: maximum contraction velocity is computed by the custom Matlab code of Huebsch et al. (ref. 40); the method
+      is stated only by citation
+    inputs:
+      v:
+        by_reference: *id005
+        kind: per sample
+  F6_vel_A_vs_RiEC.max_velocity:
+    item: F6_vel_A_vs_RiEC
+    formula: not stated
+    anchor: not stated
+    no_formula: maximum contraction velocity is computed by the custom Matlab code of Huebsch et al. (ref. 40); the method
+      is stated only by citation
+    inputs:
+      v:
+        by_reference: *id005
+        kind: per sample
+  F6_vel_AiEC_vs_A.max_velocity:
+    item: F6_vel_AiEC_vs_A
+    formula: not stated
+    anchor: not stated
+    no_formula: maximum contraction velocity is computed by the custom Matlab code of Huebsch et al. (ref. 40); the method
+      is stated only by citation
+    inputs:
+      v:
+        by_reference: *id005
+        kind: per sample
+assumptions:
+  T1_modulus.youngs_modulus_R:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: not stated
+      small strain:
+        reported: not stated
+  T1_modulus.youngs_modulus_A:
+    model: linear_elastic_stress_strain
+    assumptions:
+      linear elastic material:
+        reported: not stated
+      small strain:
+        reported: not stated
+  F3B_MYH7_A_vs_R.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3B_MYH7_AiEC_vs_A.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3B_TNNT2_omnibus.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3B_MYH6_omnibus.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3B_CASQ2_A_vs_R.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3C_MYH7_A_vs_R.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3C_MYH7_AiEC_vs_A.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3C_CASQ2_AiEC_vs_A.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3C_CASQ2_A_vs_R.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3C_TNNT2_A_vs_R.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3C_TNNT2_RiEC_vs_R.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3C_MYH6_A_vs_R.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3C_MYH6_RiEC_vs_R.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+  F3C_MYH6_AiEC_vs_RiEC.relative_expression:
+    model: ddct_relative_expression
+    assumptions:
+      amplification efficiency near 100 %:
+        reported: not stated
+      equal amplification efficiencies of target and reference:
+        reported: not stated
+bounds:
+- item: T1_porosity
+  value: T1_porosity.values.porosity_R_table
+  formula: fraction_bounds
+- item: T1_porosity
+  value: T1_porosity.values.porosity_A_table
+  formula: fraction_bounds
+- item: T1_porosity
+  value: T1_porosity.values.porosity_R_text
+  formula: fraction_bounds
+- item: F1E_purity
+  value: F1E_purity.values.purity_iCM_text
+  formula: fraction_bounds
+- item: F1F_purity
+  value: F1F_purity.values.purity_iEC_text
+  formula: fraction_bounds
+- item: S2_cd31
+  value: S2_cd31.values.cd31_iEC_text
+  formula: fraction_bounds
+proposals:
+- formula: equivalent_circle_diameter
+  kind: definition
+  statement: The area-equivalent (equivalent circle) diameter of a planar region of area A is the diameter of the circle of
+    the same area, D = 2*sqrt(A/pi).
+  equations:
+  - D = 2*sqrt(A/pi)
+  variables:
+    D: length
+    A: area
+  does_not_apply: a Feret (caliper), minimum or maximum chord diameter, or a hydraulic diameter (4A/P); for a non-circular
+    region D is a size by convention, not a measured width
+  tests:
+  - given:
+      A: 3.14159265
+    expect:
+      D: 2.0
+  - given:
+      A: 4.0
+    expect:
+      D: 2.25675833
+  - given:
+      A: 4.0
+    does_not_apply: a square of area 4 has side (and minimum Feret width) 2, not the equivalent diameter 2.257
+  cites:
+    text: 'ISO 9276-6:2008 Representation of results of particle size analysis, Part 6: Descriptive and quantitative representation
+      of particle shape and morphology (area-equivalent diameter)'
+    url: https://www.iso.org/standard/39389.html
